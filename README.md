@@ -2,4 +2,16 @@
 
 AI-Native Data Engineering Workspace
 
-面向数据产品全生命周期的共享工程工作空间。
+面向数据产品全生命周期的共享工程工作空间，连接产品、模型设计、数据开发、工具研发人员与 Agent。
+
+以 Git 管理共享知识和工程资产，以 TFS 串联需求与任务，以 DF / BI 承担执行与运行。
+
+## 设计文档
+
+- [01 设计原则](docs/design/01-design-principles.md)
+- [02 工作空间架构](docs/design/02-workspace-architecture.md)
+- [03 角色与协作](docs/design/03-roles-and-collaboration.md)
+- [04 平台能力](docs/design/04-platform-capabilities.md)
+- [05 业务源系统知识库](docs/design/05-source-system-knowledge.md)
+
+当前为初始方案；资产目录和工具能力按实际业务逐步落地。
