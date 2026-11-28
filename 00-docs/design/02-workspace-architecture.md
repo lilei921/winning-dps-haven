@@ -33,7 +33,7 @@ flowchart TD
     end
     subgraph OUT["数据消费与应用资产"]
       direction LR
-      B["06-bi：指标技术口径、画布、页面"]
+      B["06-bi：运营决策 / 质量指标 / 公立医院绩效考核<br/>指标技术口径、画布、页面"]
       U["07-use-cases：数据应用场景"]
     end
     K["08-knowledge：跨领域知识、实施案例、诊断经验"]
@@ -64,7 +64,7 @@ flowchart TD
     direction TB
     TOOL["Native API / MCP / Database Tools：受控访问"]
     DF["DF：集成、加工、调度、日志"]
-    BI["BI：指标、测试、画布、发布"]
+    BI["BI：三大业务板块<br/>共享指标、测试、画布、发布能力"]
     SRC["实际业务源系统"]
     HDW["实际 HDW 数据库"]
     ODR["实际 ODR 数据库"]
@@ -85,7 +85,7 @@ flowchart TD
 
   subgraph VAL["05 交付与价值实现"]
     direction TB
-    PROD["BI 数据产品 / 业务数据应用"]
+    PROD["BI：运营决策 / 质量指标 / 公立医院绩效考核<br/>及其他业务数据应用"]
     CHECK["现场实施验证、问题诊断、复验"]
     VALUE["实际使用、业务价值及商业价值核实"]
     PROD --> CHECK
@@ -163,9 +163,18 @@ winning-dps-reef/
 │       └── dim/
 ├── 05-etl/
 ├── 06-bi/
-│   ├── metrics/
-│   ├── canvases/
-│   └── pages/
+│   ├── operations/
+│   │   ├── metrics/
+│   │   ├── canvases/
+│   │   └── pages/
+│   ├── quality-indicators/
+│   │   ├── metrics/
+│   │   ├── canvases/
+│   │   └── pages/
+│   └── performance-assessment/
+│       ├── metrics/
+│       ├── canvases/
+│       └── pages/
 ├── 07-use-cases/
 ├── 08-knowledge/
 ├── 09-agent-assets/
@@ -183,7 +192,7 @@ winning-dps-reef/
 | 03-sources/ | 业务源系统身份、版本、源模型、字段语义、已知差异 | 数据开发主维护，模型及产品协作核实 |
 | 04-models/ | HDW（医院数据中心）、ODR（临床数据仓库，含 DWS、ADS 层及 DIM 表）的模型、粒度、表字段与关联 | 模型设计 |
 | 05-etl/ | 源目标映射、SQL、可版本化作业及调度配置 | 数据开发 |
-| 06-bi/ | 指标技术口径、画布及页面配置 | 数据开发 |
+| 06-bi/ | 运营决策、质量指标、公立医院绩效考核三个业务板块的指标技术口径、画布及页面配置 | 数据开发 |
 | 07-use-cases/ | 可跨医院复用的数据应用场景、适用条件及价值证据 | 各相关角色 |
 | 08-knowledge/ | 跨领域可复用知识及经验证的实施案例 | 各角色 |
 | 09-agent-assets/ | Agent 定义、可复用 Skill、MCP 接入资产及引用 | 各角色 |
@@ -191,6 +200,10 @@ winning-dps-reef/
 | 00-docs/、AGENTS.md | 工程设计、导航及公共协作规范 | 共同维护 |
 
 一级目录统一采用两位数字编号加英文领域名称，编号仅用于导航，不代表强制流程；二级及以下目录不强制编号。目录为目标规划，按实际资产创建，不先建空目录。除政策转换文档等明确约定外，不强制统一文件格式。模型体系见下文；具体表、字段和加工依赖以实际工程为准。DF、BI 产品源代码继续在自身研发仓库维护。
+
+## BI 业务板块
+
+用户明确 BI 包括运营决策、质量指标、公立医院绩效考核三个业务板块；指标技术口径、画布、页面是各板块共用的工程资产类型，不是业务板块。当前目录树采用业务领域优先的候选组织方式，英文命名分别为 operations、quality-indicators、performance-assessment；具体命名和内部目录粒度待确认。各板块复用 HDW/ODR 模型及 ETL，跨板块共用资产保留唯一维护位置并引用，不预设独立运行系统或独立发布周期。医院评审等政策专题可按实际业务归属组织，不另设第四个 BI 板块。详见[BI 三个业务板块及资产组织](../discussions/2026-11-28-bi-business-domains.md)。
 
 ## 数据模型体系
 
