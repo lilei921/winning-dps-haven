@@ -61,7 +61,7 @@ Use Case 面向可复用的业务解决方案，Implementation Case 面向一次
 | 07-solutions/ | 突出商业交付；可能过早固化为完整产品解决方案 |
 | 08-knowledge/use-cases/ | 目录增量最小；若场景成为独立产品资产，层级与检索入口可能不足 |
 
-本轮用户明确目录顺序：07-use-cases/、08-knowledge/、09-skills/。当前候选方案据此调整；上述命名备选及放在 knowledge 下的方案作为讨论历史保留。不提前创建空目录或规定所有场景必须拥有独立应用代码。
+此前用户明确目录顺序：07-use-cases/、08-knowledge/、09-skills/。后续已同意将 09-skills/ 扩展为 09-agent-assets/，Skill 归入其 skills/ 子目录。当前候选方案据此调整；上述命名备选及放在 knowledge 下的方案作为讨论历史保留。不提前创建空目录或规定所有场景必须拥有独立应用代码。
 
 ```text
 07-use-cases/

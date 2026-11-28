@@ -42,7 +42,10 @@ winning-dps-reef/
 │   └── pages/
 ├── 07-use-cases/
 ├── 08-knowledge/
-├── 09-skills/
+├── 09-agent-assets/
+│   ├── agents/
+│   ├── skills/
+│   └── mcp/
 └── 10-config/
     └── environments/
 ```
@@ -57,7 +60,7 @@ winning-dps-reef/
 | 06-bi/ | 指标技术口径、画布及页面配置 | 数据开发 |
 | 07-use-cases/ | 可跨医院复用的数据应用场景、适用条件及价值证据 | 各相关角色 |
 | 08-knowledge/ | 跨领域可复用知识及经验证的实施案例 | 各角色 |
-| 09-skills/ | 共享的场景化方法 | 各角色 |
+| 09-agent-assets/ | Agent 定义、可复用 Skill、MCP 接入资产及引用 | 各角色 |
 | 10-config/ | 环境标识、逻辑资源关系及非敏感连接引用 | 实施及相关人员，具体维护职责待讨论 |
 | 00-docs/、AGENTS.md | 工程设计、导航及公共协作规范 | 共同维护 |
 
@@ -112,4 +115,4 @@ HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数
 
 ## 待讨论：Agent 资产目录
 
-用户提出 09-skills/ 无法覆盖 Agent、Skill、MCP 等资产，拟扩展为统一 Agent Assets 目录，候选命名 09-agent-assets/，下设 agents/、skills/、mcp/（按需）。与 10-config/、DF/BI 产品源代码及原生 Runtime 配置明确边界，不建设统一 Agent Framework。具体命名及组织形式见[Agent 资产目录与职责边界](../discussions/2026-11-28-agent-assets.md)；待确认后统一调整目录引用。
+当前目录规划采用 09-agent-assets/ 统一组织 Agent、Skill、MCP 等资产，下设 agents/、skills/、mcp/（按需）。与 10-config/、DF/BI 产品源代码及原生 Runtime 配置明确边界，不建设统一 Agent Framework。组织形式及尚待讨论的具体资产见[Agent 资产目录与职责边界](../discussions/2026-11-28-agent-assets.md)。

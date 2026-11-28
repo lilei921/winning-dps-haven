@@ -1,6 +1,6 @@
 # Agent 资产目录与职责边界
 
-> 2026-11-28 · Exploration / Brainstorming。用户提出 09-skills/ 范围不足，应覆盖 Skill、MCP、Agent 等资产。本轮建议提升为 Agent Assets，具体一级目录名称待确认，不代表正式规范。
+> 2026-11-28 · Exploration / Brainstorming。用户提出 09-skills/ 范围不足，应覆盖 Skill、MCP、Agent 等资产。本轮已同意将一级目录调整为 09-agent-assets/，纳入当前候选方案，不代表整体设计正式定稿。
 
 ## 1. 背景
 
@@ -17,7 +17,7 @@ Reef 是人和 Agent 共同使用的工程工作空间。原 09-skills/ 仅体�
 | 09-harness/ | 偏运行基础设施，Reef 暂不建设统一 Harness |
 | 09-skills/ | 仅覆盖专业方法，范围不足 |
 
-当前推荐 09-agent-assets/，待用户确认具体名称后再统一目录及历史文档中的当前引用。本轮不创建空资产目录。
+用户已确认采用 09-agent-assets/，同步调整当前目录规划及其他讨论文档的现行引用；保留命名备选及原始背景供追溯。本轮不创建空资产目录。
 
 ## 3. 目录示意
 
@@ -75,8 +75,8 @@ flowchart TD
 
 | 内容 | 维护位置 |
 | --- | --- |
-| Agent 定义、Skill | 候选 09-agent-assets/ |
-| 可共享 MCP 接入资产及引用 | 候选 09-agent-assets/mcp/ |
+| Agent 定义、Skill | 09-agent-assets/ |
+| 可共享 MCP 接入资产及引用 | 09-agent-assets/mcp/ |
 | 产品 MCP Server / API 源码 | DF、BI 等产品研发仓库 |
 | 环境标识及资源关系 | 10-config/environments/ |
 | 实际 MCP 客户端配置、启动、认证、连接参数 | 原生客户端 / Runtime / 受控配置 |
@@ -97,4 +97,4 @@ flowchart TD
 
 ## 7. 未决事项
 
-最终目录命名；具体 Agent 角色及资产格式；客户端原生发现和加载方式；MCP 接入模板及源代码归属；Agent/Skill 测试与版本复用；各角色的维护责任。实际工具能力尚待核实，不新增 Registry、统一安装器、编排平台或专用运行框架。当前仓库仅沉淀候选方案，不提交真实医院敏感数据或凭据。
+具体 Agent 角色及资产格式；客户端原生发现和加载方式；MCP 接入模板及源代码归属；Agent/Skill 测试与版本复用；各角色的维护责任。实际工具能力尚待核实，不新增 Registry、统一安装器、编排平台或专用运行框架。当前仓库仅沉淀候选方案，不提交真实医院敏感数据或凭据。
