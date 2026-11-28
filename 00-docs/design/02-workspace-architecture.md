@@ -42,7 +42,10 @@ winning-dps-reef/
 │   └── pages/
 ├── 07-use-cases/
 ├── 08-knowledge/
-├── 09-skills/
+├── 09-agent-assets/
+│   ├── agents/
+│   ├── skills/
+│   └── mcp/
 └── 10-config/
     └── environments/
 ```
@@ -57,7 +60,7 @@ winning-dps-reef/
 | 06-bi/ | 指标技术口径、画布及页面配置 | 数据开发 |
 | 07-use-cases/ | 可跨医院复用的数据应用场景、适用条件及价值证据 | 各相关角色 |
 | 08-knowledge/ | 跨领域可复用知识及经验证的实施案例 | 各角色 |
-| 09-skills/ | 共享的场景化方法 | 各角色 |
+| 09-agent-assets/ | Agent 定义、可复用 Skill、MCP 接入资产及引用 | 各角色 |
 | 10-config/ | 环境标识、逻辑资源关系及非敏感连接引用 | 实施及相关人员，具体维护职责待讨论 |
 | 00-docs/、AGENTS.md | 工程设计、导航及公共协作规范 | 共同维护 |
 
@@ -109,3 +112,7 @@ HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数
 ## 待讨论：环境配置
 
 同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/environments/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。目录纳入当前规划；实际配置格式、维护职责和原生连接机制仍待讨论，不创建真实现场配置或环境管理平台。详见[环境配置与连接](../discussions/2026-11-28-environment-profiles-and-connections.md)。
+
+## 待讨论：Agent 资产目录
+
+当前目录规划采用 09-agent-assets/ 统一组织 Agent、Skill、MCP 等资产，下设 agents/、skills/、mcp/（按需）。与 10-config/、DF/BI 产品源代码及原生 Runtime 配置明确边界，不建设统一 Agent Framework。组织形式及尚待讨论的具体资产见[Agent 资产目录与职责边界](../discussions/2026-11-28-agent-assets.md)。

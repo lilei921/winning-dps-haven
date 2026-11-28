@@ -115,7 +115,7 @@ flowchart TD
 - 指标业务用例、预期规则可关联 02-indicators/；
 - 可复用模型、ETL、BI 测试 SQL 或配置就近放在 04-models/、05-etl/、06-bi/；
 - 08-knowledge/ 按需沉淀实施案例及跨环节故障诊断经验，例如 troubleshooting/（候选名称），记录症状、适用条件、定位方法、修复及复验；
-- 09-skills/ 按需形成实施验证和指标诊断方法，例如 implementation-validation、indicator-diagnosis（候选名称），按实际需求决定合并或拆分；
+- 09-agent-assets/skills/ 按需形成实施验证和指标诊断方法，例如 implementation-validation、indicator-diagnosis（候选名称），按实际需求决定合并或拆分；
 - TFS 保存实际实施/问题状态与验收证据引用，DF/BI 保存实际运行结果；Git 保存可复用规则、合成测试用例及脱敏证据，不保存患者明细、医院敏感信息或凭据。
 
 验证结果建议表达为通过、失败、未验证/阻塞等可理解状态（命名非固定协议）；说明验证范围、预期与实际、证据、限制。关键未解决差异不得宣称已验证通过。风险接受需由相应业务责任人确认，实施不能自行豁免业务规则。

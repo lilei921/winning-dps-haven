@@ -44,3 +44,7 @@ TFS 为需求、任务、责任人和验收状态的管理入口；Git 为知识
 ## 待讨论：实施验证角色
 
 候选新增实施验证人员（Implementation Engineer / Implementation & Validation Engineer），聚焦现场选型及适配、端到端独立验证、异常定位与实施回流。产品仍拥有业务口径，模型和数据开发仍负责各自资产，工具研发负责产品缺陷；实施角色不替代专业责任人。具体角色划分、验收依据、排查及工具能力见[实施验证与端到端问题定位](../discussions/2026-11-28-implementation-validation-and-diagnosis.md)，尚未定稿。
+
+## 待讨论：Agent 资产共享
+
+各专业角色可自主建设和共享 Agent 定义、Skill、工具使用资产及必要的测试用例，复用统一业务上下文；不强制每个角色创建固定 Agent 或统一运行框架。目录候选及职责边界见[Agent 资产目录与职责边界](../discussions/2026-11-28-agent-assets.md)。

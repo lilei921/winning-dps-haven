@@ -120,7 +120,10 @@ winning-dps-reef/
 ├── 07-use-cases/
 ├── 08-knowledge/
 │   └── implementations/       # 按需
-├── 09-skills/
+├── 09-agent-assets/
+│   ├── agents/
+│   ├── skills/
+│   └── mcp/
 └── 10-config/
     └── environments/
 ```
@@ -152,7 +155,7 @@ HDW 是医院数据中心，ODR 是临床数据仓库，ODR 包含 DWS、ADS 层
 | playbooks | 场景实践指南 | 与 Skill 可能重叠 |
 | experience | 实践经验 | 适合案例，范围窄 |
 
-本轮后续讨论明确新增 07-use-cases/，knowledge 和 skills 顺延至 08、09。当前建议保留 knowledge，并按需设 implementations/、business/、technical/，尚未最终确认。00-docs 回答工程如何组织；08-knowledge 回答已知事实及经验；09-skills 回答如何完成工作。专业资产知识就近维护，不复制到通用目录。确有支持资产时再讨论 support。
+本轮后续讨论明确新增 07-use-cases/，knowledge 顺延至 08，09 原规划为 skills，后续扩展为 09-agent-assets/，统一组织 Agent、Skill、MCP。当前建议保留 knowledge，并按需设 implementations/、business/、technical/，尚未最终确认。00-docs 回答工程如何组织；08-knowledge 回答已知事实及经验；09-agent-assets/skills 回答如何完成工作，agents/ 和 mcp/ 分别组织专业角色定义与工具接入资产。专业资产知识就近维护，不复制到通用目录。确有支持资产时再讨论 support。
 
 ## 4. 业务源系统知识库及案例
 
