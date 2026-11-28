@@ -8,10 +8,10 @@ AI-Native Data Engineering Workspace
 
 ## 设计文档
 
-- [01 设计原则](docs/design/01-design-principles.md)
-- [02 工作空间架构](docs/design/02-workspace-architecture.md)
-- [03 角色与协作](docs/design/03-roles-and-collaboration.md)
-- [04 平台能力](docs/design/04-platform-capabilities.md)
-- [05 业务源系统知识库](docs/design/05-source-system-knowledge.md)
+- [01 设计原则](00-docs/design/01-design-principles.md)
+- [02 工作空间架构](00-docs/design/02-workspace-architecture.md)
+- [03 角色与协作](00-docs/design/03-roles-and-collaboration.md)
+- [04 平台能力](00-docs/design/04-platform-capabilities.md)
+- [05 业务源系统知识库](00-docs/design/05-source-system-knowledge.md)
 
 当前为初始方案；资产目录和工具能力按实际业务逐步落地。
