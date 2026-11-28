@@ -42,7 +42,9 @@ winning-dps-reef/
 │   └── pages/
 ├── 07-use-cases/
 ├── 08-knowledge/
-└── 09-skills/
+├── 09-skills/
+└── 10-config/
+    └── environments/
 ```
 
 | 目录 | 内容 | 维护角色 |
@@ -56,6 +58,7 @@ winning-dps-reef/
 | 07-use-cases/ | 可跨医院复用的数据应用场景、适用条件及价值证据 | 各相关角色 |
 | 08-knowledge/ | 跨领域可复用知识及经验证的实施案例 | 各角色 |
 | 09-skills/ | 共享的场景化方法 | 各角色 |
+| 10-config/ | 环境标识、逻辑资源关系及非敏感连接引用 | 实施及相关人员，具体维护职责待讨论 |
 | 00-docs/、AGENTS.md | 工程设计、导航及公共协作规范 | 共同维护 |
 
 一级目录统一采用两位数字编号加英文领域名称，编号仅用于导航，不代表强制流程；二级及以下目录不强制编号。目录为目标规划，按实际资产创建，不先建空目录。除政策转换文档等明确约定外，不强制统一文件格式。模型体系见下文；具体表、字段和加工依赖以实际工程为准。DF、BI 产品源代码继续在自身研发仓库维护。
@@ -105,4 +108,4 @@ HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数
 
 ## 待讨论：环境配置
 
-同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。候选新增 10-config/environments/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。当前仅为目录候选，不创建真实现场配置或环境管理平台。详见[环境配置与连接](../discussions/2026-11-28-environment-profiles-and-connections.md)。
+同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/environments/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。目录纳入当前规划；实际配置格式、维护职责和原生连接机制仍待讨论，不创建真实现场配置或环境管理平台。详见[环境配置与连接](../discussions/2026-11-28-environment-profiles-and-connections.md)。

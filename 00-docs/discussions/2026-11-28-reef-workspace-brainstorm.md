@@ -120,7 +120,9 @@ winning-dps-reef/
 ├── 07-use-cases/
 ├── 08-knowledge/
 │   └── implementations/       # 按需
-└── 09-skills/
+├── 09-skills/
+└── 10-config/
+    └── environments/
 ```
 
 HDW 是医院数据中心，ODR 是临床数据仓库，ODR 包含 DWS、ADS 层及 DIM 维度表，是用户明确的模型事实。初始平铺方案已修正。DIM 不是独立加工层，实际加工依赖待核实。
@@ -304,6 +306,10 @@ Shared Context、Domain First、Specialist Focus、Knowledge as Code、One Rule 
 | 安全 | 仓库可见性、资料授权、脱敏边界 |
 
 未决问题不是强制任务清单。随讨论持续更新。
+
+## 后续补充：环境上下文
+
+本轮同意将 10-config/environments/ 纳入当前目录规划，用于明确 DEV、UAT、医院现场的逻辑资源及连接引用。实际连接、凭据和权限沿用原生机制；环境配置格式、维护责任、MCP 动态连接能力仍待核实。详见[环境配置与连接](2026-11-28-environment-profiles-and-connections.md)。
 
 ## 9. 图示保存说明
 
