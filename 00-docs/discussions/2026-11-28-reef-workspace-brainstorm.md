@@ -117,9 +117,10 @@ winning-dps-reef/
 │   ├── metrics/
 │   ├── canvases/
 │   └── pages/
-├── 07-knowledge/
+├── 07-use-cases/
+├── 08-knowledge/
 │   └── implementations/       # 按需
-└── 08-skills/
+└── 09-skills/
 ```
 
 HDW 是医院数据中心，ODR 是临床数据仓库，ODR 包含 DWS、ADS 层及 DIM 维度表，是用户明确的模型事实。初始平铺方案已修正。DIM 不是独立加工层，实际加工依赖待核实。
@@ -139,7 +140,7 @@ HDW 是医院数据中心，ODR 是临床数据仓库，ODR 包含 DWS、ADS 层
 
 原始 PDF、Word、Excel 存底，Markdown 为 Agent 主要读取入口。保留条款、章节、表格、公式、脚注和限定条件，关联原件及版本。转换与解读独立，冲突以原文为准，不能确认的内容标记。转换工具由产品自主选择；解读具体组织方式仍可讨论。
 
-### 07-knowledge 还是 07-support
+### knowledge 还是 support
 
 | 候选 | 语义 | 取舍 |
 | --- | --- | --- |
@@ -149,7 +150,7 @@ HDW 是医院数据中心，ODR 是临床数据仓库，ODR 包含 DWS、ADS 层
 | playbooks | 场景实践指南 | 与 Skill 可能重叠 |
 | experience | 实践经验 | 适合案例，范围窄 |
 
-当前建议保留 knowledge，并按需设 implementations/、business/、technical/，尚未最终确认。00-docs 回答工程如何组织；07-knowledge 回答已知事实及经验；08-skills 回答如何完成工作。专业资产知识就近维护，不复制到通用目录。确有支持资产时再讨论 support。
+本轮后续讨论明确新增 07-use-cases/，knowledge 和 skills 顺延至 08、09。当前建议保留 knowledge，并按需设 implementations/、business/、technical/，尚未最终确认。00-docs 回答工程如何组织；08-knowledge 回答已知事实及经验；09-skills 回答如何完成工作。专业资产知识就近维护，不复制到通用目录。确有支持资产时再讨论 support。
 
 ## 4. 业务源系统知识库及案例
 
@@ -280,7 +281,7 @@ flowchart LR
 
 数值仅为假设图示，不是评分规则或实际数据。确认政策、模型及依赖兼容后才可优先复用现场 A；也可组合 A 的 ETL、最新标准 BI 口径、B 的画布，记录固定版本并验证兼容性。暂不建设评分引擎。
 
-实施案例候选最小内容：业务范围、政策引用、源系统及模型条件、实施基线、实际交付 Commit、适配差异、验证依据和可复用资产引用。按需存于 07-knowledge/implementations/，TFS 关联实际交付。
+实施案例候选最小内容：业务范围、政策引用、源系统及模型条件、实施基线、实际交付 Commit、适配差异、验证依据和可复用资产引用。按需存于 08-knowledge/implementations/，TFS 关联实际交付。
 
 ## 7. 原则与候选实施方向
 
