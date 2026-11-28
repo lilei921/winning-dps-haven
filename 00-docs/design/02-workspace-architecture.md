@@ -102,3 +102,7 @@ Reef 保存设计、已知知识和期望状态；运行系统提供实际状态
 ## 待讨论：数据应用场景
 
 HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数据应用、规则、数据服务及其他消费方式。拟将可跨医院复用的应用场景作为独立资产，引用已有模型、ETL、BI 等实现，记录业务目标、适用条件、交付与验证、实际价值和限制。当前目录规划为 07-use-cases/，按实际资产创建；场景粒度和分类仍待讨论。详见[数据应用场景与商业价值复用](../discussions/2026-11-28-data-use-cases-and-business-value.md)。
+
+## 待讨论：环境配置
+
+同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。候选新增 10-config/environments/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。当前仅为目录候选，不创建真实现场配置或环境管理平台。详见[环境配置与连接](../discussions/2026-11-28-environment-profiles-and-connections.md)。
