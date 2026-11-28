@@ -109,3 +109,7 @@ HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数
 ## 待讨论：环境配置
 
 同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/environments/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。目录纳入当前规划；实际配置格式、维护职责和原生连接机制仍待讨论，不创建真实现场配置或环境管理平台。详见[环境配置与连接](../discussions/2026-11-28-environment-profiles-and-connections.md)。
+
+## 待讨论：Agent 资产目录
+
+用户提出 09-skills/ 无法覆盖 Agent、Skill、MCP 等资产，拟扩展为统一 Agent Assets 目录，候选命名 09-agent-assets/，下设 agents/、skills/、mcp/（按需）。与 10-config/、DF/BI 产品源代码及原生 Runtime 配置明确边界，不建设统一 Agent Framework。具体命名及组织形式见[Agent 资产目录与职责边界](../discussions/2026-11-28-agent-assets.md)；待确认后统一调整目录引用。

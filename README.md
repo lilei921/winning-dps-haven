@@ -25,6 +25,8 @@ AI-Native Data Engineering Workspace
 
 - [2026-11-28 环境配置与 MCP / 数据库连接](00-docs/discussions/2026-11-28-environment-profiles-and-connections.md)
 
+- [2026-11-28 Agent 资产目录与职责边界](00-docs/discussions/2026-11-28-agent-assets.md)
+
 ## 当前阶段
 
 **讨论、思考、头脑风暴（Exploration / Brainstorming），尚未定稿。**
