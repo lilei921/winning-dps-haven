@@ -1,0 +1,24 @@
+# 01 Reef 设计原则
+
+## 定位与目标
+
+Reef 是 AI-Native Data Engineering Workspace，而非新的 BI、ETL、任务管理或运行平台。它将政策、指标、业务源系统知识、数据仓库模型、SQL、BI 实现及可复用方法沉淀为共享、可版本化的资产，使人和 Agent 基于同一套已确认的上下文协作。
+
+数据产品有两个基础输入：政策与指标定义统计目标，业务源系统定义可获得的数据及其语义。两者共同约束模型与工程实现，不能用源系统现状擅自改变政策口径。
+
+## 原则
+
+- Shared Context：共享持久化业务及工程上下文，不要求共享物理工作目录、进程或 LLM 会话。独立 Workspace 和分支通过 Git 同步。
+- Domain First：从真实业务语义和数据事实出发，而非以工具或页面为中心。
+- Specialist Focus：产品、模型、数据开发、工具研发各自负责专业决策；Agent 是专业角色能力的延伸。
+- Policy Fidelity：政策原文存底，Markdown 作为 Agent 主要读取入口；忠实转换与专业解读分开，冲突时以原文为准。
+- Knowledge as Code：政策解读、指标定义、模型、映射、SQL 和可版本化配置本身就是知识；不额外强制撰写总结。
+- One Rule One Owner：每项事实和规则有唯一权威维护位置，下游引用而不重复定义。
+- Traceability：业务指标可追溯至政策依据、源系统及适用版本、标准模型和技术实现。
+- Tool-Agnostic：不限定 Claude Code、Codex、Multica 或其他 Agent 工具；统一交付物而非工作方式。Agent 按任务读取上下文，不全量加载。
+- Programmable Platform / Native First：DF、BI 通过原生 API、MCP 等提供确定性能力，优先复用已有实现；Skill 沉淀专业方法。
+- KISS / YAGNI：只建设实际需要的能力。不预建 Reef CLI、Server、Portal、Registry、知识图谱或复杂编排系统。
+
+## 安全与边界
+
+业务资产正式迁入前，仓库须具备适当访问控制并确认资料授权。当前设计不包含真实医院模型、厂商内部资料或患者数据。禁止提交患者明细、真实病历、账号密码、连接密钥等敏感数据；测试使用合成或获准的脱敏数据。业务系统知识的维护应尊重厂商授权和院方数据管理要求。
