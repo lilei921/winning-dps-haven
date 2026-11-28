@@ -1,6 +1,132 @@
 # 02 工作空间架构
 
-## 总体链路
+## 整体逻辑架构
+
+> Exploration / Brainstorming：基于当前讨论基线整合的逻辑架构，不是最终设计、物理部署拓扑或强制流程。
+
+```mermaid
+flowchart TD
+  subgraph COL["01 角色协作层"]
+    direction TB
+    R["产品 · 模型设计 · 数据开发 · 实施 · 工具研发"]
+    HA["Human / Agent 协作"]
+    TFS["TFS：需求、任务、问题、验收"]
+    R --- HA
+    HA --- TFS
+  end
+
+  subgraph REEF["02 共享工程资产层 · winning-dps-reef"]
+    direction TB
+    DOC["00-docs / AGENTS.md：设计与协作规范"]
+    subgraph IN["业务需求与知识输入"]
+      direction LR
+      P["01-policies：原文、转换、解读"]
+      I["02-indicators：指标业务定义"]
+      S["03-sources：源系统知识"]
+      P --> I
+    end
+    subgraph ENG["数据工程资产"]
+      direction TB
+      M["04-models：HDW / ODR（DWS、ADS、DIM）"]
+      E["05-etl：映射、SQL、作业、调度配置"]
+      M --> E
+    end
+    subgraph OUT["数据消费与应用资产"]
+      direction LR
+      B["06-bi：指标技术口径、画布、页面"]
+      U["07-use-cases：数据应用场景"]
+    end
+    K["08-knowledge：跨领域知识、实施案例、诊断经验"]
+    G["Git：Commit / Branch / PR / Tag / Release"]
+    I --> M
+    S --> M
+    S --> E
+    I --> B
+    E --> B
+    M --> U
+    E --> U
+    B -.按需引用.-> U
+    DOC -.- IN
+    K -.- ENG
+    OUT --- G
+  end
+
+  subgraph CAP["03 Agent 能力与环境上下文"]
+    direction TB
+    A["09-agent-assets：Agent / Skill / MCP 接入资产"]
+    C["10-config：Environment Profile / 资源引用"]
+    RT["Human / Agent Runtime：按需加载资产及环境"]
+    A --> RT
+    C --> RT
+  end
+
+  subgraph RUN["04 实际运行与工具平台 · 选定 DEV / UAT / 医院现场"]
+    direction TB
+    TOOL["Native API / MCP / Database Tools：受控访问"]
+    DF["DF：集成、加工、调度、日志"]
+    BI["BI：指标、测试、画布、发布"]
+    SRC["实际业务源系统"]
+    HDW["实际 HDW 数据库"]
+    ODR["实际 ODR 数据库"]
+    APP["其他数据应用 / 数据服务"]
+    TOOL --> DF
+    TOOL --> BI
+    TOOL --> SRC
+    TOOL --> HDW
+    TOOL --> ODR
+    DF --> SRC
+    DF --> HDW
+    DF --> ODR
+    BI --> HDW
+    BI --> ODR
+    APP --> HDW
+    APP --> ODR
+  end
+
+  subgraph VAL["05 交付与价值实现"]
+    direction TB
+    PROD["BI 数据产品 / 业务数据应用"]
+    CHECK["现场实施验证、问题诊断、复验"]
+    VALUE["实际使用、业务价值及商业价值核实"]
+    PROD --> CHECK
+    PROD --> VALUE
+    FB["可复用资产、适用条件、验证及诊断经验回流"]
+    CHECK --> FB
+    VALUE --> FB
+  end
+
+  HA <-->|读取、修改及协作| REEF
+  TFS -.任务与版本引用.-> G
+  REEF <-->|按需读取知识和交付资产| RT
+  HA <--> RT
+  RT <-->|确定性调用与实际结果| TOOL
+  BI --> PROD
+  APP --> PROD
+  G -.发布基线与选型.-> CHECK
+  FB -->|Review 后回流对应目录| REEF
+  CHECK -.问题、责任及验收证据.-> TFS
+```
+
+五个部分是逻辑职责分组，不要求每次任务逐层执行。09-agent-assets 和 10-config 仍属于同一个 Reef Git 仓库，此处单独绘制以突出 Agent 能力和环境上下文。00-docs、08-knowledge 及 Git 版本管理服务于全部共享资产，不只作用于图中相邻节点。箭头表示依赖、调用、信息及回流关系，不限定数据库之间的数据加工顺序。DF、BI 原生 API/MCP 能力仍需实际核实；其他应用由其实际运行系统承载。
+
+| 部分 | 核心职责 |
+| --- | --- |
+| 角色协作 | 各专业角色与 Agent 协作，TFS 管理任务、问题与验收 |
+| 共享工程资产 | Git 管理政策、指标、源系统知识、模型、ETL、BI、应用场景和实践知识 |
+| Agent 与环境 | Agent 负责专业语义判断、Skill 提供可复用方法、MCP 接入能力，Environment Profile 明确目标资源；沿用原生 Runtime |
+| 运行与工具 | DF、BI、数据库及其他系统提供实际数据、运行配置、执行结果与权限 |
+| 交付与价值 | 标准版本选型、现场最小适配、独立验证、诊断、复验、实际业务使用和资产回流 |
+
+### 两条需求主线与两个闭环
+
+- Policy-Driven：政策和指标驱动，交付合规统计、质量指标及 BI 数据产品。
+- Scenario-Driven：医院业务问题驱动，复用 HDW/ODR 等数据资产形成实际应用，可使用 BI，也可通过其他获准系统实现。
+- 正向建设与反向诊断：从业务定义到实现，从实际结果反向核对 BI、数据加工、模型、源数据和政策依据；独立验证证据优先，定位后由专业责任人修复。
+- 发布与复用回流：Git Tag 固定标准发布点，按目标环境及实际兼容条件选择已有资产，最小适配、验证、交付、回流；后续现场复用经过验证的资产，不默认采用最新版本。
+
+Reef 不承载数据库实际数据、DF/BI 运行时或 TFS 任务状态；不强制统一 Agent Framework、独立环境管理、Registry 或全量血缘平台。实际连接、权限与凭据由现有运行机制管理，未核实的能力不视为已实现。
+
+## 业务资产依赖链路
 
 ```mermaid
 flowchart TD
