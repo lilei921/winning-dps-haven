@@ -13,5 +13,6 @@ AI-Native Data Engineering Workspace
 - [03 角色与协作](00-docs/design/03-roles-and-collaboration.md)
 - [04 平台能力](00-docs/design/04-platform-capabilities.md)
 - [05 业务源系统知识库](00-docs/design/05-source-system-knowledge.md)
+- [06 版本发布、现场回流与实施复用](00-docs/design/06-release-and-implementation-reuse.md)
 
 当前为初始方案；资产目录和工具能力按实际业务逐步落地。
