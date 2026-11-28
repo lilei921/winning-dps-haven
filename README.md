@@ -19,6 +19,12 @@ AI-Native Data Engineering Workspace
 
 - [2026-11-28 Reef 工作空间与资产生命周期头脑风暴](00-docs/discussions/2026-11-28-reef-workspace-brainstorm.md)
 
+- [2026-11-28 实施验证与端到端问题定位](00-docs/discussions/2026-11-28-implementation-validation-and-diagnosis.md)
+
+- [2026-11-28 数据应用场景与商业价值复用](00-docs/discussions/2026-11-28-data-use-cases-and-business-value.md)
+
+- [2026-11-28 环境配置与 MCP / 数据库连接](00-docs/discussions/2026-11-28-environment-profiles-and-connections.md)
+
 ## 当前阶段
 
 **讨论、思考、头脑风暴（Exploration / Brainstorming），尚未定稿。**
