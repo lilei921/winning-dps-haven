@@ -114,9 +114,18 @@ winning-dps-reef/
 │       └── dim/
 ├── 05-etl/
 ├── 06-bi/
-│   ├── metrics/
-│   ├── canvases/
-│   └── pages/
+│   ├── operations/
+│   │   ├── metrics/
+│   │   ├── canvases/
+│   │   └── pages/
+│   ├── quality-indicators/
+│   │   ├── metrics/
+│   │   ├── canvases/
+│   │   └── pages/
+│   └── performance-assessment/
+│       ├── metrics/
+│       ├── canvases/
+│       └── pages/
 ├── 07-use-cases/
 ├── 08-knowledge/
 │   └── implementations/       # 按需
@@ -309,6 +318,10 @@ Shared Context、Domain First、Specialist Focus、Knowledge as Code、One Rule 
 | 安全 | 仓库可见性、资料授权、脱敏边界 |
 
 未决问题不是强制任务清单。随讨论持续更新。
+
+## 后续补充：BI 三个业务板块
+
+用户明确 BI 包括运营决策、质量指标、公立医院绩效考核。当前候选采用业务领域优先组织，详见[BI 三个业务板块及资产组织](2026-11-28-bi-business-domains.md)；英文目录命名和内部组织仍待确认。
 
 ## 后续补充：环境上下文
 

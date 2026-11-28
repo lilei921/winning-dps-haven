@@ -27,6 +27,8 @@ AI-Native Data Engineering Workspace
 
 - [2026-11-28 Agent 资产目录与职责边界](00-docs/discussions/2026-11-28-agent-assets.md)
 
+- [2026-11-28 BI 三个业务板块及资产组织](00-docs/discussions/2026-11-28-bi-business-domains.md)
+
 ## 当前阶段
 
 **讨论、思考、头脑风暴（Exploration / Brainstorming），尚未定稿。**
