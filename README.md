@@ -15,4 +15,12 @@ AI-Native Data Engineering Workspace
 - [05 业务源系统知识库](00-docs/design/05-source-system-knowledge.md)
 - [06 版本发布、现场回流与实施复用](00-docs/design/06-release-and-implementation-reuse.md)
 
-当前为初始方案；资产目录和工具能力按实际业务逐步落地。
+## 讨论记录
+
+- [2026-11-28 Reef 工作空间与资产生命周期头脑风暴](00-docs/discussions/2026-11-28-reef-workspace-brainstorm.md)
+
+## 当前阶段
+
+**讨论、思考、头脑风暴（Exploration / Brainstorming），尚未定稿。**
+
+design/ 是当前候选方案，discussions/ 保存问题背景、观点、备选方案、案例和图示；合并到 main 仅表示保存当前讨论基线，不代表正式评审通过或实施授权。区分明确的现状与需求、候选设计建议、假设性示例及未决问题。后续按讨论更新，不提前冻结目录、格式和流程。
