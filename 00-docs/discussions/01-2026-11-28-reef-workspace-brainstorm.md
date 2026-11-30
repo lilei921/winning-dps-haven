@@ -326,11 +326,11 @@ Shared Context、Domain First、Specialist Focus、Knowledge as Code、One Rule 
 
 ## 后续补充：BI 三个业务板块
 
-用户明确 BI 包括运营决策、质量指标、公立医院绩效考核。当前候选采用业务领域优先组织，详见[BI 三个业务板块及资产组织](2026-11-28-bi-business-domains.md)；英文目录命名和内部组织仍待确认。
+用户明确 BI 包括运营决策、质量指标、公立医院绩效考核。当前候选采用业务领域优先组织，详见[BI 三个业务板块及资产组织](06-2026-11-28-bi-business-domains.md)；英文目录命名和内部组织仍待确认。
 
 ## 后续补充：环境上下文
 
-本轮同意将 10-config/environments/ 纳入当前目录规划，用于明确 DEV、UAT、医院现场的逻辑资源及连接引用。实际连接、凭据和权限沿用原生机制；环境配置格式、维护责任、MCP 动态连接能力仍待核实。详见[环境配置与连接](2026-11-28-environment-profiles-and-connections.md)。
+本轮同意将 10-config/environments/ 纳入当前目录规划，用于明确 DEV、UAT、医院现场的逻辑资源及连接引用。实际连接、凭据和权限沿用原生机制；环境配置格式、维护责任、MCP 动态连接能力仍待核实。详见[环境配置与连接](04-2026-11-28-environment-profiles-and-connections.md)。
 
 ## 9. 图示保存说明
 
@@ -338,7 +338,7 @@ Shared Context、Domain First、Specialist Focus、Knowledge as Code、One Rule 
 
 ### 后续补充：参考资料
 
-2026-11-30 讨论：有明确业务归属的参考资料随对应资产维护，通用跨领域参考资料放在 08-knowledge/references/。区分参考原文、转换、知识提炼及确认后的业务定义，不重复保存，不要求所有资料全文转换。详见[参考资料与知识资产归属](2026-11-30-reference-materials-and-knowledge.md)。
+2026-11-30 讨论：有明确业务归属的参考资料随对应资产维护，通用跨领域参考资料放在 08-knowledge/references/。区分参考原文、转换、知识提炼及确认后的业务定义，不重复保存，不要求所有资料全文转换。详见[参考资料与知识资产归属](07-2026-11-30-reference-materials-and-knowledge.md)。
 
 ### 后续补充：基础目录初始化
 

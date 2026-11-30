@@ -17,19 +17,21 @@ AI-Native Data Engineering Workspace
 
 ## 讨论记录
 
-- [2026-11-28 Reef 工作空间与资产生命周期头脑风暴](00-docs/discussions/2026-11-28-reef-workspace-brainstorm.md)
+按讨论形成顺序连续编号，文件名采用 `NN-YYYY-MM-DD-topic.md`；新增讨论使用下一个编号，不按日期重置。
 
-- [2026-11-28 实施验证与端到端问题定位](00-docs/discussions/2026-11-28-implementation-validation-and-diagnosis.md)
+- [01 · 2026-11-28 Reef 工作空间与资产生命周期头脑风暴](00-docs/discussions/01-2026-11-28-reef-workspace-brainstorm.md)
 
-- [2026-11-28 数据应用场景与商业价值复用](00-docs/discussions/2026-11-28-data-use-cases-and-business-value.md)
+- [02 · 2026-11-28 实施验证与端到端问题定位](00-docs/discussions/02-2026-11-28-implementation-validation-and-diagnosis.md)
 
-- [2026-11-28 环境配置与 MCP / 数据库连接](00-docs/discussions/2026-11-28-environment-profiles-and-connections.md)
+- [03 · 2026-11-28 数据应用场景与商业价值复用](00-docs/discussions/03-2026-11-28-data-use-cases-and-business-value.md)
 
-- [2026-11-28 Agent 资产目录与职责边界](00-docs/discussions/2026-11-28-agent-assets.md)
+- [04 · 2026-11-28 环境配置与 MCP / 数据库连接](00-docs/discussions/04-2026-11-28-environment-profiles-and-connections.md)
 
-- [2026-11-28 BI 三个业务板块及资产组织](00-docs/discussions/2026-11-28-bi-business-domains.md)
+- [05 · 2026-11-28 Agent 资产目录与职责边界](00-docs/discussions/05-2026-11-28-agent-assets.md)
 
-- [2026-11-30 参考资料与知识资产归属](00-docs/discussions/2026-11-30-reference-materials-and-knowledge.md)
+- [06 · 2026-11-28 BI 三个业务板块及资产组织](00-docs/discussions/06-2026-11-28-bi-business-domains.md)
+
+- [07 · 2026-11-30 参考资料与知识资产归属](00-docs/discussions/07-2026-11-30-reference-materials-and-knowledge.md)
 
 ## 目录导航
 
