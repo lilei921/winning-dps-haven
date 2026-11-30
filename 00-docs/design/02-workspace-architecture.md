@@ -210,7 +210,7 @@ winning-dps-reef/
 
 ## BI 业务板块
 
-用户明确 BI 包括运营决策、质量指标、公立医院绩效考核三个业务板块；指标技术口径、画布、页面是各板块共用的工程资产类型，不是业务板块。当前目录树采用业务领域优先的候选组织方式，英文命名分别为 operations、quality-indicators、performance-assessment；具体命名和内部目录粒度待确认。各板块复用 HDW/ODR 模型及 ETL，跨板块共用资产保留唯一维护位置并引用，不预设独立运行系统或独立发布周期。医院评审等政策专题可按实际业务归属组织，不另设第四个 BI 板块。详见[BI 三个业务板块及资产组织](../discussions/2026-11-28-bi-business-domains.md)。
+用户明确 BI 包括运营决策、质量指标、公立医院绩效考核三个业务板块；指标技术口径、画布、页面是各板块共用的工程资产类型，不是业务板块。当前目录树采用业务领域优先的候选组织方式，英文命名分别为 operations、quality-indicators、performance-assessment；具体命名和内部目录粒度待确认。各板块复用 HDW/ODR 模型及 ETL，跨板块共用资产保留唯一维护位置并引用，不预设独立运行系统或独立发布周期。医院评审等政策专题可按实际业务归属组织，不另设第四个 BI 板块。详见[BI 三个业务板块及资产组织](../discussions/06-2026-11-28-bi-business-domains.md)。
 
 ## 数据模型体系
 
@@ -253,16 +253,16 @@ Reef 保存设计、已知知识和期望状态；运行系统提供实际状态
 
 ## 待讨论：数据应用场景
 
-HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数据应用、规则、数据服务及其他消费方式。拟将可跨医院复用的应用场景作为独立资产，引用已有模型、ETL、BI 等实现，记录业务目标、适用条件、交付与验证、实际价值和限制。当前目录规划为 07-use-cases/，按实际资产创建；场景粒度和分类仍待讨论。详见[数据应用场景与商业价值复用](../discussions/2026-11-28-data-use-cases-and-business-value.md)。
+HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数据应用、规则、数据服务及其他消费方式。拟将可跨医院复用的应用场景作为独立资产，引用已有模型、ETL、BI 等实现，记录业务目标、适用条件、交付与验证、实际价值和限制。当前目录规划为 07-use-cases/，按实际资产创建；场景粒度和分类仍待讨论。详见[数据应用场景与商业价值复用](../discussions/03-2026-11-28-data-use-cases-and-business-value.md)。
 
 ## 待讨论：环境配置
 
-同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/environments/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。目录纳入当前规划；实际配置格式、维护职责和原生连接机制仍待讨论，不创建真实现场配置或环境管理平台。详见[环境配置与连接](../discussions/2026-11-28-environment-profiles-and-connections.md)。
+同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/environments/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。目录纳入当前规划；实际配置格式、维护职责和原生连接机制仍待讨论，不创建真实现场配置或环境管理平台。详见[环境配置与连接](../discussions/04-2026-11-28-environment-profiles-and-connections.md)。
 
 ## 待讨论：Agent 资产目录
 
-当前目录规划采用 09-agent-assets/ 统一组织 Agent、Skill、MCP 等资产，下设 agents/、skills/、mcp/（按需）。与 10-config/、DF/BI 产品源代码及原生 Runtime 配置明确边界，不建设统一 Agent Framework。组织形式及尚待讨论的具体资产见[Agent 资产目录与职责边界](../discussions/2026-11-28-agent-assets.md)。
+当前目录规划采用 09-agent-assets/ 统一组织 Agent、Skill、MCP 等资产，下设 agents/、skills/、mcp/（按需）。与 10-config/、DF/BI 产品源代码及原生 Runtime 配置明确边界，不建设统一 Agent Framework。组织形式及尚待讨论的具体资产见[Agent 资产目录与职责边界](../discussions/05-2026-11-28-agent-assets.md)。
 
 ## 待讨论：参考资料归属
 
-按资料所支撑的业务对象或工程资产就近组织，而非按文件格式集中。政策原文及官方配套依据归入 01-policies/ 对应专题；厂商资料归入 03-sources/ 对应系统、产品及版本；其他领域参考资料随所属资产维护。跨领域通用资料放在 08-knowledge/references/，与已核实知识、实施案例及诊断经验区分。通过来源、版本、适用范围及引用建立追溯，不重复存储。按授权保存原件，必要时转换 Markdown 或提炼独立知识；不得将外部观点当作已确认指标口径。详见[参考资料与知识资产归属](../discussions/2026-11-30-reference-materials-and-knowledge.md)。用户确认保留 08-knowledge/，初始化 references/、business/、technical/、implementations/、troubleshooting/；其他细分目录按需建立。
+按资料所支撑的业务对象或工程资产就近组织，而非按文件格式集中。政策原文及官方配套依据归入 01-policies/ 对应专题；厂商资料归入 03-sources/ 对应系统、产品及版本；其他领域参考资料随所属资产维护。跨领域通用资料放在 08-knowledge/references/，与已核实知识、实施案例及诊断经验区分。通过来源、版本、适用范围及引用建立追溯，不重复存储。按授权保存原件，必要时转换 Markdown 或提炼独立知识；不得将外部观点当作已确认指标口径。详见[参考资料与知识资产归属](../discussions/07-2026-11-30-reference-materials-and-knowledge.md)。用户确认保留 08-knowledge/，初始化 references/、business/、technical/、implementations/、troubleshooting/；其他细分目录按需建立。

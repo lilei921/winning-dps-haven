@@ -138,4 +138,4 @@ Agent 可基于 Reef 的政策、模型、源系统及实现知识自主选择�
 
 ## 补充讨论：验证环境
 
-验证前先确定 Environment Profile，核实源系统、HDW、ODR、DF、BI 实际资源身份、院区范围、模型/部署版本及数据水位；默认同一现场、同一环境，不隐式切换或跨环境对账。跨环境比较仅用于明确的测试目的。只读权限由工具和数据库落实，具体方案见[环境配置与连接](2026-11-28-environment-profiles-and-connections.md)。
+验证前先确定 Environment Profile，核实源系统、HDW、ODR、DF、BI 实际资源身份、院区范围、模型/部署版本及数据水位；默认同一现场、同一环境，不隐式切换或跨环境对账。跨环境比较仅用于明确的测试目的。只读权限由工具和数据库落实，具体方案见[环境配置与连接](04-2026-11-28-environment-profiles-and-connections.md)。
