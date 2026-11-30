@@ -33,6 +33,8 @@ AI-Native Data Engineering Workspace
 
 - [07 · 2026-11-30 参考资料与知识资产归属](00-docs/discussions/07-2026-11-30-reference-materials-and-knowledge.md)
 
+- [08 · 2026-11-30 Reef 与知识图谱平台的关系及融合设计](00-docs/discussions/08-2026-11-30-knowledge-graph-integration.md)
+
 ## 目录导航
 
 初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。当前已初始化基础目录，以 `.gitkeep` 保留尚无资产的目录；新增专题、现场及其他细分目录按实际需求创建。目录初始化不代表整体设计定稿或已有真实业务资产。
