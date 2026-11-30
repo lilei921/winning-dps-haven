@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>知识图谱平台功能详细设计说明书 V1.2</title>
+<style>
+:root{
+  --bg:#f5f7fa;--card:#fff;--ink:#1f2937;--soft:#4b5563;--mute:#6b7280;
+  --line:#e5e7eb;--line-soft:#f1f3f5;--brand:#1e5eff;--brand-deep:#0f3fb0;--brand-soft:#eef3ff;
+  --green:#0f9d58;--green-soft:#e8f7ef;--amber:#d98300;--amber-soft:#fff5e5;
+  --red:#d93025;--red-soft:#fdecea;--purple:#7c3aed;--purple-soft:#f3edff;--cyan:#0891b2;--cyan-soft:#e6f6fa;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.82;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1680px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;width:300px;flex:0 0 300px;overflow-x:hidden;overflow-y:auto;background:#0f1728;color:#c7d2e0;padding:24px 0 48px;transition:width .2s ease,flex-basis .2s ease}
+aside .brand{padding:0 60px 18px 22px;border-bottom:1px solid rgba(255,255,255,.09);margin-bottom:14px}
+aside .brand b{display:block;color:#fff;font-size:15px;letter-spacing:.5px}
+aside .brand span{display:block;font-size:12px;color:#8fa3bf;margin-top:6px}
+aside nav a{display:block;padding:7px 22px;color:#a9b8cc;text-decoration:none;font-size:13px;border-left:3px solid transparent;transition:.15s}
+aside nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+aside nav a.lv1{color:#e5edf7;font-weight:600;margin-top:9px}
+aside nav a.lv2{padding-left:38px;font-size:12.2px}
+aside nav a.active{border-left-color:var(--brand);background:rgba(30,94,255,.16);color:#fff}
+.toc-group{display:block;padding:13px 22px 3px;color:#6f88a9;font-size:10.5px;font-weight:700;letter-spacing:1.5px}
+.sidebar-toggle{position:absolute;top:18px;right:12px;z-index:2;width:34px;height:34px;border:1px solid rgba(255,255,255,.24);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.sidebar-toggle:hover{background:rgba(255,255,255,.16)}
+.sidebar-toggle:focus-visible{outline:3px solid #8cb4ff;outline-offset:2px}
+.sidebar-toggle-icon{font-size:27px;line-height:1;transform:translateY(-1px);transition:transform .2s ease}
+.sidebar-collapsed-label{display:none;color:#a9b8cc;font-size:13px;letter-spacing:3px;writing-mode:vertical-rl;margin:24px auto 0;user-select:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.layout.sidebar-collapsed aside{width:56px;flex-basis:56px;padding-top:64px}
+.layout.sidebar-collapsed aside .brand,.layout.sidebar-collapsed aside nav{display:none}
+.layout.sidebar-collapsed .sidebar-collapsed-label{display:block}
+.layout.sidebar-collapsed .sidebar-toggle-icon{transform:rotate(180deg) translateY(1px)}
+main{flex:1;min-width:0;padding:36px 46px 120px}
+.cover{background:linear-gradient(135deg,#0f3fb0 0%,#1e5eff 58%,#3f8cff 100%);color:#fff;border-radius:16px;padding:44px 46px;margin-bottom:30px;box-shadow:0 12px 34px rgba(15,63,176,.24)}
+.cover .kicker{font-size:13px;letter-spacing:3px;opacity:.85}.cover h1{margin:12px 0 6px;font-size:31px;line-height:1.35}.cover h2{margin:0;font-size:17px;font-weight:400;opacity:.92}
+.cover .meta{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:26px}.cover .meta div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:8px 14px;font-size:13px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 34px;margin-bottom:26px;scroll-margin-top:20px}
+h2.sec{margin:0 0 22px;font-size:21px;padding-bottom:14px;border-bottom:2px solid var(--line-soft);display:flex;align-items:center;gap:12px}
+h2.sec .no{background:var(--brand);color:#fff;border-radius:8px;min-width:38px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;padding:0 8px}
+h3{margin:30px 0 12px;font-size:16.5px;color:var(--brand-deep)}h3:first-of-type{margin-top:4px}h4{margin:20px 0 8px;font-size:14.5px}h5{margin:15px 0 6px;font-size:13.7px;color:#334155}
+p{margin:10px 0}ul,ol{margin:10px 0 10px 4px;padding-left:22px}li{margin:5px 0}strong{color:#111827}
+code{font-family:var(--mono);font-size:12.6px;background:var(--brand-soft);color:var(--brand-deep);padding:1px 6px;border-radius:4px;word-break:break-all}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.2px}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:#f8fafc;font-weight:600;color:#334155;white-space:nowrap}tbody tr:nth-child(even){background:#fcfdfe}
+.wide{overflow-x:auto;margin:14px 0}.wide table{min-width:980px;margin:0}
+.note{border-left:4px solid var(--brand);background:var(--brand-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:13.8px}.note.warn{border-left-color:var(--amber);background:var(--amber-soft)}.note.risk{border-left-color:var(--red);background:var(--red-soft)}.note.ok{border-left-color:var(--green);background:var(--green-soft)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:20px;border:1px solid;font-weight:600;white-space:nowrap}.p1{color:var(--brand-deep);background:var(--brand-soft);border-color:#c7d8ff}.p2{color:var(--purple);background:var(--purple-soft);border-color:#ddd0fb}.pc{color:var(--green);background:var(--green-soft);border-color:#bfe6d1}.must{color:var(--red);background:var(--red-soft);border-color:#f5cfcb}.gray{color:#475569;background:#f1f5f9;border-color:#dbe3ec}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px;margin:16px 0}.card{border:1px solid var(--line);border-radius:11px;padding:15px 17px;background:#fbfcfe}.card h4{margin:0 0 8px;color:var(--brand-deep)}.card p{margin:5px 0;font-size:13px;color:var(--soft)}
+.page-spec{border:1px solid var(--line);border-radius:12px;margin:18px 0;overflow:hidden;background:#fff}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:15px 17px;background:#f8fafc;border-bottom:1px solid var(--line)}.page-head h4{margin:0;color:#172554;font-size:15.5px}.page-head p{margin:3px 0 0;color:var(--mute);font-size:12.5px}.page-body{padding:4px 16px 14px}.page-body table{margin:10px 0}.page-body th:first-child{width:128px}.phase-set{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.states{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0;font-size:12.5px}.states .s{background:var(--brand-soft);color:var(--brand-deep);border:1px solid #c7d8ff;border-radius:6px;padding:5px 10px;font-weight:600}.states .end{background:var(--green-soft);color:var(--green);border-color:#bfe6d1}.states .err{background:var(--red-soft);color:var(--red);border-color:#f5cfcb}.states .a{color:#94a3b8}
+.matrix-yes{color:var(--green);font-weight:700}.matrix-part{color:var(--amber);font-weight:700}.matrix-no{color:#94a3b8}.caption{font-size:12.5px;color:var(--mute)}
+.checklist{columns:2;column-gap:28px}.checklist li{break-inside:avoid}
+.top{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 18px rgba(30,94,255,.4);font-size:18px;z-index:50}
+footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 0}
+@media(max-width:1100px){aside{display:none}main{padding:22px 18px 80px}.checklist{columns:1}.page-head{flex-direction:column}.phase-set{justify-content:flex-start}}
+@media(max-width:620px){section{padding:23px 18px}.cover{padding:32px 25px}.cover h1{font-size:26px}}
+@media print{aside,.top{display:none}main{padding:0}section{break-inside:auto;box-shadow:none;border-color:#ccc}.page-spec{break-inside:avoid}body{background:#fff;font-size:11pt}.wide{overflow:visible}.wide table{min-width:0;font-size:9pt}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside id="document-sidebar">
+  <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-controls="document-sidebar" aria-expanded="true" aria-label="收起目录" title="收起目录"><span class="sidebar-toggle-icon" aria-hidden="true">&#8249;</span><span class="sr-only">收起目录</span></button>
+  <span class="sidebar-collapsed-label" aria-hidden="true">目录</span>
+  <div class="brand"><b>知识图谱平台功能设计</b><span>全量设计 · 分阶段实现 · V1.2 增补版</span></div>
+  <nav id="toc">
+    <span class="toc-group">设计基线</span>
+    <a class="lv1" href="#s1">1 文档说明</a><a class="lv1" href="#s2">2 产品范围与分期</a><a class="lv1" href="#s3">3 信息架构与角色</a><a class="lv1" href="#s4">4 通用交互规范</a>
+    <span class="toc-group">功能详细设计</span>
+    <a class="lv1" href="#s5">5 知识应用</a><a class="lv1" href="#s6">6 知识治理</a><a class="lv1" href="#s7">7 自动化协同</a><a class="lv1" href="#s8">8 运营管理</a><a class="lv1" href="#s9">9 系统管理</a>
+    <span class="toc-group">跨模块规则</span>
+    <a class="lv1" href="#s10">10 端到端业务流程</a><a class="lv1" href="#s11">11 状态与审批</a><a class="lv1" href="#s12">12 权限与审计</a><a class="lv1" href="#s13">13 接口与数据映射</a><a class="lv1" href="#s14">14 异常与降级</a>
+    <span class="toc-group">实施与验收</span>
+    <a class="lv1" href="#s15">15 验收标准</a><a class="lv1" href="#s16">16 分期功能清单</a><a class="lv1" href="#s17">17 前置条件与决策项</a><a class="lv1" href="#appendix">A 页面索引</a>
+  </nav>
+</aside>
+<main>
+
+<!-- PERSONAL-CREDENTIALS-DRAFT-20260831:START -->
+<div class="note"><b>2026-08-31 分步设计更新 · 未实施：</b>用户已确认 SM-01 管身份与角色、SM-05 管公共连接与个人凭证的总体边界，现先细化 SM-01。<a href="SM-01用户与角色管理独立阶段设计说明书_V1.0.md">SM-01 页面与功能设计</a> · <a href="SM-01用户与角色管理数据库及接口设计说明书_V1.0.md">SM-01 数据与接口</a>；这两份细化稿待确认后再开发。普通用户业务权限随后续模块的数据隔离逐步开放，其他模块本阶段不实施。<a href="SM-01与SM-05用户身份及个人凭证改造设计说明书_V1.0.md">已确认总体方案</a>仍为后续阶段边界，原有 Neo4j、OM、PG 等连接保留。</div>
+<!-- PERSONAL-CREDENTIALS-DRAFT-20260831:END -->
+
+<div class="cover">
+  <div class="kicker">FUNCTIONAL DESIGN SPECIFICATION</div>
+  <h1>知识图谱平台功能详细设计说明书</h1>
+  <h2>面向知识应用、知识治理、自动化协同、运营管理与系统管理的完整产品设计</h2>
+  <div class="meta"><div><b>文档版本</b> V1.2 增补版</div><div><b>编制日期</b> 2026-08-24</div><div><b>设计原则</b> 设计先行、分阶段实现</div><div><b>一期主线</b> 规则治理、政策文件、Skill 本地发布、固定模型、TFS 配置与受控任务闭环</div><div><b>二期主线</b> 产品知识库、方案组装与外部任务自动化增强</div><div><b>技术基线</b> 概要设计 V1.5 增补版 / 建设方案 V1.4 增补版</div></div>
+</div>
+
+<section id="s1">
+<h2 class="sec"><span class="no">1</span>文档说明</h2>
+<h3>1.1 编写目的</h3>
+<p>本说明书把现有概要设计中的技术模块转化为可直接用于产品评审、原型设计、接口设计、开发拆分与验收的功能定义。全文先完成完整产品设计，再以<span class="tag p1">一期</span>、<span class="tag p2">二期</span>和<span class="tag pc">持续建设</span>标记实现顺序；未进入一期的功能仍按完整深度设计。</p>
+<h3>1.2 事实来源与优先级</h3>
+<table><thead><tr><th>来源</th><th>用途</th><th>冲突处理</th></tr></thead><tbody>
+<tr><td>《知识图谱建设概要设计说明书_V1.5.html》</td><td>架构、模块、接口、安全、运行和验收基线</td><td>作为技术事实优先来源</td></tr>
+<tr><td>《知识图谱建设方案_V1.4.md》</td><td>本体、政策原文件、Skill 本地发布与执行、检索、规则卡、方案组装和演进治理</td><td>补充产品能力与业务规则</td></tr>
+<tr><td>已确认项目决策</td><td>单机部署；Skill ZIP 上传到本机不可变 Repository；每版本独立 venv；依赖仅来自本机 wheelhouse；受限子进程执行；SkillVersion 固定 LLMProfileVersion，禁止运行/试调临时选模；P5.5 产品层与方案组装进入二期</td><td>优先于旧文档中的分期和 MinIO Skill 路径表述</td></tr>
+</tbody></table>
+<h3>1.3 适用读者</h3>
+<div class="grid"><div class="card"><h4>产品与业务</h4><p>确认产品范围、流程、字段、审核责任和验收口径。</p></div><div class="card"><h4>研发与测试</h4><p>依据页面编号、交互规则、状态机、接口映射和异常场景实施。</p></div><div class="card"><h4>治理与运维</h4><p>确认本体、装载、索引、权限、审计、监控与恢复操作。</p></div></div>
+<h3>1.4 功能设计粒度</h3>
+<p>每个功能页统一描述目标、角色、入口、布局、字段、操作、状态、权限、接口、异常和验收。原型不得删除本说明书中标为一期的关键状态，也不得把二期功能误做成已上线能力。</p>
+</section>
+
+<section id="s2">
+<h2 class="sec"><span class="no">2</span>产品范围与分期</h2>
+<h3>2.1 产品定位</h3>
+<p>知识图谱平台是 BI 指标全流程工具的“规则大脑”和知识治理入口。它不替代现有 Skill、编排器、Neo4j 或 OpenMetadata，而是通过统一门户把政策、指标、规则、模型、血缘、产品、任务和证据组织为可查、可审、可追溯、可复用的知识资产。</p>
+<h3>2.2 分期原则</h3>
+<table><thead><tr><th>阶段</th><th>目标</th><th>功能边界</th><th>验收闭环</th></tr></thead><tbody>
+<tr><td><span class="tag p1">一期</span></td><td>验证规则知识库对现有自动化流程的直接价值</td><td>本体/装载、MinIO 政策原文件、政策与指标、规则治理、图谱、检索、影响/血缘、Skill ZIP 本地发布/回滚/固定模型执行、API 目录、任务回流、基础运维与权限</td><td>政策原件可追溯 + 规则可视化治理 → Skill 安全发布 → 按固定版本/模型调用 → 执行结果回流</td></tr>
+<tr><td><span class="tag p2">二期</span></td><td>把数据资产能力延伸到产品与解决方案</td><td>产品资产、应用方向、产品形态、依赖约束、方案组装、缺口任务、方案导出</td><td>方向与系统选择 → 可行性判定 → 方案/前置/缺口 → 下发与回写</td></tr>
+<tr><td><span class="tag pc">持续建设</span></td><td>让知识库长期可信、可恢复、可量化改进</td><td>巡检、KPI、质量反馈、模型/索引优化、备份恢复、跨专业推广</td><td>监控发现 → 待办处置 → 复核晋升 → 指标改善</td></tr>
+</tbody></table>
+<div class="note warn"><b>分期不是设计裁剪。</b> 二期页面、字段、状态和接口在本说明书中完整定义；一期实现时菜单可显示“二期建设中”或按权限隐藏，但不得用临时页面替代最终交互契约。</div>
+<h3>2.3 范围边界</h3>
+<div class="grid"><div class="card"><h4>平台负责</h4><p>政策文件上传/预览、知识目录、检索、图谱、治理、审核、版本、批次、证据、任务、权限、审计，以及 Skill ZIP 安全导入、本地不可变发布、固定模型绑定和受限执行。</p></div><div class="card"><h4>外部系统负责</h4><p>MinIO 保存政策/知识原件和派生物，不作为 Skill 运行真源；PostgreSQL 保存控制面事务与审计；Neo4j 存储语义图；OpenMetadata 管理表列血缘；代码仓库保存开发源、本体、规则和契约真源。</p></div><div class="card"><h4>人工必须保留</h4><p>政策语义、业务口径、规则发布、本体破坏性变更、Skill/LLM 版本发布、方案结论和关键验收必须由授权人员确认。</p></div></div>
+</section>
+
+<section id="s3">
+<h2 class="sec"><span class="no">3</span>信息架构与角色</h2>
+<h3>3.1 五个工作域</h3>
+<div class="wide"><table><thead><tr><th>一级工作域</th><th>页面</th><th>主要用户</th><th>阶段</th></tr></thead><tbody>
+<tr><td>知识应用</td><td>工作台、知识图谱、统一检索、证据化问答、资产目录、影响分析、血缘追溯、方案组装</td><td>业务查询者、数据研发、技术负责人、产品</td><td>前七项一期；方案组装二期</td></tr>
+<tr><td>知识治理</td><td>政策管理、语义复核、指标管理、规则治理、产品资产、本体、映射契约、审核中心、版本快照、冲突隔离</td><td>业务确认人、数据研发、本体管理员、规则评审者</td><td>产品资产二期；其余一期</td></tr>
+<tr><td>自动化协同</td><td>Skill/API 目录、规则调用契约、任务中心、装载批次、索引批次、执行结果回流</td><td>自动化研发、AI 应用研发、数据研发、测试</td><td>一期，二期扩展方案任务</td></tr>
+<tr><td>运营管理</td><td>治理看板、服务状态、巡检告警、审计日志、备份恢复</td><td>技术负责人、运维、审计员</td><td>一期基线，持续增强</td></tr>
+<tr><td>系统管理</td><td>用户角色、数据权限、专业域与字典、检索模型配置、集成配置</td><td>平台管理员、安全管理员、检索管理员</td><td>一期基线，持续增强</td></tr>
+</tbody></table></div>
+<h3>3.2 角色定义</h3>
+<div class="wide"><table><thead><tr><th>角色</th><th>核心职责</th><th>允许的关键操作</th><th>禁止独立完成</th></tr></thead><tbody>
+<tr><td>业务查询者</td><td>查询、浏览、使用知识</td><td>检索、图谱浏览、证据查看、提交反馈</td><td>编辑、审核、发布</td></tr>
+<tr><td>业务规则确认人</td><td>确认政策、指标和规则的业务正确性</td><td>复核、批准、驳回、提出修订</td><td>修改系统权限或自行发布重大本体变更</td></tr>
+<tr><td>数据研发</td><td>维护指标、规则、映射和血缘候选</td><td>编辑草稿、发起装载、处理隔离、提交审核</td><td>最终确认自己提交的业务口径</td></tr>
+<tr><td>AI 应用研发/检索管理员</td><td>维护切片、Embedding、RRF、金标集</td><td>创建配置、构建索引、对比评估、申请切换</td><td>绕过金标门禁直接切换 active profile</td></tr>
+<tr><td>Skill 发布管理员</td><td>管理 Skill ZIP 校验、依赖构建、版本发布和 current</td><td>上传、验证、发布、激活、回滚、查看构建/执行审计</td><td>绕过安全/冒烟门禁；覆盖 READY 版本；修改 LLM 绑定</td></tr>
+<tr><td>LLM 配置管理员</td><td>在 AU-01 维护不可变 LLMProfileVersion、真实 API 地址与写入型 API Key</td><td>创建/克隆版本、连通/合规测试、激活、废止未使用版本</td><td>读取已保存 API Key；原地修改版本；在运行时替 Skill 临时换模型</td></tr>
+<tr><td>本体管理员</td><td>维护 ontology、UID、兼容矩阵和迁移</td><td>审核兼容变更、组织破坏性变更评审</td><td>无迁移脚本发布破坏性变更</td></tr>
+<tr><td>技术负责人</td><td>架构、集成、阶段门禁与技术决策</td><td>技术审核、快照发布授权、异常升级</td><td>替代业务规则确认</td></tr>
+<tr><td>产品/方案人员</td><td>维护产品目录、应用方向和方案规则</td><td>确认产品资产、评分权重、方案结果</td><td>单独认定未知依赖为可交付</td></tr>
+<tr><td>平台运维</td><td>运行、监控、备份、恢复和告警</td><td>任务重试、服务维护、恢复演练</td><td>修改知识正文</td></tr>
+<tr><td>审计员</td><td>独立检查查询、导出、变更和发布记录</td><td>只读审计、导出审计报告</td><td>删除或修改审计日志</td></tr>
+<tr><td>装载管道账号</td><td>执行受控写入</td><td>按契约创建暂存版本、提交批次结果</td><td>交互登录、人工审批</td></tr>
+</tbody></table></div>
+<h3>3.3 全局导航与上下文</h3>
+<ul><li>左侧为可折叠一级/二级菜单；折叠后保留展开按钮，不改变当前页面。</li><li>顶部固定显示专业域、环境、当前发布快照、用户角色和全局搜索入口。</li><li>专业域或快照切换会刷新当前页面数据；存在未保存内容时必须二次确认。</li><li>页面 URL 保留筛选、分页、选中资产与快照参数，支持复制链接复现上下文。</li><li>二期功能在一期部署中根据配置显示“二期建设中”或隐藏；不得呈现可点击但无响应的按钮。</li></ul>
+</section>
+
+<section id="s4">
+<h2 class="sec"><span class="no">4</span>通用交互规范</h2>
+<h3>4.1 列表与详情</h3>
+<table><thead><tr><th>对象</th><th>统一规则</th></tr></thead><tbody>
+<tr><td>筛选</td><td>支持关键字、专业、资产类型、状态、版本和更新时间；已选条件以可移除标签展示；提供清空与保存视图。</td></tr>
+<tr><td>分页</td><td>统一游标分页，默认 50、最大 200；总数、分面和游标均按授权结果计算。</td></tr>
+<tr><td>详情</td><td>统一采用概览、关系、版本、真源、审计五类页签；展示 uid，不展示 Neo4j 内部 ID。</td></tr>
+<tr><td>批量操作</td><td>批量导出、提交审核、重试前显示选择数量和影响范围；写操作必须返回 request_id 或 job_id。</td></tr>
+<tr><td>时间与版本</td><td>默认当前发布快照；历史模式始终显示醒目标识，编辑动作全部禁用。</td></tr>
+</tbody></table>
+<h3>4.2 写操作与反馈</h3>
+<ul><li>创建和编辑先保存草稿；提交审核后锁定正文，仅允许撤回或由审核人退回。</li><li>发布不是覆盖：创建不可变版本并生成新快照。涉及跨库数据时必须通过逻辑原子发布。</li><li>删除统一采用废止或归档；只有无业务引用的暂存数据允许物理清理，且由后台策略执行。</li><li>长任务进入任务中心，页面显示已受理、进度、阶段、预计影响、取消能力和失败原因。</li><li>危险操作使用对象名称复核，不使用仅“确定/取消”的模糊弹窗。</li></ul>
+<h3>4.3 空、错、降级和无权限</h3>
+<table><thead><tr><th>场景</th><th>界面规则</th><th>允许操作</th></tr></thead><tbody>
+<tr><td>首次无数据</td><td>说明需要什么数据、由谁导入以及下一步入口</td><td>有权限者进入装载；无权限者联系责任角色</td></tr>
+<tr><td>筛选无结果</td><td>保留筛选条件，说明没有匹配项</td><td>清空部分条件，不混同权限问题</td></tr>
+<tr><td>无授权结果</td><td>返回与“无匹配”一致的空结果，不泄露数量、标题或类型</td><td>申请权限入口仅说明流程</td></tr>
+<tr><td>依赖不可用</td><td>显示受影响能力、保留可用数据及 request_id</td><td>按既定降级策略继续或重试</td></tr>
+<tr><td>版本冲突</td><td>并列展示当前版本与用户编辑基线</td><td>重新加载、比较后另存草稿；禁止静默覆盖</td></tr>
+</tbody></table>
+<h3>4.4 可访问性与适配</h3>
+<ul><li>桌面端以 1440×900 为设计基线，最低支持 1280×720；宽图、宽表保留横向滚动，不压缩文字。</li><li>状态不得只依赖颜色，必须同时显示文字；键盘可访问菜单、页签、弹窗和主要表单。</li><li>正文对比度满足企业内部系统可读性要求；表格操作列在横向滚动时保持可见。</li><li>任何自动刷新不得打断编辑；监控页自动刷新时保留用户筛选和滚动位置。</li></ul>
+<h3>4.5 政策文件上传与预览通用规则</h3>
+<table><thead><tr><th>对象</th><th>交互规则</th></tr></thead><tbody>
+<tr><td>上传控件</td><td>支持点击与拖拽；选择后先展示文件名、类型、大小和 SHA-256 计算进度；默认单文件上限 100 MB。上传采用流式传输，离开页面不取消后台任务。</td></tr>
+<tr><td>处理状态</td><td>分别展示上传、病毒扫描、预览转换、正文抽取/OCR 和审核状态，不用一个“处理中”掩盖具体阶段；失败显示稳定错误码、原因和允许的重处理动作。</td></tr>
+<tr><td>版本列表</td><td>显示文件版本 ID、政策版本、原文件名、MIME、大小、SHA-256、上传人、时间、MinIO 对象版本和当前/历史标识；历史版本只读。</td></tr>
+<tr><td>预览器</td><td>PDF 使用 PDF.js，支持缩略图、页码、缩放、搜索与证据高亮；DOCX 转 PDF；MD/TXT 净化渲染；CSV 使用限行虚拟表格；扫描件可叠加 OCR 文本层。</td></tr>
+<tr><td>证据联动</td><td>点击条款或引用时定位到 <code>file_version_id + page_no + paragraph/char offsets + bbox</code>；切换文件版本会同步刷新条款、引用和影响结果，避免新旧版本混读。</td></tr>
+<tr><td>读取与下载</td><td>前端只携带 <code>file_version_id</code>；API 每次重新鉴权并支持 HTTP Range。默认不显示 MinIO URL、Console 和密钥；下载原件与在线预览分别授权。</td></tr>
+</tbody></table>
+
+<h3>4.6 Skill ZIP 上传与本地发布通用规则</h3>
+<table><thead><tr><th>对象</th><th>交互与系统规则</th></tr></thead><tbody>
+<tr><td>上传控件</td><td>仅接收 ZIP；显示文件名、大小、客户端 SHA-256 和上传进度。上传先进入 <code>staging/{upload_id}</code>，不得直接写 releases/current。</td></tr>
+<tr><td>安全校验</td><td>展示文件数、展开大小、压缩比、目录深度、入口、链接/设备文件/重复路径/Secret 扫描结果；任一不通过进入 quarantine 并阻断发布。</td></tr>
+<tr><td>契约校验</td><td>必须包含受支持的 <code>.auto-app/skill.json</code>、input/output Schema、固定入口、依赖锁及哈希、版本和资源声明；错误定位到文件/字段。</td></tr>
+<tr><td>LLM 绑定</td><td>生成型 Skill 发布表单必须选择一个既有 ACTIVE <code>LLMProfileVersion</code>；发布后不可修改。试调与运行页不提供模型下拉框，也不接受模型覆盖字段。</td></tr>
+<tr><td>依赖构建</td><td>每个 SkillVersion 建独立 venv，只从本机只读 wheelhouse 使用 <code>--no-index --require-hashes</code> 安装；缺包/哈希不符时显示审批补包指引，本期不连接 PyPI。</td></tr>
+<tr><td>发布/激活</td><td>门禁通过后生成不可变 <code>releases/{skill_id}/{version}/{package_sha256}</code>、runtime.json、哈希清单和 READY；激活/回滚只原子切换 current。</td></tr>
+<tr><td>执行</td><td>统一 SkillRunner 从 READY release 启动受限子进程；包/venv 只读，workspace 独立，默认断网，资源/超时/输出受限，凭证按绑定短时注入。</td></tr>
+</tbody></table>
+</section>
+
+<section id="s5">
+<h2 class="sec"><span class="no">5</span>知识应用功能详细设计</h2>
+<p>知识应用面向日常查询、分析和方案使用者。所有结果默认绑定当前发布快照，必须可回到权威真源和证据路径。</p>
+
+<div class="page-spec" id="ka01"><div class="page-head"><div><h4>KA-01 工作台</h4><p>按角色聚合待办、知识概况、常用入口和运行提示。</p></div><div class="phase-set"><span class="tag p1">一期</span></div></div><div class="page-body"><table>
+<tr><th>用户与入口</th><td>所有登录用户默认首页；根据角色展示查询、审核、装载、索引或运维卡片。</td></tr>
+<tr><th>页面布局</th><td>顶部全局上下文；第一行关键指标；第二行我的待办与最近使用；第三行知识健康、任务和公告。</td></tr>
+<tr><th>核心字段</th><td>当前快照、资产总数、规则 active 数、待审核数、装载/索引状态、检索降级状态、我的任务、最近访问。</td></tr>
+<tr><th>主要操作</th><td>进入检索、图谱、待办、失败批次；切换专业域；隐藏无权卡片；保存个人常用入口。</td></tr>
+<tr><th>异常与权限</th><td>单个数据源失败时仅对应卡片降级并保留刷新；指标按授权域计算，不显示被过滤资产数量。</td></tr>
+<tr><th>接口与验收</th><td>GET /api/v1/workbench/summary、/todos、/recent；角色切换后卡片与数字正确，任一卡片均可到达可解释明细。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="ka02"><div class="page-head"><div><h4>KA-02 知识图谱</h4><p>在统一语义图中定位资产、展开关系、查看证据和历史快照。</p></div><div class="phase-set"><span class="tag p1">一期</span></div></div><div class="page-body"><table>
+<tr><th>用户与入口</th><td>业务查询者、数据研发、技术负责人；可从菜单、检索结果、资产详情和影响分析进入。</td></tr>
+<tr><th>页面布局</th><td>左侧检索与图例；中央关系图；右侧详情抽屉；顶部布局、深度、快照、导出和子图操作。</td></tr>
+<tr><th>查询字段</th><td>知识库、资产类型、专业、状态、关键字、关系类型、最大深度（1～8）、最大节点数、快照。</td></tr>
+<tr><th>图操作</th><td>单击选中、双击一跳展开、折叠分支、路径高亮、子图聚焦、重置布局；支持力导和层次布局。</td></tr>
+<tr><th>详情字段</th><td>名称、编码、类型、状态、版本、真源 URI/修订、属性、相邻关系、证据、OpenMetadata 跳转。</td></tr>
+<tr><th>限制与异常</th><td>普通展开最多 2 跳/200 节点；显式分析最多 8 跳/5000 节点；超限返回 QUERY_LIMIT_EXCEEDED 并保留已加载子图。</td></tr>
+<tr><th>接口与验收</th><td>GET /graph/node/{uid}、/graph/path；不得暴露数据库内部 ID，选中节点、详情与 URL 上下文保持一致。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="ka03"><div class="page-head"><div><h4>KA-03 统一知识检索</h4><p>通过精确、全文、向量和图关系检索政策、指标、规则、模型、脚本与产品资产。</p></div><div class="phase-set"><span class="tag p1">一期</span></div></div><div class="page-body"><table>
+<tr><th>页面布局</th><td>顶部统一查询框与“查资产/找相似/问知识库”模式；左侧筛选；中央排序结果；右侧证据与关系；底部历史查询。</td></tr>
+<tr><th>筛选字段</th><td>资产类型、专业、版本范围、状态、阶段、MUST/SHOULD/MAY、产品形态、应用方向、更新时间。</td></tr>
+<tr><th>结果字段</th><td>类型、标题、摘要、命中字段、版本、真源、相关度、通道排名、命中原因、关系路径、当前/历史标识。</td></tr>
+<tr><th>主要操作</th><td>保存查询、展开证据、在图谱中定位、查相似、加入对比、标记有用/无用、复制带快照链接。</td></tr>
+<tr><th>排序规则</th><td>展示精确/全文/向量/图通道排名和重排原因；不允许只展示不可解释总分。</td></tr>
+<tr><th>降级与安全</th><td>向量不可用时退化为精确+全文+图并显示“检索已降级”；无授权结果与无匹配使用相同空态。</td></tr>
+<tr><th>接口与验收</th><td>POST /retrieval/search、GET /retrieval/similar/{uid}、/evidence/{result_id}；引用完整率 100%，越权泄漏为 0。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="ka04"><div class="page-head"><div><h4>KA-04 证据化问答</h4><p>基于已授权检索证据组织回答，每条事实结论都可追溯。</p></div><div class="phase-set"><span class="tag p1">一期</span></div></div><div class="page-body"><table>
+<tr><th>输入</th><td>自然语言问题、专业域、资产类型、当前/历史快照、可选的已选资产上下文。</td></tr>
+<tr><th>输出</th><td>回答状态、分条结论、每条结论引用、证据片段、关系路径、快照、索引批次、模型与 Prompt 版本。</td></tr>
+<tr><th>主要操作</th><td>查看引用、打开真源、定位图谱、继续追问、复制带引用答案、反馈有用性；继续追问继承授权和快照。</td></tr>
+<tr><th>拒答规则</th><td>证据不足返回“未找到足够依据”；LLM 不可用仍返回检索结果；引用校验失败的结论不得显示。</td></tr>
+<tr><th>权限</th><td>LLM 只接收最终授权证据；界面不得提示存在被隐藏资产或其数量。</td></tr>
+<tr><th>接口与验收</th><td>POST /retrieval/answer；claims 中每条事实至少绑定一个 citations 项，点击引用可定位到 source_locator。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="ka05"><div class="page-head"><div><h4>KA-05 资产目录</h4><p>按知识库和资产类型浏览完整目录，并进入统一资产详情。</p></div><div class="phase-set"><span class="tag p1">一期</span><span class="tag p2">二期扩展产品资产</span></div></div><div class="page-body"><table>
+<tr><th>目录范围</th><td>政策标准、指标体系、模型、采集链路、规则、产品、关系库；产品类资产在二期开放。</td></tr>
+<tr><th>列表字段</th><td>名称/编码、类型、专业、状态、当前版本、负责人、真源、更新时间、关系完整度、质量标识。</td></tr>
+<tr><th>详情页签</th><td>概览、属性、上下游关系、规则覆盖、版本差异、真源、审计；模型详情可跳 OpenMetadata。</td></tr>
+<tr><th>主要操作</th><td>筛选、保存视图、导出授权结果、在图谱中查看、影响分析、查相似、提交纠错反馈。</td></tr>
+<tr><th>异常</th><td>双库属性不一致时显示权威源和值差异，不自动选择非权威值；历史资产禁止编辑。</td></tr>
+<tr><th>接口与验收</th><td>POST /search、GET /assets/{uid}、/assets/{uid}/versions；同一 uid 在不同入口打开的信息一致。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="ka06"><div class="page-head"><div><h4>KA-06 影响分析</h4><p>从政策、指标、规则、模型或产品出发，确定性计算变更影响范围。</p></div><div class="phase-set"><span class="tag p1">一期</span><span class="tag p2">二期增加产品影响</span></div></div><div class="page-body"><table>
+<tr><th>输入条件</th><td>起点资产/版本、关系模板、方向（上游/下游/双向）、最大深度、资产类型、专业、快照。</td></tr>
+<tr><th>结果布局</th><td>影响摘要、分层数量、关系路径图、资产列表、风险分级、证据详情；二期增加产品/页面/组件影响。</td></tr>
+<tr><th>主要操作</th><td>切换路径、按类型聚焦、加入评审清单、异步导出、生成变更评估记录。</td></tr>
+<tr><th>规则</th><td>只使用受控关系模板；向量相似项可作为候选提示，但不得进入确定性影响数量。</td></tr>
+<tr><th>异常</th><td>查询超时转异步 Job；路径不完整显示断点和缺失证据；历史快照仅可查看。</td></tr>
+<tr><th>接口与验收</th><td>GET /impact/{uid}、GET /jobs/{job_id}；P95≤5秒（限定规模），结果包含 as_of_snapshot_id 与实际深度。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="ka07"><div class="page-head"><div><h4>KA-07 血缘追溯</h4><p>展示表级和列级血缘、转换证据、置信度以及人工覆盖记录。</p></div><div class="phase-set"><span class="tag p1">一期</span></div></div><div class="page-body"><table>
+<tr><th>输入</th><td>表名/FQN、字段、层级（ODS/HDW/标签/DWS/ADS）、方向、深度、快照。</td></tr>
+<tr><th>页面布局</th><td>左侧对象树；中央血缘图；右侧 Transformation 证据；底部 SQL 语句定位与 OpenMetadata 链接。</td></tr>
+<tr><th>结果字段</th><td>源/目标、表/字段、转换类型、脚本、语句序号、表达式、解析方言、解析器版本、置信度、确认状态。</td></tr>
+<tr><th>主要操作</th><td>表列切换、展开路径、查看 SQL 证据、提交人工确认、比较自动与人工结果、导出链路。</td></tr>
+<tr><th>规则</th><td>人工确认优先于自动解析；无法展开 SELECT * 时明确降级为表级；动态 SQL 不允许猜测。</td></tr>
+<tr><th>接口与验收</th><td>GET /lineage/{uid}、POST /lineage/reviews；表级准确率≥98%，列级准确率≥95%（可解析金标集）。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="ka08"><div class="page-head"><div><h4>KA-08 方案组装器</h4><p>根据应用方向、已有系统、产品形态和角色生成可解释的成套方案。</p></div><div class="phase-set"><span class="tag p2">二期</span></div></div><div class="page-body"><table>
+<tr><th>向导步骤</th><td>选择应用方向 → 勾选已有/规划源系统 → 选择大屏/PC/移动形态、角色与专业 → 预览并生成。</td></tr>
+<tr><th>结果四区</th><td>方案概览与评分；Solution→Product→Page→Widget 产品树；前置系统清单；缺口任务清单。</td></tr>
+<tr><th>状态</th><td>READY 已就绪、UNLOCKABLE 补系统可解锁、GAP 缺资产待研发、UNKNOWN 资料不足；UNKNOWN 不得按缺口或就绪处理。</td></tr>
+<tr><th>评分</th><td>资产完备度、系统满足度、数据质量、形态适配度分项可解释；权重绑定版本化配置。</td></tr>
+<tr><th>主要操作</th><td>切换实现选项、查看证据、比较形态、勾选缺口下发、重新计算、导出方案书/前置清单/缺口单/BOM。</td></tr>
+<tr><th>安全与幂等</th><td>缺口下发单独授权并携带 Idempotency-Key；重复请求不得创建重复任务。</td></tr>
+<tr><th>接口与验收</th><td>GET /assembler/catalog、POST /preview、/dispatch、/export；三态/未知人工复核准确率≥95%，所有评分可解释。</td></tr>
+</table></div></div>
+</section>
+
+<section id="s6">
+<h2 class="sec"><span class="no">6</span>知识治理功能详细设计</h2>
+<p>知识治理负责把候选内容变成受控资产。所有正式知识都必须具备稳定身份、不可变版本、真源定位、审核记录和发布快照。</p>
+
+<div class="page-spec" id="kg01"><div class="page-head"><div><h4>KG-01 政策管理</h4><p>管理政策、条款、版本、来源和处理进度。</p></div><div class="phase-set"><span class="tag p1">一期</span></div></div><div class="page-body"><table>
+<tr><th>列表字段</th><td>政策编码、标题、发布机构、年份、政策版本、专业、原文件数、条款数、文件处理状态、解析状态、当前快照、负责人。</td></tr>
+<tr><th>详情</th><td>政策概览、原文件与预览、条款目录、解读指标、影响资产、版本差异、处理批次和审计；默认绑定当前发布文件版本。</td></tr>
+<tr><th>主要操作</th><td>登记政策、上传新原文件、复用已存在内容、查看/下载历史版本、重处理预览与抽取、切分条款、发起语义抽取、查看影响、提交废止；修改必须创建新版本。</td></tr>
+<tr><th>校验</th><td>政策编码唯一；原文件必填且需达到 READY；扩展名/MIME/文件头一致；病毒扫描通过；条款号在政策版本内唯一；同一政策版本 SHA-256 相同提示复用，不重复上传。</td></tr>
+<tr><th>接口与验收</th><td>GET/POST /policies、POST /policies/{uid}/files、GET /policies/{uid}/clauses、POST /policy-extractions；任一条款可定位到 MinIO 对象版本、页/段和内容指纹。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="kg01a"><div class="page-head"><div><h4>KG-01A 政策文件与原文预览</h4><p>完成政策原文件上传、处理状态跟踪、历史版本切换、在线预览和证据定位。</p></div><div class="phase-set"><span class="tag p1">一期</span></div></div><div class="page-body"><table>
+<tr><th>入口</th><td>KG-01 政策详情“原文件与预览”页签；KG-02 原文证据区；检索/问答引用和图谱 SourceFile 节点均打开同一预览路由。</td></tr>
+<tr><th>三栏布局</th><td>左栏为政策版本/文件版本树和页缩略图；中栏为预览器；右栏为文件元数据、处理状态、条款/Chunk/引用列表与审计摘要。支持收起左右栏，预览区保留横向空间。</td></tr>
+<tr><th>上传抽屉</th><td>选择政策版本、专业、安全域和文件；显示格式/大小规则、SHA-256 计算、重复内容提示、上传进度、病毒扫描结果和 request_id。上传完成后自动进入处理状态跟踪。</td></tr>
+<tr><th>文件格式</th><td>PDF 原生预览；DOC/DOCX 由 LibreOffice headless 转 PDF；MD/TXT 净化 HTML；CSV 编码检测和虚拟表格；扫描 PDF/图片可使用 OCRmyPDF/Tesseract，OCR 失败时降级到页级定位。</td></tr>
+<tr><th>主要操作</th><td>翻页、缩放、旋转、全文搜索、跳转证据、高亮 bbox、切换文件版本、查看 SHA-256/MinIO version ID、授权下载原件、重处理、逻辑废止；不提供物理删除。</td></tr>
+<tr><th>状态与空错</th><td>UPLOADING/STORED/SCANNING/PREVIEWING/EXTRACTING/READY 分阶段显示；QUARANTINED 不展示内容；PREVIEW_FAILED 保留元数据和有权限下载；对象存储不可用时语义详情仍可读但原文区明确不可用。</td></tr>
+<tr><th>接口</th><td>GET /api/v1/policy-files/{file_version_id}、GET /api/v1/policy-files/{file_version_id}/content?disposition=inline|attachment、GET /api/v1/policy-files/{file_version_id}/preview、POST /api/v1/policy-files/{file_version_id}/reprocess、POST /api/v1/policy-files/{file_version_id}/deprecate；content/preview 支持 Range、ETag 和明确 Content-Disposition。</td></tr>
+<tr><th>权限与验收</th><td>上传、预览、下载、重处理、废止分别授权并审计；浏览器不出现 MinIO 密钥或管理地址；PDF/DOCX/MD/TXT/CSV/扫描件按策略预览或明确降级，证据回链率 100%。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="kg02"><div class="page-head"><div><h4>KG-02 政策语义复核</h4><p>复核 LLM 生成的“政策条款→解读指标”候选，禁止模型直接写正式图谱。</p></div><div class="phase-set"><span class="tag p1">一期</span></div></div><div class="page-body"><table>
+<tr><th>队列字段</th><td>候选 ID、政策/条款、建议指标、匹配已有资产、置信度、模型/Prompt/抽取器版本、提交时间、状态。</td></tr>
+<tr><th>复核布局</th><td>左侧复用 KG-01A 原文预览并按 file_version_id/page/bbox 高亮证据；中央候选结构化字段；右侧已有指标/字典匹配与差异；底部复核意见。</td></tr>
+<tr><th>主要操作</th><td>批准、修改后批准、驳回、转交、批量分派；任何修改保存前后值与理由。</td></tr>
+<tr><th>状态</th><td>CREATED → EXTRACTING → VALIDATING → PENDING_REVIEW → APPROVED/REJECTED → PUBLISHED。</td></tr>
+<tr><th>权限与验收</th><td>业务规则确认人复核，M4 无正式写权限；APPROVED 只有随成功快照发布后才在业务门户可见。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="kg03"><div class="page-head"><div><h4>KG-03 指标管理</h4><p>治理读取指标、解析指标、原子指标、字典映射和数据需求。</p></div><div class="phase-set"><span class="tag p1">一期</span></div></div><div class="page-body"><table>
+<tr><th>列表字段</th><td>指标编码、标准名、原始名、类型、专业、场景、度量、单位、原子指标、状态、版本、数据需求完整度。</td></tr>
+<tr><th>详情页签</th><td>定义与公式、受控字典、数据需求 AND/OR 分组、模型映射、政策依据、适用规则、版本与审计。</td></tr>
+<tr><th>主要操作</th><td>编辑草稿、关联字典、拆分数据需求、比较指标、提交审核、废止、在图谱/血缘/产品中查看。</td></tr>
+<tr><th>校验</th><td>编码唯一；必填字典命中；公式和单位一致；数据需求逻辑分组完整；未知字典进入待评审而非自由新增。</td></tr>
+<tr><th>接口与验收</th><td>GET/POST /indicators、/requirements、POST /indicator-reviews；业务主键重复数 0，核心关系完整率达到试点门槛。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="kg04"><div class="page-head"><div><h4>KG-04 规则治理</h4><p>以最小规则卡统一生成规范、校验规范、正反例和调用 ID。</p></div><div class="phase-set"><span class="tag p1">一期核心</span></div></div><div class="page-body"><table>
+<tr><th>目录与筛选</th><td>按原则、阶段、领域、专业、层级、对象、MUST/SHOULD/MAY、状态、版本、Skill 引用情况组织。</td></tr>
+<tr><th>规则字段</th><td>id、title、domain、applies_layer、applies_object、stage、level、statement、rationale、good/bad examples、check、version、status、source_uri。</td></tr>
+<tr><th>编辑页签</th><td>规则定义、校验逻辑、调用契约、治理关系、版本审计；校验器只能选择受控注册表。</td></tr>
+<tr><th>主要操作</th><td>新建草稿、克隆、校验、提交审核、评论、批准、驳回、发布、废止、查看被哪些 Skill/资产引用。</td></tr>
+<tr><th>发布门禁</th><td>JSON Schema 通过；MUST 规则必须配置可执行 Check 或有批准豁免；真源和适用阶段明确；实现者与最终审核人分离。</td></tr>
+<tr><th>接口与验收</th><td>GET/POST /rules、POST /rules/{id}/validate、/submit、/approve、/publish；Skill 仅按规则 ID 取正文，不保存副本。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="kg05"><div class="page-head"><div><h4>KG-05 产品资产管理</h4><p>维护 Solution、Product、Page、Widget、Function、ProductForm 和 ApplicationDirection。</p></div><div class="phase-set"><span class="tag p2">二期</span></div></div><div class="page-body"><table>
+<tr><th>目录结构</th><td>数据应用方向 → Solution → Product → Page → Widget；支持大屏、PC 画布、移动端三类形态。</td></tr>
+<tr><th>核心字段</th><td>编码、名称、目标角色、产品形态、布局模板、功能、指标/ADS、依赖系统、质量要求、版本、状态、真源。</td></tr>
+<tr><th>主要操作</th><td>创建/导入产品资产、维护组合关系、配置形态变体、派生系统依赖、比较版本、提交审核、废止。</td></tr>
+<tr><th>规则</th><td>依赖系统优先由图关系派生；手工覆盖需理由和有效期；缺形态变体显式形成缺口，不复制成伪完成资产。</td></tr>
+<tr><th>接口与验收</th><td>GET/POST /products、/widgets、/application-directions；任一产品可追溯到指标、模型和源系统，循环组合为 0。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="kg06"><div class="page-head"><div><h4>KG-06 本体管理</h4><p>以 ontology.yaml 为唯一 Schema 真源，治理节点、关系、属性、约束和迁移。</p></div><div class="phase-set"><span class="tag p1">一期基础</span></div></div><div class="page-body"><table>
+<tr><th>页面布局</th><td>左侧版本与类型树；中央节点/关系定义；右侧兼容性、影响和生成产物；底部变更提案与校验结果。</td></tr>
+<tr><th>核心字段</th><td>ontology_version、类型、key、属性、枚举、端点、基数、约束、兼容 STANDARD_VERSION、迁移脚本、状态。</td></tr>
+<tr><th>主要操作</th><td>创建 RFC、比较版本、校验 Schema、生成约束/Pydantic/文档、评审、发布、查看迁移结果。</td></tr>
+<tr><th>门禁</th><td>兼容变更可常规评审；改主键、删类型、改语义属于破坏性变更，必须有迁移、回滚和影响分析。</td></tr>
+<tr><th>接口与验收</th><td>GET/POST /ontology/proposals、POST /ontology/validate、/publish；未声明破坏性变更必须被 CI 和界面双重阻断。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="kg07"><div class="page-head"><div><h4>KG-07 映射契约管理</h4><p>管理源文件/接口字段到本体资产及关系的确定性映射。</p></div><div class="phase-set"><span class="tag p1">一期基础</span></div></div><div class="page-body"><table>
+<tr><th>核心字段</th><td>资产类型、mapping_version、glob/接口、编码、表头行、身份字段、归一化器、字段映射、关系映射、未知引用/重复键策略。</td></tr>
+<tr><th>主要操作</th><td>新建版本、上传样本、字段预览、试运行、差异比较、提交审核、发布、下载契约。</td></tr>
+<tr><th>预览结果</th><td>解析记录数、新增/更新/失效/未变/隔离/冲突计数，逐字段映射和目标 uid 预览。</td></tr>
+<tr><th>门禁</th><td>身份字段和必填字段缺失时禁止发布；样本试运行不能写正式图谱；绝对路径不得进入 source_uri。</td></tr>
+<tr><th>接口与验收</th><td>GET/POST /mappings、POST /mappings/{id}/dry-run；同一输入与同一契约重跑结果确定且不产生重复身份。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="kg08"><div class="page-head"><div><h4>KG-08 审核中心</h4><p>统一承接政策语义、指标、规则、本体、映射、产品和配置变更审核。</p></div><div class="phase-set"><span class="tag p1">一期</span><span class="tag p2">二期扩展产品审核</span></div></div><div class="page-body"><table>
+<tr><th>队列字段</th><td>对象类型、标题/编码、变更类型、提交人、当前节点、到达时间、SLA、风险等级、影响资产数、快照基线。</td></tr>
+<tr><th>审核视图</th><td>变更前后差异、真源证据、自动校验、影响分析、评论、历史决定；按对象加载专用复核组件。</td></tr>
+<tr><th>主要操作</th><td>认领、转交、评论、要求修改、批准、驳回、批量批准低风险项；高风险和破坏性变更禁止批量通过。</td></tr>
+<tr><th>规则</th><td>提交人与最终审核人分离；审核决定不可修改，只能通过新的变更流程纠正。</td></tr>
+<tr><th>接口与验收</th><td>GET /reviews/inbox、POST /reviews/{id}/decision；每次决定记录人、时间、意见、证据和对象版本。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="kg09"><div class="page-head"><div><h4>KG-09 版本与快照</h4><p>查看稳定身份、不可变版本、发布快照、跨库对账和版本差异。</p></div><div class="phase-set"><span class="tag p1">一期基础</span></div></div><div class="page-body"><table>
+<tr><th>列表字段</th><td>snapshot_id、标签、状态、基线快照、ingestion_run_id、资产/关系变更数、OpenMetadata 修订、索引批次、发布人和时间。</td></tr>
+<tr><th>主要操作</th><td>查看变更摘要、比较快照、查看暂存资产、执行发布前检查、发布、回滚当前指针、导出变更清单。</td></tr>
+<tr><th>发布门禁</th><td>Schema、引用、唯一性、双库对账、隔离阈值、必需资产、Chunk/引用完整性通过；失败保持上一成功快照。</td></tr>
+<tr><th>规则</th><td>回滚切换 current 指针，不删除新版本；历史快照只读；同一业务事件共用 ingestion_run_id。</td></tr>
+<tr><th>接口与验收</th><td>GET /snapshots、POST /snapshots/{id}/publish、/rollback、/compare；历史查询结果与当时版本关系一致。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="kg10"><div class="page-head"><div><h4>KG-10 冲突、隔离与质量待办</h4><p>集中处理未知引用、重复主键、来源冲突、敏感内容和解析失败。</p></div><div class="phase-set"><span class="tag p1">一期</span><span class="tag pc">持续建设</span></div></div><div class="page-body"><table>
+<tr><th>分类</th><td>Schema 错误、未知引用、重复键、真源冲突、血缘低置信、敏感信息、引用断裂、索引失败、双库不一致。</td></tr>
+<tr><th>列表字段</th><td>问题 ID、批次、资产、类型、严重度、原因、原始定位、建议动作、负责人、状态、首次/最近发生时间。</td></tr>
+<tr><th>主要操作</th><td>认领、修正映射、关联已有资产、确认人工血缘、标记误报、重新校验、批量重试、升级为规则候选。</td></tr>
+<tr><th>规则</th><td>不允许“忽略并发布”无理由操作；豁免必须有审批人、原因、范围、到期时间和审计记录。</td></tr>
+<tr><th>接口与验收</th><td>GET /quality/issues、POST /quality/issues/{id}/resolve|retry|waive；所有未入库记录都有可定位原因。</td></tr>
+</table></div></div>
+</section>
+
+<section id="s7">
+<h2 class="sec"><span class="no">7</span>自动化协同功能详细设计</h2>
+
+<div class="page-spec" id="au01"><div class="page-head"><div><h4>AU-01 Skill 与 API 目录及发布运行</h4><p>集中治理可调用能力、Skill 本地不可变发布、固定模型/API 版本绑定、受限执行和审计。</p></div><div class="phase-set"><span class="tag p1">一期核心</span><span class="tag p2">二期增加方案能力</span></div></div><div class="page-body"><table>
+<tr><th>导航与视图</th><td>“能力目录”“Skill 上传与发布”“LLM Profile”“执行记录”“API 登记”五个视图；代码内置 API 由 Git/OpenAPI 管理，Managed API 在页面进行版本化治理。</td></tr>
+<tr><th>目录字段</th><td>能力 ID、名称、类型、阶段、current 版本、package SHA、状态、负责人、输入/输出 Schema、依赖规则、固定 LLMProfileVersion、固定 API capability bindings、最近调用、成功率和运行方式。</td></tr>
+<tr><th>版本字段</th><td>skill_id、version、package_sha256、manifest/依赖锁摘要、release_path（服务端脱敏）、venv 指纹、入口、资源策略、llm_profile_id/version、capability_bindings、构建/冒烟结果、创建人/时间、READY/current/revoked 状态。</td></tr>
+<tr><th>详情页签</th><td>概览、调用契约、规则依赖、示例、版本、发布记录、运行记录、权限；二期增加组装/产品生成能力。</td></tr>
+<tr><th>主要操作</th><td>查找能力、上传 ZIP、预检、查看隔离原因、发布、激活、回滚、比较版本、查看固定模型、申请权限；在 current/READY SkillVersion 行发起同步受控执行；在独立执行记录视图筛选和查看证据；手工登记或受控导入 OpenAPI operation，执行 API DRAFT 试调、READY、唯一 current ACTIVE、废弃和紧急撤销。第一版不提供异步取消。</td></tr>
+<tr><th>上传与发布</th><td>ZIP → staging → 安全/契约校验 → 解析 <code>capability_dependencies</code> → 为每个 alias 选择满足约束的 ACTIVE API 精确版本 → 每版本独立 venv 离线构建 → 冒烟 → READY；绑定冻结 capability_id/version/contract_hash/operation_id/adapter/input_mapping，失败不影响旧 current，同一 skill_id/version 不得用不同包或绑定覆盖。</td></tr>
+<tr><th>LLM 规则</th><td>LLMProfileVersion 创建后为 DRAFT/PENDING；“API 格式”是受控协议类型，一期只可下拉选择 OpenAI 或 Anthropic，不允许输入自由 Provider 名。管理员直接填写真实 API 地址与 API Key；地址明文入控制库，Key 由 Portal 以 AES-256-GCM 加密，页面和读取 API 只显示“已配置”。OpenAI 格式按 <code>GET /models/{model}</code> + Bearer 测试，Anthropic 格式按同路径 + <code>x-api-key</code> + <code>anthropic-version: 2023-06-01</code> 测试，不调用 token 生成。测试通过后才可激活；生成型 Skill 发布必须绑定精确且 ACTIVE/PASSED 的 LLMProfileVersion。无原地修改：修改操作克隆新 SemVer，Key 留空继承加密信封；DRAFT 可删除，ACTIVE/RETIRED 可撤销，current Skill 正在绑定时不得撤销。试调和执行界面不显示临时模型选择，API 出现 provider/model/profile/base_url/api_key/行为参数覆盖时稳定返回 422。</td></tr>
+<tr><th>Managed API 规则</th><td>支持手工登记和受控 OpenAPI 文件/URL 预览；版本状态为 DRAFT→TESTING→READY→ACTIVE→DEPRECATED/REVOKED，每个 capability 仅一个 current ACTIVE。版本冻结 method、operation kind、目标、path、transport plan、输入/输出 Schema、认证信封、contract hash 与 adapter config hash；Skill 发布只能冻结满足 manifest 约束的唯一 ACTIVE 精确版本。认证 Secret 复用同一 0600 keyring 密钥材料但使用独立 AAD，Secret/密文永不回显，Viewer 的 base URL 脱敏。目标同时受 hostname/port/CIDR 白名单约束；变更型只允许 POST 且必须有上游幂等 header 和 dry-run/专用测试路径。DEPRECATED 历史冻结绑定仍可执行，REVOKED 立即以 <code>MANAGED_API_REVOKED</code> fail closed，不自动换版。</td></tr>
+<tr><th>执行规则</th><td>仅 SkillRunner 允许执行；API/Portal 主进程不 import Skill。Portal 从能力目录或发布页选择已激活 Skill，仅在 current/READY 版本显示“受控执行”；弹窗自动锁定 skill_id/version 和已发布 capability bindings，按 input_schema 生成表单并允许不含文件字段的高级 JSON，不允许手工填写 Skill ID、选择其他版本、改选 API、提交 URL/Adapter/认证或覆盖固定模型。服务端在启动 Skill 前按 bindings 顺序通过受信 Adapter 预取 API：必需依赖失败则记录 trace 后返回 <code>SKILL_CAPABILITY_PREFETCH_FAILED</code> 且不启动 Skill，可选依赖失败保留 trace 后继续；脱敏结果注入 <code>SkillInvocation.capabilities[alias]</code>，认证永不进入 Skill。Manifest 历史 <code>type:file</code> 规范化为 <code>type:string + format:file + x-input-kind:file</code>；文件字段只显示文件控件，原始字节先流式暂存并换取一次性 <code>skill-input://SIF-...</code>，禁止手填宿主路径、URL 或引用。服务端校验扩展名、大小、SHA、用户、精确 READY SkillVersion 与有效期，创建执行时在同一 PostgreSQL 事务绑定并消费，Runner 再校验并复制为 workspace 内只读输入。Python <code>module:function</code> 入口接收兼容 <code>SkillInvocation</code> 的对象，使用 <code>.inputs/.capabilities/.output_dir/.workspace_dir</code>；不直接接收裸 dict。旧式 <code>outputs.*.path</code> 由 Runner 将标准 <code>artifacts + metrics</code> 投影为 Manifest 已声明的 workspace <code>outputs/</code> 相对路径，任何工作区外产物都拒绝。独立“执行记录”视图只读，展示 capability bindings、调用状态/错误码、响应 hash、规则快照和 context hash。执行入队时冻结 SkillVersion、package SHA、LLMProfileVersion、API bindings、资源策略和文件名/大小/SHA 脱敏元数据；固定模型或必需 API 失败时不得换模、换 API 或绕过。</td></tr>
+<tr><th>存储边界</th><td>执行真源为本机 <code>skill-store/releases</code>；PostgreSQL <code>kg_control_db</code> 存目录/状态/审计和 Managed API identity/version/current/test/audit；MinIO 不保存 Skill/Managed API 配置，不解析 current、不运行、不做故障回退。</td></tr>
+<tr><th>权限</th><td>上传、验证、发布、激活/回滚、LLM Profile 管理、试调/执行分别授权；Managed API 查看要求已认证身份，登记/导入/试调为 <code>api_registry_editor</code>，激活/废弃/撤销为 <code>api_registry_publisher</code>；发布者不得修改 Profile 内容，LLM 管理员不得绕过 Skill 发布门禁。</td></tr>
+<tr><th>接口</th><td>保留 GET <code>/api/v1/capabilities</code>、GET <code>/api/v1/capabilities/{id}</code>、POST <code>/api/v1/capabilities/{id}/test</code>；新增 Skill/LLM 生命周期接口，以及 <code>/api/v1/managed-apis</code> identity/list、<code>/managed-apis/imports/file|url/preview</code>、<code>/imports/{preview_id}/commit</code>、<code>/managed-apis/{id}/versions</code>、版本 test/activate/deprecate/revoke/delete 和 audit-events。所有写操作携带 Idempotency-Key，生命周期操作携带 If-Match。</td></tr>
+<tr><th>验收</th><td>调用示例与 OpenAPI/skill.json 一致；恶意包阻断率 100%；READY 内容/环境/LLM/API 绑定哈希一致率 100%；原子激活/回滚 100%；运行时模型/API 覆盖阻断率 100%；必需 API 失败后 Skill 启动数 0；每次 API 调用均可回溯固定版本、响应 hash、trace 和规则快照；Managed API Secret/密文/Viewer 目标泄漏数 0，非白名单/redirect/DNS 漂移阻断率 100%，同 capability 多 ACTIVE 数 0，REVOKED 自动换版数 0；文件字段识别率 100%，跨用户/跨版本/过期/重复消费/篡改引用阻断率 100%，宿主路径手填成功数 0；主进程导入、路径/网络/资源逃逸、Secret 泄漏均为 0。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="au02"><div class="page-head"><div><h4>AU-02 规则能力查询与适用性</h4><p>治理规则内容、适用性和版本；调用复用 AU-01 已登记的 <code>rules.resolve</code> API 能力。</p></div><div class="phase-set"><span class="tag p1">一期核心</span></div></div><div class="page-body"><table>
+<tr><th>查询方式</th><td>按 rule_id 精确获取；按 stage、domain、applies_layer、applies_object、专业和快照批量获取。</td></tr>
+<tr><th>返回字段</th><td>规则 ID、版本、级别、statement、rationale、正反例、check、真源、快照、适用判断、调用追踪 ID。</td></tr>
+<tr><th>主要操作</th><td>查看 <code>rules.resolve</code> 登记状态、按规则上下文查询/试调、查看匹配原因、比较规则版本、复制响应、报告规则不适用；不提供“新建 API 契约”，传输契约统一回到 AU-01/OpenAPI 管理。</td></tr>
+<tr><th>执行语义</th><td>MUST 失败触发 fail/retry；SHOULD 产生 warn；MAY 仅提示；调用方不得自行改变级别。</td></tr>
+<tr><th>接口与验收</th><td>GET <code>/api/v1/rules/{id}</code>、POST <code>/api/v1/rules/resolve</code>；其中 <code>rules.resolve</code> 在 AU-01 注册为 API capability 和受信 Adapter。Skill 只能通过发布时固定的 binding 消费，不直连 Neo4j、不在 AU-02 复制一套同名接口。同一快照和输入返回确定规则集合，调用日志可追溯到执行任务。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="au03"><div class="page-head"><div><h4>AU-03 自动化任务中心</h4><p>一期完成 TFS 手工作业配置、候选选择和固定工作流执行；二期在同一作业模型上增加自动调度。</p></div><div class="phase-set"><span class="tag p1">一期手工作业闭环</span><span class="tag p2">二期自动调度</span></div></div><div class="page-body"><table>
+<tr><th>页签</th><td><b>作业配置</b>、<b>手工作业</b>、<b>执行队列</b>、<b>自动调度（二期）</b>。自动调度在一期只显示规划和预留字段，编辑与启用按钮禁用并标识“二期”。</td></tr>
+<tr><th>作业配置</th><td>左侧稳定作业身份列表，右侧不可变版本和 Workflow 步骤链。只可选择 SM-05 ACTIVE TFS IntegrationVersion，保存 ID/条件检索、字段映射、固定 WorkflowVersion、人工审批、并发、超时和重试。主要按钮为新建作业配置、新建/复制版本、测试配置、激活版本、停用和查看冻结配置。</td></tr>
+<tr><th>手工作业</th><td>四步向导：①选择 ACTIVE 作业版本和 ID/条件检索；②服务端回源读取 Revision 并展示候选，支持全选/取消全选；③确认字段映射、WorkflowVersion、固定 Skill 步骤、审批策略和预计 Job 数；④创建一个 JobRun 和逐 Work Item AutomationJob。未提交候选不得创建 Job。</td></tr>
+<tr><th>执行队列</th><td>列表字段包含 run/job ID、Work Item ID/Revision、作业/工作流版本、状态、当前步骤、进度、发起/审批人、时间和 attempt。详情展示冻结上下文、逐步骤 SkillVersion、输入输出摘要、事件、日志、产物和错误。支持审批并执行、拒绝、执行前取消、受控重试、查看 TFS、日志和产物。</td></tr>
+<tr><th>工作流</th><td>作业只绑定不可变 WorkflowVersion。即使当前仅有 <code>policy_interpretation</code>，也以单步骤工作流保存；后续增加 Skill 时创建新 WorkflowVersion 和作业版本，不修改历史 Job。</td></tr>
+<tr><th>一期触发</th><td>仅 MANUAL；通用 TriggerContext 固定包含 <code>trigger_type/triggered_by/trigger_ref/scheduled_for/schedule_id/schedule_version</code>，手工运行的调度字段为空。定时轮询、Webhook、自动审批和自动回写关闭。</td></tr>
+<tr><th>二期触发</th><td>增加 Cron/固定间隔、时区、生效期、暂停恢复、补跑、游标、数据库租约、并发背压、熔断和告警；scheduler 必须复用一期 Discovery、JobRun、Workflow、Execution 服务。</td></tr>
+<tr><th>状态</th><td>JobRun 聚合批次状态；AutomationJob 基线为 QUEUED → AWAITING_APPROVAL → DISPATCHING → RUNNING → SUCCEEDED，异常进入 FAILED/PARTIAL_FAILED，取消进入 CANCELLING → CANCELLED；每个 Workflow Step 独立留痕。重试不覆盖原证据。</td></tr>
+<tr><th>幂等与冻结</th><td>同一 job_definition_version + work_item_id + revision + workflow_version + target_binding_hash 只创建一个初始 Job；冻结 TFS、作业、工作流、Skill/API/LLM binding、输入哈希、授权决策和触发上下文。版本被撤销时失败，不自动换目标。</td></tr>
+<tr><th>安全边界</th><td>Work Item 标题、说明、附件和评论只可映射为强类型业务输入；禁止转换为任意命令（含 Shell/Git）、Python 模块、脚本/宿主路径、URL、Header、Secret、LLM Profile 或模型行为参数。</td></tr>
+<tr><th>界面确认检查点</th><td>第一轮研发只实现以上页面布局、按钮、空状态和静态交互，在真实 Portal 页面确认；不新增迁移、不调用新业务接口、不写数据库。用户确认后才继续后端模型、接口、TFS 候选查询和 Workflow 执行。</td></tr>
+<tr><th>接口与验收</th><td>后续一期接口按 job-definitions、discovery-sessions、job-runs、jobs/steps/events/artifacts 拆分；同一 Revision 重复提交不重复执行，未审批不得执行，手工和二期调度生成相同 JobRun/Job/Step 结构。详见《AU-03两阶段功能设计说明书_V1.0.md》。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="au04"><div class="page-head"><div><h4>AU-04 数据装载批次</h4><p>管理 staging、校验、双库写入、对账与快照发布。</p></div><div class="phase-set"><span class="tag p1">一期基础</span></div></div><div class="page-body"><table>
+<tr><th>批次字段</th><td>run_id、来源、mapping_version、ontology_version、基线快照、状态、新增/更新/失效/未变/隔离/冲突、发起人。</td></tr>
+<tr><th>主要操作</th><td>新建批次、选择契约与数据范围、预检、执行、暂停/取消、查看隔离、跨库对账、提交发布、重跑。</td></tr>
+<tr><th>状态</th><td>CREATED → STAGING → VALIDATING → WRITING → RECONCILING → READY_TO_PUBLISH → PUBLISHED；异常进入 FAILED/CANCELLED。</td></tr>
+<tr><th>门禁</th><td>loader 只能写暂存版本；发布前必须通过唯一性、引用、双库对账和阈值检查；失败不切 current 指针。</td></tr>
+<tr><th>接口与验收</th><td>POST /ingestion/runs、GET /ingestion/runs/{id}、POST /validate|publish|cancel；同批次重跑不产生重复节点、版本或关系。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="au05"><div class="page-head"><div><h4>AU-05 检索索引批次</h4><p>管理 Chunk、敏感检查、Embedding、全文/向量索引、金标冒烟和双索引切换。</p></div><div class="phase-set"><span class="tag p1">一期</span><span class="tag pc">持续优化</span></div></div><div class="page-body"><table>
+<tr><th>批次字段</th><td>retrieval_run_id、snapshot_id、chunk_profile、embedding_profile、retrieval_config、security_partition、状态、处理/失败数、质量指标。</td></tr>
+<tr><th>主要操作</th><td>创建增量/全量批次、预览 Chunk、执行敏感检查、构建索引、运行金标、比较新旧索引、申请切换、回滚。</td></tr>
+<tr><th>发布门禁</th><td>Variant、Embedding、ACL 修订、引用与索引计数一致；必需资产失败率≤1%；Recall@10、nDCG@10 和延迟达标。</td></tr>
+<tr><th>降级</th><td>新索引失败继续使用上一成功索引；无可用向量索引时精确/全文/图检索仍可用并显示降级。</td></tr>
+<tr><th>接口与验收</th><td>POST /retrieval/runs、GET /retrieval/runs/{id}、POST /evaluate|activate|rollback；active profile 切换可逆且有审计。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="au06"><div class="page-head"><div><h4>AU-06 执行结果回流</h4><p>把 Skill 执行、校验失败、人工意见和采用结果沉淀为知识改进候选。</p></div><div class="phase-set"><span class="tag p1">一期核心</span><span class="tag p2">二期扩展方案回流</span><span class="tag pc">持续建设</span></div></div><div class="page-body"><table>
+<tr><th>回流来源</th><td>规则执行结果、生成/校验差异、人工验收意见、检索采用、血缘确认、方案缺口关闭。</td></tr>
+<tr><th>候选字段</th><td>candidate_id、来源任务、关联规则/资产、失败模式、证据、建议动作、跨专业出现次数、状态、责任人。</td></tr>
+<tr><th>主要操作</th><td>聚合相似候选、转为规则/字典/血缘/产品缺口、提交评审、驳回噪声、查看修复后效果。</td></tr>
+<tr><th>晋升规则</th><td>候选先进入待评审区；跨专业稳定并通过复核后才创建 active 知识版本，不能自动改线上规则。</td></tr>
+<tr><th>接口与验收</th><td>POST /feedback、GET /feedback/candidates、POST /feedback/{id}/promote；候选到知识版本的证据链完整。</td></tr>
+</table></div></div>
+</section>
+
+<section id="s8">
+<h2 class="sec"><span class="no">8</span>运营管理功能详细设计</h2>
+
+<div class="page-spec" id="op01"><div class="page-head"><div><h4>OP-01 治理看板</h4><p>量化知识规模、质量、复用、漂移、检索和任务闭环。</p></div><div class="phase-set"><span class="tag p1">一期基线</span><span class="tag pc">持续建设</span></div></div><div class="page-body"><table>
+<tr><th>指标</th><td>节点/关系增长、政策原文件/版本数、文件 READY/隔离/预览失败率、MinIO 容量、规则可执行覆盖率、血缘完整度、核心路径完整率、漂移率、检索命中/采用、降级率、引用完整率、任务积压。</td></tr>
+<tr><th>筛选</th><td>专业、资产类型、时间、快照、环境、责任团队；每项指标显示口径、数据源、更新时间和目标。</td></tr>
+<tr><th>主要操作</th><td>查看趋势、下钻问题清单、订阅异常、导出报告、进入待办；不允许在看板直接修改业务数据。</td></tr>
+<tr><th>接口与验收</th><td>GET /metrics/knowledge、/retrieval、/operations；指标与明细可对账，权限过滤不造成数据泄漏。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="op02"><div class="page-head"><div><h4>OP-02 服务状态</h4><p>查看门户、MinIO、ClamAV/预览 Worker、Neo4j、OpenMetadata、PostgreSQL、搜索、Embedding、LLM 和编排器健康。</p></div><div class="phase-set"><span class="tag p1">一期</span><span class="tag pc">持续建设</span></div></div><div class="page-body"><table>
+<tr><th>状态字段</th><td>组件、版本、健康、延迟、失败率、容量、最近心跳、依赖、当前降级、负责人、运行手册；MinIO 额外显示桶用量、对象版本数、PUT/GET 错误和独立备份新鲜度。</td></tr>
+<tr><th>主要操作</th><td>查看依赖拓扑、打开日志/指标、进入告警、执行受控健康检查；启停服务仍通过运维平台。</td></tr>
+<tr><th>规则</th><td>业务用户仅见简化状态；管理员见详细版本与依赖；不得展示 Secret、连接串或敏感日志。</td></tr>
+<tr><th>接口与验收</th><td>GET /operations/services、/health-summary；健康结论与实际降级标识一致。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="op03"><div class="page-head"><div><h4>OP-03 巡检与告警</h4><p>将漂移、孤儿、断裂血缘、索引异常和资源风险转化为可处置告警。</p></div><div class="phase-set"><span class="tag p1">一期基线</span><span class="tag pc">持续建设</span></div></div><div class="page-body"><table>
+<tr><th>巡检项</th><td>真源漂移、孤儿节点、断裂血缘、版本滞后、规则/校验覆盖、双库不一致、Chunk/引用断裂、索引配置不一致、MinIO/PostgreSQL/SourceFile 三方不一致、文件处理积压、对象存储容量和资源阈值。</td></tr>
+<tr><th>主要操作</th><td>认领、抑制、关联待办、执行受控自愈、关闭、升级；抑制必须设置范围和到期时间。</td></tr>
+<tr><th>接口与验收</th><td>GET /inspections、/alerts、POST /alerts/{id}/ack|resolve|suppress；告警可到达 runbook 和责任人。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="op04"><div class="page-head"><div><h4>OP-04 审计日志</h4><p>不可篡改地记录上传、扫描、预览、下载、查询、规则变更、装载、人工覆盖和任务下发。</p></div><div class="phase-set"><span class="tag p1">一期</span><span class="tag pc">持续建设</span></div></div><div class="page-body"><table>
+<tr><th>字段</th><td>event_id、时间、主体、角色、动作、对象、专业/安全域、请求摘要、结果、request_id/job_id/run_id、策略版本、来源 IP。</td></tr>
+<tr><th>主要操作</th><td>组合查询、查看关联事件链、按授权导出、生成审计报告；不提供删除和修改入口。</td></tr>
+<tr><th>安全</th><td>请求摘要脱敏；普通用户只能看自己的操作记录；审计员跨域读取需单独授权。</td></tr>
+<tr><th>接口与验收</th><td>GET /audit/events、/audit/events/{id}/chain；关键写操作和敏感读操作记录完整率 100%。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="op05"><div class="page-head"><div><h4>OP-05 备份与恢复</h4><p>管理备份策略、备份结果、恢复演练和跨组件一致性验证。</p></div><div class="phase-set"><span class="tag p1">一期基线</span><span class="tag pc">持续建设</span></div></div><div class="page-body"><table>
+<tr><th>对象</th><td>MinIO 政策原件与对象版本、Neo4j、OpenMetadata/PostgreSQL、搜索索引、配置仓库、PublishedSnapshot 控制数据、审计记录。</td></tr>
+<tr><th>页面字段</th><td>策略、频率、保留期、目标、最近成功/失败、校验结果、RPO/RTO、恢复演练、责任人。</td></tr>
+<tr><th>主要操作</th><td>查看备份、发起受控恢复演练、记录结果、下载报告、关联告警；生产恢复必须走变更审批。</td></tr>
+<tr><th>接口与验收</th><td>GET /operations/backups、POST /recovery-drills；MinIO 原件复制到独立故障域且能按对象版本/SHA-256 恢复；试点 RPO≤24h、RTO≤4h，季度演练证明文件/数据库/图/索引一致。</td></tr>
+</table></div></div>
+</section>
+
+<section id="s9">
+<h2 class="sec"><span class="no">9</span>系统管理功能详细设计</h2>
+
+<div class="page-spec" id="sm01"><div class="page-head"><div><h4>SM-01 用户与角色</h4><p>本阶段复用现有本地账号登录，补齐真实用户与内置角色管理；不在此配置 TFS/LLM 凭证。</p></div><div class="phase-set"><span class="tag p1">细化设计待确认</span></div></div><div class="page-body"><table>
+<tr><th>设计状态</th><td>2026-08-31：总体范围已确认，SM-01 细化稿待确认；未实施。详见<a href="SM-01用户与角色管理独立阶段设计说明书_V1.0.md">独立阶段设计</a>及<a href="SM-01用户与角色管理数据库及接口设计说明书_V1.0.md">数据与接口设计</a>。</td></tr>
+<tr><th>布局</th><td>用户管理/角色管理两个页签；紧凑查询条、用户表、分页和右侧编辑抽屉。首屏读取状态明确，不重复大标题，不增加统计大卡片或逐条审计面板。</td></tr>
+<tr><th>用户字段</th><td>用户名、显示名称、角色多选、启用状态、临时锁定、最近登录；稳定 user_id 由服务端生成，密码只写且不可逆哈希保存。</td></tr>
+<tr><th>主要操作</th><td>查询、新建、编辑资料/角色、启用/停用、解除锁定、重置密码；本人修改密码及首次/重置后强制改密。无物理删除、代用户登录或密码导出。</td></tr>
+<tr><th>角色</th><td>系统管理员、作业操作员、作业审批员三种内置角色，允许叠加。角色页只查看权限/成员，角色分配统一在用户抽屉，不开发自定义权限编辑器。</td></tr>
+<tr><th>阶段授权</th><td>管理员保留既有授权业务能力。普通用户本阶段只开放本人账号与改密，业务模块待完成对象级隔离后逐项开放；前端导航和后端接口同步控制，不能靠隐藏按钮实现授权。</td></tr>
+<tr><th>账号安全</th><td>保留至少一个启用管理员；角色/启停/密码变化撤销旧 Session；重置密码不启用原停用账号；所有权使用可信 user_id，不信任 X-User。</td></tr>
+<tr><th>数据与登录保护</th><td>复用控制库及原管理员；新增用户角色关联与必要字段，受控事务写入、最小权限。管理写能力检查不混入登录门禁，不恢复全库迁移校验。真正的认证核心存储故障必须明确报错，不能降级为管理员。</td></tr>
+<tr><th>接口</th><td>本阶段拟增 /api/v1/admin/users、/admin/roles、/me/password，扩展 /auth/login、/auth/me；接口尚未实现，不再把旧 /admin/principals 原型当实际契约。</td></tr>
+<tr><th>后续范围</th><td>组织同步、SSO、自定义角色、服务账号、SM-02 数据策略及 SM-05 个人凭证另行实施；不因本阶段账号可登录而声称后续权限和业务已完成。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="sm02"><div class="page-head"><div><h4>SM-02 数据权限策略</h4><p>按专业、资产类型、环境和动作配置可计算的授权策略。</p></div><div class="phase-set"><span class="tag p1">一期核心</span></div></div><div class="page-body"><table>
+<tr><th>策略字段</th><td>policy_id、主体/组、动作、专业、安全域、资产类型、环境、真源/导出/下发权限、优先级、修订、有效期。</td></tr>
+<tr><th>主要操作</th><td>新建草稿、模拟用户授权、运行负例、提交审核、发布新修订、回滚；显示有效权限来源。</td></tr>
+<tr><th>门禁</th><td>授权服务不可用时 fail closed；召回、图路径、计数、证据、缓存和 LLM 均执行相同策略修订。</td></tr>
+<tr><th>接口与验收</th><td>GET/POST /admin/authz-policies、POST /simulate；未授权标题、数量、分数、路径和证据泄漏为 0。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="sm03"><div class="page-head"><div><h4>SM-03 专业域与受控字典</h4><p>维护业务域、场景、活动、度量、单位、维度、修饰词和应用方向枚举。</p></div><div class="phase-set"><span class="tag p1">一期核心字典</span><span class="tag p2">二期应用方向</span></div></div><div class="page-body"><table>
+<tr><th>字段</th><td>字典类型、编码、名称、别名、定义、父级、状态、版本、来源、适用专业、引用数、候选来源。</td></tr>
+<tr><th>主要操作</th><td>新增候选、合并同义项、设置别名、提交审核、晋升 active、废止、查看引用影响。</td></tr>
+<tr><th>规则</th><td>编码唯一且不可复用；被引用项废止需影响分析；自由文本不得绕过候选晋升流程进入正式字典。</td></tr>
+<tr><th>接口与验收</th><td>GET/POST /dictionaries、POST /dictionary-candidates/{id}/promote；未知字典项均可追踪到处理结果。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="sm04"><div class="page-head"><div><h4>SM-04 检索、Embedding 与 LLM 配置</h4><p>分别版本化管理检索配置、EmbeddingProfile 与供 Skill 固定绑定的 LLMProfileVersion。</p></div><div class="phase-set"><span class="tag p1">一期</span><span class="tag pc">持续优化</span></div></div><div class="page-body"><table>
+<tr><th>配置对象</th><td>ChunkProfile、EmbeddingProfile、RetrievalConfig、GraphExpansionTemplate、LLMProfile/LLMProfileVersion、GoldSet、security_partition；Embedding 与 LLM Profile 不混用。</td></tr>
+<tr><th>LLM 版本字段</th><td>profile_id、version、api_format（OPENAI/ANTHROPIC）、base_url、model、behavior_params（temperature/top_p/max_tokens/seed/工具与数据策略）、secret_configured、状态、创建人/时间、使用中的 SkillVersion 数。API Key 是只写字段，不回显。</td></tr>
+<tr><th>主要操作</th><td>创建新版本、连通/合规测试、克隆为新 SemVer、激活、撤销、仅 DRAFT 物理删除、查看使用的 SkillVersion 与审计事件；LLMProfileVersion 不提供原地内容修改。</td></tr>
+<tr><th>绑定规则</th><td>SkillVersion 发布时选择精确 LLMProfileVersion；已发布 Skill 的绑定不可改。模型、API 格式、base URL、API Key 或行为参数变化必须克隆新 ProfileVersion，再发布新 SkillVersion；不得在试调/执行临时选择。</td></tr>
+<tr><th>安全</th><td>页面创建时可提交真实 API Key，但保存后只显示“已配置”，不回显 Key/密文。Key 由 Portal 以 AES-256-GCM 加密入控制库，0600 keyring 在数据库外并与数据库联合备份；缺失/解密失败时 fail closed。禁止配置外部训练留存；图扩展模板参数化且受深度/节点/时间限制。</td></tr>
+<tr><th>接口与验收</th><td>GET/POST <code>/api/v1/admin/retrieval-profiles</code>、evaluate/activate；POST <code>/api/v1/llm-profiles</code>、POST/GET <code>/api/v1/llm-profiles/{id}/versions</code>。任一版本可审计，运行时覆盖字段全量 422，固定模型不可用时换模次数 0。</td></tr>
+</table></div></div>
+
+<div class="page-spec" id="sm05"><div class="page-head"><div><h4>SM-05 统一集成与运行配置</h4><p>统一管理 Neo4j、OpenMetadata、MinIO、PostgreSQL、受控 HTTP 服务、OIDC/SSO、代码仓库、编排器及 TFS 2018 的连接身份、Secret 和不可变配置版本；TFS 只是其中一种类型，AU-03 只读引用 ACTIVE TFS 版本。</p></div><div class="phase-set"><span class="tag p1">一期基础集成 + TFS</span><span class="tag p2">二期产品与方案集成</span></div></div><div class="page-body"><table>
+<tr><th>统一目录</th><td>左侧目录必须展示全部受控集成并支持类型/环境/状态/配置来源筛选，不得固定查询 TFS_2018。卡片展示类型、runtime_binding、ACTIVE 版本、健康、最近测试及 ACTIVE_DB/ACTIVE_CACHE/ENV_FALLBACK/BOOTSTRAP_MANAGED/UNCONFIGURED。</td></tr>
+<tr><th>通用字段</th><td>integration_id/name、integration_type、runtime_binding、环境、endpoint、认证方式、Secret 信封、timeout/retry、TLS/CA/主机白名单、负责人、变更原因、版本、配置 hash 和依赖数量；type_config JSON 由判别联合 Schema 严格校验。</td></tr>
+<tr><th>类型字段</th><td>NEO4J 配置 endpoint/database/账号密码；OPENMETADATA 配置 API endpoint/密码或 Token；TFS_2018 配置 Collection/Project/Team/Repository/REST 4.1/PAT 及同步开关；MINIO、POSTGRESQL、HTTP_SERVICE、OIDC 按各自最小字段配置。只有 TFS 显示轮询、Webhook 和回写。</td></tr>
+<tr><th>主要操作</th><td>新建/复制草稿、类型 Schema 与 URL 策略校验、类型化最小权限连接测试、激活、回滚/撤销、查看运行消费者/依赖和审计；不允许从浏览器直接连接数据端口。</td></tr>
+<tr><th>生命周期</th><td>DRAFT → TESTING → READY → ACTIVE → RETIRED；紧急进入 REVOKED。同一 runtime_binding+environment 只有一个 ACTIVE；激活后不原地修改，运行中的请求和 Job 继续使用进入时冻结版本。</td></tr>
+<tr><th>运行来源</th><td>Neo4j/OpenMetadata 的 ACTIVE 版本是 Portal 正式运行配置。运行期控制库读取故障使用进程内冻结 ACTIVE_CACHE，不换源；只有无 ACTIVE 且显式启用兜底时才读取部署环境变量。冷启动控制库不可用默认 fail closed，必须由第二开关授权 ENV_FALLBACK；ACTIVE 目标失败、撤销或无法解密时不自动切换。current 变更按 config_hash 使客户端缓存失效并热切换。</td></tr>
+<tr><th>启动根依赖</th><td>kg_control_db DSN 必须继续由仓库外部署 Secret 提供，因为 SM-05 不能从尚未连接的自身数据库读取连接；页面以 BOOTSTRAP_MANAGED 只读项展示健康。其他 PostgreSQL 连接正常进入统一版本治理。</td></tr>
+<tr><th>Secret 规则</th><td>各类型 Secret 使用 AES-256-GCM 和类型/版本隔离 AAD；页面/API 只显示“已配置”和 key_id，不回显明文、密文、nonce 或 keyring。LLM Secret 仍属于 SM-04/AU-01 ProfileVersion，不并入集成 Secret。</td></tr>
+<tr><th>AU-03 边界</th><td>AU-03 只能选择指定环境的 ACTIVE TFS_2018 精确版本；Neo4j、OpenMetadata 等类型不出现在 TFS 来源选择器。Work Item 不在 SM-05 配置执行逻辑，也不得把 Secret 复制进 AU-03、AU-01、Skill ZIP 或浏览器存储。</td></tr>
+<tr><th>接口与验收</th><td>GET/POST <code>/api/v1/admin/integrations</code>、GET/POST <code>/admin/integrations/{id}/versions</code>、POST <code>/{version}/test|activate|revoke</code>、GET <code>/{id}/audit-events</code> 和 runtime-status/bootstrap；首屏同时可见 Neo4j、OpenMetadata、TFS，失败测试不影响当前 ACTIVE，存在 ACTIVE 时环境变量不能覆盖。</td></tr>
+</table></div></div>
+</section>
+
+<section id="s10">
+<h2 class="sec"><span class="no">10</span>端到端业务流程</h2>
+<h3>10.1 新政策进入知识库</h3>
+<table><thead><tr><th>步骤</th><th>处理</th><th>责任角色</th><th>系统控制</th></tr></thead><tbody>
+<tr><td>1 登记政策</td><td>登记政策稳定身份与政策版本</td><td>数据研发</td><td>编码、版本、专业和负责人校验；尚未发布</td></tr>
+<tr><td>2 上传原件</td><td>流式上传并计算 SHA-256，校验文件名、MIME、文件头、大小和重复内容</td><td>数据研发 / 文件服务</td><td>原件写入 MinIO 私有版本化桶；PostgreSQL 记录 file_version_id 和对象 version ID</td></tr>
+<tr><td>3 扫描与派生</td><td>ClamAV 扫描，生成 PDF 预览、正文/OCR 与版面定位</td><td>文件处理 Worker</td><td>失败分态展示；原件不覆盖；恶意文件隔离</td></tr>
+<tr><td>4 切分与候选</td><td>READY 文件切分条款，LLM 提取指标和字典映射候选</td><td>装载/抽取服务</td><td>绑定 file_version_id、页/段定位、模型、Prompt、输入指纹和已发布快照</td></tr>
+<tr><td>5 人工复核</td><td>在原文预览中核对证据，批准、修订或驳回</td><td>业务规则确认人</td><td>候选不能直接写正式图谱</td></tr>
+<tr><td>6 装载发布</td><td>创建 AssetVersion、SourceFile、Clause、Chunk 与版本化关系并发布快照</td><td>装载管道、技术负责人</td><td>MinIO/PostgreSQL/Neo4j 对账失败保持上一快照</td></tr>
+<tr><td>7 建索引</td><td>生成 Embedding 并运行引用和金标冒烟</td><td>检索管理员</td><td>失败时旧索引继续服务，引用必须回到同一文件版本</td></tr>
+</tbody></table>
+
+<h3>10.2 规则治理与 Skill 调用闭环</h3>
+<div class="states"><span class="s">盘点去重</span><span class="a">→</span><span class="s">规则审核发布</span><span class="a">→</span><span class="s">Skill ZIP 上传/预检</span><span class="a">→</span><span class="s">API 依赖解析/固定</span><span class="a">→</span><span class="s">离线构建与冒烟</span><span class="a">→</span><span class="s end">READY + 固定 LLM/API 绑定</span><span class="a">→</span><span class="s">激活 current</span><span class="a">→</span><span class="s">预取/受限执行</span><span class="a">→</span><span class="s">反馈候选</span></div>
+<ul><li>Skill 通过 AU-01 登记并固定版本的知识服务 API 获取规则，不直连 Neo4j，不在本地复制规则正文。</li><li>发布时固定 <code>package_sha256 + venv 指纹 + LLMProfileVersion + capability_bindings</code>；调用时固定 API trace/响应 hash/规则快照，目录 current 后续变化不影响在途任务。</li><li>执行/试调只接受业务输入和版本/幂等标识；不提供临时模型或 API 选择，固定依赖不可用时按 required 语义失败或留痕降级。</li><li>反馈只能生成候选，不自动修改 active 规则、Skill current、模型绑定或 API binding。</li></ul>
+
+<h3>10.2A Skill 发布、激活与执行流程</h3>
+<ol>
+<li>Skill 发布管理员上传 ZIP，系统流式写 staging 并记录 upload_id、文件大小和 SHA-256。</li>
+<li>服务端安全解包到新目录，校验路径、链接、设备文件、重复项、数量、深度、压缩比、Secret 和恶意内容；失败移入 quarantine。</li>
+<li>解析 skill.json、input/output Schema、入口、依赖锁、资源声明和 capability_dependencies；生成型 Skill 必须选择精确 ACTIVE LLMProfileVersion，每个 API alias 必须选择满足约束的 ACTIVE 精确 capability version。</li>
+<li>在临时构建目录创建独立 venv，仅从只读 wheelhouse 按哈希离线安装，执行契约/安全/冒烟测试。</li>
+<li>生成 runtime.json 与完整清单，原子 rename 到不可变 release 并写 READY；数据库事务登记 SkillVersion 及不可变 capability_bindings。</li>
+<li>授权人员激活或回滚；系统仅原子切换 current，禁止覆盖/修改 release。</li>
+<li>Runner 入队时解析精确版本、模型和 API 绑定，Portal 先通过受信 Adapter 预取依赖并记录 traces/context hash/规则快照，再创建独立 workspace，以受限子进程执行并记录输出/错误/资源/产物哈希。</li>
+<li>执行结果进入 AU-06 候选；任何模型或包变化都通过新版本发布，不在运行态修改。</li>
+</ol>
+
+<h3>10.3 数据装载与快照发布</h3>
+<div class="states"><span class="s">选择真源/契约</span><span class="a">→</span><span class="s">staging</span><span class="a">→</span><span class="s">Schema/引用校验</span><span class="a">→</span><span class="s">双库暂存写入</span><span class="a">→</span><span class="s">对账</span><span class="a">→</span><span class="s end">PublishedSnapshot</span></div>
+<p>任何失败记录进入隔离区；loader 不得直接切换 current。删除通过关闭有效期和 deprecated 表达，不物理删除历史身份与版本。</p>
+
+<h3>10.4 检索与证据闭环</h3>
+<ol><li>先编译用户、动作和专业域授权谓词。</li><li>精确、全文和向量通道在授权范围内并行召回。</li><li>RRF 融合后只对 Top20 种子执行一次受控图扩展。</li><li>应用版本、状态、专业和用户筛选并生成可解释排序。</li><li>返回结果、证据、真源和关系路径；问答模式再调用 LLM。</li><li>记录有用/无用、采用和继续下钻反馈，进入配置评审。</li></ol>
+
+<h3>10.5 方案组装与缺口回流（二期）</h3>
+<ol><li>产品/方案人员选择方向、系统、形态、角色与专业。</li><li>求解 Requirement→ImplementationOption→NEEDS，输出 READY/UNLOCKABLE/GAP/UNKNOWN。</li><li>展示产品树、前置系统 ROI、缺口任务和评分证据。</li><li>授权用户勾选缺口并按依赖拓扑下发编排器。</li><li>产出经核验入图，原缺口关闭并触发方案重算。</li></ol>
+
+<h3>10.6 本体与映射变更</h3>
+<p>RFC 提案 → 兼容性判定 → 影响分析 → 自动校验 → 审核 → 迁移演练 → 发布本体/契约版本 → 装载验证 → 快照发布。破坏性变更缺少迁移或回滚方案时流程必须终止。</p>
+</section>
+
+<section id="s11">
+<h2 class="sec"><span class="no">11</span>状态与审批设计</h2>
+<div class="wide"><table><thead><tr><th>对象</th><th>正常状态</th><th>异常/终止状态</th><th>关键约束</th></tr></thead><tbody>
+<tr><td>通用知识资产</td><td>DRAFT → PENDING_REVIEW → APPROVED → ACTIVE → DEPRECATED → ARCHIVED</td><td>REJECTED</td><td>ACTIVE 只能由发布快照产生；历史版本只读</td></tr>
+<tr><td>规则卡</td><td>DRAFT → VALIDATED → PENDING_REVIEW → APPROVED → ACTIVE → DEPRECATED</td><td>VALIDATION_FAILED / REJECTED</td><td>MUST 的 Check 或豁免必填；提交与终审分离</td></tr>
+<tr><td>政策候选</td><td>CREATED → EXTRACTING → VALIDATING → PENDING_REVIEW → APPROVED → PUBLISHED</td><td>FAILED / REJECTED</td><td>APPROVED 不等于已发布事实</td></tr>
+<tr><td>政策文件</td><td>UPLOADING → STORED → SCANNING → PREVIEWING → EXTRACTING → READY</td><td>UPLOAD_FAILED / REJECTED_SECURITY / PREVIEW_FAILED / EXTRACT_FAILED / QUARANTINED / DEPRECATED</td><td>READY + 人工审核才可发布；重处理不覆盖原件；历史对象版本只读</td></tr>
+<tr><td>装载批次</td><td>CREATED → STAGING → VALIDATING → WRITING → RECONCILING → READY_TO_PUBLISH → PUBLISHED</td><td>FAILED / CANCELLED / PARTIAL_FAILED</td><td>发布前不切 current</td></tr>
+<tr><td>索引批次</td><td>CREATED → CHUNKING → EMBEDDING → INDEXING → EVALUATING → READY → ACTIVE</td><td>FAILED / PARTIAL_FAILED / ROLLED_BACK</td><td>新索引失败继续使用上一成功索引</td></tr>
+<tr><td>异步任务</td><td>QUEUED → RUNNING → SUCCEEDED</td><td>CANCELLING → CANCELLED / FAILED / PARTIAL_FAILED</td><td>重试生成新 attempt，不覆盖旧记录</td></tr>
+<tr><td>SkillVersion</td><td>UPLOADING → STAGED → SCANNING → VALIDATING → BUILDING → SMOKE_TESTING → READY → ACTIVE</td><td>QUARANTINED / VALIDATION_FAILED / BUILD_FAILED / TEST_FAILED / REVOKED</td><td>只有 READY 可激活；ACTIVE/current 仅指针；release、LLM 和 capability bindings 不可改</td></tr>
+<tr><td>SkillExecution</td><td>QUEUED → STARTING → RUNNING → SUCCEEDED</td><td>FAILED / TIMED_OUT / CANCEL_REQUESTED → CANCELLED / RESOURCE_EXCEEDED</td><td>入队即冻结包、模型、API bindings 和资源策略；预取补写 traces/context hash/规则快照；失败不换模/换 API；终止整个进程组</td></tr>
+<tr><td>SkillInputFile</td><td>STAGED → CONSUMED</td><td>EXPIRED</td><td>只允许同执行人、同 SkillVersion、同字段一次性消费；CONSUMED/EXPIRED 为终态</td></tr>
+<tr><td>质量问题</td><td>OPEN → ASSIGNED → IN_PROGRESS → RESOLVED → VERIFIED → CLOSED</td><td>WAIVED</td><td>WAIVED 必须有到期时间和审批</td></tr>
+<tr><td>方案对象</td><td>READY / UNLOCKABLE / GAP / UNKNOWN</td><td>STALE</td><td>上游或算法版本变化后结果置 STALE 并重算</td></tr>
+</tbody></table></div>
+<h3>11.1 审批路由</h3>
+<table><thead><tr><th>对象</th><th>提交人</th><th>业务审核</th><th>技术审核</th><th>发布授权</th></tr></thead><tbody>
+<tr><td>政策、指标、规则</td><td>数据研发</td><td>业务规则确认人</td><td>技术负责人（涉及执行/接口时）</td><td>授权发布人</td></tr>
+<tr><td>SkillVersion</td><td>AI 应用研发</td><td>依赖业务域负责人（如涉及专业规则）</td><td>安全/技术负责人确认包、依赖、沙箱和固定模型</td><td>Skill 发布管理员激活 current</td></tr>
+<tr><td>LLMProfileVersion</td><td>LLM 配置管理员</td><td>数据/合规负责人确认使用边界</td><td>AI 平台/安全确认 API 格式、模型、参数和 Secret</td><td>授权配置发布人；不能直接修改既有 SkillVersion</td></tr>
+<tr><td>本体破坏性变更</td><td>本体管理员</td><td>受影响域负责人</td><td>架构/技术负责人</td><td>变更委员会或指定负责人</td></tr>
+<tr><td>检索配置激活</td><td>检索管理员</td><td>金标集业务复核人</td><td>AI 应用/技术负责人</td><td>检索管理员之外的授权人</td></tr>
+<tr><td>产品/方案规则</td><td>产品或数据研发</td><td>产品/业务负责人</td><td>技术负责人</td><td>产品治理授权人</td></tr>
+</tbody></table>
+</section>
+
+<section id="s12">
+<h2 class="sec"><span class="no">12</span>权限与审计设计</h2>
+<h3>12.1 功能权限矩阵</h3>
+<div class="wide"><table><thead><tr><th>功能</th><th>查询者</th><th>数据研发</th><th>业务确认人</th><th>本体/检索/Skill/LLM 管理员</th><th>技术负责人</th><th>运维</th><th>审计员</th></tr></thead><tbody>
+<tr><td>查询、图谱、证据</td><td class="matrix-yes">允许</td><td class="matrix-yes">允许</td><td class="matrix-yes">允许</td><td class="matrix-yes">允许</td><td class="matrix-yes">允许</td><td class="matrix-part">按需</td><td class="matrix-part">按审计范围</td></tr>
+<tr><td>Skill 上传/验证</td><td class="matrix-no">禁止</td><td class="matrix-part">提交包</td><td class="matrix-no">禁止</td><td class="matrix-yes">Skill 发布管理员</td><td class="matrix-part">审批</td><td class="matrix-part">排障</td><td class="matrix-no">只读审计</td></tr>
+<tr><td>Skill 发布/激活/回滚</td><td class="matrix-no">禁止</td><td class="matrix-no">禁止</td><td class="matrix-part">业务确认</td><td class="matrix-yes">Skill 发布管理员</td><td class="matrix-yes">技术审核</td><td class="matrix-part">应急回滚</td><td class="matrix-no">只读审计</td></tr>
+<tr><td>LLM ProfileVersion</td><td class="matrix-no">禁止</td><td class="matrix-no">禁止</td><td class="matrix-part">合规确认</td><td class="matrix-yes">LLM 配置管理员</td><td class="matrix-part">审批</td><td class="matrix-part">Secret 轮换</td><td class="matrix-no">只读审计</td></tr>
+<tr><td>上传政策原件</td><td class="matrix-no">禁止</td><td class="matrix-yes">允许</td><td class="matrix-no">禁止</td><td class="matrix-part">排障</td><td class="matrix-part">审批</td><td class="matrix-part">应急受控</td><td class="matrix-no">禁止</td></tr>
+<tr><td>预览/下载原件</td><td class="matrix-part">按数据范围/动作</td><td class="matrix-yes">允许</td><td class="matrix-yes">允许</td><td class="matrix-part">管理范围</td><td class="matrix-yes">允许</td><td class="matrix-part">排障最小权限</td><td class="matrix-part">按审计范围</td></tr>
+<tr><td>重处理/废止文件</td><td class="matrix-no">禁止</td><td class="matrix-part">重处理/提交废止</td><td class="matrix-no">禁止</td><td class="matrix-part">重处理</td><td class="matrix-yes">批准废止</td><td class="matrix-part">运行处置</td><td class="matrix-no">禁止</td></tr>
+<tr><td>编辑知识草稿</td><td class="matrix-no">禁止</td><td class="matrix-yes">允许</td><td class="matrix-part">修订建议</td><td class="matrix-part">所属对象</td><td class="matrix-part">应急受控</td><td class="matrix-no">禁止</td><td class="matrix-no">禁止</td></tr>
+<tr><td>审核规则/指标</td><td class="matrix-no">禁止</td><td class="matrix-no">不可终审自己提交</td><td class="matrix-yes">允许</td><td class="matrix-part">技术项</td><td class="matrix-part">技术审核</td><td class="matrix-no">禁止</td><td class="matrix-no">禁止</td></tr>
+<tr><td>装载/索引任务</td><td class="matrix-no">禁止</td><td class="matrix-yes">装载</td><td class="matrix-no">禁止</td><td class="matrix-yes">索引/本体</td><td class="matrix-yes">审批</td><td class="matrix-part">运行处置</td><td class="matrix-no">禁止</td></tr>
+<tr><td>权限与集成配置</td><td class="matrix-no">禁止</td><td class="matrix-no">禁止</td><td class="matrix-no">禁止</td><td class="matrix-part">检索配置</td><td class="matrix-part">审批</td><td class="matrix-yes">运行配置</td><td class="matrix-no">只读审计</td></tr>
+<tr><td>TFS 来源规则/Job 审批</td><td class="matrix-no">禁止</td><td class="matrix-part">提交/查看本人任务</td><td class="matrix-part">业务审批</td><td class="matrix-part">固定 Skill/API 目标</td><td class="matrix-yes">规则与自动审批授权</td><td class="matrix-part">同步/取消/重试/回写处置</td><td class="matrix-no">只读审计</td></tr>
+<tr><td>审计查询</td><td class="matrix-part">本人</td><td class="matrix-part">本人/任务</td><td class="matrix-part">审核记录</td><td class="matrix-part">管理范围</td><td class="matrix-yes">授权范围</td><td class="matrix-part">运维事件</td><td class="matrix-yes">允许</td></tr>
+</tbody></table></div>
+<h3>12.2 数据范围</h3>
+<p>有效过滤器固定为：当前快照与 active 状态的系统过滤 AND 主体/动作/策略修订的授权过滤 AND 用户筛选。权限条件必须下推到精确、全文、向量和图查询；政策文件按 <code>upload / preview / download / reprocess / deprecate</code> 动作和 <code>file_version_id</code> 再次鉴权。短时预签名 URL 仅在安全评审批准后启用，有效期不超过 5 分钟，且不得写日志或缓存。</p>
+<h3>12.3 必记审计事件</h3>
+<p>登录、政策文件上传/扫描/预览/Range 读取/下载/重处理/废止、查询、问答、导出、真源访问、规则/指标/本体/配置变更、审核决定、快照发布与回滚、装载与索引、Skill 上传/验证/构建/发布/激活/回滚/执行、LLMProfileVersion 创建/废止、人工血缘覆盖、权限变化、任务取消/重试、缺口下发、TFS 集成版本创建/测试/激活/撤销/Secret 轮换、来源规则变更、手工/定时/Webhook 同步、Job 创建/审批/拒绝/执行、产物登记及每次 TFS 回写、备份恢复演练。记录固定版本、哈希、绑定和结果，不记录 MinIO/LLM/TFS 密钥、认证头、Webhook Secret、预签名 URL 或未脱敏输入。</p>
+</section>
+
+<section id="s13">
+<h2 class="sec"><span class="no">13</span>接口与数据映射</h2>
+<h3>13.1 页面—接口对应</h3>
+<div class="wide"><table><thead><tr><th>页面组</th><th>核心接口</th><th>关键返回元数据</th></tr></thead><tbody>
+<tr><td>工作台/目录</td><td>/workbench/*、/search、/assets/{uid}</td><td>request_id、as_of_snapshot_id、cursor、授权后分面</td></tr>
+<tr><td>图谱/影响/血缘</td><td>/graph/node/{uid}、/graph/path、/impact/{uid}、/lineage/{uid}</td><td>actual_depth、node/edge limits、evidence、as_of_run_id</td></tr>
+<tr><td>检索/问答</td><td>/retrieval/search、/similar/{uid}、/answer、/evidence/{id}</td><td>channel_ranks、reasons、citations、embedding_profile、degraded</td></tr>
+<tr><td>治理</td><td>/policies、/indicators、/rules、/ontology、/mappings、/reviews、/snapshots</td><td>uid、version_uid、source_revision、review_state、etag</td></tr>
+<tr><td>政策文件/预览</td><td>POST /api/v1/policies/{policy_uid}/files；GET /api/v1/policy-files/{file_version_id}、/api/v1/policy-files/{file_version_id}/content、/api/v1/policy-files/{file_version_id}/preview；POST /api/v1/policy-files/{file_version_id}/reprocess、/api/v1/policy-files/{file_version_id}/deprecate</td><td>file_version_id、mime_type、size_bytes、sha256、minio_version_id、processing states、page_count、etag</td></tr>
+<tr><td>自动化</td><td>/capabilities、/skills/uploads、/skills/{id}/versions、/skills/{id}/executions、/skill-executions/{id}、/llm-profiles、/rules/resolve、/job-sources、/job-sources/{id}/sync、/jobs、/jobs/{id}/approve|reject|cancel|retry、/jobs/{id}/events|artifacts、/ingestion/runs、/retrieval/runs、/feedback</td><td>skill_version、package_sha256、llm_profile_version、integration/source_rule/target versions、work_item_id/revision、execution_id、job_id、run_id、attempt、Idempotency-Key、status</td></tr>
+<tr><td>方案组装</td><td>/assembler/catalog、/preview、/dispatch、/export</td><td>algorithm_version、status evidence、score breakdown、as_of_run_id</td></tr>
+<tr><td>运营/系统</td><td>/metrics、/operations、/alerts、/audit、/admin/integrations、/admin/*</td><td>policy_revision、config_version、integration_version、test status、health timestamp、masked values</td></tr>
+</tbody></table></div>
+<h3>13.2 通用接口契约</h3>
+<ul><li>统一 /api/v1 前缀；响应包含 data、meta、request_id、as_of_run_id；错误返回稳定 error_code。</li><li>写操作使用版本条件或 ETag 防并发覆盖；长任务返回 202 与 job_id；下发接口要求 Idempotency-Key。</li><li>文件上传采用流式 multipart，不整文件驻留应用内存；content/preview 支持 HTTP Range、ETag、Cache-Control 和明确 Content-Disposition；文件名必须净化。</li><li>列表统一游标分页；图查询强制 max_depth；导出、重算和影响分析大任务统一进入 Job Service。</li><li>OpenAPI 是前后端契约真源，CI 检查兼容性；页面字段必须能追溯到 API 或明确为前端派生字段。</li></ul>
+<div class="note risk"><b>模型覆盖硬约束：</b>Skill 试调/执行请求 Schema 必须 <code>additionalProperties:false</code>；出现 <code>provider/model/profile/profile_version/base_url/api_key/temperature/top_p/max_tokens/seed/tools</code> 等覆盖字段返回 HTTP 422 + <code>SKILL_LLM_OVERRIDE_FORBIDDEN</code>，不得忽略字段或自动换模。</div>
+<h3>13.3 核心数据对象</h3>
+<table><thead><tr><th>对象</th><th>功能用途</th><th>关键字段</th></tr></thead><tbody>
+<tr><td>Asset / AssetVersion</td><td>稳定身份与不可变内容版本</td><td>uid、business_key、version_uid、version_seq、status、valid_from/to、content_hash、source_uri/revision</td></tr>
+<tr><td>PolicyFileVersion（物理表 <code>policy_file_version</code>）</td><td>PostgreSQL 文件事务与对象版本绑定</td><td>file_version_id、policy_uid/policy_version_uid、bucket、object_key、minio_version_id、original_filename、mime_type、size_bytes、sha256、security_scan_status、preview_status、extraction_status、uploader、created_at/deprecated_at</td></tr>
+<tr><td>SourceFile</td><td>Neo4j 文件引用与证据入口，不保存二进制</td><td>file_version_id、filename、media_type、size_bytes、sha256、storage_ref、preview_status、page_count</td></tr>
+<tr><td>PublishedSnapshot</td><td>跨库一致的用户可见事实</td><td>snapshot_id、ingestion_run_id、state、published_at、OM revision、retrieval run</td></tr>
+<tr><td>Rule / Check</td><td>规则定义、执行和调用</td><td>id、level、stage、statement、check、version、status、source_uri</td></tr>
+<tr><td>KnowledgeChunk / Embedding</td><td>检索投影</td><td>chunk_uid、asset_version_uid、file_version_id、text/hash、page/paragraph/char/bbox locator、security_scope、profile、dimension</td></tr>
+<tr><td>Job / Run</td><td>长任务、装载和索引审计</td><td>job_id/run_id、type、status、attempt、idempotency_key、input/output summary</td></tr>
+<tr><td>IntegrationIdentity / IntegrationVersion</td><td>SM-05 通用外部系统与基础设施稳定身份、类型化不可变配置及唯一 ACTIVE 指针；TFS 只是受控类型之一</td><td>integration_id、integration_type、runtime_binding、environment、version/status、endpoint、type_config/hash、secret_ciphertext/nonce/key_id、test status、config source、owner、created_by/at</td></tr>
+<tr><td>JobSourceRule / JobSourceCursor</td><td>AU-03 TFS 筛选、字段映射、固定目标、审批/回写策略与增量同步</td><td>rule_id/version/status、integration_version_id、filter/mapping/target/approval/writeback、watermark、last_revision、lease_owner/expiry</td></tr>
+<tr><td>AutomationJob / Attempt / Event / Artifact</td><td>TFS/平台任务冻结上下文、状态机、执行证据和产物</td><td>job_id、source_work_item/revision、integration/source_rule/target versions、authorization_decision、status/version、attempt、event sequence、artifact uri/sha256/validation</td></tr>
+<tr><td>AutomationJobWriteback</td><td>TFS 回写 outbox 与幂等重试</td><td>operation_key、job_id、target_work_item/revision、whitelisted payload、status、retry_count、last_error_code</td></tr>
+<tr><td>Skill / SkillVersion</td><td>逻辑能力与不可变可执行版本</td><td>skill_id、version、package_sha256、manifest/schema、entrypoint、release_path、venv_fingerprint、resource_policy、llm_profile_id/version、capability_bindings、status、created_by/at</td></tr>
+<tr><td>SkillCurrentPointer</td><td>当前可执行版本解析与原子回滚</td><td>skill_id、version、package_sha256、updated_by/at、etag</td></tr>
+<tr><td>LLMProfile / LLMProfileVersion</td><td>Skill 的固定模型配置</td><td>profile_id、version、api_format、base_url、model、behavior_params、secret_ciphertext/nonce/key_id/fingerprint、status；api_format 只允许 OPENAI/ANTHROPIC，Key 明文和 keyring 不入库</td></tr>
+<tr><td>SkillExecution</td><td>受限执行与回流审计</td><td>execution_id、skill_id/version、package_sha256、llm_profile_version、capability_bindings、capability_call_traces、capability_context_sha256、rule_snapshot_id、input_hash、status、resource_usage、exit_code、artifact_refs、redacted_error</td></tr>
+<tr><td>Requirement / Option</td><td>方案依赖求解</td><td>logic_type、required、condition、selected_option、satisfied、missing、evidence</td></tr>
+</tbody></table>
+
+<h3>13.4 Skill 本地存储契约</h3>
+<table><thead><tr><th>项目</th><th>详细约定</th></tr></thead><tbody>
+<tr><td>根目录</td><td>由部署配置固定，不接受请求覆盖：<code>staging/</code>、<code>quarantine/</code>、<code>releases/</code>、<code>current/</code>、<code>wheelhouse/</code>；服务账号按最小权限访问。</td></tr>
+<tr><td>release</td><td><code>releases/{skill_id}/{version}/{package_sha256}/</code> 含 package、venv、runtime.json、完整哈希清单和 READY；READY 后只读、禁止覆盖。</td></tr>
+<tr><td>current</td><td><code>current/{skill_id}.json</code> 指向既有 READY release；临时文件 fsync 后原子 rename，数据库使用版本条件，失败保持旧指针。</td></tr>
+<tr><td>wheelhouse</td><td>只保存审批 wheel、BOM 与 SHA-256；构建使用 <code>--no-index --find-links --require-hashes</code>，无在线 PyPI 回退。</td></tr>
+<tr><td>MinIO 边界</td><td>既有/预留 Skill 路径仅作迁移或归档输入；导入时仍按普通 ZIP 走全量安全/契约门禁，绝不解析为 current 或直接执行。</td></tr>
+<tr><td>备份恢复</td><td>release/current/wheelhouse 与控制库同一恢复清单；恢复后逐项校验 package/venv/runtime/READY/指针哈希和绑定，再允许执行。</td></tr>
+</tbody></table>
+<h3>13.5 政策文件存储契约</h3>
+<table><thead><tr><th>项目</th><th>详细约定</th></tr></thead><tbody>
+<tr><td>桶</td><td><code>kg-policy-source</code> 保存私有版本化原件；<code>kg-policy-preview</code> 保存 PDF/缩略图；<code>kg-policy-extract</code> 保存正文、OCR 和版面 JSON。派生桶可重建，但均为私有。</td></tr>
+<tr><td>对象键</td><td><code>policies/{specialty}/{policy_uid}/{policy_version_uid}/{file_uid}/{sha256}/{sanitized_filename}</code>；对象键和 MinIO version ID 创建后不可覆盖。</td></tr>
+<tr><td>内部引用</td><td><code>minio://bucket/object_key?versionId=...</code> 仅在服务端和 SourceFile 中使用；API 对前端只暴露 <code>file_version_id</code>。</td></tr>
+<tr><td>服务账号</td><td>root 仅初始化/灾备；门户读取、入库处理、备份使用不同最小权限账号。Secret 通过文件/KMS 注入，不进入业务表和审计正文。</td></tr>
+<tr><td>备份</td><td>原文件和对象版本复制到独立故障域；恢复清单同时记录对象版本、两个 PostgreSQL 备份、Neo4j dump、Git revision、PublishedSnapshot 和校验和。</td></tr>
+</tbody></table>
+<h3>13.6 PostgreSQL 平台控制库契约</h3>
+<table><thead><tr><th>项目</th><th>详细约定</th></tr></thead><tbody>
+<tr><td>部署形态</td><td>单机阶段复用 51 服务器现有 PostgreSQL 实例并新建 <code>kg_control_db</code>；<code>openmetadata_db</code> 继续由 OpenMetadata/Airflow 专用，不新增第二套 PostgreSQL 服务。</td></tr>
+<tr><td>物理隔离</td><td>两库不共数据库、Schema、Owner、迁移账号、运行账号或连接池。OM 账号不得连接/写控制库；平台账号不得连接/写 OM 库。</td></tr>
+<tr><td>控制数据</td><td>保存 Skill/SkillVersion/current、Capability 快照、LLM/Embedding/检索配置版本、Job/Run/Execution、PublishedSnapshot、Outbox、幂等键和审计事件。</td></tr>
+<tr><td>不入库内容</td><td>Skill ZIP、package、venv、政策文件 BLOB、执行大产物、API Key 明文和解密 keyring 均不入控制库；只保存相对路径、哈希、产物引用和 AES-256-GCM 加密 Secret 信封。</td></tr>
+<tr><td>角色</td><td>现有 PostgreSQL 管理员仅执行一次性初始化；<code>kg_control_owner</code> 为 NOLOGIN；<code>kg_migrator</code> 仅执行校验和锁定的前滚迁移；<code>kg_app</code> 仅有必要 DML，禁止 DDL、建库/角色、DELETE/TRUNCATE 和跨库访问；不创建新的常驻超级用户。</td></tr>
+<tr><td>初始化</td><td>先完成只读预检，再幂等创建空库、角色与基础 ACL；禁止在服务器上手工维护业务表，表结构只能由代码仓库的版本化迁移创建。</td></tr>
+<tr><td>并发与一致性</td><td>current、发布、幂等和 Outbox 在控制库事务内完成；文件 current 使用原子 rename。文件指针与数据库记录不一致时 fail closed，保持上一成功版本。</td></tr>
+<tr><td>备份恢复</td><td><code>openmetadata_db</code> 与 <code>kg_control_db</code> 分别执行逻辑备份并进入统一恢复清单；LLM keyring 必须与控制库同一恢复点备份，恢复后与 Skill release/current、Neo4j 发布快照和 Secret 可解密性对账。</td></tr>
+</tbody></table>
+</section>
+
+<section id="s14">
+<h2 class="sec"><span class="no">14</span>异常、降级与恢复设计</h2>
+<div class="wide"><table><thead><tr><th>错误/场景</th><th>用户呈现</th><th>系统处理</th><th>可恢复动作</th></tr></thead><tbody>
+<tr><td>INVALID_ARGUMENT / NOT_FOUND</td><td>标出具体字段或对象，不清空已填内容</td><td>拒绝请求并记录 request_id</td><td>修改后重试</td></tr>
+<tr><td>VERSION_CONFLICT</td><td>显示当前版本与编辑基线差异</td><td>不覆盖新版本</td><td>刷新、合并后另存草稿</td></tr>
+<tr><td>QUERY_LIMIT_EXCEEDED</td><td>说明深度/节点上限并保留已加载结果</td><td>中止超限查询</td><td>收窄条件或转异步任务</td></tr>
+<tr><td>UPSTREAM_UNAVAILABLE</td><td>标识受影响组件和可用能力</td><td>熔断、有限重试、继续使用最后成功快照</td><td>恢复后手动刷新/自动重试</td></tr>
+<tr><td>OBJECT_STORE_UNAVAILABLE</td><td>原文区显示对象存储不可用，语义详情仍可浏览</td><td>上传 fail closed；不使用缓存副本冒充真源；记录 request_id</td><td>MinIO 恢复后重试上传/预览</td></tr>
+<tr><td>FILE_TOO_LARGE / MIME_MISMATCH</td><td>在上传抽屉标出限制或检测到的真实格式，保留政策表单</td><td>写入 MinIO 前拒绝请求，不创建可发布文件版本</td><td>更换合规文件后重试</td></tr>
+<tr><td>VIRUS_DETECTED / REJECTED_SECURITY</td><td>显示安全拒绝和联系流程，不展示内容</td><td>文件进入隔离，禁止预览、解析、入图和索引</td><td>安全人员处置后重新提交新文件</td></tr>
+<tr><td>PREVIEW_FAILED / EXTRACT_FAILED</td><td>显示原件元数据、失败阶段和重处理入口；有下载权限时可下载原件</td><td>保留 MinIO 原件；不覆盖；OCR 失败可降级到页级定位</td><td>修复转换器后幂等重处理派生物</td></tr>
+<tr><td>FILE_VERSION_NOT_READY</td><td>显示当前扫描/预览/抽取阶段</td><td>阻断语义发布和索引</td><td>等待或由授权人员重处理</td></tr>
+<tr><td>VECTOR_INDEX_NOT_READY</td><td>显示检索已降级</td><td>使用上一索引或精确+全文+图</td><td>索引恢复后自动取消降级</td></tr>
+<tr><td>INSUFFICIENT_EVIDENCE</td><td>明确未找到足够依据</td><td>不让 LLM 用常识补写项目事实</td><td>调整条件、补充知识或提交反馈</td></tr>
+<tr><td>NO_AUTHORIZED_RESULT</td><td>与无匹配相同空态</td><td>不返回被过滤数量和标题</td><td>按组织流程申请权限</td></tr>
+<tr><td>DUPLICATE_DISPATCH</td><td>打开已有任务</td><td>按幂等键返回原 job_id</td><td>查看或等待原任务</td></tr>
+<tr><td>SKILL_ARCHIVE_INVALID / SKILL_MANIFEST_INVALID</td><td>在上传抽屉标出具体路径/字段与稳定错误码，不展示隔离内容</td><td>移入 quarantine，阻断构建和发布，保持旧 current</td><td>修复后以新 upload_id 重新上传</td></tr>
+<tr><td>SKILL_DEPENDENCY_UNAVAILABLE</td><td>列出缺失包名/版本/期望哈希，不给出公共下载链接</td><td>构建失败且不访问 PyPI</td><td>按审批流程补充 wheelhouse 后重新发布</td></tr>
+<tr><td>SKILL_VERSION_CONFLICT / SKILL_RELEASE_NOT_READY</td><td>展示既有版本哈希/状态与本次差异</td><td>拒绝覆盖或激活，旧 release/current 不变</td><td>使用新版本号或完成门禁</td></tr>
+<tr><td>SKILL_LLM_BINDING_REQUIRED / SKILL_LLM_OVERRIDE_FORBIDDEN</td><td>发布页提示选择固定 ProfileVersion；试调页标明“模型由版本固定”</td><td>HTTP 422，禁止忽略覆盖字段或代选模型</td><td>发布新 SkillVersion；运行请求删除非法覆盖字段</td></tr>
+<tr><td>SKILL_CAPABILITY_BINDING_REQUIRED / SKILL_CAPABILITY_BINDING_CONFLICT</td><td>发布页为每个 manifest alias 显示满足约束的 ACTIVE API 精确版本；冲突显示 capability/version/contract hash</td><td>拒绝发布，旧 READY/current 不变</td><td>修复 API 登记或选择满足约束的精确版本后重新发布</td></tr>
+<tr><td>SKILL_CAPABILITY_OVERRIDE_FORBIDDEN / SKILL_CAPABILITY_PREFETCH_FAILED</td><td>执行页只读显示固定 API bindings；trace 展示稳定错误码、响应 hash 和 request/execution ID</td><td>覆盖字段返回 422；必需依赖预取失败返回 502 且不启动 Skill</td><td>删除覆盖字段或修复固定 API；不得临时改绑、直连或跳过</td></tr>
+<tr><td>SKILL_EXECUTION_TIMEOUT / RESOURCE_EXCEEDED</td><td>显示终止原因、限额、request_id/execution_id 和脱敏日志摘要</td><td>终止整个进程组，封存产物清单并清理 workspace</td><td>调整 Skill 实现/资源策略后发布新版本，不临时换模</td></tr>
+<tr><td>SKILL_EXECUTION_FAILED</td><td>显示固定 Skill/LLM 版本、失败阶段和脱敏原因</td><td>记录审计和反馈候选，不自动切换模型或 current</td><td>按精确版本复现，修复后发布新版本或人工重试同版本</td></tr>
+<tr><td>装载/索引部分失败</td><td>展示成功、失败和隔离明细</td><td>不发布不完整批次，上一版本继续服务</td><td>修复问题后从失败步骤重试</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s15">
+<h2 class="sec"><span class="no">15</span>验收标准</h2>
+<h3>15.1 页面与交互验收</h3>
+<ul class="checklist"><li>页面编号、菜单、标题、阶段标签与附录索引一致。</li><li>关键操作具有权限、前置条件、成功反馈、失败反馈和审计说明。</li><li>筛选、分页、选中资产和快照可通过 URL 复现。</li><li>空、错、降级、无权限、历史模式和版本冲突均有独立状态。</li><li>宽图和宽表不被侧栏挤压，可横向滚动查看全貌。</li><li>二期功能在一期环境不形成无响应入口。</li></ul>
+<h3>15.2 一期业务验收</h3>
+<ul><li>完成政策原件上传、扫描、预览、条款/证据回链、规则可视化、规则审核发布、Skill ZIP 安全上传、本地不可变发布、固定模型受限执行和结果回流的最小闭环。</li><li>PDF、DOCX、MD/TXT、CSV 和扫描件按约定预览或明确降级；READY 文件的 MinIO 对象版本、PostgreSQL 记录、Neo4j SourceFile 与 SHA-256 一致率 100%。</li><li>政策、指标、规则、模型和血缘可从统一检索与图谱互相跳转并定位到具体文件版本、页/段和内容指纹。</li><li>上传、预览、下载、重处理和废止越权为 0；浏览器不暴露 MinIO 密钥或管理地址。</li><li>Skill 合规包发布率、release/控制库对账、原子激活/回滚均 100%；恶意包、在线 PyPI、主进程 import、路径/网络/资源逃逸和 Secret 泄漏全部阻断。</li><li>每次 SkillExecution 可回溯 package SHA、venv、规则快照和固定 LLMProfileVersion；运行/试调模型覆盖全部 422，固定模型不可用时自动换模次数 0。</li><li>装载、索引、快照或 Skill 新版本发布失败不影响上一成功版本服务。</li><li>混合检索 Recall@10≥90%、nDCG@10≥0.85；证据引用完整率 100%；未授权泄漏为 0。</li><li>结构化装载成功率≥99%，业务主键重复数 0，核心路径完整率≥95%，跨存储未解释差异为 0。</li></ul>
+<h3>15.3 二期业务验收</h3>
+<ul><li>产品、页面、组件、指标、模型和源系统形成可追溯闭环。</li><li>方案组装正确区分 READY、UNLOCKABLE、GAP、UNKNOWN，人工复核准确率≥95%。</li><li>前置系统按解锁收益排序；缺口任务可幂等下发并在回写后触发方案重算。</li><li>大屏、PC、移动端输出不同形态方案，缺形态变体被识别为明确缺口。</li></ul>
+<h3>15.4 非功能基线</h3>
+<table><thead><tr><th>项目</th><th>试点基线</th></tr></thead><tbody>
+<tr><td>普通检索 / 单节点一跳</td><td>P95≤1秒 / P95≤2秒</td></tr><tr><td>影响分析</td><td>P95≤5秒，最多8跳、5000节点</td></tr>
+<tr><td>混合检索 / GraphRAG 检索阶段</td><td>P95≤2秒 / P95≤3秒，不含 LLM 生成</td></tr><tr><td>API 可用性</td><td>月度≥99.5%</td></tr>
+<tr><td>增量同步</td><td>真源合并后≤15分钟</td></tr><tr><td>恢复目标</td><td>试点 RPO≤24小时、RTO≤4小时</td></tr>
+<tr><td>政策文件</td><td>100 MB 文件流式上传不整文件驻留内存；支持 Range；证据回链率 100%；MinIO 数据盘 70% 提醒、80% 告警</td></tr>
+<tr><td>Skill 发布/执行</td><td>上传与解压有界；每版本独立 venv；READY 哈希一致率 100%；执行超时/资源限制/进程组清理正确率 100%；模型覆盖与自动换模次数 0</td></tr>
+</tbody></table>
+</section>
+
+<section id="s16">
+<h2 class="sec"><span class="no">16</span>分期功能清单</h2>
+<h3>16.1 一期实现</h3>
+<p><span class="tag p1">一期</span> KA-01～KA-07、KG-01/KG-01A～KG-04、KG-06～KG-10、AU-01～AU-06 的基础闭环、OP-01～OP-05 基线、SM-01～SM-05 基线，并包含 P5.8 Skill 本地发布/回滚/固定模型受限执行。核心验收是“政策原件可追溯 + 规则治理—Skill 安全发布—固定版本/模型调用—回流”，产品资产不作为阻塞项。</p>
+<h3>16.2 二期实现</h3>
+<p><span class="tag p2">二期</span> KA-08 方案组装、KG-05 产品资产，以及 KA-05/06、KG-08、AU-01/03/06、SM-03/05 中明确标识的产品与方案扩展。二期依赖一期图谱、检索、任务、权限、审计和版本能力。</p>
+<h3>16.3 持续建设</h3>
+<p><span class="tag pc">持续建设</span> OP-01～OP-05 的趋势、巡检和恢复能力，AU-05/06 与 SM-04 的检索质量优化，以及跨专业字典和知识候选晋升。</p>
+<h3>16.4 推荐实施依赖</h3>
+<table><thead><tr><th>顺序</th><th>功能组</th><th>独立验收结果</th></tr></thead><tbody>
+<tr><td>1（P2-00）</td><td>MinIO/ClamAV/文件 Worker、SM-05、KG-01A 基线</td><td>政策原件可流式上传、扫描、版本化存储、预览、授权读取并异机恢复</td></tr>
+<tr><td>2</td><td>SM-01/02、KG-06/07、AU-04</td><td>有权限、有契约、可装载、可形成版本</td></tr>
+<tr><td>3</td><td>KG-01/01A/02/03/04、KG-08/09/10</td><td>核心知识可治理、可审核、可发布，任一政策证据可回原件</td></tr>
+<tr><td>4（P5.8）</td><td>AU-01、SM-04/05、Skill Repository/wheelhouse/Runner</td><td>Skill ZIP 可安全导入、离线构建、不可变发布、固定模型执行、原子回滚并完整审计</td></tr>
+<tr><td>5</td><td>KA-02/05/06/07、AU-02/03/06</td><td>知识可查、可追、可被固定版本 Skill 调用并回流</td></tr>
+<tr><td>6</td><td>KA-03/04、AU-05、SM-04</td><td>混合检索和证据问答可量化验收</td></tr>
+<tr><td>7</td><td>KA-01、OP-01～05、SM-05</td><td>平台可运营、可审计、可恢复</td></tr>
+<tr><td>8</td><td>KG-05、KA-08 及产品扩展</td><td>产品知识库与方案组装闭环</td></tr>
+</tbody></table>
+</section>
+
+<section id="s17">
+<h2 class="sec"><span class="no">17</span>前置条件与决策项</h2>
+<h3>17.1 开始原型前必须确认</h3>
+<ul><li>一期实际参与角色、默认登录角色和菜单可见范围。</li><li>产科真实样例：至少一条政策、三项指标、五张规则卡、两条血缘、一个失败装载批次和一个 Skill 调用记录。</li><li>公司现有前端技术栈、组件库、登录/权限交互规范和品牌视觉约束。</li><li>一期二期菜单在一期环境采用“显示建设中”还是按权限隐藏。</li></ul>
+<h3>17.2 开发前外部依赖</h3>
+<table><thead><tr><th>事项</th><th>默认设计</th><th>责任方</th><th>阻塞功能</th></tr></thead><tbody>
+<tr><td>SSO、FQDN、证书和 OIDC Client</td><td>Gateway 443、OIDC、后端端口不直出</td><td>IT / IAM</td><td>登录、权限、UAT</td></tr>
+<tr><td>Embedding 模型和安全策略</td><td>内部中文模型、不留存训练、配置版本化</td><td>AI 平台 / 安全</td><td>KA-03/04、AU-05</td></tr>
+<tr><td>产品目录、源系统台账和评分权重</td><td>先由产品负责人确认枚举与样例</td><td>产品 / 业务</td><td>KG-05、KA-08</td></tr>
+<tr><td>OpenMetadata 补丁和搜索兼容版</td><td>锁定公司镜像 digest</td><td>平台 / 运维</td><td>血缘、目录、检索</td></tr>
+<tr><td>MinIO 发行、镜像、许可与生产形态</td><td>POC 使用公司批准且固定 digest 的单节点镜像；生产采用批准的分布式/纠删码或等效 S3 存储</td><td>架构 / 安全 / 法务 / 运维</td><td>KG-01/01A、OP-02/03/05、上线门禁</td></tr>
+<tr><td>MinIO 数据盘与异机备份目标</td><td>主数据落大容量数据库盘，备份位于独立故障域，不把 Docker volume 视为备份</td><td>IT / 运维</td><td>文件上传、容量、恢复验收</td></tr>
+<tr><td>本机 Skill 存储与备份目录</td><td>固定 Repository/wheelhouse/backup 根；独立持久卷与备份介质；不经请求指定，不把 MinIO 作为执行源</td><td>IT / 运维 / 安全</td><td>AU-01、SM-05、P5.8</td></tr>
+<tr><td>wheelhouse 审批与离线补包流程</td><td>审批 wheel/BOM/hash 后离线导入，只读挂载；不建设或依赖 PyPI</td><td>平台 / 安全 / AI 应用研发</td><td>SkillVersion 构建/发布</td></tr>
+<tr><td>LLM Profile 与 Secret</td><td>明确允许的 API 格式/model/行为参数、真实 API 地址、数据留存、AES-256-GCM keyring 管理与联合备份；Skill 发布固定精确 ProfileVersion</td><td>AI 平台 / 安全 / 数据合规</td><td>SM-04、AU-01、Skill 执行</td></tr>
+<tr><td>生产 RPO/RTO 与服务窗口</td><td>试点 24h/4h，生产另行审批</td><td>运维 / 产品</td><td>OP-05、上线门禁</td></tr>
+</tbody></table>
+<div class="note ok"><b>原型入口条件：</b>本说明书评审通过后，先按统一设计系统搭建可交互壳层，再按页面依赖顺序逐页实现；原型应同时保留一期完整交互和二期可识别入口。</div>
+</section>
+
+<section id="au01-runtime-call-detail">
+<h2 class="sec"><span class="no">17.3</span>AU-01 受控方案 3详细设计补充</h2>
+<p>Manifest 的 <code>capability_dependencies</code> 支持 <code>mode=prefetch|runtime_call</code>。runtime_call 禁止 <code>input_mapping</code>；发布页只选择满足版本约束的 ACTIVE API 精确版本，READY 后 binding 不可修改。政策解读 Skill 1.1.0 固定声明 <code>policy_rules_context → rules.parse-context@1.0.0</code> 与 <code>policy_rows_validate → rules.parse-validate@1.0.0</code>，均 required，单 alias 默认最多 8 次。</p>
+<table><thead><tr><th>阶段</th><th>详细行为</th><th>失败处理</th></tr></thead><tbody>
+<tr><td>创建 execution</td><td>冻结 SkillVersion/package/Profile/rule snapshot/resource policy/capability bindings，计数初始化为空对象，记录 sandbox status。</td><td>任何运行时 LLM/API/URL/认证/Adapter 覆盖返回 422。</td></tr>
+<tr><td>启动 Gateway</td><td>Portal 在独立 loopback app 上提供 <code>/_internal/skill-capabilities/{alias}/invoke</code>，签发短时随机 token；库中只保存 hash/expiry。</td><td>Gateway 或合规沙箱不可用时 health down，执行 503。</td></tr>
+<tr><td>子进程调用</td><td>bootstrap 在 import Skill 前从环境 pop token；Skill 仅调用 alias。Gateway 原子校验 execution/token/expiry/binding/Schema/大小/计数后调用固定 Adapter。</td><td>token/alias/次数/契约错误稳定失败，不允许公开 URL 回退。</td></tr>
+<tr><td>完成与审计</td><td>保存调用序号、request/response hash、耗时、规则快照和脱敏错误；终态/finally 清空 token hash/expiry。</td><td>required alias 未调用为 <code>SKILL_CAPABILITY_REQUIRED_NOT_CALLED</code>；业务校验失败保留声明产物并记 <code>SKILL_BUSINESS_VALIDATION_FAILED</code>。</td></tr>
+</tbody></table>
+<div class="note"><b>安全边界：</b>内部 8011 不出容器、不进入反向代理；公开入口只允许 8010 的 <code>/api/v1/**</code>，明确 deny <code>/_internal/**</code>。控制库不存 ZIP、token 明文、上游 URL/API Key 或完整响应；上游模型仍由发布时固定 LLMProfileVersion 决定，执行时无临时选模。</div>
+</section>
+
+<section id="appendix">
+<h2 class="sec"><span class="no">A</span>附录：页面索引与阶段</h2>
+<div class="wide"><table><thead><tr><th>编号</th><th>页面</th><th>工作域</th><th>阶段</th><th>核心依赖</th></tr></thead><tbody>
+<tr><td>KA-01</td><td>工作台</td><td>知识应用</td><td>一期</td><td>权限、快照、任务与指标接口</td></tr>
+<tr><td>KA-02～KA-07</td><td>图谱、检索、问答、目录、影响、血缘</td><td>知识应用</td><td>一期</td><td>本体、装载、索引、Repository、AuthZ</td></tr>
+<tr><td>KA-08</td><td>方案组装器</td><td>知识应用</td><td>二期</td><td>产品资产、依赖求解、任务中心</td></tr>
+<tr><td>KG-01/KG-01A～KG-04</td><td>政策、政策文件与原文预览、语义复核、指标、规则</td><td>知识治理</td><td>一期</td><td>MinIO、PostgreSQL 文件事务、预览 Worker、审核、快照</td></tr>
+<tr><td>KG-05</td><td>产品资产</td><td>知识治理</td><td>二期</td><td>应用方向、源系统、产品目录</td></tr>
+<tr><td>KG-06～KG-10</td><td>本体、映射、审核、快照、质量待办</td><td>知识治理</td><td>一期</td><td>控制库、Repository、Job Service</td></tr>
+<tr><td>AU-01～AU-06</td><td>能力目录与 Skill 本地发布运行、规则契约、TFS 来源/任务/审批/执行/回写、装载、索引、回流</td><td>自动化协同</td><td>一期受控闭环，二期自动触发增强</td><td>Skill Repository/wheelhouse/Runner、LLM Profile、Integration Registry、TFS Adapter、Job Service、编排器、Managed API、批次与审计</td></tr>
+<tr><td>OP-01～OP-05</td><td>看板、状态、告警、审计、恢复</td><td>运营管理</td><td>一期基线，持续增强</td><td>指标、日志、备份与 runbook</td></tr>
+<tr><td>SM-01～SM-05</td><td>用户、权限、字典、模型配置、基础设施与 TFS 集成身份/版本</td><td>系统管理</td><td>一期基线，二期扩展</td><td>SSO、Secret、Integration Registry、配置版本</td></tr>
+</tbody></table></div>
+<p class="caption">页面编号是后续原型、接口、任务和测试用例的统一引用键。新增页面必须更新本附录、菜单和分期清单。</p>
+</section>
+
+<a class="top" href="#" title="回到顶部">&#8593;</a>
+<footer>知识图谱平台功能详细设计说明书 V1.2 增补版 · 设计先行、分阶段实现 · 2026-08-24</footer>
+<script>
+(function(){
+  var layout=document.querySelector('.layout');
+  var toggle=document.getElementById('sidebar-toggle');
+  var toggleLabel=toggle?toggle.querySelector('.sr-only'):null;
+  var storageKey='kg-functional-design-sidebar-collapsed';
+  function setCollapsed(collapsed,persist){
+    if(!layout||!toggle)return;
+    layout.classList.toggle('sidebar-collapsed',collapsed);
+    var action=collapsed?'展开目录':'收起目录';
+    toggle.setAttribute('aria-expanded',String(!collapsed));
+    toggle.setAttribute('aria-label',action);toggle.setAttribute('title',action);
+    if(toggleLabel)toggleLabel.textContent=action;
+    if(persist){try{localStorage.setItem(storageKey,collapsed?'1':'0')}catch(e){}}
+  }
+  var saved=false;try{saved=localStorage.getItem(storageKey)==='1'}catch(e){}
+  setCollapsed(saved,false);
+  if(toggle)toggle.addEventListener('click',function(){setCollapsed(!layout.classList.contains('sidebar-collapsed'),true)});
+  var links=[].slice.call(document.querySelectorAll('#toc a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  function spy(){var y=window.scrollY+140,cur=null;sections.forEach(function(s){if(s.offsetTop<=y)cur=s});links.forEach(function(a){a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id)})}
+  window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+
+</main>
+</div>
+</body>
+</html>
