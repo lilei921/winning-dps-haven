@@ -128,6 +128,11 @@ winning-dps-reef/
 │       └── pages/
 ├── 07-use-cases/
 ├── 08-knowledge/
+│   ├── references/
+│   ├── business/
+│   ├── technical/
+│   ├── implementations/
+│   └── troubleshooting/
 │   └── implementations/       # 按需
 ├── 09-agent-assets/
 │   ├── agents/
@@ -330,3 +335,11 @@ Shared Context、Domain First、Specialist Focus、Knowledge as Code、One Rule 
 ## 9. 图示保存说明
 
 聊天中的架构图、流程图、目录树、示例对比及观点以 Mermaid、Markdown 表格和文本重建，便于 Git 版本管理和 Agent 读取。并非原始聊天界面截图；目前未获取原始截图文件或真实现场证据，因此不冒充截图或实际实施案例。
+
+### 后续补充：参考资料
+
+2026-11-30 讨论：有明确业务归属的参考资料随对应资产维护，通用跨领域参考资料放在 08-knowledge/references/。区分参考原文、转换、知识提炼及确认后的业务定义，不重复保存，不要求所有资料全文转换。详见[参考资料与知识资产归属](2026-11-30-reference-materials-and-knowledge.md)。
+
+### 后续补充：基础目录初始化
+
+用户确认保留 08-knowledge/，并要求初始化当前整体目录。基础目录使用 `.gitkeep` 保留；实际政策、指标、模型、SQL、Agent 及医院环境配置仍待按需迁入，不创建虚构业务资产。此前按需建目录的讨论保留为历史；新增细分目录仍按需创建。

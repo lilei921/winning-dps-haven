@@ -149,7 +149,9 @@ winning-dps-reef/
 ├── README.md
 ├── AGENTS.md
 ├── 00-docs/
-│   └── design/
+│   ├── design/
+│   ├── discussions/
+│   └── releases/
 ├── 01-policies/
 │   ├── originals/
 │   └── markdown/
@@ -177,6 +179,11 @@ winning-dps-reef/
 │       └── pages/
 ├── 07-use-cases/
 ├── 08-knowledge/
+│   ├── references/
+│   ├── business/
+│   ├── technical/
+│   ├── implementations/
+│   └── troubleshooting/
 ├── 09-agent-assets/
 │   ├── agents/
 │   ├── skills/
@@ -194,12 +201,12 @@ winning-dps-reef/
 | 05-etl/ | 源目标映射、SQL、可版本化作业及调度配置 | 数据开发 |
 | 06-bi/ | 运营决策、质量指标、公立医院绩效考核三个业务板块的指标技术口径、画布及页面配置 | 数据开发 |
 | 07-use-cases/ | 可跨医院复用的数据应用场景、适用条件及价值证据 | 各相关角色 |
-| 08-knowledge/ | 跨领域可复用知识及经验证的实施案例 | 各角色 |
+| 08-knowledge/ | 跨领域参考资料、可复用知识、实施案例与诊断经验 | 各角色 |
 | 09-agent-assets/ | Agent 定义、可复用 Skill、MCP 接入资产及引用 | 各角色 |
 | 10-config/ | 环境标识、逻辑资源关系及非敏感连接引用 | 实施及相关人员，具体维护职责待讨论 |
 | 00-docs/、AGENTS.md | 工程设计、导航及公共协作规范 | 共同维护 |
 
-一级目录统一采用两位数字编号加英文领域名称，编号仅用于导航，不代表强制流程；二级及以下目录不强制编号。目录为目标规划，按实际资产创建，不先建空目录。除政策转换文档等明确约定外，不强制统一文件格式。模型体系见下文；具体表、字段和加工依赖以实际工程为准。DF、BI 产品源代码继续在自身研发仓库维护。
+一级目录统一采用两位数字编号加英文领域名称，编号仅用于导航，不代表强制流程；二级及以下目录不强制编号。按当前讨论基线初始化基础目录，以 `.gitkeep` 跟踪暂未存放资产的叶子目录；后续专题及细分目录按实际资产创建。AGENTS.md 为规划文件，待公共协作规范明确后建立。除政策转换文档等明确约定外，不强制统一文件格式。模型体系见下文；具体表、字段和加工依赖以实际工程为准。DF、BI 产品源代码继续在自身研发仓库维护。
 
 ## BI 业务板块
 
@@ -255,3 +262,7 @@ HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数
 ## 待讨论：Agent 资产目录
 
 当前目录规划采用 09-agent-assets/ 统一组织 Agent、Skill、MCP 等资产，下设 agents/、skills/、mcp/（按需）。与 10-config/、DF/BI 产品源代码及原生 Runtime 配置明确边界，不建设统一 Agent Framework。组织形式及尚待讨论的具体资产见[Agent 资产目录与职责边界](../discussions/2026-11-28-agent-assets.md)。
+
+## 待讨论：参考资料归属
+
+按资料所支撑的业务对象或工程资产就近组织，而非按文件格式集中。政策原文及官方配套依据归入 01-policies/ 对应专题；厂商资料归入 03-sources/ 对应系统、产品及版本；其他领域参考资料随所属资产维护。跨领域通用资料放在 08-knowledge/references/，与已核实知识、实施案例及诊断经验区分。通过来源、版本、适用范围及引用建立追溯，不重复存储。按授权保存原件，必要时转换 Markdown 或提炼独立知识；不得将外部观点当作已确认指标口径。详见[参考资料与知识资产归属](../discussions/2026-11-30-reference-materials-and-knowledge.md)。用户确认保留 08-knowledge/，初始化 references/、business/、technical/、implementations/、troubleshooting/；其他细分目录按需建立。
