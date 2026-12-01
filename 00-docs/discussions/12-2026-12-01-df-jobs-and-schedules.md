@@ -8,7 +8,7 @@
 | --- | --- |
 | `05-etl/hdw/<类别>/<目标表>/` | HDW 业务表的集成。按 HDW 类别及目标表查找作业。 |
 | `05-etl/label-prep/ods/<目标表>/` | 业务系统到标签前置 ODS 的集成。该 ODS 与 HDW 同库、独立 schema。 |
-| `05-etl/label-prep/tables/<DF 作业名>/` | 写入 HDW 标签前置表的作业。按 DF 作业归档，并可按目标表查找作业内的子任务。 |
+| `05-etl/label-prep/specialty-qc/<DF 作业名>/` | 专科质控标签前置作业，写入 HDW 标签前置表。按 DF 作业归档，并可按目标表查找作业内的子任务。 |
 | `05-etl/odr/dws/<目标表>/`、`05-etl/odr/ads/<目标表>/` | 写入 ODR DWS、ADS 的抽取加工作业。 |
 | `05-etl/schedules/<调度流>/` | DF 中独立维护、跨作业复用或串联多项作业的调度定义。 |
 
@@ -42,7 +42,7 @@
 以目标表查找作业，以实际来源组合区分实现。例如，假设两个现场都写入住院诊断标签前置表，病案均为 A v1，电子病历分别为 B v2 和 C v3，可保存为：
 
 ```text
-05-etl/label-prep/tables/<DF 作业名>/
+05-etl/label-prep/specialty-qc/<DF 作业名>/
   mr-a-v1__emr-b-v2/extract.sql
   mr-a-v1__emr-c-v3/extract.sql
 ```
@@ -62,7 +62,7 @@ Excel 导出包含一个集成作业、六个集成任务、六张目标表，�
 建议把「任务节点」中六个 `ExecuteScript` 节点的脚本各提取为一个 UTF-8 `.sql` 文件。文件名沿用 DF 任务名。首次提取完整保留脚本、变量占位符和语句顺序。保存原始 Excel，作为可追溯的 DF 导出基线。该作业的编排、变量、数据源引用和任务配置一并留在原生导出中。独立的跨作业调度资产归入 `05-etl/schedules/`。
 
 ```text
-05-etl/label-prep/tables/门诊专项_60/
+05-etl/label-prep/specialty-qc/门诊专项_60/
   sql/
     outp_qctag_rx_dtl.sql
     outp_qctag_settlement_dtl.sql
@@ -72,7 +72,7 @@ Excel 导出包含一个集成作业、六个集成任务、六张目标表，�
     outp_qctag_enc.sql
 ```
 
-此样本的原生导出仍在 `05-etl/label-prep/门诊专项_60_20261201095552.xlsx`。
+此样本的原生导出仍在 `05-etl/label-prep/specialty-qc/门诊专项_60/门诊专项_60_20261201095552.xlsx`。
 
 日常修改和评审在 `.sql` 文件中进行。发布时按任务和脚本节点将已评审的 SQL 应用到 DF 的对应节点，或在验证 Excel 导入行为后生成供导入的副本。在测试环境验证后重新导出，逐个核对脚本与 Git 版本一致。原始 Excel 仍代表其导出时点，当前执行版本从 DF 核实。若现场直接修改 DF 中的脚本，回流时先用最新导出与仓库文本比对，再确认要并入的变更。
 
