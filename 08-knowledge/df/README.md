@@ -13,7 +13,7 @@ DF 是 Reef 核心支撑平台。本目录维护产品专有知识，包括功�
 
 ## 当前入口
 
-- [DF 作业配置的导出结构](configuration-schema.md)：已观察的 Excel 转 JSON 结构；不是 DF API Schema。
+- [DF 作业配置的导出结构](configuration-schema.md)：Model-oriented JSON 试点规范及导出映射；不是 DF API Schema。
 - [DF 表结构清单](models/df-tables.md)：2026-12-01 从 `winning_datafactory_dev` 实测采集的 36 张正式表 + 6 张 Excel 导出涉及的表字段、主键与注释，以及 DF 作业导出 JSON 的 sheet 与表模型对应关系。
 - [df-96 MCP 工具清单](mcp/df-96-tool-list.md)：2026-12-01 从 `tools/list` 实测的 144 个工具分组；用途按命名推断，入参出参以实时 schema 为准。
 - [df-job-auto-config Skill](../../09-agent-assets/skills/6-df-job-auto-config/SKILL.md)：现有作业配置、研发与调试方法；先识别实际产品页面和版本。

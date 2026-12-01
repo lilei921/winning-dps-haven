@@ -19,7 +19,7 @@
 
 ### ETL 开发与回流
 
-当前优先复用 DF GUI：选择 Reef 基线 → 在已确认的开发/测试环境复用或导入作业 → 修改配置 → 执行调试与核对数据 → 导出原始 Excel、转换 JSON（SQL 型任务按实际维护方式同步脚本）→ Git Diff / Human Review → Commit。JSON 不作为强制开发入口。
+当前优先复用 DF GUI：选择 Reef 基线 → 在已确认的开发/测试环境复用或导入作业 → 修改配置 → 执行调试与核对数据 → 导出原始 Excel、按 [DF 作业配置规范](../../08-knowledge/df/configuration-schema.md) 转换 JSON（SQL 型任务按实际维护方式同步脚本）→ Git Diff / Human Review → Commit。JSON 不作为强制开发入口。
 
 后续 Agent 在相同环境使用 DF 原生 API / MCP 查询 Job、Task、Node，按已确认的变更范围修改、执行、获取日志和结果，验证通过后回流配置。关键业务语义由 Human 确认，变更和发布遵守现有权限；不默认对生产作业直接写入。
 

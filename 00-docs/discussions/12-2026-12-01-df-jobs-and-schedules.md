@@ -84,3 +84,6 @@ SQL 型任务可在 `.sql` 文件中修改和评审，也可在 DF 原生环境�
 `10-config/environments/` 可按现有环境约定引用该现场的逻辑数据源和已核实的产品版本。实施记录引用选定的作业、调度流及 Git 版本。新现场据此分别匹配病案、电子病历和目标模型，再核对组合后的输入依赖。上线后的任务标识、启用状态、调度参数和运行结果以 DF 为准。
 
 相关设计：[HDW 数据路径](../design/02-workspace-architecture.md#hdw-数据集成与标签前置)、[业务源系统知识库](../design/05-source-system-knowledge.md)、[现场实施选型](../design/06-release-and-implementation-reuse.md#现场实施选型)。
+
+
+> 2026-12-01 补充：WiNEX 患者信息已按 [19 · DF 作业模型化 JSON](19-2026-12-01-df-model-oriented-json.md) 试点采用表名/字段名结构；上述 sheet JSON 为原转换格式，其他样例暂不批量迁移。

@@ -1,20 +1,34 @@
-# DF 作业导出配置结构
+# DF 作业配置存储规范
 
-## 已观察范围
+## 原则
 
-仓库中 WINEX 患者信息和 upload 患者域的 JSON 样例已完成解析，顶层为 `sourceWorkbook` 和 `sheets`；`sheets` 按原始 Excel 工作表组织。5x、5x-winex 两个较大 JSON 未完成全文解析，不据此断言其全部结构一致。
+以实际 Job 为单元，沿用 DF 原生关系模型；用户核实原生 Excel 导入导出按 Job ID 汇集相关表，每张表单独一个 Sheet，按行列存储。Reef 不引入新的 ETL DSL。原始 Excel 保留，JSON 用于 Git Diff、阅读、评审和按需编辑；实际应用、调试、验证优先 DF GUI / API / MCP。
 
-| 配置主题 | 样例中的工作表名称 |
-| --- | --- |
-| 作业及任务 | 作业、任务、任务属性 |
-| 执行配置 | SQL任务配置、Shell任务配置、DataX任务配置 |
-| 表列与映射 | 任务表信息、任务列信息、任务映射信息 |
-| 节点与编排 | 任务节点、任务步骤属性、任务步骤库表合并、步骤连线信息 |
-| 环境资源 | 主题、产品、数据源、集群、变量 |
-| 时间与调度 | 时间管理表、调度编排信息 |
+## Model-oriented JSON（试点 v1）
 
-依据：[WINEX 样例](../../05-etl/hdw/winex/WiNEX-患者信息/WiNEX-患者信息.json)、[upload 样例](../../05-etl/hdw/upload/WN_DataUpLoad-患者域/WN_DataUpLoad-患者域.json)、[导出转换约定](../../00-docs/discussions/12-2026-12-01-df-jobs-and-schedules.md)。
+```json
+{
+  "schemaVersion": 1,
+  "sourceWorkbook": "WiNEX-患者信息_20261201094934.xlsx",
+  "tables": {
+    "etl_job": [{"id":"268835506336847873","job_name":"WiNEX-患者信息","etl_type":0}]
+  }
+}
+```
 
-## 研发使用边界
+- 表名、字段名使用 DF 数据库名称；数组保持原始行序，省略 `columns` 与空表。只适用于完整、已识别的导出结构；不得将局部快照视为全量。
+- 依据 [DF 表模型](models/df-tables.md) 和 [导出映射](models/export-schema.json) 转换；映射文件按原始列序登记表、字段、类型及重复表头别名。未确认映射以 null 标记，出现值即拒绝转换。
+- integer/smallint 使用整数 JSON number，bigint 使用十进制字符串（避免 JavaScript 精度丢失）；varchar/text 保持字符串，timestamp 保持原 ISO 字符串。未知类型、非整数、超范围值拒绝转换。未来遇到 decimal 等新类型按证据扩展。
+- 不因某字段恒定而省略；保留已有值（包括空字符串）、已有 ID、关系、坐标、函数、SQL、调度、变量及时间管理记录。不从数据库默认值补造未导出字段。原 JSON 缺失字段保持缺失。
+- 运行状态、环境绑定、全局变量及默认值省略待原生导入语义验证，不在 v1 删除。JSON 不是直接 SQL 写库或 DF API payload。
 
-一个 Job 可含多个表抽取 Task；Task 不等同于 SQL。按实际作业、目标表和任务类型定位相关工作表，再核实关联 ID 与实际 DF 对象；修改配置优先原生 GUI/API，不能将 Excel 转换 JSON 直接当作产品 API payload。实际 JSON 往返导入、跨工作表 ID、字段类型、必填性、节点拓扑和调度关系仍需结合源码及运行验证；这里不定义未经核实的字段契约。
+## 转换与使用
+
+[normalize_export.mjs](../../09-agent-assets/skills/6-df-job-auto-config/scripts/normalize_export.mjs) 使用 Node.js 内置模块，将已识别的完整旧版 sheet JSON 规范化；restore 恢复同列序的 sheet JSON（数值按新类型规范，不承诺旧 JSON 字面格式或 Excel 文件字节一致）。输出使用新路径，避免误覆盖输入。
+
+```bash
+node 09-agent-assets/skills/6-df-job-auto-config/scripts/normalize_export.mjs normalize old.json normalized.json
+node 09-agent-assets/skills/6-df-job-auto-config/scripts/normalize_export.mjs restore normalized.json sheets.json
+```
+
+首个试点：[WINEX 患者信息](../../05-etl/hdw/winex/WiNEX-患者信息/WiNEX-患者信息.json)。旧版 sheet JSON 样例（如 upload、5x、5x-winex）暂保留原格式；未核实其完整列序和结构前不批量迁移。重复步骤代码、集群展示字段、systemDefault 的映射暂未核实，试点无值，后续出现非空必须先核实产品源码。DF 源码和真实 Excel 导入回放尚未完成，不能宣称已验证跨环境部署或原生 Excel 回写。
