@@ -7,6 +7,27 @@
         "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2MDk1MTc4MzU0LCJleHAiOjE3OTYxODE1Nzh9.J7GlXyfU-mIygfv6TFj8Bf0_UBN4eB4ciPlgWNdsEkW1Soln64KpmbTMy0RuKTW7A0TXVbjH98nKKbHJrEhdyg",
         "Accept-system-org": "490029692674048"
       }
+    },
+    "hdw-163": {
+      "type": "stdio",
+      "command": "C:/Users/lilei/.dbx/bin/dbx-mcp.exe",
+      "args": [
+        "--stdio"
+      ],
+      "env": {
+        "DBX_MCP_SCOPE_CONNECTION_NAME": "172.16.7.163-HDW-GA",
+        "DBX_MCP_SCOPE_DATABASE": "HOSPITAL_HDW_GA2604"
+      }
+    },
+    "wxp-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:/Users/lilei/.cache/WinCode/wxp-mcp/dist/index.js"
+      ],
+      "env": {
+        "WXP_TENANTSESSION": "api-e85471f3-2fdf-4308-98e2-fb0a1b73ea36"
+      }
     }
   }
 }
