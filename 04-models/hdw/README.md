@@ -13,3 +13,7 @@
 | [value_mapping](value_mapping.md) | 值域映射辅助表 | 12 | DF 作业快照，待核实 |
 
 来源：[WiNEX-患者信息作业](../../05-etl/hdw/winex/WiNEX-患者信息/README.md)。表级组织规则见 [业务源系统知识库设计](../../00-docs/design/05-source-system-knowledge.md)。不宣称本索引为系统全部模型。
+
+## ODS 同步层
+
+- [ods_win60](ods_win60/README.md)：WiNEX 原始同步层，15 张表（926 个已观察字段），DF 作业快照，待核实；与 public 标准模型分开维护。
