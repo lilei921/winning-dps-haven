@@ -230,6 +230,18 @@ DIM 为维度表类别，不定义为独立加工层。目录体现模型归属�
 
 下游的 ODR DWS 和 ADS 均可使用 HDW 数据进行加工。HDW 同时为 BI 应用供数，并通过开放数据服务为患者 360 提供查询数据。
 
+## ETL 作业资产
+
+`05-etl/` 按数据路径、HDW 类别或实际业务专题分类，以 DF 实际 Job 为归档单元；Task、Node 和 Target Table 是作业内的执行、配置和检索对象，不以目标表拆分多表作业。原始导出文件保留时间戳；结构化配置 JSON 使用稳定名称。SQL 型任务可按需独立保存 SQL，同一执行逻辑只有一个日常维护入口。
+
+Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP；验证通过后导出、比较、Review 并回流 Reef。JSON 用于结构化阅读、比较和版本管理，不要求每次修改先编辑 JSON，也不假定 DF 支持 JSON 导入。具体组织方式见[DF 作业与调度](../discussions/12-2026-12-01-df-jobs-and-schedules.md)，平台能力见 [04](04-platform-capabilities.md)。
+
+## 工程知识与 Agent 研发上下文
+
+按三层沉淀工程知识：DF 等产品通用知识放在 `08-knowledge/technical/df/`，ETL 各加工场景的可复用规范放在 `08-knowledge/technical/etl/`，具体作业独有的适用条件、例外与验证注意事项随 `05-etl/<类别>/<Job>/README.md` 就近维护。模型和源系统事实仍在各自领域目录。已有 SQL、映射、配置和 Skill references 已表达的事实以链接引用，不重复抄写。
+
+Agent 先确定任务及实际作业类型，再按需读取专业知识、现有工程资产、源系统与目标模型；通过适用 Skill 和 DF 原生能力研发、调试、验证并回流。优先复用现有 `etl-mapping-flow`、`sql-mapping`、`df-job-auto-config` 等资产，暂不增加重叠的通用 Skill。知识必须区分已观察、已验证与待核实，逐步按真实案例建设。入口：[工程知识导航](../../08-knowledge/technical/README.md)，讨论见 [15](../discussions/15-2026-12-01-etl-engineering-knowledge.md)。
+
 ## 政策文档
 
 - `01-policies/originals/`：保留授权范围内的原始 PDF、Word、Excel 等文件，作为原文存底与核实依据，不在原件中写入解读。
