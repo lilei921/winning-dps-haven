@@ -1,4 +1,4 @@
-# person_identity
+# person_identity · 个人身份信息
 
 > HDW 侧表结构快照，从 DF 作业 JSON 提取；**DF 作业快照，待核实**。
 > 仅代表该作业已导出的字段，不等同数据库完整结构或已评审的正式标准模型。
@@ -17,32 +17,45 @@
 | 作业角色 | 目标表 |
 | 快照状态 | DF 作业快照，待核实 |
 
+## 模型解读
+
+标准个人身份记录；快照主键标志为 personal_identity_id、hospital_soid、sys_soid。
+
+来自 PERSONAL_IDENTITY；身份号码直接映射，包含身份类别及启用标志。
+
+相关模型：[person](person.md)、[PERSONAL_IDENTITY](../../03-sources/his/winning/winex/v1.0/models/PERSONAL_IDENTITY.md)、[VALUE_SET](../../03-sources/his/winning/winex/v1.0/models/VALUE_SET.md)、[basedata_organization](basedata_organization.md)、[value_mapping](value_mapping.md)。
+
 ## 字段清单
 
-共 20 个已观察字段（去重后；按来源 `position` 排序）。来源未提供字段说明与默认值，故不记录；`column_jdbc_type` 为 DF 导出内部编码，不作为物理类型属性。
+共 20 个已观察字段（去重后；按来源 `position` 排序）。来源未提供字段说明与默认值；说明列为基于字段命名的初步中文释义，非正式字段注释，默认值未导出；`column_jdbc_type` 为 DF 导出内部编码，不作为物理类型属性。
 
-| 顺序 | 字段名 | 类型 | 精度 | 小数位 | 主键 | 非空 | 自增 | 说明 |
+| 顺序 | 字段名 | 类型 | 精度 | 小数位 | 主键 | 非空 | 自增 | 初步释义 |
 | ---: | --- | --- | ---: | ---: | :---: | :---: | :---: | --- |
-| 0 | `personal_identity_id` | VARCHAR | 64 | 0 | 是 | 是 | 否 | —（来源未提供） |
-| 1 | `person_id` | VARCHAR | 64 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 2 | `pat_scope_id` | SMALLINT | 5 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 3 | `identity_type_code` | VARCHAR | 64 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 4 | `identity_type_no` | VARCHAR | 64 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 5 | `identity_type_name` | VARCHAR | 128 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 6 | `identity_no` | VARCHAR | 64 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 7 | `enabled_flag` | VARCHAR | 8 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 8 | `hospital_soid` | VARCHAR | 64 | 0 | 是 | 是 | 否 | —（来源未提供） |
-| 9 | `sys_soid` | VARCHAR | 64 | 0 | 是 | 是 | 否 | —（来源未提供） |
-| 10 | `is_del` | SMALLINT | 5 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 11 | `created_at` | TIMESTAMP | 29 | 6 | 否 | 否 | 否 | —（来源未提供） |
-| 12 | `modified_at` | TIMESTAMP | 29 | 6 | 否 | 否 | 否 | —（来源未提供） |
-| 13 | `is_sync` | VARCHAR | 8 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 14 | `local_created_at` | TIMESTAMP | 29 | 6 | 否 | 否 | 否 | —（来源未提供） |
-| 15 | `local_modified_at` | TIMESTAMP | 29 | 6 | 否 | 否 | 否 | —（来源未提供） |
-| 16 | `source_table_created_at` | VARCHAR | 64 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 17 | `local_table_created_at` | VARCHAR | 64 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 18 | `sys_data_source` | VARCHAR | 32 | 0 | 否 | 否 | 否 | —（来源未提供） |
-| 19 | `hosp_scope_soid` | VARCHAR | 64 | 0 | 否 | 否 | 否 | —（来源未提供） |
+| 0 | `personal_identity_id` | VARCHAR | 64 | 0 | 是 | 是 | 否 | 个人身份记录标识 |
+| 1 | `person_id` | VARCHAR | 64 | 0 | 否 | 否 | 否 | 个人标识 |
+| 2 | `pat_scope_id` | SMALLINT | 5 | 0 | 否 | 否 | 否 | 患者范围标识（语义待核实） |
+| 3 | `identity_type_code` | VARCHAR | 64 | 0 | 否 | 否 | 否 | 身份·类型·编码 |
+| 4 | `identity_type_no` | VARCHAR | 64 | 0 | 否 | 否 | 否 | 身份·类型·号码/代码 |
+| 5 | `identity_type_name` | VARCHAR | 128 | 0 | 否 | 否 | 否 | 身份·类型·名称 |
+| 6 | `identity_no` | VARCHAR | 64 | 0 | 否 | 否 | 否 | 身份号码 |
+| 7 | `enabled_flag` | VARCHAR | 8 | 0 | 否 | 否 | 否 | 启用·标志 |
+| 8 | `hospital_soid` | VARCHAR | 64 | 0 | 是 | 是 | 否 | 医院SOID（标识体系待核实） |
+| 9 | `sys_soid` | VARCHAR | 64 | 0 | 是 | 是 | 否 | 来源系统SOID（标识体系待核实） |
+| 10 | `is_del` | SMALLINT | 5 | 0 | 否 | 否 | 否 | 删除标志 |
+| 11 | `created_at` | TIMESTAMP | 29 | 6 | 否 | 否 | 否 | 创建时间 |
+| 12 | `modified_at` | TIMESTAMP | 29 | 6 | 否 | 否 | 否 | 修改时间 |
+| 13 | `is_sync` | VARCHAR | 8 | 0 | 否 | 否 | 否 | 同步标志 |
+| 14 | `local_created_at` | TIMESTAMP | 29 | 6 | 否 | 否 | 否 | 本地创建时间 |
+| 15 | `local_modified_at` | TIMESTAMP | 29 | 6 | 否 | 否 | 否 | 本地修改时间 |
+| 16 | `source_table_created_at` | VARCHAR | 64 | 0 | 否 | 否 | 否 | 源表创建时间相关字段（语义待核实） |
+| 17 | `local_table_created_at` | VARCHAR | 64 | 0 | 否 | 否 | 否 | 本地表创建时间相关字段（语义待核实） |
+| 18 | `sys_data_source` | VARCHAR | 32 | 0 | 否 | 否 | 否 | 系统数据来源 |
+| 19 | `hosp_scope_soid` | VARCHAR | 64 | 0 | 否 | 否 | 否 | 医院范围SOID（语义待核实） |
+
+## 待核实事项
+
+身份类别与有效性规则待核实；不与 person_identification 混为同一模型。
+本案例的 20 条映射记录覆盖目标字段，3 条未提供 source_column_name（`local_created_at`、`local_modified_at`、`sys_data_source`）；不能据此断言实际写入为空。字段转换和执行配置以原 Job 为准。
 
 ## 来源与核实
 
