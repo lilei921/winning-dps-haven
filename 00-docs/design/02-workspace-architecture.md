@@ -242,6 +242,23 @@ Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP�
 
 Agent 先确定任务及实际作业类型，再按需读取专业知识、现有工程资产、源系统与目标模型；通过适用 Skill 和 DF 原生能力研发、调试、验证并回流。优先复用现有 `etl-mapping-flow`、`sql-mapping`、`df-job-auto-config` 等资产，暂不增加重叠的通用 Skill。知识必须区分已观察、已验证与待核实，逐步按真实案例建设。入口：[工程知识导航](../../08-knowledge/technical/README.md)，讨论见 [15](../discussions/15-2026-12-01-etl-engineering-knowledge.md)。
 
+### 产品技术知识与领域研发入口
+
+DF、BI 产品内部元数据、对象模型、API、MCP 接口知识分别归入 `08-knowledge/technical/df/`、`08-knowledge/technical/bi/`。两者按实际资料使用 `references/`（原始参考资料）、`models/`（产品内部元数据及模型知识）、`api/`、`mcp/`。原始文档与转换或提炼知识通过来源及适用版本关联，不重复维护原生 Tool Schema。已在 Skill references 中维护的资料先引用，后续按职责评审归属，不直接复制。
+
+| 对象 | 唯一维护位置 |
+| --- | --- |
+| 业务源系统表结构与语义 | `03-sources/` |
+| HDW、ODR 数据仓库业务模型 | `04-models/` |
+| ETL Job、Task、Mapping 等实际工程配置 | `05-etl/` |
+| BI Metric、Canvas、Page 等实际工程配置 | `06-bi/` |
+| DF、BI 产品内部元数据结构与产品行为知识 | `08-knowledge/technical/<product>/` |
+| MCP 接入资产（非敏感配置模板等） | `09-agent-assets/mcp/` |
+| DF、BI 产品及其原生 MCP Server 实现 | 各自产品研发仓库 |
+| 实际部署、执行及运行状态 | DF、BI 实际环境 |
+
+知识的物理维护位置不等于读取入口。`05-etl/README.md` 和 `06-bi/README.md` 是领域级研发导航，引用实际资产、相关产品知识、业务定义、模型、Skill 与环境约定，Agent 按当前任务选择必要上下文。具体 Job 或 BI 资产的独有知识仍就近维护；不复制通用产品知识，不建设额外 Registry。产品内部模型不能替代业务数据模型，产品配置定义也不能替代实际部署实例。详见 [16](../discussions/16-2026-12-01-df-bi-product-knowledge.md)、[17](../discussions/17-2026-12-01-domain-ownership-and-context-locality.md)。
+
 ## 政策文档
 
 - `01-policies/originals/`：保留授权范围内的原始 PDF、Word、Excel 等文件，作为原文存底与核实依据，不在原件中写入解读。

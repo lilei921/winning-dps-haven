@@ -49,9 +49,15 @@ AI-Native Data Engineering Workspace
 
 - [15 · 2026-12-01 ETL 工程知识与 Agent 研发上下文](00-docs/discussions/15-2026-12-01-etl-engineering-knowledge.md)
 
-原始聊天记录（保留讨论原话，界面图示以 Markdown 表达）：[14](00-docs/discussions/transcripts/14-2026-12-01-df-native-development-and-versioning.md)、[15](00-docs/discussions/transcripts/15-2026-12-01-etl-engineering-knowledge.md)。原始聊天仅供追溯，当前规范以 design/ 和对应工程知识为准。
+- [16 · 2026-12-01 DF、BI 产品技术知识与元数据归属](00-docs/discussions/16-2026-12-01-df-bi-product-knowledge.md)
+
+- [17 · 2026-12-01 领域归属与上下文就近发现](00-docs/discussions/17-2026-12-01-domain-ownership-and-context-locality.md)
+
+原始聊天记录（保留讨论原话，界面图示以 Markdown 表达）：[14](00-docs/discussions/transcripts/14-2026-12-01-df-native-development-and-versioning.md)、[15](00-docs/discussions/transcripts/15-2026-12-01-etl-engineering-knowledge.md)、[16](00-docs/discussions/transcripts/16-2026-12-01-df-bi-product-knowledge.md)、[17](00-docs/discussions/transcripts/17-2026-12-01-domain-ownership-and-context-locality.md)。原始聊天仅供追溯，当前规范以 design/ 和对应工程知识为准。
 
 ## 目录导航
+
+研发入口：[ETL](05-etl/README.md)、[BI](06-bi/README.md)、[工程知识](08-knowledge/technical/README.md)。
 
 初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。当前已初始化基础目录，以 `.gitkeep` 保留尚无资产的目录；新增专题、现场及其他细分目录按实际需求创建。目录初始化不代表整体设计定稿或已有真实业务资产。
 
