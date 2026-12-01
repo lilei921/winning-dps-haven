@@ -1,0 +1,13 @@
+{
+  "mode": "apply",
+  "jobId": "531703680204800",
+  "taskId": "531703681990656",
+  "matched": 10,
+  "total": 36,
+  "queryStyle": "UNION ALL + GROUP BY + KEEP",
+  "requiredUnmatched": [
+    "jlzt",
+    "sybz"
+  ],
+  "status": "verified"
+}

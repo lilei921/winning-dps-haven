@@ -1,0 +1,16 @@
+﻿target,targetType,expression,evidence,confidence
+yljgdm,varchar,"TO_CHAR(s.""HOSPITAL_SOID"")",值集所属医院SOID；全局值10需核对机构展开口径,中
+ypjxkey,NUMERIC,"s.""VALUE_ID""",剂型值标识；WXP值集当前ID最多9位,高
+id,varchar,"s.""VALUE_NO""",剂型值编码；保留前导零,高
+name,varchar,"s.""VALUE_DESC""",剂型值含义,高
+py,varchar,"s.""PINYIN""",剂型拼音码,高
+wb,varchar,"s.""WUBI""",剂型五笔码,高
+color,varchar,NULL,VALUE_SET无可靠同义字段或转换规则,未匹配
+bz,smallint,1,参考抽取仅保留启用值并写当前状态1；目标标志口径需复核,中
+memo,varchar,"s.""DESCRIPTION""",值集描述近似剂型备注；目标长度128需核对,中
+fzbz,smallint,NULL,VALUE_SET无可靠同义字段或转换规则,未匹配
+zxcbz,smallint,NULL,VALUE_SET无可靠同义字段或转换规则,未匹配
+iscurrent,bit,1,仅取未逻辑删除记录，历史维当前状态为1,高
+gxrq,TIMESTAMP,"COALESCE(s.""MODIFIED_AT"", s.""CREATED_AT"")",修改时间回退创建时间,高
+sys_id,varchar,'WIN60',参考抽取及现有作业使用的系统标识,高
+lsnid,bigint,"s.""VALUE_ID""",剂型值标识作为来源流水号,高

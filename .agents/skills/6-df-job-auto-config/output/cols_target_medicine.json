@@ -1,0 +1,405 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": true,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": true,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "medicine_id"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "cs_id"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "medicine_code"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 64,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "medicine_primary_no"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 512,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "commodity_name_chinese"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 512,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "commodity_name_english"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 64,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "pinyin"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 64,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "wubi"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 64,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "shortcut"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 38,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(38, 0)",
+      "columnName": "valid_period_in_month"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "commodity_enable_flag"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "manufacturer_id"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "place_of_production_code"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "medicine_source_code"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 128,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "pack_spec"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "basic_pack_unit_code"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "retail_pack_unit_code"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 16,
+      "columnAccuracy": 4,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(16, 4)",
+      "columnName": "retail_pack_conv_factor"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "high_risk_medicine_level_code"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "commodity_discontinued_flag"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "commodity_stop_pre_flag"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "manufact_type_code"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 256,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "national_med_insur_no"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 2048,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "memo"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 64,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "med_ext_ref_id"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "review_status"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "has_occurred_business_flag"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": true,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "hospital_soid"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": true,
+      "columnSize": 6,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(6, 0)",
+      "columnName": "is_del"
+    },
+    {
+      "columnType": "TIMESTAMP",
+      "autoincrement": false,
+      "notNull": true,
+      "columnSize": 29,
+      "columnAccuracy": 6,
+      "pk": false,
+      "columnTypeFlink": "TIMESTAMP(0)",
+      "columnName": "created_at"
+    },
+    {
+      "columnType": "TIMESTAMP",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 29,
+      "columnAccuracy": 6,
+      "pk": false,
+      "columnTypeFlink": "TIMESTAMP(0)",
+      "columnName": "modified_at"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "created_by"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "modified_by"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 16,
+      "columnAccuracy": 4,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(16, 4)",
+      "columnName": "apply_plan_conv_factor"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "apply_plan_unit_code"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 1024,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "attention_note"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "commodity_stop_purchase_flag"
+    },
+    {
+      "columnType": "TIMESTAMP",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 29,
+      "description": "数据进入时间",
+      "columnAccuracy": 6,
+      "pk": false,
+      "columnTypeFlink": "TIMESTAMP(0)",
+      "columnName": "lake_modified_at"
+    },
+    {
+      "columnType": "INTEGER",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 10,
+      "description": "数据删除标记(0-未删除,1-已删除)",
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "INT",
+      "columnName": "lake_del_flag"
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

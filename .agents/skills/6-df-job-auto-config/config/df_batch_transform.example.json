@@ -1,0 +1,53 @@
+{
+  "base_url": "http://172.17.1.96:8888",
+  "org_id": "1",
+  "parent_id": "填写主流程ID（已有主流程时填写）",
+  "parent_name": "填写主流程名称（新建主流程时填写）",
+  "job_group_id": "填写作业组ID，fetch 会解析为主题分类/主题分组",
+  "sample_parent_id": "可选：新建主流程时填写同类主流程ID作为开始/结束/子流程节点模板",
+  "sample_child_id": "填写同类TableInput到TableOutput子流程ID",
+  "base_transform_id": "",
+  "out_dir": "C:/Users/shiyi/.claude/skills/DF作业自动配置插入Skill/output",
+  "target_table_case": "lower",
+  "job_name_suffix": "定时同步",
+  "operate_type": "merge",
+  "incremental_where_enabled": false,
+  "incremental_time_field_candidates": [
+    "db_last_update_date",
+    "update_date",
+    "last_update_date",
+    "modified_at",
+    "modified_time",
+    "update_time",
+    "timetemp"
+  ],
+  "force_incremental_time_field": "",
+  "force_incremental_time_field_confirmed": false,
+  "allowed_unmapped_target_columns": [
+    "lake_modified_at",
+    "lake_del_flag"
+  ],
+
+  "_comment": "=== 方式一：通过数据源名称自动查询（推荐） ===",
+  "source_db_name": "WINEX",
+  "source_schema": "WINDBA",
+  "target_db_name": "HDW_greenplum_GA2601",
+  "target_schema": "ods",
+
+  "_comment_full": "=== 方式二：完整配置（可选，用于覆盖自动查询结果） ===",
+  "source_db_full_example": {
+    "clusterId": "1",
+    "dbId": "数据源ID（自动查询时无需填写）",
+    "dbName": "数据库名",
+    "dbType": "oracle/sqlserver/greenplum",
+    "schema": "schema名",
+    "schemaId": "schema名",
+    "port": "端口",
+    "ip": "IP地址"
+  },
+
+  "tables": [
+    "TABLE_A",
+    "TABLE_B"
+  ]
+}

@@ -1,0 +1,129 @@
+﻿target,targetType,expression,reason,confidence
+yljgdm,varchar,"TO_CHAR(r.""HOSPITAL_SOID"")",处方机构标识,高
+xh,varchar,"TO_CHAR(r.""RECIPE_ID"")",处方主键；供明细 cfxh 关联,高
+czyh,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+lrrq,TIMESTAMP,"r.""CREATED_AT""",处方创建时间,高
+patid,varchar,"TO_CHAR(e.""PERSON_ID"")",门诊就诊关联的患者标识,高
+hzxm,nvarchar,"CASE WHEN LENGTH(COALESCE(e.""PATIENT_NAME"", p.""FULL_NAME"")) <= 64 THEN COALESCE(e.""PATIENT_NAME"", p.""FULL_NAME"") END",本次就诊患者姓名，患者主档姓名兜底；超长置空,高
+py,varchar,"CASE WHEN LENGTH(p.""PINYIN"") <= 64 THEN p.""PINYIN"" END",患者姓名拼音码；超长置空,中
+wb,varchar,"CASE WHEN LENGTH(p.""WUBI"") <= 64 THEN p.""WUBI"" END",患者姓名五笔码；超长置空,中
+ysdm,varchar,"CASE WHEN LENGTH(e.""VISITED_DOCTOR_NO"") <= 32 THEN e.""VISITED_DOCTOR_NO"" END",就诊医生编码；可能与处方开立医生不同,中
+ksdm,varchar,"CASE WHEN LENGTH(e.""ENC_DEPT_NO"") <= 32 THEN e.""ENC_DEPT_NO"" END",本次就诊科室编码；可能与开立科室不同,中
+yfdm,varchar,NULL,来源药房标识不等于药房代码，缺少字典关联,未匹配
+sfksdm,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+qrczyh,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+qrrq,TIMESTAMP,NULL,来源无可靠字段或业务转换规则,未匹配
+cfts,smallint,"CASE WHEN ho.""TOTAL_QUANTITY"" BETWEEN 0 AND 32767 THEN ho.""TOTAL_QUANTITY"" END",中草药总剂数；西成药为空,高
+jlzt,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+cflx,smallint,NULL,草药/西药处方类型与目标 smallint 枚举未建立转换规则,未匹配
+sycfbz,smallint,"CASE WHEN r.""INFUSION_RECIPE_FLAG"" IN (1, 98175) THEN 1 WHEN r.""INFUSION_RECIPE_FLAG"" IN (0, 2, 98176) THEN 0 END",西药处方输液标志，草药处方为空,高
+tscfbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+ghxh,varchar,"TO_CHAR(e.""ENCOUNTER_ID"")",门诊就诊号；按用户确认口径,高
+memo,varchar,"CASE WHEN LENGTH(COALESCE(ho.""MEMO"", co.""CLINICAL_NOTES"")) <= 64 THEN COALESCE(ho.""MEMO"", co.""CLINICAL_NOTES"") END",草药备注或医嘱备注，超出目标 64 字符时置空,中
+shbz1,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+shbz2,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+shbz3,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+shczyh1,char,NULL,来源无可靠字段或业务转换规则,未匹配
+shczyh2,char,NULL,来源无可靠字段或业务转换规则,未匹配
+shczyh3,char,NULL,来源无可靠字段或业务转换规则,未匹配
+zfcfbz,smallint,"CASE WHEN r.""SELF_PAYMENT_FLAG"" IN (1, 98175) THEN 1 WHEN r.""SELF_PAYMENT_FLAG"" IN (0, 2, 98176) THEN 0 END",处方自费标志,高
+jzbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+djbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+djje,DECIMAL,NULL,来源无可靠字段或业务转换规则,未匹配
+ybbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+ybshbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+tjtdxh,numeric,NULL,来源无可靠字段或业务转换规则,未匹配
+zjbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+qrksdm,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+qxczyh,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+qxrq,TIMESTAMP,"co.""CANCELLED_AT""",关联医嘱作废时间；仅医嘱作废时有值,中
+qxjlzt,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+xdfxh,numeric,NULL,来源无可靠字段或业务转换规则,未匹配
+xdfmc,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+jsdjfbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+sqdxh,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+shbz4memo,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+shbz5,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+shbz4,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+ekbz,smallint,"CASE WHEN r.""PAEDIATRICS_RECIPE_FLAG"" IN (1, 98175) THEN 1 WHEN r.""PAEDIATRICS_RECIPE_FLAG"" IN (0, 2, 98176) THEN 0 END",西药处方儿科标志，草药处方无该字段,高
+tz,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+dmjsbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+lyrsfz,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+lyrdh,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+eknlsm,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+cfh,char,NULL,来源无可靠字段或业务转换规则,未匹配
+lyrxm,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+lyrxb,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+ejygksdm,char,NULL,来源无可靠字段或业务转换规则,未匹配
+ejygbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+shczyh5,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+pskssj,TIMESTAMP,NULL,来源无可靠字段或业务转换规则,未匹配
+shczyh6,char,NULL,来源无可靠字段或业务转换规则,未匹配
+cfypyf,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+cfzddm,varchar,NULL,所列处方来源表没有处方诊断编码，不能以医嘱编码代替,未匹配
+cfjyfs,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+cftszddm,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+cfzdmc,varchar,NULL,所列处方来源表没有处方诊断名称,未匹配
+medtype,char,NULL,来源无可靠字段或业务转换规则,未匹配
+ybbfz,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+brsfzh,varchar,NULL,仅有证件号码而无证件类型校验时，不能保证一定是身份证号,未匹配
+wsftsbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+sqdid,INTEGER,NULL,来源无可靠字段或业务转换规则,未匹配
+zfdm,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+ryjs,smallint,"CASE WHEN ho.""DAY_QUANTITY"" BETWEEN 0 AND 32767 THEN ho.""DAY_QUANTITY"" END",草药每日剂数，西药处方为空,高
+ismxb,smallint,"CASE WHEN r.""CHRONIC_DISEASE_FLAG"" IN (1, 98175) THEN 1 WHEN r.""CHRONIC_DISEASE_FLAG"" IN (0, 2, 98176) THEN 0 END",处方慢病标志,高
+islnb,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+cymemo,varchar,"CASE WHEN LENGTH(ho.""MEMO"") <= 255 THEN ho.""MEMO"" END",草药处方备注，超长置空,高
+bzdm,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+bzmc,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+qy_id,char,NULL,来源无可靠字段或业务转换规则,未匹配
+zxczyh,char,NULL,来源无可靠字段或业务转换规则,未匹配
+zxczyxm,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+zxsj,TIMESTAMP,NULL,来源无可靠字段或业务转换规则,未匹配
+hbjzxh,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+cffzxh,numeric,NULL,来源无可靠字段或业务转换规则,未匹配
+wsbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+cfzdfbrq,TIMESTAMP,NULL,来源无可靠字段或业务转换规则,未匹配
+cfzdcfzlb,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+zhdm,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+zhmc,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+zbbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+jmcfbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+cybbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+cftszdmc,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+medtypemc,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+ybbfzmc,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+sqdlb,char,NULL,来源无可靠字段或业务转换规则,未匹配
+fylb,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+ssxh,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+qmsyxh,numeric,NULL,来源无可靠字段或业务转换规则,未匹配
+signeddata,LONGVARCHAR,NULL,来源无可靠字段或业务转换规则,未匹配
+dqczy,char,NULL,来源无可靠字段或业务转换规则,未匹配
+dqrq,TIMESTAMP,NULL,来源无可靠字段或业务转换规则,未匹配
+tjsfjkbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+tjzdxh,numeric,NULL,来源无可靠字段或业务转换规则,未匹配
+v5xh,numeric,NULL,来源无可靠字段或业务转换规则,未匹配
+jccfbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+shbz6,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+kdbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+alcfbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+cfyyts,smallint,"CASE WHEN COALESCE(ho.""DAYS_OF_USE"", co.""DAYS_OF_USE"") BETWEEN 0 AND 32767 THEN COALESCE(ho.""DAYS_OF_USE"", co.""DAYS_OF_USE"") END",草药或临床医嘱用药天数,中
+cyrycs,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+cydjts,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+cyjzzl,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+jldw,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+cymrjl,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+isnew,bit,NULL,目标新增记录标志不能用患者初诊标志代替,未匹配
+gxrqtimestr,varchar,"TO_CHAR(r.""MODIFIED_AT"", 'YYYY-MM-DD HH24:MI:SS')",处方最后修改时间字符串,高
+timetempstr,varbinary,NULL,目标是 varbinary(8)，不得写入来源时间戳,未匹配
+createtime,TIMESTAMP,"r.""CREATED_AT""",处方创建时间,高
+gxrq,TIMESTAMP,"r.""MODIFIED_AT""",处方最后修改时间,高
+sys_id,varchar,'WIN60',约定系统标志,高
+lsnid,bigint,NULL,来源无可靠字段或业务转换规则,未匹配
+isdelete,varchar,"TO_CHAR(CASE WHEN NVL(r.""IS_DEL"", 0) = 1 OR NVL(co.""IS_DEL"", 0) = 1 THEN 1 ELSE 0 END)",处方或关联医嘱逻辑删除,高
+timetempstr_cdc,varbinary,NULL,目标是 varbinary(10)，没有已核实的 CDC 二进制来源,未匹配
+ccfbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+yscfbz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+sqdlbdm,varchar,NULL,来源无可靠字段或业务转换规则,未匹配
+cflybz,smallint,NULL,来源无可靠字段或业务转换规则,未匹配
+pslx,smallint,NULL,来源无可靠字段或业务转换规则,未匹配

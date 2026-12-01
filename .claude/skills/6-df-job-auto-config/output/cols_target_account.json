@@ -1,0 +1,20 @@
+{
+  "success": false,
+  "errorDetail": {
+    "code": "10000",
+    "message": "查询表结构异常:query did not return a unique result: 12; nested exception is javax.persistence.NonUniqueResultException: query did not return a unique result: 12",
+    "detailMsg": null,
+    "ipAddress": null,
+    "port": null,
+    "original": null,
+    "fixMsg": null
+  },
+  "data": null,
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

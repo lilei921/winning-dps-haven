@@ -1,0 +1,17 @@
+{
+  "base_url": "http://172.17.1.96:8888",
+  "parent_id": "",
+  "parent_name": "填写既有主流程名称",
+  "out_dir": "/private/tmp/df_existing_incremental",
+  "incremental_time_field_candidates": [
+    "db_last_update_date",
+    "update_date",
+    "last_update_date",
+    "modified_at",
+    "modified_time",
+    "update_time",
+    "timetemp"
+  ],
+  "force_incremental_time_field": "",
+  "force_incremental_time_field_confirmed": false
+}

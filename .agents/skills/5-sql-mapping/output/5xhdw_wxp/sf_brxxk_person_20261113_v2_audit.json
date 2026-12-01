@@ -1,0 +1,1240 @@
+{
+  "summary": {
+    "mapped": 30,
+    "target": 136,
+    "mappingRate": 22.1,
+    "counts": {
+      "高": 17,
+      "中": 9,
+      "低": 4,
+      "未匹配": 105
+    },
+    "excludedTargetFields": [
+      "timetemp"
+    ],
+    "missingRequired": [
+      "mzbrxxkey",
+      "blh",
+      "czyh",
+      "tybz",
+      "cardtype"
+    ]
+  },
+  "fields": [
+    {
+      "targetField": "yljgdm",
+      "targetLabel": "医疗机构代码",
+      "sourceTable": "PERSON",
+      "sourceField": "HOSPITAL_SOID",
+      "basis": "机构SOID对应医疗机构代码，需核对编码体系",
+      "confidence": "低",
+      "targetNotNull": 1
+    },
+    {
+      "targetField": "patid",
+      "targetLabel": "病人内码",
+      "sourceTable": "PERSON_AGGREGATE",
+      "sourceField": "PATIENT_ID",
+      "basis": "患者信息标识对应病人内码",
+      "confidence": "中",
+      "targetNotNull": 1
+    },
+    {
+      "targetField": "sys_id",
+      "targetLabel": "系统标志",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "指定固定系统标志",
+      "confidence": "高",
+      "targetNotNull": 1
+    },
+    {
+      "targetField": "mzbrxxkey",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 1
+    },
+    {
+      "targetField": "blh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 1
+    },
+    {
+      "targetField": "hzxm",
+      "targetLabel": "姓名",
+      "sourceTable": "PERSON",
+      "sourceField": "FULL_NAME",
+      "basis": "姓名语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "wb",
+      "targetLabel": "五笔",
+      "sourceTable": "PERSON",
+      "sourceField": "WUBI",
+      "basis": "五笔语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "py",
+      "targetLabel": "拼音",
+      "sourceTable": "PERSON",
+      "sourceField": "PINYIN",
+      "basis": "拼音语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "cardno",
+      "targetLabel": "院内就诊卡号",
+      "sourceTable": "PERSON",
+      "sourceField": "CARD_NO",
+      "basis": "卡号候选；卡类别需确认",
+      "confidence": "低",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zypatid",
+      "targetLabel": "住院patid",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "sbh",
+      "targetLabel": "社会保障卡号",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "qtkh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "sfzh",
+      "targetLabel": "身份证号(证件号",
+      "sourceTable": "PERSON",
+      "sourceField": "IDCARD_NO",
+      "basis": "身份证号语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "sex",
+      "targetLabel": "性别",
+      "sourceTable": "PERSON",
+      "sourceField": "GENDER",
+      "basis": "性别字段；值域需确认",
+      "confidence": "中",
+      "targetNotNull": 1
+    },
+    {
+      "targetField": "birth",
+      "targetLabel": "出生年月",
+      "sourceTable": "PERSON",
+      "sourceField": "BIRTH_DATE",
+      "basis": "出生日期语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "lxdz",
+      "targetLabel": "联系地址",
+      "sourceTable": "PERSON",
+      "sourceField": "CONTACT_ADDR_DETAIL",
+      "basis": "联系地址语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "lxdh",
+      "targetLabel": "联系电话",
+      "sourceTable": "PERSON_AGGREGATE",
+      "sourceField": "PHONE",
+      "basis": "固话对应联系电话",
+      "confidence": "中",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "yzbm",
+      "targetLabel": "联系地址邮政编码",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "lxr",
+      "targetLabel": "联系人",
+      "sourceTable": "PERSON",
+      "sourceField": "CONTACT_NAME",
+      "basis": "联系人姓名对应联系人",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "ybdm",
+      "targetLabel": "医保代码",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "pzh",
+      "targetLabel": "医保凭证号",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "dwbm",
+      "targetLabel": "单位编码",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "dwmc",
+      "targetLabel": "单位名称",
+      "sourceTable": "PERSON",
+      "sourceField": "COMPANY_NAME",
+      "basis": "单位名称语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "qxdm",
+      "targetLabel": "区县代码",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zhje",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "ljje",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zhszrq",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zjrq",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "czyh",
+      "targetLabel": "操作员",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 1
+    },
+    {
+      "targetField": "lrrq",
+      "targetLabel": "录入日期",
+      "sourceTable": "PERSON",
+      "sourceField": "CREATED_AT",
+      "basis": "创建时间对应录入日期",
+      "confidence": "中",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "tybz",
+      "targetLabel": "停用标志",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 1
+    },
+    {
+      "targetField": "cardtype",
+      "targetLabel": "卡类别",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 1
+    },
+    {
+      "targetField": "zhbz",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "memo",
+      "targetLabel": "备注",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "csd_s",
+      "targetLabel": "出生地（省市",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "csd_x",
+      "targetLabel": "出生地(区、县",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "ghbz",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "ylxm",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "dyid",
+      "targetLabel": "地域代码",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "centerid",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "ekfmxm",
+      "targetLabel": "儿科患者父母姓名",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "czrq",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "gms",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "xgh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "cth",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "mrh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "qth",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "hyzk",
+      "targetLabel": "婚姻状况",
+      "sourceTable": "PERSON",
+      "sourceField": "MARITAL_STATUS_CODE",
+      "basis": "婚姻状况代码对应状态；值域需确认",
+      "confidence": "中",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "gjbm",
+      "targetLabel": "国家编码",
+      "sourceTable": "PERSON",
+      "sourceField": "NATIONALITY_CODE",
+      "basis": "国籍代码对应国家编码，需确认",
+      "confidence": "中",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "email",
+      "targetLabel": "患者电子邮件",
+      "sourceTable": "PERSON_AGGREGATE",
+      "sourceField": "EMAIL",
+      "basis": "邮件对应患者电子邮件",
+      "confidence": "中",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "lxsj",
+      "targetLabel": "联系手机",
+      "sourceTable": "PERSON",
+      "sourceField": "PHONE_NO",
+      "basis": "手机号语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zcbm",
+      "targetLabel": "职称编码",
+      "sourceTable": "PERSON",
+      "sourceField": "PROFESSIONAL_TITLE_CODE",
+      "basis": "职称代码语义一致",
+      "confidence": "中",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zwbm",
+      "targetLabel": "职务编码",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "xlmc",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "ztqk",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "brjob",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zydm",
+      "targetLabel": "职业编码",
+      "sourceTable": "PERSON",
+      "sourceField": "OCCUPATION_CODE",
+      "basis": "从业状况代码对应职业编码，需确认",
+      "confidence": "低",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "mzzyk",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "qysj",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "spzlx",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "gxybz",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "gxycbcs",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "gzdm",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "jgsrq",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "gxyszbz",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "jkdabz",
+      "targetLabel": "健康档案标志",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "xl",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "brnldw",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "brnldw1",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "ssdw",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "tsbz",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "tyczyh",
+      "targetLabel": "停用操作员号",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "tyrq",
+      "targetLabel": "停用时间",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "lxr_s",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "rylb",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "qytt",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "qyys",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "fzid",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "grxp",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "shhjh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "tjlb_id",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "mzdm",
+      "targetLabel": "民族代码",
+      "sourceTable": "PERSON",
+      "sourceField": "NATION_CODE",
+      "basis": "民族代码语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "bmmc",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "lxdz_s",
+      "targetLabel": "联系地址（省市",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "lxdz_x",
+      "targetLabel": "联系地址（县区",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zggh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zl",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "mzdblh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zrysdm",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "bmbz",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "bmhm",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "sfzly",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "chssid",
+      "targetLabel": "社区id",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "ay",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "birthtime",
+      "targetLabel": "出生时间",
+      "sourceTable": "PERSON",
+      "sourceField": "BIRTH_TIME",
+      "basis": "出生时间语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "bjh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "bkh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "bmdm",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "dahid",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "empi",
+      "targetLabel": "患者主索引",
+      "sourceTable": "PERSON",
+      "sourceField": "MPI",
+      "basis": "患者主索引语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "fzname",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "gwydm",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "hfbz",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "jhrsfzh",
+      "targetLabel": "监护人身份证号(证件号",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "jhrxm",
+      "targetLabel": "监护人姓名",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "jhrzjlx",
+      "targetLabel": "监护人证件类型",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "nsccy",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "qebzkh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "qybrsyid",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "ssks",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "tsbzdmjh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "tsts",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "txfwbz",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "xxmc",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "xyclcs",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "yhdm",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "yynr",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zcbz",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zcsq",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zjghxh",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zjlx",
+      "targetLabel": "证件类型",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zzid",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "isNew",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "gxrqtimestr",
+      "targetLabel": null,
+      "sourceTable": "PERSON",
+      "sourceField": "MODIFIED_AT",
+      "basis": "按指定规则取主表最后修改时间",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "timetempstr",
+      "targetLabel": null,
+      "sourceTable": "PERSON",
+      "sourceField": "CREATED_AT",
+      "basis": "按指定规则取主表创建时间；目标为varbinary，待运行验证类型兼容性",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "createtime",
+      "targetLabel": null,
+      "sourceTable": "PERSON",
+      "sourceField": "CREATED_AT",
+      "basis": "按指定规则取主表创建时间",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "gxrq",
+      "targetLabel": "数据更新日期",
+      "sourceTable": "PERSON",
+      "sourceField": "MODIFIED_AT",
+      "basis": "最后修改日期对应更新日期",
+      "confidence": "中",
+      "targetNotNull": 1
+    },
+    {
+      "targetField": "lsnid",
+      "targetLabel": "批次号",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "isdelete",
+      "targetLabel": "数据状态",
+      "sourceTable": "PERSON",
+      "sourceField": "IS_DEL",
+      "basis": "逻辑删除标志对应数据状态，需确认值域",
+      "confidence": "低",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "timetempstr_cdc",
+      "targetLabel": null,
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "ybkh",
+      "targetLabel": "医保卡号",
+      "sourceTable": "PERSON",
+      "sourceField": "MED_CARD_NO",
+      "basis": "医保卡号语义一致",
+      "confidence": "高",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "dzjkkh",
+      "targetLabel": "电子健康卡号",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "chssmc",
+      "targetLabel": "社区名称",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "jhrzjmc",
+      "targetLabel": "监护人证件类型名称",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    },
+    {
+      "targetField": "zjlxmc",
+      "targetLabel": "证件类型名称",
+      "sourceTable": "",
+      "sourceField": "",
+      "basis": "无可靠单字段对应或缺少业务转换规则，待确认",
+      "confidence": "未匹配",
+      "targetNotNull": 0
+    }
+  ]
+}

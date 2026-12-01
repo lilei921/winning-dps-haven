@@ -1,0 +1,571 @@
+{
+  "VW_SF_YS_MZBLZDK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531702779232256",
+    "sourceTable": "IMIS_MDS_OUTPATIENT_DIAGNOSIS",
+    "oldSqlSha256": "ca8b4a0bbb117932723ef21496e231c36eeca9b0c93278e0854f3c56e0f19324",
+    "sourceColumns": 27,
+    "targetColumns": 28,
+    "mapped": 11,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "VW_MZHJCFMXK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531702823628800",
+    "sourceTable": "OPT_BILL_DETAIL",
+    "oldSqlSha256": "83d1db49646ce044007b2fc46dac6566b992ce228ddbab0cad0291d4afc02c43",
+    "sourceColumns": 84,
+    "targetColumns": 85,
+    "mapped": 11,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "VW_MZHJCFK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531702825283584",
+    "sourceTable": "OPT_BILL_ITEM",
+    "oldSqlSha256": "dc60af333760ea5a1dae9b8dd77ea1a50b9cc9f52e9e4bfbae9df525e80b3635",
+    "sourceColumns": 128,
+    "targetColumns": 129,
+    "mapped": 8,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "VW_MZCFMXK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531702827130880",
+    "sourceTable": "OPT_BILL_DETAIL",
+    "oldSqlSha256": "d716c726875d21141caf2e370eac9d37e391c05c9e7c7a32e65b121b17e1e658",
+    "sourceColumns": 75,
+    "targetColumns": 76,
+    "mapped": 8,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "VW_MZCFK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531702828605440",
+    "sourceTable": "OPT_RECIPE",
+    "oldSqlSha256": "e9eba566509a69cb5c44736b4ad6e9620cc71cf305d9af63d3265397fc328e01",
+    "sourceColumns": 98,
+    "targetColumns": 99,
+    "mapped": 9,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "VW_MZBRJSK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531702830215168",
+    "sourceTable": "SETTLEMENT",
+    "oldSqlSha256": "bc35b64abc9ef54bfea5f0bfac3fcef138e7455b9c38084642baabc79001b36a",
+    "sourceColumns": 100,
+    "targetColumns": 101,
+    "mapped": 9,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "VW_GHZDK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531702833291264",
+    "sourceTable": "OUTPATIENT_ENCOUNTER",
+    "oldSqlSha256": "b9f5aa0c0da6edda1bc6f2bde0dc92d8849ab9be6bdbe2a8d807f8e8a91dcbaa",
+    "sourceColumns": 82,
+    "targetColumns": 83,
+    "mapped": 10,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "VW_CQYZK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531702836326400",
+    "sourceTable": "INP_CLINICAL_ORDER",
+    "oldSqlSha256": "3051b1291bcd23c688ece25bafe4fd5a2a905f95a33b5eb8cd9299e1fe1c3698",
+    "sourceColumns": 128,
+    "targetColumns": 129,
+    "mapped": 9,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "CPOE_BRSYK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531722590330880",
+    "sourceTable": null,
+    "oldSqlSha256": "fb8494cd5be15377e541fc9265d623cd816353719a5a479408716e619d47877b",
+    "sourceColumns": 153,
+    "targetColumns": 154,
+    "mapped": 1,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "DC_BA_DAT_BASY": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531722591834112",
+    "sourceTable": "INP_EMR_MAHP",
+    "oldSqlSha256": "e974d47521fcb9830ea5c5710208ceb52030bffe8541771ad610da2406e9cd1c",
+    "sourceColumns": 287,
+    "targetColumns": 288,
+    "mapped": 54,
+    "changedFields": [
+      "sys_id",
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "DC_BA_DAT_BASYSS": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531722593431552",
+    "sourceTable": "INP_EMR_MAHP_SURGERY",
+    "oldSqlSha256": "63e33dd265e644cc7cc68d1ea6ac38d1922156ba0635a9a7f84b98013ee79070",
+    "sourceColumns": 68,
+    "targetColumns": 69,
+    "mapped": 16,
+    "changedFields": [
+      "sys_id",
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "DC_BA_DAT_BASYZD": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531722594844672",
+    "sourceTable": "INP_EMR_MAHP_DIAG",
+    "oldSqlSha256": "4e5a5d75a2694c2835963649d3c19bbbb1795de720b606dbb73c3f7da08caed1",
+    "sourceColumns": 36,
+    "targetColumns": 37,
+    "mapped": 9,
+    "changedFields": [
+      "sys_id",
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "EMR_BLWJJGNRK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531722596286464",
+    "sourceTable": null,
+    "oldSqlSha256": "62bdf0fc3befe7538ae6f8dce4258581cec57eb3b24c561d33879106e2366833",
+    "sourceColumns": 21,
+    "targetColumns": 22,
+    "mapped": 1,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "EMR_PDFLSK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531722597584896",
+    "sourceTable": "EMR_RECORD",
+    "oldSqlSha256": "96de0ddead28fc45384537e94b38702dd171b0b88c3fd62490a7837116618917",
+    "sourceColumns": 21,
+    "targetColumns": 22,
+    "mapped": 5,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "EMR_QTBLJLK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531722599002112",
+    "sourceTable": "EMR_SET",
+    "oldSqlSha256": "94878d9dcb69072dec8ca9736fdcdf3272d48f840e20d9de22eb7bd64270c826",
+    "sourceColumns": 37,
+    "targetColumns": 38,
+    "mapped": 5,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "GH_SH_GHYYK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531722600398848",
+    "sourceTable": "APPOINTMENT_REGISTER",
+    "oldSqlSha256": "8fa556474764d72833766d0a4ae80d5ac153a930971a80db37ee4da9d982313b",
+    "sourceColumns": 47,
+    "targetColumns": 48,
+    "mapped": 8,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "OUTP_JZJLK": {
+    "jobName": "业务表作业",
+    "jobId": "531702779154432",
+    "taskId": "531722601725952",
+    "sourceTable": "OUTPATIENT_ENCOUNTER",
+    "oldSqlSha256": "a13c4533799954ec66cd2cec2fa7496ae83c91719bbdf684c2a8a4150307a570",
+    "sourceColumns": 93,
+    "targetColumns": 94,
+    "mapped": 9,
+    "changedFields": [
+      "gxrqtimestr",
+      "timetempstr",
+      "createtime",
+      "sys_id"
+    ],
+    "removedFields": [
+      "timetemp"
+    ]
+  },
+  "YY_ZGBMK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531703680286720",
+    "sourceTable": "IMIS_MDS_EMPLOYEE_DICT",
+    "oldSqlSha256": "40a2e8cae3d57ce9a5387d3ddd29cfb3eac05a4d3e9238652c977b0dfc855879",
+    "sourceColumns": 77,
+    "targetColumns": 77,
+    "mapped": 4,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YY_ZDDMK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531703681990656",
+    "sourceTable": "IMIS_MDS_DIAGNOSIS_DICT",
+    "oldSqlSha256": "0495b2b736a6b762db3b63a61fe506094ac63240bda55611c49c7c3bab39daee",
+    "sourceColumns": 36,
+    "targetColumns": 36,
+    "mapped": 5,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YY_YBFLK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531703683334144",
+    "sourceTable": "MED_INSUR_DICT_CLASS",
+    "oldSqlSha256": "580b86ba30813533798f329e4b8be2f66018e1427186fdc86259c72d551599fe",
+    "sourceColumns": 66,
+    "targetColumns": 66,
+    "mapped": 3,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YY_WZJBK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531703684882432",
+    "sourceTable": null,
+    "oldSqlSha256": "e43e9928c4c8512e3e535d4a9b91cd28d9bd1f07d0dfc9688d8d332ae27dbcec",
+    "sourceColumns": 13,
+    "targetColumns": 13,
+    "mapped": 1,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YY_SFXXMK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531703686381568",
+    "sourceTable": "CHARGING_ITEM",
+    "oldSqlSha256": "7fe569ec95c26e670181ac7b59e6f66ff59a6c5fb02b26c871d3cf74ea52c06e",
+    "sourceColumns": 112,
+    "targetColumns": 112,
+    "mapped": 8,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YY_SFXMLBK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531703687946240",
+    "sourceTable": "IMIS_MDS_BILLING_CATEGORY",
+    "oldSqlSha256": "d003753796e0860995043cb10c6b9972b310c5908f79f97ac8602a7c212384eb",
+    "sourceColumns": 11,
+    "targetColumns": 11,
+    "mapped": 5,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YY_SFDXMK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531703689453568",
+    "sourceTable": "CHARGING_ITEM_CATEGORY",
+    "oldSqlSha256": "d7d266c8a436ea4ac216371d3e6d64675024d709e752d43c2ac055bbc770d9a8",
+    "sourceColumns": 39,
+    "targetColumns": 39,
+    "mapped": 5,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YY_MZDMK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531703690981376",
+    "sourceTable": null,
+    "oldSqlSha256": "1d234051e4824b824f347c67986b43989cc7ed5da5a34316cb0dd661d94c5172",
+    "sourceColumns": 11,
+    "targetColumns": 11,
+    "mapped": 1,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YY_KSBMK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531703692435456",
+    "sourceTable": "IMIS_DEPT",
+    "oldSqlSha256": "ff981731c539d403b54fdc0cb9b03e867d0b21f96405bea1299542489cb5e0ee",
+    "sourceColumns": 67,
+    "targetColumns": 67,
+    "mapped": 4,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YY_DQDMK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531704165920768",
+    "sourceTable": "IMIS_REGION_DICT",
+    "oldSqlSha256": "e47b6e7d1b06b33e12696b83010a1eff4091c75b09b6c5735ced01ec0f2c133d",
+    "sourceColumns": 16,
+    "targetColumns": 16,
+    "mapped": 5,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YK_YPJXK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531704167763968",
+    "sourceTable": "IMIS_MDS_DRUG_FORM_DICT",
+    "oldSqlSha256": "474ff238583f753af3cc21cbbc9ec2df10d176c15f207e959acf45fec6089598",
+    "sourceColumns": 15,
+    "targetColumns": 15,
+    "mapped": 6,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YK_YPCDMLK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531704970702848",
+    "sourceTable": "IMIS_MDS_DRUG_CATALOG",
+    "oldSqlSha256": "2b0796ac8461e38464a19dd3d92a56dee8a30c87d394610cd1957f612ddcbe26",
+    "sourceColumns": 156,
+    "targetColumns": 156,
+    "mapped": 15,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "czryk": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531722615214080",
+    "sourceTable": "IMIS_MDS_EMPLOYEE_DICT",
+    "oldSqlSha256": "9bc71fd9dbe65745492ba965a6da40fbaa48e0f1fa7a63572811eec09c609b7a",
+    "sourceColumns": 31,
+    "targetColumns": 31,
+    "mapped": 3,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "EMR_MXMCMLK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531722616500224",
+    "sourceTable": "PERSONAL_MRT_DIRECTORY_TREE",
+    "oldSqlSha256": "be812360d8cbfb5a89fe5f020106df43fc692a801ed92ed066c2f715307fc44d",
+    "sourceColumns": 15,
+    "targetColumns": 15,
+    "mapped": 4,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "SF_YPYFK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531722617933824",
+    "sourceTable": "MEDICINE_DOSAGE_ROUTE",
+    "oldSqlSha256": "a27ba3fdbe26922732e4df18b18f5aa515ea01987eee694b673684d60d0c750f",
+    "sourceColumns": 16,
+    "targetColumns": 16,
+    "mapped": 3,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "SF_YS_YZPCK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531722619240448",
+    "sourceTable": "IMIS_MDS_OP_FREQUENCY_DICT",
+    "oldSqlSha256": "cbf0a155d5aaf09e4a76ec928d1f69372f8ce32ef0ff833c81cea5f8a593e96d",
+    "sourceColumns": 18,
+    "targetColumns": 18,
+    "mapped": 6,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "SYS_ZGDMK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531722620538880",
+    "sourceTable": "IMIS_MDS_EMPLOYEE_DICT",
+    "oldSqlSha256": "c3f8a834a91c44d7c513d46cdff32969d85287a1026c3e3095f527abcc85a3a6",
+    "sourceColumns": 39,
+    "targetColumns": 39,
+    "mapped": 1,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  },
+  "YY_GJDMK": {
+    "jobName": "字典表作业",
+    "jobId": "531703680204800",
+    "taskId": "531722621935616",
+    "sourceTable": null,
+    "oldSqlSha256": "b33aae7ffe366a9c0eae45eced88a027d733b5dcbbed8eef404e066f8ae62348",
+    "sourceColumns": 11,
+    "targetColumns": 11,
+    "mapped": 1,
+    "changedFields": [
+      "sys_id"
+    ],
+    "removedFields": []
+  }
+}

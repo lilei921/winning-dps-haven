@@ -1,0 +1,43 @@
+﻿branch,target,targetType,expression,reason,confidence
+门诊,yljgdm,varchar,"CASE WHEN LENGTH(TO_CHAR(o.""HOSPITAL_SOID"")) <= 32 THEN TO_CHAR(o.""HOSPITAL_SOID"") END",门诊内容医院 SOID,高
+门诊,qtbljlxh,numeric,"CASE WHEN o.""EMR_SET_ID"" BETWEEN 0 AND 999999999999 THEN o.""EMR_SET_ID"" END",病历主键；超出目标 numeric(12) 置空,中
+门诊,hissyxh,numeric,"CASE WHEN r.""ENCOUNTER_ID"" BETWEEN 0 AND 999999999999 THEN r.""ENCOUNTER_ID"" END",就诊 ID；超出目标 numeric(12) 置空,中
+门诊,name,varchar,"CASE WHEN LENGTH(s.""EMR_SET_TITLE"") <= 64 THEN s.""EMR_SET_TITLE"" END",病历标题暂作文件名；实际文件名待核实,低
+门诊,wjlj,varchar,"CASE WHEN LENGTH(CASE WHEN s.""EMR_ID"" = r.""EMR_ID"" AND s.""STAMPED_RESOURCE_LOCATION"" IS NOT NULL THEN s.""STAMPED_RESOURCE_LOCATION"" WHEN REGEXP_LIKE(r.""EMR_RESOURCE_LOCATION"", '\.pdf([?]|$)', 'i') THEN r.""EMR_RESOURCE_LOCATION"" END) <= 256 THEN CASE WHEN s.""EMR_ID"" = r.""EMR_ID"" AND s.""STAMPED_RESOURCE_LOCATION"" IS NOT NULL THEN s.""STAMPED_RESOURCE_LOCATION"" WHEN REGEXP_LIKE(r.""EMR_RESOURCE_LOCATION"", '\.pdf([?]|$)', 'i') THEN r.""EMR_RESOURCE_LOCATION"" END END",当前签章 PDF 位置或历史记录中明确 .pdf 的资源位置,中
+门诊,mldm,varchar,"CASE WHEN LENGTH(TO_CHAR(c.""EMR_CLASS_CODE"")) <= 64 THEN TO_CHAR(c.""EMR_CLASS_CODE"") END",病历分类代码暂作目录代码；口径待确认,低
+门诊,memo,varchar,NULL,没有与 PDF 历史文件对应的备注,未匹配
+门诊,syxh,numeric,"CASE WHEN r.""ENCOUNTER_ID"" BETWEEN 0 AND 999999999 THEN r.""ENCOUNTER_ID"" END",就诊 ID；超出目标 numeric(9) 置空,中
+门诊,isnew,bit,NULL,没有旧目标 isNew 业务口径,未匹配
+门诊,gxrqtimestr,varchar,"TO_CHAR(o.""MODIFIED_AT"", 'YYYY-MM-DD HH24:MI:SS')",门诊内容修改时间字符串,高
+门诊,timetempstr,varbinary,"o.""CREATED_AT""",沿用创建时间；目标 varbinary 需运行验证,中
+门诊,createtime,TIMESTAMP,"o.""CREATED_AT""",门诊内容创建时间,高
+门诊,gxrq,TIMESTAMP,"o.""MODIFIED_AT""",门诊内容修改时间,高
+门诊,sys_id,varchar,'WIN60',约定系统标识,高
+门诊,lsnid,bigint,"o.""EMR_RECORD_CONTENT_ID""",门诊历史内容主键,高
+门诊,isdelete,varchar,"CASE WHEN o.""IS_DEL"" IN (0, 1) THEN TO_CHAR(o.""IS_DEL"") END",门诊内容逻辑删除标志,中
+门诊,pat_type,INTEGER,2,门诊病历类型；目标字典约定 2=门诊,高
+门诊,patid,decimal,"CASE WHEN s.""PERSON_ID"" BETWEEN 0 AND 999999999999 THEN s.""PERSON_ID"" END",患者标识；超出目标 decimal(12) 置空,中
+门诊,blh,varchar,"CASE WHEN LENGTH(p.""OMRN"") <= 24 THEN p.""OMRN"" END",门诊病历号；超长置空,中
+门诊,hzxm,varchar,"CASE WHEN LENGTH(TO_CHAR(r.""PATIENT_NAME"")) <= 64 THEN TO_CHAR(r.""PATIENT_NAME"") END",历史记录中的患者姓名；超长置空,中
+门诊,cjsj,TIMESTAMP,"o.""CREATED_AT""",门诊历史内容创建时间,高
+住院,yljgdm,varchar,"CASE WHEN LENGTH(TO_CHAR(n.""HOSPITAL_SOID"")) <= 32 THEN TO_CHAR(n.""HOSPITAL_SOID"") END",住院内容医院 SOID,高
+住院,qtbljlxh,numeric,"CASE WHEN n.""INP_EMR_SET_ID"" BETWEEN 0 AND 999999999999 THEN n.""INP_EMR_SET_ID"" END",住院病历主键；超出目标 numeric(12) 置空,中
+住院,hissyxh,numeric,"CASE WHEN r.""ENCOUNTER_ID"" BETWEEN 0 AND 999999999999 THEN r.""ENCOUNTER_ID"" END",住院就诊 ID；超出目标 numeric(12) 置空,中
+住院,name,varchar,"CASE WHEN LENGTH(TO_CHAR(i.""INP_EMR_SET_TITLE"")) <= 64 THEN TO_CHAR(i.""INP_EMR_SET_TITLE"") END",住院病历标题暂作文件名；实际文件名待核实,低
+住院,wjlj,varchar,NULL,住院内容及历史记录没有 PDF 文件位置；HTML_PATH 和患者附件不是对应的 PDF,未匹配
+住院,mldm,varchar,"CASE WHEN LENGTH(TO_CHAR(c.""EMR_CLASS_CODE"")) <= 64 THEN TO_CHAR(c.""EMR_CLASS_CODE"") END",病历分类代码暂作目录代码；口径待确认,低
+住院,memo,varchar,NULL,没有与 PDF 历史文件对应的备注,未匹配
+住院,syxh,numeric,"CASE WHEN r.""ENCOUNTER_ID"" BETWEEN 0 AND 999999999 THEN r.""ENCOUNTER_ID"" END",住院就诊 ID；超出目标 numeric(9) 置空,中
+住院,isnew,bit,NULL,没有旧目标 isNew 业务口径,未匹配
+住院,gxrqtimestr,varchar,"TO_CHAR(n.""MODIFIED_AT"", 'YYYY-MM-DD HH24:MI:SS')",住院内容修改时间字符串,高
+住院,timetempstr,varbinary,"n.""CREATED_AT""",沿用创建时间；目标 varbinary 需运行验证,中
+住院,createtime,TIMESTAMP,"n.""CREATED_AT""",住院内容创建时间,高
+住院,gxrq,TIMESTAMP,"n.""MODIFIED_AT""",住院内容修改时间,高
+住院,sys_id,varchar,'WIN60',约定系统标识,高
+住院,lsnid,bigint,"n.""INP_EMR_CONTENT_ID""",住院历史内容主键,高
+住院,isdelete,varchar,"CASE WHEN n.""IS_DEL"" IN (0, 1) THEN TO_CHAR(n.""IS_DEL"") END",住院内容逻辑删除标志,中
+住院,pat_type,INTEGER,1,住院病历类型；目标字典约定 1=住院,高
+住院,patid,decimal,"CASE WHEN e.""PERSON_ID"" BETWEEN 0 AND 999999999999 THEN e.""PERSON_ID"" END",患者标识；超出目标 decimal(12) 置空,中
+住院,blh,varchar,"CASE WHEN LENGTH(e.""IMRN"") <= 24 THEN e.""IMRN"" END",住院病历号；超长置空,中
+住院,hzxm,varchar,"CASE WHEN LENGTH(TO_CHAR(e.""FULL_NAME"")) <= 64 THEN TO_CHAR(e.""FULL_NAME"") END",住院就诊患者姓名；超长置空,中
+住院,cjsj,TIMESTAMP,"n.""CREATED_AT""",住院历史内容创建时间,高

@@ -1,0 +1,2298 @@
+[
+  {
+    "target": "id",
+    "expression": "s.MAHP_DMTS_ID",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "jzlsh",
+    "expression": "CAST(s.ENCOUNTER_ID AS VARCHAR(64))",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "yljgdm",
+    "expression": "CAST(s.HOSPITAL_SOID AS VARCHAR(64))",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "yljgmc",
+    "expression": "COALESCE(o.ORG_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": true,
+    "reason": "医院SOID关联机构名称；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "jzlb",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zyhm",
+    "expression": "s.IMRN",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "mzh",
+    "expression": "p.OMRN",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "patid",
+    "expression": "CAST(s.PERSON_ID AS VARCHAR(64))",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "cardno",
+    "expression": "e.CARD_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "hzxm",
+    "expression": "s.FULL_NAME",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "bah",
+    "expression": "s.MAHP_NO",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "basyid",
+    "expression": "CAST(s.MAHP_DMTS_ID AS VARCHAR(64))",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "ylfffsdm",
+    "expression": "COALESCE(s.PAYMENT_METHOD_NO, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "ylfffsmc",
+    "expression": "COALESCE(s.PAYMENT_METHOD_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "jkkh",
+    "expression": "e.HEALTH_CARD_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "brly",
+    "expression": "e.ADMISSION_SOURCE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zycs",
+    "expression": "s.INPATIENT_COUNT",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "xbdm",
+    "expression": "COALESCE(pt.GENDER_NO, '0')",
+    "required": true,
+    "changed": true,
+    "reason": "首页患者性别编码；不使用内部术语ID冒充性别码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "xbmc",
+    "expression": "COALESCE(CAST(pt.GENDER_NAME AS VARCHAR(64)), p.GENDER, 'UNKNOWN')",
+    "required": true,
+    "changed": true,
+    "reason": "首页患者性别名称，个人主档兜底；CAST统一字符串类型；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "csrq",
+    "expression": "COALESCE(pt.BIRTH_DATE, p.BIRTH_DATE, TIMESTAMP '1900-01-01 00:00:00')",
+    "required": true,
+    "changed": true,
+    "reason": "首页患者出生日期，个人主档兜底；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "brnl",
+    "expression": "e.AGE",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "nl_baby",
+    "expression": "e.AGE_MONTHS_DESC",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "gjdm",
+    "expression": "pt.NATIONALITY_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "gjmc",
+    "expression": "pt.NATIONALITY_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "xsecstz",
+    "expression": "CAST(e.NEONATUS_BIRTH_WEIGHT AS VARCHAR(64))",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "xserytz",
+    "expression": "CAST(e.NEONATUS_ADMISSION_WEIGHT AS VARCHAR(64))",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "csdz_ssdm",
+    "expression": "pt.BIRTH_PLACE_PROVINCE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "csdz_ssmc",
+    "expression": "pt.BIRTH_PLACE_PROVINCE_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "csdz_sqdm",
+    "expression": "pt.BIRTH_PLACE_CITY_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "csdz_sqmc",
+    "expression": "pt.BIRTH_PLACE_CITY_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "csdz_xdm",
+    "expression": "pt.BIRTH_PLACE_COUNTY_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "csdz_xmc",
+    "expression": "pt.BIRTH_PLACE_COUNTY_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jgssdm",
+    "expression": "pt.NATIVE_PLACE_PROVINCE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jgssmc",
+    "expression": "pt.NATIVE_PLACE_PROVINCE_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jgqxdm",
+    "expression": "pt.NATIVE_PLACE_COUNTY_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jgqxmc",
+    "expression": "pt.NATIVE_PLACE_COUNTY_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "mzdm",
+    "expression": "pt.ETHNIC_GROUP_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "mzmc",
+    "expression": "pt.ETHNIC_GROUP_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zjhm",
+    "expression": "pt.IDCARD_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zydm",
+    "expression": "pt.OCCUPATION_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zymc",
+    "expression": "pt.OCCUPATION_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "hyzk",
+    "expression": "COALESCE(pt.MARITAL_STATUS_NO, '0')",
+    "required": true,
+    "changed": true,
+    "reason": "首页患者婚姻状况编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "jzdz",
+    "expression": "e.HOME_ADDRESS_DETAIL",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jzdz_ssdm",
+    "expression": "e.HOME_ADDRESS_PROVINCE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jzdz_ssmc",
+    "expression": "e.HOME_ADDRESS_PROVINCE_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jzdz_sqdm",
+    "expression": "e.HOME_ADDRESS_CITY_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jzdz_sqmc",
+    "expression": "e.HOME_ADDRESS_CITY_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jzdz_xdm",
+    "expression": "e.HOME_ADDRESS_COUNTY_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jzdz_xmc",
+    "expression": "e.HOME_ADDRESS_COUNTY_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jzdz_xz",
+    "expression": "e.HOME_ADDRESS_STREET_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jzdz_c",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "jzdz_mphm",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "xzzdh",
+    "expression": "e.HOME_PHONE",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "xzzyb",
+    "expression": "e.HOME_POSTAL_CODE",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "hkdz",
+    "expression": "pt.REG_ADDR_DETAIL",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "hkdz_ssdm",
+    "expression": "pt.REG_ADDR_PROVINCE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "hkdz_ssmc",
+    "expression": "pt.REG_ADDR_PROVINCE_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "hkdz_sqdm",
+    "expression": "pt.REG_ADDR_CITY_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "hkdz_sqmc",
+    "expression": "pt.REG_ADDR_CITY_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "hkdz_xdm",
+    "expression": "pt.REG_ADDR_COUNTY_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "hkdz_xmc",
+    "expression": "pt.REG_ADDR_COUNTY_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "hkdz_xz",
+    "expression": "pt.REG_ADDR_STREET_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "hkdz_c",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "hkdz_mphm",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "hkyb",
+    "expression": "pt.REG_ADDR_POSTAL_CODE",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "gzdw",
+    "expression": "e.COMPANY_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "dwdz",
+    "expression": "e.WORK_ADDRESS_DETAIL",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "dwdh",
+    "expression": "e.COMPANY_PHONE",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "dwyb",
+    "expression": "e.COMPANY_POSTAL_CODE",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "lxrxm",
+    "expression": "e.CONTACT_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "lxgxdm",
+    "expression": "e.CONTACT_RELATIONSHIP_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "lxgxmc",
+    "expression": "e.CONTACT_RELATIONSHIP_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "lxrdz",
+    "expression": "e.CONTACT_ADDRESS_DETAIL",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "lxrdh",
+    "expression": "e.CONTACT_PHONE",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "lxdh",
+    "expression": "p.PHONE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "cyfsdm",
+    "expression": "s.DISCHARGE_TYPE_NO",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "cyfsmc",
+    "expression": "s.DISCHARGE_TYPE_NAME",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "zllb",
+    "expression": "s.TCM_TREATMENT_TYPE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zllbmc",
+    "expression": "s.TCM_TREATMENT_TYPE_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "rysj",
+    "expression": "s.ADMITTED_AT",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "rybf",
+    "expression": "COALESCE(s.ADMITTED_WARD, 'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "rybfmc",
+    "expression": "COALESCE(s.ADMITTED_WARD, 'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "ryksdm",
+    "expression": "s.ADMITTED_DEPT_NO",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "ryksmc",
+    "expression": "s.ADMITTED_DEPT_NAME",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "rych",
+    "expression": "COALESCE(s.ADMITTED_BED, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "rytjdm",
+    "expression": "COALESCE(s.ADMITTED_PATH_NO, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "rytjmc",
+    "expression": "COALESCE(s.ADMITTED_PATH_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "ryhqzrq",
+    "expression": "e.DIAGNOSED_AT",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zkcs",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zzksdm",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zzksmc",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zkbqdm",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zkbqmc",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zkch",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zksrq",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "cysj",
+    "expression": "s.DISCHARGED_AT",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "cybf",
+    "expression": "COALESCE(s.DISCHARGED_WARD, 'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "cybfmc",
+    "expression": "COALESCE(s.DISCHARGED_WARD, 'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "cyksdm",
+    "expression": "s.DISCHARGED_DEPT_NO",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "cyksmc",
+    "expression": "s.DISCHARGED_DEPT_NAME",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "cych",
+    "expression": "COALESCE(s.DISCHARGED_BED, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zyts",
+    "expression": "s.ACTUAL_INPAT_DAYS",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "mjzzddm",
+    "expression": "od.DIAGNOSIS_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "mjzzdmc",
+    "expression": "od.DIAGNOSIS_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "mjzzyzddm",
+    "expression": "td.DIAGNOSIS_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "mjzzyzdmc",
+    "expression": "td.DIAGNOSIS_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "sslclj",
+    "expression": "tr.TCM_CLINICAL_PATHWAY_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "syzyzj",
+    "expression": "tr.TCM_PRODUCT_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "syzyzlsb",
+    "expression": "tr.USE_TCM_TREAT_EQUIP_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "syzyzljs",
+    "expression": "tr.USE_TCM_TREAT_TECH_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "bzsh",
+    "expression": "tr.TCM_DIFF_TREAT_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "cyzyzddm",
+    "expression": "COALESCE(md.DIAGNOSIS_NO, '0')",
+    "required": true,
+    "changed": true,
+    "reason": "临床诊断：类型1主要诊断，序号1；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "cyzyzdmc",
+    "expression": "md.DIAGNOSIS_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "cyqtzdmc",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "cyqtzddm",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "rybqdm",
+    "expression": "COALESCE(s.ADMITTED_AREA_DEPT_NO, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "rybqmc",
+    "expression": "COALESCE(s.ADMITTED_AREA_DEPT_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "sszdwbyydm",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "sszdwbyymc",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zymzzyzdfh",
+    "expression": "q.TCM_CLI_DISCHG_DIAG_ACC_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zyrycyzdfh",
+    "expression": "q.TCM_ADM_DISCHG_DIAG_ACC_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "mzzyzdfh",
+    "expression": "q.INPAT_OUTPAT_DIAG_ACC_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "rycyzdfh",
+    "expression": "q.ADM_DISCHG_DIAG_ACC_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "sqshzdfh",
+    "expression": "q.PREOP_POSTOP_DIAG_ACC_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "lcblzdfh",
+    "expression": "q.CLI_PATHO_DIAG_ACC_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "fsblzdfh",
+    "expression": "q.RADIA_PATHO_DIAG_ACC_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "dbzgl",
+    "expression": "tr.SINGLE_DISEASE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "lcljgl",
+    "expression": "tr.CLINICAL_PATHWAY_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "sxfy",
+    "expression": "tr.TRANSFUSION_REACTION_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "yygr",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "fjhzcss",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zyqjgbw",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "qjcs",
+    "expression": "tr.EMERGENCY_COUNT",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "cgcs",
+    "expression": "tr.EMERGENCY_COUNT_SUCCESS",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "wzbz",
+    "expression": "tr.CRITICAL_ILLNESS_NOTICE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "ynbz",
+    "expression": "tr.INTRACTABLE_CASE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jzbz",
+    "expression": "tr.EMERGENCY_OCCURRENCE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "blzddm",
+    "expression": "pd.DIAGNOSIS_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "blzdmc",
+    "expression": "pd.DIAGNOSIS_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "blh",
+    "expression": "pd.PATHOLOGY_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "ywgmbz",
+    "expression": "COALESCE(e.DRUG_ALLERGY_NO, '0')",
+    "required": true,
+    "changed": true,
+    "reason": "首页就诊药物过敏编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "gmyw",
+    "expression": "COALESCE(e.DRUG_ALLERGEN, N'0')",
+    "required": true,
+    "changed": true,
+    "reason": "首页就诊过敏药物；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "swhzsjbz",
+    "expression": "COALESCE(q.AUTOPSY_NO, '0')",
+    "required": true,
+    "changed": true,
+    "reason": "首页质控死亡患者尸检编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "aboxxdm",
+    "expression": "pt.ABO_BLOOD_TYPE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "aboxx",
+    "expression": "pt.ABO_BLOOD_TYPE_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "rhdxxdm",
+    "expression": "pt.RH_BLOOD_TYPE_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "rhdxx",
+    "expression": "pt.RH_BLOOD_TYPE_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zrysdm",
+    "expression": "COALESCE(s.DIRECTOR_PHYSICIAN_NO, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zrysmc",
+    "expression": "COALESCE(s.DIRECTOR_PHYSICIAN_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "fzrysdm",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "fzrysmc",
+    "expression": "'UNKNOWN'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zzysdm",
+    "expression": "COALESCE(s.ATTENDING_DOCT_NO, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zzysmc",
+    "expression": "COALESCE(s.ATTENDING_DOCT_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zyysdm",
+    "expression": "COALESCE(s.HOUSE_PHYSICIAN_NO, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zyysmc",
+    "expression": "COALESCE(s.HOUSE_PHYSICIAN_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zrhsdm",
+    "expression": "COALESCE(s.RESP_NURSE_NO, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zrhsmc",
+    "expression": "COALESCE(s.RESP_NURSE_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "jxysdm",
+    "expression": "s.STUDYING_DOCT_NO",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "jxysmc",
+    "expression": "s.STUDYING_DOCT_NAME",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "sxysdm",
+    "expression": "s.INTERN_DOCT_NO",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "sxysmc",
+    "expression": "s.INTERN_DOCT_NAME",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "bmydm",
+    "expression": "s.CODER_NO",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "bmyqm",
+    "expression": "COALESCE(s.CODER_NAME, N'0')",
+    "required": true,
+    "changed": true,
+    "reason": "编码员签名按编码员姓名文本取值；非电子签名图像；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "中"
+  },
+  {
+    "target": "bazldm",
+    "expression": "COALESCE(q.MA_QUALITY_NO, '0')",
+    "required": true,
+    "changed": true,
+    "reason": "首页质控病案质量编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "bazlmc",
+    "expression": "COALESCE(q.MA_QUALITY_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": true,
+    "reason": "首页质控病案质量名称；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zkhsdm",
+    "expression": "COALESCE(s.QC_NURSE_NO, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zkhsmc",
+    "expression": "COALESCE(s.QC_NURSE_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zkysdm",
+    "expression": "COALESCE(s.QC_DOCTOR_NO, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zkysmc",
+    "expression": "COALESCE(s.QC_DOCTOR_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zkrq",
+    "expression": "COALESCE(s.QC_AT, TIMESTAMP '1900-01-01 00:00:00')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "lyfsdm",
+    "expression": "COALESCE(s.DISCHARGE_TYPE_NO, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "lyfsmc",
+    "expression": "COALESCE(s.DISCHARGE_TYPE_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "yzzynjsyljgmc",
+    "expression": "COALESCE(s.ACCEPT_HOSPITAL_NAME, s.DISCHARGE_ACCEPT_HOSPITAL)",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "yzzsqnjsyljgmc",
+    "expression": "COALESCE(s.ACCEPT_COMMUNITY_NAME, s.DISCHARGE_ACCEPT_COMMUNITY)",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "cyzzybz",
+    "expression": "COALESCE(q.READM_PLAN_WITHIN_MONTH_NO, '0')",
+    "required": true,
+    "changed": true,
+    "reason": "首页质控出院31天内再住院计划编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "cyzzymd",
+    "expression": "q.READMISSION_REASON",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "ryhhmsjt",
+    "expression": "tr.COMA_DAYS_AFTER_ADM",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "ryhhmsjh",
+    "expression": "tr.COMA_HRS_AFTER_ADM",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "ryhhmsjm",
+    "expression": "tr.COMA_MINS_AFTER_ADM",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "ryqhmsjt",
+    "expression": "tr.COMA_DAYS_BEFORE_ADM",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "ryqhmsjh",
+    "expression": "tr.COMA_HRS_BEFORE_ADM",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "ryqhmsjm",
+    "expression": "tr.COMA_MINS_BEFORE_ADM",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zyzfy",
+    "expression": "COALESCE(c.TOTAL_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TOTAL_COST（总费用）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zyzfyzfje",
+    "expression": "COALESCE(c.CO_PAY_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.CO_PAY_COST（自付金额）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zyzfyzfeije",
+    "expression": "COALESCE(c.SELF_PAY_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.SELF_PAY_COST（自费金额）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zyzfyqtzhifje",
+    "expression": "COALESCE(c.OTHER_PAY_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.OTHER_PAY_COST（其他支付）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zhylfwf",
+    "expression": "COALESCE(c.MEDSVC_GENERAL_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.MEDSVC_GENERAL_COST（一般医疗服务费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zhylzybzzf",
+    "expression": "c.MEDSVC_TCM_DIFFTREAT_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.MEDSVC_TCM_DIFFTREAT_COST（中医辨证论治费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zhylzybzlzhzf",
+    "expression": "c.MEDSVC_TCM_DIFFTREAT_CONS_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.MEDSVC_TCM_DIFFTREAT_CONS_COST（中医辨证论治会诊费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zhylzlczf",
+    "expression": "COALESCE(c.MEDSVC_GENERAL_TREATOPER_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.MEDSVC_GENERAL_TREATOPER_COST（一般治疗操作费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zhylhlf",
+    "expression": "COALESCE(c.MEDSVC_NURSING_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.MEDSVC_NURSING_COST（护理费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zhylqtf",
+    "expression": "COALESCE(c.MEDSVC_OTHER_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.MEDSVC_OTHER_COST（综合医疗服务类其他费用）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "blzdf",
+    "expression": "COALESCE(c.PATHOLOGY_DIAGNOSIS_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.PATHOLOGY_DIAGNOSIS_COST（病理诊断费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "lczdf",
+    "expression": "COALESCE(c.CLINICAL_DIAGNOSIS_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.CLINICAL_DIAGNOSIS_COST（临床诊断项目费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "syszdf",
+    "expression": "COALESCE(c.LABORATORY_DIAGNOSIS_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.LABORATORY_DIAGNOSIS_COST（实验室诊断费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "yxxzdf",
+    "expression": "COALESCE(c.IMAGING_DIAGNOSIS_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.IMAGING_DIAGNOSIS_COST（影像学诊断费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "fsszlxmf",
+    "expression": "COALESCE(c.NONE_OPER_THERAPY_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.NONE_OPER_THERAPY_COST（非手术治疗项目费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "lcwlzlf",
+    "expression": "COALESCE(c.CLINICAL_PHYSICAL_THERAPY_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.CLINICAL_PHYSICAL_THERAPY_COST（临床物理治疗费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "sszlf",
+    "expression": "COALESCE(c.OPER_THERAPY_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.OPER_THERAPY_COST（手术治疗费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "mzf",
+    "expression": "COALESCE(c.ANAESTHESIA_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.ANAESTHESIA_COST（麻醉费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "ssf",
+    "expression": "COALESCE(c.OPERATION_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.OPERATION_COST（手术费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "kff",
+    "expression": "COALESCE(c.REHABILITATION_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.REHABILITATION_COST（康复费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zyzdf",
+    "expression": "c.TCM_DIAGNOSIS_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_DIAGNOSIS_COST（中医诊断费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zyzlf",
+    "expression": "COALESCE(c.TCM_TREATMENT_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_TREATMENT_COST（中医治疗费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zywzf",
+    "expression": "c.TCM_EXTERNAL_TREATMENT_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_EXTERNAL_TREATMENT_COST（中医外治费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zygsf",
+    "expression": "c.TCM_BONE_INJURY_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_BONE_INJURY_COST（中医骨伤费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zyzclf",
+    "expression": "c.TCM_ACUP_MOXI_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_ACUP_MOXI_COST（中医针刺与灸法费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zytnzlf",
+    "expression": "c.TCM_MASSAGE_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_MASSAGE_COST（中医推拿治疗费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zygczlf",
+    "expression": "c.TCM_ANORECTAL_TREATMENT_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_ANORECTAL_TREATMENT_COST（中医肛肠治疗费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zytszlf",
+    "expression": "c.TCM_SPECIAL_TREATMENT_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_SPECIAL_TREATMENT_COST（中医特殊治疗费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zyqtf",
+    "expression": "c.TCM_OTHER_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_OTHER_COST（中医其他费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zytstpjgf",
+    "expression": "c.TCM_SPECIAL_PREPARATION_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_SPECIAL_PREPARATION_COST（中医中药特殊调配加工费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zybzssf",
+    "expression": "c.TCM_DIFF_DIET_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_DIFF_DIET_COST（中医辨证施膳费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "xyf",
+    "expression": "COALESCE(c.WESTERN_MEDICINE_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.WESTERN_MEDICINE_COST（西药费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "kjywf",
+    "expression": "COALESCE(c.ANTIBIOTICS_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.ANTIBIOTICS_COST（抗菌药物费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zcaoyf",
+    "expression": "COALESCE(c.TCM_HERBAL_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_HERBAL_COST（中草药费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zcaozyzjf",
+    "expression": "c.TCM_PREPARATION_COST",
+    "required": false,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_PREPARATION_COST（中药制剂费）；WXP字段释义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zchengyf",
+    "expression": "COALESCE(c.TCM_PATENT_MEDICINE_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TCM_PATENT_MEDICINE_COST（中成药费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "bdblzpf",
+    "expression": "COALESCE(c.ALBUMIN_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.ALBUMIN_COST（白蛋白类制品费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "nxyzlzpf",
+    "expression": "COALESCE(c.COAGULATION_FACTOR_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.COAGULATION_FACTOR_COST（凝血因子类制品费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "qdblzpf",
+    "expression": "COALESCE(c.GLOBULIN_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.GLOBULIN_COST（球蛋白制品费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "xbyzlzpf",
+    "expression": "COALESCE(c.CELL_FACTOR_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.CELL_FACTOR_COST（细胞因子类制品费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "xf",
+    "expression": "COALESCE(c.BLOOD_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.BLOOD_COST（血费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "jcyclf",
+    "expression": "COALESCE(c.EXAMINATION_MATERIAL_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.EXAMINATION_MATERIAL_COST（检查用一次性医用材料费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "ssyclf",
+    "expression": "COALESCE(c.OPERATION_MATERIAL_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.OPERATION_MATERIAL_COST（手术用一次性医用材料费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "zlyclf",
+    "expression": "COALESCE(c.TREATMENT_MATERIAL_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.TREATMENT_MATERIAL_COST（治疗用一次性医用材料费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "qtf",
+    "expression": "COALESCE(c.OTHER_COST, 0)",
+    "required": true,
+    "changed": true,
+    "reason": "MAHP_DMTS_COST.OTHER_COST（其他费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "syshzt",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "jlzt",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "sjzt",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "sys_id",
+    "expression": "'WIN60'",
+    "required": true,
+    "changed": false,
+    "reason": "约定系统固定标识",
+    "confidence": "高"
+  },
+  {
+    "target": "gxrq",
+    "expression": "s.MODIFIED_AT",
+    "required": true,
+    "changed": false,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "jlscsj",
+    "expression": "s.CREATED_AT",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "lsnid",
+    "expression": "s.MAHP_DMTS_ID",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "fyqzss",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "ycfbz",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "fmbz",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "hzcs",
+    "expression": "CAST(COALESCE(tr.IN_HOSP_CONSULT_COUNT, 0) + COALESCE(tr.OUT_HOSP_CONSULT_COUNT, 0) AS VARCHAR(64))",
+    "required": true,
+    "changed": true,
+    "reason": "院内会诊次数加外院会诊次数；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "中"
+  },
+  {
+    "target": "zlfq",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "fmfs",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "byxjcsjbz",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "yfxkjysybz",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zlxkjysybz",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "xzkjywbz",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "tskjywbz",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "wssqswbz",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "kjywsyqd",
+    "expression": "0",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "fsddzcbz",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "ddzcshcd",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "yyxqxbz",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "yyxywccsbz",
+    "expression": "'0'",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "isnew",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "gxrqtimestr",
+    "expression": "TO_CHAR(s.MODIFIED_AT, 'YYYY-MM-DD HH24:MI:SS')",
+    "required": false,
+    "changed": false,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "timetempstr",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "createtime",
+    "expression": "s.CREATED_AT",
+    "required": false,
+    "changed": false,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "isdelete",
+    "expression": "CAST(s.IS_DEL AS VARCHAR(64))",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "timetempstr_cdc",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "blfxmc",
+    "expression": "COALESCE(e.CASE_CLASSIFICATION_NAME, N'UNKNOWN')",
+    "required": true,
+    "changed": true,
+    "reason": "首页就诊病例分型名称；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "blfxdm",
+    "expression": "COALESCE(e.CASE_CLASSIFICATION_NO, '0')",
+    "required": true,
+    "changed": true,
+    "reason": "首页就诊病例分型编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "cybqdm",
+    "expression": "s.DISCHARGED_AREA_DEPT_NO",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "cybqmc",
+    "expression": "s.DISCHARGED_AREA_DEPT_NAME",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "bqdm",
+    "expression": "s.ADMITTED_AREA_DEPT_NO",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "bqmc",
+    "expression": "s.ADMITTED_AREA_DEPT_NAME",
+    "required": false,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "bazt",
+    "expression": "COALESCE(s.MAHP_STATUS_NO, '0')",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "czsj",
+    "expression": "s.INPUTER_AT",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "czrydm",
+    "expression": "s.INPUTER_NO",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "czrymc",
+    "expression": "s.INPUTER_NAME",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段",
+    "confidence": "高"
+  },
+  {
+    "target": "zljg",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "hxb",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "hxbdw",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "xxb",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "xxbdw",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "xjsl",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "xjdw",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "qxsl",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "qxdw",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "qtsxl",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "qtsxldw",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "hxjsysj",
+    "expression": "CAST(tr.VENTIL_USED_DAYS * 24 + tr.VENTIL_USED_HOURS AS VARCHAR(16))",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "zdyj",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "fhcd",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "zjlb",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "rjssbz",
+    "expression": "NULL",
+    "required": false,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "ychxjsysj",
+    "expression": "0",
+    "required": true,
+    "changed": false,
+    "reason": "[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认",
+    "confidence": "未匹配"
+  },
+  {
+    "target": "ryqk",
+    "expression": "COALESCE(s.PATIENT_CONDITION_CODE, 0)",
+    "required": true,
+    "changed": false,
+    "reason": "沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认]",
+    "confidence": "高"
+  },
+  {
+    "target": "ryzdbm",
+    "expression": "ad.DIAGNOSIS_NO",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  },
+  {
+    "target": "ryzdmc",
+    "expression": "ad.DIAGNOSIS_NAME",
+    "required": false,
+    "changed": true,
+    "reason": "已核实来源表字段及WXP业务含义对应",
+    "confidence": "高"
+  }
+]

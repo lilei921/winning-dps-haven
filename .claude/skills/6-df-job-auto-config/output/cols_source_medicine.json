@@ -1,0 +1,420 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": true,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": true,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "MEDICINE_ID"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "CS_ID"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "MEDICINE_CODE"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 64,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "MEDICINE_PRIMARY_NO"
+    },
+    {
+      "columnType": "NVARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 256,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnName": "COMMODITY_NAME_CHINESE"
+    },
+    {
+      "columnType": "NVARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 256,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnName": "COMMODITY_NAME_ENGLISH"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 64,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "PINYIN"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 64,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "WUBI"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 64,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "SHORTCUT"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 38,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(38, 0)",
+      "columnName": "VALID_PERIOD_IN_MONTH"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "COMMODITY_ENABLE_FLAG"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "MANUFACTURER_ID"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "PLACE_OF_PRODUCTION_CODE"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "MEDICINE_SOURCE_CODE"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 128,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "PACK_SPEC"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "BASIC_PACK_UNIT_CODE"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "RETAIL_PACK_UNIT_CODE"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 16,
+      "columnAccuracy": 4,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(16, 4)",
+      "columnName": "RETAIL_PACK_CONV_FACTOR"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "HIGH_RISK_MEDICINE_LEVEL_CODE"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "COMMODITY_DISCONTINUED_FLAG"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "COMMODITY_STOP_PRE_FLAG"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "MANUFACT_TYPE_CODE"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 256,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "NATIONAL_MED_INSUR_NO"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 2048,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "MEMO"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 64,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "MED_EXT_REF_ID"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "REVIEW_STATUS"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "HAS_OCCURRED_BUSINESS_FLAG"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": true,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "HOSPITAL_SOID"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": true,
+      "columnSize": 6,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(6, 0)",
+      "columnName": "IS_DEL"
+    },
+    {
+      "columnType": "TIMESTAMP",
+      "autoincrement": false,
+      "notNull": true,
+      "columnSize": 7,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "TIMESTAMP(0)",
+      "columnName": "CREATED_AT"
+    },
+    {
+      "columnType": "TIMESTAMP",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 7,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "TIMESTAMP(0)",
+      "columnName": "MODIFIED_AT"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "CREATED_BY"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "MODIFIED_BY"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 16,
+      "columnAccuracy": 4,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(16, 4)",
+      "columnName": "APPLY_PLAN_CONV_FACTOR"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "APPLY_PLAN_UNIT_CODE"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 1024,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "ATTENTION_NOTE"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "COMMODITY_STOP_PURCHASE_FLAG"
+    },
+    {
+      "columnType": "VARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 128,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "STRING",
+      "columnName": "UNIFIED_DICT_NO"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "OUT_DUAL_CHANNEL_MEDICINE_FLAG"
+    },
+    {
+      "columnType": "NUMERIC",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 19,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnTypeFlink": "DECIMAL(19, 0)",
+      "columnName": "OUT_MEDICINE_TYPE_CODE"
+    },
+    {
+      "columnType": "NVARCHAR",
+      "autoincrement": false,
+      "notNull": false,
+      "columnSize": 256,
+      "columnAccuracy": 0,
+      "pk": false,
+      "columnName": "MED_GOODS_NAME"
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

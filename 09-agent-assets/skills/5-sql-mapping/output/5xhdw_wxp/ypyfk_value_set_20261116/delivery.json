@@ -1,0 +1,43 @@
+{
+  "mode": "apply",
+  "jobId": "531703680204800",
+  "status": "verified",
+  "tasks": {
+    "ZY_YPYFK": {
+      "taskId": "532490588721152",
+      "reference": {
+        "taskId": "312142971636496384",
+        "table": "dict_medicine_inp_route",
+        "mainSource": "VALUE_SET",
+        "codeSystemId": 97829
+      },
+      "oldMatched": 11,
+      "matched": 11,
+      "total": 15,
+      "sqlSha256": "8a20854c37438bf836ac2bbbdec0186e9fea76812e4f6d6655c0cc75281fca4e",
+      "requiredUnmatched": [
+        "zbz",
+        "lb",
+        "jlzt"
+      ]
+    },
+    "SF_YPYFK": {
+      "taskId": "531722617933824",
+      "reference": {
+        "taskId": "312142662398851072",
+        "table": "dict_medicine_outp_route",
+        "mainSource": "VALUE_SET",
+        "codeSystemId": 97829
+      },
+      "oldMatched": 3,
+      "matched": 11,
+      "total": 16,
+      "sqlSha256": "61ef1c0a32751b7be9d30cd2a8d08a0c2720c4d572f84bf8aaba48dec35ecf3b",
+      "requiredUnmatched": [
+        "lb",
+        "jlzt",
+        "dyyplb"
+      ]
+    }
+  }
+}

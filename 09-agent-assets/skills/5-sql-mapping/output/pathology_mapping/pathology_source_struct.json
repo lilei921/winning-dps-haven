@@ -1,0 +1,1531 @@
+{
+  "T_JCXX": {
+    "name": "检查信息",
+    "fields": [
+      {
+        "code": "F_BLK",
+        "name": "病例库名称",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_BLH",
+        "name": "病理号",
+        "data_type": "VARCHAR（20）",
+        "desc": "主键"
+      },
+      {
+        "code": "F_BRBH",
+        "name": "病人编号",
+        "data_type": "VARCHAR（40）",
+        "desc": "就诊卡号"
+      },
+      {
+        "code": "F_SQXH",
+        "name": "申请序号",
+        "data_type": "VARCHAR（40）",
+        "desc": ""
+      },
+      {
+        "code": "F_YZID",
+        "name": "医嘱ID",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_YZXM",
+        "name": "医嘱项目",
+        "data_type": "VARCHAR（200）",
+        "desc": ""
+      },
+      {
+        "code": "F_STUDY_UID",
+        "name": "STUDY_UID",
+        "data_type": "VARCHAR（40）",
+        "desc": ""
+      },
+      {
+        "code": "F_XM",
+        "name": "姓名",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_XB",
+        "name": "性别",
+        "data_type": "VARCHAR（4）",
+        "desc": "男/女/其他"
+      },
+      {
+        "code": "F_NL",
+        "name": "年龄",
+        "data_type": "VARCHAR（8）",
+        "desc": "岁/月/天/小时"
+      },
+      {
+        "code": "F_AGE",
+        "name": "年龄数字",
+        "data_type": "FLOAT",
+        "desc": ""
+      },
+      {
+        "code": "F_HY",
+        "name": "婚姻",
+        "data_type": "VARCHAR（4）",
+        "desc": ""
+      },
+      {
+        "code": "F_MZ",
+        "name": "民族",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_ZY",
+        "name": "职业",
+        "data_type": "VARCHAR（20）",
+        "desc": "农民,干部,退休,个体,工人,教师,学生,商人,驾驶员,军人,警察"
+      },
+      {
+        "code": "F_SFZH",
+        "name": "身份证号",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_LXXX",
+        "name": "联系信息",
+        "data_type": "VARCHAR（200）",
+        "desc": "包括地址，电话，邮编等"
+      },
+      {
+        "code": "F_BRLB",
+        "name": "病人类别",
+        "data_type": "VARCHAR（20）",
+        "desc": "门诊，住院，体检,急诊，转院"
+      },
+      {
+        "code": "F_FB",
+        "name": "费别",
+        "data_type": "VARCHAR（20）",
+        "desc": "医保，自费"
+      },
+      {
+        "code": "F_ZYH",
+        "name": "住院号",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_MZH",
+        "name": "门诊号",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_BQ",
+        "name": "病区",
+        "data_type": "VARCHAR（50）",
+        "desc": ""
+      },
+      {
+        "code": "F_SJKS",
+        "name": "送检单位",
+        "data_type": "VARCHAR（50）",
+        "desc": ""
+      },
+      {
+        "code": "F_CH",
+        "name": "床号",
+        "data_type": "VARCHAR（8）",
+        "desc": ""
+      },
+      {
+        "code": "F_SJDW",
+        "name": "送检单位",
+        "data_type": "VARCHAR（50）",
+        "desc": ""
+      },
+      {
+        "code": "F_SJYS",
+        "name": "送检医生",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_SDRQ",
+        "name": "收到日期",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_JSY",
+        "name": "接收员",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_BBLX",
+        "name": "标本类型",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_BBQK",
+        "name": "标本情况",
+        "data_type": "VARCHAR（50）",
+        "desc": "满意/不满意"
+      },
+      {
+        "code": "F_JSYY",
+        "name": "拒收原因",
+        "data_type": "VARCHAR（100）",
+        "desc": ""
+      },
+      {
+        "code": "F_SF",
+        "name": "收费",
+        "data_type": "FLOAT",
+        "desc": ""
+      },
+      {
+        "code": "F_BBMC",
+        "name": "标本名称",
+        "data_type": "VARCHAR(50)",
+        "desc": ""
+      },
+      {
+        "code": "F_LCZD",
+        "name": "临床诊断",
+        "data_type": "VARCHAR(100)",
+        "desc": ""
+      },
+      {
+        "code": "F_LCZL",
+        "name": "临床资料",
+        "data_type": "VARCHAR（4000）",
+        "desc": "包括临床病史，手术范围，标本采取部位"
+      },
+      {
+        "code": "F_RYSJ",
+        "name": "肉眼所见",
+        "data_type": "VARCHAR（2000）",
+        "desc": ""
+      },
+      {
+        "code": "F_QCYS",
+        "name": "取材医生",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_QCRQ",
+        "name": "取材日期",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_JLY",
+        "name": "记录员",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_LKZS",
+        "name": "待包埋数",
+        "data_type": "INT",
+        "desc": ""
+      },
+      {
+        "code": "F_CKZS",
+        "name": "材块总数",
+        "data_type": "INT",
+        "desc": "和取材的工作量有关"
+      },
+      {
+        "code": "F_FY",
+        "name": "附言",
+        "data_type": "VARCHAR（40）",
+        "desc": "脱钙，保留，用完"
+      },
+      {
+        "code": "F_JXSJ",
+        "name": "镜下所见",
+        "data_type": "VARCHAR（2000）",
+        "desc": ""
+      },
+      {
+        "code": "F_BLZD",
+        "name": "病理诊断",
+        "data_type": "VARCHAR（2000）",
+        "desc": "细胞学诊断"
+      },
+      {
+        "code": "F_TSJC",
+        "name": "特殊检查",
+        "data_type": "VARCHAR（300）",
+        "desc": ""
+      },
+      {
+        "code": "F_CZYJ",
+        "name": "初诊意见",
+        "data_type": "VARCHAR（1000）",
+        "desc": ""
+      },
+      {
+        "code": "F_XGYJ",
+        "name": "修改意见",
+        "data_type": "VARCHAR（500）",
+        "desc": ""
+      },
+      {
+        "code": "F_BGYS",
+        "name": "报告医生",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_SHYS",
+        "name": "审核医生",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_BGRQ",
+        "name": "报告日期",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_ZDGJC",
+        "name": "诊断关键词",
+        "data_type": "VARCHAR（100）",
+        "desc": ""
+      },
+      {
+        "code": "F_YYX",
+        "name": "阴阳性",
+        "data_type": "VARCHAR（10）",
+        "desc": ""
+      },
+      {
+        "code": "F_WFBGYY",
+        "name": "未发报告原因",
+        "data_type": "VARCHAR（50）",
+        "desc": ""
+      },
+      {
+        "code": "F_BZ",
+        "name": "备注",
+        "data_type": "VARCHAR（50）",
+        "desc": ""
+      },
+      {
+        "code": "F_BGZT",
+        "name": "报告状态",
+        "data_type": "VARCHAR（10）",
+        "desc": "已登记/已取材/已包埋/已制片/报告延期/已写报告/已审核"
+      },
+      {
+        "code": "F_SFCT",
+        "name": "是否采图",
+        "data_type": "VARCHAR（2）",
+        "desc": "\"是\",\"\""
+      },
+      {
+        "code": "F_TXML",
+        "name": "图像目录",
+        "data_type": "VARCHAR（30）",
+        "desc": ""
+      },
+      {
+        "code": "F_SFDY",
+        "name": "是否打印",
+        "data_type": "VARCHAR（2）",
+        "desc": "\"是\",\"\""
+      },
+      {
+        "code": "F_BGGS",
+        "name": "报告格式",
+        "data_type": "VARCHAR（50）",
+        "desc": ""
+      },
+      {
+        "code": "F_GDZT",
+        "name": "归档状态",
+        "data_type": "VARCHAR（10）",
+        "desc": "\"已归档\",\"\""
+      },
+      {
+        "code": "F_KNHZ",
+        "name": "科内会诊",
+        "data_type": "INT",
+        "desc": "0:不需要会诊，1：会诊进行中，2：结束复核"
+      },
+      {
+        "code": "F_ZJYJ",
+        "name": "专家意见",
+        "data_type": "VARCHAR（500）",
+        "desc": ""
+      },
+      {
+        "code": "F_WYYJ",
+        "name": "外院意见",
+        "data_type": "VARCHAR（500）",
+        "desc": ""
+      },
+      {
+        "code": "F_SFZT",
+        "name": "随访状态",
+        "data_type": "INT",
+        "desc": "0:不需要随访，1：随访进行中，2：结束随访"
+      },
+      {
+        "code": "F_SFJG",
+        "name": "随访结果",
+        "data_type": "VARCHAR（1000）",
+        "desc": ""
+      },
+      {
+        "code": "F_JBBM_CN",
+        "name": "疾病编码（中文）",
+        "data_type": "VARCHAR（1000）",
+        "desc": ""
+      },
+      {
+        "code": "F_JBBM_ENG",
+        "name": "疾病编码（E文）",
+        "data_type": "VARCHAR（1000）",
+        "desc": ""
+      },
+      {
+        "code": "F_JBMC",
+        "name": "疾病名称（部位）",
+        "data_type": "VARCHAR（500）",
+        "desc": ""
+      },
+      {
+        "code": "F_YBLH",
+        "name": "原病理号",
+        "data_type": "VARCHAR（20）",
+        "desc": ""
+      },
+      {
+        "code": "F_SJCL",
+        "name": "送检材料",
+        "data_type": "VARCHAR(100)",
+        "desc": "切片号，蜡块号"
+      },
+      {
+        "code": "F_YBLZD",
+        "name": "原病理诊断",
+        "data_type": "VARCHAR（500）",
+        "desc": ""
+      },
+      {
+        "code": "F_BGFSFS",
+        "name": "报告发送方式",
+        "data_type": "VARCHAR（20）",
+        "desc": "自取/邮寄"
+      },
+      {
+        "code": "F_SCYS",
+        "name": "收藏医生",
+        "data_type": "VARCHAR（200）",
+        "desc": ""
+      },
+      {
+        "code": "F_SFFH",
+        "name": "是否符合",
+        "data_type": "VARCHAR（2）",
+        "desc": "临床和病理；原诊断和会诊结果"
+      },
+      {
+        "code": "F_BD_SFFH",
+        "name": "冰冻是否符合",
+        "data_type": "",
+        "desc": ""
+      },
+      {
+        "code": "F_BY1",
+        "name": "备用1",
+        "data_type": "VARCHAR（50）",
+        "desc": ""
+      },
+      {
+        "code": "F_BY2",
+        "name": "备用2",
+        "data_type": "VARCHAR（50）",
+        "desc": ""
+      },
+      {
+        "code": "F_QSB_DYZT",
+        "name": "签收本打印状态",
+        "data_type": "varchar(10)",
+        "desc": ""
+      },
+      {
+        "code": "F_BGWZ",
+        "name": "报告位置",
+        "data_type": "varchar(100)",
+        "desc": ""
+      },
+      {
+        "code": "F_BGWZ_QRSJ",
+        "name": "报告位置的确认时间",
+        "data_type": "varchar(50)",
+        "desc": ""
+      },
+      {
+        "code": "F_BGWZ_QRCZY",
+        "name": "报告位置的确认操作员",
+        "data_type": "varchar(20)",
+        "desc": ""
+      },
+      {
+        "code": "F_BBWZ",
+        "name": "标本位置",
+        "data_type": "varchar(50)",
+        "desc": ""
+      },
+      {
+        "code": "F_LKWZ",
+        "name": "蜡块位置",
+        "data_type": "varchar(50)",
+        "desc": ""
+      },
+      {
+        "code": "F_QPWZ",
+        "name": "切片位置",
+        "data_type": "varchar(50)",
+        "desc": ""
+      },
+      {
+        "code": "F_GDCZY",
+        "name": "归档操作员",
+        "data_type": "varchar(20)",
+        "desc": ""
+      },
+      {
+        "code": "F_GDSJ",
+        "name": "归档时间",
+        "data_type": "varchar(50)",
+        "desc": ""
+      },
+      {
+        "code": "F_GDBZ",
+        "name": "归档备注",
+        "data_type": "varchar(50)",
+        "desc": ""
+      },
+      {
+        "code": "F_ZPZT",
+        "name": "制片状态",
+        "data_type": "varchar(10)",
+        "desc": "用于细胞学打标签用"
+      },
+      {
+        "code": "F_MCYJ",
+        "name": "末次月经",
+        "data_type": "varchar(20)",
+        "desc": ""
+      },
+      {
+        "code": "F_SFJJ",
+        "name": "是否绝经",
+        "data_type": "varchar(5)",
+        "desc": ""
+      },
+      {
+        "code": "F_TBSID",
+        "name": "结构化报告ID",
+        "data_type": "int",
+        "desc": ""
+      },
+      {
+        "code": "F_TBSMC",
+        "name": "结构化报告名称",
+        "data_type": "varchar(50)",
+        "desc": ""
+      },
+      {
+        "code": "F_SPARE1",
+        "name": "复片状态",
+        "data_type": "varchar(50)",
+        "desc": "\"1\":申请复片;\"2\":复片结束"
+      },
+      {
+        "code": "F_SPARE2",
+        "name": "复片医生",
+        "data_type": "varchar(50)",
+        "desc": ""
+      },
+      {
+        "code": "F_SPARE3",
+        "name": "评价医生",
+        "data_type": "varchar(50)",
+        "desc": ""
+      },
+      {
+        "code": "F_SPARE4",
+        "name": "复片结果",
+        "data_type": "varchar(50)",
+        "desc": "“符合”，“基本符合”，“不符合”"
+      },
+      {
+        "code": "F_SPARE5",
+        "name": "审核时间",
+        "data_type": "varchar(50)",
+        "desc": ""
+      },
+      {
+        "code": "F_SPARE6",
+        "name": "复片申请时间",
+        "data_type": "varchar(200)",
+        "desc": ""
+      },
+      {
+        "code": "F_SPARE7",
+        "name": "报告到期时间",
+        "data_type": "varchar(200)",
+        "desc": ""
+      },
+      {
+        "code": "F_SPARE8",
+        "name": "",
+        "data_type": "varchar(200)",
+        "desc": ""
+      },
+      {
+        "code": "F_SPARE9",
+        "name": "",
+        "data_type": "varchar(500)",
+        "desc": ""
+      },
+      {
+        "code": "F_SPARE10",
+        "name": "结构化报告中的备注",
+        "data_type": "varchar(500)",
+        "desc": ""
+      }
+    ]
+  },
+  "T_BCBG": {
+    "name": "补充报告",
+    "fields": [
+      {
+        "code": "F_ID",
+        "name": "[int]IDENTITY(1,1)NOTNULL,",
+        "data_type": "递增+1",
+        "desc": "递增+1"
+      },
+      {
+        "code": "F_BLH",
+        "name": "[varchar](20)",
+        "data_type": "病理号",
+        "desc": "病理号"
+      },
+      {
+        "code": "F_BC_BGXH",
+        "name": "[int]",
+        "data_type": "序号",
+        "desc": "序号"
+      },
+      {
+        "code": "F_BC_BGYS",
+        "name": "[varchar](20)",
+        "data_type": "补充报告的报告医生",
+        "desc": "补充报告的报告医生"
+      },
+      {
+        "code": "F_BC_SHYS",
+        "name": "[varchar](20)",
+        "data_type": "补充报告的审核医生",
+        "desc": "补充报告的审核医生"
+      },
+      {
+        "code": "F_BC_BGRQ",
+        "name": "[varchar](20)",
+        "data_type": "补充报告的报告日期",
+        "desc": "补充报告的报告日期"
+      },
+      {
+        "code": "F_BCZD",
+        "name": "[varchar](500)",
+        "data_type": "补充诊断",
+        "desc": "补充诊断"
+      },
+      {
+        "code": "F_BC_BGZT",
+        "name": "[varchar](10)",
+        "data_type": "补充报告的报告状态",
+        "desc": "补充报告的报告状态"
+      }
+    ]
+  },
+  "T_BLK_CS": {
+    "name": "病例库参数",
+    "fields": [
+      {
+        "code": "F_BLKMC",
+        "name": "[varchar](20)",
+        "data_type": "病例库名称",
+        "desc": "病例库名称"
+      },
+      {
+        "code": "F_BGGS",
+        "name": "[varchar](20)",
+        "data_type": "默认的报告格式",
+        "desc": "默认的报告格式"
+      },
+      {
+        "code": "F_TABID",
+        "name": "[varchar](20)",
+        "data_type": "默认TAB的ID",
+        "desc": "默认TAB的ID"
+      },
+      {
+        "code": "F_BBLC_FL",
+        "name": "[varchar](20)",
+        "data_type": "常用词分类",
+        "desc": "常用词分类"
+      },
+      {
+        "code": "F_BSM",
+        "name": "[varchar](10)",
+        "data_type": "标识码",
+        "desc": "标识码"
+      },
+      {
+        "code": "F_BLHMC",
+        "name": "[varchar](20)",
+        "data_type": "病理号名称",
+        "desc": "病理号名称"
+      },
+      {
+        "code": "F_SF",
+        "name": "[int]",
+        "data_type": "默认收费金额",
+        "desc": "默认收费金额"
+      },
+      {
+        "code": "F_ZPS",
+        "name": "[int]",
+        "data_type": "默认制片数",
+        "desc": "默认制片数"
+      },
+      {
+        "code": "F_TBSID",
+        "name": "[int]",
+        "data_type": "TBS报告的ID",
+        "desc": "TBS报告的ID"
+      },
+      {
+        "code": "F_TBSMC",
+        "name": "[varchar]",
+        "data_type": "TBS报告的名称",
+        "desc": "TBS报告的名称"
+      },
+      {
+        "code": "F_DJBGS",
+        "name": "[varchar](50)",
+        "data_type": "登记本格式",
+        "desc": "登记本格式"
+      }
+    ]
+  },
+  "T_QCMX": {
+    "name": "取材明细",
+    "fields": [
+      {
+        "code": "F_ID",
+        "name": "[int]",
+        "data_type": "",
+        "desc": ""
+      },
+      {
+        "code": "F_PXID",
+        "name": "[int]",
+        "data_type": "排序号",
+        "desc": "排序号"
+      },
+      {
+        "code": "F_BLH",
+        "name": "[varchar](20)",
+        "data_type": "病理号",
+        "desc": "病理号"
+      },
+      {
+        "code": "F_RWLY",
+        "name": "[varchar](10)",
+        "data_type": "任务来源",
+        "desc": "任务来源"
+      },
+      {
+        "code": "F_QCXH",
+        "name": "[varchar](10)",
+        "data_type": "取材序号",
+        "desc": "取材序号"
+      },
+      {
+        "code": "F_ZZMC",
+        "name": "[varchar](20)",
+        "data_type": "组织名称",
+        "desc": "组织名称"
+      },
+      {
+        "code": "F_CKS",
+        "name": "[varchar](20)",
+        "data_type": "材块数",
+        "desc": "材块数"
+      },
+      {
+        "code": "F_QCYS",
+        "name": "[varchar](20)",
+        "data_type": "取材医生",
+        "desc": "取材医生"
+      },
+      {
+        "code": "F_QCRQ",
+        "name": "[varchar](20)",
+        "data_type": "取材日期",
+        "desc": "取材日期"
+      },
+      {
+        "code": "F_BMZT",
+        "name": "[varchar](10)",
+        "data_type": "包埋状态",
+        "desc": "包埋状态"
+      },
+      {
+        "code": "F_SM",
+        "name": "[varchar](100)",
+        "data_type": "说明",
+        "desc": "说明"
+      },
+      {
+        "code": "F_BZ",
+        "name": "[varchar](50)",
+        "data_type": "备注",
+        "desc": "备注"
+      },
+      {
+        "code": "F_SJZT",
+        "name": "[varchar](50)",
+        "data_type": "上机状态",
+        "desc": "上机状态"
+      }
+    ]
+  },
+  "T_JHP": {
+    "name": "借还片",
+    "fields": [
+      {
+        "code": "F_ID",
+        "name": "[int] IDENTITY (1, 1) NOT NULL ,",
+        "data_type": "",
+        "desc": ""
+      },
+      {
+        "code": "F_BLH",
+        "name": "[varchar] (200)",
+        "data_type": "病理号",
+        "desc": "病理号"
+      },
+      {
+        "code": "F_JHPBH",
+        "name": "[varchar] (20)",
+        "data_type": "借还片编号",
+        "desc": "借还片编号"
+      },
+      {
+        "code": "F_XM",
+        "name": "[varchar] (500)",
+        "data_type": "姓名",
+        "desc": "姓名"
+      },
+      {
+        "code": "F_BM",
+        "name": "[varchar] (500)",
+        "data_type": "病名",
+        "desc": "病名"
+      },
+      {
+        "code": "F_JHP_QPSM",
+        "name": "[varchar] (500)",
+        "data_type": "切片说明",
+        "desc": "切片说明"
+      },
+      {
+        "code": "F_JHP_QPTMH",
+        "name": "[varchar] (500)",
+        "data_type": "切片条码号",
+        "desc": "切片条码号"
+      },
+      {
+        "code": "F_JHP_LKSM",
+        "name": "[varchar] (500)",
+        "data_type": "蜡块说明",
+        "desc": "蜡块说明"
+      },
+      {
+        "code": "F_JHP_LKH",
+        "name": "[varchar] (500)",
+        "data_type": "蜡块号",
+        "desc": "蜡块号"
+      },
+      {
+        "code": "F_YJ",
+        "name": "[int]",
+        "data_type": "押金",
+        "desc": "押金"
+      },
+      {
+        "code": "F_JHPZT",
+        "name": "[varchar] (30)",
+        "data_type": "借还片状态",
+        "desc": "借还片状态"
+      },
+      {
+        "code": "F_JCCZY",
+        "name": "[varchar] (20)",
+        "data_type": "借出操作员",
+        "desc": "借出操作员"
+      },
+      {
+        "code": "F_JCSJ",
+        "name": "[varchar] (30)",
+        "data_type": "借出时间",
+        "desc": "借出时间"
+      },
+      {
+        "code": "F_GHCZY",
+        "name": "[varchar] (20)",
+        "data_type": "归还操作员",
+        "desc": "归还操作员"
+      },
+      {
+        "code": "F_GHSJ",
+        "name": "[varchar] (30)",
+        "data_type": "归还时间",
+        "desc": "归还时间"
+      },
+      {
+        "code": "F_JHPLX",
+        "name": "[varchar] (10)",
+        "data_type": "借还片类型",
+        "desc": "借还片类型"
+      },
+      {
+        "code": "F_JHPYY",
+        "name": "[varchar] (50)",
+        "data_type": "借还片原因",
+        "desc": "借还片原因"
+      },
+      {
+        "code": "F_SFZH",
+        "name": "[varchar] (30)",
+        "data_type": "身份证号",
+        "desc": "身份证号"
+      },
+      {
+        "code": "F_HZGX",
+        "name": "[varchar] (30)",
+        "data_type": "患者关系",
+        "desc": "患者关系"
+      },
+      {
+        "code": "F_JYR",
+        "name": "[varchar] (20)",
+        "data_type": "借阅人",
+        "desc": "借阅人"
+      },
+      {
+        "code": "F_LXXX",
+        "name": "[varchar] (100)",
+        "data_type": "联系信息",
+        "desc": "联系信息"
+      },
+      {
+        "code": "F_BZ",
+        "name": "[varchar] (50)",
+        "data_type": "备注",
+        "desc": "备注"
+      }
+    ]
+  },
+  "T_LK": {
+    "name": "蜡块表",
+    "fields": [
+      {
+        "code": "F_ID",
+        "name": "[F_ID] [int] IDENTITY (1, 1) NOT NULL ,",
+        "data_type": "",
+        "desc": ""
+      },
+      {
+        "code": "F_BLH",
+        "name": "[varchar] (20)",
+        "data_type": "病理号",
+        "desc": "病理号"
+      },
+      {
+        "code": "F_RWLY",
+        "name": "[varchar] (20)",
+        "data_type": "任务来源",
+        "desc": "任务来源"
+      },
+      {
+        "code": "F_QCXH",
+        "name": "[int] NULL ,",
+        "data_type": "取材序号",
+        "desc": "取材序号"
+      },
+      {
+        "code": "F_LKH",
+        "name": "[varchar] (30)",
+        "data_type": "蜡块号",
+        "desc": "蜡块号"
+      },
+      {
+        "code": "F_LKZT",
+        "name": "[varchar] (10)",
+        "data_type": "蜡块状态",
+        "desc": "蜡块状态"
+      },
+      {
+        "code": "F_QPZT",
+        "name": "[varchar] (10)",
+        "data_type": "切片状态",
+        "desc": "切片状态"
+      },
+      {
+        "code": "F_CZY",
+        "name": "[varchar] (10)",
+        "data_type": "操作员",
+        "desc": "操作员"
+      },
+      {
+        "code": "F_BMSJ",
+        "name": "[varchar] (20)",
+        "data_type": "包埋时间",
+        "desc": "包埋时间"
+      },
+      {
+        "code": "F_GDZT",
+        "name": "[varchar] (30)",
+        "data_type": "归档状态",
+        "desc": "归档状态"
+      },
+      {
+        "code": "F_GDCZY",
+        "name": "[varchar] (20)",
+        "data_type": "归档操作员",
+        "desc": "归档操作员"
+      },
+      {
+        "code": "F_GDSJ",
+        "name": "[varchar] (30)",
+        "data_type": "归档时间",
+        "desc": "归档时间"
+      },
+      {
+        "code": "F_BZ",
+        "name": "[varchar] (50)",
+        "data_type": "备注",
+        "desc": "备注"
+      }
+    ]
+  },
+  "T_QP": {
+    "name": "切片",
+    "fields": [
+      {
+        "code": "F_ID",
+        "name": "[F_ID] [int] IDENTITY (1, 1) NOT NULL ,",
+        "data_type": "",
+        "desc": ""
+      },
+      {
+        "code": "F_BLH",
+        "name": "[varchar] (20)",
+        "data_type": "病理号",
+        "desc": "病理号"
+      },
+      {
+        "code": "F_RWLY",
+        "name": "[varchar] (20)",
+        "data_type": "任务来源",
+        "desc": "任务来源"
+      },
+      {
+        "code": "F_LKH",
+        "name": "[varchar] (30)",
+        "data_type": "蜡块号",
+        "desc": "蜡块号"
+      },
+      {
+        "code": "F_YZH",
+        "name": "[varchar] (100)",
+        "data_type": "医嘱号",
+        "desc": "医嘱号"
+      },
+      {
+        "code": "F_QPTMH",
+        "name": "[varchar] (50)",
+        "data_type": "切片条码号",
+        "desc": "切片条码号"
+      },
+      {
+        "code": "F_QPXH",
+        "name": "[int] NULL ,",
+        "data_type": "切片序号",
+        "desc": "切片序号"
+      },
+      {
+        "code": "F_QPBH",
+        "name": "[varchar] (50)",
+        "data_type": "切片编号",
+        "desc": "切片编号"
+      },
+      {
+        "code": "F_QPSM",
+        "name": "[varchar] (50)",
+        "data_type": "切片说明",
+        "desc": "切片说明"
+      },
+      {
+        "code": "F_CZY",
+        "name": "[varchar] (10)",
+        "data_type": "操作员",
+        "desc": "操作员"
+      },
+      {
+        "code": "F_QPSJ",
+        "name": "[varchar] (20)",
+        "data_type": "切片时间",
+        "desc": "切片时间"
+      },
+      {
+        "code": "F_DYZT",
+        "name": "[varchar] (2)",
+        "data_type": "打印状态",
+        "desc": "打印状态"
+      },
+      {
+        "code": "F_JGPJ",
+        "name": "[varchar] (50)",
+        "data_type": "结果评价",
+        "desc": "结果评价"
+      },
+      {
+        "code": "F_PJR",
+        "name": "[varchar] (20)",
+        "data_type": "评价人",
+        "desc": "评价人"
+      },
+      {
+        "code": "F_QPZT",
+        "name": "[varchar] (10)",
+        "data_type": "切片状态",
+        "desc": "切片状态"
+      },
+      {
+        "code": "F_GDZT",
+        "name": "[varchar] (50)",
+        "data_type": "归档状态",
+        "desc": "归档状态"
+      },
+      {
+        "code": "F_GDCZY",
+        "name": "[varchar] (20)",
+        "data_type": "归档操作员",
+        "desc": "归档操作员"
+      },
+      {
+        "code": "F_GDSJ",
+        "name": "[varchar] (30)",
+        "data_type": "归档时间",
+        "desc": "归档时间"
+      },
+      {
+        "code": "F_BZ",
+        "name": "[varchar] (50)",
+        "data_type": "备注",
+        "desc": "备注"
+      },
+      {
+        "code": "F_QPTMH2",
+        "name": "[varchar] (10)",
+        "data_type": "切片条码号2",
+        "desc": "切片条码号2"
+      }
+    ]
+  },
+  "T_XGYJ": {
+    "name": "修改意见",
+    "fields": [
+      {
+        "code": "F_ID",
+        "name": "[int]",
+        "data_type": "",
+        "desc": ""
+      },
+      {
+        "code": "F_BLH",
+        "name": "[varchar](20)",
+        "data_type": "病理号",
+        "desc": "病理号"
+      },
+      {
+        "code": "F_XH",
+        "name": "[int]",
+        "data_type": "序号",
+        "desc": "序号"
+      },
+      {
+        "code": "F_YSXM",
+        "name": "[varchar](20)",
+        "data_type": "医生姓名",
+        "desc": "医生姓名"
+      },
+      {
+        "code": "F_XGSJ",
+        "name": "[varchar](30)",
+        "data_type": "修改时间",
+        "desc": "修改时间"
+      },
+      {
+        "code": "F_XGYJ",
+        "name": "[varchar](1000)",
+        "data_type": "修改意见",
+        "desc": "修改意见"
+      },
+      {
+        "code": "F_FPJG",
+        "name": "[varchar](20)",
+        "data_type": "评价结果",
+        "desc": "评价结果"
+      },
+      {
+        "code": "F_PJYS",
+        "name": "[varchar](20)",
+        "data_type": "评价医生",
+        "desc": "评价医生"
+      }
+    ]
+  },
+  "T_KNHZ": {
+    "name": "科内会诊",
+    "fields": [
+      {
+        "code": "F_ID",
+        "name": "[int]",
+        "data_type": "",
+        "desc": ""
+      },
+      {
+        "code": "F_BLH",
+        "name": "[varchar](20)",
+        "data_type": "病理号",
+        "desc": "病理号"
+      },
+      {
+        "code": "F_YSXM",
+        "name": "[varchar](20)",
+        "data_type": "医生姓名",
+        "desc": "医生姓名"
+      },
+      {
+        "code": "F_RQ",
+        "name": "[varchar](50)",
+        "data_type": "日期",
+        "desc": "日期"
+      },
+      {
+        "code": "F_YJ",
+        "name": "[varchar](1000)",
+        "data_type": "意见",
+        "desc": "意见"
+      }
+    ]
+  },
+  "T_BGHJ": {
+    "name": "报告痕迹",
+    "fields": [
+      {
+        "code": "F_ID",
+        "name": "[int]IDENTITY(1,1)NOTNULL,",
+        "data_type": "递增+1",
+        "desc": "递增+1"
+      },
+      {
+        "code": "F_BLH",
+        "name": "[varchar](20)",
+        "data_type": "病理号",
+        "desc": "病理号"
+      },
+      {
+        "code": "F_RQ",
+        "name": "[varchar](50)",
+        "data_type": "日期时间",
+        "desc": "日期时间"
+      },
+      {
+        "code": "F_CZY",
+        "name": "[varchar](20)",
+        "data_type": "操作员",
+        "desc": "操作员"
+      },
+      {
+        "code": "F_WZ",
+        "name": "[varchar](50)",
+        "data_type": "位置：计算机名",
+        "desc": "位置：计算机名"
+      },
+      {
+        "code": "F_DZ",
+        "name": "[varchar](50)",
+        "data_type": "动作",
+        "desc": "动作"
+      },
+      {
+        "code": "F_NR",
+        "name": "[varchar](2000)",
+        "data_type": "内容",
+        "desc": "内容"
+      },
+      {
+        "code": "F_EXEMC",
+        "name": "[varchar](50)",
+        "data_type": "QP，BM，BPS，RPT",
+        "desc": "QP，BM，BPS，RPT"
+      },
+      {
+        "code": "F_CTMC",
+        "name": "[varchar](50)",
+        "data_type": "窗体名称",
+        "desc": "窗体名称"
+      }
+    ]
+  },
+  "T_BDBG": {
+    "name": "冰冻报告",
+    "fields": [
+      {
+        "code": "F_ID",
+        "name": "[int]IDENTITY(1,1)NOTNULL,",
+        "data_type": "递增+1",
+        "desc": "递增+1"
+      },
+      {
+        "code": "F_BLH",
+        "name": "[varchar](20)",
+        "data_type": "病理号",
+        "desc": "病理号"
+      },
+      {
+        "code": "F_BD_BGXH",
+        "name": "[int]",
+        "data_type": "序号",
+        "desc": "序号"
+      },
+      {
+        "code": "F_BD_BGYS",
+        "name": "[varchar](30)",
+        "data_type": "冰冻报告的报告医生",
+        "desc": "冰冻报告的报告医生"
+      },
+      {
+        "code": "F_BD_SHYS",
+        "name": "[varchar](20)",
+        "data_type": "冰冻报告的审核医生",
+        "desc": "冰冻报告的审核医生"
+      },
+      {
+        "code": "F_BD_BGRQ",
+        "name": "[varchar](20)",
+        "data_type": "冰冻报告的报告日期",
+        "desc": "冰冻报告的报告日期"
+      },
+      {
+        "code": "F_BD_BGZT",
+        "name": "[varchar](10)",
+        "data_type": "冰冻报告的报告状态",
+        "desc": "冰冻报告的报告状态"
+      },
+      {
+        "code": "F_BDZD",
+        "name": "[varchar](200)",
+        "data_type": "冰冻诊断",
+        "desc": "冰冻诊断"
+      },
+      {
+        "code": "F_BD_ZPR",
+        "name": "[varchar](20)",
+        "data_type": "冰冻制片人",
+        "desc": "冰冻制片人"
+      }
+    ]
+  },
+  "T_TJYZ": {
+    "name": "特检医嘱",
+    "fields": [
+      {
+        "code": "F_ID",
+        "name": "[int]",
+        "data_type": "",
+        "desc": ""
+      },
+      {
+        "code": "F_BLH",
+        "name": "[varchar](20)",
+        "data_type": "病理号",
+        "desc": "病理号"
+      },
+      {
+        "code": "F_TJYZH",
+        "name": "[varchar](30)",
+        "data_type": "特检医嘱号",
+        "desc": "特检医嘱号"
+      },
+      {
+        "code": "F_YZLX",
+        "name": "[varchar](20)",
+        "data_type": "医嘱类型",
+        "desc": "医嘱类型"
+      },
+      {
+        "code": "F_LKH",
+        "name": "[varchar](30)",
+        "data_type": "蜡块号",
+        "desc": "蜡块号"
+      },
+      {
+        "code": "F_BJW",
+        "name": "[varchar](30)",
+        "data_type": "标记物",
+        "desc": "标记物"
+      },
+      {
+        "code": "F_SL",
+        "name": "[int]",
+        "data_type": "数量",
+        "desc": "数量"
+      },
+      {
+        "code": "F_BX",
+        "name": "[varchar](10)",
+        "data_type": "表型",
+        "desc": "表型"
+      },
+      {
+        "code": "F_QD",
+        "name": "[varchar](20)",
+        "data_type": "轻度",
+        "desc": "轻度"
+      },
+      {
+        "code": "F_BZ",
+        "name": "[varchar](30)",
+        "data_type": "备注",
+        "desc": "备注"
+      },
+      {
+        "code": "F_SQYS",
+        "name": "[varchar](20)",
+        "data_type": "申请医生",
+        "desc": "申请医生"
+      },
+      {
+        "code": "F_SQSJ",
+        "name": "[varchar](20)",
+        "data_type": "申请时间",
+        "desc": "申请时间"
+      },
+      {
+        "code": "F_YZZT",
+        "name": "[varchar](10)",
+        "data_type": "医嘱状态",
+        "desc": "医嘱状态"
+      },
+      {
+        "code": "F_ZXSJ",
+        "name": "[varchar](20)",
+        "data_type": "执行时间",
+        "desc": "执行时间"
+      },
+      {
+        "code": "F_ZXR",
+        "name": "[varchar](20)",
+        "data_type": "执行人",
+        "desc": "执行人"
+      },
+      {
+        "code": "F_DKRH",
+        "name": "[varchar](30)",
+        "data_type": "单科溶号",
+        "desc": "单科溶号"
+      },
+      {
+        "code": "F_LX",
+        "name": "[varchar](20)",
+        "data_type": "类型",
+        "desc": "类型"
+      },
+      {
+        "code": "F_CJ",
+        "name": "[varchar](20)",
+        "data_type": "厂家",
+        "desc": "厂家"
+      },
+      {
+        "code": "F_FF",
+        "name": "[varchar](20)",
+        "data_type": "方法",
+        "desc": "方法"
+      }
+    ]
+  },
+  "T_TX": {
+    "name": "图像",
+    "fields": [
+      {
+        "code": "F_ID",
+        "name": "[F_ID] [int] IDENTITY (1, 1) NOT NULL ,",
+        "data_type": "",
+        "desc": ""
+      },
+      {
+        "code": "F_BLH",
+        "name": "[varchar] (20)",
+        "data_type": "病理号",
+        "desc": "病理号"
+      },
+      {
+        "code": "F_TXM",
+        "name": "[varchar] (40)",
+        "data_type": "图像名",
+        "desc": "图像名"
+      },
+      {
+        "code": "F_TXSM",
+        "name": "[varchar] (50)",
+        "data_type": "图像说明",
+        "desc": "图像说明"
+      },
+      {
+        "code": "F_SFDY",
+        "name": "[int] NOT NULL ,",
+        "data_type": "是否打印",
+        "desc": "是否打印"
+      },
+      {
+        "code": "F_TXLB",
+        "name": "[varchar] (20)",
+        "data_type": "图像类别",
+        "desc": "图像类别"
+      }
+    ]
+  }
+}

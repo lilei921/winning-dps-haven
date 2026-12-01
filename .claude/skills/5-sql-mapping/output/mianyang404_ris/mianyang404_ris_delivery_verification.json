@@ -1,0 +1,88 @@
+{
+  "jobId": "525492246937600",
+  "jobName": "检查",
+  "sourceDatasource": "第三方中间库",
+  "sourceDatabase": "VisionCenter",
+  "targetDatasource": "HDW_greenplum",
+  "scheduleState": 1,
+  "parentScheduleModes": [
+    "BATCH"
+  ],
+  "releaseStates": [
+    "OFFLINE"
+  ],
+  "taskCount": 3,
+  "mappingTotal": 201,
+  "tasks": [
+    {
+      "taskId": "525492259954688",
+      "taskName": "medtech_ris_report",
+      "sourceColumns": 126,
+      "targetColumns": 126,
+      "mappings": 126,
+      "scheduleModes": [
+        "BATCH"
+      ],
+      "checks": {
+        "stepTypes": true,
+        "hop": true,
+        "columns": true,
+        "mappingCount": true,
+        "mappingNames": true,
+        "mappingStep": true,
+        "sqlPreserved": true,
+        "sqlChinese": true,
+        "increment": true,
+        "schedule": true
+      },
+      "ok": true
+    },
+    {
+      "taskId": "525492254466048",
+      "taskName": "medtech_ris_report_result",
+      "sourceColumns": 39,
+      "targetColumns": 39,
+      "mappings": 39,
+      "scheduleModes": [
+        "BATCH"
+      ],
+      "checks": {
+        "stepTypes": true,
+        "hop": true,
+        "columns": true,
+        "mappingCount": true,
+        "mappingNames": true,
+        "mappingStep": true,
+        "sqlPreserved": true,
+        "sqlChinese": true,
+        "increment": true,
+        "schedule": true
+      },
+      "ok": true
+    },
+    {
+      "taskId": "525492246974464",
+      "taskName": "medtech_ris_report_picture",
+      "sourceColumns": 36,
+      "targetColumns": 36,
+      "mappings": 36,
+      "scheduleModes": [
+        "BATCH"
+      ],
+      "checks": {
+        "stepTypes": true,
+        "hop": true,
+        "columns": true,
+        "mappingCount": true,
+        "mappingNames": true,
+        "mappingStep": true,
+        "sqlPreserved": true,
+        "sqlChinese": true,
+        "increment": true,
+        "schedule": true
+      },
+      "ok": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,8 @@
+{
+  "base_url": "http://172.17.1.96:8888",
+  "user_id": "填写你的DataFactory用户名",
+  "password": "填写你的DataFactory密码",
+  "org_id": "填写登录机构ID",
+  "locale": "zh_CN",
+  "tokey": "datafactory"
+}

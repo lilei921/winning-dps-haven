@@ -1,0 +1,28 @@
+{
+  "mode": "apply",
+  "jobId": "531702779154432",
+  "targets": {
+    "DC_BA_DAT_BASY": {
+      "taskId": "531722591834112",
+      "matched": 63,
+      "total": 287,
+      "mappings": 287,
+      "sqlSha256": "07ab7d834e470fb07360f47f70b2ffda5d7755ee40a2aefb3a62f27efd4d7d93"
+    },
+    "DC_BA_DAT_BASYSS": {
+      "taskId": "531722593431552",
+      "matched": 57,
+      "total": 68,
+      "mappings": 68,
+      "sqlSha256": "54105e166ca198061bcae49cc5350d652f5d8624ec7614987889ed3e6ea46f58"
+    },
+    "DC_BA_DAT_BASYZD": {
+      "taskId": "531722594844672",
+      "matched": 29,
+      "total": 36,
+      "mappings": 36,
+      "sqlSha256": "6fedd8db27e7e1d3267248652e56b78bee82b68853e3857d4e67849a3d0592ac"
+    }
+  },
+  "status": "verified"
+}

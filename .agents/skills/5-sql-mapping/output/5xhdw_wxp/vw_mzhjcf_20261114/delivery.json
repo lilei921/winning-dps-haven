@@ -1,0 +1,22 @@
+{
+  "status": "verified",
+  "jobId": "531702779154432",
+  "tasks": {
+    "VW_MZHJCFK": {
+      "taskId": "531702825283584",
+      "matched": 25,
+      "total": 128,
+      "scheduleModes": [
+        "BATCH"
+      ]
+    },
+    "VW_MZHJCFMXK": {
+      "taskId": "531702823628800",
+      "matched": 24,
+      "total": 84,
+      "scheduleModes": [
+        "BATCH"
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "ZY_BQDMK": {
+    "group": "dictionary",
+    "sourceTable": "MRAS_DIM_WARD",
+    "targetColumns": 23,
+    "sqlColumns": 23,
+    "mapped": 9,
+    "ratio": 39.1,
+    "removedTimeTemp": false
+  },
+  "ZY_BRSYK": {
+    "group": "business",
+    "sourceTable": "INPATIENT_ENCOUNTER",
+    "targetColumns": 126,
+    "sqlColumns": 125,
+    "mapped": 28,
+    "ratio": 22.2,
+    "removedTimeTemp": true
+  },
+  "ZY_BRZDQK": {
+    "group": "business",
+    "sourceTable": "INP_PATIENT_ENC_DIAGNOSIS",
+    "targetColumns": 30,
+    "sqlColumns": 29,
+    "mapped": 17,
+    "ratio": 56.7,
+    "removedTimeTemp": true
+  },
+  "ZY_YPYFK": {
+    "group": "dictionary",
+    "sourceTable": "DOSAGE_ROUTE",
+    "targetColumns": 15,
+    "sqlColumns": 15,
+    "mapped": 11,
+    "ratio": 73.3,
+    "removedTimeTemp": false
+  },
+  "ZY_YZPCK": {
+    "group": "dictionary",
+    "sourceTable": "FREQUENCY",
+    "targetColumns": 19,
+    "sqlColumns": 19,
+    "mapped": 11,
+    "ratio": 57.9,
+    "removedTimeTemp": false
+  },
+  "ZYB_CYFSK": {
+    "group": "dictionary",
+    "sourceTable": null,
+    "targetColumns": 11,
+    "sqlColumns": 11,
+    "mapped": 1,
+    "ratio": 9.1,
+    "removedTimeTemp": false
+  },
+  "ZYB_RYFSK": {
+    "group": "dictionary",
+    "sourceTable": null,
+    "targetColumns": 10,
+    "sqlColumns": 10,
+    "mapped": 1,
+    "ratio": 10.0,
+    "removedTimeTemp": false
+  },
+  "ZY_BRXXK": {
+    "group": "business",
+    "sourceTable": "PERSON",
+    "targetColumns": 87,
+    "sqlColumns": 86,
+    "mapped": 29,
+    "ratio": 33.3,
+    "removedTimeTemp": true
+  }
+}

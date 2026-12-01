@@ -1,0 +1,5747 @@
+{
+  "Address": {
+    "name": "地址",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "address",
+        "name": "地址",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "zip",
+        "name": "邮编",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "ApplyBloodRecord": {
+    "name": "输血申请",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "patientHospitalStatus",
+        "name": "患者就诊记录",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BDF9973FD9"
+      },
+      {
+        "seq": "3",
+        "code": "applyNo",
+        "name": "申请号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "applyDatetime",
+        "name": "申请时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "applyDepartment",
+        "name": "申请科室",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD397A25BD"
+      },
+      {
+        "seq": "9",
+        "code": "applyDoctor",
+        "name": "申请医师",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD21198CA6"
+      },
+      {
+        "seq": "7",
+        "code": "clinicalDiagnose",
+        "name": "临床诊断",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD2D4D3B7A"
+      },
+      {
+        "seq": "8",
+        "code": "applyBloodGroup",
+        "name": "申请ABO",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD2A54195"
+      },
+      {
+        "seq": "9",
+        "code": "importantRank",
+        "name": "紧急程度",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD81776630"
+      },
+      {
+        "seq": "10",
+        "code": "usingDatetime",
+        "name": "用血时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "collectSpecimenEmployee",
+        "name": "标本采集员",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD1FA57179"
+      },
+      {
+        "seq": "12",
+        "code": "acceptSpecimenDatetime",
+        "name": "接受标本时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "13",
+        "code": "applyAmount",
+        "name": "申请血量",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "14",
+        "code": "approveDoctor",
+        "name": "主治医师",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BDD8FB6945"
+      },
+      {
+        "seq": "15",
+        "code": "approveDatetime",
+        "name": "审核时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "16",
+        "code": "operator",
+        "name": "操作员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD48F4C2DC"
+      },
+      {
+        "seq": "17",
+        "code": "operatorDatetime",
+        "name": "操作时间",
+        "data_type": "datetime 23 3",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "18",
+        "code": "bedNo",
+        "name": "床号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "19",
+        "code": "applyBloodType",
+        "name": "申请血液分类",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BDF037063D"
+      },
+      {
+        "seq": "20",
+        "code": "applyRh",
+        "name": "Rh(D)",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD41DD4106"
+      },
+      {
+        "seq": "21",
+        "code": "unit",
+        "name": "单位",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD52B2BC73"
+      },
+      {
+        "seq": "22",
+        "code": "useStatus",
+        "name": "使用状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD8835E71B"
+      },
+      {
+        "seq": "23",
+        "code": "fromHospital",
+        "name": "来源",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD832DECB7"
+      },
+      {
+        "seq": "24",
+        "code": "bloodDonorNo",
+        "name": "献血证号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "25",
+        "code": "bloodHistory",
+        "name": "输血史",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "26",
+        "code": "isSelfDonor",
+        "name": "是否自采血",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "27",
+        "code": "apanage",
+        "name": "病人属地",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD410A6DC5"
+      },
+      {
+        "seq": "28",
+        "code": "usePurpose",
+        "name": "用血目的",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BD58AD628A"
+      },
+      {
+        "seq": "29",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "30",
+        "code": "operation",
+        "name": "拟行手术",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBABB_ApplyBloodRecord_0"
+      },
+      {
+        "seq": "31",
+        "code": "batchNo",
+        "name": "申请单批次号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "32",
+        "code": "execDepartment",
+        "name": "执行科室",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKAB28D2BDEB648B20"
+      },
+      {
+        "seq": "33",
+        "code": "backFlag",
+        "name": "医瞩作废标记",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "34",
+        "code": "docNum",
+        "name": "医瞩号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "BasicCategory": {
+    "name": "基础科目",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "helpCode",
+        "name": "拼音码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "otherHelpCode",
+        "name": "五笔码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "name",
+        "name": "基础科目",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "type",
+        "name": "类型",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKDA47172C715B621C"
+      },
+      {
+        "seq": "7",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "Blood": {
+    "name": "血",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "type",
+        "name": "血型",
+        "data_type": "number 19 o",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK3D4D5DA715B621C"
+      },
+      {
+        "seq": "3",
+        "code": "collectDatetime",
+        "name": "采血时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "expireDatetime",
+        "name": "失效时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "version",
+        "name": "version",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "checkList",
+        "name": "检查清单",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "BloodAdditionalFee": {
+    "name": "血样附加费",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "action",
+        "name": "操作类型",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": "FK1BD902251C545118"
+      },
+      {
+        "seq": "3",
+        "code": "bloodType",
+        "name": "血液分类",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": "FK1BD902255CF08DEB"
+      },
+      {
+        "seq": "4",
+        "code": "addWay",
+        "name": "加收方法",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": "FK1BD902251C5B5590"
+      },
+      {
+        "seq": "5",
+        "code": "bloodFee",
+        "name": "费用",
+        "data_type": "number 19",
+        "length": "0",
+        "nullable": "",
+        "fk": "FK1BD90225A8285CB5"
+      },
+      {
+        "seq": "6",
+        "code": "amount",
+        "name": "容量或数量",
+        "data_type": "number 19 2",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "BloodCheckDetail": {
+    "name": "血样检查细节",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "testItem",
+        "name": "检验项目",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE259893F9DB88683"
+      },
+      {
+        "seq": "4",
+        "code": "testResultUnit",
+        "name": "结果单位",
+        "data_type": "number 19 o",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE259893F8F146422"
+      },
+      {
+        "seq": "5",
+        "code": "result",
+        "name": "检验结果",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE259893F39729AFF"
+      },
+      {
+        "seq": "9",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "parentBloodCheckDetail",
+        "name": "血液检查",
+        "data_type": "number 19 0",
+        "length": "",
+        "nullable": "",
+        "fk": "FKE259893F520B1C25"
+      },
+      {
+        "seq": "8",
+        "code": "applyBloodRecordid",
+        "name": "applyBloodRecord id",
+        "data_type": "number 19 0",
+        "length": "",
+        "nullable": "",
+        "fk": "FKE259893F3590EA98"
+      },
+      {
+        "seq": "9",
+        "code": "applyBloodRecordindex",
+        "name": "applyBloodRecordindex",
+        "data_type": "int 10 0",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "bloodTest id",
+        "name": "bloodTest_id",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE259893F4BF6F3BD"
+      },
+      {
+        "seq": "11",
+        "code": "bloodTest index",
+        "name": "bloodTestindex",
+        "data_type": "int 10 0",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "12",
+        "code": "bloodCheckDetail id",
+        "name": "bloodCheckDetail id",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE259893F86DB2E97"
+      },
+      {
+        "seq": "13",
+        "code": "bloodCheckDetail_index",
+        "name": "bloodCheckDetail_index",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "14",
+        "code": "BloodCross id",
+        "name": "BloodCross id",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE259893FF4E24ED7"
+      },
+      {
+        "seq": "15",
+        "code": "BloodCross_index",
+        "name": "BloodCross_index",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "16",
+        "code": "testResult",
+        "name": "数值结果",
+        "data_type": "number 19 5",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "17",
+        "code": "gelationClass",
+        "name": "凝集强度",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE259893F4CCE1853"
+      }
+    ]
+  },
+  "BloodCheckItem": {
+    "name": "血样检查项目",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "name",
+        "name": "项目名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "type",
+        "name": "类型",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBB844F81715B621C"
+      },
+      {
+        "seq": "5",
+        "code": "helpCode",
+        "name": "单位码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "otherHelpCode",
+        "name": "机器码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "parentBloodCheckItem",
+        "name": "检查项目",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBB844F81A654E669"
+      },
+      {
+        "seq": "9",
+        "code": "useStatus",
+        "name": "使用状态",
+        "data_type": "number 19 o",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBB844F818835E71B"
+      },
+      {
+        "seq": "10",
+        "code": "BloodCheckItem_id",
+        "name": "BloodCheckItem_id",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBB844F8114629A97"
+      },
+      {
+        "seq": "11",
+        "code": "BloodCheckItemindex",
+        "name": "BloodCheckItemindex",
+        "data_type": "int 10",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "BloodCheckItemResult": {
+    "name": "血样检查项目结果",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "bloodCheckItem",
+        "name": "检查项目",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK4E839EFE61E34F3F"
+      },
+      {
+        "seq": "3",
+        "code": "result",
+        "name": "检查结果",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK4E839EFE39729AFF"
+      },
+      {
+        "seq": "4",
+        "code": "parentbioodcneckitemkes",
+        "name": "检查项目",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK4E839EFE7CFF3003"
+      },
+      {
+        "seq": "5",
+        "code": "useStatus",
+        "name": "使用状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK4E839EFE8835E71B"
+      },
+      {
+        "seq": "6",
+        "code": "bloodCheckItemResultid",
+        "name": "bloodCheckItemResult_id",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK4E839EFE50E2DBD7"
+      },
+      {
+        "seq": "7",
+        "code": "biooucneckltemkesuit_im",
+        "name": "biooucneckltemkesult_in",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "BloodConfirm": {
+    "name": "血液签收",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "department",
+        "name": "申请科室",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK31AB3F8663F193CF"
+      },
+      {
+        "seq": "3",
+        "code": "blood",
+        "name": "血袋信息",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK31AB3F86248B3ED7"
+      },
+      {
+        "seq": "4",
+        "code": "confirmType",
+        "name": "确认类型",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK31AB3F8685BAE8DC"
+      },
+      {
+        "seq": "5",
+        "code": "operator",
+        "name": "操作员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK31AB3F8648F4C2DC"
+      },
+      {
+        "seq": "6",
+        "code": "operatorDatetime",
+        "name": "操作时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "reciveFlag",
+        "name": "接收标志",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "BloodCross": {
+    "name": "交叉配血",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "applyBloodRecord",
+        "name": "血液申请单",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK30CE6A8668EE4F38"
+      },
+      {
+        "seq": "3",
+        "code": "bloodSample",
+        "name": "血标本",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK30CE6A86DCF4590B"
+      },
+      {
+        "seq": "4",
+        "code": "bloodStore",
+        "name": "血液库存",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK30CE6A864100712B"
+      },
+      {
+        "seq": "5",
+        "code": "crossMethod",
+        "name": "配血方法",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK30CE6A86B63498FF"
+      },
+      {
+        "seq": "6",
+        "code": "status",
+        "name": "配血状态",
+        "data_type": "number 19 0",
+        "length": "11",
+        "nullable": "",
+        "fk": "FK30CE6A863BF2A2D4"
+      },
+      {
+        "seq": "7",
+        "code": "result",
+        "name": "配血结果",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK30CE6A8639729AFF"
+      },
+      {
+        "seq": "8",
+        "code": "crossDatetime",
+        "name": "配血时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "crossEmployee",
+        "name": "配血员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK30CE6A864B6E8187"
+      },
+      {
+        "seq": "10",
+        "code": "approveDatetime",
+        "name": "审核时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "approveEmployee",
+        "name": "审核员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK30CE6A8665F8F94"
+      },
+      {
+        "seq": "12",
+        "code": "expireDatetime",
+        "name": "失效时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "13",
+        "code": "operatorDatetime",
+        "name": "操作时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "14",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "15",
+        "code": "operator",
+        "name": "操作员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK30CE6A8648F4C2DC"
+      }
+    ]
+  },
+  "BloodFee": {
+    "name": "收费字典",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "type",
+        "name": "类型",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKDCE3374C715B621C"
+      },
+      {
+        "seq": "3",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "otherCode",
+        "name": "医院收费码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "name",
+        "name": "费用名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "helpCode",
+        "name": "拼音码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "otherHelpCode",
+        "name": "五笔码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "costPrice",
+        "name": "成本价",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "price",
+        "name": "单价",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "unit",
+        "name": "单位",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKDCE3374C52B2BC73"
+      },
+      {
+        "seq": "12",
+        "code": "useStatus",
+        "name": "状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKDCE3374C8835E71B"
+      }
+    ]
+  },
+  "BloodFeeDefine": {
+    "name": "收费定义",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "bloodCheckItem",
+        "name": "检查项目",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKB80542761E34F3F"
+      },
+      {
+        "seq": "3",
+        "code": "useStatus",
+        "name": "使用状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKB8054278835E71B"
+      }
+    ]
+  },
+  "BloodFees": {
+    "name": "收费明细",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "bloodFeeDefine_id",
+        "name": "bloodFeeDefine_id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": "FKBF83B2A730C608D7"
+      },
+      {
+        "seq": "2",
+        "code": "bloodFee_id",
+        "name": "bloodFee_id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": "FKBF83B2A78FB1E457"
+      },
+      {
+        "seq": "3",
+        "code": "bloodFeeDefineindex",
+        "name": "bloodFeeDefineindex",
+        "data_type": "int 10 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "BloodProduce": {
+    "name": "血液制品",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "bloodProduceNo",
+        "name": "血制品号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "bloodType",
+        "name": "血液分类",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE68825A65CF08DEB"
+      },
+      {
+        "seq": "4",
+        "code": "bloodGroup",
+        "name": "血型",
+        "data_type": "number 19 o",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE68825A62D1CAFA7"
+      },
+      {
+        "seq": "5",
+        "code": "rh",
+        "name": "Rh血型",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE68825A67124E118"
+      },
+      {
+        "seq": "6",
+        "code": "capacity",
+        "name": "容量",
+        "data_type": "number 9 2",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "inPrice",
+        "name": "进价",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "costPrice",
+        "name": "成本价",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "price",
+        "name": "价格",
+        "data_type": "number 19 2",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "useStatus",
+        "name": "使用状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE68825A68835E71B"
+      },
+      {
+        "seq": "11",
+        "code": "otherCode",
+        "name": "医院收费码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "12",
+        "code": "guarantee",
+        "name": "担保费",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE68825A6C3E0CFF1"
+      }
+    ]
+  },
+  "BloodSample": {
+    "name": "血样",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "bloodSample_id",
+        "name": "bloodSample_id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": "FK35BEC24C958EFF3"
+      },
+      {
+        "seq": "2",
+        "code": "patientHospitalStatus",
+        "name": "患者就诊记录",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK35BEC24F9973FD9"
+      },
+      {
+        "seq": "3",
+        "code": "sampleNo",
+        "name": "标本号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "capacity",
+        "name": "容量",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "collector",
+        "name": "采集员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK35BEC24E3E30F26"
+      },
+      {
+        "seq": "6",
+        "code": "sendEmployee",
+        "name": "送标本人",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK35BEC24D013F0CF"
+      },
+      {
+        "seq": "7",
+        "code": "acceptEmployee",
+        "name": "标本接受人",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK35BEC245388564F"
+      },
+      {
+        "seq": "8",
+        "code": "acceptDatetime",
+        "name": "接手时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "sampleType",
+        "name": "血样类型",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK35BEC24324340B7"
+      },
+      {
+        "seq": "10",
+        "code": "status",
+        "name": "标本状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK35BEC243BF2A2D4"
+      },
+      {
+        "seq": "11",
+        "code": "operator",
+        "name": "操作员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK35BEC2448F4C2DC"
+      },
+      {
+        "seq": "12",
+        "code": "operatorDatetime",
+        "name": "操作时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "BloodSource": {
+    "name": "血源",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "department",
+        "name": "血源",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "licence",
+        "name": "licence",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "useStatus",
+        "name": "使用状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK424DE958835E71B"
+      }
+    ]
+  },
+  "BloodSpecialDeal": {
+    "name": "血液特殊处理",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "specialDeal",
+        "name": "特殊处理",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9AED328B3D2C0B87"
+      },
+      {
+        "seq": "3",
+        "code": "ApplyBloodRecordid",
+        "name": "ApplyBloodRecordid",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9AED328B3590EA98"
+      },
+      {
+        "seq": "4",
+        "code": "ApplyBloodRecordindex",
+        "name": "ApplyBloodRecordindex",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "note",
+        "name": "note",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "BloodStockTransaction": {
+    "name": "血液操作记录",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "bloodStore",
+        "name": "库存",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE24100712B"
+      },
+      {
+        "seq": "3",
+        "code": "action",
+        "name": "单据状态",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE21C545118"
+      },
+      {
+        "seq": "4",
+        "code": "stockTransactionNo",
+        "name": "单据号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "bloodCross",
+        "name": "交叉配血",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE23F3BAFE9"
+      },
+      {
+        "seq": "6",
+        "code": "bloodTest",
+        "name": "检验记录",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE25CEFF89B"
+      },
+      {
+        "seq": "7",
+        "code": "outEmployee",
+        "name": "发血员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE21E7EAA95"
+      },
+      {
+        "seq": "8",
+        "code": "getEmployee",
+        "name": "取血员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE232C2029D"
+      },
+      {
+        "seq": "9",
+        "code": "outDatetime",
+        "name": "发血时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "approveEmployee",
+        "name": "审核员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE265F8F94"
+      },
+      {
+        "seq": "11",
+        "code": "approveDatetime",
+        "name": "审核时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "12",
+        "code": "operator",
+        "name": "操作员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE248F4C2DC"
+      },
+      {
+        "seq": "13",
+        "code": "operatorDatetime",
+        "name": "操作时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "14",
+        "code": "applyBloodRecord",
+        "name": "申请用血记录",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE268EE4F38"
+      },
+      {
+        "seq": "15",
+        "code": "reason",
+        "name": "原因",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "16",
+        "code": "toHospital",
+        "name": "外借医院",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE212868288"
+      },
+      {
+        "seq": "17",
+        "code": "patientHospitalStatus",
+        "name": "患者就诊记录",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE2F9973FD9"
+      },
+      {
+        "seq": "18",
+        "code": "matStockTransaction",
+        "name": "物资库存",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE27AA6D7B4"
+      },
+      {
+        "seq": "19",
+        "code": "execDepartment",
+        "name": "执行科室",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK2097FE2EB648B20"
+      }
+    ]
+  },
+  "BloodStore": {
+    "name": "血液库存",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "bloodStore_id",
+        "name": "bloodStore_id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": "FK31B0CB2778246610"
+      },
+      {
+        "seq": "2",
+        "code": "bloodProduce",
+        "name": "血液制品",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK31B0CB27BE63E2E9"
+      },
+      {
+        "seq": "3",
+        "code": "bloodNo",
+        "name": "血袋编号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "customNo",
+        "name": "成分编号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "batchNo",
+        "name": "批量编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "donorNo",
+        "name": "捐献编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "donorName",
+        "name": "捐献人",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "collectorName",
+        "name": "采血员",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "separateDatetime",
+        "name": "分离时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "status",
+        "name": "状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK31B0CB273BF2A2D4"
+      },
+      {
+        "seq": "11",
+        "code": "isSelfDonor",
+        "name": "是否自采血",
+        "data_type": "tinyint 3 0",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "12",
+        "code": "bloodSource",
+        "name": "血源",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK31B0CB27DE863DED"
+      },
+      {
+        "seq": "13",
+        "code": "storePlace",
+        "name": "存放位置",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "14",
+        "code": "parentBloodStoreDetail",
+        "name": "相应全血",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK31B0CB27BFC2C4E6"
+      },
+      {
+        "seq": "15",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "16",
+        "code": "patientHospitalStatus",
+        "name": "患者就诊记录",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK31B0CB27F9973FD9"
+      },
+      {
+        "seq": "17",
+        "code": "inPrice",
+        "name": "进价",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "18",
+        "code": "costPrice",
+        "name": "成本价",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "19",
+        "code": "price",
+        "name": "单价",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "20",
+        "code": "department",
+        "name": "科室",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK31B0CB2763F193CF"
+      }
+    ]
+  },
+  "BloodStoreSet": {
+    "name": "库存设置",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "bloodType",
+        "name": "血液分类",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8CAA53BB5CF08DEB"
+      },
+      {
+        "seq": "3",
+        "code": "bloodGroup",
+        "name": "ABO血型",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8CAA53BB2D1CAFA7"
+      },
+      {
+        "seq": "4",
+        "code": "rh",
+        "name": "Rh(D)",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8CAA53BB7124E118"
+      },
+      {
+        "seq": "5",
+        "code": "lowerStocks",
+        "name": "库存下限",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "upperStocks",
+        "name": "库存上限",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "optimalStocks",
+        "name": "最佳库存",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "department",
+        "name": "科室",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8CAA53BB63F193CF"
+      }
+    ]
+  },
+  "BloodTest": {
+    "name": "验血",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "blood",
+        "name": "血型",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBF8A118C248B3ED7"
+      },
+      {
+        "seq": "3",
+        "code": "testMethod",
+        "name": "检验方法",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBF8A118C74903FD1"
+      },
+      {
+        "seq": "4",
+        "code": "testDatetime",
+        "name": "检验时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "testEmployee",
+        "name": "检验员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBF8A118CE17BBBD9"
+      },
+      {
+        "seq": "9",
+        "code": "approveDatetime",
+        "name": "审核时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "approveEmployee",
+        "name": "审核员",
+        "data_type": "number 19 0",
+        "length": "",
+        "nullable": "",
+        "fk": "FKBF8A118C65F8F94"
+      },
+      {
+        "seq": "8",
+        "code": "operator",
+        "name": "操作员",
+        "data_type": "number 19 o",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBF8A118C48F4C2DC"
+      },
+      {
+        "seq": "9",
+        "code": "operatorDatetime",
+        "name": "操作时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "applyBloodRecord",
+        "name": "用血申请",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBF8A118C68EE4F38"
+      },
+      {
+        "seq": "12",
+        "code": "isUpload",
+        "name": "isUpload",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "13",
+        "code": "upLoadDate",
+        "name": "upLoadDate",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "BloodType": {
+    "name": "血液分类",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "storeTemperature",
+        "name": "保存温度",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "isCross",
+        "name": "是否配血",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "validDays",
+        "name": "有效天数",
+        "data_type": "int 10 0",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "characteristic",
+        "name": "特征",
+        "data_type": "varchar2 1000",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "indication",
+        "name": "适应征",
+        "data_type": "varchar2 1000",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "others",
+        "name": "其它",
+        "data_type": "varchar2 1000",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "canApply",
+        "name": "可申请标志",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "conversion",
+        "name": "转换比",
+        "data_type": "number 19 4",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "parentBloodType",
+        "name": "上级种类",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBF8A5C342CF3A481"
+      }
+    ]
+  },
+  "BloodTypeCustomItem": {
+    "name": "血型自定义项",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "bloodCheckItem_id",
+        "name": "bloodCheckItem_id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": "FKE241E17814629A97"
+      },
+      {
+        "seq": "3",
+        "code": "bloodTypeindex",
+        "name": "bloodTypeindex",
+        "data_type": "int 10",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "ChargeBlood": {
+    "name": "血库收费",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "applyBloodRecord",
+        "name": "用血申请",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9EB4EB8668EE4F38"
+      },
+      {
+        "seq": "3",
+        "code": "bloodFee",
+        "name": "费用",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9EB4EB86A8285CB5"
+      },
+      {
+        "seq": "4",
+        "code": "department",
+        "name": "科室",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9EB4EB8663F193CF"
+      },
+      {
+        "seq": "5",
+        "code": "quantity",
+        "name": "数量",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "unit",
+        "name": "单位",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9EB4EB8652B2BC73"
+      },
+      {
+        "seq": "7",
+        "code": "costPrice",
+        "name": "成本价",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "price",
+        "name": "零售价",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "costTotal",
+        "name": "成本总价",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "total",
+        "name": "零售总价",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "executeEquipment",
+        "name": "仪器",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9EB4EB86B6BC88BC"
+      },
+      {
+        "seq": "12",
+        "code": "chargeCreateDatetime",
+        "name": "费用生成时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "13",
+        "code": "useStatus",
+        "name": "使用状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9EB4EB868835E71B"
+      },
+      {
+        "seq": "14",
+        "code": "operator",
+        "name": "操作员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9EB4EB8648F4C2DC"
+      },
+      {
+        "seq": "15",
+        "code": "operatorDatetime",
+        "name": "操作时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "16",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "17",
+        "code": "otherCode",
+        "name": "医院收费码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "18",
+        "code": "hisxh",
+        "name": "hisxh",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "19",
+        "code": "wnApply",
+        "name": "wnApply",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "20",
+        "code": "wnDetail",
+        "name": "wnDetail",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "21",
+        "code": "execDepartment",
+        "name": "执行科室",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9EB4EB86EB648B20"
+      }
+    ]
+  },
+  "CheckBlood": {
+    "name": "盘点记录",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "checkNo",
+        "name": "盘点号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "checkResult",
+        "name": "盘点结果",
+        "data_type": "varchar2 4000",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "operator",
+        "name": "操作员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK5650B1F248F4C2DC"
+      },
+      {
+        "seq": "5",
+        "code": "operatorDatetime",
+        "name": "操作时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "CommFile": {
+    "name": "文件",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "fileName",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "fileType",
+        "name": "类型",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "fileData",
+        "name": "数据",
+        "data_type": "image",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "filePath",
+        "name": "存储路径",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "extend",
+        "name": "扩展名",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "CommImage": {
+    "name": "图像",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "width",
+        "name": "宽度",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "length",
+        "name": "长度",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "Contact": {
+    "name": "联系方式",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "address",
+        "name": "地址",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9BEFBC004712329D"
+      },
+      {
+        "seq": "3",
+        "code": "telephone",
+        "name": "电话",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "mobile",
+        "name": "手机",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "email",
+        "name": "邮箱",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "fax",
+        "name": "传真",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "CustomerAttribute": {
+    "name": "用户字典",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "status",
+        "name": "状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9ACB843E29F8F3D9"
+      },
+      {
+        "seq": "3",
+        "code": "helpCode",
+        "name": "拼音码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "otherHelpCode",
+        "name": "五笔码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "CustomerCategory": {
+    "name": "用户字典目录",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "type",
+        "name": "类型",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "Department": {
+    "name": "部门",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "helpCode",
+        "name": "拼音码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "otherHelpCode",
+        "name": "五笔码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "name",
+        "name": "科室名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "leafFlag",
+        "name": "叶节点标志",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "useStatus",
+        "name": "使用状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKA9601F728835E71B"
+      },
+      {
+        "seq": "9",
+        "code": "departType",
+        "name": "部门类型",
+        "data_type": "number 19 0",
+        "length": "",
+        "nullable": "",
+        "fk": "FKA9601F72A3B69010"
+      },
+      {
+        "seq": "10",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "parentDepart",
+        "name": "父节点",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKA9601F728CF3F99B"
+      },
+      {
+        "seq": "12",
+        "code": "address",
+        "name": "地址",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKA9601F72B85098F0"
+      },
+      {
+        "seq": "13",
+        "code": "rateBedCounts",
+        "name": "实际床",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "14",
+        "code": "lawBedCounts",
+        "name": "编制床",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "Diagnose": {
+    "name": "诊断",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "helpCode",
+        "name": "拼音码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "otherHelpCode",
+        "name": "五笔码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "medicineFlag",
+        "name": "诊断分类",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "diagnoseStandardType",
+        "name": "诊断编码标准",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKF5A371DE431D3B17"
+      }
+    ]
+  },
+  "Employee": {
+    "name": "雇员",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "position",
+        "name": "岗位",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK4AFD4ACE9DB76COB"
+      },
+      {
+        "seq": "3",
+        "code": "department",
+        "name": "所属部门",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK4AFD4ACE63F193CF"
+      },
+      {
+        "seq": "4",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "employeeNo",
+        "name": "职工号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "workNo",
+        "name": "胸牌号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "helpCode",
+        "name": "拼音码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "otherHelpCode",
+        "name": "五笔码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "FunctionRoleDefinition": {
+    "name": "功能角色定义",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "sqlfunction",
+        "name": "功能",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK28964881A70C882B"
+      },
+      {
+        "seq": "3",
+        "code": "role",
+        "name": "角色",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK289648818A8B5C80"
+      }
+    ]
+  },
+  "LoginAdditionalAddress": {
+    "name": "操作员附加地址",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "operator",
+        "name": "操作员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKA12EAD8448F4C2DC"
+      },
+      {
+        "seq": "3",
+        "code": "department",
+        "name": "科室",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKA12EAD8463F193CF"
+      },
+      {
+        "seq": "4",
+        "code": "Operator_id",
+        "name": "Operator_id",
+        "data_type": "number 19 o",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKA12EAD846EDB70CE"
+      },
+      {
+        "seq": "5",
+        "code": "Operator_index",
+        "name": "Operator_index",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "NoCreator": {
+    "name": "流水号码",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "noType",
+        "name": "流水号类型",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "prefix",
+        "name": "前缀",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "dateNeed",
+        "name": "时间需求",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "dateFormat",
+        "name": "最后时间",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "dateString",
+        "name": "dateString",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "noLength",
+        "name": "流水号长度",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "postfix",
+        "name": "后缀",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "no",
+        "name": "流水号",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "version",
+        "name": "version",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "Operation": {
+    "name": "操作",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "standardPeriod",
+        "name": "手术时间",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "useStatus",
+        "name": "启用标志",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKDA8CF5478835E71B"
+      },
+      {
+        "seq": "9",
+        "code": "helpCode",
+        "name": "拼音码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "otherHelpCode",
+        "name": "五笔码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "icd10",
+        "name": "icd10码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "periodUnit",
+        "name": "时间单位",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKDA8CF547697369B4"
+      },
+      {
+        "seq": "12",
+        "code": "fee",
+        "name": "费用",
+        "data_type": "number 19 o",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKDA8CF5479F91B441"
+      },
+      {
+        "seq": "13",
+        "code": "grade",
+        "name": "手术等级",
+        "data_type": "number 19 lo",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKDA8CF5472F8CE0AA"
+      }
+    ]
+  },
+  "Operator": {
+    "name": "操作员",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "employee",
+        "name": "职工",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE6048CC4BAC22947"
+      },
+      {
+        "seq": "3",
+        "code": "password",
+        "name": "密码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "1oginNo",
+        "name": "操作员号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "type",
+        "name": "所属类别",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE6048CC429E2B00D"
+      },
+      {
+        "seq": "7",
+        "code": "useStatus",
+        "name": "使用标志",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE6048CC48835E71B"
+      },
+      {
+        "seq": "8",
+        "code": "operatorPreference",
+        "name": "用户票据",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE6048CC4B4BF35B2"
+      },
+      {
+        "seq": "9",
+        "code": "operationLevel",
+        "name": "用户级别",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKE6048CC41C6BE15F"
+      }
+    ]
+  },
+  "OperatorRole": {
+    "name": "用户角色定义",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "operator",
+        "name": "操作员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK3CF7F5A48F4C2DC"
+      },
+      {
+        "seq": "3",
+        "code": "role",
+        "name": "角色",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK3CF7F5A8A8B5C80"
+      }
+    ]
+  },
+  "Patient": {
+    "name": "病人",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "patientid",
+        "name": "patient_id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": "FK340C82E51F2FE295"
+      },
+      {
+        "seq": "2",
+        "code": "birthorder",
+        "name": "出生顺序",
+        "data_type": "int 10",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "patientFee",
+        "name": "门诊费别",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK340C82E591CA1CD"
+      },
+      {
+        "seq": "4",
+        "code": "disabilityInformation",
+        "name": "残疾信息",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK340C82E513AD9FA3"
+      },
+      {
+        "seq": "5",
+        "code": "outpatientNo",
+        "name": "门诊号",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "deathFlag",
+        "name": "死亡标志",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "multipleBirthFlag",
+        "name": "多胞胎标志",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "pid",
+        "name": "PID",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "inpatientNo",
+        "name": "住院号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "medicareNo",
+        "name": "医保号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "medicalPaperNo",
+        "name": "社保登记号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "12",
+        "code": "motherIdentifier",
+        "name": "母亲标识",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "13",
+        "code": "deathDate",
+        "name": "死亡日期",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "14",
+        "code": "cardNo",
+        "name": "诊疗卡号",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK340C82E5292AC94A"
+      },
+      {
+        "seq": "15",
+        "code": "registerDatetime",
+        "name": "建档时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "16",
+        "code": "registerOperator",
+        "name": "建档操作员",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK340C82E537559E7F"
+      },
+      {
+        "seq": "17",
+        "code": "useStatus",
+        "name": "使用标志",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK340C82E58835E71B"
+      },
+      {
+        "seq": "18",
+        "code": "species",
+        "name": "种类",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK340C82E5F96E141E"
+      },
+      {
+        "seq": "19",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "20",
+        "code": "patientindex",
+        "name": "patient_index",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "PatientFee": {
+    "name": "费别",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "leafFlag",
+        "name": "叶节点标志",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "helpCode",
+        "name": "拼音码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "otherHelpCode",
+        "name": "五笔码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "useStatus",
+        "name": "使用标志",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKFBF56A618835E71B"
+      },
+      {
+        "seq": "9",
+        "code": "parentFee",
+        "name": "父节点",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKFBF56A61FF5F6608"
+      },
+      {
+        "seq": "10",
+        "code": "useScope",
+        "name": "使用范围",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKFBF56A616157A80F"
+      },
+      {
+        "seq": "11",
+        "code": "computeInterface",
+        "name": "接口",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "12",
+        "code": "frontComputeInterface",
+        "name": "前端接口",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "13",
+        "code": "prepayPromptMoney",
+        "name": "欠费提示金额",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "14",
+        "code": "prepayForbidMoney",
+        "name": "欠费禁输医瞩金额",
+        "data_type": "number 19 2",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "PatientHospitalStatus": {
+    "name": "就诊记录",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "patient",
+        "name": "患者",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK291A81113886A801"
+      },
+      {
+        "seq": "3",
+        "code": "patientType",
+        "name": "病人类型",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK291A8111908842A1"
+      },
+      {
+        "seq": "4",
+        "code": "registerNo",
+        "name": "挂号流水号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "times",
+        "name": "次数",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "useFlag",
+        "name": "使用标志",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "registerOutpatient",
+        "name": "门诊挂号",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK291A81116553099C"
+      },
+      {
+        "seq": "8",
+        "code": "inpatientRegister",
+        "name": "住院登记",
+        "data_type": "number 19 lo",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK291A811124E8D7C2"
+      }
+    ]
+  },
+  "pbcatedt": {
+    "name": "pbcatedt公司",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "pbe_name",
+        "name": "pbe_name",
+        "data_type": "varchar2 30",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "pbe_edit",
+        "name": "pbe_edit",
+        "data_type": "varchar2 254",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "pbetype",
+        "name": "pbetype",
+        "data_type": "smallint 5 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "pbe_cntr",
+        "name": "pbe_cntr",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "pbe_seqn",
+        "name": "pbe_seqn",
+        "data_type": "smallint 5 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "pbeflag",
+        "name": "pbeflag",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "pbe_work",
+        "name": "pbework",
+        "data_type": "char 32",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "pbcatfmt": {
+    "name": "pbcatfmt",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "pbf_name",
+        "name": "pbf_name",
+        "data_type": "varchar2 30",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "pbf_frmt",
+        "name": "pbffrmt",
+        "data_type": "varchar2 254",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "pbf_type",
+        "name": "pbf_type",
+        "data_type": "smallint 5 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "pbfcntr",
+        "name": "pbfcntr",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "Person": {
+    "name": "人",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "passportId",
+        "name": "身份证号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "bloodGroup",
+        "name": "血型",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E4887752D1CAFA7"
+      },
+      {
+        "seq": "4",
+        "code": "bloodRh",
+        "name": "Rh",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E4887756FE31092"
+      },
+      {
+        "seq": "5",
+        "code": "nation",
+        "name": "民族",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E488775EAEE701A"
+      },
+      {
+        "seq": "6",
+        "code": "company",
+        "name": "所属单位",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "race",
+        "name": "种族",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E48877529E16BA4"
+      },
+      {
+        "seq": "8",
+        "code": "titleOfTech",
+        "name": "技术职务",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E4887757780AE18"
+      },
+      {
+        "seq": "9",
+        "code": "maritalStatus",
+        "name": "婚姻状况",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E488775C8FFAAB9"
+      },
+      {
+        "seq": "10",
+        "code": "nationality",
+        "name": "国籍",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E4887752F34DE8F"
+      },
+      {
+        "seq": "11",
+        "code": "relation",
+        "name": "关系",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E4887758A01ACF"
+      },
+      {
+        "seq": "12",
+        "code": "religion",
+        "name": "宗教",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E48877590AEE04"
+      },
+      {
+        "seq": "13",
+        "code": "contactor",
+        "name": "联系人",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "14",
+        "code": "companyContact",
+        "name": "单位地址",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E488775CE416FD8"
+      },
+      {
+        "seq": "15",
+        "code": "birthPlace",
+        "name": "出生地",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "16",
+        "code": "sex",
+        "name": "性别",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E48877571268F48"
+      },
+      {
+        "seq": "17",
+        "code": "contactContact",
+        "name": "联系人信息",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E488775C32F3AD5"
+      },
+      {
+        "seq": "18",
+        "code": "driverLicenseNumber",
+        "name": "驾照号码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "19",
+        "code": "alias",
+        "name": "别名",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "20",
+        "code": "contact",
+        "name": "联系方式",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E488775415142F5"
+      },
+      {
+        "seq": "21",
+        "code": "dateOfBirth",
+        "name": "出生日期",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "22",
+        "code": "area",
+        "name": "地区",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E48877529D9F160"
+      },
+      {
+        "seq": "23",
+        "code": "veteransStatus",
+        "name": "军人状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E488775C1F03B59"
+      },
+      {
+        "seq": "24",
+        "code": "profession",
+        "name": "职业",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E488775E18901CF"
+      },
+      {
+        "seq": "25",
+        "code": "headship",
+        "name": "行政职务",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E488775E738D8EF"
+      },
+      {
+        "seq": "26",
+        "code": "name",
+        "name": "姓名",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "27",
+        "code": "degree",
+        "name": "学位",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E488775DA108F9F"
+      },
+      {
+        "seq": "28",
+        "code": "clan",
+        "name": "政治面貌",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E48877529DAC329"
+      },
+      {
+        "seq": "29",
+        "code": "Paper_id",
+        "name": "Paper_id",
+        "data_type": "number 19",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK8E48877532B15924"
+      },
+      {
+        "seq": "30",
+        "code": "Paper_index",
+        "name": "Paper_index",
+        "data_type": "int 10",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "31",
+        "code": "personPic",
+        "name": "照片",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKperson_image"
+      }
+    ]
+  },
+  "Place": {
+    "name": "地点",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "address",
+        "name": "地址",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "leafFlag",
+        "name": "叶节点标志",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "parentPlace",
+        "name": "父节点",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK499E8E73A27A799"
+      },
+      {
+        "seq": "8",
+        "code": "useStatus",
+        "name": "使用状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK499E8E78835E71B"
+      },
+      {
+        "seq": "9",
+        "code": "helpCode",
+        "name": "拼音码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "otherHelpCode",
+        "name": "五笔码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "Role": {
+    "name": "角色",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "leafFlag",
+        "name": "叶子节点标志",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "parentRole",
+        "name": "父节点标志",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK26F4967BCE002A"
+      },
+      {
+        "seq": "5",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "owner",
+        "name": "所有权",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK26F4967778C595"
+      }
+    ]
+  },
+  "Squad": {
+    "name": "班次",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "beginTime",
+        "name": "开始时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "endTime",
+        "name": "结束时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "helpCode",
+        "name": "拼音码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "otherHelpCode",
+        "name": "五笔码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "SysLog": {
+    "name": "系统日志",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "workStation",
+        "name": "工作站",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK9480C957938E77D2"
+      },
+      {
+        "seq": "3",
+        "code": "sysName",
+        "name": "系统名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "operateDatetime",
+        "name": "操作时间",
+        "data_type": "datetime 23 3",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "sqlfunction",
+        "name": "sqlfunction",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "operatorId",
+        "name": "操作员号",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "operatorName",
+        "name": "操作员名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "departmentId",
+        "name": "科室id",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "departmentName",
+        "name": "科室名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "SysModule": {
+    "name": "系统模块",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "leafFlag",
+        "name": "叶节点标志",
+        "data_type": "tinyint 3 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "parentSysModule",
+        "name": "父节点模块",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FK78BB6379189E7294"
+      },
+      {
+        "seq": "6",
+        "code": "note",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "shortcutKey",
+        "name": "快捷键",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "SysParameter": {
+    "name": "系统参数",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "defaultValue",
+        "name": "默认值",
+        "data_type": "varchar2 1000",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "show",
+        "name": "参数说明",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "Inote",
+        "name": "备注",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "value",
+        "name": "值",
+        "data_type": "varchar2 4000",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "sysType",
+        "name": "系统类别",
+        "data_type": "int 10 0",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "SystemAttribute": {
+    "name": "系统字典",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "status",
+        "name": "状态",
+        "data_type": "number 19 0",
+        "length": "1",
+        "nullable": "",
+        "fk": "FKBF0C150DB8AA43EA"
+      },
+      {
+        "seq": "3",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "helpCode",
+        "name": "helpCode",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "otherHelpCode",
+        "name": "otherHelpCode",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "gbCode",
+        "name": "gbCode",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "SystemCategory": {
+    "name": "系统字典目录",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "name",
+        "name": "名称",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "Szyb_data": {
+    "name": "自定义数据",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "tableName",
+        "name": "tableName",
+        "data_type": "varchar2 255",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "col_1",
+        "name": "col_1",
+        "data_type": "varchar2 255",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "co12",
+        "name": "co12",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "co13",
+        "name": "co1_3",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "co1_4",
+        "name": "co14",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "co15",
+        "name": "co15",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "co16",
+        "name": "co16",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "col7",
+        "name": "col_7",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "co18",
+        "name": "co18",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "co1_9",
+        "name": "co1_9",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "12",
+        "code": "co1_10",
+        "name": "co1_10",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "13",
+        "code": "col_11",
+        "name": "col_11",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "14",
+        "code": "co1_12",
+        "name": "co1_12",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "15",
+        "code": "co113",
+        "name": "co113",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "16",
+        "code": "col_14",
+        "name": "co1_14",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "17",
+        "code": "col_15",
+        "name": "co1_15",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "18",
+        "code": "col_16",
+        "name": "col_16",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "19",
+        "code": "co1_17",
+        "name": "co1_17",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "20",
+        "code": "co1_18",
+        "name": "co1_18",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "21",
+        "code": "col_19",
+        "name": "col_19",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "22",
+        "code": "co1_20",
+        "name": "co1_20",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "23",
+        "code": "co121",
+        "name": "col_21",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "24",
+        "code": "co1_22",
+        "name": "co1_22",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "25",
+        "code": "col_23",
+        "name": "co123",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "26",
+        "code": "co1_24",
+        "name": "co124",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "27",
+        "code": "co125",
+        "name": "co125",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "28",
+        "code": "co126",
+        "name": "co126",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "29",
+        "code": "co1_27",
+        "name": "co1_27",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "30",
+        "code": "co128",
+        "name": "co128",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "31",
+        "code": "co129",
+        "name": "co129",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "32",
+        "code": "co1_30",
+        "name": "co130",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "33",
+        "code": "col_31",
+        "name": "col131",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "34",
+        "code": "co1_32",
+        "name": "co1_32",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "35",
+        "code": "co1_33",
+        "name": "co133",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "36",
+        "code": "co1_34",
+        "name": "co1_34",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "37",
+        "code": "co1_35",
+        "name": "co1_35",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "38",
+        "code": "co1_36",
+        "name": "co1_36",
+        "data_type": "varchar2 4000",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "39",
+        "code": "co1_37",
+        "name": "co137",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "40",
+        "code": "co1_38",
+        "name": "co1_38",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "41",
+        "code": "co139",
+        "name": "co1_39",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "42",
+        "code": "co1_40",
+        "name": "co1_40",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "43",
+        "code": "co1_41",
+        "name": "co1_41",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "44",
+        "code": "co142",
+        "name": "co142",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "45",
+        "code": "co1_43",
+        "name": "co1_43",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "46",
+        "code": "co1_44",
+        "name": "co1_44",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "47",
+        "code": "co145",
+        "name": "co145",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "48",
+        "code": "co1_46",
+        "name": "co1_46",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "49",
+        "code": "co1_47",
+        "name": "co1_47",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "50",
+        "code": "co1_48",
+        "name": "co1_48",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "51",
+        "code": "co1_49",
+        "name": "co1_49",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "52",
+        "code": "co1_50",
+        "name": "co150",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "53",
+        "code": "col_51",
+        "name": "co151",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "54",
+        "code": "co152",
+        "name": "co152",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "55",
+        "code": "co153",
+        "name": "co153",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "56",
+        "code": "co154",
+        "name": "co154",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "57",
+        "code": "co155",
+        "name": "co155",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "58",
+        "code": "co156",
+        "name": "co156",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "59",
+        "code": "co157",
+        "name": "co157",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "60",
+        "code": "co158",
+        "name": "co1_58",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "61",
+        "code": "co1_59",
+        "name": "co1_59",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "62",
+        "code": "co1_60",
+        "name": "co1_60",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "Szyb_querys": {
+    "name": "自定义查询",
+    "fields": [
+      {
+        "seq": "1",
+        "code": "id",
+        "name": "id",
+        "data_type": "number 19 0",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "2",
+        "code": "queryId",
+        "name": "queryId",
+        "data_type": "varchar2 255",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "queryName",
+        "name": "queryName",
+        "data_type": "varchar2 255",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "tableName",
+        "name": "tableName",
+        "data_type": "varchar2 255",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "keyId",
+        "name": "keyId",
+        "data_type": "varchar2 255",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "Szyb_tables": {
+    "name": "自定义表结构",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "tableName",
+        "name": "tableName",
+        "data_type": "varchar2 255",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "colId",
+        "name": "colId",
+        "data_type": "varchar2 255",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "colName",
+        "name": "colName",
+        "data_type": "varchar2 255",
+        "length": "0",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "colIsnull",
+        "name": "colIsnull",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "colCode",
+        "name": "colCode",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "colType",
+        "name": "colType",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "colLen",
+        "name": "colLen",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "colFlag",
+        "name": "colFlag",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "colNote",
+        "name": "colNote",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "tmp_Lis_Checkresult": {
+    "name": "检验数据",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "inpatientno",
+        "name": "inpatientno",
+        "data_type": "varchar2 60",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "Outpatient_no",
+        "name": "Outpatientno",
+        "data_type": "varchar2 20",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "CName",
+        "name": "CName",
+        "data_type": "varchar2 100",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "ItemNo",
+        "name": "ItemNo",
+        "data_type": "varchar2 10",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "ItemName",
+        "name": "ItemName",
+        "data_type": "varchar2 200",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "7",
+        "code": "ReportValue",
+        "name": "ReportValue",
+        "data_type": "varchar2 1050",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "8",
+        "code": "Unit",
+        "name": "Unit",
+        "data_type": "varchar2 10",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "9",
+        "code": "RefRange",
+        "name": "RefRange",
+        "data_type": "varchar2 400",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "10",
+        "code": "ReceiveDate",
+        "name": "ReceiveDate",
+        "data_type": "varchar2 51",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "11",
+        "code": "ItemTime",
+        "name": "ItemTime",
+        "data_type": "varchar2 51",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "12",
+        "code": "Checkop",
+        "name": "CheckOp",
+        "data_type": "varchar2 50",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "13",
+        "code": "tmh",
+        "name": "tmh",
+        "data_type": "varchar2 20",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "tmp_mz_to_zy": {
+    "name": "门诊住院关联表",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "zy_patient_id",
+        "name": "zy_patient_id",
+        "data_type": "varchar2 12",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "Unit": {
+    "name": "单位",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "name",
+        "name": "单位",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "code",
+        "name": "编码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "helpCode",
+        "name": "拼音码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "otherHelpCode",
+        "name": "五笔码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "gbCode",
+        "name": "数字码",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      }
+    ]
+  },
+  "WorkStation": {
+    "name": "工作站",
+    "fields": [
+      {
+        "seq": "2",
+        "code": "computer",
+        "name": "计算机名",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "3",
+        "code": "name",
+        "name": "工作站名",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "4",
+        "code": "ip",
+        "name": "IP地址",
+        "data_type": "varchar2 255",
+        "length": "",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "5",
+        "code": "mac",
+        "name": "Mac地址",
+        "data_type": "varchar2 255",
+        "length": "1",
+        "nullable": "",
+        "fk": ""
+      },
+      {
+        "seq": "6",
+        "code": "useStatus",
+        "name": "使用状态",
+        "data_type": "number 19 0",
+        "length": "",
+        "nullable": "",
+        "fk": "FKE94C94C38835E71B"
+      },
+      {
+        "seq": "7",
+        "code": "department",
+        "name": "使用科室",
+        "data_type": "number 19 0",
+        "length": "",
+        "nullable": "",
+        "fk": "FKE94C94C363F193CF"
+      }
+    ]
+  }
+}

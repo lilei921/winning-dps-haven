@@ -1,0 +1,10 @@
+{
+  "status": "verified",
+  "jobId": "531702779154432",
+  "taskId": "531722599002112",
+  "matched": 27,
+  "total": 37,
+  "scheduleModes": [
+    "BATCH"
+  ]
+}

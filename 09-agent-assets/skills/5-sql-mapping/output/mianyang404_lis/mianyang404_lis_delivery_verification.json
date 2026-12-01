@@ -1,0 +1,151 @@
+{
+  "jobId": "525153970688000",
+  "jobName": "检验",
+  "scheduleState": 1,
+  "parentScheduleModes": [
+    "BATCH"
+  ],
+  "taskCount": 6,
+  "mappingTotal": 361,
+  "tasks": [
+    {
+      "taskId": "525154013736960",
+      "taskName": "medtech_lis_report",
+      "sourceColumns": 104,
+      "targetColumns": 104,
+      "mappings": 104,
+      "scheduleModes": [
+        "BATCH"
+      ],
+      "checks": {
+        "stepTypes": true,
+        "hop": true,
+        "columns": true,
+        "mappingCount": true,
+        "mappingNames": true,
+        "mappingStep": true,
+        "sqlPreserved": true,
+        "sqlChinese": true,
+        "increment": true,
+        "schedule": true
+      },
+      "ok": true
+    },
+    {
+      "taskId": "525154022461440",
+      "taskName": "medtech_lis_report_result",
+      "sourceColumns": 47,
+      "targetColumns": 47,
+      "mappings": 47,
+      "scheduleModes": [
+        "BATCH"
+      ],
+      "checks": {
+        "stepTypes": true,
+        "hop": true,
+        "columns": true,
+        "mappingCount": true,
+        "mappingNames": true,
+        "mappingStep": true,
+        "sqlPreserved": true,
+        "sqlChinese": true,
+        "increment": true,
+        "schedule": true
+      },
+      "ok": true
+    },
+    {
+      "taskId": "525154000166912",
+      "taskName": "medtech_mis_report",
+      "sourceColumns": 103,
+      "targetColumns": 103,
+      "mappings": 103,
+      "scheduleModes": [
+        "BATCH"
+      ],
+      "checks": {
+        "stepTypes": true,
+        "hop": true,
+        "columns": true,
+        "mappingCount": true,
+        "mappingNames": true,
+        "mappingStep": true,
+        "sqlPreserved": true,
+        "sqlChinese": true,
+        "increment": true,
+        "schedule": true
+      },
+      "ok": true
+    },
+    {
+      "taskId": "525153977044992",
+      "taskName": "medtech_mis_report_result",
+      "sourceColumns": 28,
+      "targetColumns": 28,
+      "mappings": 28,
+      "scheduleModes": [
+        "BATCH"
+      ],
+      "checks": {
+        "stepTypes": true,
+        "hop": true,
+        "columns": true,
+        "mappingCount": true,
+        "mappingNames": true,
+        "mappingStep": true,
+        "sqlPreserved": true,
+        "sqlChinese": true,
+        "increment": true,
+        "schedule": true
+      },
+      "ok": true
+    },
+    {
+      "taskId": "525153970745344",
+      "taskName": "medtech_mis_report_aut_result",
+      "sourceColumns": 41,
+      "targetColumns": 41,
+      "mappings": 41,
+      "scheduleModes": [
+        "BATCH"
+      ],
+      "checks": {
+        "stepTypes": true,
+        "hop": true,
+        "columns": true,
+        "mappingCount": true,
+        "mappingNames": true,
+        "mappingStep": true,
+        "sqlPreserved": true,
+        "sqlChinese": true,
+        "increment": true,
+        "schedule": true
+      },
+      "ok": true
+    },
+    {
+      "taskId": "525153993023488",
+      "taskName": "medtech_mis_drug_sens_result",
+      "sourceColumns": 38,
+      "targetColumns": 38,
+      "mappings": 38,
+      "scheduleModes": [
+        "BATCH"
+      ],
+      "checks": {
+        "stepTypes": true,
+        "hop": true,
+        "columns": true,
+        "mappingCount": true,
+        "mappingNames": true,
+        "mappingStep": true,
+        "sqlPreserved": true,
+        "sqlChinese": true,
+        "increment": true,
+        "schedule": true
+      },
+      "ok": true
+    }
+  ],
+  "pass": true
+}

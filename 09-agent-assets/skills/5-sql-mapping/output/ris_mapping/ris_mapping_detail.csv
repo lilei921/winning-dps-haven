@@ -1,0 +1,359 @@
+﻿目标表编码,目标表名称,目标字段编码,目标字段名称,映射表达式,来源字段,匹配依据,置信度,备注
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_ID,医技报告标识,s.F_STU_ID,T_R_STUDY.F_STU_ID,检查ID,高,
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_NO,医技报告单号,s.F_STU_NO,T_R_STUDY.F_STU_NO,检查号,高,
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_TITLE,医技报告标题,s.F_STU_PLACE,T_R_STUDY.F_STU_PLACE,检查项目,高,
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_TITLE_INFO,医技报告标题补充信息,s.F_MACHINE_NAME_LIST,T_R_STUDY.F_MACHINE_NAME_LIST,设备名称列表,中,
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_DESC,医技报告说明,s.F_STU_SPARE1,T_R_STUDY.F_STU_SPARE1,保留列兜底,低,需确认实际含义
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_TYPE_ID,医技报告类别标识(源于#MEDTECH_REPORT_TYPE#),'RIS',,默认值/常量,中,检查报告类别
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_TYPE_NO,医技报告类别编码-冗,'RIS',,默认值/常量,中,检查报告类别
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_TYPE_NAME,医技报告类别名称-冗,'检查报告',,默认值/常量,中,检查报告类别
+MEDTECH_RIS_REPORT,检查医技报告,REPORT_AT,报告时间,log.F_LOG_TIME,T_R_LOG_INFO.F_LOG_TIME,日志时间兜底,低,源常用表未见明确报告时间
+MEDTECH_RIS_REPORT,检查医技报告,PERSON_ID,患者ID,p.F_PAT_ID,T_R_PATIENT.F_PAT_ID,患者ID,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REPORT,检查医技报告,ENCOUNTER_ID,就诊标识,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID,高,
+MEDTECH_RIS_REPORT,检查医技报告,ENCOUNTER_TYPE_CODE,就诊类型代码,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_REPORT,检查医技报告,ENCOUNTER_TYPE_NO,就诊类型编码-冗,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_REPORT,检查医技报告,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,type_word.F_WORD_NAME,T_R_DICT_WORD.F_WORD_NAME,类型字典名称,中,
+MEDTECH_RIS_REPORT,检查医技报告,ENC_REG_SEQ_NO,就诊登记流水号,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID作登记流水号兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,NEWBORN_NO,婴儿序号,NULL,,未匹配,低,源常用表未见证件类型/新生儿序号字段
+MEDTECH_RIS_REPORT,检查医技报告,MRN,门诊/住院病历号,p.F_PAT_NO,T_R_PATIENT.F_PAT_NO,病人编号,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REPORT,检查医技报告,FULL_NAME,姓名,p.F_PAT_NAME,T_R_PATIENT.F_PAT_NAME,患者姓名,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REPORT,检查医技报告,GENDER_CODE,性别代码,p.F_SEX_ID,T_R_PATIENT.F_SEX_ID,性别ID,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REPORT,检查医技报告,GENDER_NO,性别编码-冗,p.F_SEX_ID,T_R_PATIENT.F_SEX_ID,性别ID,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REPORT,检查医技报告,GENDER_NAME,性别名称-冗,sex_word.F_WORD_NAME,T_R_DICT_WORD.F_WORD_NAME,性别字典名称,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REPORT,检查医技报告,AGE,年龄,s.F_AGE,T_R_STUDY.F_AGE,年龄,高,
+MEDTECH_RIS_REPORT,检查医技报告,IDCARD_TYPE_CODE,身份证件类别代码,NULL,,未匹配,低,源常用表未见证件类型/新生儿序号字段
+MEDTECH_RIS_REPORT,检查医技报告,IDCARD_TYPE_NO,身份证件类别编码-冗,NULL,,未匹配,低,源常用表未见证件类型/新生儿序号字段
+MEDTECH_RIS_REPORT,检查医技报告,IDCARD_TYPE_NAME,身份证件类别名称-冗,NULL,,未匹配,低,源常用表未见证件类型/新生儿序号字段
+MEDTECH_RIS_REPORT,检查医技报告,IDCARD_NO,身份证件号码,p.F_PAT_ID_CARD,T_R_PATIENT.F_PAT_ID_CARD,身份证号,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REPORT,检查医技报告,DEPT_ID,科室标识,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REPORT,检查医技报告,DEPT_NO,科室编码-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REPORT,检查医技报告,DEPT_NAME,科室名称-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REPORT,检查医技报告,WARD_ID,病区标识,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REPORT,检查医技报告,WARD_NO,病区编码-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REPORT,检查医技报告,WARD_NAME,病区名称-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REPORT,检查医技报告,BED_ID,床号标识,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REPORT,检查医技报告,BED_NO,床号编码,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REPORT,检查医技报告,DX_NAME,诊断名称,NULL,,未匹配,低,源 RIS 常用表未见诊断/临床摘要/标本字段
+MEDTECH_RIS_REPORT,检查医技报告,CLINICAL_SUMMARY,临床摘要,NULL,,未匹配,低,源 RIS 常用表未见诊断/临床摘要/标本字段
+MEDTECH_RIS_REPORT,检查医技报告,EXAM_PURPOSE,检查目的,s.F_STU_PLACE,T_R_STUDY.F_STU_PLACE,检查项目,高,
+MEDTECH_RIS_REPORT,检查医技报告,PATHOLOGY_TYPE_DESC,病理类别说明,NULL,,未匹配,低,源 RIS 常用表未见诊断/临床摘要/标本字段
+MEDTECH_RIS_REPORT,检查医技报告,SPECI_NO,标本编码,NULL,,未匹配,低,源 RIS 常用表未见诊断/临床摘要/标本字段
+MEDTECH_RIS_REPORT,检查医技报告,SPECI_NAME,标本名称,NULL,,未匹配,低,源 RIS 常用表未见诊断/临床摘要/标本字段
+MEDTECH_RIS_REPORT,检查医技报告,SPECI_TEXT,标本说明信息,NULL,,未匹配,低,源 RIS 常用表未见诊断/临床摘要/标本字段
+MEDTECH_RIS_REPORT,检查医技报告,REQ_DOCTOR_BY,申请医生代码,phys.F_USER_ID,T_R_USER.phys.F_USER_ID,申请/临床医生,中,
+MEDTECH_RIS_REPORT,检查医技报告,REQ_DOCTOR_BY_NO,申请医生编码-冗,phys.F_USER_NAME,T_R_USER.phys.F_USER_NAME,申请/临床医生,中,
+MEDTECH_RIS_REPORT,检查医技报告,REQ_DOCTOR_BY_NAME,申请医生名称-冗,phys.F_USER_TITLE,T_R_USER.phys.F_USER_TITLE,申请/临床医生,中,
+MEDTECH_RIS_REPORT,检查医技报告,REQ_AT,申请时间,(s.F_STU_DATE || ' ' || s.F_STU_TIME),T_R_STUDY.F_STU_DATE/F_STU_TIME,登记日期+时间,高,
+MEDTECH_RIS_REPORT,检查医技报告,EXEC_DEPT_ID,检验/检查科室标识,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REPORT,检查医技报告,EXEC_DEPT_NO,检验/检查科室编码-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REPORT,检查医技报告,EXEC_DEPT_NAME,检验/检查科室名称-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REPORT,检查医技报告,INSPECTION_OPERATOR_ID,检验/检查医生标识,prac.F_USER_ID,T_R_USER.prac.F_USER_ID,执行/检查医生,中,
+MEDTECH_RIS_REPORT,检查医技报告,INSPECTION_BY_NO,检查医生编码,prac.F_USER_NAME,T_R_USER.prac.F_USER_NAME,执行/检查医生,中,
+MEDTECH_RIS_REPORT,检查医技报告,INSPECTION_BY_NAME,检查医生姓名,prac.F_USER_TITLE,T_R_USER.prac.F_USER_TITLE,执行/检查医生,中,
+MEDTECH_RIS_REPORT,检查医技报告,INSPECTION_AT,检验/检查时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CHECK_OPERATOR_ID,核对人员标识,prac.F_USER_ID,T_R_USER.prac.F_USER_ID,审核/报告医生兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,CHECK_BY_NO,核对操作员编码,prac.F_USER_NAME,T_R_USER.prac.F_USER_NAME,审核/报告医生兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,CHECK_BY_NAME,核对操作员姓名,prac.F_USER_TITLE,T_R_USER.prac.F_USER_TITLE,审核/报告医生兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,CHECK_OPERATOR_AT,核对日期时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,EVALUATION_OPERATOR_ID,评价医生标识,prac.F_USER_ID,T_R_USER.prac.F_USER_ID,审核/报告医生兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,EVALUATION_BY_NO,评价医生编码,prac.F_USER_NAME,T_R_USER.prac.F_USER_NAME,审核/报告医生兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,EVALUATION_BY_NAME,评价医生姓名,prac.F_USER_TITLE,T_R_USER.prac.F_USER_TITLE,审核/报告医生兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,EVALUATION_AT,评价时间,log.F_LOG_TIME,T_R_LOG_INFO.F_LOG_TIME,日志时间兜底,低,
+MEDTECH_RIS_REPORT,检查医技报告,EVALUATION_CONTENT,评价内容,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT,检查医技报告,INFECTIOUS_DISEASE_RPT_INFO,传染病报告标志信息,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT,检查医技报告,INFECTIOUS_DISEASE_FLAG,传染病标志,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,INFECTIOUS_DISEASE_RPT_NO,传染病报告单号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CRITICAL_CODE,危急标志代码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CRITICAL_FLAG,危急标志,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CV_REPORT_ID,危急值报告标识,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CV_REPORT_NO,危急值报告单号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CV_REPORT_ES,危急值报告时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_STATUS,医技报告状态代码,s.F_STATUS_ID,T_R_STUDY.F_STATUS_ID,状态ID,高,
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_STATUS_NO,医技报告状态编码,s.F_STATUS_ID,T_R_STUDY.F_STATUS_ID,状态ID,高,
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_STATUS_NAME,医技报告状态名称,status_word.F_WORD_NAME,T_R_DICT_WORD.F_WORD_NAME,状态字典名称,中,
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_NAME,医技报告状态名称-冗,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,MEMO,备注,s.F_STU_SPARE1,T_R_STUDY.F_STU_SPARE1,保留列兜底,低,
+MEDTECH_RIS_REPORT,检查医技报告,CA_INFO,CA签名信息,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT,检查医技报告,CA_AT,CA签名时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,MEDTECH_RPT_RECEIVE_AT,领取报告日期,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,EXAM_RPT_LIST,检查项目报告图片集合,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT,检查医技报告,IMAGE_FTP_ADDRESS,检查原始报告地址,s.F_STU_UID,T_R_STUDY.F_STU_UID,检查UID兜底,低,需PACS图像路径补充
+MEDTECH_RIS_REPORT,检查医技报告,CLI_ORDER_REQUISITION_NO,临床医嘱申请单号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CLIN_REQ_NO,电子申请单序号,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID作申请号兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,CLIN_ORDER_NO,医嘱序号,s.F_STU_NO,T_R_STUDY.F_STU_NO,检查号作医嘱号兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,CLIN_ORDER_ITEM_NO,医嘱项序号,s.F_STU_SER_NO,T_R_STUDY.F_STU_SER_NO,检查序号,中,
+MEDTECH_RIS_REPORT,检查医技报告,CLI_ORDER_REQ_BY_NO,临床医嘱申请人编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CLI_ORDER_REQ_BY_NAME,临床医嘱申请人名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CLI_ORDER_REQ_AT,临床医嘱申请时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,PUBLIC_AT,发布时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,PUBLISHER_BY,发布医生标识,prac.F_USER_ID,T_R_USER.prac.F_USER_ID,审核/报告医生兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,PUBLISHER_BY_NO,发布医生编码-冗,prac.F_USER_NAME,T_R_USER.prac.F_USER_NAME,审核/报告医生兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,PUBLISHER_BY_NAME,发布医生姓名-冗,prac.F_USER_TITLE,T_R_USER.prac.F_USER_TITLE,审核/报告医生兜底,中,
+MEDTECH_RIS_REPORT,检查医技报告,APPROVE_AT,报告批准时间,log.F_LOG_TIME,T_R_LOG_INFO.F_LOG_TIME,日志时间兜底,低,
+MEDTECH_RIS_REPORT,检查医技报告,URGENT_FLAG,加急标志,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,SIGN_AT,签到时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,QC_PASS_FLAG,报告质控完成标志(QC),NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,QC_RESULT_NO,报告规范书写标志(QC),NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,RADS_CHECK_FLAG,放射影像检查标志(QC),NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,IMAGE_ART_FLAG,存在不良伪影标志(QC),NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,PL_MRI_RPT_FLAG,前列腺病变磁共振报告标志(QC),NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,PI_RADS_RISK_ASSESS_FLAG,行PI-RADS评分标志(QC),NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,MG_RPT_FLAG,乳腺钼靶报告标志(QC),NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,BI_RADS_RISK_ASSESS_FLAG,行BI-RADS评分标志(QC),NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CE_CT_FLAG,增强CT检查标志(QC),NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CE_CT_CME_FLAG,增强CT检查造影剂外渗标志(QC),NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,DEVICE_NO,仪器型号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,DEVICE_NAME,仪器名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,PRINTED_COUNT,打印计数,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT,检查医技报告,POSTIVE_FLAG,阳性标志,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,TUMOR_FLAG,肿瘤标志,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,CHARGE_FLAG,收费标志,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,HOSPITAL_AREA_NO,院区编码-统计专用,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT,检查医技报告,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由任务参数或机构维表补充
+MEDTECH_RIS_REPORT,检查医技报告,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+MEDTECH_RIS_REPORT,检查医技报告,IS_DEL,逻辑删除,s.F_STU_DEL_FLAG,T_R_STUDY.F_STU_DEL_FLAG,删除标志,高,
+MEDTECH_RIS_REPORT,检查医技报告,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REPORT,检查医技报告,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,MEDTECH_RPT_RESULT_ID,医技报告结果标识,s.F_STU_ID,T_R_STUDY.F_STU_ID,源未见独立结果表，用检查ID兜底,中,
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,MEDTECH_RPT_RESULT_NO,医技报告结果序号,s.F_STU_SER_NO,T_R_STUDY.F_STU_SER_NO,检查序号,中,
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,MEDTECH_RPT_ID,医技报告标识,s.F_STU_ID,T_R_STUDY.F_STU_ID,检查ID,高,
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,MEDTECH_RPT_NO,医技报告单号,s.F_STU_NO,T_R_STUDY.F_STU_NO,检查号,高,
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,MEDTECH_RPT_TYPE_NO,医技报告类别编码,'RIS',,默认值/常量,中,检查报告类别
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,ENCOUNTER_TYPE_NO,就诊类型编码,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,PERSON_ID,患者ID,p.F_PAT_ID,T_R_PATIENT.F_PAT_ID,患者ID,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,ENCOUNTER_ID,就诊标识,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID,高,
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_POSITION,检查部位(说明),NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_POSITION_QTY,检查部位数量,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_PROPERTY_DESC,检查参数,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_FINDINGS,检查所见,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_RESULT,检查结果,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_RESULT_UNIT_CODE,检查结果单位代码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_RESULT_UNIT_NO,检查结果单位编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_RESULT_UNIT,检查结果单位,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXCEPTION_FLAG,异常标志,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_IMG_NO,检查项目影像号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_IMG_LIST,检查项目影像代码集合,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_ITEM_NO,检查项目编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_ITEM_NAME,检查项目名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_TYPE_NO,检查项目分类编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,EXAM_TYPE_NAME,检查项目分类名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,COMPLETED_AT,完成时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,INFECTIOUS_DISEASE_RPT_INFO,传染病报告标志信息,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,INFECTIOUS_DISEASE_FLAG,传染病标志,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,INFECTIOUS_DISEASE_RPT_NO,传染病报告单号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由任务参数或机构维表补充
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,IS_DEL,逻辑删除,s.F_STU_DEL_FLAG,T_R_STUDY.F_STU_DEL_FLAG,删除标志,高,
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REPORT_RESULT,检查医技报告结果,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,MEDTECH_RPT_EXT_ID,医技报告扩展信息标识,s.F_STU_ID,T_R_STUDY.F_STU_ID,报告扩展ID兜底,中,
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,MEDTECH_RPT_EXT_NO,医技报告扩展信息序号,s.F_STU_SER_NO_EX,T_R_STUDY.F_STU_SER_NO_EX,扩展序号,中,
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,MEDTECH_RPT_ID,医技报告标识,s.F_STU_ID,T_R_STUDY.F_STU_ID,检查ID,高,
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,MEDTECH_RPT_NO,医技报告单号,s.F_STU_NO,T_R_STUDY.F_STU_NO,检查号,高,
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,MEDTECH_RPT_TYPE_NO,医技报告类别编码,'RIS',,默认值/常量,中,检查报告类别
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,ENCOUNTER_TYPE_NO,就诊类型编码,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,PERSON_ID,患者ID,p.F_PAT_ID,T_R_PATIENT.F_PAT_ID,患者ID,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,ENCOUNTER_ID,就诊标识,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID,高,
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,EXAM_EXTENSION_TYPE_NO,检查描述扩展信息类别编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,EXAM_EXTENSION_TYPE_NAME,检查描述扩展信息类别名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,EXAM_EXTENSION_NO,检查描述扩展信息编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,EXAM_EXTENSION_NAME,检查描述扩展信息名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,EXAM_EXTENSION_DESC,检查描述扩展信息详细描述,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,EXAM_EXTENSION_OBJ_NO,检查描述扩展信息文件类型,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,EXAM_EXTENSION_OBJ,检查描述扩展信息文件对象,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,SEQ_NO,排序序号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由任务参数或机构维表补充
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,IS_DEL,逻辑删除,s.F_STU_DEL_FLAG,T_R_STUDY.F_STU_DEL_FLAG,删除标志,高,
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REPORT_EXT,检查报告扩展信息,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,MEDTECH_RPT_INDEX_ID,医技检查报告指标项ID,s.F_STU_ID,T_R_STUDY.F_STU_ID,指标ID兜底,中,
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,MEDTECH_RPT_INDEX_NO,医技检查报告指标项编码,s.F_STU_SER_NO,T_R_STUDY.F_STU_SER_NO,检查序号,中,
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,MEDTECH_RPT_ID,医技报告标识,s.F_STU_ID,T_R_STUDY.F_STU_ID,检查ID,高,
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,MEDTECH_RPT_NO,医技报告单号,s.F_STU_NO,T_R_STUDY.F_STU_NO,检查号,高,
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,MEDTECH_RPT_TYPE_NO,医技报告类别编码,'RIS',,默认值/常量,中,检查报告类别
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,ENCOUNTER_TYPE_NO,就诊类型编码,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,PERSON_ID,患者ID,p.F_PAT_ID,T_R_PATIENT.F_PAT_ID,患者ID,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,ENCOUNTER_ID,就诊标识,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID,高,
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,CLASS_CODE,分类编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,CLASS_NAME,分类名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,INDEX_NO,检查指标编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,INDEX_NAME,检查指标名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,INDEX_AT,指标检查时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,INDEX_RESULT,指标检查结果,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,INDEX_RESULT_UNIT_NO,检查结果单位编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,INDEX_RESULT_UNIT,检查结果单位名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,INDEX_REF_VALUE1,检查结果参考值1,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,INDEX_REF_VALUE2,检查结果参考值2,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,SEQ_NO,排序序号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由任务参数或机构维表补充
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,IS_DEL,逻辑删除,s.F_STU_DEL_FLAG,T_R_STUDY.F_STU_DEL_FLAG,删除标志,高,
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REPORT_INDEX,检查报告指标信息,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,MEDTECH_RPT_PICTURE_ID,医技检查图片附件ID,s.F_STU_UID,T_R_STUDY.F_STU_UID,图像/检查UID兜底,中,
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,MEDTECH_RPT_PICTURE_NO,医技检查图片附件编码,s.F_STU_UID,T_R_STUDY.F_STU_UID,图像/检查UID兜底,中,
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,MEDTECH_RPT_ID,医技报告标识,s.F_STU_ID,T_R_STUDY.F_STU_ID,检查ID,高,
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,MEDTECH_RPT_NO,医技报告单号,s.F_STU_NO,T_R_STUDY.F_STU_NO,检查号,高,
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,MEDTECH_RPT_TYPE_NO,医技报告类别编码,'RIS',,默认值/常量,中,检查报告类别
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,ENCOUNTER_TYPE_NO,就诊类型编码,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,PERSON_ID,患者ID,p.F_PAT_ID,T_R_PATIENT.F_PAT_ID,患者ID,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,ENCOUNTER_ID,就诊标识,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID,高,
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,PIC_CLASS_CODE,数据分类编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,PIC_CLASS_NAME,数据分类名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,PPS_STUDYUID,检查唯一号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,STUDY_DESCRIPTION,检查描述信息,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,IMAGE_STUDY_AT,影像检查时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,PPS_SERIESUID,检查序列号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,SERIES_DESCRIPTION,检查序列描述,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,FORMAT_NO,附件格式编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,FORMAT_NAME,附件格式名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,ATTACH_NO,附件序号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,ATTACH_TITLE,附件名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,ATTACH_DESC,附件内容,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,DIGITAL_IMAGE_URL,数据化图像路径,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,SIMULATED_IMAGE_URL,模拟图像路径,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,CURRENT_STATUS,"当前记录状态.1,启用，2停用",NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,SEQ_NO,排序序号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由任务参数或机构维表补充
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,IS_DEL,逻辑删除,s.F_STU_DEL_FLAG,T_R_STUDY.F_STU_DEL_FLAG,删除标志,高,
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REPORT_PICTURE,检查报告医学图片,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_APPT,医技检查预约,MEDTECH_RIS_APPT_ID,检查预约标识,s.F_STU_ID,T_R_STUDY.F_STU_ID,预约ID用检查ID兜底,中,
+MEDTECH_RIS_APPT,医技检查预约,MEDTECH_RIS_APPT_NO,检查预约序号,s.F_STU_NO,T_R_STUDY.F_STU_NO,检查号,高,
+MEDTECH_RIS_APPT,医技检查预约,ENCOUNTER_ID,就诊标识,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID,高,
+MEDTECH_RIS_APPT,医技检查预约,ENCOUNTER_TYPE_CODE,就诊类型代码,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_APPT,医技检查预约,ENCOUNTER_TYPE_NO,就诊类型编码-冗,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_APPT,医技检查预约,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,type_word.F_WORD_NAME,T_R_DICT_WORD.F_WORD_NAME,类型字典名称,中,
+MEDTECH_RIS_APPT,医技检查预约,ENC_REG_SEQ_NO,就诊登记流水号,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID作登记流水号兜底,中,
+MEDTECH_RIS_APPT,医技检查预约,PERSON_ID,患者ID,p.F_PAT_ID,T_R_PATIENT.F_PAT_ID,患者ID,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_APPT,医技检查预约,PERSON_NAME,患者姓名,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,BIZ_ROLE_ID,业务角色标识,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,CLIN_REQ_NO,电子申请单序号,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID作申请号兜底,中,
+MEDTECH_RIS_APPT,医技检查预约,CLI_ORDER_ID,医嘱标识,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,CLIN_ORDER_NO,医嘱序号,s.F_STU_NO,T_R_STUDY.F_STU_NO,检查号作医嘱号兜底,中,
+MEDTECH_RIS_APPT,医技检查预约,CLIN_ORDER_ITEM_NO,医嘱项序号,s.F_STU_SER_NO,T_R_STUDY.F_STU_SER_NO,检查序号,中,
+MEDTECH_RIS_APPT,医技检查预约,APPT_EXAM_AT,预约检查时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,APPT_TIME_PERIOD,预约检查时间段,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_APPT,医技检查预约,APPT_DEVICE_NO,预约设备编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,APPT_DEVICE_NAME,预约设备名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,APPT_RESOURCE_NO,预约资源编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,APPT_RESOURCE_NAME,预约资源名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,SELF_FLAG,自选标志,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,REQ_DEPT_CODE,申请科室代码,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_APPT,医技检查预约,REQ_DEPT_NO,申请科室编码-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_APPT,医技检查预约,REQ_DEPT_NAME,申请科室名称-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_APPT,医技检查预约,REQ_AREA_ID,申请院区代码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,REQ_AREA_NO,申请院区编码-冗,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,REQ_AREA_NAME,申请院区名称-冗,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,EXEC_DEPT_ID,检查科室标识,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_APPT,医技检查预约,EXEC_DEPT_NO,检查科室编码-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_APPT,医技检查预约,EXEC_DEPT_NAME,检查科室名称-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_APPT,医技检查预约,APPT_SEQ_NO,预约排序号,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,EXAM_ITEM_ID,检查项目标识,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,EXAM_ITEM_NO,检查项目编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,EXAM_ITEM_NAME,检查项目名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,CS_ID,临床服务标识,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,CS_NO,临床服务编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,CS_NAME,临床服务名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,EXAM_TYPE_CODE,检查类型代码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,EXAM_TYPE_NO,检查类型编码-冗,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,EXAM_TYPE_NAME,检查类型名称-冗,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,APPT_DATE_AT,预约操作日期,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,APPT_BY,操作人标识,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_APPT,医技检查预约,APPT_BY_NO,操作人编码-冗,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,APPT_BY_NAME,操作人名称-冗,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_APPT,医技检查预约,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由任务参数或机构维表补充
+MEDTECH_RIS_APPT,医技检查预约,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+MEDTECH_RIS_APPT,医技检查预约,IS_DEL,逻辑删除,s.F_STU_DEL_FLAG,T_R_STUDY.F_STU_DEL_FLAG,删除标志,高,
+MEDTECH_RIS_APPT,医技检查预约,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_APPT,医技检查预约,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REQ,医技检查申请单,MEDTECH_RIS_REQ_ID,检验申请单标识,s.F_STU_ID,T_R_STUDY.F_STU_ID,申请单ID用检查ID兜底,高,
+MEDTECH_RIS_REQ,医技检查申请单,ENCOUNTER_ID,就诊标识,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID,高,
+MEDTECH_RIS_REQ,医技检查申请单,ENCOUNTER_TYPE_CODE,就诊类型代码,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_REQ,医技检查申请单,ENCOUNTER_TYPE_NO,就诊类型编码-冗,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_REQ,医技检查申请单,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,type_word.F_WORD_NAME,T_R_DICT_WORD.F_WORD_NAME,类型字典名称,中,
+MEDTECH_RIS_REQ,医技检查申请单,ENC_REG_SEQ_NO,就诊登记流水号,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID作登记流水号兜底,中,
+MEDTECH_RIS_REQ,医技检查申请单,PERSON_ID,患者ID,p.F_PAT_ID,T_R_PATIENT.F_PAT_ID,患者ID,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REQ,医技检查申请单,FULL_NAME,患者姓名,p.F_PAT_NAME,T_R_PATIENT.F_PAT_NAME,患者姓名,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REQ,医技检查申请单,MRN,门诊/住院病历号,p.F_PAT_NO,T_R_PATIENT.F_PAT_NO,病人编号,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REQ,医技检查申请单,NEWBORN_NO,婴儿序号,NULL,,未匹配,低,源常用表未见证件类型/新生儿序号字段
+MEDTECH_RIS_REQ,医技检查申请单,HIS_REQ_NO,His申请单号,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID作HIS申请号兜底,中,
+MEDTECH_RIS_REQ,医技检查申请单,MEDTECH_RIS_REQ_NO,源系统申请序号,s.F_STU_NO,T_R_STUDY.F_STU_NO,检查号,高,
+MEDTECH_RIS_REQ,医技检查申请单,REQ_TYPE_CODE,源申请单分类代码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,REQ_TYPE_NO,源申请单分类编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,REQ_TYPE_NAME,源申请单分类名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,REQ_AT,申请日期,(s.F_STU_DATE || ' ' || s.F_STU_TIME),T_R_STUDY.F_STU_DATE/F_STU_TIME,登记时间,高,
+MEDTECH_RIS_REQ,医技检查申请单,REQ_DEPT_CODE,申请科室代码,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REQ,医技检查申请单,REQ_DEPT_NO,申请科室编码-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REQ,医技检查申请单,REQ_DEPT_NAME,申请科室名称-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REQ,医技检查申请单,REQ_WARD_CODE,申请病区代码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,REQ_WARD_NO,申请病区编码-冗,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,REQ_WARD_NAME,申请病区名称-冗,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,BED_NO,床位号,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REQ,医技检查申请单,REQ_DOCTOR_BY,申请医生代码,phys.F_USER_ID,T_R_USER.phys.F_USER_ID,申请/临床医生,中,
+MEDTECH_RIS_REQ,医技检查申请单,REQ_DOCTOR_BY_NO,申请医生编码-冗,phys.F_USER_NAME,T_R_USER.phys.F_USER_NAME,申请/临床医生,中,
+MEDTECH_RIS_REQ,医技检查申请单,REQ_DOCTOR_BY_NAME,申请医生名称-冗,phys.F_USER_TITLE,T_R_USER.phys.F_USER_TITLE,申请/临床医生,中,
+MEDTECH_RIS_REQ,医技检查申请单,MS_NO,医疗服务编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,MS_NAME,医疗服务名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,CLI_ORDER_ID,医嘱标识,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,CLI_ORDER_ITEM_ID,医嘱项标识,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,EXEC_DEPT_ID,检验科室标识,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REQ,医技检查申请单,EXEC_DEPT_NO,检验科室编码-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REQ,医技检查申请单,EXEC_DEPT_NAME,检验科室名称-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REQ,医技检查申请单,CLINICAL_SUMMARY,临床摘要,NULL,,未匹配,低,源 RIS 常用表未见诊断/临床摘要/标本字段
+MEDTECH_RIS_REQ,医技检查申请单,EXAM_POSITION,检查部位,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REQ,医技检查申请单,EXAM_PURPOSE,检查目的,s.F_STU_PLACE,T_R_STUDY.F_STU_PLACE,检查项目,高,
+MEDTECH_RIS_REQ,医技检查申请单,PATHOLOGY_TYPE_DESC,病理类别说明,NULL,,未匹配,低,源 RIS 常用表未见诊断/临床摘要/标本字段
+MEDTECH_RIS_REQ,医技检查申请单,NOTES,注意事项,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REQ,医技检查申请单,URGENT_FLAG,加急标志,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,REQ_STATUS_NO,申请单状态编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,REQ_STATUS_NAME,申请单状态名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,REQ_RECEIVE_AT,申请单接收时间,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,VOID_BY,作废操作员代码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REQ,医技检查申请单,VOID_BY_NO,作废操作员编码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,VOID_BY_NAME,作废操作员名称,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,VOID_AT,作废日期,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ,医技检查申请单,CURRENT_STATUS,当前记录状态,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REQ,医技检查申请单,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由任务参数或机构维表补充
+MEDTECH_RIS_REQ,医技检查申请单,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+MEDTECH_RIS_REQ,医技检查申请单,IS_DEL,逻辑删除,s.F_STU_DEL_FLAG,T_R_STUDY.F_STU_DEL_FLAG,删除标志,高,
+MEDTECH_RIS_REQ,医技检查申请单,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REQ,医技检查申请单,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,REQ_ITEM_ID,检验申请单项目标识,s.F_STU_ID,T_R_STUDY.F_STU_ID,申请项ID用检查ID兜底,中,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,MEDTECH_RIS_REQ_ID,检查申请单标识,s.F_STU_ID,T_R_STUDY.F_STU_ID,申请单ID,高,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,ENCOUNTER_ID,就诊标识,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID,高,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,ENCOUNTER_TYPE_CODE,就诊类型代码,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,ENCOUNTER_TYPE_NO,就诊类型编码-冗,s.F_STU_TYPE_ID,T_R_STUDY.F_STU_TYPE_ID,检查/就诊类型ID,中,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,type_word.F_WORD_NAME,T_R_DICT_WORD.F_WORD_NAME,类型字典名称,中,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,ENC_REG_SEQ_NO,就诊登记流水号,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID作登记流水号兜底,中,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,PERSON_ID,患者ID,p.F_PAT_ID,T_R_PATIENT.F_PAT_ID,患者ID,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,FULL_NAME,患者姓名,p.F_PAT_NAME,T_R_PATIENT.F_PAT_NAME,患者姓名,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,MRN,门诊/住院病历号,p.F_PAT_NO,T_R_PATIENT.F_PAT_NO,病人编号,低,与 T_R_STUDY 关联键需复核
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,NEWBORN_NO,婴儿序号,NULL,,未匹配,低,源常用表未见证件类型/新生儿序号字段
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,HIS_REQ_NO,His申请单号,s.F_VST_ID,T_R_STUDY.F_VST_ID,就诊ID作HIS申请号兜底,中,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,MEDTECH_RIS_REQ_NO,源系统申请序号,s.F_STU_NO,T_R_STUDY.F_STU_NO,检查号,高,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,REQ_AT,申请日期,(s.F_STU_DATE || ' ' || s.F_STU_TIME),T_R_STUDY.F_STU_DATE/F_STU_TIME,登记时间,高,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,REQ_DEPT_CODE,申请科室代码,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,REQ_DEPT_NO,申请科室编码-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,REQ_DEPT_NAME,申请科室名称-冗,prac.F_DEPT_ID,T_R_USER.F_DEPT_ID,执行医生所属科室ID兜底,低,源未提供科室字典表
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,REQ_WARD_CODE,申请病区代码,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,REQ_WARD_NO,申请病区编码-冗,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,REQ_WARD_NAME,申请病区名称-冗,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段，需补充报告/申请/预约明细表或字典
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,REQ_DOCTOR_BY,申请医生代码,phys.F_USER_ID,T_R_USER.phys.F_USER_ID,申请/临床医生,中,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,REQ_DOCTOR_BY_NO,申请医生编码-冗,phys.F_USER_NAME,T_R_USER.phys.F_USER_NAME,申请/临床医生,中,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,REQ_DOCTOR_BY_NAME,申请医生名称-冗,phys.F_USER_TITLE,T_R_USER.phys.F_USER_TITLE,申请/临床医生,中,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,ITEM_TYPE_CODE,申请项目类型,s.F_CLASS_ID,T_R_STUDY.F_CLASS_ID,检查类别ID兜底,低,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,ITEM_CODE,申请项目代码(参考:当申请项目类型为1 时为临床收费项目代码，为 0 项目代码),s.F_STU_PLACE,T_R_STUDY.F_STU_PLACE,检查项目,中,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,ITEM_NO,申请项目编码,s.F_STU_SER_NO,T_R_STUDY.F_STU_SER_NO,检查序号,中,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,ITEM_NAME,申请项目名称,s.F_STU_PLACE,T_R_STUDY.F_STU_PLACE,检查项目,高,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,ITEM_QTY,申请项目数量,1,,默认值/常量,中,源未见申请项数量，按单检查项兜底
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,ITEM_UNIT,申请项目单位,NULL,,未匹配,低,源未见检查项单位
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,URGENT_FLAG,加急标志,s.F_OT_STATUS_ID,T_R_STUDY.F_OT_STATUS_ID,其他状态ID兜底加急标志,低,语义需复核
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,CURRENT_STATUS,当前记录状态,NULL,,未匹配,低,源 RIS5.3 常用表未见可直接对应字段
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由任务参数或机构维表补充
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,IS_DEL,逻辑删除,s.F_STU_DEL_FLAG,T_R_STUDY.F_STU_DEL_FLAG,删除标志,高,
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+MEDTECH_RIS_REQ_ITEM,医技检查申请项目,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间

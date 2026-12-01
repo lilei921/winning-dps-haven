@@ -1,0 +1,19 @@
+{
+  "mode": "apply",
+  "jobId": "531702779154432",
+  "targets": {
+    "CPOE_BRSYK": {
+      "taskId": "531722590330880",
+      "matched": 57,
+      "total": 153,
+      "sqlSha256": "6746f446be5a5d769dfb8ae37eb68d27eb42b30a034bfa4b9325b2abe045e2d8"
+    },
+    "OUTP_JZJLK": {
+      "taskId": "531722601725952",
+      "matched": 43,
+      "total": 93,
+      "sqlSha256": "3f2c15c77cd52b88b99ac638931ac43c7dcf845186062cfb76861d9ea3c11f89"
+    }
+  },
+  "status": "verified"
+}

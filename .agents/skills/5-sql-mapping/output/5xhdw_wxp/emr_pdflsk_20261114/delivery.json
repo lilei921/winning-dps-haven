@@ -1,0 +1,13 @@
+{
+  "status": "verified",
+  "jobId": "531702779154432",
+  "taskId": "531722597584896",
+  "matchedByBranch": {
+    "门诊": 19,
+    "住院": 18
+  },
+  "scheduleModes": [
+    "BATCH"
+  ],
+  "inpatientPdfPath": "unresolved"
+}

@@ -1,0 +1,99 @@
+﻿target,expression,reason,confidence
+yljgdm,"TO_CHAR(r.""HOSPITAL_SOID"")",处方机构标识,高
+xh,"TO_CHAR(r.""RECIPE_ID"")",处方主键；供明细 cfxh 关联,高
+jssjh,NULL,来源无可靠字段或业务规则,未匹配
+hjxh,NULL,来源无可靠字段或业务规则,未匹配
+cfxh,"CASE WHEN r.""SEQ_NO"" BETWEEN -2147483648 AND 2147483647 THEN r.""SEQ_NO"" END",处方排序号；超出目标 INTEGER 范围置空,高
+czyh,NULL,来源无可靠字段或业务规则,未匹配
+lrrq,"r.""CREATED_AT""",处方创建时间,高
+patid,"TO_CHAR(e.""PERSON_ID"")",门诊就诊关联的患者标识,高
+hzxm,"CASE WHEN LENGTH(COALESCE(e.""PATIENT_NAME"", p.""FULL_NAME"")) <= 64 THEN COALESCE(e.""PATIENT_NAME"", p.""FULL_NAME"") END",本次就诊患者姓名，患者主档姓名兜底；超长置空,高
+ybdm,NULL,来源无可靠字段或业务规则,未匹配
+py,"CASE WHEN LENGTH(p.""PINYIN"") <= 64 THEN p.""PINYIN"" END",患者姓名拼音码；超长置空,中
+wb,"CASE WHEN LENGTH(p.""WUBI"") <= 64 THEN p.""WUBI"" END",患者姓名五笔码；超长置空,中
+ysdm,"CASE WHEN LENGTH(e.""VISITED_DOCTOR_NO"") <= 32 THEN e.""VISITED_DOCTOR_NO"" END",就诊医生编码；可能与处方开立医生不同,中
+ksdm,"CASE WHEN LENGTH(e.""ENC_DEPT_NO"") <= 32 THEN e.""ENC_DEPT_NO"" END",本次就诊科室编码；可能与开立科室不同,中
+yfdm,NULL,药房标识不等于药房代码，需字典关联,未匹配
+qrczyh,NULL,来源无可靠字段或业务规则,未匹配
+qrrq,NULL,来源无可靠字段或业务规则,未匹配
+qrksdm,NULL,来源无可靠字段或业务规则,未匹配
+pyczyh,NULL,来源无可靠字段或业务规则,未匹配
+pyrq,NULL,来源无可靠字段或业务规则,未匹配
+cfts,"CASE WHEN ho.""TOTAL_QUANTITY"" BETWEEN 0 AND 32767 THEN ho.""TOTAL_QUANTITY"" END",中草药总剂数；西成药为空,高
+txh,NULL,来源无可靠字段或业务规则,未匹配
+sfckdm,NULL,来源无可靠字段或业务规则,未匹配
+pyckdm,NULL,来源无可靠字段或业务规则,未匹配
+fyckdm,NULL,来源无可靠字段或业务规则,未匹配
+jsbz,NULL,来源无可靠字段或业务规则,未匹配
+jlzt,NULL,来源无可靠字段或业务规则,未匹配
+fybz,NULL,来源无可靠字段或业务规则,未匹配
+cflx,NULL,草药/西成药分类与旧版 smallint 枚举未建立转换规则,未匹配
+sycfbz,"CASE WHEN r.""INFUSION_RECIPE_FLAG"" IN (0, 1) THEN r.""INFUSION_RECIPE_FLAG"" END",西成药处方输液标志；草药为空,高
+tscfbz,NULL,来源无可靠字段或业务规则,未匹配
+pybz,NULL,来源无可靠字段或业务规则,未匹配
+jcxh,"CASE WHEN e.""ENCOUNTER_TIMES"" BETWEEN 0 AND 999999999999 THEN e.""ENCOUNTER_TIMES"" END",本患者门诊就诊次数；旧版就诊序号口径需复核,中
+memo,"CASE WHEN LENGTH(COALESCE(ho.""MEMO"", co.""CLINICAL_NOTES"")) <= 128 THEN COALESCE(ho.""MEMO"", co.""CLINICAL_NOTES"") END",草药备注或医嘱临床备注；超长置空,中
+zje,"ROUND(r.""RECIPE_AMOUNT"", 4)",处方金额，按目标四位小数,高
+zfyje,NULL,来源无可靠字段或业务规则,未匹配
+yhje,NULL,来源无可靠字段或业务规则,未匹配
+zfje,NULL,来源无可靠字段或业务规则,未匹配
+srje,NULL,来源无可靠字段或业务规则,未匹配
+fph,NULL,来源无可靠字段或业务规则,未匹配
+fpjxh,NULL,来源无可靠字段或业务规则,未匹配
+tfbz,NULL,来源无可靠字段或业务规则,未匹配
+tfje,NULL,来源无可靠字段或业务规则,未匹配
+fyckxh,NULL,来源无可靠字段或业务规则,未匹配
+sqdxh,NULL,来源无可靠字段或业务规则,未匹配
+yflsh,NULL,来源无可靠字段或业务规则,未匹配
+ejygksdm,NULL,来源无可靠字段或业务规则,未匹配
+ejygbz,NULL,来源无可靠字段或业务规则,未匹配
+ksfyzd_xh,NULL,来源无可靠字段或业务规则,未匹配
+dpxsbz,NULL,来源无可靠字段或业务规则,未匹配
+pyqr,NULL,来源无可靠字段或业务规则,未匹配
+zpwzbh,NULL,来源无可靠字段或业务规则,未匹配
+zpbh,NULL,来源无可靠字段或业务规则,未匹配
+fptfbz,NULL,来源无可靠字段或业务规则,未匹配
+fptfje,NULL,来源无可靠字段或业务规则,未匹配
+xzks_id,NULL,来源无可靠字段或业务规则,未匹配
+ylxzbh,NULL,来源无可靠字段或业务规则,未匹配
+qy_id,NULL,来源无可靠字段或业务规则,未匹配
+ydybz,NULL,来源无可靠字段或业务规则,未匹配
+tmqrbz_yf,NULL,来源无可靠字段或业务规则,未匹配
+tmhdbz,NULL,来源无可靠字段或业务规则,未匹配
+ghxh,"TO_CHAR(e.""ENCOUNTER_ID"")",门诊就诊号；按用户确认口径,高
+wsbz,NULL,来源无可靠字段或业务规则,未匹配
+kddz,NULL,来源无可靠字段或业务规则,未匹配
+kd_sj,NULL,来源无可靠字段或业务规则,未匹配
+kd_lxdh,NULL,来源无可靠字段或业务规则,未匹配
+isnew,NULL,来源无可靠字段或业务规则,未匹配
+gxrqtimestr,"TO_CHAR(r.""MODIFIED_AT"", 'YYYY-MM-DD HH24:MI:SS')",处方最后修改时间字符串,高
+timetempstr,NULL,目标为 varbinary(8)，不能直接写入来源时间戳,未匹配
+createtime,"r.""CREATED_AT""",处方创建时间,高
+gxrq,"r.""MODIFIED_AT""",处方最后修改时间,高
+sys_id,'WIN60',约定系统标志,高
+lsnid,NULL,来源无可靠字段或业务规则,未匹配
+isdelete,"TO_CHAR(CASE WHEN NVL(r.""IS_DEL"", 0) = 1 OR NVL(co.""IS_DEL"", 0) = 1 THEN 1 ELSE 0 END)",处方或关联医嘱逻辑删除,高
+timetempstr_cdc,NULL,来源无可靠字段或业务规则,未匹配
+wsts,NULL,来源无可靠字段或业务规则,未匹配
+cftszddm,NULL,来源无可靠字段或业务规则,未匹配
+cftszdmc,NULL,来源无可靠字段或业务规则,未匹配
+yscfbz,NULL,来源无可靠字段或业务规则,未匹配
+yxpybz,NULL,来源无可靠字段或业务规则,未匹配
+qdbz,NULL,来源无可靠字段或业务规则,未匹配
+qdrq,NULL,来源无可靠字段或业务规则,未匹配
+cywsms,NULL,来源无可靠字段或业务规则,未匹配
+yxtybz,NULL,来源无可靠字段或业务规则,未匹配
+tfsdbz,NULL,来源无可靠字段或业务规则,未匹配
+lybz,NULL,来源无可靠字段或业务规则,未匹配
+cyyfts,NULL,来源无可靠字段或业务规则,未匹配
+lyczyh,NULL,来源无可靠字段或业务规则,未匹配
+lyrq,NULL,来源无可靠字段或业务规则,未匹配
+xdfxh,NULL,来源无可靠字段或业务规则,未匹配
+dyxdf_idm,NULL,来源无可靠字段或业务规则,未匹配
+yqdm,NULL,来源无可靠字段或业务规则,未匹配
+zcydjbz,NULL,来源无可靠字段或业务规则,未匹配
+tjbz,NULL,来源无可靠字段或业务规则,未匹配
+jyczyh,NULL,来源无可靠字段或业务规则,未匹配
+ybtscf,NULL,来源无可靠字段或业务规则,未匹配
+dycs,NULL,来源无可靠字段或业务规则,未匹配
+qdlsh,NULL,来源无可靠字段或业务规则,未匹配

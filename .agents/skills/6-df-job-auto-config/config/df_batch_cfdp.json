@@ -1,0 +1,35 @@
+{
+  "parent_name": "处方点评定时同步",
+  "job_group_id": "379659361469822976",
+  "sample_parent_id": "501918867578124291",
+  "sample_child_id": "501919153193449474",
+  "source_db_name": "第三方中间库",
+  "source_schema": "dbo",
+  "target_db_name": "HDW_greenplum_GA2601",
+  "target_schema": "public",
+  "tables": [
+    "WN_RAOD_DRUG_MAP",
+    "WN_RAOD_INP_ANALYS_RSLT_DETL",
+    "WN_RAOD_OUTP_ANALYS_RSLT_DETL"
+  ],
+  "strip_source_prefix": "WN_",
+  "target_table_case": "lower",
+  "job_name_suffix": "定时同步",
+  "operate_type": "merge",
+  "incremental_where_enabled": true,
+  "incremental_time_field_candidates": [
+    "modified_at",
+    "update_time",
+    "update_date",
+    "modified_time",
+    "last_update_date",
+    "db_last_update_date"
+  ],
+  "allowed_unmapped_target_columns": [
+    "lake_modified_at",
+    "lake_del_flag"
+  ],
+  "base_url": "http://172.17.1.96:8888",
+  "org_id": "1",
+  "out_dir": "/tmp/df_batch_cfdp"
+}

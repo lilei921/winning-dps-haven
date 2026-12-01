@@ -1,0 +1,75 @@
+﻿branch,target,targetType,expression,reason,confidence
+门诊,yljgdm,varchar,"CASE WHEN LENGTH(TO_CHAR(s.""HOSPITAL_SOID"")) <= 32 THEN TO_CHAR(s.""HOSPITAL_SOID"") END",医院 SOID,高
+门诊,qtbljlxh,numeric,"CASE WHEN s.""EMR_SET_ID"" BETWEEN 0 AND 999999999999 THEN s.""EMR_SET_ID"" END",电子病历主键；超出目标 numeric(12) 则置空，不截断,中
+门诊,syxh,INTEGER,"CASE WHEN s.""ENCOUNTER_ID"" BETWEEN 0 AND 2147483647 THEN s.""ENCOUNTER_ID"" END",就诊 ID 对应首页序号；超出目标 int 则置空,中
+门诊,bldm,varchar,NULL,来源只有病历模板 ID/文档类型概念 ID，没有已核实的目标病历代码口径,未匹配
+门诊,blmc,varchar,"CASE WHEN LENGTH(COALESCE(s.""EMR_SET_TITLE"", TO_CHAR(t.""MRT_NAME""))) <= 64 THEN COALESCE(s.""EMR_SET_TITLE"", TO_CHAR(t.""MRT_NAME"")) END",病历标题，缺失时取模板名称；超长置空,中
+门诊,blms,varchar,"CASE WHEN LENGTH(t.""MRT_DESC"") <= 256 THEN t.""MRT_DESC"" END",病历模板描述,中
+门诊,blnr,nvarchar,"s.""RECORD_JSON_TEXT""",电子病历 JSON 正文，保留原文,高
+门诊,mxfldm,varchar,"CASE WHEN LENGTH(TO_CHAR(c.""EMR_CLASS_CODE"")) <= 12 THEN TO_CHAR(c.""EMR_CLASS_CODE"") END",病历分类代码；超长置空,中
+门诊,cjys,varchar,"CASE WHEN LENGTH(e_create.""EMPLOYEE_NO"") <= 6 THEN e_create.""EMPLOYEE_NO"" END",创建医生职工编码；超长置空,中
+门诊,shys,varchar,"CASE WHEN LENGTH(e_review.""EMPLOYEE_NO"") <= 6 THEN e_review.""EMPLOYEE_NO"" END",审核医生职工编码；超长置空,中
+门诊,cjsj,TIMESTAMP,"s.""CREATED_AT""",病历创建时间,高
+门诊,shsj,TIMESTAMP,"s.""REVIEWED_AT""",病历审核时间,高
+门诊,yxjl,smallint,"CASE WHEN s.""IS_DEL"" = 0 THEN 1 WHEN s.""IS_DEL"" = 1 THEN 0 END",未逻辑删除视为有效；其他状态置空,中
+门诊,tjzt,smallint,"CASE WHEN s.""SUBMITTED_AT"" IS NOT NULL THEN 1 ELSE 0 END",按是否已有签署提交时间推断提交状态,低
+门诊,dyzt,smallint,"CASE WHEN s.""PRINTED_COUNT"" > 0 THEN 1 WHEN s.""PRINTED_COUNT"" = 0 THEN 0 END",按病历打印次数推断打印状态,低
+门诊,dzqmbz,smallint,"CASE WHEN s.""ES_ID"" IS NOT NULL OR s.""DOCTOR_ES_EXT_ID"" IS NOT NULL THEN 1 ELSE 0 END",按电子签名标识推断签名标志,低
+门诊,containerid,varchar,NULL,病历文件夹可能一病历多条，缺少唯一文件夹选择规则,未匹配
+门诊,fssj,TIMESTAMP,"s.""SERVED_AT""",病历服务发生时间,中
+门诊,instanceversion,INTEGER,"CASE WHEN s.""MAJOR_VERSION"" BETWEEN 0 AND 2147483647 THEN s.""MAJOR_VERSION"" END",取病历主版本号；次版本及修订号未纳入,低
+门诊,dczt,smallint,NULL,没有导出状态字段或规则,未匹配
+门诊,dcczsj,TIMESTAMP,NULL,没有导出操作时间字段,未匹配
+门诊,blxsmc,varchar,"CASE WHEN LENGTH(COALESCE(s.""EMR_SET_TITLE"", TO_CHAR(t.""MRT_NAME""))) <= 64 THEN COALESCE(s.""EMR_SET_TITLE"", TO_CHAR(t.""MRT_NAME"")) END",病历显示标题；超长置空,中
+门诊,tjys,varchar,"CASE WHEN LENGTH(e_submit.""EMPLOYEE_NO"") <= 6 THEN e_submit.""EMPLOYEE_NO"" END",提交医生职工编码；超长置空,中
+门诊,tjsj,TIMESTAMP,"s.""SUBMITTED_AT""",病历签署提交时间,高
+门诊,yshysdm,varchar,NULL,没有预审核医生编码来源,未匹配
+门诊,yshysxm,varchar,NULL,没有预审核医生姓名来源,未匹配
+门诊,sfhlhtmb,smallint,NULL,没有互联互通模板标志来源,未匹配
+门诊,isnew,bit,NULL,没有旧目标表 isNew 标志口径,未匹配
+门诊,gxrqtimestr,varchar,"TO_CHAR(s.""MODIFIED_AT"", 'YYYY-MM-DD HH24:MI:SS')",主表修改时间格式化为字符串,高
+门诊,timetempstr,varbinary,"s.""CREATED_AT""",沿用现有任务约定：主表创建时间；目标 varbinary 转换需运行验证,中
+门诊,createtime,TIMESTAMP,"s.""CREATED_AT""",主表创建时间,高
+门诊,gxrq,TIMESTAMP,"s.""MODIFIED_AT""",主表修改时间,高
+门诊,sys_id,varchar,'WIN60',约定系统标识,高
+门诊,lsnid,bigint,"s.""EMR_SET_ID""",电子病历主键保留于 bigint 血缘字段,中
+门诊,isdelete,varchar,"CASE WHEN s.""IS_DEL"" IN (0, 1) THEN TO_CHAR(s.""IS_DEL"") END",源逻辑删除标志,中
+门诊,timetempstr_cdc,varbinary,NULL,没有 CDC 时间戳二进制字段,未匹配
+门诊,gxrq_cis,TIMESTAMP,NULL,没有独立 CIS 更新时间来源,未匹配
+住院,yljgdm,varchar,"CASE WHEN LENGTH(TO_CHAR(i.""HOSPITAL_SOID"")) <= 32 THEN TO_CHAR(i.""HOSPITAL_SOID"") END",住院病历医院 SOID,高
+住院,qtbljlxh,numeric,"CASE WHEN i.""INP_EMR_SET_ID"" BETWEEN 0 AND 999999999999 THEN i.""INP_EMR_SET_ID"" END",住院病历主键；超出目标 numeric(12) 置空,中
+住院,syxh,INTEGER,"CASE WHEN i.""ENCOUNTER_ID"" BETWEEN 0 AND 2147483647 THEN i.""ENCOUNTER_ID"" END",就诊 ID；超出目标 int 置空,中
+住院,bldm,varchar,"CASE WHEN LENGTH(t.""EMR_MRT_NO"") <= 64 THEN t.""EMR_MRT_NO"" END",住院病历模板编码,中
+住院,blmc,varchar,"CASE WHEN LENGTH(COALESCE(TO_CHAR(i.""INP_EMR_SET_TITLE""), TO_CHAR(t.""EMR_MRT_NAME""))) <= 64 THEN COALESCE(TO_CHAR(i.""INP_EMR_SET_TITLE""), TO_CHAR(t.""EMR_MRT_NAME"")) END",住院病历标题/模板名,中
+住院,blms,varchar,"CASE WHEN LENGTH(t.""EMR_MRT_DESC"") <= 256 THEN t.""EMR_MRT_DESC"" END",住院病历模板描述,中
+住院,blnr,nvarchar,"ic.""INP_EMR_CONTENT_PLAIN_TEXT""",当前历史记录的住院病历完整纯文本,中
+住院,mxfldm,varchar,"CASE WHEN LENGTH(TO_CHAR(c.""EMR_CLASS_CODE"")) <= 12 THEN TO_CHAR(c.""EMR_CLASS_CODE"") END",住院病历分类代码,中
+住院,cjys,varchar,"CASE WHEN LENGTH(e_create.""EMPLOYEE_NO"") <= 6 THEN e_create.""EMPLOYEE_NO"" END",创建医生职工编码,中
+住院,shys,varchar,"CASE WHEN LENGTH(e_review.""EMPLOYEE_NO"") <= 6 THEN e_review.""EMPLOYEE_NO"" END",阅改医生职工编码,中
+住院,cjsj,TIMESTAMP,"COALESCE(i.""INP_EMR_SET_CREATED_AT"", i.""CREATED_AT"")",住院病历创建时间,高
+住院,shsj,TIMESTAMP,"i.""CHECKED_AT""",住院病历阅改时间,中
+住院,yxjl,smallint,"CASE WHEN i.""IS_DEL"" = 0 THEN 1 WHEN i.""IS_DEL"" = 1 THEN 0 END",未删除为有效,中
+住院,tjzt,smallint,"CASE WHEN i.""EMR_SET_SUBMIT_AT"" IS NOT NULL THEN 1 ELSE 0 END",根据提交时间推断提交状态,低
+住院,dyzt,smallint,"CASE WHEN i.""PRINTED_COUNT"" > 0 THEN 1 WHEN i.""PRINTED_COUNT"" = 0 THEN 0 END",根据打印次数推断打印状态,低
+住院,dzqmbz,smallint,"CASE WHEN i.""CA_ALL_SUCCESS_FLAG"" IN (0, 1) THEN i.""CA_ALL_SUCCESS_FLAG"" END",CA 签名成功标志；不代表全部签名状态,低
+住院,containerid,varchar,NULL,病历文件夹可能一病历多条，缺少唯一文件夹选择规则,未匹配
+住院,fssj,TIMESTAMP,"i.""INP_EMR_SET_CREATED_AT""",住院病历创建发生时间,低
+住院,instanceversion,INTEGER,NULL,无可靠来源或转换规则,未匹配
+住院,dczt,smallint,NULL,没有导出状态字段或规则,未匹配
+住院,dcczsj,TIMESTAMP,NULL,没有导出操作时间字段,未匹配
+住院,blxsmc,varchar,"CASE WHEN LENGTH(COALESCE(TO_CHAR(i.""INP_EMR_SET_LIST_TITLE""), TO_CHAR(i.""INP_EMR_SET_TITLE""))) <= 64 THEN COALESCE(TO_CHAR(i.""INP_EMR_SET_LIST_TITLE""), TO_CHAR(i.""INP_EMR_SET_TITLE"")) END",住院病历列表显示标题,中
+住院,tjys,varchar,"CASE WHEN LENGTH(e_submit.""EMPLOYEE_NO"") <= 6 THEN e_submit.""EMPLOYEE_NO"" END",提交医生职工编码,中
+住院,tjsj,TIMESTAMP,"i.""EMR_SET_SUBMIT_AT""",住院病历提交时间,高
+住院,yshysdm,varchar,NULL,没有预审核医生编码来源,未匹配
+住院,yshysxm,varchar,NULL,没有预审核医生姓名来源,未匹配
+住院,sfhlhtmb,smallint,NULL,没有互联互通模板标志来源,未匹配
+住院,isnew,bit,NULL,没有旧目标表 isNew 标志口径,未匹配
+住院,gxrqtimestr,varchar,"TO_CHAR(i.""MODIFIED_AT"", 'YYYY-MM-DD HH24:MI:SS')",住院主表修改时间字符串,高
+住院,timetempstr,varbinary,"i.""CREATED_AT""",沿用创建时间；目标 varbinary 需运行验证,中
+住院,createtime,TIMESTAMP,"i.""CREATED_AT""",住院主表创建时间,高
+住院,gxrq,TIMESTAMP,"i.""MODIFIED_AT""",住院主表修改时间,高
+住院,sys_id,varchar,'WIN60',约定系统标识,高
+住院,lsnid,bigint,"i.""INP_EMR_SET_ID""",住院病历主键保留于 bigint 血缘字段,中
+住院,isdelete,varchar,"CASE WHEN i.""IS_DEL"" IN (0, 1) THEN TO_CHAR(i.""IS_DEL"") END",住院主表逻辑删除标志,中
+住院,timetempstr_cdc,varbinary,NULL,没有 CDC 时间戳二进制字段,未匹配
+住院,gxrq_cis,TIMESTAMP,NULL,没有独立 CIS 更新时间来源,未匹配

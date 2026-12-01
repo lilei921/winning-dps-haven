@@ -1,0 +1,101 @@
+﻿target,targetType,expression,reason,confidence
+yljgdm,varchar,"TO_CHAR(s.""HOSPITAL_SOID"")",结算单医院标识,高
+sjh,varchar,NULL,结算单流水号不等于收据号，未发现独立收据号,未匹配
+patid,varchar,"TO_CHAR(s.""PERSON_ID"")",结算单患者标识,高
+ghsjh,varchar,NULL,来源无可靠字段或业务规则,未匹配
+ghxh,varchar,"e.""ENC_REG_SEQ_NO""",门诊就诊登记流水号；挂号序号口径需复核,中
+fph,varchar,"TO_CHAR(v.""INVOICE_NO"")",结算单关联票据号,高
+fpjxh,numeric,NULL,来源无可靠字段或业务规则,未匹配
+czyh,varchar,"CASE WHEN LENGTH(COALESCE(s.""PAYMENT_SETTLED_EMPLOYEE_NO"", s.""CREATE_EMPLOYEE_NO"")) <= 16 THEN COALESCE(s.""PAYMENT_SETTLED_EMPLOYEE_NO"", s.""CREATE_EMPLOYEE_NO"") END",支付结算人员编码，创建人员编码兜底；超出目标长度 16 时置空，待人工核对,中
+sfrq,timestamp,"s.""SETTLED_AT""",结算日期时间,高
+sfksdm,varchar,"CASE WHEN LENGTH(s.""CREATED_DEPT_NO"") <= 32 THEN s.""CREATED_DEPT_NO"" END",结算单创建科室编码；收费科室口径需复核；超出目标长度 32 时置空，待人工核对,中
+ksdm,varchar,"CASE WHEN LENGTH(e.""ENC_DEPT_NO"") <= 32 THEN e.""ENC_DEPT_NO"" END",就诊科室编码；超出目标长度 32 时置空，待人工核对,中
+hzxm,nvarchar,"CASE WHEN LENGTH(p.""FULL_NAME"") <= 64 THEN p.""FULL_NAME"" END",患者主档姓名；超出目标长度 64 时置空，待人工核对,中
+blh,varchar,"CASE WHEN LENGTH(p.""OMRN"") <= 24 THEN p.""OMRN"" END",门诊号；与原病历号口径需复核；超出目标长度 24 时置空，待人工核对,中
+ybdm,varchar,NULL,来源无可靠字段或业务规则,未匹配
+pzh,varchar,NULL,来源无可靠字段或业务规则,未匹配
+sfzh,varchar,"CASE WHEN LENGTH(p.""IDCARD_NO"") <= 20 THEN p.""IDCARD_NO"" END",患者主档身份证号；超出目标长度 20 时置空，待人工核对,中
+ylxm,varchar,NULL,来源无可靠字段或业务规则,未匹配
+zddm,varchar,NULL,来源无可靠字段或业务规则,未匹配
+dnzhye,decimal,NULL,来源无可靠字段或业务规则,未匹配
+lnzhye,decimal,NULL,来源无可靠字段或业务规则,未匹配
+dwbm,varchar,NULL,来源无可靠字段或业务规则,未匹配
+brlx,char,NULL,来源无可靠字段或业务规则,未匹配
+zje,decimal,"ROUND(s.""SETTLEMENT_RETAIL_AMOUNT"", 4)",结算单零售总金额；按目标精度保留 4 位小数,高
+zfyje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+yhje,decimal,"ROUND(s.""SETTLEMENT_DISCOUNT_AMOUNT"", 4)",结算单优惠金额；按目标精度保留 4 位小数,高
+deje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+zfje,decimal,"ROUND(s.""SETTLEMENT_SELF_PAYING_AMOUNT"", 4)",结算单自负金额；按目标精度保留 4 位小数,高
+zpje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+zph,varchar,NULL,来源无可靠字段或业务规则,未匹配
+xjje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+srje,decimal,"ROUND(s.""SETTLEMENT_ROUNDING_AMOUNT"", 4)",结算单舍入金额；按目标精度保留 4 位小数,高
+qkbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+qkje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+zxlsh,varchar,NULL,来源无可靠字段或业务规则,未匹配
+jslsh,varchar,"CASE WHEN LENGTH(s.""SETTLEMENT_SEQ_NO"") <= 36 THEN s.""SETTLEMENT_SEQ_NO"" END",结算单流水号；超出目标长度 36 时置空，待人工核对,中
+ybjszt,smallint,NULL,来源医保状态值集与目标 smallint 枚举未建立转换关系,未匹配
+zhbz,varchar,NULL,来源无可靠字段或业务规则,未匹配
+tsjh,varchar,NULL,来源无可靠字段或业务规则,未匹配
+jlzt,smallint,NULL,来源无可靠字段或业务规则,未匹配
+cardno,varchar,"CASE WHEN LENGTH(s.""IDENTITY_NO"") <= 32 THEN s.""IDENTITY_NO"" END",当次结算读取的身份标识号码；不一定是卡号；超出目标长度 32 时置空，待人工核对,中
+cardtype,varchar,NULL,来源身份标识类型值集与目标两字符编码未建立转换关系,未匹配
+ghsfbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+mjzbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+jcxh,numeric,"CASE WHEN ABS(se.""ENCOUNTER_SEQ_NO"") < 1000000000000 THEN se.""ENCOUNTER_SEQ_NO"" END",单就诊结算的就诊序号；超出目标数值范围时置空，待人工核对,中
+memo,varchar,"CASE WHEN LENGTH(s.""MEMO"") <= 128 THEN s.""MEMO"" END",结算备注；超出目标长度 128 时置空，待人工核对,中
+tcljje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+zytcljje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+ylkje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+ylkysje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+ylksqxh,varchar,NULL,来源无可靠字段或业务规则,未匹配
+ylkzxlsh,varchar,NULL,来源无可靠字段或业务规则,未匹配
+ylcardno,varchar,"CASE WHEN LENGTH(p.""MED_CARD_NO"") <= 32 THEN p.""MED_CARD_NO"" END",患者主档医保卡号；超出目标长度 32 时置空，待人工核对,中
+qfbsje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+flzfje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+tjbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+qrbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+qrczyh,char,NULL,来源无可靠字段或业务规则,未匹配
+qrrq,timestamp,NULL,来源无可靠字段或业务规则,未匹配
+tcljbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+centerid,varchar,NULL,来源无可靠字段或业务规则,未匹配
+tsghyhje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+tszlyhje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+yflsh,integer,NULL,来源无可靠字段或业务规则,未匹配
+tsyhje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+spzlx,char,NULL,来源无可靠字段或业务规则,未匹配
+gbbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+gbje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+gbtsbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+gbfwwje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+bdyhkje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+bdyhklsh,varchar,NULL,来源无可靠字段或业务规则,未匹配
+ffpbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+zlje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+tjmfbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+jmje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+tfbdyhslbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+yzje,decimal,NULL,需明确应收金额与零售金额的业务口径,未匹配
+lcyhje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+khyh,varchar,NULL,来源无可靠字段或业务规则,未匹配
+lrrq,timestamp,"s.""CREATED_AT""",结算单创建时间,高
+syldyhje,decimal,NULL,来源无可靠字段或业务规则,未匹配
+syldyhbz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+hzdybz,integer,NULL,来源无可靠字段或业务规则,未匹配
+dfbz,integer,NULL,来源无可靠字段或业务规则,未匹配
+dfqsjh,char,NULL,来源无可靠字段或业务规则,未匹配
+yhdm,char,NULL,来源无可靠字段或业务规则,未匹配
+fpdybz,smallint,NULL,来源无可靠字段或业务规则,未匹配
+fpdyrq,timestamp,NULL,来源无可靠字段或业务规则,未匹配
+fpdyczyh,char,NULL,来源无可靠字段或业务规则,未匹配
+isnew,bit,NULL,来源无可靠字段或业务规则,未匹配
+gxrqtimestr,varchar,"TO_CHAR(s.""MODIFIED_AT"", 'YYYY-MM-DD HH24:MI:SS')",结算单更新时间字符串,高
+timetempstr,varbinary,NULL,目标为 varbinary(8)，不能写入来源时间戳,未匹配
+createtime,timestamp,"s.""CREATED_AT""",结算单创建时间,高
+gxrq,timestamp,"s.""MODIFIED_AT""",结算单更新时间,高
+sys_id,varchar,'WIN60',约定的系统标志,高
+lsnid,bigint,NULL,来源无可靠字段或业务规则,未匹配
+isdelete,varchar,"TO_CHAR(s.""IS_DEL"")",结算单逻辑删除标志,高
+timetempstr_cdc,varbinary,NULL,来源无可靠字段或业务规则,未匹配
+yllb,varchar,NULL,来源无可靠字段或业务规则,未匹配
+yydm,varchar,NULL,来源无可靠字段或业务规则,未匹配

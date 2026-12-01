@@ -1,0 +1,386 @@
+﻿目标表编码,目标表名称,目标字段编码,目标字段名称,目标字段说明,目标数据类型,主键,映射表达式,来源字段,置信度,映射依据,备注
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_ID,医技报告标识,检验医技报告单的唯一编码，可以由就诊类型+报告类别+报告编号复合构成,VARCHAR,✓,"COALESCE(oa.TestSN, o.Barcode, o.ExtID)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",中,报告主键规则,目标说明允许复合构成；当前以核收流水/条码/外部医嘱号兜底
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_NO,医技报告单号,,VARCHAR,,"COALESCE(oa.TestSN, o.ExtID, o.Barcode)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.COrder.Barcode（对应样本的条形码）",中,报告单号规则,
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_TITLE,医技报告标题,,VARCHAR,,o.TestsOrdered,PLab.COrder.TestsOrdered（申请的项目 (对应送检项目)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_TITLE_INFO,医技报告标题补充信息,,VARCHAR,,o.TestsNote,PLab.COrder.TestsNote（附加注释）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_DESC,医技报告说明,,VARCHAR,,o.TestsNote,PLab.COrder.TestsNote（附加注释）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_TYPE_ID,医技报告类别标识(源于#MEDTECH_REPORT_TYPE#),,VARCHAR,,'LIS',,中,常量规则,按目标表区分 LIS/MIS 报告类别
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_TYPE_NO,医技报告类别编码,,VARCHAR,,'LIS',,中,常量规则,按目标表区分 LIS/MIS 报告类别
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_TYPE_NAME,医技报告类别名称,,VARCHAR,,'检验报告',,中,常量规则,按目标表区分 LIS/MIS 报告类别
+MEDTECH_LIS_REPORT,检验医技报告,REPORT_AT,报告时间,,TIMESTAMP,,"CONCAT(r.ReportDate, ' ', r.ReportTime)","PLab.CReport.ReportDate（报告日期，即接收到检验结果的日期，主要以该日期来查询, 也可用于Backup通过日期的index得到需要备份的数据）; PLab.CReport.ReportTime（报告时间）",中,时间组合规则,
+MEDTECH_LIS_REPORT,检验医技报告,PERSON_ID,患者ID,全院患者唯一标识，关联患者信息表,VARCHAR,,o.ExtIDPat,PLab.COrder.ExtIDPat（对应的外部病人ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,ENCOUNTER_ID,就诊标识,全院就诊唯一编号,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,ENCOUNTER_TYPE_CODE,就诊类型代码,"138138:门诊,138139:急诊,138140:体检,145235:住院,145236:家床,138141:其他",VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_LIS_REPORT,检验医技报告,ENCOUNTER_TYPE_NO,就诊类型编码-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_LIS_REPORT,检验医技报告,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_LIS_REPORT,检验医技报告,ENC_REG_SEQ_NO,就诊登记流水号,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_LIS_REPORT,检验医技报告,NEWBORN_NO,婴儿序号,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_LIS_REPORT,检验医技报告,MRN,门诊/住院病历号,,VARCHAR,,o.MRN,PLab.COrder.MRN（病案号）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,FULL_NAME,姓名,,VARCHAR,,o.PtName,"PLab.COrder.PtName（病人姓名 应肿瘤医院要求，病人姓名可以为空 Tan,Yingming 20081224）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,GENDER_CODE,性别代码,"50601:未知的性别,50602:男性, 50603:女性,50604:未说明的性别",VARCHAR,,o.PtGender,PLab.COrder.PtGender（病人性别）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,GENDER_NO,性别编码-冗,,VARCHAR,,o.PtGender,PLab.COrder.PtGender（病人性别）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,GENDER_NAME,性别名称-冗,,VARCHAR,,o.PtGender,PLab.COrder.PtGender（病人性别）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,AGE,年龄,,VARCHAR,,o.PtAge,"PLab.COrder.PtAge（病人年龄(一般按整数处理, 在单位为""岁-个月""时, 格式为xx-xx)）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,IDCARD_TYPE_CODE,身份证件类别代码,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_LIS_REPORT,检验医技报告,IDCARD_TYPE_NO,身份证件类别编码-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_LIS_REPORT,检验医技报告,IDCARD_TYPE_NAME,身份证件类别名称-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_LIS_REPORT,检验医技报告,IDCARD_NO,身份证件号码,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_LIS_REPORT,检验医技报告,DEPT_ID,科室标识,关联字典表科室DICT_DEPT,VARCHAR,,o.ExtIDDept,PLab.COrder.ExtIDDept（对应的外部部门(申请部门或者病区)ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,DEPT_NO,科室编码-冗,关联字典表科室DICT_DEPT,VARCHAR,,o.ExtIDDept,PLab.COrder.ExtIDDept（对应的外部部门(申请部门或者病区)ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,DEPT_NAME,科室名称-冗,,VARCHAR,,o.OrderDept,PLab.COrder.OrderDept（申请部门名称）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,WARD_ID,病区标识,关联字典-病区代码,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,WARD_NO,病区编码-冗,关联字典-病区代码,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,WARD_NAME,病区名称-冗,,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,BED_ID,床号标识,关联字典-床位,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,BED_NO,床号编码,关联字典-床位,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,DX_NAME,诊断名称,,VARCHAR,,o.Diagnosis,PLab.COrder.Diagnosis（申请单上的诊断信息）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CLINICAL_SUMMARY,临床摘要,,VARCHAR,,o.TestsNote,PLab.COrder.TestsNote（附加注释）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,EXAM_PURPOSE,检验目的,,VARCHAR,,o.TestsOrdered,PLab.COrder.TestsOrdered（申请的项目 (对应送检项目)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,LABTEST_BARCODE_NO,检验条行码,,VARCHAR,,"COALESCE(oa.Barcode, o.Barcode)",PLab.COrderAcpt.Barcode（对应样本的条形码）; PLab.COrder.Barcode（对应样本的条形码）,高,条码规则,
+MEDTECH_LIS_REPORT,检验医技报告,SPECI_NO,标本编码,,VARCHAR,,o.Specimen,PLab.COrder.Specimen（样本类型 (送检物)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,SPECI_NAME,标本名称,,VARCHAR,,o.Specimen,PLab.COrder.Specimen（样本类型 (送检物)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,SPECI_TEXT,标本说明信息,,VARCHAR,,o.SampleNote,"PLab.COrder.SampleNote（如果采集失败, 保存原因）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,SAMPLED_AT,采样时间,,TIMESTAMP,,o.DtSample,PLab.COrder.DtSample（采样时间）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,SUBMITTED_AT,送检时间,,TIMESTAMP,,o.DtSendSample,"PLab.COrder.DtSendSample（打印送样单时间标记, 保存数据为$Piece($H,"","",2)）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,RECEIVE_AT,接收时间,,TIMESTAMP,,"COALESCE(oa.DtCreated, CONCAT(oa.AcptDate, ' ', oa.AcptTime))","PLab.COrderAcpt.DtCreated（记录创建日期和时间）; PLab.COrderAcpt.AcptDate（接受申请的日期, 可以是核收日期, 或实验室内部录单日期, 主要以该日期来查询）; PLab.COrderAcpt.AcptTime（接受申请的时间）",中,核收时间规则,
+MEDTECH_LIS_REPORT,检验医技报告,REQ_DOCTOR_BY,申请医生代码,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,o.ExtIDDoc,PLab.COrder.ExtIDDoc（对应的外部医生ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,REQ_DOCTOR_BY_NO,申请医生编码-冗,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,o.ExtIDDoc,PLab.COrder.ExtIDDoc（对应的外部医生ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,REQ_DOCTOR_BY_NAME,申请医生名称-冗,,VARCHAR,,o.OrderDoc,PLab.COrder.OrderDoc（申请医生姓名）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,REQ_AT,申请时间,,TIMESTAMP,,"CONCAT(o.OrderDate, ' ', o.OrderTime)",PLab.COrder.OrderDate（申请日期，主要以该日期来查询申请单）; PLab.COrder.OrderTime（申请时间）,高,申请时间组合规则,
+MEDTECH_LIS_REPORT,检验医技报告,EXEC_DEPT_ID,检验/检查科室标识,关联字典表科室DICT_DEPT,VARCHAR,,o.ProcessLab,"PLab.COrder.ProcessLab（处理该申请的部门(检验科, 或专业实验室)）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,EXEC_DEPT_NO,检验/检查科室编码-冗,关联字典表科室DICT_DEPT,VARCHAR,,o.ProcessLab,"PLab.COrder.ProcessLab（处理该申请的部门(检验科, 或专业实验室)）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,EXEC_DEPT_NAME,检验/检查科室名称-冗,,VARCHAR,,o.ProcessLab,"PLab.COrder.ProcessLab（处理该申请的部门(检验科, 或专业实验室)）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,INSPECTION_OPERATOR_ID,检验/检查医生标识,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.TechTest,PLab.COrderAcpt.TechTest（报告上的检验师）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,INSPECTION_BY_NO,检验/检查医生编码,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.TechTest,PLab.COrderAcpt.TechTest（报告上的检验师）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,INSPECTION_BY_NAME,检验/检查医生姓名,,VARCHAR,,oa.TechTest,PLab.COrderAcpt.TechTest（报告上的检验师）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,INSPECTION_AT,检验/检查时间,,TIMESTAMP,,oa.DtCreated,PLab.COrderAcpt.DtCreated（记录创建日期和时间）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CHECK_OPERATOR_ID,核对人员标识,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.TechValid,PLab.COrderAcpt.TechValid（报告的审核者）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CHECK_BY_NO,核对/审核操作员编码,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.TechValid,PLab.COrderAcpt.TechValid（报告的审核者）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CHECK_BY_NAME,核对/审核姓名,,VARCHAR,,oa.TechValid,PLab.COrderAcpt.TechValid（报告的审核者）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CHECK_OPERATOR_AT,核对日期时间,,TIMESTAMP,,oa.DtValidate,PLab.COrderAcpt.DtValidate（审核时间(报告时间)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,EVALUATION_OPERATOR_ID,评价医生标识,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,EVALUATION_BY_NO,评价/报告医生编码,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,EVALUATION_BY_NAME,评价/报告医生姓名,,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,EVALUATION_AT,评价时间,,TIMESTAMP,,"CONCAT(r.ReportDate, ' ', r.ReportTime)","PLab.CReport.ReportDate（报告日期，即接收到检验结果的日期，主要以该日期来查询, 也可用于Backup通过日期的index得到需要备份的数据）; PLab.CReport.ReportTime（报告时间）",中,报告时间规则,
+MEDTECH_LIS_REPORT,检验医技报告,EVALUATION_CONTENT,评价内容,,VARCHAR,,r.KeepResult,PLab.CReport.KeepResult（如果这里保存有值，这个值是原始测量值，那么TestResult是修改值）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,INFECTIOUS_DISEASE_FLAG,传染病标志,"98175:是,98176:否",VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT,检验医技报告,INFECTIOUS_DISEASE_RPT_NO,传染病报告单号,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT,检验医技报告,CRITICAL_FLAG,危急标志,"98175:是,98176:否",VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT,检验医技报告,CV_REPORT_NO,危急值报告单号,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_STATUS,医技报告状态代码,"399210563:送检,399585589:预发布,436610:已发布,436595:撤销...",VARCHAR,,oa.Status,"PLab.COrderAcpt.Status（状态 10, 15, 20, 30, 40.）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_STATUS_NO,医技报告状态编码,,VARCHAR,,oa.Status,"PLab.COrderAcpt.Status（状态 10, 15, 20, 30, 40.）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_STATUS_NAME,医技报告状态名称,,VARCHAR,,oa.Status,"PLab.COrderAcpt.Status（状态 10, 15, 20, 30, 40.）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,MEMO,备注,,VARCHAR,,o.TestsNote,PLab.COrder.TestsNote（附加注释）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CA_AT,CA签名时间,,TIMESTAMP,,NULL,,低,未匹配,源结构未见可直接对应字段
+MEDTECH_LIS_REPORT,检验医技报告,CA_SIGN_NAME,CA签名信息,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT,检验医技报告,MEDTECH_RPT_RECEIVE_AT,领取报告日期,,TIMESTAMP,,NULL,,低,未匹配,源结构未见可直接对应字段
+MEDTECH_LIS_REPORT,检验医技报告,IMAGE_FTP_ADDRESS,检验原始报告地址,,VARCHAR,,dev.ReportFile,PTangible.CLabDevice.ReportFile（对应的报告格式文件）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CLIN_REQ_NO,电子申请单序号,,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CLIN_ORDER_NO,医嘱序号,,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CLIN_ORDER_ITEM_NO,医嘱项序号,,VARCHAR,,o.OrdLabs,PLab.COrder.OrdLabs（申请的项目对应的医嘱对象列表）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CLI_ORDER_REQ_BY_NO,临床医嘱申请人编码,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,o.ExtIDDoc,PLab.COrder.ExtIDDoc（对应的外部医生ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CLI_ORDER_REQ_BY_NAME,临床医嘱申请人名称,,VARCHAR,,o.OrderDoc,PLab.COrder.OrderDoc（申请医生姓名）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CLI_ORDER_REQ_AT,临床医嘱申请时间,,TIMESTAMP,,"CONCAT(o.OrderDate, ' ', o.OrderTime)",PLab.COrder.OrderDate（申请日期，主要以该日期来查询申请单）; PLab.COrder.OrderTime（申请时间）,高,申请时间组合规则,
+MEDTECH_LIS_REPORT,检验医技报告,PUBLISH_AT,发布时间,,TIMESTAMP,,"CONCAT(r.ReportDate, ' ', r.ReportTime)","PLab.CReport.ReportDate（报告日期，即接收到检验结果的日期，主要以该日期来查询, 也可用于Backup通过日期的index得到需要备份的数据）; PLab.CReport.ReportTime（报告时间）",中,报告时间规则,
+MEDTECH_LIS_REPORT,检验医技报告,PUBLISHER_BY,发布医生标识,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,PUBLISHER_BY_NO,发布医生编码-冗,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,PUBLISHER_BY_NAME,发布医生姓名-冗,,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,RPT_CORRECT_FLAG,检验报告正确标志,"98175:是,98176:否",VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT,检验医技报告,APPROVE_AT,报告批准时间,,TIMESTAMP,,oa.DtValidate,PLab.COrderAcpt.DtValidate（审核时间(报告时间)）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,CHARGE_FLAG,收费标志,"98175:是,98176:否",VARCHAR,,o.IsCharged,PLab.COrder.IsCharged（是否已计过费用）,高,人工规则,
+MEDTECH_LIS_REPORT,检验医技报告,HOSPITAL_AREA_NO,院区编码-统计专用,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT,检验医技报告,MC_LMP_DESC,生理周期描述信息,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段
+MEDTECH_LIS_REPORT,检验医技报告,HOSPITAL_SOID,医院SOID,"填写业务数据所属院区或医疗机构,能区分院区填院区，不能区分填医疗机构ID。",VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_LIS_REPORT,检验医技报告,SYS_SOID,系统SOID,,VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_LIS_REPORT,检验医技报告,IS_DEL,逻辑删除,,SMALLINT,,0,,高,默认值规则,
+MEDTECH_LIS_REPORT,检验医技报告,CREATED_AT,创建日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_LIS_REPORT,检验医技报告,MODIFIED_AT,最后修改日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,MEDTECH_RPT_RESULT_ID,医技报告结果标识,院内检验医技报告结果明细记录唯一编码,VARCHAR,✓,"CONCAT_WS('_', COALESCE(oa.TestSN, o.Barcode, o.ExtID), r.TestItem)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.CReport.TestItem（做的检验项目(包含有仪器)）",中,结果主键规则,源报告项未见独立明细 ID，使用报告单号+检验项目构造
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,MEDTECH_RPT_RESULT_NO,医技报告结果序号,,VARCHAR,,r.TestItem,PLab.CReport.TestItem（做的检验项目(包含有仪器)）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,MEDTECH_RPT_ID,医技报告标识,检验医技报告单的唯一编码，关联MEDTECH_LIS_REPORT,VARCHAR,,"COALESCE(oa.TestSN, o.Barcode, o.ExtID)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",中,报告主键规则,目标说明允许复合构成；当前以核收流水/条码/外部医嘱号兜底
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,MEDTECH_RPT_NO,医技报告单号,,VARCHAR,,"COALESCE(oa.TestSN, o.ExtID, o.Barcode)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.COrder.Barcode（对应样本的条形码）",中,报告单号规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,MEDTECH_RPT_TYPE_NO,医技报告类别编码,,VARCHAR,,'LIS',,中,常量规则,按目标表区分 LIS/MIS 报告类别
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,ENCOUNTER_TYPE_NO,就诊类型编码,,VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,PERSON_ID,患者ID,全院患者唯一标识，关联患者信息表,VARCHAR,,o.ExtIDPat,PLab.COrder.ExtIDPat（对应的外部病人ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,ENCOUNTER_ID,就诊标识,全院就诊唯一编号,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_INDEX_ID,检验指标标识,,VARCHAR,,r.TestItem,PLab.CReport.TestItem（做的检验项目(包含有仪器)）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_INDEX_CODE,检验指标代码,DHCV00496 检验指标代码,VARCHAR,,r.TestItem,PLab.CReport.TestItem（做的检验项目(包含有仪器)）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_INDEX_NO,检验指标编码-冗,,VARCHAR,,r.TestItem,PLab.CReport.TestItem（做的检验项目(包含有仪器)）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_INDEX_NAME,检验指标名称-冗,,VARCHAR,,r.TestName,PLab.CReport.TestName（用于项目名称显示，即这里存值的话，为多值处理时copy的名字，以此来显示测试名）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_INDEX_ABBR,检验指标英文缩写,,VARCHAR,,dt.DisplayCode,PTangible.CLabDeviceTest.DisplayCode（用于显示的编码）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_RESULT,检验结果,,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_RESULT_UNIT_CODE,检验结果单位代码,DHCV00755 检验结果单位代码,VARCHAR,,r.ValueUnit,PLab.CReport.ValueUnit（结果单位 基础设置：仪器、仪器项目相关类 表：PTangible.CLabDevice 表：PTangible.CLabDeviceTest）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_RESULT_UNIT_NO,检验结果单位编码,,VARCHAR,,r.ValueUnit,PLab.CReport.ValueUnit（结果单位 基础设置：仪器、仪器项目相关类 表：PTangible.CLabDevice 表：PTangible.CLabDeviceTest）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_RESULT_UNIT,检验结果单位,,VARCHAR,,r.ValueUnit,PLab.CReport.ValueUnit（结果单位 基础设置：仪器、仪器项目相关类 表：PTangible.CLabDevice 表：PTangible.CLabDeviceTest）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_RESULT_TYPE_CODE,检验结果类型代码,"377022:字符,377023:数值",VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_RESULT_TYPE_NO,检验结果类型编码-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_RESULT_TYPE_NAME,检验结果类型名称-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_REF_VALUE,检验结果参考值,,VARCHAR,,r.RefRange,PLab.CReport.RefRange（参考值范围）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_RESULT_STATUS,检验结果高低值状态代码,"377028:正常,464932:异常,377029:偏低,377030:偏高,377031:阳性,377032:弱阳性,464933:不确定",VARCHAR,,r.TestResultFlag,PLab.CReport.TestResultFlag（检验结果的标记值为：L或H，代表高低。 • relationship TheOrderAcpt As PLab.COrderAcpt  [Inverse = ReportItems; Cardinality = one;] 对应的接收申请）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_RESULT_STATUS_NO,检验结果高低值状态编码-冗,,VARCHAR,,r.TestResultFlag,PLab.CReport.TestResultFlag（检验结果的标记值为：L或H，代表高低。 • relationship TheOrderAcpt As PLab.COrderAcpt  [Inverse = ReportItems; Cardinality = one;] 对应的接收申请）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LABTEST_RESULT_STATUS_NAME,检验结果高低值状态名称-冗,,VARCHAR,,r.TestResultFlag,PLab.CReport.TestResultFlag（检验结果的标记值为：L或H，代表高低。 • relationship TheOrderAcpt As PLab.COrderAcpt  [Inverse = ReportItems; Cardinality = one;] 对应的接收申请）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LAB_EXAM_METHOD_CODE,检验方法,,VARCHAR,,lt.TestMethod,PClinic.ClabTest.TestMethod（使用的测试方法）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LAB_EXAM_METHOD_NO,检验方法编码,,VARCHAR,,lt.TestMethod,PClinic.ClabTest.TestMethod（使用的测试方法）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,LAB_EXAM_METHOD_NAME,检验方法名称,,VARCHAR,,lt.TestMethod,PClinic.ClabTest.TestMethod（使用的测试方法）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,CRITICAL_VALUE,危急值参考值,,VARCHAR,,r.RefRange,PLab.CReport.RefRange（参考值范围）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,CRITICAL_FLAG,危急标志,"98175:是,98176:否",VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,CV_REPORT_NO,危急值报告单号,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,INFECTIOUS_DISEASE_FLAG,传染病标志,"98175:是,98176:否",VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,INFECTIOUS_DISEASE_RPT_NO,传染病报告单号,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,PRINT_SERIAL_NUMBER,打印序号(排序序号）,,INTEGER,,dt.OrderPrt,PTangible.CLabDeviceTest.OrderPrt（打印的项目需要按照指定的顺序打印出来）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,PRINT_GROUP_NUMBER,打印分组序号,,INTEGER,,dt.OrderPrt,PTangible.CLabDeviceTest.OrderPrt（打印的项目需要按照指定的顺序打印出来）,高,人工规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,HOSPITAL_SOID,医院SOID,"填写业务数据所属院区或医疗机构,能区分院区填院区，不能区分填医疗机构ID。",VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,SYS_SOID,系统SOID,,VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,IS_DEL,逻辑删除,,SMALLINT,,0,,高,默认值规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,CREATED_AT,创建日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_LIS_REPORT_RESULT,检验医技报告结果,MODIFIED_AT,最后修改日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,MEDTECH_RPT_EXT_ID,医技报告扩展信息标识,院内检验医技报告扩展明细信息唯一编码,VARCHAR,✓,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,MEDTECH_RPT_EXT_NO,医技报告扩展信息序号,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,MEDTECH_RPT_ID,医技报告标识,检验医技报告单的唯一编码，关联MEDTECH_LIS_REPORT,VARCHAR,,"COALESCE(oa.TestSN, o.Barcode, o.ExtID)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",中,报告主键规则,目标说明允许复合构成；当前以核收流水/条码/外部医嘱号兜底
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,MEDTECH_RPT_NO,医技报告单号,,VARCHAR,,"COALESCE(oa.TestSN, o.ExtID, o.Barcode)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.COrder.Barcode（对应样本的条形码）",中,报告单号规则,
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,MEDTECH_RPT_TYPE_NO,医技报告类别编码,,VARCHAR,,'LIS',,中,常量规则,按目标表区分 LIS/MIS 报告类别
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,ENCOUNTER_TYPE_NO,就诊类型编码,,VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,PERSON_ID,患者ID,全院患者唯一标识，关联患者信息表,VARCHAR,,o.ExtIDPat,PLab.COrder.ExtIDPat（对应的外部病人ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,ENCOUNTER_ID,就诊标识,全院就诊唯一编号,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,LABTEST_EXTENSION_TYPE_NO,检验描述扩展信息类别编码,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,LABTEST_EXTENSION_TYPE_NAME,检验描述扩展信息类别名称,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,LABTEST_EXTENSION_NO,检验描述扩展信息编码,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,LABTEST_EXTENSION_NAME,检验描述扩展信息名称,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,LABTEST_EXTENSION_DESC,检验描述扩展信息详细描述,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,LABTEST_EXTENSION_OBJ_NO,检验描述扩展信息文件类型,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,LABTEST_EXTENSION_OBJ,检验描述扩展信息文件对象,,TEXT,,NULL,,低,未匹配,源结构未见可直接对应字段
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,SEQ_NO,排序序号,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,HOSPITAL_SOID,医院SOID,"填写业务数据所属院区或医疗机构,能区分院区填院区，不能区分填医疗机构ID。",VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,SYS_SOID,系统SOID,,VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,IS_DEL,逻辑删除,,SMALLINT,,0,,高,默认值规则,
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,CREATED_AT,创建日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_LIS_REPORT_EXT,检验报告扩展信息,MODIFIED_AT,最后修改日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_ID,医技报告标识（医技报告单号）,微生物医技报告单的唯一编码，可以由就诊类型+报告类别+报告编号复合构成,VARCHAR,✓,"COALESCE(oa.TestSN, o.Barcode, o.ExtID)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",中,报告主键规则,目标说明允许复合构成；当前以核收流水/条码/外部医嘱号兜底
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_NO,医技报告单号,,VARCHAR,,"COALESCE(oa.TestSN, o.ExtID, o.Barcode)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.COrder.Barcode（对应样本的条形码）",中,报告单号规则,
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_TITLE,医技报告标题,,VARCHAR,,o.TestsOrdered,PLab.COrder.TestsOrdered（申请的项目 (对应送检项目)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_TITLE_INFO,医技报告标题补充信息,,VARCHAR,,o.TestsNote,PLab.COrder.TestsNote（附加注释）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_DESC,医技报告说明,,VARCHAR,,o.TestsNote,PLab.COrder.TestsNote（附加注释）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_TYPE_ID,医技报告类别标识(源于#MEDTECH_REPORT_TYPE#),,VARCHAR,,'MIS',,中,常量规则,按目标表区分 LIS/MIS 报告类别
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_TYPE_NO,医技报告类别编码-冗,,VARCHAR,,'MIS',,中,常量规则,按目标表区分 LIS/MIS 报告类别
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_TYPE_NAME,医技报告类别名称-冗,,VARCHAR,,'微生物报告',,中,常量规则,按目标表区分 LIS/MIS 报告类别
+MEDTECH_MIS_REPORT,微生物医技报告,REPORT_AT,报告时间,,TIMESTAMP,,"CONCAT(r.ReportDate, ' ', r.ReportTime)","PLab.CReport.ReportDate（报告日期，即接收到检验结果的日期，主要以该日期来查询, 也可用于Backup通过日期的index得到需要备份的数据）; PLab.CReport.ReportTime（报告时间）",中,时间组合规则,
+MEDTECH_MIS_REPORT,微生物医技报告,PERSON_ID,患者ID,全院患者唯一标识，关联患者信息表,VARCHAR,,o.ExtIDPat,PLab.COrder.ExtIDPat（对应的外部病人ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,ENCOUNTER_ID,就诊标识,全院就诊唯一编号,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,ENCOUNTER_TYPE_CODE,就诊类型代码,"138138:门诊,138139:急诊,138140:体检,145235:住院,145236:家床,138141:其他",VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_MIS_REPORT,微生物医技报告,ENCOUNTER_TYPE_NO,就诊类型编码-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_MIS_REPORT,微生物医技报告,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_MIS_REPORT,微生物医技报告,ENC_REG_SEQ_NO,就诊登记流水号,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_MIS_REPORT,微生物医技报告,NEWBORN_NO,婴儿序号,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_MIS_REPORT,微生物医技报告,MRN,门诊/住院病历号,,VARCHAR,,o.MRN,PLab.COrder.MRN（病案号）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,FULL_NAME,姓名,,VARCHAR,,o.PtName,"PLab.COrder.PtName（病人姓名 应肿瘤医院要求，病人姓名可以为空 Tan,Yingming 20081224）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,GENDER_CODE,性别代码,"50601:未知的性别,50602:男性, 50603:女性,50604:未说明的性别",VARCHAR,,o.PtGender,PLab.COrder.PtGender（病人性别）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,GENDER_NO,性别编码-冗,,VARCHAR,,o.PtGender,PLab.COrder.PtGender（病人性别）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,GENDER_NAME,性别名称-冗,,VARCHAR,,o.PtGender,PLab.COrder.PtGender（病人性别）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,AGE,年龄,,VARCHAR,,o.PtAge,"PLab.COrder.PtAge（病人年龄(一般按整数处理, 在单位为""岁-个月""时, 格式为xx-xx)）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,IDCARD_TYPE_CODE,身份证件类别代码,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_MIS_REPORT,微生物医技报告,IDCARD_TYPE_NO,身份证件类别编码-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_MIS_REPORT,微生物医技报告,IDCARD_TYPE_NAME,身份证件类别名称-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_MIS_REPORT,微生物医技报告,IDCARD_NO,身份证件号码,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_MIS_REPORT,微生物医技报告,DEPT_ID,科室标识,关联字典表科室DICT_DEPT,VARCHAR,,o.ExtIDDept,PLab.COrder.ExtIDDept（对应的外部部门(申请部门或者病区)ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,DEPT_NO,科室编码-冗,关联字典表科室DICT_DEPT,VARCHAR,,o.ExtIDDept,PLab.COrder.ExtIDDept（对应的外部部门(申请部门或者病区)ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,DEPT_NAME,科室名称-冗,,VARCHAR,,o.OrderDept,PLab.COrder.OrderDept（申请部门名称）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,WARD_ID,病区标识,关联字典-病区代码,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,WARD_NO,病区编码-冗,关联字典-病区代码,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,WARD_NAME,病区名称-冗,,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,BED_ID,床号标识,关联字典-床位,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,BED_NO,床号编码,关联字典-床位,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,DX_NAME,诊断名称,,VARCHAR,,o.Diagnosis,PLab.COrder.Diagnosis（申请单上的诊断信息）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CLINICAL_SUMMARY,临床摘要,,VARCHAR,,o.TestsNote,PLab.COrder.TestsNote（附加注释）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,EXAM_PURPOSE,检查目的,,VARCHAR,,o.TestsOrdered,PLab.COrder.TestsOrdered（申请的项目 (对应送检项目)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,LABTEST_BARCODE_NO,检验条行码,,VARCHAR,,"COALESCE(oa.Barcode, o.Barcode)",PLab.COrderAcpt.Barcode（对应样本的条形码）; PLab.COrder.Barcode（对应样本的条形码）,高,条码规则,
+MEDTECH_MIS_REPORT,微生物医技报告,SPECI_NO,标本编码,,VARCHAR,,o.Specimen,PLab.COrder.Specimen（样本类型 (送检物)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,SPECI_NAME,标本名称,,VARCHAR,,o.Specimen,PLab.COrder.Specimen（样本类型 (送检物)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,SPECI_TEXT,标本说明信息,,VARCHAR,,o.SampleNote,"PLab.COrder.SampleNote（如果采集失败, 保存原因）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,SAMPLED_AT,采样时间,,TIMESTAMP,,o.DtSample,PLab.COrder.DtSample（采样时间）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,SUBMITTED_AT,送检时间,,TIMESTAMP,,o.DtSendSample,"PLab.COrder.DtSendSample（打印送样单时间标记, 保存数据为$Piece($H,"","",2)）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,RECEIVE_AT,接收时间,,TIMESTAMP,,"COALESCE(oa.DtCreated, CONCAT(oa.AcptDate, ' ', oa.AcptTime))","PLab.COrderAcpt.DtCreated（记录创建日期和时间）; PLab.COrderAcpt.AcptDate（接受申请的日期, 可以是核收日期, 或实验室内部录单日期, 主要以该日期来查询）; PLab.COrderAcpt.AcptTime（接受申请的时间）",中,核收时间规则,
+MEDTECH_MIS_REPORT,微生物医技报告,REQ_DOCTOR_BY,申请医生代码,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,o.ExtIDDoc,PLab.COrder.ExtIDDoc（对应的外部医生ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,REQ_DOCTOR_BY_NO,申请医生编码-冗,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,o.ExtIDDoc,PLab.COrder.ExtIDDoc（对应的外部医生ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,REQ_DOCTOR_BY_NAME,申请医生名称-冗,,VARCHAR,,o.OrderDoc,PLab.COrder.OrderDoc（申请医生姓名）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,REQ_AT,申请时间,,TIMESTAMP,,"CONCAT(o.OrderDate, ' ', o.OrderTime)",PLab.COrder.OrderDate（申请日期，主要以该日期来查询申请单）; PLab.COrder.OrderTime（申请时间）,高,申请时间组合规则,
+MEDTECH_MIS_REPORT,微生物医技报告,EXEC_DEPT_ID,检验/检查科室标识,关联字典表科室DICT_DEPT,VARCHAR,,o.ProcessLab,"PLab.COrder.ProcessLab（处理该申请的部门(检验科, 或专业实验室)）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,EXEC_DEPT_NO,检验/检查科室编码-冗,关联字典表科室DICT_DEPT,VARCHAR,,o.ProcessLab,"PLab.COrder.ProcessLab（处理该申请的部门(检验科, 或专业实验室)）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,EXEC_DEPT_NAME,检验/检查科室名称-冗,,VARCHAR,,o.ProcessLab,"PLab.COrder.ProcessLab（处理该申请的部门(检验科, 或专业实验室)）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,INSPECTION_OPERATOR_ID,检验/检查医生标识,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.TechTest,PLab.COrderAcpt.TechTest（报告上的检验师）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,INSPECTION_BY_NO,检验/检查医生编码,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.TechTest,PLab.COrderAcpt.TechTest（报告上的检验师）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,INSPECTION_BY_NAME,检验/检查医生姓名,,VARCHAR,,oa.TechTest,PLab.COrderAcpt.TechTest（报告上的检验师）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,INSPECTION_AT,检验/检查时间,,TIMESTAMP,,oa.DtCreated,PLab.COrderAcpt.DtCreated（记录创建日期和时间）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CHECK_OPERATOR_ID,核对人员标识,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.TechValid,PLab.COrderAcpt.TechValid（报告的审核者）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CHECK_BY_NO,核对/审核操作员编码,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.TechValid,PLab.COrderAcpt.TechValid（报告的审核者）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CHECK_BY_NAME,核对/审核姓名,,VARCHAR,,oa.TechValid,PLab.COrderAcpt.TechValid（报告的审核者）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CHECK_OPERATOR_AT,核对日期时间,,TIMESTAMP,,oa.DtValidate,PLab.COrderAcpt.DtValidate（审核时间(报告时间)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,EVALUATION_OPERATOR_ID,评价医生标识,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,EVALUATION_BY_NO,评价/报告医生编码,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,EVALUATION_BY_NAME,评价/报告医生姓名,,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,EVALUATION_AT,评价时间,,TIMESTAMP,,"CONCAT(r.ReportDate, ' ', r.ReportTime)","PLab.CReport.ReportDate（报告日期，即接收到检验结果的日期，主要以该日期来查询, 也可用于Backup通过日期的index得到需要备份的数据）; PLab.CReport.ReportTime（报告时间）",中,报告时间规则,
+MEDTECH_MIS_REPORT,微生物医技报告,EVALUATION_CONTENT,评价内容,,VARCHAR,,r.KeepResult,PLab.CReport.KeepResult（如果这里保存有值，这个值是原始测量值，那么TestResult是修改值）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,INFECTIOUS_DISEASE_FLAG,传染病标志,"98175:是,98176:否",VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_MIS_REPORT,微生物医技报告,INFECTIOUS_DISEASE_RPT_NO,传染病报告单号,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_MIS_REPORT,微生物医技报告,CRITICAL_FLAG,危急标志,"98175:是,98176:否",VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_MIS_REPORT,微生物医技报告,CV_REPORT_NO,危急值报告单号,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_STATUS,医技报告状态代码,"399210563:送检,399585589:预发布,436610:已发布,436595:撤销...",VARCHAR,,oa.Status,"PLab.COrderAcpt.Status（状态 10, 15, 20, 30, 40.）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_STATUS_NO,医技报告状态编码,,VARCHAR,,oa.Status,"PLab.COrderAcpt.Status（状态 10, 15, 20, 30, 40.）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_STATUS_NAME,医技报告状态名称,,VARCHAR,,oa.Status,"PLab.COrderAcpt.Status（状态 10, 15, 20, 30, 40.）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,MEMO,备注,,VARCHAR,,o.TestsNote,PLab.COrder.TestsNote（附加注释）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CA_AT,CA签名时间,,TIMESTAMP,,NULL,,低,未匹配,源结构未见可直接对应字段
+MEDTECH_MIS_REPORT,微生物医技报告,CA_SIGN_NAME,CA签名信息,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_MIS_REPORT,微生物医技报告,MEDTECH_RPT_RECEIVE_AT,领取报告日期,,TIMESTAMP,,NULL,,低,未匹配,源结构未见可直接对应字段
+MEDTECH_MIS_REPORT,微生物医技报告,EXAM_RPT_LIST,检验项目报告图片集合,,VARCHAR,,dev.ReportFile,PTangible.CLabDevice.ReportFile（对应的报告格式文件）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,IMAGE_FTP_ADDRESS,检验原始报告地址,,VARCHAR,,dev.ReportFile,PTangible.CLabDevice.ReportFile（对应的报告格式文件）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CLIN_REQ_NO,电子申请单序号,,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CLIN_ORDER_NO,医嘱序号,,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CLIN_ORDER_ITEM_NO,医嘱项序号,,VARCHAR,,o.OrdLabs,PLab.COrder.OrdLabs（申请的项目对应的医嘱对象列表）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CLI_ORDER_REQ_BY_NO,临床医嘱申请人编码,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,o.ExtIDDoc,PLab.COrder.ExtIDDoc（对应的外部医生ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CLI_ORDER_REQ_BY_NAME,临床医嘱申请人名称,,VARCHAR,,o.OrderDoc,PLab.COrder.OrderDoc（申请医生姓名）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CLI_ORDER_REQ_AT,临床医嘱申请时间,,TIMESTAMP,,"CONCAT(o.OrderDate, ' ', o.OrderTime)",PLab.COrder.OrderDate（申请日期，主要以该日期来查询申请单）; PLab.COrder.OrderTime（申请时间）,高,申请时间组合规则,
+MEDTECH_MIS_REPORT,微生物医技报告,PUBLISH_AT,发布时间,,TIMESTAMP,,"CONCAT(r.ReportDate, ' ', r.ReportTime)","PLab.CReport.ReportDate（报告日期，即接收到检验结果的日期，主要以该日期来查询, 也可用于Backup通过日期的index得到需要备份的数据）; PLab.CReport.ReportTime（报告时间）",中,报告时间规则,
+MEDTECH_MIS_REPORT,微生物医技报告,PUBLISHER_BY,发布医生标识,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,PUBLISHER_BY_NO,发布医生编码-冗,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,PUBLISHER_BY_NAME,发布医生姓名-冗,,VARCHAR,,oa.RptReader,PLab.COrderAcpt.RptReader（阅读报告的医生）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,RPT_CORRECT_FLAG,检验报告正确标志,"98175:是,98176:否",VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_MIS_REPORT,微生物医技报告,APPROVE_AT,报告批准时间,,TIMESTAMP,,oa.DtValidate,PLab.COrderAcpt.DtValidate（审核时间(报告时间)）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CHARGE_FLAG,收费标志,"98175:是,98176:否",VARCHAR,,o.IsCharged,PLab.COrder.IsCharged（是否已计过费用）,高,人工规则,
+MEDTECH_MIS_REPORT,微生物医技报告,HOSPITAL_AREA_NO,院区编码-统计专用,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_MIS_REPORT,微生物医技报告,HOSPITAL_SOID,医院SOID,"填写业务数据所属院区或医疗机构,能区分院区填院区，不能区分填医疗机构ID。",VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_MIS_REPORT,微生物医技报告,SYS_SOID,系统SOID,,VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_MIS_REPORT,微生物医技报告,IS_DEL,逻辑删除,,SMALLINT,,0,,高,默认值规则,
+MEDTECH_MIS_REPORT,微生物医技报告,CREATED_AT,创建日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_MIS_REPORT,微生物医技报告,MODIFIED_AT,最后修改日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MEDTECH_RPT_RESULT_ID,医技报告结果标识,院内微生物医技报告结果明细记录唯一编码,VARCHAR,✓,"CONCAT_WS('_', COALESCE(oa.TestSN, o.Barcode, o.ExtID), r.TestItem)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.CReport.TestItem（做的检验项目(包含有仪器)）",中,结果主键规则,源报告项未见独立明细 ID，使用报告单号+检验项目构造
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MEDTECH_RPT_RESULT_NO,医技报告结果序号,,VARCHAR,,r.TestItem,PLab.CReport.TestItem（做的检验项目(包含有仪器)）,高,人工规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MEDTECH_RPT_ID,医技报告标识,微生物医技报告单的唯一编码，关联MEDTECH_MIS_REPORT,VARCHAR,,"COALESCE(oa.TestSN, o.Barcode, o.ExtID)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",中,报告主键规则,目标说明允许复合构成；当前以核收流水/条码/外部医嘱号兜底
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MEDTECH_RPT_NO,医技报告单号,,VARCHAR,,"COALESCE(oa.TestSN, o.ExtID, o.Barcode)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.COrder.Barcode（对应样本的条形码）",中,报告单号规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MEDTECH_RPT_TYPE_NO,医技报告类别编码,,VARCHAR,,'MIS',,中,常量规则,按目标表区分 LIS/MIS 报告类别
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,ENCOUNTER_TYPE_NO,就诊类型编码,,VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,PERSON_ID,患者ID,全院患者唯一标识，关联患者信息表,VARCHAR,,o.ExtIDPat,PLab.COrder.ExtIDPat（对应的外部病人ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,ENCOUNTER_ID,就诊标识,全院就诊唯一编号,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MIS_RPT_TYPE_CODE,微生物报告分类代码,"377039:培养报告,377040:涂片报告,377041:鉴定阴性报告,377042:药敏阳性报告",VARCHAR,,NULL,,低,未匹配,源结构未见微生物报告分类字段
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MIS_RPT_TYPE_NO,微生物报告分类编码-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见微生物报告分类字段
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MIS_RPT_TYPE_NAME,微生物报告分类名称-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见微生物报告分类字段
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MIS_TEST_METHOD_CODE,微生物检验方法代码,"377045:仪器,377046:抗酸染色,377047:墨汁染色,377048:革兰染色,377049:标本涂片评估",VARCHAR,,lt.TestMethod,PClinic.ClabTest.TestMethod（使用的测试方法）,高,人工规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MIS_TEST_METHOD_NO,微生物检验方法编码-冗,,VARCHAR,,lt.TestMethod,PClinic.ClabTest.TestMethod（使用的测试方法）,高,人工规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MIS_TEST_METHOD_NAME,微生物检验方法名称-冗,,VARCHAR,,lt.TestMethod,PClinic.ClabTest.TestMethod（使用的测试方法）,高,人工规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,RESULT_FLAG,培养有结果标志,"98175:是,98176:否",VARCHAR,,r.TestResultFlag,PLab.CReport.TestResultFlag（检验结果的标记值为：L或H，代表高低。 • relationship TheOrderAcpt As PLab.COrderAcpt  [Inverse = ReportItems; Cardinality = one;] 对应的接收申请）,高,人工规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MIS_CULTURE_RESULT,微生物培养结果,,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,HOSPITAL_SOID,医院SOID,"填写业务数据所属院区或医疗机构,能区分院区填院区，不能区分填医疗机构ID。",VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,SYS_SOID,系统SOID,,VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,IS_DEL,逻辑删除,,SMALLINT,,0,,高,默认值规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,CREATED_AT,创建日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_MIS_REPORT_RESULT,微生物医技报告结果,MODIFIED_AT,最后修改日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MIS_RPT_AUT_RESULT_ID,医技微生物检验鉴定结果标识,院内微生物鉴定结果明细记录唯一编码,VARCHAR,✓,"CONCAT_WS('_', COALESCE(oa.TestSN, o.Barcode, o.ExtID), r.TestItem)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.CReport.TestItem（做的检验项目(包含有仪器)）",低,鉴定结果主键兜底,源结构未见细菌/鉴定专表，以报告项目兜底，需微生物接口表补充后复核
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MIS_RPT_AUT_RESULT_NO,微生物检验鉴定结果序号,,VARCHAR,,"CONCAT_WS('_', COALESCE(oa.TestSN, o.Barcode, o.ExtID), r.TestItem)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.CReport.TestItem（做的检验项目(包含有仪器)）",低,鉴定结果主键兜底,源结构未见细菌/鉴定专表，以报告项目兜底，需微生物接口表补充后复核
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MEDTECH_RPT_ID,医技报告标识,微生物医技报告单的唯一编码，关联MEDTECH_MIS_REPORT,VARCHAR,,"COALESCE(oa.TestSN, o.Barcode, o.ExtID)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",中,报告主键规则,目标说明允许复合构成；当前以核收流水/条码/外部医嘱号兜底
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MEDTECH_RPT_NO,医技报告单号,,VARCHAR,,"COALESCE(oa.TestSN, o.ExtID, o.Barcode)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.COrder.Barcode（对应样本的条形码）",中,报告单号规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MEDTECH_RPT_RESULT_ID,医技报告结果标识,院内微生物医技报告结果明细记录唯一编码，关联MEDTECH_MIS_REPORT_RESULT,VARCHAR,,"CONCAT_WS('_', COALESCE(oa.TestSN, o.Barcode, o.ExtID), r.TestItem)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.CReport.TestItem（做的检验项目(包含有仪器)）",中,结果主键规则,源报告项未见独立明细 ID，使用报告单号+检验项目构造
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MEDTECH_RPT_TYPE_NO,医技报告类别编码,,VARCHAR,,'MIS',,中,常量规则,按目标表区分 LIS/MIS 报告类别
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,ENCOUNTER_TYPE_NO,就诊类型编码,,VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,PERSON_ID,患者ID,全院患者唯一标识，关联患者信息表,VARCHAR,,o.ExtIDPat,PLab.COrder.ExtIDPat（对应的外部病人ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,ENCOUNTER_ID,就诊标识,全院就诊唯一编号,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MEDTECH_RPT_RESULT_NO,医技报告结果序号,,VARCHAR,,r.TestItem,PLab.CReport.TestItem（做的检验项目(包含有仪器)）,高,人工规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,BACTERIA_ID,细菌ID,,VARCHAR,,NULL,,低,未匹配,源结构未见独立细菌鉴定字段，需补充微生物明细表
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,BACTERIA_CODE,细菌代码,"432938:铅黄肠球菌,432947:乳酪短杆菌,432948:非发酵棒杆菌非发酵亚种,...",VARCHAR,,NULL,,低,未匹配,源结构未见独立细菌鉴定字段，需补充微生物明细表
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,BACTERIA_NO,细菌编码,,VARCHAR,,NULL,,低,未匹配,源结构未见独立细菌鉴定字段，需补充微生物明细表
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,BACTERIA_ABBREV_ENG_NAME,细菌英文名（缩写）,,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,BACTERIA_ENG_NAME,细菌英文名（全）,,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,BACTERIA_NAME,细菌名称,,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,RPT_RESULT_AT,检出时间,,TIMESTAMP,,NULL,,低,未匹配,源结构未见可直接对应字段
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MULTI_DRUG_RESISTANT_FLAG,多重耐药菌标志,"98175:是,98176:否",VARCHAR,,NULL,,低,未匹配,源结构未见独立细菌鉴定字段，需补充微生物明细表
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MULTIPLE_RESISTANT_CODE,多重耐药代码,,VARCHAR,,NULL,,低,未匹配,源结构未见独立细菌鉴定字段，需补充微生物明细表
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MULTIPLE_RESISTANT_NO,多重耐药编码,,VARCHAR,,NULL,,低,未匹配,源结构未见独立细菌鉴定字段，需补充微生物明细表
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MULTIPLE_RESISTANT_NAME,多重耐药名称,,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,BACTERIAL_QUANTITY_LEVEL,标本培养出的细菌数量程度,,VARCHAR,,NULL,,低,未匹配,源结构未见独立细菌鉴定字段，需补充微生物明细表
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,COLONY_COUNT_DESC,菌落计数描述,,VARCHAR,,NULL,,低,未匹配,源结构未见独立细菌鉴定字段，需补充微生物明细表
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,BACTERIA_EVALUATION,鉴定结果评价,,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,BACTERIA_MEMO,细菌备注,,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,DRUG_RSS_MECH_DESC,耐药机制描述,,VARCHAR,,NULL,,低,未匹配,源结构未见独立细菌鉴定字段，需补充微生物明细表
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,EVALUATION_CONTENT,综合评价,,VARCHAR,,r.KeepResult,PLab.CReport.KeepResult（如果这里保存有值，这个值是原始测量值，那么TestResult是修改值）,高,人工规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,INFECTIOUS_DISEASE_RPT_NO,传染病报告单号,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,CHARGE_FLAG,收费标志,"98175:是,98176:否",VARCHAR,,o.IsCharged,PLab.COrder.IsCharged（是否已计过费用）,高,人工规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,HOSPITAL_SOID,医院SOID,"填写业务数据所属院区或医疗机构,能区分院区填院区，不能区分填医疗机构ID。",VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,SYS_SOID,系统SOID,,VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,IS_DEL,逻辑删除,,SMALLINT,,0,,高,默认值规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,CREATED_AT,创建日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_MIS_REPORT_AUT_RESULT,微生物医技报告鉴定结果,MODIFIED_AT,最后修改日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,DRUG_SENS_RESULT_ID,药敏结果标识,院内微生物药敏检验结果唯一编码,VARCHAR,✓,"CONCAT_WS('_', COALESCE(oa.TestSN, o.Barcode, o.ExtID), r.TestItem)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.CReport.TestItem（做的检验项目(包含有仪器)）",低,药敏主键兜底,源结构未见药敏专表，以报告项目兜底，需药敏接口表补充后复核
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,DRUG_SENS_RESULT_NO,药敏结果序号,,VARCHAR,,"CONCAT_WS('_', COALESCE(oa.TestSN, o.Barcode, o.ExtID), r.TestItem)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）; PLab.CReport.TestItem（做的检验项目(包含有仪器)）",低,药敏主键兜底,源结构未见药敏专表，以报告项目兜底，需药敏接口表补充后复核
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,MIS_RPT_AUT_RESULT_ID,医技微生物检验鉴定结果标识,"院内微生物鉴定结果明细记录唯一编码,关联MEDTECH_MIS_REPORT_AUT_RESULT表",VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,MIS_RPT_AUT_RESULT_NO,微生物检验鉴定结果序号,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,PERSON_ID,患者ID,全院患者唯一标识，关联患者信息表,VARCHAR,,o.ExtIDPat,PLab.COrder.ExtIDPat（对应的外部病人ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,ENCOUNTER_ID,就诊标识,全院就诊唯一编号,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,ANTIBIOTIC_CODE,抗生素代码,,VARCHAR,,r.TestItem,PLab.CReport.TestItem（做的检验项目(包含有仪器)）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,ANTIBIOTIC_NO,抗生素编码-冗,,VARCHAR,,r.TestItem,PLab.CReport.TestItem（做的检验项目(包含有仪器)）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,ANTIBIOTIC_NAME,抗生素名称-冗,,VARCHAR,,r.TestName,PLab.CReport.TestName（用于项目名称显示，即这里存值的话，为多值处理时copy的名字，以此来显示测试名）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,ANTIBIOTIC_ABBR,抗生素英文缩写,,VARCHAR,,r.TestName,PLab.CReport.TestName（用于项目名称显示，即这里存值的话，为多值处理时copy的名字，以此来显示测试名）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,AST_RESULT,抗生素检测结果值,,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,AST_RESULT2,抗生素检测结果值(定量结果),,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,AST_REF_VALUE,抗生素结果参考值,,VARCHAR,,r.RefRange,PLab.CReport.RefRange（参考值范围）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,AST_UNIT,抗生素检测结果单位,,VARCHAR,,r.ValueUnit,PLab.CReport.ValueUnit（结果单位 基础设置：仪器、仪器项目相关类 表：PTangible.CLabDevice 表：PTangible.CLabDeviceTest）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,DRUG_SENS_METHOD_CODE,药敏方法代码,"377057:MIC,377058:E-TEST,377059:DISK",VARCHAR,,lt.TestMethod,PClinic.ClabTest.TestMethod（使用的测试方法）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,DRUG_SENS_METHOD_NO,药敏方法编码-冗,,VARCHAR,,lt.TestMethod,PClinic.ClabTest.TestMethod（使用的测试方法）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,DRUG_SENS_METHOD_NAME,药敏方法名称-冗,,VARCHAR,,lt.TestMethod,PClinic.ClabTest.TestMethod（使用的测试方法）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,DRUG_SENS_METHOD_ABBR,药敏方法英文缩写,,VARCHAR,,lt.TestMethod,PClinic.ClabTest.TestMethod（使用的测试方法）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,DRUG_SENS_RESULT_AT,药敏结果时间,,TIMESTAMP,,"CONCAT(r.ReportDate, ' ', r.ReportTime)","PLab.CReport.ReportDate（报告日期，即接收到检验结果的日期，主要以该日期来查询, 也可用于Backup通过日期的index得到需要备份的数据）; PLab.CReport.ReportTime（报告时间）",低,药敏时间兜底,源结构未见药敏结果时间，暂用报告时间
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,DRUG_SENS_RESULT_CODE,药敏结果代码,"64236:耐药,136204:敏感,136205:污染,136206:未做",VARCHAR,,r.TestResultFlag,PLab.CReport.TestResultFlag（检验结果的标记值为：L或H，代表高低。 • relationship TheOrderAcpt As PLab.COrderAcpt  [Inverse = ReportItems; Cardinality = one;] 对应的接收申请）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,RESULT_NO,药敏结果编码,,VARCHAR,,r.TestResultFlag,PLab.CReport.TestResultFlag（检验结果的标记值为：L或H，代表高低。 • relationship TheOrderAcpt As PLab.COrderAcpt  [Inverse = ReportItems; Cardinality = one;] 对应的接收申请）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,RESULT_NAME,药敏结果名称,,VARCHAR,,r.TestResultFlag,PLab.CReport.TestResultFlag（检验结果的标记值为：L或H，代表高低。 • relationship TheOrderAcpt As PLab.COrderAcpt  [Inverse = ReportItems; Cardinality = one;] 对应的接收申请）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,AST_RESULT2_NO,解释分类编码(定量结果),,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,AST_RESULT2_NAME,解释分类名称(定量结果),,VARCHAR,,r.TestResult,PLab.CReport.TestResult（检验结果）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,CHARGE_FLAG,收费标志,"98175:是,98176:否",VARCHAR,,o.IsCharged,PLab.COrder.IsCharged（是否已计过费用）,高,人工规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,SEQ_NO,排序序号,,VARCHAR,,NULL,,低,未匹配,源结构未见可直接对应字段，建议接字典/业务维表补充
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,HOSPITAL_SOID,医院SOID,"填写业务数据所属院区或医疗机构,能区分院区填院区，不能区分填医疗机构ID。",VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,SYS_SOID,系统SOID,,VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,IS_DEL,逻辑删除,,SMALLINT,,0,,高,默认值规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,CREATED_AT,创建日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_MIS_DRUG_SENS_RESULT,微生物药敏结果,MODIFIED_AT,最后修改日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_LAB_RPT_X_CLIN_ORDER,实验室报告与医嘱对应关系,MEDTECH_RPT_ID,医技报告单号,根据医技报告类别编码，关联LIS、MIS、RIS等医技报告,VARCHAR,✓,"COALESCE(oa.TestSN, o.Barcode, o.ExtID)","PLab.COrderAcpt.TestSN（上机测试序号）; PLab.COrder.Barcode（对应样本的条形码）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",中,报告主键规则,目标说明允许复合构成；当前以核收流水/条码/外部医嘱号兜底
+MEDTECH_LAB_RPT_X_CLIN_ORDER,实验室报告与医嘱对应关系,MEDTECH_RPT_TYPE_NO,医技报告类别编码,,VARCHAR,✓,'LIS',,中,常量规则,按目标表区分 LIS/MIS 报告类别
+MEDTECH_LAB_RPT_X_CLIN_ORDER,实验室报告与医嘱对应关系,ENCOUNTER_TYPE_NO,就诊类型编码,,VARCHAR,✓,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_LAB_RPT_X_CLIN_ORDER,实验室报告与医嘱对应关系,CLIN_ORDER_ITEM_NO,医嘱项序号,依据就诊类型编码，关联门诊或住院临床医嘱项目,VARCHAR,✓,o.OrdLabs,PLab.COrder.OrdLabs（申请的项目对应的医嘱对象列表）,高,人工规则,
+MEDTECH_LAB_RPT_X_CLIN_ORDER,实验室报告与医嘱对应关系,CLIN_ORDER_NO,医嘱序号,,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_LAB_RPT_X_CLIN_ORDER,实验室报告与医嘱对应关系,CLIN_REQ_NO,电子申请单序号,,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_LAB_RPT_X_CLIN_ORDER,实验室报告与医嘱对应关系,HOSPITAL_SOID,医院SOID,"填写业务数据所属院区或医疗机构,能区分院区填院区，不能区分填医疗机构ID。",VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_LAB_RPT_X_CLIN_ORDER,实验室报告与医嘱对应关系,SYS_SOID,系统SOID,,VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_LAB_RPT_X_CLIN_ORDER,实验室报告与医嘱对应关系,IS_DEL,逻辑删除,,SMALLINT,,0,,高,默认值规则,
+MEDTECH_LAB_RPT_X_CLIN_ORDER,实验室报告与医嘱对应关系,CREATED_AT,创建日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_LAB_RPT_X_CLIN_ORDER,实验室报告与医嘱对应关系,MODIFIED_AT,最后修改日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,REQ_ITEM_ID,检验申请单项目标识,检验申请单申请项目唯一序号,VARCHAR,✓,"COALESCE(cl.TheLabTest, o.OrdLabs, o.ExtID)","PClinic.CordLab.TheLabTest（该医嘱对应的检验项目）; PLab.COrder.OrdLabs（申请的项目对应的医嘱对象列表）; PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",中,申请项目主键规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,MEDTECH_LIS_REQ_ID,检验申请单标识,全院唯一检验申请序号,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,ENCOUNTER_ID,就诊标识,全院就诊唯一编号,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,ENCOUNTER_TYPE_CODE,就诊类型代码,"138138:门诊,138139:急诊,138140:体检,145235:住院,145236:家床,138141:其他",VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,ENCOUNTER_TYPE_NO,就诊类型编码-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,,VARCHAR,,NULL,,低,未匹配,源结构未见明确就诊类型字段，可由外部医嘱来源或登记信息补充
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,ENC_REG_SEQ_NO,就诊登记流水号,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,PERSON_ID,患者ID,全院患者唯一标识，关联患者信息表,VARCHAR,,o.ExtIDPat,PLab.COrder.ExtIDPat（对应的外部病人ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,FULL_NAME,患者姓名,,VARCHAR,,o.PtName,"PLab.COrder.PtName（病人姓名 应肿瘤医院要求，病人姓名可以为空 Tan,Yingming 20081224）",高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,MRN,门诊/住院病历号,,VARCHAR,,o.MRN,PLab.COrder.MRN（病案号）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,NEWBORN_NO,婴儿序号,,VARCHAR,,NULL,,低,未匹配,源结构未见患者证件/登记流水字段
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,HIS_REQ_NO,His申请单号,同MEDTECH_LIS_REPORT表的CLIN_REQ_NO关联,VARCHAR,,o.ExtID,"PLab.COrder.ExtID（申请单来源的外部ID, 比如医嘱号）",高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,MEDTECH_LIS_REQ_NO,源系统申请序号,,VARCHAR,,o.Barcode,PLab.COrder.Barcode（对应样本的条形码）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,REQ_AT,申请日期,,TIMESTAMP,,"CONCAT(o.OrderDate, ' ', o.OrderTime)",PLab.COrder.OrderDate（申请日期，主要以该日期来查询申请单）; PLab.COrder.OrderTime（申请时间）,高,申请时间组合规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,REQ_DEPT_CODE,申请科室代码,"关联科室字典表DICT_DEPT,该项目必填",VARCHAR,,o.ExtIDDept,PLab.COrder.ExtIDDept（对应的外部部门(申请部门或者病区)ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,REQ_DEPT_NO,申请科室编码-冗,"关联科室字典表DICT_DEPT,该项目必填",VARCHAR,,o.ExtIDDept,PLab.COrder.ExtIDDept（对应的外部部门(申请部门或者病区)ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,REQ_DEPT_NAME,申请科室名称-冗,,VARCHAR,,o.OrderDept,PLab.COrder.OrderDept（申请部门名称）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,REQ_WARD_CODE,申请病区代码,关联字典-病区代码,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,REQ_WARD_NO,申请病区编码-冗,关联字典-病区代码,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,REQ_WARD_NAME,申请病区名称-冗,,VARCHAR,,o.WardRoom,PLab.COrder.WardRoom（住院患者的病房）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,REQ_DOCTOR_BY,申请医生代码,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,o.ExtIDDoc,PLab.COrder.ExtIDDoc（对应的外部医生ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,REQ_DOCTOR_BY_NO,申请医生编码-冗,关联DICT_EMPLOYEE字典-员工代码,VARCHAR,,o.ExtIDDoc,PLab.COrder.ExtIDDoc（对应的外部医生ID (应该是HMIS中的)）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,REQ_DOCTOR_BY_NAME,申请医生名称-冗,,VARCHAR,,o.OrderDoc,PLab.COrder.OrderDoc（申请医生姓名）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,ITEM_TYPE_CODE,申请项目类型,,VARCHAR,,cl.OrdType,"PClinic.CordLab.OrdType（医嘱类型, 比如Lab/Med, 等等）",高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,ITEM_CODE,申请项目代码(参考:当申请项目类型为1 时为临床收费项目代码，为 0 项目代码),,VARCHAR,,"COALESCE(lt.Code, ord.ExtID, cl.TheLabTest)","PClinic.ClabTest.Code（项目编码(内部), 唯一）; PClinic.AOrderable.ExtID（考虑与外部系统连接, 该医嘱的外部编码）; PClinic.CordLab.TheLabTest（该医嘱对应的检验项目）",中,申请项目代码规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,ITEM_NO,申请项目编码,,VARCHAR,,"COALESCE(lt.Code, ord.ExtID, cl.TheLabTest)","PClinic.ClabTest.Code（项目编码(内部), 唯一）; PClinic.AOrderable.ExtID（考虑与外部系统连接, 该医嘱的外部编码）; PClinic.CordLab.TheLabTest（该医嘱对应的检验项目）",中,申请项目编码规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,ITEM_NAME,申请项目名称,,VARCHAR,,"COALESCE(lt.Name, ord.Name, o.TestsOrdered)",PClinic.ClabTest.Name（项目中文名）; PClinic.AOrderable.Name（项目中文名）; PLab.COrder.TestsOrdered（申请的项目 (对应送检项目)）,中,申请项目名称规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,ITEM_QTY,申请项目数量,,NUMERIC,,1,,中,常量规则,源结构未见数量，默认单项目数量 1
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,ITEM_UNIT,申请项目单位,,VARCHAR,,NULL,,低,未匹配,源结构未见申请项目单位
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,URGENT_FLAG,加急标志,"98175:是,98176:否",VARCHAR,,o.Priority,PLab.COrder.Priority（优先级）,高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,CURRENT_STATUS,当前记录状态,,VARCHAR,,o.Status,"PLab.COrder.Status（= ,10,20,25,30,35,40,50,0,-1)  [InitialExpression = 10;] 申请单状态 VALUELIST = ""10, 20, 25, 30, 35, 40, 50, 0 ,-1""）",高,人工规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,HOSPITAL_SOID,医院SOID,"填写业务数据所属院区或医疗机构,能区分院区填院区，不能区分填医疗机构ID。",VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,SYS_SOID,系统SOID,,VARCHAR,✓,NULL,,低,未匹配,机构/系统 SOID 需由任务参数或维表补充
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,IS_DEL,逻辑删除,,SMALLINT,,0,,高,默认值规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,CREATED_AT,创建日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,
+MEDTECH_LIS_REQ_ITEM,医技检验申请项目,MODIFIED_AT,最后修改日期时间,,TIMESTAMP,,CURRENT_TIMESTAMP,,中,默认值规则,

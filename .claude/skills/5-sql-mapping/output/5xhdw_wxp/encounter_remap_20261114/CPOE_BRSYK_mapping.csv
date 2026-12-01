@@ -1,0 +1,154 @@
+﻿target,targetType,sourceTable,sourceField,expression,reason,confidence
+yljgdm,varchar,INP_ENCOUNTER,HOSPITAL_SOID,"CASE WHEN LENGTH(TO_CHAR(s.""HOSPITAL_SOID"")) <= 32 THEN TO_CHAR(s.""HOSPITAL_SOID"") END",HOSPITAL_SOID 语义对应；超长置空,中
+emrxh,decimal,INP_ENCOUNTER,EMPI,"CASE WHEN s.""EMPI"" BETWEEN 0 AND 999999999 THEN s.""EMPI"" END",EMPI 语义对应；超出目标 DECIMAL(9) 置空,中
+syxh,decimal,INP_ENCOUNTER,ENCOUNTER_ID,"CASE WHEN s.""ENCOUNTER_ID"" BETWEEN 0 AND 999999999 THEN s.""ENCOUNTER_ID"" END",ENCOUNTER_ID 语义对应；超出目标 DECIMAL(9) 置空,中
+patid,decimal,INP_ENCOUNTER,PERSON_ID,"CASE WHEN s.""PERSON_ID"" BETWEEN 0 AND 999999999 THEN s.""PERSON_ID"" END",PERSON_ID 语义对应；超出目标 DECIMAL(9) 置空,中
+blh,varchar,INP_ENCOUNTER,IMRN,"CASE WHEN LENGTH(s.""IMRN"") <= 24 THEN s.""IMRN"" END",IMRN 语义对应；超长置空,中
+mzh,varchar,INP_ENCOUNTER,OMRN,"CASE WHEN LENGTH(s.""OMRN"") <= 24 THEN s.""OMRN"" END",OMRN 语义对应；超长置空,中
+hzxm,nvarchar,INP_ENCOUNTER,PERSON_NAME,"CASE WHEN LENGTH(s.""PERSON_NAME"") <= 64 THEN s.""PERSON_NAME"" END",PERSON_NAME 语义对应；超长置空,中
+py,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+wb,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+sfzh,varchar,INP_ENCOUNTER,IDCARD_NO,"CASE WHEN LENGTH(s.""IDCARD_NO"") <= 20 THEN s.""IDCARD_NO"" END",IDCARD_NO 语义对应；超长置空,中
+sex,varchar,INP_ENCOUNTER,GENDER_NO,"CASE WHEN LENGTH(s.""GENDER_NO"") <= 4 THEN s.""GENDER_NO"" END",GENDER_NO 语义对应；超长置空,中
+brnl,INTEGER,INP_ENCOUNTER,AGE,"CASE WHEN REGEXP_LIKE(s.""AGE"", '^[0-9]+$') AND TO_NUMBER(s.""AGE"") <= 2147483647 THEN TO_NUMBER(s.""AGE"") END",年龄文本转数值并检查范围,中
+xsnl,varchar,INP_ENCOUNTER,AGE,"CASE WHEN LENGTH(s.""AGE"") <= 16 THEN s.""AGE"" END",AGE 语义对应；超长置空,中
+birth,varchar,INP_ENCOUNTER,BIRTH_DATE,"CASE WHEN LENGTH(s.""BIRTH_DATE"") <= 32 THEN s.""BIRTH_DATE"" END",BIRTH_DATE 语义对应；超长置空,中
+brzt,INTEGER,INP_ENCOUNTER,INP_STATUS_CODE,"CASE WHEN s.""INP_STATUS_CODE"" BETWEEN 0 AND 9999999999 THEN s.""INP_STATUS_CODE"" END",INP_STATUS_CODE 语义对应；超出目标 INTEGER(10) 置空,中
+ycqbz,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ksdm,varchar,INP_ENCOUNTER,CURRENT_DEPT_NO,"CASE WHEN LENGTH(s.""CURRENT_DEPT_NO"") <= 32 THEN s.""CURRENT_DEPT_NO"" END",CURRENT_DEPT_NO 语义对应；超长置空,中
+ksmc,varchar,INP_ENCOUNTER,CURRENT_DEPT_NAME,"CASE WHEN LENGTH(s.""CURRENT_DEPT_NAME"") <= 32 THEN s.""CURRENT_DEPT_NAME"" END",CURRENT_DEPT_NAME 语义对应；超长置空,中
+bqdm,varchar,INP_ENCOUNTER,CURRENT_WARD_NO,"CASE WHEN LENGTH(s.""CURRENT_WARD_NO"") <= 32 THEN s.""CURRENT_WARD_NO"" END",CURRENT_WARD_NO 语义对应；超长置空,中
+bqmc,varchar,INP_ENCOUNTER,CURRENT_WARD_NAME,"CASE WHEN LENGTH(s.""CURRENT_WARD_NAME"") <= 32 THEN s.""CURRENT_WARD_NAME"" END",CURRENT_WARD_NAME 语义对应；超长置空,中
+ysdm,varchar,INP_ENCOUNTER,INP_DOC_NO,"CASE WHEN LENGTH(s.""INP_DOC_NO"") <= 32 THEN s.""INP_DOC_NO"" END",INP_DOC_NO 语义对应；超长置空,中
+ysxm,varchar,INP_ENCOUNTER,INP_DOC_NAME,"CASE WHEN LENGTH(s.""INP_DOC_NAME"") <= 64 THEN s.""INP_DOC_NAME"" END",INP_DOC_NAME 语义对应；超长置空,中
+cwdm,varchar,INP_ENCOUNTER,CURRENT_BED_NO,"CASE WHEN LENGTH(s.""CURRENT_BED_NO"") <= 32 THEN s.""CURRENT_BED_NO"" END",CURRENT_BED_NO 语义对应；超长置空,中
+hldm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+hlmc,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ssdm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ssmc,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+czyh,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+lrrq,TIMESTAMP,INP_ENCOUNTER,CREATED_AT,"s.""CREATED_AT""",CREATED_AT 语义对应,高
+ryrq,TIMESTAMP,INP_ENCOUNTER,ADM_AT,"s.""ADM_AT""",ADM_AT 语义对应,高
+rqrq,TIMESTAMP,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+cyrq,TIMESTAMP,INP_ENCOUNTER,,"CASE WHEN REGEXP_LIKE(SUBSTR(s.""DISCHARGED_FROM_HOSPITAL_DATE"",1,10), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') THEN TO_DATE(SUBSTR(s.""DISCHARGED_FROM_HOSPITAL_DATE"",1,10), 'YYYY-MM-DD') END",出院日期文本；异常日期需运行核验,中
+cqrq,TIMESTAMP,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+wzjb,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+wzjbmc,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+zddm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+zdmc,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+yjdx,DECIMAL,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+yjbj,DECIMAL,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ryfs,varchar,INP_ENCOUNTER,ADM_PATH_NO,"CASE WHEN LENGTH(s.""ADM_PATH_NO"") <= 2 THEN s.""ADM_PATH_NO"" END",ADM_PATH_NO 语义对应；超长置空,中
+ryfsmc,varchar,INP_ENCOUNTER,ADM_PATH_NAME,"CASE WHEN LENGTH(s.""ADM_PATH_NAME"") <= 32 THEN s.""ADM_PATH_NAME"" END",ADM_PATH_NAME 语义对应；超长置空,中
+cyfs,varchar,INP_ENCOUNTER,DISCH_OUTCOME_NO,"CASE WHEN LENGTH(s.""DISCH_OUTCOME_NO"") <= 2 THEN s.""DISCH_OUTCOME_NO"" END",DISCH_OUTCOME_NO 语义对应；超长置空,中
+cyfsmc,varchar,INP_ENCOUNTER,DISCH_OUTCOME_NAME,"CASE WHEN LENGTH(s.""DISCH_OUTCOME_NAME"") <= 32 THEN s.""DISCH_OUTCOME_NAME"" END",DISCH_OUTCOME_NAME 语义对应；超长置空,中
+gdxmrq,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+jgbz,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+yebz,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ybdm,varchar,INP_ENCOUNTER,MED_INSUR_TYPE_NO,"CASE WHEN LENGTH(s.""MED_INSUR_TYPE_NO"") <= 32 THEN s.""MED_INSUR_TYPE_NO"" END",MED_INSUR_TYPE_NO 语义对应；超长置空,中
+ybsm,varchar,INP_ENCOUNTER,MED_INSUR_TYPE_NAME,"CASE WHEN LENGTH(s.""MED_INSUR_TYPE_NAME"") <= 64 THEN s.""MED_INSUR_TYPE_NAME"" END",MED_INSUR_TYPE_NAME 语义对应；超长置空,中
+pzlx,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+brlx,varchar,INP_ENCOUNTER,PERSON_CATEGORY_NO,"CASE WHEN LENGTH(s.""PERSON_CATEGORY_NO"") <= 2 THEN s.""PERSON_CATEGORY_NO"" END",PERSON_CATEGORY_NO 语义对应；超长置空,中
+pzh,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+cardno,varchar,INP_ENCOUNTER,CARD_NO,"CASE WHEN LENGTH(s.""CARD_NO"") <= 32 THEN s.""CARD_NO"" END",CARD_NO 语义对应；超长置空,中
+cardtype,varchar,INP_ENCOUNTER,CARD_TYPE_NO,"CASE WHEN LENGTH(s.""CARD_TYPE_NO"") <= 2 THEN s.""CARD_TYPE_NO"" END",CARD_TYPE_NO 语义对应；超长置空,中
+sbkh,varchar,INP_ENCOUNTER,SOCIAL_SECURITY_NO,"CASE WHEN LENGTH(s.""SOCIAL_SECURITY_NO"") <= 32 THEN s.""SOCIAL_SECURITY_NO"" END",SOCIAL_SECURITY_NO 语义对应；超长置空,中
+qtkh,varchar,INP_ENCOUNTER,HEALTH_CARD_NO,"CASE WHEN LENGTH(s.""HEALTH_CARD_NO"") <= 32 THEN s.""HEALTH_CARD_NO"" END",HEALTH_CARD_NO 语义对应；超长置空,中
+dwbm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+zhbz,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+lxr,varchar,INP_ENCOUNTER,CONTACT_NAME,"CASE WHEN LENGTH(s.""CONTACT_NAME"") <= 32 THEN s.""CONTACT_NAME"" END",CONTACT_NAME 语义对应；超长置空,中
+lxrgx,varchar,INP_ENCOUNTER,CONTACT_RELATIONSHIP_NO,"CASE WHEN LENGTH(s.""CONTACT_RELATIONSHIP_NO"") <= 32 THEN s.""CONTACT_RELATIONSHIP_NO"" END",CONTACT_RELATIONSHIP_NO 语义对应；超长置空,中
+lxrdh,varchar,INP_ENCOUNTER,CONTACT_PHONE,"CASE WHEN LENGTH(s.""CONTACT_PHONE"") <= 16 THEN s.""CONTACT_PHONE"" END",CONTACT_PHONE 语义对应；超长置空,中
+lxrdz,varchar,INP_ENCOUNTER,CONTACT_ADDR_DETAIL,"CASE WHEN LENGTH(s.""CONTACT_ADDR_DETAIL"") <= 64 THEN s.""CONTACT_ADDR_DETAIL"" END",CONTACT_ADDR_DETAIL 语义对应；超长置空,中
+zycs,INTEGER,INP_ENCOUNTER,INP_COUNT,"CASE WHEN s.""INP_COUNT"" BETWEEN 0 AND 9999999999 THEN s.""INP_COUNT"" END",INP_COUNT 语义对应；超出目标 INTEGER(10) 置空,中
+zhye,DECIMAL,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ybljje,DECIMAL,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+tcljje,DECIMAL,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+centerid,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+memo,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+cyzddm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+cyzdmc,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+opsdm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+opsmc,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+bagxbz,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+qjcybz,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+brnlsm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+blgdbz,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+brnldw,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+yexh,decimal,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+blgdsj,TIMESTAMP,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+gbbz,bit,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+mzzdys,char,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+hlzdm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+hlzmc,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ylzdm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ylzmc,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+sfbrbz,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+tz,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+islcljbz,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+zdqrbz,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+hyzk,varchar,INP_ENCOUNTER,MARITAL_STATUS_NO,"CASE WHEN LENGTH(s.""MARITAL_STATUS_NO"") <= 4 THEN s.""MARITAL_STATUS_NO"" END",MARITAL_STATUS_NO 语义对应；超长置空,中
+zydm,varchar,INP_ENCOUNTER,OCCUPATION_NO,"CASE WHEN LENGTH(s.""OCCUPATION_NO"") <= 4 THEN s.""OCCUPATION_NO"" END",OCCUPATION_NO 语义对应；超长置空,中
+csddm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+qxdm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+mzdm,varchar,INP_ENCOUNTER,NATION_NO,"CASE WHEN LENGTH(s.""NATION_NO"") <= 4 THEN s.""NATION_NO"" END",NATION_NO 语义对应；超长置空,中
+gjdm,varchar,INP_ENCOUNTER,NATIONALITY_NO,"CASE WHEN LENGTH(s.""NATIONALITY_NO"") <= 4 THEN s.""NATIONALITY_NO"" END",NATIONALITY_NO 语义对应；超长置空,中
+jgssdm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+jgqxdm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+gzdw,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+dwdz,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+dwdh,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+dwyb,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+hkdz,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+hkdh,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+hkyb,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+dqdz,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+gdbz,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ybjkid,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+gmxx,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+jynx,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+brxz,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+cssj,char,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+whcd,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+dqdz_s,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+dqdz_x,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+dqdzdh,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+dqdzyb,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+lxdw,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+lxyb,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+bscsz,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+zjxy,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+zzysdm,varchar,INP_ENCOUNTER,CHIEF_DOC_NO,"CASE WHEN LENGTH(s.""CHIEF_DOC_NO"") <= 32 THEN s.""CHIEF_DOC_NO"" END",CHIEF_DOC_NO 语义对应；超长置空,中
+zzysxm,varchar,INP_ENCOUNTER,CHIEF_DOC_NAME,"CASE WHEN LENGTH(s.""CHIEF_DOC_NAME"") <= 64 THEN s.""CHIEF_DOC_NAME"" END",CHIEF_DOC_NAME 语义对应；超长置空,中
+zrysdm,varchar,INP_ENCOUNTER,DUTY_DOC_NO,"CASE WHEN LENGTH(s.""DUTY_DOC_NO"") <= 32 THEN s.""DUTY_DOC_NO"" END",DUTY_DOC_NO 语义对应；超长置空,中
+zrysxm,varchar,INP_ENCOUNTER,DUTY_DOC_NAME,"CASE WHEN LENGTH(s.""DUTY_DOC_NAME"") <= 64 THEN s.""DUTY_DOC_NAME"" END",DUTY_DOC_NAME 语义对应；超长置空,中
+xxh,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+bmjb,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+drgbz,bit,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+blno,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ryksdm,varchar,INP_ENCOUNTER,ADM_DEPT_NO,"CASE WHEN LENGTH(s.""ADM_DEPT_NO"") <= 32 THEN s.""ADM_DEPT_NO"" END",ADM_DEPT_NO 语义对应；超长置空,中
+rybqdm,varchar,INP_ENCOUNTER,ADM_WARD_NO,"CASE WHEN LENGTH(s.""ADM_WARD_NO"") <= 32 THEN s.""ADM_WARD_NO"" END",ADM_WARD_NO 语义对应；超长置空,中
+gdsj,TIMESTAMP,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ygdsj,TIMESTAMP,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+mzzdmc,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+cbzdmc,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+wtbz,bit,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+hzfxlb,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+qyid,INTEGER,INP_ENCOUNTER,HOSPITAL_SOID,"CASE WHEN s.""HOSPITAL_SOID"" BETWEEN 0 AND 9999999999 THEN s.""HOSPITAL_SOID"" END",HOSPITAL_SOID 语义对应；超出目标 INTEGER(10) 置空,中
+qymc,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+isca,bit,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+cfbz,bit,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+ybjszt,INTEGER,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+dbzzddm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+scgdsj,TIMESTAMP,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+yhdnh,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+tsbahm,varchar,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+isnew,bit,,,NULL,主表无可靠字段或缺少转换口径,未匹配
+gxrqtimestr,varchar,INP_ENCOUNTER,,"TO_CHAR(s.""MODIFIED_AT"", 'YYYY-MM-DD HH24:MI:SS')",主表修改时间,高
+timetempstr,varbinary,INP_ENCOUNTER,,"s.""CREATED_AT""",沿用主表创建时间；目标为 varbinary，运行前需验证转换,低
+createtime,TIMESTAMP,INP_ENCOUNTER,,"s.""CREATED_AT""",主表创建时间,高
+gxrq,TIMESTAMP,INP_ENCOUNTER,,"s.""MODIFIED_AT""",主表修改时间,高
+sys_id,varchar,INP_ENCOUNTER,,'WIN60',用户约定系统常量,高
+lsnid,bigint,INP_ENCOUNTER,ID,"s.""ID""",ID 语义对应,高
+isdelete,varchar,INP_ENCOUNTER,IS_DEL,"CASE WHEN LENGTH(TO_CHAR(s.""IS_DEL"")) <= 2 THEN TO_CHAR(s.""IS_DEL"") END",IS_DEL 语义对应；超长置空,中
+timetempstr_cdc,varbinary,,,NULL,主表无可靠字段或缺少转换口径,未匹配

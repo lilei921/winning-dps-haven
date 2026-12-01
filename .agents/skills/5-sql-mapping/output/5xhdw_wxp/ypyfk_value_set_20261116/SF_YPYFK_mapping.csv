@@ -1,0 +1,17 @@
+﻿target,targetType,required,expression,evidence,confidence
+yljgdm,varchar,True,"TO_CHAR(s.""HOSPITAL_SOID"")",值集所属医院SOID；机构代码口径待核,中
+ypyfkey,NUMERIC,True,"s.""VALUE_ID""",给药途径值标识；WXP值集97829最大ID为399840708,中
+id,varchar,True,"s.""VALUE_NO""",给药途径值编码；保留前导零,高
+name,varchar,True,"s.""VALUE_DESC""",给药途径值含义,高
+py,varchar,False,"s.""PINYIN""",值集拼音码,高
+wb,varchar,False,"s.""WUBI""",值集五笔码,高
+zbz,smallint,False,NULL,参考住院给药途径未定义组标志,未匹配
+lb,smallint,True,NULL,参考任务给药途径类别未映射，不能用值集ID代替小整数类别,未匹配
+jlzt,smallint,True,NULL,VALUE_STATUS与目标记录状态的编码规则未核实,未匹配
+memo,varchar,False,"s.""DESCRIPTION""",值集描述，目标备注口径待核,中
+dyyplb,varchar,True,NULL,参考门诊给药途径未定义对应药品类别,未匹配
+jlkzbz,smallint,False,NULL,参考门诊给药途径未定义记录控制标志,未匹配
+iscurrent,bit,True,1,参考任务current_status固定为1,中
+gxrq,TIMESTAMP,True,"COALESCE(s.""MODIFIED_AT"", s.""CREATED_AT"")",值集修改时间回退创建时间,高
+sys_id,varchar,True,'WIN60',参考任务固定系统标识,高
+lsnid,bigint,False,"s.""VALUE_ID""",值标识作为来源流水号；当前WXP值集最大9位,中

@@ -1,0 +1,17 @@
+[
+  {
+    "table": "ACCOUNT",
+    "target": "account",
+    "jobName": "ACCOUNT定时同步",
+    "sourceSuccess": false,
+    "targetSuccess": false,
+    "sourceColumns": 0,
+    "targetColumns": 0,
+    "mapping": 0,
+    "unmappedTargetColumns": [],
+    "sourceMissingFlinkType": [],
+    "baseTransformHasTable": true,
+    "alreadyInParent": false,
+    "existingJobWithName": false
+  }
+]

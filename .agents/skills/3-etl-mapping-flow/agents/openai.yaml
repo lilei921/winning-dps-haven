@@ -1,0 +1,4 @@
+interface:
+  display_name: "ETL Mapping Flow"
+  short_description: "Turn source and target table documents into select-only ETL mapping SQL with joins and mapping-rate QA."
+  default_prompt: "Use $etl-mapping-flow to normalize my source and target table documents and generate select-only mapping SQL with joins, mapping rates, and review notes."

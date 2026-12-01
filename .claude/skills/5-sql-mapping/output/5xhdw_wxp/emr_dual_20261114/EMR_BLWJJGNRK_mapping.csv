@@ -1,0 +1,43 @@
+﻿branch,target,targetType,expression,reason,confidence
+门诊,yljgdm,varchar,"CASE WHEN LENGTH(TO_CHAR(o.""HOSPITAL_SOID"")) <= 32 THEN TO_CHAR(o.""HOSPITAL_SOID"") END",门诊段落医院 SOID,高
+门诊,syxh,numeric,"CASE WHEN s.""ENCOUNTER_ID"" BETWEEN 0 AND 999999999 THEN s.""ENCOUNTER_ID"" END",门诊就诊 ID；超出目标 numeric(9) 置空,中
+门诊,qtbljlxh,numeric,"CASE WHEN s.""EMR_SET_ID"" BETWEEN 0 AND 999999999999 THEN s.""EMR_SET_ID"" END",门诊病历主键；超出目标 numeric(12) 置空,中
+门诊,blwjdm,varchar,NULL,门诊病历主表无可靠模板编码来源,未匹配
+门诊,mxfldm,varchar,"CASE WHEN LENGTH(TO_CHAR(c.""EMR_CLASS_CODE"")) <= 12 THEN TO_CHAR(c.""EMR_CLASS_CODE"") END",门诊病历分类代码,中
+门诊,wjjg_index,INTEGER,"CASE WHEN o.""SEQ_NO"" BETWEEN 0 AND 2147483647 THEN o.""SEQ_NO"" END",段落排序序号；超出 int 置空,中
+门诊,wjjgdm,varchar,"CASE WHEN LENGTH(o.""EMR_SECTION_WIN_ID"") <= 64 THEN o.""EMR_SECTION_WIN_ID"" END",门诊段落卫宁标识；超长置空,中
+门诊,wjjgmc,varchar,"CASE WHEN LENGTH(o.""EMR_SECTION_NAME"") <= 255 THEN o.""EMR_SECTION_NAME"" END",门诊段落名称；超长置空,中
+门诊,wjjgxsmc,varchar,"CASE WHEN LENGTH(o.""EMR_SECTION_DISPLAY_NAME"") <= 255 THEN o.""EMR_SECTION_DISPLAY_NAME"" END",门诊段落显示名称；超长置空,中
+门诊,wbnr,nvarchar,"o.""EMR_SECTION_PLAIN_TEXT""",门诊段落完整纯文本,高
+门诊,wjjgbqid,varchar,"CASE WHEN LENGTH(TO_CHAR(o.""EMR_SECTION_CONCEPT_ID"")) <= 64 THEN TO_CHAR(o.""EMR_SECTION_CONCEPT_ID"") END",段落概念标识；标签口径待确认,低
+门诊,wjjgbqmc,varchar,"CASE WHEN LENGTH(o.""EMR_SECTION_DISPLAY_NAME"") <= 256 THEN o.""EMR_SECTION_DISPLAY_NAME"" END",段落显示名称；标签名称口径待确认,低
+门诊,isnew,bit,NULL,没有目标 isNew 业务口径,未匹配
+门诊,gxrqtimestr,varchar,"TO_CHAR(o.""MODIFIED_AT"", 'YYYY-MM-DD HH24:MI:SS')",门诊段落修改时间字符串,高
+门诊,timetempstr,varbinary,"o.""CREATED_AT""",沿用创建时间；目标 varbinary 需运行验证,中
+门诊,createtime,TIMESTAMP,"o.""CREATED_AT""",门诊段落创建时间,高
+门诊,gxrq,TIMESTAMP,"o.""MODIFIED_AT""",门诊段落修改时间,高
+门诊,sys_id,varchar,'WIN60',约定系统标识,高
+门诊,lsnid,bigint,"o.""OUT_EMR_SECTION_ID""",门诊段落主键保留于 bigint 血缘字段,中
+门诊,isdelete,varchar,"CASE WHEN o.""IS_DEL"" IN (0, 1) THEN TO_CHAR(o.""IS_DEL"") END",门诊段落逻辑删除标志,中
+门诊,timetempstr_cdc,varbinary,NULL,没有 CDC 二进制时间戳来源,未匹配
+住院,yljgdm,varchar,"CASE WHEN LENGTH(TO_CHAR(n.""HOSPITAL_SOID"")) <= 32 THEN TO_CHAR(n.""HOSPITAL_SOID"") END",住院段落医院 SOID,高
+住院,syxh,numeric,"CASE WHEN n.""ENCOUNTER_ID"" BETWEEN 0 AND 999999999 THEN n.""ENCOUNTER_ID"" END",住院就诊 ID；超出目标 numeric(9) 置空,中
+住院,qtbljlxh,numeric,"CASE WHEN i.""INP_EMR_SET_ID"" BETWEEN 0 AND 999999999999 THEN i.""INP_EMR_SET_ID"" END",住院病历主键；超出目标 numeric(12) 置空,中
+住院,blwjdm,varchar,"CASE WHEN LENGTH(t.""EMR_MRT_NO"") <= 64 THEN t.""EMR_MRT_NO"" END",住院病历模板编码,中
+住院,mxfldm,varchar,"CASE WHEN LENGTH(TO_CHAR(c.""EMR_CLASS_CODE"")) <= 12 THEN TO_CHAR(c.""EMR_CLASS_CODE"") END",住院病历分类代码,中
+住院,wjjg_index,INTEGER,"CASE WHEN n.""SEQ_NO"" BETWEEN 0 AND 2147483647 THEN n.""SEQ_NO"" END",住院段落排序序号,中
+住院,wjjgdm,varchar,"CASE WHEN LENGTH(TO_CHAR(n.""INP_EMR_SECTION_WIN_ID"")) <= 64 THEN TO_CHAR(n.""INP_EMR_SECTION_WIN_ID"") END",住院段落卫宁标识；超长置空,中
+住院,wjjgmc,varchar,"CASE WHEN LENGTH(TO_CHAR(n.""INP_EMR_SECTION_NAME"")) <= 255 THEN TO_CHAR(n.""INP_EMR_SECTION_NAME"") END",住院段落名称；超长置空,中
+住院,wjjgxsmc,varchar,"CASE WHEN LENGTH(TO_CHAR(n.""INP_EMR_SECTION_DISPLAY_NAME"")) <= 255 THEN TO_CHAR(n.""INP_EMR_SECTION_DISPLAY_NAME"") END",住院段落显示名称；超长置空,中
+住院,wbnr,nvarchar,"n.""INP_EMR_SECTION_PLAIN_TEXT""",住院段落完整纯文本,高
+住院,wjjgbqid,varchar,"CASE WHEN LENGTH(TO_CHAR(n.""INP_EMR_SECTION_CONCEPT_ID"")) <= 64 THEN TO_CHAR(n.""INP_EMR_SECTION_CONCEPT_ID"") END",段落概念标识；标签口径待确认,低
+住院,wjjgbqmc,varchar,"CASE WHEN LENGTH(TO_CHAR(n.""INP_EMR_SECTION_DISPLAY_NAME"")) <= 256 THEN TO_CHAR(n.""INP_EMR_SECTION_DISPLAY_NAME"") END",段落显示名称；标签名称口径待确认,低
+住院,isnew,bit,NULL,没有目标 isNew 业务口径,未匹配
+住院,gxrqtimestr,varchar,"TO_CHAR(n.""MODIFIED_AT"", 'YYYY-MM-DD HH24:MI:SS')",住院段落修改时间字符串,高
+住院,timetempstr,varbinary,"n.""CREATED_AT""",沿用创建时间；目标 varbinary 需运行验证,中
+住院,createtime,TIMESTAMP,"n.""CREATED_AT""",住院段落创建时间,高
+住院,gxrq,TIMESTAMP,"n.""MODIFIED_AT""",住院段落修改时间,高
+住院,sys_id,varchar,'WIN60',约定系统标识,高
+住院,lsnid,bigint,"n.""INP_EMR_SECTION_ID""",住院段落主键保留于 bigint 血缘字段,中
+住院,isdelete,varchar,"CASE WHEN n.""IS_DEL"" IN (0, 1) THEN TO_CHAR(n.""IS_DEL"") END",住院段落逻辑删除标志,中
+住院,timetempstr_cdc,varbinary,NULL,没有 CDC 二进制时间戳来源,未匹配

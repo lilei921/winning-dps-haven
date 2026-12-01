@@ -1,0 +1,626 @@
+﻿目标表编码,目标表名称,目标字段编码,目标字段名称,映射表达式,来源字段/表达式,匹配依据,置信度,备注
+BLD_TRANSFUSION_REQ,输血申请单,BLD_TRANSFUSION_REQ_ID,输血申请单标识,abr.id,ApplyBloodRecord.id,申请单主键,高,
+BLD_TRANSFUSION_REQ,输血申请单,ENCOUNTER_ID,就诊标识,phs.id,PatientHospitalStatus.id,就诊记录主键,高,
+BLD_TRANSFUSION_REQ,输血申请单,ENCOUNTER_TYPE_CODE,就诊类型代码,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_TRANSFUSION_REQ,输血申请单,ENCOUNTER_TYPE_NO,就诊类型编码-冗,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_TRANSFUSION_REQ,输血申请单,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,NULL,,未匹配,低,源结构仅有 PatientHospitalStatus.patientType 外键，名称需字典补充
+BLD_TRANSFUSION_REQ,输血申请单,ENC_REG_SEQ_NO,就诊登记流水号,phs.registerNo,PatientHospitalStatus.registerNo,挂号流水号,高,
+BLD_TRANSFUSION_REQ,输血申请单,PERSON_ID,患者ID,per.id,Person.id,人员主键,高,
+BLD_TRANSFUSION_REQ,输血申请单,FULL_NAME,患者姓名,per.name,Person.name,患者姓名,高,
+BLD_TRANSFUSION_REQ,输血申请单,MRN,门诊/住院病历号,"COALESCE(pat.inpatientNo, pat.outpatientNo, pat.pid)",Patient.inpatientNo; Patient.outpatientNo; Patient.pid,多字段兜底,高,住院号/门诊号/PID 兜底
+BLD_TRANSFUSION_REQ,输血申请单,OUTP_MED_RECORD_NO,门诊病历号（住院患者可以为空）,pat.outpatientNo,Patient.outpatientNo,门诊号,高,
+BLD_TRANSFUSION_REQ,输血申请单,INP_MED_RECORD_NO,住院病历号（门诊患者可以为空）,pat.inpatientNo,Patient.inpatientNo,住院号,高,
+BLD_TRANSFUSION_REQ,输血申请单,NEWBORN_NO,婴儿序号,pat.birthorder,Patient.birthorder,出生顺序/婴儿序号,中,
+BLD_TRANSFUSION_REQ,输血申请单,HIS_REQ_NO,His申请单号,abr.applyNo,ApplyBloodRecord.applyNo,HIS/源申请号,高,
+BLD_TRANSFUSION_REQ,输血申请单,REQ_TYPE_CODE,源申请单分类代码,abr.applyBloodType,ApplyBloodRecord.applyBloodType,申请血液分类,中,
+BLD_TRANSFUSION_REQ,输血申请单,REQ_TYPE_NAME,源申请单分类名称,req_bt.name,BloodType.name,血液分类名称兜底,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_TRANSFUSION_REQ,输血申请单,REQ_AT,申请日期,abr.applyDatetime,ApplyBloodRecord.applyDatetime,申请时间,高,
+BLD_TRANSFUSION_REQ,输血申请单,REQ_DEPT_CODE,申请科室代码,req_dept.code,Department.code,申请科室编码,高,
+BLD_TRANSFUSION_REQ,输血申请单,REQ_DEPT_NO,申请科室编码-冗,req_dept.code,Department.code,申请科室编码,高,
+BLD_TRANSFUSION_REQ,输血申请单,REQ_DEPT_NAME,申请科室名称-冗,req_dept.name,Department.name,申请科室名称,高,
+BLD_TRANSFUSION_REQ,输血申请单,REQ_WARD_CODE,申请病区代码,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,REQ_WARD_NO,申请病区编码-冗,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,REQ_WARD_NAME,申请病区名称-冗,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,BED_NO,床位号,abr.bedNo,ApplyBloodRecord.bedNo,床号,高,
+BLD_TRANSFUSION_REQ,输血申请单,REQ_DOCTOR_BY,申请医生代码,req_emp.id,ApplyBloodRecord.applyDoctor; Employee.id,申请医生关联,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION_REQ,输血申请单,REQ_DOCTOR_BY_NO,申请医生编码-冗,req_emp.employeeNo,ApplyBloodRecord.applyDoctor; Employee.employeeNo,申请医生编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION_REQ,输血申请单,REQ_DOCTOR_BY_NAME,申请医生名称-冗,req_emp_person.name,ApplyBloodRecord.applyDoctor; Person.name,申请医生姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION_REQ,输血申请单,EXAM_DEPT_CODE,检查科室代码,exec_dept.code,Department.code,执行/检查科室编码,中,
+BLD_TRANSFUSION_REQ,输血申请单,EXAM_DEPT_NO,检查科室编码-冗,exec_dept.code,Department.code,执行/检查科室编码,中,
+BLD_TRANSFUSION_REQ,输血申请单,EXAM_DEPT_NAME,检查科室名称-冗,exec_dept.name,Department.name,执行/检查科室名称,中,
+BLD_TRANSFUSION_REQ,输血申请单,VOID_BY,作废操作员号,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,VOID_BY_NAME,作废操作员名称,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,VOID_AT,作废日期,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,CONFIRM_FLAG,确认标志,abr.backFlag,ApplyBloodRecord.backFlag,医嘱作废标记反推确认/作废状态,低,语义需确认
+BLD_TRANSFUSION_REQ,输血申请单,URGENT_FLAG,加急标志,abr.importantRank,ApplyBloodRecord.importantRank,紧急程度,高,
+BLD_TRANSFUSION_REQ,输血申请单,PAST_DISEASE_DESC,临床信息(病史资料),diag.name,Diagnose.name,临床诊断名称,中,
+BLD_TRANSFUSION_REQ,输血申请单,EXAM_PURPOSE_DESC,检查目的,abr.usePurpose,ApplyBloodRecord.usePurpose,用血目的外键,中,
+BLD_TRANSFUSION_REQ,输血申请单,BT_CONSENT_FLAG,输血知情同意书标志,NULL,,未匹配,低,源结构未见明确标志字段
+BLD_TRANSFUSION_REQ,输血申请单,BT_LOCATION_CODE,输血地点代码,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,BT_LOCATION_NO,输血地点编码-冗,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,BT_LOCATION_NAME,输血地点名称-冗,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,BT_AT,输血时间,abr.usingDatetime,ApplyBloodRecord.usingDatetime,用血时间,高,
+BLD_TRANSFUSION_REQ,输血申请单,SUPERIOR_DOCTOR_BY,上级医生代码,approve_emp.id,ApplyBloodRecord.approveDoctor; Employee.id,主治/上级医生,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION_REQ,输血申请单,SUPERIOR_DOCTOR_BY_NO,上级医生编码-冗,approve_emp.employeeNo,ApplyBloodRecord.approveDoctor; Employee.employeeNo,主治/上级医生编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION_REQ,输血申请单,SUPERIOR_DOCTOR_BY_NAME,上级医生名称-冗,approve_emp_person.name,ApplyBloodRecord.approveDoctor; Person.name,主治/上级医生姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION_REQ,输血申请单,DIRECTOR_DOCTOR_BY,主任医生代码,NULL,,未匹配,低,源结构未见主任医生字段
+BLD_TRANSFUSION_REQ,输血申请单,DIRECTOR_DOCTOR_BY_NO,主任医生编码-冗,NULL,,未匹配,低,源结构未见主任医生字段
+BLD_TRANSFUSION_REQ,输血申请单,DIRECTOR_DOCTOR_BY_NAME,主任医生名称-冗,NULL,,未匹配,低,源结构未见主任医生字段
+BLD_TRANSFUSION_REQ,输血申请单,PAT_BLD_TYPE,受血者ABO血型代码,abr.applyBloodGroup,ApplyBloodRecord.applyBloodGroup,申请 ABO,中,
+BLD_TRANSFUSION_REQ,输血申请单,PAT_BLD_TYPE_NO,受血者ABO血型编码,abr.applyBloodGroup,ApplyBloodRecord.applyBloodGroup,申请 ABO,中,
+BLD_TRANSFUSION_REQ,输血申请单,PAT_BLD_TYPE_NAME,受血者ABO血型名称,abo_attr.name,SystemAttribute.name,ABO 字典名称,中,
+BLD_TRANSFUSION_REQ,输血申请单,RH_BLD_TYPE,RH 血型代码,abr.applyRh,ApplyBloodRecord.applyRh,申请 Rh,中,
+BLD_TRANSFUSION_REQ,输血申请单,RH_BLD_TYPE_NO,RH 血型编码,abr.applyRh,ApplyBloodRecord.applyRh,申请 Rh,中,
+BLD_TRANSFUSION_REQ,输血申请单,RH_BLD_TYPE_NAME,RH 血型名称,rh_attr.name,SystemAttribute.name,Rh 字典名称,中,
+BLD_TRANSFUSION_REQ,输血申请单,BLD_ANTIBODY_SCREENING,血清抗筛,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,HBSAG,乙肝表面抗原,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,REQ_STATUS_NO,申请单状态编码,abr.useStatus,ApplyBloodRecord.useStatus,申请使用状态,高,
+BLD_TRANSFUSION_REQ,输血申请单,REQ_STATUS_NAME,申请单状态名称,NULL,,未匹配,低,源结构仅有 ApplyBloodRecord.useStatus 外键，状态名称需字典补充
+BLD_TRANSFUSION_REQ,输血申请单,HIV,HIV 检查结果,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,ANTI_HCV,Anti-HCV,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,SYPHILIS,梅毒,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,PLT,血小板,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,PAST_MAT_HX,生育史,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,HGB,血红蛋白,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,HCT_PERCENT,血细胞比容,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,ALT,ALT,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,BT_HX,输血史,abr.bloodHistory,ApplyBloodRecord.bloodHistory,输血史,高,
+BLD_TRANSFUSION_REQ,输血申请单,RESERVE_BLD_APPT_CODE,备血预约,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,REQ_STATUS,申请单状态,abr.useStatus,ApplyBloodRecord.useStatus,申请使用状态,高,
+BLD_TRANSFUSION_REQ,输血申请单,REQ_RECEIVE_AT,申请单接收时间,abr.acceptSpecimenDatetime,ApplyBloodRecord.acceptSpecimenDatetime,接收标本时间,中,
+BLD_TRANSFUSION_REQ,输血申请单,REQ_RECEIVE_BY,申请单接受操作员,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,REQ_RECEIVE_BY_NO,申请单接受操作员编码,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,REQ_RECEIVE_BY_NAME,申请单接受操作员名称,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ,输血申请单,REQ_RECEIVE_STATUS,申请单接受状态,NULL,,未匹配,低,源结构仅有状态外键或未见状态名称，需字典补充
+BLD_TRANSFUSION_REQ,输血申请单,REQ_RECEIVE_STATUS_NO,申请单接受状态编码,NULL,,未匹配,低,源结构仅有状态外键或未见状态名称，需字典补充
+BLD_TRANSFUSION_REQ,输血申请单,REQ_RECEIVE_STATUS_NAME,申请单接受状态名称,NULL,,未匹配,低,源结构仅有状态外键或未见状态名称，需字典补充
+BLD_TRANSFUSION_REQ,输血申请单,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由机构参数或院区维表补充
+BLD_TRANSFUSION_REQ,输血申请单,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+BLD_TRANSFUSION_REQ,输血申请单,IS_DEL,逻辑删除,0,,默认值/常量,高,默认未删除
+BLD_TRANSFUSION_REQ,输血申请单,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_TRANSFUSION_REQ,输血申请单,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_ITEM_ID,输血申请单项目标识,"CONCAT(abr.id, '_', abr.applyBloodType)",ApplyBloodRecord.id; ApplyBloodRecord.applyBloodType,多字段兜底,中,源无独立申请项目表，用申请单+血液分类构造
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,BLD_TRANSFUSION_REQ_ID,输血申请单标识,abr.id,ApplyBloodRecord.id,申请单主键,高,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,ENCOUNTER_ID,就诊标识,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,ENCOUNTER_TYPE_CODE,就诊类型代码,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,ENCOUNTER_TYPE_NO,就诊类型编码-冗,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,ENC_REG_SEQ_NO,就诊登记流水号,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,PERSON_ID,患者ID,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,FULL_NAME,患者姓名,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,OUTP_MED_RECORD_NO,门诊病历号（住院患者可以为空）,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,INP_MED_RECORD_NO,住院病历号（门诊患者可以为空）,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_AT,申请日期,abr.applyDatetime,ApplyBloodRecord.applyDatetime,申请时间,高,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,BLD_TRANSFUSION_REQ_ITEM_NO,源系统申请明细序号,abr.applyBloodType,ApplyBloodRecord.applyBloodType,申请血液分类作为项目序号,中,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_DEPT_CODE,申请科室代码,req_dept.code,Department.code,申请科室编码,高,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_DEPT_NO,申请科室编码-冗,req_dept.code,Department.code,申请科室编码,高,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_DEPT_NAME,申请科室名称-冗,req_dept.name,Department.name,申请科室名称,高,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_WARD_CODE,申请病区代码,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_WARD_NO,申请病区编码-冗,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_WARD_NAME,申请病区名称-冗,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,BED_NO,床位号,abr.bedNo,ApplyBloodRecord.bedNo,床号,高,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_DOCTOR_BY,申请医生代码,req_emp.id,ApplyBloodRecord.applyDoctor; Employee.id,申请医生关联,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_DOCTOR_BY_NO,申请医生编码-冗,req_emp.employeeNo,ApplyBloodRecord.applyDoctor; Employee.employeeNo,申请医生编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_DOCTOR_BY_NAME,申请医生名称-冗,req_emp_person.name,ApplyBloodRecord.applyDoctor; Person.name,申请医生姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,ITEM_TYPE_CODE,申请项目类型,abr.applyBloodType,ApplyBloodRecord.applyBloodType,申请血液分类,中,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,ITEM_CODE,申请项目代码(参考:当申请项目类型为1 时为临床收费项目代码，为 0 项目代码),abr.applyBloodType,ApplyBloodRecord.applyBloodType,申请血液分类,中,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,ITEM_NO,申请项目编码,abr.applyBloodType,ApplyBloodRecord.applyBloodType,申请血液分类,中,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,ITEM_NAME,申请项目名称,req_bt.name,BloodType.name,血液分类名称,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,ITEM_QTY,申请项目数量,abr.applyAmount,ApplyBloodRecord.applyAmount,申请血量,高,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,ITEM_UNIT,申请项目单位,unit.name,Unit.name,申请单位名称,中,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,URGENT_FLAG,加急标志,abr.importantRank,ApplyBloodRecord.importantRank,紧急程度,高,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_STATUS_CODE,申请单状态,abr.useStatus,ApplyBloodRecord.useStatus,申请状态,高,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,REQ_STATUS_FLAG,申请单有效标志,abr.useStatus,ApplyBloodRecord.useStatus,申请状态,高,
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由机构参数或院区维表补充
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,IS_DEL,逻辑删除,0,,默认值/常量,高,默认未删除
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_TRANSFUSION_REQ_ITEM,输血申请项目,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_ID,输血报告标识,"COALESCE(tx.id, bc.id)",BloodStockTransaction.id; BloodCross.id,多字段兜底,高,发血/配血记录主键
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_NO,源系统输血序号,tx.stockTransactionNo,BloodStockTransaction.stockTransactionNo,单据号,高,
+BLD_TRANSFUSION,输血报告,ENCOUNTER_ID,就诊标识,phs.id,PatientHospitalStatus.id,就诊记录主键,高,
+BLD_TRANSFUSION,输血报告,ENCOUNTER_TYPE_CODE,就诊类型代码,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_TRANSFUSION,输血报告,ENCOUNTER_TYPE_NO,就诊类型编码-冗,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_TRANSFUSION,输血报告,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,NULL,,未匹配,低,源结构仅有 PatientHospitalStatus.patientType 外键，名称需字典补充
+BLD_TRANSFUSION,输血报告,ENC_REG_SEQ_NO,就诊登记流水号,phs.registerNo,PatientHospitalStatus.registerNo,挂号流水号,高,
+BLD_TRANSFUSION,输血报告,PERSON_ID,患者ID,per.id,Person.id,人员主键,高,
+BLD_TRANSFUSION,输血报告,MRN,门诊/住院病历号,"COALESCE(pat.inpatientNo, pat.outpatientNo, pat.pid)",Patient.inpatientNo; Patient.outpatientNo; Patient.pid,多字段兜底,高,住院号/门诊号/PID 兜底
+BLD_TRANSFUSION,输血报告,OUTP_MED_RECORD_NO,门诊病历号（住院患者可以为空）,pat.outpatientNo,Patient.outpatientNo,门诊号,高,
+BLD_TRANSFUSION,输血报告,INP_MED_RECORD_NO,住院病历号（门诊患者可以为空）,pat.inpatientNo,Patient.inpatientNo,住院号,高,
+BLD_TRANSFUSION,输血报告,NEWBORN_NO,婴儿序号,pat.birthorder,Patient.birthorder,出生顺序/婴儿序号,中,
+BLD_TRANSFUSION,输血报告,CLIN_REQ_NO,电子申请单序号,abr.applyNo,ApplyBloodRecord.applyNo,申请号,高,
+BLD_TRANSFUSION,输血报告,CLIN_ORDER_ID,医嘱标识,abr.docNum,ApplyBloodRecord.docNum,医嘱号,高,
+BLD_TRANSFUSION,输血报告,CLIN_ORDER_ITEM_ID,医嘱项标识,abr.docNum,ApplyBloodRecord.docNum,源无独立医嘱项，暂用医嘱号,中,
+BLD_TRANSFUSION,输血报告,CLI_ORDER_NO,医嘱序号,abr.docNum,ApplyBloodRecord.docNum,医嘱号,高,
+BLD_TRANSFUSION,输血报告,CLI_ORDER_ITEM_NO,医嘱项序号,abr.docNum,ApplyBloodRecord.docNum,源无独立医嘱项，暂用医嘱号,中,
+BLD_TRANSFUSION,输血报告,HIS_REQ_NO,His申请单号,abr.applyNo,ApplyBloodRecord.applyNo,申请号,高,
+BLD_TRANSFUSION,输血报告,RHE_BLD_TYPE_CODE,RHE 血型代码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_TRANSFUSION,输血报告,RHE_BLD_TYPE_NO,RHE 血型编码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_TRANSFUSION,输血报告,RHE_BLD_TYPE_NAME,RHE 血型名称,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_TRANSFUSION,输血报告,RHC_BLD_TYPE_CODE,RHC 血型代码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_TRANSFUSION,输血报告,RHC_BLD_TYPE_NO,RHC 血型编码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_TRANSFUSION,输血报告,RHC_BLD_TYPE_NAME,RHC 血型名称,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_TRANSFUSION,输血报告,ABO_BLD_TYPE_CODE,ABO 血型,bp.bloodGroup,BloodProduce.bloodGroup,血制品 ABO,中,
+BLD_TRANSFUSION,输血报告,ABO_BLD_TYPE_NO,ABO 血型编码-冗,bp.bloodGroup,BloodProduce.bloodGroup,血制品 ABO,中,
+BLD_TRANSFUSION,输血报告,ABO_BLD_TYPE_NAME,ABO 血型名称-冗,abo_attr.name,SystemAttribute.name,ABO 字典名称,中,
+BLD_TRANSFUSION,输血报告,RHD_BLD_TYPE_CODE,RH(D)血型,bp.rh,BloodProduce.rh,血制品 Rh,中,
+BLD_TRANSFUSION,输血报告,RHD_BLD_TYPE_NO,RH(D)血型编码-冗,bp.rh,BloodProduce.rh,血制品 Rh,中,
+BLD_TRANSFUSION,输血报告,RHD_BLD_TYPE_NAME,RH(D)血型名称-冗,rh_attr.name,SystemAttribute.name,Rh 字典名称,中,
+BLD_TRANSFUSION,输血报告,BLD_DONATION_NO,献血码,store.donorNo,BloodStore.donorNo,献血/捐献编码,高,
+BLD_TRANSFUSION,输血报告,BLD_COMPONENT_NO,成分码编码,"COALESCE(store.customNo, bp.bloodProduceNo)",BloodStore.customNo; BloodProduce.bloodProduceNo,多字段兜底,高,成分编号/血制品号
+BLD_TRANSFUSION,输血报告,BLD_COMPONENT_NAME,成分码名称（血类型名称）,btp.name,BloodType.name,血液分类名称,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_TRAN_VOL,输血量,"COALESCE(bp.capacity, abr.applyAmount)",BloodProduce.capacity; ApplyBloodRecord.applyAmount,多字段兜底,中,血制品容量/申请量兜底
+BLD_TRANSFUSION,输血报告,BLD_TRAN_VOL_UNIT,输血量单位,"COALESCE(unit.name, abr.unit)",Unit.name; ApplyBloodRecord.unit,多字段兜底,中,单位名称/单位外键
+BLD_TRANSFUSION,输血报告,BLD_RECEIVE_CHECK_AT,领血核对时间,tx.outDatetime,BloodStockTransaction.outDatetime,发血/接收核对时间,中,
+BLD_TRANSFUSION,输血报告,BLD_RECEIVE_CHECK_1_BY,核对护士 1 代码,get_emp.id,BloodStockTransaction.getEmployee; Employee.id,取血人,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_RECEIVE_CHECK_1_BY_NO,核对护士 1 编码-冗,get_emp.employeeNo,BloodStockTransaction.getEmployee; Employee.employeeNo,取血人编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_RECEIVE_CHECK_1_BY_NAME,核对护士 1 名称-冗,get_emp_person.name,BloodStockTransaction.getEmployee; Person.name,取血人姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_RECEIVE_CHECK_2_BY,核对护士 2 代码,tx_approve_emp.id,BloodStockTransaction.approveEmployee; Employee.id,审核员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_RECEIVE_CHECK_2_BY_NO,核对护士 2 编码-冗,tx_approve_emp.employeeNo,BloodStockTransaction.approveEmployee; Employee.employeeNo,审核员编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_RECEIVE_CHECK_2_BY_NAME,核对护士 2 名称-冗,tx_approve_emp_person.name,BloodStockTransaction.approveEmployee; Person.name,审核员姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_BY,输血人代码,out_emp.id,BloodStockTransaction.outEmployee; Employee.id,发血/输血执行人,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_BY_NO,输血人编码-冗,out_emp.employeeNo,BloodStockTransaction.outEmployee; Employee.employeeNo,发血/输血执行人编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_BY_NAME,输血人名称-冗,out_emp_person.name,BloodStockTransaction.outEmployee; Person.name,发血/输血执行人姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_CHECK_BY,输血核对人代码,tx_approve_emp.id,BloodStockTransaction.approveEmployee; Employee.id,输血核对人,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_CHECK_BY_NO,输血核对人编码-冗,tx_approve_emp.employeeNo,BloodStockTransaction.approveEmployee; Employee.employeeNo,输血核对人编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_CHECK_BY_NAME,输血核对人名称-冗,tx_approve_emp_person.name,BloodStockTransaction.approveEmployee; Person.name,输血核对人姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_START_AT,输血开始时间,tx.outDatetime,BloodStockTransaction.outDatetime,发血时间作为输血开始时间兜底,中,
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_END_AT,输血结束时间,tx.approveDatetime,BloodStockTransaction.approveDatetime,审核时间作为结束时间兜底,低,语义需确认
+BLD_TRANSFUSION,输血报告,END_BY,结束操作员代码,tx_approve_emp.id,BloodStockTransaction.approveEmployee; Employee.id,结束/审核人,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,END_BY_NO,结束操作员编码-冗,tx_approve_emp.employeeNo,BloodStockTransaction.approveEmployee; Employee.employeeNo,结束/审核人编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,END_BY_NAME,结束操作员名称-冗,tx_approve_emp_person.name,BloodStockTransaction.approveEmployee; Person.name,结束/审核人姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_STATUS,输血状态,tx.action,BloodStockTransaction.action,单据状态,中,
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_STATUS_NO,输血状态编码,tx.action,BloodStockTransaction.action,单据状态,中,
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_STATUS_NAME,输血状态名称,NULL,,未匹配,低,源结构仅有 BloodStockTransaction.action 外键，状态名称需字典补充
+BLD_TRANSFUSION,输血报告,DRIP_RATE,滴速,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_FLAG,输血史标志,NULL,,未匹配,低,源结构未见明确标志字段
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_NATURE_NO,输血性质编码,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_NATURE_NAME,输血性质名称,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_COUNT,输血次数,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_REASON_DESC,输血原因,tx.reason,BloodStockTransaction.reason,原因,高,
+BLD_TRANSFUSION,输血报告,BLD_TRANFUSION_PROCESS_DESC,输血过程记录,tx.reason,BloodStockTransaction.reason,过程描述兜底,中,
+BLD_TRANSFUSION,输血报告,BLD_BAGS_BARCODE_NO,血袋编码,store.bloodNo,BloodStore.bloodNo,血袋编号,高,
+BLD_TRANSFUSION,输血报告,BLD_TRAN_REACT_FLAG,输血反应标志,NULL,,未匹配,低,源结构未见输血反应记录表/反应标志字段
+BLD_TRANSFUSION,输血报告,BLD_TRAN_INDICATOR_DESC,输血指征,NULL,,未匹配,低,源结构未见对应描述字段
+BLD_TRANSFUSION,输血报告,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由机构参数或院区维表补充
+BLD_TRANSFUSION,输血报告,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+BLD_TRANSFUSION,输血报告,IS_DEL,逻辑删除,0,,默认值/常量,高,默认未删除
+BLD_TRANSFUSION,输血报告,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_TRANSFUSION,输血报告,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_GROUP_TEST,血型鉴定,BLD_GROUP_TEST_ID,血型鉴定标识,bt.id,BloodTest.id,验血记录主键,高,
+BLD_GROUP_TEST,血型鉴定,ENCOUNTER_ID,就诊标识,phs.id,PatientHospitalStatus.id,就诊记录主键,高,
+BLD_GROUP_TEST,血型鉴定,ENCOUNTER_TYPE_CODE,就诊类型代码,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_GROUP_TEST,血型鉴定,ENCOUNTER_TYPE_NO,就诊类型编码-冗,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_GROUP_TEST,血型鉴定,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,NULL,,未匹配,低,源结构仅有 PatientHospitalStatus.patientType 外键，名称需字典补充
+BLD_GROUP_TEST,血型鉴定,ENC_REG_SEQ_NO,就诊登记流水号,phs.registerNo,PatientHospitalStatus.registerNo,挂号流水号,高,
+BLD_GROUP_TEST,血型鉴定,PERSON_ID,患者ID,per.id,Person.id,人员主键,高,
+BLD_GROUP_TEST,血型鉴定,MRN,门诊/住院病历号,"COALESCE(pat.inpatientNo, pat.outpatientNo, pat.pid)",Patient.inpatientNo; Patient.outpatientNo; Patient.pid,多字段兜底,高,住院号/门诊号/PID 兜底
+BLD_GROUP_TEST,血型鉴定,CLIN_REQ_NO,电子申请单序号,abr.applyNo,ApplyBloodRecord.applyNo,申请号,高,
+BLD_GROUP_TEST,血型鉴定,CLIN_ORDER_NO,医嘱序号,abr.docNum,ApplyBloodRecord.docNum,医嘱号,高,
+BLD_GROUP_TEST,血型鉴定,CLIN_ORDER_ITEM_NO,医嘱项序号,abr.docNum,ApplyBloodRecord.docNum,源无独立医嘱项，暂用医嘱号,中,
+BLD_GROUP_TEST,血型鉴定,BLD_GROUP_TEST_RPT_NO,报告单号,bt.id,BloodTest.id,血型鉴定报告号兜底,中,
+BLD_GROUP_TEST,血型鉴定,HIS_REQ_NO,His申请单号,abr.applyNo,ApplyBloodRecord.applyNo,申请号,高,
+BLD_GROUP_TEST,血型鉴定,REQ_DEPT_CODE,申请科室代码,req_dept.code,Department.code,申请科室编码,高,
+BLD_GROUP_TEST,血型鉴定,REQ_DEPT_NO,申请科室编码-冗,req_dept.code,Department.code,申请科室编码,高,
+BLD_GROUP_TEST,血型鉴定,REQ_DEPT_NAME,申请科室名称-冗,req_dept.name,Department.name,申请科室名称,高,
+BLD_GROUP_TEST,血型鉴定,REQ_DOC_BY,申请医生代码,req_emp.id,ApplyBloodRecord.applyDoctor; Employee.id,申请医生关联,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,REQ_DOC_NO,申请医生编码-冗,req_emp.employeeNo,ApplyBloodRecord.applyDoctor; Employee.employeeNo,申请医生编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,REQ_DOC_NAME,申请医生名称-冗,req_emp_person.name,ApplyBloodRecord.applyDoctor; Person.name,申请医生姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,COLLECT_DOC_BY,采集人代码,collect_emp.id,ApplyBloodRecord.collectSpecimenEmployee; Employee.id,采集员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,COLLECT_DOC_NO,采集人编码-冗,collect_emp.employeeNo,ApplyBloodRecord.collectSpecimenEmployee; Employee.employeeNo,采集员编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,COLLECT_DOC_NAME,采集人名称-冗,collect_emp_person.name,ApplyBloodRecord.collectSpecimenEmployee; Person.name,采集员姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,COLLECT_AT,采集时间,abr.acceptSpecimenDatetime,ApplyBloodRecord.acceptSpecimenDatetime,接受标本时间,中,
+BLD_GROUP_TEST,血型鉴定,SPECI_NO,标本编码,abr.applyNo,ApplyBloodRecord.applyNo,源未见血型鉴定标本号，暂用申请号,低,需确认
+BLD_GROUP_TEST,血型鉴定,TEST_DOC_BY,检测医生代码,test_emp.id,BloodTest.testEmployee; Employee.id,检验员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,TEST_DOC_NO,检测医生编码-冗,test_emp.employeeNo,BloodTest.testEmployee; Employee.employeeNo,检验员编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,TEST_DOC_NAME,检查医生名称-冗,test_emp_person.name,BloodTest.testEmployee; Person.name,检验员姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,TEST_START_AT,开始检测时间,bt.testDatetime,BloodTest.testDatetime,检验时间,高,
+BLD_GROUP_TEST,血型鉴定,LABTEST_METHOD_CODE,检验方法代码,bt.testMethod,BloodTest.testMethod,检验方法外键,中,
+BLD_GROUP_TEST,血型鉴定,LABTEST_METHOD_NO,检验方法编码,bt.testMethod,BloodTest.testMethod,检验方法外键,中,
+BLD_GROUP_TEST,血型鉴定,LABTEST_METHOD_NAME,检验方法名称,NULL,,未匹配,低,源结构仅有 BloodTest.testMethod 外键，方法名称需字典补充
+BLD_GROUP_TEST,血型鉴定,AUDIT_DOC_BY,审核人代码,audit_emp.id,BloodTest.approveEmployee; Employee.id,审核员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,AUDIT_DOC_NO,审核人编码-冗,audit_emp.employeeNo,BloodTest.approveEmployee; Employee.employeeNo,审核员编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,AUDIT_DOC_NAME,审核人名称-冗,audit_emp_person.name,BloodTest.approveEmployee; Person.name,审核员姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_GROUP_TEST,血型鉴定,RPT_REVIEW_AT,报告审核时间,bt.approveDatetime,BloodTest.approveDatetime,审核时间,高,
+BLD_GROUP_TEST,血型鉴定,RPT_RELEASE_AT,报告发布时间,bt.approveDatetime,BloodTest.approveDatetime,报告发布时间兜底,中,
+BLD_GROUP_TEST,血型鉴定,ABO_BLD_TYPE_CODE,ABO 血型代码,blood.type,Blood.type,血型结果,中,
+BLD_GROUP_TEST,血型鉴定,ABO_BLD_TYPE_NO,ABO 血型编码-冗,blood.type,Blood.type,血型结果,中,
+BLD_GROUP_TEST,血型鉴定,ABO_BLD_TYPE_NAME,ABO 血型名称-冗,blood_type_attr.name,SystemAttribute.name,血型字典名称,中,
+BLD_GROUP_TEST,血型鉴定,ABO_REVERSE_BLD_TYPING_CODE,ABO 反定型血型代码,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,ABO_REVERSE_BLD_TYPING_NO,ABO 反定型血型编码,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,RHD_BLD_TYPE_CODE,RH(D)血型,abr.applyRh,ApplyBloodRecord.applyRh,Rh 结果暂用申请 Rh,低,需确认
+BLD_GROUP_TEST,血型鉴定,RHD_BLD_TYPE_NO,RH(D)血型编码-冗,abr.applyRh,ApplyBloodRecord.applyRh,Rh 结果暂用申请 Rh,低,需确认
+BLD_GROUP_TEST,血型鉴定,RHD_BLD_TYPE_NAME,RH(D)血型名称-冗,rh_attr.name,SystemAttribute.name,Rh 名称暂用申请 Rh 字典,低,需确认
+BLD_GROUP_TEST,血型鉴定,RHE_BLD_TYPE_CODE,RHE 血型,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,RHE_BLD_TYPE_NO,RHE 血型编码-冗,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,RHE_BLD_TYPE_NAME,RHE 血型名称-冗,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,RHC_BLD_TYPE_CODE,RHC 血型,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,RHC_BLD_TYPE_NO,RHC 血型编码-冗,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,RHC_BLD_TYPE_NAME,RHC 血型名称-冗,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,BLD_ANTIBODY_SCREENING_DESC,血清抗筛,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,HBSAG_DESC,HBsAg,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,HCV_ANTIGEN_DESC,抗 HCV,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,HIV_ANTIGEN_DESC,抗 HIV,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,SYPHILIS_DESC,梅毒,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,HCVCAG_DESC,HCVcAg,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,A_CELL_ANTIGEN_DESC,抗 A 细胞,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,B_CELL_ANTIGEN_DESC,抗 B 细胞,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,A_CELL_DESC,A 细胞,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,B_CELL_DESC,B 细胞,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,O_CELL_DESC,O 细胞,NULL,,未匹配,低,源结构未见对应血型鉴定明细结果字段
+BLD_GROUP_TEST,血型鉴定,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由机构参数或院区维表补充
+BLD_GROUP_TEST,血型鉴定,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+BLD_GROUP_TEST,血型鉴定,IS_DEL,逻辑删除,0,,默认值/常量,高,默认未删除
+BLD_GROUP_TEST,血型鉴定,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_GROUP_TEST,血型鉴定,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_CROSSMATCHING,交叉配血,BLD_CROSSMATCHING_ID,交叉配血标识,bc.id,BloodCross.id,交叉配血主键,高,
+BLD_CROSSMATCHING,交叉配血,ENCOUNTER_ID,就诊标识,phs.id,PatientHospitalStatus.id,就诊记录主键,高,
+BLD_CROSSMATCHING,交叉配血,ENCOUNTER_TYPE_CODE,就诊类型代码,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_CROSSMATCHING,交叉配血,ENCOUNTER_TYPE_NO,就诊类型编码-冗,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_CROSSMATCHING,交叉配血,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,NULL,,未匹配,低,源结构仅有 PatientHospitalStatus.patientType 外键，名称需字典补充
+BLD_CROSSMATCHING,交叉配血,ENC_REG_SEQ_NO,就诊登记流水号,phs.registerNo,PatientHospitalStatus.registerNo,挂号流水号,高,
+BLD_CROSSMATCHING,交叉配血,PERSON_ID,患者ID,per.id,Person.id,人员主键,高,
+BLD_CROSSMATCHING,交叉配血,MRN,门诊/住院病历号,"COALESCE(pat.inpatientNo, pat.outpatientNo, pat.pid)",Patient.inpatientNo; Patient.outpatientNo; Patient.pid,多字段兜底,高,住院号/门诊号/PID 兜底
+BLD_CROSSMATCHING,交叉配血,OUTP_MED_RECORD_NO,门诊病历号（住院患者可以为空）,pat.outpatientNo,Patient.outpatientNo,门诊号,高,
+BLD_CROSSMATCHING,交叉配血,INP_MED_RECORD_NO,住院病历号（门诊患者可以为空）,pat.inpatientNo,Patient.inpatientNo,住院号,高,
+BLD_CROSSMATCHING,交叉配血,CLIN_REQ_NO,电子申请单序号,abr.applyNo,ApplyBloodRecord.applyNo,申请号,高,
+BLD_CROSSMATCHING,交叉配血,CLIN_ORDER_NO,医嘱序号,abr.docNum,ApplyBloodRecord.docNum,医嘱号,高,
+BLD_CROSSMATCHING,交叉配血,CLIN_ORDER_ITEM_NO,医嘱项序号,abr.docNum,ApplyBloodRecord.docNum,源无独立医嘱项，暂用医嘱号,中,
+BLD_CROSSMATCHING,交叉配血,BLD_CROSSMATCHING_RPT_NO,报告单号,bc.id,BloodCross.id,交叉配血报告号兜底,中,
+BLD_CROSSMATCHING,交叉配血,HIS_REQ_NO,His申请单号,abr.applyNo,ApplyBloodRecord.applyNo,申请号,高,
+BLD_CROSSMATCHING,交叉配血,ABO_BLD_TYPE_CODE,ABO 血型,bp.bloodGroup,BloodProduce.bloodGroup,血制品 ABO,中,
+BLD_CROSSMATCHING,交叉配血,ABO_BLD_TYPE_NO,ABO 血型编码-冗,bp.bloodGroup,BloodProduce.bloodGroup,血制品 ABO,中,
+BLD_CROSSMATCHING,交叉配血,ABO_BLD_TYPE_NAME,ABO 血型名称-冗,abo_attr.name,SystemAttribute.name,ABO 字典名称,中,
+BLD_CROSSMATCHING,交叉配血,RHD_BLD_TYPE_CODE,RH(D)血型,bp.rh,BloodProduce.rh,血制品 Rh,中,
+BLD_CROSSMATCHING,交叉配血,RHD_BLD_TYPE_NO,RH(D)血型编码-冗,bp.rh,BloodProduce.rh,血制品 Rh,中,
+BLD_CROSSMATCHING,交叉配血,RHD_BLD_TYPE_NAME,RH(D)血型名称-冗,rh_attr.name,SystemAttribute.name,Rh 字典名称,中,
+BLD_CROSSMATCHING,交叉配血,RHE_BLD_TYPE_CODE,RHE 血型代码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_CROSSMATCHING,交叉配血,RHE_BLD_TYPE_NO,RHE 血型编码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_CROSSMATCHING,交叉配血,RHE_BLD_TYPE_NAME,RHE 血型名称,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_CROSSMATCHING,交叉配血,RHC_BLD_TYPE_CODE,RHC 血型,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_CROSSMATCHING,交叉配血,RHC_BLD_TYPE_NO,RHC 血型编码-冗,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_CROSSMATCHING,交叉配血,RHC_BLD_TYPE_NAME,RHC 血型名称-冗,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_CROSSMATCHING,交叉配血,BLD_DONATION_NO,献血码,store.donorNo,BloodStore.donorNo,献血/捐献编码,高,
+BLD_CROSSMATCHING,交叉配血,COMPONENT_NO,成分码编码,"COALESCE(store.customNo, bp.bloodProduceNo)",BloodStore.customNo; BloodProduce.bloodProduceNo,多字段兜底,高,成分编号/血制品号
+BLD_CROSSMATCHING,交叉配血,COMPONENT_NAME,成分码名称,btp.name,BloodType.name,血液分类名称,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_CROSSMATCHING,交叉配血,BLD_BAG_NO,血袋编号,store.bloodNo,BloodStore.bloodNo,血袋编号,高,
+BLD_CROSSMATCHING,交叉配血,ITEM_QTY,配血量,abr.applyAmount,ApplyBloodRecord.applyAmount,申请血量,高,
+BLD_CROSSMATCHING,交叉配血,ITEM_UNIT,配血量单位,unit.name,Unit.name,单位名称,中,
+BLD_CROSSMATCHING,交叉配血,ABO_RECHECK_CODE,ABO血型复检代码,bp.bloodGroup,BloodProduce.bloodGroup,ABO 复核兜底,中,
+BLD_CROSSMATCHING,交叉配血,ABO_RECHECK_NO,ABO血型复检编码-冗,bp.bloodGroup,BloodProduce.bloodGroup,ABO 复核兜底,中,
+BLD_CROSSMATCHING,交叉配血,ABO_RECHECK_NAME,ABO血型复检名称-冗,abo_attr.name,SystemAttribute.name,ABO 字典名称,中,
+BLD_CROSSMATCHING,交叉配血,RHD_RECHECK_CODE,RHD 复检代码,bp.rh,BloodProduce.rh,Rh 复核兜底,中,
+BLD_CROSSMATCHING,交叉配血,RHD_RECHECK_NO,RHD 复检编码-冗,bp.rh,BloodProduce.rh,Rh 复核兜底,中,
+BLD_CROSSMATCHING,交叉配血,RHD_RECHECK_NAME,RHD 复检名称-冗,rh_attr.name,SystemAttribute.name,Rh 字典名称,中,
+BLD_CROSSMATCHING,交叉配血,BLD_CROSSMATCHING_TEST_DESC,交叉配血实验结果,bc.result,BloodCross.result,配血结果,中,
+BLD_CROSSMATCHING,交叉配血,BLD_CROSSMATCHING_TEST_AT,交叉配血试验时间,bc.crossDatetime,BloodCross.crossDatetime,配血时间,高,
+BLD_CROSSMATCHING,交叉配血,TEST_BY,实验人代码,cross_emp.id,BloodCross.crossEmployee; Employee.id,配血员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_CROSSMATCHING,交叉配血,TEST_BY_NO,实验人编码-冗,cross_emp.employeeNo,BloodCross.crossEmployee; Employee.employeeNo,配血员编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_CROSSMATCHING,交叉配血,TEST_BY_NAME,实验人名称-冗,cross_emp_person.name,BloodCross.crossEmployee; Person.name,配血员姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_CROSSMATCHING,交叉配血,AUDIT_DOCTOR_BY,审核者,cross_approve_emp.id,BloodCross.approveEmployee; Employee.id,配血审核员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_CROSSMATCHING,交叉配血,AUDIT_DOCTOR_BY_NO,审核者编码,cross_approve_emp.employeeNo,BloodCross.approveEmployee; Employee.employeeNo,配血审核员编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_CROSSMATCHING,交叉配血,AUDIT_DOCTOR_BY_NAME,审核者姓名,cross_approve_emp_person.name,BloodCross.approveEmployee; Person.name,配血审核员姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_CROSSMATCHING,交叉配血,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由机构参数或院区维表补充
+BLD_CROSSMATCHING,交叉配血,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+BLD_CROSSMATCHING,交叉配血,IS_DEL,逻辑删除,0,,默认值/常量,高,默认未删除
+BLD_CROSSMATCHING,交叉配血,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_CROSSMATCHING,交叉配血,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_DISPENSE,发血,BLD_DISPENSE_ID,发血标识,tx.id,BloodStockTransaction.id,发血/出库操作记录主键,高,
+BLD_DISPENSE,发血,ENCOUNTER_ID,就诊标识,phs.id,PatientHospitalStatus.id,就诊记录主键,高,
+BLD_DISPENSE,发血,ENCOUNTER_TYPE_CODE,就诊类型代码,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_DISPENSE,发血,ENCOUNTER_TYPE_NO,就诊类型编码-冗,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_DISPENSE,发血,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,NULL,,未匹配,低,源结构仅有 PatientHospitalStatus.patientType 外键，名称需字典补充
+BLD_DISPENSE,发血,ENC_REG_SEQ_NO,就诊登记流水号,phs.registerNo,PatientHospitalStatus.registerNo,挂号流水号,高,
+BLD_DISPENSE,发血,PERSON_ID,患者ID,per.id,Person.id,人员主键,高,
+BLD_DISPENSE,发血,MRN,门诊/住院病历号,"COALESCE(pat.inpatientNo, pat.outpatientNo, pat.pid)",Patient.inpatientNo; Patient.outpatientNo; Patient.pid,多字段兜底,高,住院号/门诊号/PID 兜底
+BLD_DISPENSE,发血,OUTP_MED_RECORD_NO,门诊病历号（住院患者可以为空）,pat.outpatientNo,Patient.outpatientNo,门诊号,高,
+BLD_DISPENSE,发血,INP_MED_RECORD_NO,住院病历号（门诊患者可以为空）,pat.inpatientNo,Patient.inpatientNo,住院号,高,
+BLD_DISPENSE,发血,CLIN_REQ_NO,电子申请单序号,abr.applyNo,ApplyBloodRecord.applyNo,申请号,高,
+BLD_DISPENSE,发血,CLIN_ORDER_NO,医嘱序号,abr.docNum,ApplyBloodRecord.docNum,医嘱号,高,
+BLD_DISPENSE,发血,CLIN_ORDER_ITEM_NO,医嘱项序号,abr.docNum,ApplyBloodRecord.docNum,源无独立医嘱项，暂用医嘱号,中,
+BLD_DISPENSE,发血,BLD_GROUP_EXAM_RPT_NO,报告单号,tx.bloodTest,BloodStockTransaction.bloodTest,验血记录外键,中,
+BLD_DISPENSE,发血,HIS_REQ_NO,His申请单号,abr.applyNo,ApplyBloodRecord.applyNo,申请号,高,
+BLD_DISPENSE,发血,ABO_BLD_TYPE_CODE,ABO 血型,bp.bloodGroup,BloodProduce.bloodGroup,血制品 ABO,中,
+BLD_DISPENSE,发血,ABO_BLD_TYPE_NO,ABO 血型编码-冗,bp.bloodGroup,BloodProduce.bloodGroup,血制品 ABO,中,
+BLD_DISPENSE,发血,ABO_BLD_TYPE_NAME,ABO 血型名称-冗,abo_attr.name,SystemAttribute.name,ABO 字典名称,中,
+BLD_DISPENSE,发血,RHD_BLD_TYPE_CODE,RH(D)血型,bp.rh,BloodProduce.rh,血制品 Rh,中,
+BLD_DISPENSE,发血,RHD_BLD_TYPE_NO,RH(D)血型编码-冗,bp.rh,BloodProduce.rh,血制品 Rh,中,
+BLD_DISPENSE,发血,RHD_BLD_TYPE_NAME,RH(D)血型名称-冗,rh_attr.name,SystemAttribute.name,Rh 字典名称,中,
+BLD_DISPENSE,发血,RHE_BLD_TYPE_CODE,RHE 血型代码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_DISPENSE,发血,RHE_BLD_TYPE_NO,RHE 血型编码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_DISPENSE,发血,RHE_BLD_TYPE_NAME,RHE 血型名称,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_DISPENSE,发血,RHC_BLD_TYPE_CODE,RHC 血型代码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_DISPENSE,发血,RHC_BLD_TYPE_NO,RHC 血型编码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_DISPENSE,发血,RHC_BLD_TYPE_NAME,RHC 血型名称,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_DISPENSE,发血,BLD_DONATION_NO,献血码,store.donorNo,BloodStore.donorNo,献血/捐献编码,高,
+BLD_DISPENSE,发血,BLD_COMPONENT_NO,成分码编码,"COALESCE(store.customNo, bp.bloodProduceNo)",BloodStore.customNo; BloodProduce.bloodProduceNo,多字段兜底,高,成分编号/血制品号
+BLD_DISPENSE,发血,BLD_COMPONENT_NAME,成分码名称（血类型名称）,btp.name,BloodType.name,血液分类名称,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_DISPENSE,发血,BLD_BAG_NO,血袋编号,store.bloodNo,BloodStore.bloodNo,血袋编号,高,
+BLD_DISPENSE,发血,BLD_DISPENSE_VOL,发血量,"COALESCE(bp.capacity, abr.applyAmount)",BloodProduce.capacity; ApplyBloodRecord.applyAmount,多字段兜底,中,血制品容量/申请量兜底
+BLD_DISPENSE,发血,BLD_DISPENSE_VOL_UNIT,发血量单位,"COALESCE(unit.name, abr.unit)",Unit.name; ApplyBloodRecord.unit,多字段兜底,中,单位名称/单位外键
+BLD_DISPENSE,发血,ABO_RECHECK_CODE,ABO血型复检代码,bp.bloodGroup,BloodProduce.bloodGroup,ABO 复核兜底,中,
+BLD_DISPENSE,发血,ABO_RECHECK_NO,ABO血型复检编码-冗,bp.bloodGroup,BloodProduce.bloodGroup,ABO 复核兜底,中,
+BLD_DISPENSE,发血,ABO_RECHECK_NAME,ABO血型复检名称-冗,abo_attr.name,SystemAttribute.name,ABO 字典名称,中,
+BLD_DISPENSE,发血,RHD_RECHECK_CODE,RHD 复检代码,bp.rh,BloodProduce.rh,Rh 复核兜底,中,
+BLD_DISPENSE,发血,RHD_RECHECK_NO,RHD 复检编码-冗,bp.rh,BloodProduce.rh,Rh 复核兜底,中,
+BLD_DISPENSE,发血,RHD_RECHECK_NAME,RHD 复检名称-冗,rh_attr.name,SystemAttribute.name,Rh 字典名称,中,
+BLD_DISPENSE,发血,BLD_CROSSMATCHING_TEST_DESC,交叉配血实验结果,bc.result,BloodCross.result,配血结果,中,
+BLD_DISPENSE,发血,BLD_CROSSMATCHING_TEST_AT,交叉配血试验时间,bc.crossDatetime,BloodCross.crossDatetime,配血时间,高,
+BLD_DISPENSE,发血,TEST_BY,实验人代码,cross_emp.id,BloodCross.crossEmployee; Employee.id,配血员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_DISPENSE,发血,TEST_BY_NO,实验人编码-冗,cross_emp.employeeNo,BloodCross.crossEmployee; Employee.employeeNo,配血员编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_DISPENSE,发血,TEST_BY_NAME,实验人名称-冗,cross_emp_person.name,BloodCross.crossEmployee; Person.name,配血员姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_DISPENSE,发血,RETEST_DOC_BY,复检医生代码,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_DISPENSE,发血,RETEST_DOC_BY_NO,复检医生编码-冗,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_DISPENSE,发血,RETEST_DOC_BY_NAME,复检医生名称-冗,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_DISPENSE,发血,BLD_DISP_AT,发血时间,tx.outDatetime,BloodStockTransaction.outDatetime,发血时间,高,
+BLD_DISPENSE,发血,BLD_DISP_BY,发血人代码,out_emp.id,BloodStockTransaction.outEmployee; Employee.id,发血员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_DISPENSE,发血,BLD_DISP_BY_NO,发血人编码-冗,out_emp.employeeNo,BloodStockTransaction.outEmployee; Employee.employeeNo,发血员编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_DISPENSE,发血,BLD_DISP_BY_NAME,发血人名称-冗,out_emp_person.name,BloodStockTransaction.outEmployee; Person.name,发血员姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_DISPENSE,发血,BLD_RECEIVE_AT,领血时间,tx.outDatetime,BloodStockTransaction.outDatetime,发血时间作为接收时间兜底,中,
+BLD_DISPENSE,发血,BLD_RECEIVE_BY,领血人代码,get_emp.id,BloodStockTransaction.getEmployee; Employee.id,取血/接收人员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_DISPENSE,发血,BLD_RECEIVE_BY_NO,领血人编码-冗,get_emp.employeeNo,BloodStockTransaction.getEmployee; Employee.employeeNo,取血/接收人员编码,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_DISPENSE,发血,BLD_RECEIVE_BY_NAME,领血人名称-冗,get_emp_person.name,BloodStockTransaction.getEmployee; Person.name,取血/接收人员姓名,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_DISPENSE,发血,BLD_BREED_NO,血型号编码,"COALESCE(store.customNo, bp.bloodProduceNo)",BloodStore.customNo; BloodProduce.bloodProduceNo,多字段兜底,高,成分编号/血制品号
+BLD_DISPENSE,发血,BLD_BREED_NAME,血型号名称,btp.name,BloodType.name,血液分类名称,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_DISPENSE,发血,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由机构参数或院区维表补充
+BLD_DISPENSE,发血,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+BLD_DISPENSE,发血,IS_DEL,逻辑删除,0,,默认值/常量,高,默认未删除
+BLD_DISPENSE,发血,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_DISPENSE,发血,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_IN_OUT,血袋出入库,BLD_IN_OUT_ID,血袋出入库标识,store.bloodStore_id,BloodStore.bloodStore_id,库存主键,高,
+BLD_IN_OUT,血袋出入库,PROVIDE_CODE,献血码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,COMPONENT_CODE,成分码,"COALESCE(store.customNo, bp.bloodProduceNo)",BloodStore.customNo; BloodProduce.bloodProduceNo,多字段兜底,高,成分编号/血制品号
+BLD_IN_OUT,血袋出入库,COMPONENT_NO,成分码编码,"COALESCE(store.customNo, bp.bloodProduceNo)",BloodStore.customNo; BloodProduce.bloodProduceNo,多字段兜底,高,成分编号/血制品号
+BLD_IN_OUT,血袋出入库,COMPONENT_NAME,成分码名称,btp.name,BloodType.name,血液分类名称,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_IN_OUT,血袋出入库,DONOR_BY_NAME,献血人姓名,store.donorName,BloodStore.donorName,献血者姓名,高,
+BLD_IN_OUT,血袋出入库,BLD_BREED_CODE,血小类型码,"COALESCE(store.customNo, bp.bloodProduceNo)",BloodStore.customNo; BloodProduce.bloodProduceNo,多字段兜底,高,成分编号/血制品号
+BLD_IN_OUT,血袋出入库,BLD_BREED_NO,血类型编码,"COALESCE(store.customNo, bp.bloodProduceNo)",BloodStore.customNo; BloodProduce.bloodProduceNo,多字段兜底,高,成分编号/血制品号
+BLD_IN_OUT,血袋出入库,BLD_BREED_NAME,血类型名称,btp.name,BloodType.name,血液分类名称,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_IN_OUT,血袋出入库,ABO_TYPE_CODE,血型,bp.bloodGroup,BloodProduce.bloodGroup,血制品 ABO,中,
+BLD_IN_OUT,血袋出入库,ABO_BLD_TYPE_CODE,ABO 血型代码,bp.bloodGroup,BloodProduce.bloodGroup,血制品 ABO,中,
+BLD_IN_OUT,血袋出入库,ABO_BLD_TYPE_NO,ABO 血型编码,bp.bloodGroup,BloodProduce.bloodGroup,血制品 ABO,中,
+BLD_IN_OUT,血袋出入库,ABO_BLD_TYPE_NAME,ABO 血型名称,abo_attr.name,SystemAttribute.name,ABO 字典名称,中,
+BLD_IN_OUT,血袋出入库,RH_TYPE_CODE,rh血型,bp.rh,BloodProduce.rh,血制品 Rh,中,
+BLD_IN_OUT,血袋出入库,RHD_BLD_TYPE_CODE,RH(D)血型代码,bp.rh,BloodProduce.rh,血制品 Rh,中,
+BLD_IN_OUT,血袋出入库,RHD_BLD_TYPE_NO,RH(D)血型编码,bp.rh,BloodProduce.rh,血制品 Rh,中,
+BLD_IN_OUT,血袋出入库,RHD_BLD_TYPE_NAME,RH(D)血型名称,rh_attr.name,SystemAttribute.name,Rh 字典名称,中,
+BLD_IN_OUT,血袋出入库,RHE_BLD_TYPE_CODE,RHE 血型代码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,RHE_BLD_TYPE_NO,RHE 血型编码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,RHE_BLD_TYPE_NAME,RHE 血型名称,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,RHC_BLD_TYPE_CODE,RHC 血型代码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,RHC_BLD_TYPE_NO,RHC 血型编码,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,RHC_BLD_TYPE_NAME,RHC 血型名称,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,BLOOD_AMOUNT,血浆数,bp.capacity,BloodProduce.capacity,血制品容量,高,
+BLD_IN_OUT,血袋出入库,SUM_PRICE,总计价格,store.price,BloodStore.price,库存价格,高,
+BLD_IN_OUT,血袋出入库,COLLECT_AT,采集时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,EXPIRE_AT,过期时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,IN_OUT_STATUS,进出状态,store.status,BloodStore.status,库存状态,高,
+BLD_IN_OUT,血袋出入库,IN_DOCTOR_BY,入库医生,op_emp.id,BloodStockTransaction.operator,入库操作员兜底,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_IN_OUT,血袋出入库,IN_DOCTOR_BY_NO,入库医生编码,op_emp.employeeNo,BloodStockTransaction.operator,入库操作员兜底,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_IN_OUT,血袋出入库,IN_DOCTOR_BY_NAME,入库医生名称,op_emp_person.name,BloodStockTransaction.operator,入库操作员兜底,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_IN_OUT,血袋出入库,IN_AT,入库时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,OUT_DOCTOR_BY,报废医生,out_emp.id,BloodStockTransaction.outEmployee,出库操作员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_IN_OUT,血袋出入库,OUT_DOCTOR_BY_NO,报废医生编码,out_emp.employeeNo,BloodStockTransaction.outEmployee,出库操作员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_IN_OUT,血袋出入库,OUT_DOCTOR_BY_NAME,报废医生姓名,out_emp_person.name,BloodStockTransaction.outEmployee,出库操作员,中,OCR 源结构未展示 Employee 主键字段，按系统常见 id 继承键关联，需库表确认
+BLD_IN_OUT,血袋出入库,OUT_AT,报废时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,OUT_REASON_DESC,报废原因,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,DONOR_BY,献血人码,store.donorNo,BloodStore.donorNo,献血/捐献编码,高,
+BLD_IN_OUT,血袋出入库,BLD_BAG_NO,血袋编号,store.bloodNo,BloodStore.bloodNo,血袋编号,高,
+BLD_IN_OUT,血袋出入库,BLD_BAG_PROCESS_FLAG,包装袋处理标志,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLD_BAG_PROCESS_BY,血袋处理医生,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLD_BAG_PROCESS_BY_NO,血袋处理医生编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLD_BAG_PROCESS_BY_NAME,血袋处理医生姓名,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLD_BAG_PROCESS_AT,血袋处理时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,CONFIRM_DOCTOR_BY,确认医生,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,CONFIRM_DOCTOR_BY_NO,确认医生编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,CONFIRM_DOCTOR_BY_NAME,确认医生姓名,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,IN_TYPE_CODE,入库类型,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,IN_TYPE_NO,入库类型编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,IN_TYPE_NAME,入库类型名称,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,IN_REASON_DESC,入库原因,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,OUT_TYPE_CODE,出库类型,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,OUT_TYPE_NO,出库类型编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,OUT_TYPE_NAME,出库类型名称,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,VERIFY_ABO_TYPE_CODE,复审血型,bp.bloodGroup,BloodProduce.bloodGroup,ABO 核验/来源 ABO 兜底,中,
+BLD_IN_OUT,血袋出入库,VERIFY_ABO_TYPE_NO,复审ABO血型,bp.bloodGroup,BloodProduce.bloodGroup,ABO 核验/来源 ABO 兜底,中,
+BLD_IN_OUT,血袋出入库,VERIFY_RH_TYPE_CODE,复审rh血型,bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,VERIFY_RH_TYPE_NO,复审RH血型,bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,COMMENT,备注,store.note,BloodStore.note,备注,高,
+BLD_IN_OUT,血袋出入库,AUDIT_STATUS,审核状态,NULL,,未匹配,低,源结构仅有状态外键或未见状态名称，需字典补充
+BLD_IN_OUT,血袋出入库,AUDIT_STATUS_NO,审核状态编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,AUDIT_STATUS_NAME,审核状态名称,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,AUDIT_AT,审核时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,AUDIT_DOCTOR_BY,审核者,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,AUDIT_DOCTOR_BY_NO,审核者编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,AUDIT_DOCTOR_BY_NAME,审核者姓名,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,AUDIT_COMMENT_DESC,审核备注,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,AUDIT_APPLY_AT,审核申请时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,AUDIT_APPLY_DOCTOR_BY,审核申请医生,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,AUDIT_APPLY_DOCTOR_BY_NO,审核申请医生编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,AUDIT_APPLY_DOCTOR_BY_NAME,审核申请医生姓名,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLEACH_FLAG,滤白,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,RADIATE_FLAG,辐射,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,INACTIVIATE_FLAG,灭活,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,STORE_CODE,库位号,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,STORE_ORDER_NO,库位序号,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,PRE_STORE_CODE,原库位代码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,PRE_STORE_ORDER,原库位序号,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_IN_OUT,血袋出入库,CONFIRM_AT,确认时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SELF_BLOOD_ID,自体血id,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_IN_OUT,血袋出入库,BLOOD_TAKE_BY,领血人,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLOOD_TAKE_BY_NO,领血人编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLOOD_TAKE_BY_NAME,领血人姓名,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,EXTERIOR,物理外观,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_IN_OUT,血袋出入库,PACKAGE,封装,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_IN_OUT,血袋出入库,TRANSPORT_CONDITION,运输条件,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_IN_OUT,血袋出入库,LABEL,标签,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_IN_OUT,血袋出入库,BLOOD_SEND_BY,送血人,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLOOD_SEND_BY_NO,送血人编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLOOD_SEND_BY_NAME,送血人姓名,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,STORE_TYPE_CODE,库存类型,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,STORE_TYPE_NO,库存类型编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,STORE_TYPE_NAME,库存类型名称,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,STORE_PLACE,存放地,store.storePlace,BloodStore.storePlace,存放位置,高,
+BLD_IN_OUT,血袋出入库,DESTROY_BY,销毁人,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,DESTROY_BY_NO,销毁人编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,DESTROY_BY_NAME,销毁人名称,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,DESTROY_AT,销毁时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,FAIL_DESC,不合格项,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,RESTORE_BY,送还护士代码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,RESTORE_BY_NO,送还护士编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,RESTORE_BY_NAME,送还护士名称,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SELF_BLOOD_FLAG,自体血标志,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,RESTORE_AT,病人退血时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,RESTORE_REASON_DESC,病人退血原因,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BAG_PROCESS_DESC,包装袋处理备注,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BAG_RETURN_BY,送还血袋护工,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BAG_RETURN_BY_NAME,送还血袋护工姓名,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BAG_RETURN_BY_NO,送还血袋护工编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BAG_RETURN_AT,送还血袋时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BAG_PROCESS_BATCH_NO,处理批次号,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,ACCEPT_DESTROY_BY,销毁血袋接收人(销毁由第三方操作，这里记录第三方操作人员),NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,ACCEPT_DESTROY_BY_NO,销毁血袋接收人编码(销毁由第三方操作，这里记录第三方操作人员),NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,ACCEPT_DESTROY_BY_NAME,销毁血袋接收人姓名(销毁由第三方操作，这里记录第三方操作人员),NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,ACCEPT_DESTROY_AT,销毁血袋接收时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,DONOR_SEX,献血人性别,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_IN_OUT,血袋出入库,DONOR_SEX_CODE,献血人性别代码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,DONOR_SEX_NO,献血人性别编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,DONOR_SEX_NAME,献血人性别名称,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,DONOR_AGE,献血人年龄,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_IN_OUT,血袋出入库,DONATE_COUNT,献血次数,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_IN_OUT,血袋出入库,IN_PRICE,入库价,store.inPrice,BloodStore.inPrice,进价,高,
+BLD_IN_OUT,血袋出入库,OUT_PRICE,出库价,store.price,BloodStore.price,出价/单价,高,
+BLD_IN_OUT,血袋出入库,BLOOD_BAG_NO,血袋编码,store.bloodNo,BloodStore.bloodNo,血袋编号,高,
+BLD_IN_OUT,血袋出入库,INVOICE_BATCH_NO,发票批号,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLOOD_BAG_ID,血站血袋编号,store.bloodStore_id,BloodStore.bloodStore_id,血袋库存 ID,高,
+BLD_IN_OUT,血袋出入库,BLOOD_STATION_OUT_ID,血站血袋出库单号,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_IN_OUT,血袋出入库,BLOOD_STATION_OUT_NO,血站血袋出库单号,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,RHE_TYPE_RESULT,血袋的RHE结果,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,RHC_TYPE_RESULT,血袋的RHC结果,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,BAG_NOT_CLEAR_FLAG,血袋编号删除标志,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,OPERATOR_BY,操作人,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,OPERATOR_BY_NO,操作人编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,OPERATOR_BY_NAME,操作人名称,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,OPERATE_AT,操作时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,OPERATE_PC_DESC,操作电脑信息,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,LIS_IN_NO,lis内部入库单号 按单次保存存储，如果是批量导入模式入库，则导入一次多带血为同一个 lisinno,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,PREPARE_AT,制备时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,TAKE_USER_BY,病区取血人，血库迁移功能接口使用,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,TAKE_USER_BY_NO,病区取血人，血库迁移功能接口使用,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,TAKE_USER_BY_NAME,病区取血人工姓名,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,TAKE_AT,病区取血时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,LABEL_PRINT_FLAG,标签打印标记 献血源复核时使用,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,LABEL_PRINT_AT,标签打印时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,LABEL_PRINT_BY,标签打印人,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,LABEL_PRINT_BY_NO,标签打印人编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,LABEL_PRINT_BY_NAME,标签打印人姓名,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SOURCE_VERIFY_FLAG,献血源审核标记,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SOURCE_VERIFY_AT,献血源审核时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SOURCE_VERIFY_DOC_BY,献血源审核人,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SOURCE_VERIFY_DOC_BY_NAME,献血源审核人姓名,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SOURCE_ABO_TYPE_CODE,献血源审核ABO正定型,bp.bloodGroup,BloodProduce.bloodGroup,ABO 核验/来源 ABO 兜底,中,
+BLD_IN_OUT,血袋出入库,SOURCE_ABO_TYPE_NO,献血源审核ABO正定型,bp.bloodGroup,BloodProduce.bloodGroup,ABO 核验/来源 ABO 兜底,中,
+BLD_IN_OUT,血袋出入库,SOURCE_RHD_TYPE_CODE,献血源审核RHD血型,bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,SOURCE_RHD_TYPE_NO,献血源审核RHD血型,bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,SOURCE_OPPO_ABO_CODE,献血源审核ABO反定型,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SOURCE_OPPO_ABO_NO,献血源审核ABO反定型,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SOURCE_RHE_TYPE_CODE,献血源RH(E),bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,SOURCE_RHE_TYPE_NO,献血源RH(E),bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,SOURCE_RHLE_TYPE_CODE,献血源RH(e),bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,SOURCE_RHLE_TYPE_NO,献血源RH(e),bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,SOURCE_RHC_TYPE_CODE,献血源RH(C),bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,SOURCE_RHC_TYPE_NO,献血源RH(C),bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,SOURCE_RHLC_TYPE_CODE,献血源RH(c),bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,SOURCE_RHLC_TYPE_NO,献血源RH(c),bp.rh,BloodProduce.rh,Rh 核验/来源 Rh 兜底,低,源仅见 Rh(D)，其他 Rh 表型需补充
+BLD_IN_OUT,血袋出入库,RHLE_TYPE_CODE,RH(e),NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,RHLE_TYPE_NO,RH(e),NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,RHLC_TYPE_CODE,RH(c),NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,RHLC_TYPE_NO,RH(c),NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,RH_PHENO_TYPE_CODE,RH表型,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,RH_PHENO_TYPE_NO,RH表型,NULL,,未匹配,低,源结构仅见 Rh(D) 字段，未见 RhE/RhC/Rh 表型明细
+BLD_IN_OUT,血袋出入库,BLD_DEPT_PROCESS_BY,输血科处理人,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLD_DEPT_PROCESS_BY_NO,输血科处理人编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLD_DEPT_PROCESS_BY_NAME,输血科处理人姓名,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,BLD_DEPT_PROCESS_AT,输血科处理时间,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SERUM_ANTI_BODY_CODE,不规则抗筛,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SERUM_ANTI_BODY_NO,不规则抗筛编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,SERUM_ANTI_BODY_NAME,不规则抗筛名称,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,HOSPITAL_AREA_CODE,院区代码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,HOSPITAL_AREA_NO,院区编码,NULL,,未匹配,低,源结构未见对应出入库过程明细字段
+BLD_IN_OUT,血袋出入库,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由机构参数或院区维表补充
+BLD_IN_OUT,血袋出入库,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+BLD_IN_OUT,血袋出入库,IS_DEL,逻辑删除,0,,默认值/常量,高,默认未删除
+BLD_IN_OUT,血袋出入库,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_IN_OUT,血袋出入库,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_TRANSFUSION_AR,输血不良反应,BLD_ADVERSE_REACTION_ID,输血不良反应标识,NULL,,未匹配,低,源结构未见输血不良反应专表/主键
+BLD_TRANSFUSION_AR,输血不良反应,BLD_TRANFUSION_ID,输血报告标识,"COALESCE(tx.id, bc.id)",BloodStockTransaction.id; BloodCross.id,多字段兜底,中,关联输血报告
+BLD_TRANSFUSION_AR,输血不良反应,BLD_TRANFUSION_NO,输血报告序号,tx.stockTransactionNo,BloodStockTransaction.stockTransactionNo,输血单据号,高,
+BLD_TRANSFUSION_AR,输血不良反应,ENCOUNTER_ID,就诊标识,phs.id,PatientHospitalStatus.id,就诊记录主键,高,
+BLD_TRANSFUSION_AR,输血不良反应,ENCOUNTER_TYPE_CODE,就诊类型代码,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_TRANSFUSION_AR,输血不良反应,ENCOUNTER_TYPE_NO,就诊类型编码-冗,phs.patientType,PatientHospitalStatus.patientType,就诊类型外键,中,
+BLD_TRANSFUSION_AR,输血不良反应,ENCOUNTER_TYPE_NAME,就诊类型名称-冗,NULL,,未匹配,低,源结构仅有 PatientHospitalStatus.patientType 外键，名称需字典补充
+BLD_TRANSFUSION_AR,输血不良反应,ENC_REG_SEQ_NO,就诊登记流水号,phs.registerNo,PatientHospitalStatus.registerNo,挂号流水号,高,
+BLD_TRANSFUSION_AR,输血不良反应,PERSON_ID,患者ID,per.id,Person.id,人员主键,高,
+BLD_TRANSFUSION_AR,输血不良反应,MRN,门诊/住院病历号,"COALESCE(pat.inpatientNo, pat.outpatientNo, pat.pid)",Patient.inpatientNo; Patient.outpatientNo; Patient.pid,多字段兜底,高,住院号/门诊号/PID 兜底
+BLD_TRANSFUSION_AR,输血不良反应,OUTP_MED_RECORD_NO,门诊病历号（住院患者可以为空）,pat.outpatientNo,Patient.outpatientNo,门诊号,高,
+BLD_TRANSFUSION_AR,输血不良反应,INP_MED_RECORD_NO,住院病历号（门诊患者可以为空）,pat.inpatientNo,Patient.inpatientNo,住院号,高,
+BLD_TRANSFUSION_AR,输血不良反应,SOURCE_RECORD_SEQ_NO,源记录序号,tx.id,BloodStockTransaction.id,源记录序号,中,
+BLD_TRANSFUSION_AR,输血不良反应,BLD_DONATION_NO,献血码,store.donorNo,BloodStore.donorNo,献血/捐献编码,高,
+BLD_TRANSFUSION_AR,输血不良反应,BLD_COMPONENT_NO,成分码编码,"COALESCE(store.customNo, bp.bloodProduceNo)",BloodStore.customNo; BloodProduce.bloodProduceNo,多字段兜底,高,成分编号/血制品号
+BLD_TRANSFUSION_AR,输血不良反应,BLD_COMPONENT_NAME,成分码名称,btp.name,BloodType.name,血液分类名称,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_TRANSFUSION_AR,输血不良反应,BLD_TRANFUSION_START_AT,输血开始时间,tx.outDatetime,BloodStockTransaction.outDatetime,输血开始时间兜底,中,
+BLD_TRANSFUSION_AR,输血不良反应,BLD_TRANFUSION_END_AT,输血结束时间,tx.approveDatetime,BloodStockTransaction.approveDatetime,结束时间兜底,低,语义需确认
+BLD_TRANSFUSION_AR,输血不良反应,BLD_ADVERSE_REACTION_AT,输血反应时间,NULL,,未匹配,低,源结构未见不良反应发生时间
+BLD_TRANSFUSION_AR,输血不良反应,BLD_ADVERSE_REACTION_TYPE_CODE,输血反应类型代码,NULL,,未匹配,低,源结构未见不良反应类型/记录人字段
+BLD_TRANSFUSION_AR,输血不良反应,BLD_ADVERSE_REACTION_TYPE_NO,输血反应类型编码-冗,NULL,,未匹配,低,源结构未见不良反应类型/记录人字段
+BLD_TRANSFUSION_AR,输血不良反应,BLD_ADVERSE_REACTION_TYPE_NAME,输血反应类型名称-冗,NULL,,未匹配,低,源结构未见不良反应类型/记录人字段
+BLD_TRANSFUSION_AR,输血不良反应,BLD_ADVERSE_REACTION_DESC,输血反应描述,NULL,,未匹配,低,源结构未见不良反应描述
+BLD_TRANSFUSION_AR,输血不良反应,BLD_ADVERSE_REACTION_BY,不良反应人代码,NULL,,未匹配,低,源结构未见不良反应类型/记录人字段
+BLD_TRANSFUSION_AR,输血不良反应,BLD_ADVERSE_REACTION_BY_NO,不良反应人编码-冗,NULL,,未匹配,低,源结构未见不良反应类型/记录人字段
+BLD_TRANSFUSION_AR,输血不良反应,BLD_ADVERSE_REACTION_BY_NAME,不良反应人名称-冗,NULL,,未匹配,低,源结构未见不良反应类型/记录人字段
+BLD_TRANSFUSION_AR,输血不良反应,BLD_TRAN_VOL,输血量,"COALESCE(bp.capacity, abr.applyAmount)",BloodProduce.capacity; ApplyBloodRecord.applyAmount,多字段兜底,中,容量/申请量兜底
+BLD_TRANSFUSION_AR,输血不良反应,BLD_TRAN_VOL_UNIT,输血量单位,"COALESCE(unit.name, abr.unit)",Unit.name; ApplyBloodRecord.unit,多字段兜底,中,单位兜底
+BLD_TRANSFUSION_AR,输血不良反应,CREATED_BY,创建人员标识,NULL,,未匹配,低,源结构未见不良反应类型/记录人字段
+BLD_TRANSFUSION_AR,输血不良反应,CREATED_BY_NO,创建人员编码-冗,NULL,,未匹配,低,源结构未见不良反应类型/记录人字段
+BLD_TRANSFUSION_AR,输血不良反应,CREATED_BY_NAME,创建人员名称-冗,NULL,,未匹配,低,源结构未见不良反应类型/记录人字段
+BLD_TRANSFUSION_AR,输血不良反应,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由机构参数或院区维表补充
+BLD_TRANSFUSION_AR,输血不良反应,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+BLD_TRANSFUSION_AR,输血不良反应,IS_DEL,逻辑删除,0,,默认值/常量,高,默认未删除
+BLD_TRANSFUSION_AR,输血不良反应,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_TRANSFUSION_AR,输血不良反应,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_DICT_TYPE,血类型字典表,BLD_BREED_ID,血类型号标识,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,BLD_BREED_NO,血类型编码,btp.id,BloodType.id,血液分类编码兜底,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_DICT_TYPE,血类型字典表,BLD_BREED_CODE,血类型代码,btp.id,BloodType.id,血液分类代码兜底,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_DICT_TYPE,血类型字典表,BLD_BREED_NAME,血类型名称,btp.name,BloodType.name,血液分类名称,低,OCR 源结构漏识别 BloodType 主键/名称，按字典基类 id/name 兜底，需库表确认
+BLD_DICT_TYPE,血类型字典表,UNIT,单位,NULL,,未匹配,低,BloodType OCR 结构未见对应字段
+BLD_DICT_TYPE,血类型字典表,UNIT_PRICE,单位售价,NULL,,未匹配,低,BloodType OCR 结构未见对应字段
+BLD_DICT_TYPE,血类型字典表,PINYIN,拼音码,NULL,,未匹配,低,BloodType OCR 结构未见对应字段
+BLD_DICT_TYPE,血类型字典表,WUBI,五笔码,NULL,,未匹配,低,BloodType OCR 结构未见对应字段
+BLD_DICT_TYPE,血类型字典表,BLD_BREED_ABBR,血型简称,NULL,,未匹配,低,BloodType OCR 结构未见对应字段
+BLD_DICT_TYPE,血类型字典表,MAIN_TYPE_CODE,血大类型代码,NULL,,未匹配,低,BloodType OCR 结构未见对应字段
+BLD_DICT_TYPE,血类型字典表,DETAIL_TYPE_CODE,血小类型代码,NULL,,未匹配,低,BloodType OCR 结构未见对应字段
+BLD_DICT_TYPE,血类型字典表,EXTERNAL_CODE,外部码,NULL,,未匹配,低,BloodType OCR 结构未见对应字段
+BLD_DICT_TYPE,血类型字典表,LIS_ORDER_CODE,申请单项目,NULL,,未匹配,低,BloodType OCR 结构未见对应字段
+BLD_DICT_TYPE,血类型字典表,DEFAULT_AMOUNT,默认规格,btp.conversion,BloodType.conversion,转换比兜底,中,
+BLD_DICT_TYPE,血类型字典表,DEFAULT_CROSS_MATCH_CODE,交叉默认值,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_DICT_TYPE,血类型字典表,CROSS_MATCH_FLAG,交叉配血标记,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,KEEP_TIME_UNIT,有效期单位,'天',,默认值/常量,中,BloodType.validDays 的单位
+BLD_DICT_TYPE,血类型字典表,KEEP_TIME,有效期,btp.validDays,BloodType.validDays,有效天数,高,
+BLD_DICT_TYPE,血类型字典表,ALERT_DAY_QTY,预警天数,NULL,,未匹配,低,源结构未见可直接对应字段
+BLD_DICT_TYPE,血类型字典表,BLEACH_FLAG,滤白,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,RADIATE_FLAG,辐射,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,INACTIVATE_FLAG,灭活,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,PREPARE_BLD_FLAG,备血标志,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,CHECK_BLD_NEED_FLAG,血型复查标志,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,RH_PRICE,rh阴性单价,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,RH_POS_PRICE,Rh阳性价,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,RH_NEG_PRICE,Rh阴性价,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,RH_POS_OUT_PRICE,Rh阳性出库价,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,RH_NEG_OUT_PRICE,Rh阴性出库价,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,BLD_STATION_TYPE_ID,血站血类型ID（和外部码对应）,NULL,,未匹配,低,源结构未见对应血液分类扩展字段
+BLD_DICT_TYPE,血类型字典表,CURRENT_STATUS,当前记录状态,btp.canApply,BloodType.canApply,可申请标志,高,
+BLD_DICT_TYPE,血类型字典表,HOSPITAL_SOID,医院SOID,NULL,,未匹配,低,医院 SOID 需由机构参数或院区维表补充
+BLD_DICT_TYPE,血类型字典表,SYS_SOID,系统SOID,NULL,,未匹配,低,系统 SOID 需由采集任务参数补充
+BLD_DICT_TYPE,血类型字典表,IS_DEL,逻辑删除,0,,默认值/常量,高,默认未删除
+BLD_DICT_TYPE,血类型字典表,CREATED_AT,创建日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间
+BLD_DICT_TYPE,血类型字典表,MODIFIED_AT,最后修改日期时间,CURRENT_TIMESTAMP,,默认值/常量,中,抽取生成时间

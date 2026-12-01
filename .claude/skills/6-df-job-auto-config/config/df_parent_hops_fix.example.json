@@ -1,0 +1,6 @@
+{
+  "parent_id": "",
+  "parent_name": "WINEX-ODS定时同步",
+  "base_url": "http://172.17.1.96:8888",
+  "out_dir": "/private/tmp/df_parent_hops_fix"
+}

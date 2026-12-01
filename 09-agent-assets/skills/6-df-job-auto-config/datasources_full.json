@@ -1,0 +1,647 @@
+{
+  "total": 107,
+  "datasources": [
+    {
+      "name": "创业LIS",
+      "type": "oracle",
+      "dbName": "ora19c",
+      "datasourceId": "426218058940561408"
+    },
+    {
+      "name": "平台数仓(GP)",
+      "type": "greenplum",
+      "dbName": "RHDP_DW",
+      "datasourceId": "388195235233126401"
+    },
+    {
+      "name": "HDW生产环境",
+      "type": "greenplum",
+      "dbName": "HOSPITAL_HDW",
+      "datasourceId": "330100579898384385"
+    },
+    {
+      "name": "360权限",
+      "type": "postgres",
+      "dbName": "wincdr_auth",
+      "datasourceId": "422129844928620544"
+    },
+    {
+      "name": "auth",
+      "type": "postgres",
+      "dbName": "wincdr_auth",
+      "datasourceId": "425799993267300352"
+    },
+    {
+      "name": "HDW_5X中间库",
+      "type": "sqlserver",
+      "dbName": "WN_DataUpload_V3.5_2201",
+      "datasourceId": "455890083171319809"
+    },
+    {
+      "name": "doris_pamon",
+      "type": "doris",
+      "dbName": "paimon_s3.5XHIS",
+      "datasourceId": "444596672824176640"
+    },
+    {
+      "name": "HDW_greenplum_GA2601",
+      "type": "greenplum",
+      "dbName": "HOSPITAL_HDW_GA2601",
+      "datasourceId": "331555549422239744"
+    },
+    {
+      "name": "172.17.1.133_test",
+      "type": "sqlserver",
+      "dbName": "HOSPITAL_DW",
+      "datasourceId": "370406163668320256"
+    },
+    {
+      "name": "360权限库-154",
+      "type": "postgres",
+      "dbName": "wincdr_auth",
+      "datasourceId": "380395677778231297"
+    },
+    {
+      "name": "ODR",
+      "type": "postgres",
+      "dbName": "HOSPITAL_CUBEDB_2601",
+      "datasourceId": "440317571138807809"
+    },
+    {
+      "name": "WiNEX检查",
+      "type": "sqlserver",
+      "dbName": "winex_pacs_84",
+      "datasourceId": "453827742954995713"
+    },
+    {
+      "name": "S3数据湖",
+      "type": "paimon",
+      "dbName": "SJPT-test",
+      "datasourceId": "382024773904912384"
+    },
+    {
+      "name": "创业EMR",
+      "type": "oracle",
+      "dbName": "orcl",
+      "datasourceId": "426229352557066240"
+    },
+    {
+      "name": "163 数据模型元数据库",
+      "type": "postgres",
+      "dbName": "HOSPITAL_DW_60_MODEL",
+      "datasourceId": "501909925456297985"
+    },
+    {
+      "name": "院感基座库",
+      "type": "sqlserver",
+      "dbName": "HMDB_DT",
+      "datasourceId": "501693285158404096"
+    },
+    {
+      "name": "不良事件-指标测试",
+      "type": "sqlserver",
+      "dbName": "AERS",
+      "datasourceId": "500130692304257024"
+    },
+    {
+      "name": "体检-指标测试",
+      "type": "sqlserver",
+      "dbName": "WINEX_PEIS_DEV",
+      "datasourceId": "500128725209235456"
+    },
+    {
+      "name": "重症ICIS",
+      "type": "sqlserver",
+      "dbName": "ICIS_2311",
+      "datasourceId": "500128379464368128"
+    },
+    {
+      "name": "检查-超声",
+      "type": "sqlserver",
+      "dbName": "winex_pacs",
+      "datasourceId": "500127778168946689"
+    },
+    {
+      "name": "WiNEX-指标测试",
+      "type": "oracle",
+      "dbName": "ORCL",
+      "datasourceId": "500118406550306816"
+    },
+    {
+      "name": "护理",
+      "type": "sqlserver",
+      "dbName": "HLGL_CXX_260126",
+      "datasourceId": "498793855816089600"
+    },
+    {
+      "name": "139_ODR_DEV",
+      "type": "postgres",
+      "dbName": "HOSPITAL_CUBEDB_DEV",
+      "datasourceId": "498206315027415041"
+    },
+    {
+      "name": "LIS6.0_202306",
+      "type": "sqlserver",
+      "dbName": "LIS6.0_202306FB_test",
+      "datasourceId": "497878465141325824"
+    },
+    {
+      "name": "开发MYSQL",
+      "type": "mysql",
+      "dbName": "test_cdc",
+      "datasourceId": "496536545559363584"
+    },
+    {
+      "name": "HDW_greenplum_CS",
+      "type": "greenplum",
+      "dbName": "HOSPITAL_HDW_CS",
+      "datasourceId": "495297080274763776"
+    },
+    {
+      "name": "检验60",
+      "type": "sqlserver",
+      "dbName": "DBLIS60_XMZS_NEW",
+      "datasourceId": "495201474302754817"
+    },
+    {
+      "name": "检验-质控",
+      "type": "sqlserver",
+      "dbName": "DBLIS60_DBTEST",
+      "datasourceId": "495196348259287041"
+    },
+    {
+      "name": "winex测试备库",
+      "type": "oracle",
+      "dbName": "winex_rc_991827",
+      "datasourceId": "494273256708161536"
+    },
+    {
+      "name": "oracle65",
+      "type": "oracle",
+      "dbName": "helowin",
+      "datasourceId": "493779457875689473"
+    },
+    {
+      "name": "ESDORIS",
+      "type": "doris",
+      "dbName": "paimon_es_catalog.default_db",
+      "datasourceId": "493386575742287872"
+    },
+    {
+      "name": "drg",
+      "type": "sqlserver",
+      "dbName": "DRGS_ODS",
+      "datasourceId": "490040194923282432"
+    },
+    {
+      "name": "86empies",
+      "type": "elasticsearch",
+      "dbName": "df",
+      "datasourceId": "489846079581372417"
+    },
+    {
+      "name": "182",
+      "type": "oracle",
+      "dbName": "lhr19sdb",
+      "datasourceId": "488697815779819521"
+    },
+    {
+      "name": "5XHDW",
+      "type": "sqlserver",
+      "dbName": "HOSPITAL_HDW_V3.5",
+      "datasourceId": "488182520636030977"
+    },
+    {
+      "name": "ces",
+      "type": "sqlserver",
+      "dbName": "ODC",
+      "datasourceId": "487028982614638593"
+    },
+    {
+      "name": "241高斯db",
+      "type": "vastbase",
+      "dbName": "postgres",
+      "datasourceId": "459621275880439809"
+    },
+    {
+      "name": "67",
+      "type": "oracle",
+      "dbName": "LOGMNR",
+      "datasourceId": "459075617465352193"
+    },
+    {
+      "name": "Iris92",
+      "type": "iris",
+      "dbName": "USER",
+      "datasourceId": "458651096455364609"
+    },
+    {
+      "name": "test-cdc",
+      "type": "sqlserver",
+      "dbName": "DBLIS50",
+      "datasourceId": "455680082893127681"
+    },
+    {
+      "name": "FTP189",
+      "type": "FTP",
+      "dbName": "172.16.0.189",
+      "datasourceId": "451829522305695744"
+    },
+    {
+      "name": "上报中间库-测试",
+      "type": "postgres",
+      "dbName": "GS",
+      "datasourceId": "449586168545198080"
+    },
+    {
+      "name": "TEST-MYSQL",
+      "type": "mysql",
+      "dbName": "ydx",
+      "datasourceId": "443991907070164992"
+    },
+    {
+      "name": "163视图库",
+      "type": "postgres",
+      "dbName": "HOSPITAL_DW_60_MODEL",
+      "datasourceId": "441957585072996352"
+    },
+    {
+      "name": "数据湖WINEX(doris)",
+      "type": "doris",
+      "dbName": "paimon183_winex.WINEX",
+      "datasourceId": "437506059776606209"
+    },
+    {
+      "name": "测试环境odr",
+      "type": "postgres",
+      "dbName": "HOSPITAL_CUBEDB_2503_NEW",
+      "datasourceId": "436984524045336577"
+    },
+    {
+      "name": "数据湖(DORIS)",
+      "type": "doris",
+      "dbName": "paimon_s3_188.yxs",
+      "datasourceId": "436964142278033408"
+    },
+    {
+      "name": "CDC_172.17.0.117",
+      "type": "sqlserver",
+      "dbName": "winex_baseline_v0_240415",
+      "datasourceId": "436781546038411264"
+    },
+    {
+      "name": "数仓DORIS",
+      "type": "doris",
+      "dbName": "HOSPITAL_HDW",
+      "datasourceId": "433283595823529985"
+    },
+    {
+      "name": "DF数据库",
+      "type": "postgres",
+      "dbName": "winning_datafactory_dev",
+      "datasourceId": "429951966069702656"
+    },
+    {
+      "name": "最新HDW类型sqlserver",
+      "type": "sqlserver",
+      "dbName": "MSSQL_HDW_TEST3",
+      "datasourceId": "429951130698563585"
+    },
+    {
+      "name": "创业HIS",
+      "type": "oracle",
+      "dbName": "ora19c",
+      "datasourceId": "424886636259360768"
+    },
+    {
+      "name": "SQLSERVER-1331",
+      "type": "sqlserver",
+      "dbName": "CM_DataCenter_V3.5_2211PLUS",
+      "datasourceId": "422510168543641600"
+    },
+    {
+      "name": "5xhis_test",
+      "type": "sqlserver",
+      "dbName": "THIS4_2312_RC",
+      "datasourceId": "422472701430513665"
+    },
+    {
+      "name": "HDW_5X_WINEX",
+      "type": "greenplum",
+      "dbName": "HDW_5X_WINEX",
+      "datasourceId": "422130731839367169"
+    },
+    {
+      "name": "HDW60-csz",
+      "type": "greenplum",
+      "dbName": "HDW_25041",
+      "datasourceId": "421214447811405824"
+    },
+    {
+      "name": "康复60",
+      "type": "sqlserver",
+      "dbName": "RCEIS_WINEX_JC",
+      "datasourceId": "420661760682147841"
+    },
+    {
+      "name": "5X三方中间库",
+      "type": "sqlserver",
+      "dbName": "WN_DataUpload",
+      "datasourceId": "418617459328729088"
+    },
+    {
+      "name": "5X三方中间库",
+      "type": "sqlserver",
+      "dbName": "WN_DataUpload",
+      "datasourceId": "418569654194978816"
+    },
+    {
+      "name": "187环境库",
+      "type": "sqlserver",
+      "dbName": "WINNING_DATAFACTORY",
+      "datasourceId": "398973217366917121"
+    },
+    {
+      "name": "56环境测试库",
+      "type": "postgres",
+      "dbName": "WINNING_DATAFACTORY1",
+      "datasourceId": "398973101402800129"
+    },
+    {
+      "name": "病案（中天）",
+      "type": "sqlserver",
+      "dbName": "bagl_qt",
+      "datasourceId": "396152491153080320"
+    },
+    {
+      "name": "康复系统",
+      "type": "sqlserver",
+      "dbName": "RIMS_TEST",
+      "datasourceId": "387255608133337089"
+    },
+    {
+      "name": "HDW-ORACLE",
+      "type": "greenplum",
+      "dbName": "HDW-ORCALE",
+      "datasourceId": "384673400780466176"
+    },
+    {
+      "name": "NLP测试",
+      "type": "postgres",
+      "dbName": "hdw",
+      "datasourceId": "383746733669138433"
+    },
+    {
+      "name": "VTE",
+      "type": "sqlserver",
+      "dbName": "WINNING_VTE",
+      "datasourceId": "382245831577747457"
+    },
+    {
+      "name": "处方点评",
+      "type": "sqlserver",
+      "dbName": "CFDP_KJ",
+      "datasourceId": "382070949099388929"
+    },
+    {
+      "name": "NIS",
+      "type": "sqlserver",
+      "dbName": "NIS",
+      "datasourceId": "381857300246216705"
+    },
+    {
+      "name": "检验50",
+      "type": "sqlserver",
+      "dbName": "DBLIS50_2021_test",
+      "datasourceId": "381114483504889857"
+    },
+    {
+      "name": "5x急诊系统",
+      "type": "sqlserver",
+      "dbName": "EDSS",
+      "datasourceId": "380385417101361153"
+    },
+    {
+      "name": "HDW_163_UAT",
+      "type": "greenplum",
+      "dbName": "HOSPITAL_HDW_GA2503",
+      "datasourceId": "380383952517513217"
+    },
+    {
+      "name": "达梦_测试",
+      "type": "dameng",
+      "dbName": "TEST01",
+      "datasourceId": "375336676602462209"
+    },
+    {
+      "name": "test",
+      "type": "sqlserver",
+      "dbName": "CIS56_TEST",
+      "datasourceId": "369443820411076608"
+    },
+    {
+      "name": "test",
+      "type": "sqlserver",
+      "dbName": "CIS56_TEST",
+      "datasourceId": "369441795333996545"
+    },
+    {
+      "name": "HDW1",
+      "type": "greenplum",
+      "dbName": "HDW1",
+      "datasourceId": "369440397322070017"
+    },
+    {
+      "name": "NIS-5X",
+      "type": "sqlserver",
+      "dbName": "NIS_TEST",
+      "datasourceId": "365532670720000001"
+    },
+    {
+      "name": "CIS5.6-日常",
+      "type": "sqlserver",
+      "dbName": "CIS56_TEST",
+      "datasourceId": "365422339452616704"
+    },
+    {
+      "name": "winex-日常（急诊&体检）",
+      "type": "sqlserver",
+      "dbName": "win60_5xqa",
+      "datasourceId": "364978132459956225"
+    },
+    {
+      "name": "pg17.4",
+      "type": "postgres",
+      "dbName": "hospital_hdw_pdpoc",
+      "datasourceId": "365532670720000021"
+    },
+    {
+      "name": "CIS_DATA5.6",
+      "type": "sqlserver",
+      "dbName": "CISDB_DATA",
+      "datasourceId": "362207603676200961"
+    },
+    {
+      "name": "CIS5.6",
+      "type": "sqlserver",
+      "dbName": "CISDB",
+      "datasourceId": "362206083257778177"
+    },
+    {
+      "name": "第三方中间库",
+      "type": "sqlserver",
+      "dbName": "WN_DataUpload_LATEST",
+      "datasourceId": "360705849033801728"
+    },
+    {
+      "name": "重症",
+      "type": "sqlserver",
+      "dbName": "ICIS_2212",
+      "datasourceId": "356833731988711425"
+    },
+    {
+      "name": "重症2",
+      "type": "sqlserver",
+      "dbName": "ICIS_2212",
+      "datasourceId": "356833731988711426"
+    },
+    {
+      "name": "DRGS",
+      "type": "sqlserver",
+      "dbName": "CIS56_TEST",
+      "datasourceId": "356040095046854657"
+    },
+    {
+      "name": "院感",
+      "type": "sqlserver",
+      "dbName": "HIMIS_DT",
+      "datasourceId": "355671425791584257"
+    },
+    {
+      "name": "不良事件",
+      "type": "sqlserver",
+      "dbName": "AERS",
+      "datasourceId": "355671217485670400"
+    },
+    {
+      "name": "HDW-SQLSERVER-201",
+      "type": "sqlserver",
+      "dbName": "HDW_20",
+      "datasourceId": "355288986805059584"
+    },
+    {
+      "name": "CIS_DATA",
+      "type": "sqlserver",
+      "dbName": "CISDB_DATA",
+      "datasourceId": "353671411950589953"
+    },
+    {
+      "name": "test",
+      "type": "sqlserver",
+      "dbName": "test",
+      "datasourceId": "350867897830844417"
+    },
+    {
+      "name": "hdw_uat",
+      "type": "greenplum",
+      "dbName": "HOSPITAL_DW_UAT4",
+      "datasourceId": "288193787289069568"
+    },
+    {
+      "name": "体检",
+      "type": "sqlserver",
+      "dbName": "TJGL_TEST",
+      "datasourceId": "333238143738292225"
+    },
+    {
+      "name": "360权限库",
+      "type": "postgres",
+      "dbName": "wincdr_auth",
+      "datasourceId": "333028066150426624"
+    },
+    {
+      "name": "治疗",
+      "type": "sqlserver",
+      "dbName": "RIMS_TEST",
+      "datasourceId": "332882228388407296"
+    },
+    {
+      "name": "CIS",
+      "type": "sqlserver",
+      "dbName": "CISDB_WLYY",
+      "datasourceId": "332331237785067520"
+    },
+    {
+      "name": "检查",
+      "type": "sqlserver",
+      "dbName": "MIIS60Pro_2308FB_test",
+      "datasourceId": "331737705511589889"
+    },
+    {
+      "name": "检验",
+      "type": "sqlserver",
+      "dbName": "LIS6.0_202306FB_test",
+      "datasourceId": "331737520827996161"
+    },
+    {
+      "name": "WINEX",
+      "type": "oracle",
+      "dbName": "winex_rc_991827",
+      "datasourceId": "331582246938951681"
+    },
+    {
+      "name": "复制库_5XHIS",
+      "type": "sqlserver",
+      "dbName": "THIS4_2312_RC",
+      "datasourceId": "331546995994869761"
+    },
+    {
+      "name": "5XHIS",
+      "type": "sqlserver",
+      "dbName": "THIS4",
+      "datasourceId": "1003"
+    },
+    {
+      "name": "数据湖(paimon-s3)",
+      "type": "paimon",
+      "dbName": "wn-bigdatatest",
+      "datasourceId": "328813672363137024"
+    },
+    {
+      "name": "HOSPITAL_HDW_TESTDF(x新)",
+      "type": "greenplum",
+      "dbName": "HOSPITAL_HDW_TESTDF",
+      "datasourceId": "326363174503682049"
+    },
+    {
+      "name": "手术麻醉订阅库",
+      "type": "sqlserver",
+      "dbName": "ACIS_PUB_TEST",
+      "datasourceId": "309704052944293888"
+    },
+    {
+      "name": "浦东POC数据来源",
+      "type": "oracle",
+      "dbName": "winexdb",
+      "datasourceId": "309704052944293889"
+    },
+    {
+      "name": "HOSPITAL_HWD_TEST",
+      "type": "postgres",
+      "dbName": "HOSPITAL_HDW_TEST",
+      "datasourceId": "301769208216842241"
+    },
+    {
+      "name": "winex备库",
+      "type": "oracle",
+      "dbName": "winexdg1",
+      "datasourceId": "266106525006964737"
+    },
+    {
+      "name": "HOSPITAL_HDW正式库",
+      "type": "greenplum",
+      "dbName": "HOSPITAL_HDW",
+      "datasourceId": "271843768075784193"
+    }
+  ]
+}

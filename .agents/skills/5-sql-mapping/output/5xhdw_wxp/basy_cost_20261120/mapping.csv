@@ -1,0 +1,288 @@
+﻿target,expression,required,changed,reason,confidence
+id,s.MAHP_DMTS_ID,False,False,沿用已调试的主表业务字段,高
+jzlsh,CAST(s.ENCOUNTER_ID AS VARCHAR(64)),True,False,沿用已调试的主表业务字段,高
+yljgdm,CAST(s.HOSPITAL_SOID AS VARCHAR(64)),True,False,沿用已调试的主表业务字段,高
+yljgmc,"COALESCE(o.ORG_NAME, N'UNKNOWN')",True,True,医院SOID关联机构名称；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+jzlb,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+zyhm,s.IMRN,False,False,沿用已调试的主表业务字段,高
+mzh,p.OMRN,False,True,已核实来源表字段及WXP业务含义对应,高
+patid,CAST(s.PERSON_ID AS VARCHAR(64)),True,False,沿用已调试的主表业务字段,高
+cardno,e.CARD_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+hzxm,s.FULL_NAME,True,False,沿用已调试的主表业务字段,高
+bah,s.MAHP_NO,True,False,沿用已调试的主表业务字段,高
+basyid,CAST(s.MAHP_DMTS_ID AS VARCHAR(64)),True,False,沿用已调试的主表业务字段,高
+ylfffsdm,"COALESCE(s.PAYMENT_METHOD_NO, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+ylfffsmc,"COALESCE(s.PAYMENT_METHOD_NAME, N'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+jkkh,e.HEALTH_CARD_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+brly,e.ADMISSION_SOURCE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+zycs,s.INPATIENT_COUNT,True,False,沿用已调试的主表业务字段,高
+xbdm,"COALESCE(pt.GENDER_NO, '0')",True,True,首页患者性别编码；不使用内部术语ID冒充性别码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+xbmc,"COALESCE(CAST(pt.GENDER_NAME AS VARCHAR(64)), p.GENDER, 'UNKNOWN')",True,True,首页患者性别名称，个人主档兜底；CAST统一字符串类型；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+csrq,"COALESCE(pt.BIRTH_DATE, p.BIRTH_DATE, TIMESTAMP '1900-01-01 00:00:00')",True,True,首页患者出生日期，个人主档兜底；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+brnl,e.AGE,False,True,已核实来源表字段及WXP业务含义对应,高
+nl_baby,e.AGE_MONTHS_DESC,False,True,已核实来源表字段及WXP业务含义对应,高
+gjdm,pt.NATIONALITY_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+gjmc,pt.NATIONALITY_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+xsecstz,CAST(e.NEONATUS_BIRTH_WEIGHT AS VARCHAR(64)),False,True,已核实来源表字段及WXP业务含义对应,高
+xserytz,CAST(e.NEONATUS_ADMISSION_WEIGHT AS VARCHAR(64)),False,True,已核实来源表字段及WXP业务含义对应,高
+csdz_ssdm,pt.BIRTH_PLACE_PROVINCE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+csdz_ssmc,pt.BIRTH_PLACE_PROVINCE_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+csdz_sqdm,pt.BIRTH_PLACE_CITY_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+csdz_sqmc,pt.BIRTH_PLACE_CITY_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+csdz_xdm,pt.BIRTH_PLACE_COUNTY_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+csdz_xmc,pt.BIRTH_PLACE_COUNTY_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+jgssdm,pt.NATIVE_PLACE_PROVINCE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+jgssmc,pt.NATIVE_PLACE_PROVINCE_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+jgqxdm,pt.NATIVE_PLACE_COUNTY_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+jgqxmc,pt.NATIVE_PLACE_COUNTY_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+mzdm,pt.ETHNIC_GROUP_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+mzmc,pt.ETHNIC_GROUP_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+zjhm,pt.IDCARD_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+zydm,pt.OCCUPATION_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+zymc,pt.OCCUPATION_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+hyzk,"COALESCE(pt.MARITAL_STATUS_NO, '0')",True,True,首页患者婚姻状况编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+jzdz,e.HOME_ADDRESS_DETAIL,False,True,已核实来源表字段及WXP业务含义对应,高
+jzdz_ssdm,e.HOME_ADDRESS_PROVINCE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+jzdz_ssmc,e.HOME_ADDRESS_PROVINCE_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+jzdz_sqdm,e.HOME_ADDRESS_CITY_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+jzdz_sqmc,e.HOME_ADDRESS_CITY_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+jzdz_xdm,e.HOME_ADDRESS_COUNTY_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+jzdz_xmc,e.HOME_ADDRESS_COUNTY_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+jzdz_xz,e.HOME_ADDRESS_STREET_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+jzdz_c,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+jzdz_mphm,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+xzzdh,e.HOME_PHONE,False,True,已核实来源表字段及WXP业务含义对应,高
+xzzyb,e.HOME_POSTAL_CODE,False,True,已核实来源表字段及WXP业务含义对应,高
+hkdz,pt.REG_ADDR_DETAIL,False,True,已核实来源表字段及WXP业务含义对应,高
+hkdz_ssdm,pt.REG_ADDR_PROVINCE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+hkdz_ssmc,pt.REG_ADDR_PROVINCE_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+hkdz_sqdm,pt.REG_ADDR_CITY_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+hkdz_sqmc,pt.REG_ADDR_CITY_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+hkdz_xdm,pt.REG_ADDR_COUNTY_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+hkdz_xmc,pt.REG_ADDR_COUNTY_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+hkdz_xz,pt.REG_ADDR_STREET_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+hkdz_c,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+hkdz_mphm,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+hkyb,pt.REG_ADDR_POSTAL_CODE,False,True,已核实来源表字段及WXP业务含义对应,高
+gzdw,e.COMPANY_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+dwdz,e.WORK_ADDRESS_DETAIL,False,True,已核实来源表字段及WXP业务含义对应,高
+dwdh,e.COMPANY_PHONE,False,True,已核实来源表字段及WXP业务含义对应,高
+dwyb,e.COMPANY_POSTAL_CODE,False,True,已核实来源表字段及WXP业务含义对应,高
+lxrxm,e.CONTACT_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+lxgxdm,e.CONTACT_RELATIONSHIP_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+lxgxmc,e.CONTACT_RELATIONSHIP_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+lxrdz,e.CONTACT_ADDRESS_DETAIL,False,True,已核实来源表字段及WXP业务含义对应,高
+lxrdh,e.CONTACT_PHONE,False,True,已核实来源表字段及WXP业务含义对应,高
+lxdh,p.PHONE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+cyfsdm,s.DISCHARGE_TYPE_NO,False,False,沿用已调试的主表业务字段,高
+cyfsmc,s.DISCHARGE_TYPE_NAME,False,False,沿用已调试的主表业务字段,高
+zllb,s.TCM_TREATMENT_TYPE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+zllbmc,s.TCM_TREATMENT_TYPE_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+rysj,s.ADMITTED_AT,True,False,沿用已调试的主表业务字段,高
+rybf,"COALESCE(s.ADMITTED_WARD, 'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+rybfmc,"COALESCE(s.ADMITTED_WARD, 'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+ryksdm,s.ADMITTED_DEPT_NO,True,False,沿用已调试的主表业务字段,高
+ryksmc,s.ADMITTED_DEPT_NAME,True,False,沿用已调试的主表业务字段,高
+rych,"COALESCE(s.ADMITTED_BED, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+rytjdm,"COALESCE(s.ADMITTED_PATH_NO, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+rytjmc,"COALESCE(s.ADMITTED_PATH_NAME, N'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+ryhqzrq,e.DIAGNOSED_AT,False,True,已核实来源表字段及WXP业务含义对应,高
+zkcs,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+zzksdm,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+zzksmc,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+zkbqdm,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+zkbqmc,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+zkch,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+zksrq,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+cysj,s.DISCHARGED_AT,False,False,沿用已调试的主表业务字段,高
+cybf,"COALESCE(s.DISCHARGED_WARD, 'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+cybfmc,"COALESCE(s.DISCHARGED_WARD, 'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+cyksdm,s.DISCHARGED_DEPT_NO,True,False,沿用已调试的主表业务字段,高
+cyksmc,s.DISCHARGED_DEPT_NAME,True,False,沿用已调试的主表业务字段,高
+cych,"COALESCE(s.DISCHARGED_BED, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zyts,s.ACTUAL_INPAT_DAYS,True,False,沿用已调试的主表业务字段,高
+mjzzddm,od.DIAGNOSIS_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+mjzzdmc,od.DIAGNOSIS_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+mjzzyzddm,td.DIAGNOSIS_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+mjzzyzdmc,td.DIAGNOSIS_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+sslclj,tr.TCM_CLINICAL_PATHWAY_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+syzyzj,tr.TCM_PRODUCT_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+syzyzlsb,tr.USE_TCM_TREAT_EQUIP_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+syzyzljs,tr.USE_TCM_TREAT_TECH_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+bzsh,tr.TCM_DIFF_TREAT_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+cyzyzddm,"COALESCE(md.DIAGNOSIS_NO, '0')",True,True,临床诊断：类型1主要诊断，序号1；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+cyzyzdmc,md.DIAGNOSIS_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+cyqtzdmc,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+cyqtzddm,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+rybqdm,"COALESCE(s.ADMITTED_AREA_DEPT_NO, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+rybqmc,"COALESCE(s.ADMITTED_AREA_DEPT_NAME, N'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+sszdwbyydm,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+sszdwbyymc,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+zymzzyzdfh,q.TCM_CLI_DISCHG_DIAG_ACC_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+zyrycyzdfh,q.TCM_ADM_DISCHG_DIAG_ACC_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+mzzyzdfh,q.INPAT_OUTPAT_DIAG_ACC_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+rycyzdfh,q.ADM_DISCHG_DIAG_ACC_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+sqshzdfh,q.PREOP_POSTOP_DIAG_ACC_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+lcblzdfh,q.CLI_PATHO_DIAG_ACC_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+fsblzdfh,q.RADIA_PATHO_DIAG_ACC_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+dbzgl,tr.SINGLE_DISEASE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+lcljgl,tr.CLINICAL_PATHWAY_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+sxfy,tr.TRANSFUSION_REACTION_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+yygr,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+fjhzcss,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+zyqjgbw,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+qjcs,tr.EMERGENCY_COUNT,False,True,已核实来源表字段及WXP业务含义对应,高
+cgcs,tr.EMERGENCY_COUNT_SUCCESS,False,True,已核实来源表字段及WXP业务含义对应,高
+wzbz,tr.CRITICAL_ILLNESS_NOTICE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+ynbz,tr.INTRACTABLE_CASE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+jzbz,tr.EMERGENCY_OCCURRENCE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+blzddm,pd.DIAGNOSIS_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+blzdmc,pd.DIAGNOSIS_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+blh,pd.PATHOLOGY_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+ywgmbz,"COALESCE(e.DRUG_ALLERGY_NO, '0')",True,True,首页就诊药物过敏编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+gmyw,"COALESCE(e.DRUG_ALLERGEN, N'0')",True,True,首页就诊过敏药物；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+swhzsjbz,"COALESCE(q.AUTOPSY_NO, '0')",True,True,首页质控死亡患者尸检编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+aboxxdm,pt.ABO_BLOOD_TYPE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+aboxx,pt.ABO_BLOOD_TYPE_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+rhdxxdm,pt.RH_BLOOD_TYPE_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+rhdxx,pt.RH_BLOOD_TYPE_NAME,False,True,已核实来源表字段及WXP业务含义对应,高
+zrysdm,"COALESCE(s.DIRECTOR_PHYSICIAN_NO, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zrysmc,"COALESCE(s.DIRECTOR_PHYSICIAN_NAME, N'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+fzrysdm,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+fzrysmc,'UNKNOWN',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+zzysdm,"COALESCE(s.ATTENDING_DOCT_NO, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zzysmc,"COALESCE(s.ATTENDING_DOCT_NAME, N'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zyysdm,"COALESCE(s.HOUSE_PHYSICIAN_NO, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zyysmc,"COALESCE(s.HOUSE_PHYSICIAN_NAME, N'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zrhsdm,"COALESCE(s.RESP_NURSE_NO, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zrhsmc,"COALESCE(s.RESP_NURSE_NAME, N'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+jxysdm,s.STUDYING_DOCT_NO,False,False,沿用已调试的主表业务字段,高
+jxysmc,s.STUDYING_DOCT_NAME,False,False,沿用已调试的主表业务字段,高
+sxysdm,s.INTERN_DOCT_NO,False,False,沿用已调试的主表业务字段,高
+sxysmc,s.INTERN_DOCT_NAME,False,False,沿用已调试的主表业务字段,高
+bmydm,s.CODER_NO,True,False,沿用已调试的主表业务字段,高
+bmyqm,"COALESCE(s.CODER_NAME, N'0')",True,True,编码员签名按编码员姓名文本取值；非电子签名图像；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],中
+bazldm,"COALESCE(q.MA_QUALITY_NO, '0')",True,True,首页质控病案质量编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+bazlmc,"COALESCE(q.MA_QUALITY_NAME, N'UNKNOWN')",True,True,首页质控病案质量名称；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zkhsdm,"COALESCE(s.QC_NURSE_NO, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zkhsmc,"COALESCE(s.QC_NURSE_NAME, N'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zkysdm,"COALESCE(s.QC_DOCTOR_NO, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zkysmc,"COALESCE(s.QC_DOCTOR_NAME, N'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+zkrq,"COALESCE(s.QC_AT, TIMESTAMP '1900-01-01 00:00:00')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+lyfsdm,"COALESCE(s.DISCHARGE_TYPE_NO, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+lyfsmc,"COALESCE(s.DISCHARGE_TYPE_NAME, N'UNKNOWN')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+yzzynjsyljgmc,"COALESCE(s.ACCEPT_HOSPITAL_NAME, s.DISCHARGE_ACCEPT_HOSPITAL)",False,True,已核实来源表字段及WXP业务含义对应,高
+yzzsqnjsyljgmc,"COALESCE(s.ACCEPT_COMMUNITY_NAME, s.DISCHARGE_ACCEPT_COMMUNITY)",False,True,已核实来源表字段及WXP业务含义对应,高
+cyzzybz,"COALESCE(q.READM_PLAN_WITHIN_MONTH_NO, '0')",True,True,首页质控出院31天内再住院计划编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+cyzzymd,q.READMISSION_REASON,False,True,已核实来源表字段及WXP业务含义对应,高
+ryhhmsjt,tr.COMA_DAYS_AFTER_ADM,False,True,已核实来源表字段及WXP业务含义对应,高
+ryhhmsjh,tr.COMA_HRS_AFTER_ADM,False,True,已核实来源表字段及WXP业务含义对应,高
+ryhhmsjm,tr.COMA_MINS_AFTER_ADM,False,True,已核实来源表字段及WXP业务含义对应,高
+ryqhmsjt,tr.COMA_DAYS_BEFORE_ADM,False,True,已核实来源表字段及WXP业务含义对应,高
+ryqhmsjh,tr.COMA_HRS_BEFORE_ADM,False,True,已核实来源表字段及WXP业务含义对应,高
+ryqhmsjm,tr.COMA_MINS_BEFORE_ADM,False,True,已核实来源表字段及WXP业务含义对应,高
+zyzfy,"COALESCE(c.TOTAL_COST, 0)",True,True,MAHP_DMTS_COST.TOTAL_COST（总费用）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zyzfyzfje,"COALESCE(c.CO_PAY_COST, 0)",True,True,MAHP_DMTS_COST.CO_PAY_COST（自付金额）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zyzfyzfeije,"COALESCE(c.SELF_PAY_COST, 0)",True,True,MAHP_DMTS_COST.SELF_PAY_COST（自费金额）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zyzfyqtzhifje,"COALESCE(c.OTHER_PAY_COST, 0)",True,True,MAHP_DMTS_COST.OTHER_PAY_COST（其他支付）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zhylfwf,"COALESCE(c.MEDSVC_GENERAL_COST, 0)",True,True,MAHP_DMTS_COST.MEDSVC_GENERAL_COST（一般医疗服务费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zhylzybzzf,c.MEDSVC_TCM_DIFFTREAT_COST,False,True,MAHP_DMTS_COST.MEDSVC_TCM_DIFFTREAT_COST（中医辨证论治费）；WXP字段释义对应,高
+zhylzybzlzhzf,c.MEDSVC_TCM_DIFFTREAT_CONS_COST,False,True,MAHP_DMTS_COST.MEDSVC_TCM_DIFFTREAT_CONS_COST（中医辨证论治会诊费）；WXP字段释义对应,高
+zhylzlczf,"COALESCE(c.MEDSVC_GENERAL_TREATOPER_COST, 0)",True,True,MAHP_DMTS_COST.MEDSVC_GENERAL_TREATOPER_COST（一般治疗操作费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zhylhlf,"COALESCE(c.MEDSVC_NURSING_COST, 0)",True,True,MAHP_DMTS_COST.MEDSVC_NURSING_COST（护理费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zhylqtf,"COALESCE(c.MEDSVC_OTHER_COST, 0)",True,True,MAHP_DMTS_COST.MEDSVC_OTHER_COST（综合医疗服务类其他费用）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+blzdf,"COALESCE(c.PATHOLOGY_DIAGNOSIS_COST, 0)",True,True,MAHP_DMTS_COST.PATHOLOGY_DIAGNOSIS_COST（病理诊断费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+lczdf,"COALESCE(c.CLINICAL_DIAGNOSIS_COST, 0)",True,True,MAHP_DMTS_COST.CLINICAL_DIAGNOSIS_COST（临床诊断项目费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+syszdf,"COALESCE(c.LABORATORY_DIAGNOSIS_COST, 0)",True,True,MAHP_DMTS_COST.LABORATORY_DIAGNOSIS_COST（实验室诊断费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+yxxzdf,"COALESCE(c.IMAGING_DIAGNOSIS_COST, 0)",True,True,MAHP_DMTS_COST.IMAGING_DIAGNOSIS_COST（影像学诊断费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+fsszlxmf,"COALESCE(c.NONE_OPER_THERAPY_COST, 0)",True,True,MAHP_DMTS_COST.NONE_OPER_THERAPY_COST（非手术治疗项目费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+lcwlzlf,"COALESCE(c.CLINICAL_PHYSICAL_THERAPY_COST, 0)",True,True,MAHP_DMTS_COST.CLINICAL_PHYSICAL_THERAPY_COST（临床物理治疗费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+sszlf,"COALESCE(c.OPER_THERAPY_COST, 0)",True,True,MAHP_DMTS_COST.OPER_THERAPY_COST（手术治疗费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+mzf,"COALESCE(c.ANAESTHESIA_COST, 0)",True,True,MAHP_DMTS_COST.ANAESTHESIA_COST（麻醉费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+ssf,"COALESCE(c.OPERATION_COST, 0)",True,True,MAHP_DMTS_COST.OPERATION_COST（手术费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+kff,"COALESCE(c.REHABILITATION_COST, 0)",True,True,MAHP_DMTS_COST.REHABILITATION_COST（康复费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zyzdf,c.TCM_DIAGNOSIS_COST,False,True,MAHP_DMTS_COST.TCM_DIAGNOSIS_COST（中医诊断费）；WXP字段释义对应,高
+zyzlf,"COALESCE(c.TCM_TREATMENT_COST, 0)",True,True,MAHP_DMTS_COST.TCM_TREATMENT_COST（中医治疗费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zywzf,c.TCM_EXTERNAL_TREATMENT_COST,False,True,MAHP_DMTS_COST.TCM_EXTERNAL_TREATMENT_COST（中医外治费）；WXP字段释义对应,高
+zygsf,c.TCM_BONE_INJURY_COST,False,True,MAHP_DMTS_COST.TCM_BONE_INJURY_COST（中医骨伤费）；WXP字段释义对应,高
+zyzclf,c.TCM_ACUP_MOXI_COST,False,True,MAHP_DMTS_COST.TCM_ACUP_MOXI_COST（中医针刺与灸法费）；WXP字段释义对应,高
+zytnzlf,c.TCM_MASSAGE_COST,False,True,MAHP_DMTS_COST.TCM_MASSAGE_COST（中医推拿治疗费）；WXP字段释义对应,高
+zygczlf,c.TCM_ANORECTAL_TREATMENT_COST,False,True,MAHP_DMTS_COST.TCM_ANORECTAL_TREATMENT_COST（中医肛肠治疗费）；WXP字段释义对应,高
+zytszlf,c.TCM_SPECIAL_TREATMENT_COST,False,True,MAHP_DMTS_COST.TCM_SPECIAL_TREATMENT_COST（中医特殊治疗费）；WXP字段释义对应,高
+zyqtf,c.TCM_OTHER_COST,False,True,MAHP_DMTS_COST.TCM_OTHER_COST（中医其他费）；WXP字段释义对应,高
+zytstpjgf,c.TCM_SPECIAL_PREPARATION_COST,False,True,MAHP_DMTS_COST.TCM_SPECIAL_PREPARATION_COST（中医中药特殊调配加工费）；WXP字段释义对应,高
+zybzssf,c.TCM_DIFF_DIET_COST,False,True,MAHP_DMTS_COST.TCM_DIFF_DIET_COST（中医辨证施膳费）；WXP字段释义对应,高
+xyf,"COALESCE(c.WESTERN_MEDICINE_COST, 0)",True,True,MAHP_DMTS_COST.WESTERN_MEDICINE_COST（西药费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+kjywf,"COALESCE(c.ANTIBIOTICS_COST, 0)",True,True,MAHP_DMTS_COST.ANTIBIOTICS_COST（抗菌药物费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zcaoyf,"COALESCE(c.TCM_HERBAL_COST, 0)",True,True,MAHP_DMTS_COST.TCM_HERBAL_COST（中草药费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zcaozyzjf,c.TCM_PREPARATION_COST,False,True,MAHP_DMTS_COST.TCM_PREPARATION_COST（中药制剂费）；WXP字段释义对应,高
+zchengyf,"COALESCE(c.TCM_PATENT_MEDICINE_COST, 0)",True,True,MAHP_DMTS_COST.TCM_PATENT_MEDICINE_COST（中成药费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+bdblzpf,"COALESCE(c.ALBUMIN_COST, 0)",True,True,MAHP_DMTS_COST.ALBUMIN_COST（白蛋白类制品费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+nxyzlzpf,"COALESCE(c.COAGULATION_FACTOR_COST, 0)",True,True,MAHP_DMTS_COST.COAGULATION_FACTOR_COST（凝血因子类制品费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+qdblzpf,"COALESCE(c.GLOBULIN_COST, 0)",True,True,MAHP_DMTS_COST.GLOBULIN_COST（球蛋白制品费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+xbyzlzpf,"COALESCE(c.CELL_FACTOR_COST, 0)",True,True,MAHP_DMTS_COST.CELL_FACTOR_COST（细胞因子类制品费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+xf,"COALESCE(c.BLOOD_COST, 0)",True,True,MAHP_DMTS_COST.BLOOD_COST（血费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+jcyclf,"COALESCE(c.EXAMINATION_MATERIAL_COST, 0)",True,True,MAHP_DMTS_COST.EXAMINATION_MATERIAL_COST（检查用一次性医用材料费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+ssyclf,"COALESCE(c.OPERATION_MATERIAL_COST, 0)",True,True,MAHP_DMTS_COST.OPERATION_MATERIAL_COST（手术用一次性医用材料费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+zlyclf,"COALESCE(c.TREATMENT_MATERIAL_COST, 0)",True,True,MAHP_DMTS_COST.TREATMENT_MATERIAL_COST（治疗用一次性医用材料费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+qtf,"COALESCE(c.OTHER_COST, 0)",True,True,MAHP_DMTS_COST.OTHER_COST（其他费）；WXP字段释义对应；[DEFAULT_IF_NULL: 仅源值缺失时默认0，待补录确认],高
+syshzt,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+jlzt,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+sjzt,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+sys_id,'WIN60',True,False,约定系统固定标识,高
+gxrq,s.MODIFIED_AT,True,False,已核实来源表字段及WXP业务含义对应,高
+jlscsj,s.CREATED_AT,True,False,沿用已调试的主表业务字段,高
+lsnid,s.MAHP_DMTS_ID,False,False,沿用已调试的主表业务字段,高
+fyqzss,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+ycfbz,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+fmbz,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+hzcs,"CAST(COALESCE(tr.IN_HOSP_CONSULT_COUNT, 0) + COALESCE(tr.OUT_HOSP_CONSULT_COUNT, 0) AS VARCHAR(64))",True,True,院内会诊次数加外院会诊次数；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],中
+zlfq,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+fmfs,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+byxjcsjbz,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+yfxkjysybz,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+zlxkjysybz,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+xzkjywbz,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+tskjywbz,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+wssqswbz,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+kjywsyqd,0,True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+fsddzcbz,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+ddzcshcd,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+yyxqxbz,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+yyxywccsbz,'0',True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+isnew,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+gxrqtimestr,"TO_CHAR(s.MODIFIED_AT, 'YYYY-MM-DD HH24:MI:SS')",False,False,已核实来源表字段及WXP业务含义对应,高
+timetempstr,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+createtime,s.CREATED_AT,False,False,已核实来源表字段及WXP业务含义对应,高
+isdelete,CAST(s.IS_DEL AS VARCHAR(64)),False,False,沿用已调试的主表业务字段,高
+timetempstr_cdc,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+blfxmc,"COALESCE(e.CASE_CLASSIFICATION_NAME, N'UNKNOWN')",True,True,首页就诊病例分型名称；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+blfxdm,"COALESCE(e.CASE_CLASSIFICATION_NO, '0')",True,True,首页就诊病例分型编码；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+cybqdm,s.DISCHARGED_AREA_DEPT_NO,False,False,沿用已调试的主表业务字段,高
+cybqmc,s.DISCHARGED_AREA_DEPT_NAME,False,False,沿用已调试的主表业务字段,高
+bqdm,s.ADMITTED_AREA_DEPT_NO,False,False,沿用已调试的主表业务字段,高
+bqmc,s.ADMITTED_AREA_DEPT_NAME,False,False,沿用已调试的主表业务字段,高
+bazt,"COALESCE(s.MAHP_STATUS_NO, '0')",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+czsj,s.INPUTER_AT,True,False,沿用已调试的主表业务字段,高
+czrydm,s.INPUTER_NO,True,False,沿用已调试的主表业务字段,高
+czrymc,s.INPUTER_NAME,True,False,沿用已调试的主表业务字段,高
+zljg,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+hxb,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+hxbdw,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+xxb,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+xxbdw,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+xjsl,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+xjdw,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+qxsl,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+qxdw,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+qtsxl,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+qtsxldw,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+hxjsysj,CAST(tr.VENTIL_USED_DAYS * 24 + tr.VENTIL_USED_HOURS AS VARCHAR(16)),False,True,已核实来源表字段及WXP业务含义对应,高
+zdyj,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+fhcd,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+zjlb,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+rjssbz,NULL,False,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；暂置NULL，待确认,未匹配
+ychxjsysj,0,True,False,[UNMATCHED] 未找到可确认来源或枚举/单位口径；[DEFAULT_VALUE] 临时默认值，待业务确认,未匹配
+ryqk,"COALESCE(s.PATIENT_CONDITION_CODE, 0)",True,False,沿用已调试的主表业务字段；[DEFAULT_IF_NULL: 来源空值使用临时默认值，待确认],高
+ryzdbm,ad.DIAGNOSIS_NO,False,True,已核实来源表字段及WXP业务含义对应,高
+ryzdmc,ad.DIAGNOSIS_NAME,False,True,已核实来源表字段及WXP业务含义对应,高

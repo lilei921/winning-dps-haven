@@ -1,0 +1,33 @@
+SELECT
+    s."HOSPITAL_SOID" AS yljgdm, -- 通用业务字段对应，待核对粒度；主源候选低置信度；置信度:低
+    NULL AS id, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS name, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS py, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS wb, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS zgbm, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS passwd, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS gwdm, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS gzbz, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS jrsj, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS bdsj, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS menu, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS wldz, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS szry, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS isdl, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS ks_id, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS ks_mc, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS bq_id, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS bq_mc, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS memo, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS zyyzshqx, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS jypasswd, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS memo2, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS pwdxgrq, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS sdbz, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS zxtdm, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS zxtqx, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    NULL AS iscurrent, -- 未找到可靠的单字段对应关系；置信度:未匹配
+    s."MODIFIED_AT" AS gxrq, -- 通用业务字段对应，待核对粒度；主源候选低置信度；置信度:低
+    'WIN60' AS sys_id, -- 指定固定系统标志；置信度:高
+    NULL AS lsnid -- 未找到可靠的单字段对应关系；置信度:未匹配
+FROM WINDBA."IMIS_MDS_EMPLOYEE_DICT" s;
