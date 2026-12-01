@@ -60,6 +60,16 @@ if(process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]){
  const schema=JSON.parse(readFileSync(new URL('../../../../08-knowledge/df/models/export-schema.json',import.meta.url),'utf8'));
  const data=JSON.parse(readFileSync(input,'utf8'));
  const result=mode==='normalize'?normalize(data,schema):restore(data,schema);
- if(mode==='restore' && JSON.stringify(normalize(result,schema))!==JSON.stringify(normalize(restore(normalize(result,schema),schema),schema)))throw Error('Invalid normalized data');
+ if(mode==='restore'){
+  const canonical=normalize(result,schema);
+  for(const [table,rows] of Object.entries(data.tables)){
+   if(!Array.isArray(rows))throw Error('Expected array: '+table);
+   for(let i=0;i<rows.length;i++){
+    for(const [field,value] of Object.entries(rows[i])){
+     if(value!==canonical.tables[table][i][field])throw Error('Noncanonical field: '+table+'['+i+'].'+field);
+    }
+   }
+  }
+ }
  writeFileSync(output,mode==='normalize'?format(result):JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 }

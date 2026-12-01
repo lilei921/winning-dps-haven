@@ -53,6 +53,8 @@ etl_tag_relation (flag_column / tag_name)
 
 ## 作业导出 JSON ↔ 表模型
 
+> 下文记录原生 Excel / 旧版 sheet JSON 的导出关系，WiNEX 样例当前已采用表名与字段名的 Model-oriented JSON；转换规范见 [DF 作业配置存储规范](../configuration-schema.md)。
+
 样例：`05-etl/hdw/winex/WiNEX-患者信息/WiNEX-患者信息.json`（由同目录 Excel 导出转换，25 个 sheet）。sheet 列名为中文展示名，表中字段为英文；映射依据源码 `winning-dps-df-dataintegration` 中 `ExportJobEnum`（sheet → 实体类）与实体 `@TableName`（实体类 → 表）确定，不是按名称猜测，也不是数据库外键约束。
 
 | sheet | 行数 | 对应表 | 说明 |
