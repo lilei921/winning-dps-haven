@@ -24,3 +24,7 @@
 | 现场经验与诊断 | [implementations](../08-knowledge/implementations/)、[troubleshooting](../08-knowledge/troubleshooting/) |
 
 按当前 Job、Task 和变更范围选择上下文；具体作业的特殊知识在对应目录按需维护。优先复用 DF 原生研发、调试、验证和配置回流能力，见 [04 平台能力](../00-docs/design/04-platform-capabilities.md)。目录入口不是全量阅读清单。
+
+## 作业与模型关联
+
+Job README 按需引用实际使用的源系统及数据仓库表模型。作业内的表和字段结构作为配置快照完整保留；从中沉淀独立模型时按真实系统归属分类，而非 SOURCE/TARGET 标记，先记录快照及差异，核实后再确认。详见 [表级模型资产与提取约定](../00-docs/design/05-source-system-knowledge.md#表级模型资产)。

@@ -55,7 +55,11 @@ AI-Native Data Engineering Workspace
 
 - [18 · 2026-12-01 DF、BI 核心支撑平台知识目录](00-docs/discussions/18-2026-12-01-core-platform-knowledge.md)
 
-原始聊天记录（保留讨论原话，界面图示以 Markdown 表达）：[14](00-docs/discussions/transcripts/14-2026-12-01-df-native-development-and-versioning.md)、[15](00-docs/discussions/transcripts/15-2026-12-01-etl-engineering-knowledge.md)、[16](00-docs/discussions/transcripts/16-2026-12-01-df-bi-product-knowledge.md)、[17](00-docs/discussions/transcripts/17-2026-12-01-domain-ownership-and-context-locality.md)、[18](00-docs/discussions/transcripts/18-2026-12-01-core-platform-knowledge.md)。原始聊天仅供追溯，当前规范以 design/ 和对应工程知识为准。
+- [19 · 2026-12-01 DF 作业模型化 JSON 存储](00-docs/discussions/19-2026-12-01-df-model-oriented-json.md)
+
+- [20 · 2026-12-01 源系统与数据仓库模型资产](00-docs/discussions/20-2026-12-01-source-and-warehouse-model-assets.md)
+
+原始聊天记录（保留讨论原话，界面图示以 Markdown 表达）：[14](00-docs/discussions/transcripts/14-2026-12-01-df-native-development-and-versioning.md)、[15](00-docs/discussions/transcripts/15-2026-12-01-etl-engineering-knowledge.md)、[16](00-docs/discussions/transcripts/16-2026-12-01-df-bi-product-knowledge.md)、[17](00-docs/discussions/transcripts/17-2026-12-01-domain-ownership-and-context-locality.md)、[18](00-docs/discussions/transcripts/18-2026-12-01-core-platform-knowledge.md)、[19](00-docs/discussions/transcripts/19-2026-12-01-df-model-oriented-json.md)、[20](00-docs/discussions/transcripts/20-2026-12-01-source-and-warehouse-model-assets.md)。原始聊天仅供追溯，当前规范以 design/ 和对应工程知识为准。
 
 ## 目录导航
 

@@ -222,6 +222,10 @@ winning-dps-reef/
 
 DIM 为维度表类别，不定义为独立加工层。目录体现模型归属，不预设所有表的加工路径或依赖关系。
 
+### 表级模型资产与作业快照
+
+03-sources 与 04-models 按实际系统/模型归属独立维护表级 Markdown，一张表在同一适用版本及 schema 下只维护一次；HDW 初期按表名扁平组织，不按 5X、WiNEX 等 ETL 适配类别拆分。05-etl 保留完整作业配置和导出原件，内嵌模型结构为作业快照；可从中提取模型候选资产，但需保留来源、标记核实状态和冲突。HDW 辅助输入表归 04-models，不因 SOURCE 标记归入 03-sources。具体提取、核实与引用约定统一见 [05 业务源系统知识库](05-source-system-knowledge.md#表级模型资产)，案例见 [20](../discussions/20-2026-12-01-source-and-warehouse-model-assets.md)。
+
 ### HDW 数据集成与标签前置
 
 | 用途 | 数据路径 |
