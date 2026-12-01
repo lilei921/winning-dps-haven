@@ -1,0 +1,96 @@
+# dev-96 环境配置
+# MCP 字段按本地 .mcp.json 原子展开；DF 数据源经 df-96 MCP 列表 + 详情核实（2026-12-01）
+# 安全约定：Token / 密码不写入仓库，统一用 ${...} 占位符，由使用者在本地环境注入
+id: dev-96
+type: dev
+
+# === MCP Server：与 .mcp.json 的 mcpServers 一一对应 ===
+mcpServers:
+  df-96:
+    type: http
+    url: http://172.17.1.96:8888/dataintegration/mcp
+    headers:
+      Authorization: "${DF96_TOKEN}"          # 本地 .mcp.json 中的真实 Token
+      Accept-system-org: "1"
+  hdw-163:
+    type: stdio
+    command: C:/Users/lilei/.dbx/bin/dbx-mcp.exe
+    args:
+      - --stdio
+    env:
+      DBX_MCP_SCOPE_CONNECTION_NAME: 172.16.7.163-HDW-GA
+      DBX_MCP_SCOPE_DATABASE: HOSPITAL_HDW_GA2604
+  wxp-mcp:
+    type: stdio
+    command: node
+    args:
+      - C:/Users/lilei/.cache/WinCode/wxp-mcp/dist/index.js
+    env:
+      WXP_TENANTSESSION: "${WXP_TENANTSESSION}"
+
+# === DF 数据源：字段来自 df-96 datasource_getDetail，不含密码 ===
+dataSources:
+  winex:
+    datasourceId: "331582246938951681"        # 源端（WiNEX-患者信息作业）
+    name: WINEX
+    type: sqlserver
+    ip: 172.17.0.117
+    port: 1455
+    dbName: WIN60_QA_991827
+    username: readonly
+    orgId: "1"
+    schemas: [WINDBA, WINDBA_BAK, WINEX_CDR, dbo]
+    knowledge_ref: 03-sources/his/winning/winex/
+  hdw:
+    datasourceId: "331555549422239744"        # 目标端（WiNEX-患者信息作业）
+    name: HDW_greenplum_GA
+    type: greenplum
+    ip: 172.16.7.163
+    port: 5436
+    dbName: HOSPITAL_HDW_GA2604
+    username: hdw60
+    orgId: "1"
+    clusterId: "1"
+    dbClass: BUSINESS
+    firmId: 102914335293440
+    sysId: 338103420374476801
+    schemas:
+      - gpload
+      - gp_toolkit
+      - ods_blsj
+      - ods_cis56
+      - ods_his
+      - ods_nis50
+      - ods_nms
+      - ods_recis
+      - ods_sf
+      - ods_tjgl
+      - ods_vte
+      - ods_win60
+      - ods_wjz
+      - ods_wn_icu
+      - ods_wn_lis
+      - ods_wn_ris
+      - ods_wn_sm
+      - ods_wz
+      - ods_yg
+      - ods_ygjck
+      - ods_ys
+      - ods_ztba
+      - pg_aoseg
+      - pg_bitmapindex
+      - public
+      - tmp
+      - windba
+
+# === 逻辑资源引用：把服务、数据源与领域知识关联起来 ===
+resources:
+  df:
+    mcp_ref: df-96
+  hdw:
+    mcp_ref: hdw-163
+    datasource_ref: hdw
+  his:
+    system: WINEX
+    datasource_ref: winex
+    knowledge_ref: 03-sources/his/winning/winex/
