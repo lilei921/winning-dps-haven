@@ -11,6 +11,7 @@ Reef 是 AI-Native Data Engineering Workspace，而非新的 BI、ETL、任务�
 - Shared Context：共享持久化业务及工程上下文，不要求共享物理工作目录、进程或 LLM 会话。独立 Workspace 和分支通过 Git 同步。
 - Domain First：从真实业务语义和数据事实出发，而非以工具或页面为中心。
 - Specialist Focus：产品、模型、数据开发、工具研发各自负责专业决策；Agent 是专业角色能力的延伸。
+- Human-in-the-Loop：现阶段以 Human 与 Agent 专业协同为主，不追求全流程无人化。关键业务语义由 Human 评审确认，确定性、可验证的工作优先自动化；根据实际业务实践逐步完善协作及自动化能力。
 - Policy Fidelity：政策原文存底，Markdown 作为 Agent 主要读取入口；忠实转换与专业解读分开，冲突时以原文为准。
 - Knowledge as Code：政策解读、指标定义、模型、映射、SQL 和可版本化配置本身就是知识；不额外强制撰写总结。
 - One Rule One Owner：每项事实和规则有唯一权威维护位置，下游引用而不重复定义。
