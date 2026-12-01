@@ -127,6 +127,150 @@ person 任务以本表为主表，按 PERSON_ID、HOSPITAL_SOID 左连接 PERSON
 | 93 | `CONTACT_PHONE_NO` | VARCHAR | 64 | 0 | 否 | 否 | 联系人/联系·电话·号码/代码 |
 | 94 | `EMPLOYMENT_CLASSIFY_NAME` | VARCHAR | 128 | 0 | 否 | 否 | 就业分类·名称 |
 
+## WxP 模型设计器元数据（补充观察，版本待核实）
+
+> 本节为 2026-12-01 从 WxP 模型设计器取得的**补充观察**，不替换上文 DF 作业快照。两来源字段集合与释义均有差异，按 [05 源系统知识库设计](../../../../../00-docs/design/05-source-system-knowledge.md#表级模型资产)并列记录、不互相覆盖。
+
+### 来源与范围
+
+| 属性 | 内容 |
+| --- | --- |
+| 元数据来源 | WxP 模型设计器，classId `2174AFB3-556B-412C-BB99-A19E4C95E668` |
+| 项目集 / 模块 / 画布 | `WiNEX` / `WiNEX HIS` / `患者档案`（canvasId `7526BD84-715A-4F39-98FC-C7586E9DD85E`） |
+| WxP 表说明 | 个人信息 |
+| WxP 负责人 | 周钢 |
+| 字段数 | 79（WxP 已观察），DF 快照 95，交集 69 |
+| 核实状态 | WxP 模型设计器元数据，版本待核实；非数据库 catalog 或 DF 作业快照验证 |
+
+### 字段集合差异
+
+- **WxP 独有 10 个**（DF 快照无）：`ARRIVE_CITY_DATE`、`DEATH_DATE`、`GCP_SCHEME_NAME`、`GCP_SCHEME_NO`、`GCP_SUBJECT_NO`、`GCP_TYPE_CODE`、`LOCAL_RESIDENCE_FLAG`、`POPULATION_CATEGORY_CODE`、`REPORT_INPATIENT_NO`、`STAY_PERIOD`。
+- **DF 快照独有 26 个**（WxP 无）：`NATION_NAME`、`INP_MED_INSTI_INSUR_CODE`、`SHIPPING_ADDR_DETAIL`、`PERSONNEL_CATEGORY_NAME`、`OUTP_MED_INSTI_INSUR_ID`、`OUTP_MED_INSTI_INSUR_CODE`、`COMPANY_NAME`、`COMPANY_TELEPHONE`、`BIRTH_ADDR_DETAIL`、`CONTACT_RELATIONSHIP_CODE`、`PERMANENT_ADDR_DETAIL`、`BIZ_ROLE_ID`、`CONTACT_NAME`、`INP_MED_INSTI_INSUR_NAME`、`CARD_NO`、`INP_MED_INSTI_INSUR_ID`、`NATIONALITY_NAME`、`CONTACT_ADDR_DETAIL`、`CONTACT_RELATIONSHIP_NAME`、`MARITAL_STATUS_NAME`、`NATIVE_NAME`、`OUTP_MED_INSTI_INSUR_NAME`、`RESIDENCE_ADDR_DETAIL`、`GENDER`、`CONTACT_PHONE_NO`、`EMPLOYMENT_CLASSIFY_NAME`。
+- 字段集合不一致说明两来源**可能不是同一版本或同一层模型**；不据此判定谁对谁错，也不合并为单一权威字段表。
+
+### 共有字段释义差异（摘录）
+
+WxP 提供正式字段注释；DF 快照的"初步释义"为基于字段名的推断。同名同字段但含义不同时，以 WxP 注释作为**另一种来源的语义证据**，不直接替换推断，需业务或数据库元数据裁决。
+
+| 字段 | WxP 字段注释 | DF 快照初步释义 |
+| --- | --- | --- |
+| `PERSON_NO` | 个人信息编码 | 个人编号 |
+| `FULL_NAME` | 姓名 | 全名 |
+| `OMRN` | 门诊号 | 门诊病历号（缩写待核实） |
+| `IMRN` | 住院号 | 住院病历号（缩写待核实） |
+| `MED_CARD_NO` | 医保卡号 | 就诊卡·号码/代码 |
+| `MPI` | 患者主索引 | MPI标识（待核实） |
+| `PINYIN` | 拼音码 | 拼音 |
+| `WUBI` | 五笔码 | 五笔 |
+| `DOCUMENT_TYPE_CODE` | 档案类型代码 | 文档/证件·类型·编码 |
+| `RESIDENCE_TYPE_CODE` | 户籍类型代码 | 居住类型·编码 |
+| `HOUSE_HOLD_CODE` | 户别类型代码 | 户籍·编码 |
+| `PSYCHOTROPICS_RECORD_NO` | 精麻药品使用备案号 | 精神药品相关记录（待核实）·号码/代码 |
+| `SPECIAL_CARE_LEVEL_CODE` | 关照等级代码 | 特殊照护等级·编码 |
+| `OCCUPATION_CODE` | 从业状况代码 | 职业·编码 |
+| `MARRIAGE_DATE` | 结婚日期 | 婚姻·日期 |
+| `EMPLOYMENT_CLASSIFY_CODE` | 职业分类代码 | 就业分类·编码 |
+
+### WxP 完整字段注释（79）
+
+WxP 来源未提供类型、长度、精度、主键/非空标志及字段顺序，下表仅列字段名与注释。
+
+| 字段 | WxP 字段注释 |
+| --- | --- |
+| `ARRIVE_CITY_DATE` | 抵达城市日期 |
+| `ASSUMED_NAME` | 患者别名 |
+| `BIRTH_DATE` | 出生日期 |
+| `BIRTH_TIME` | 出生时间 |
+| `CREATED_AT` | 创建日期时间 |
+| `CREATION_CHANNEL_CODE` | 建档渠道代码 |
+| `DEATH_DATE` | 死亡日期时间 |
+| `DEGREE_CODE` | 学位代码 |
+| `DOCUMENT_TYPE_CODE` | 档案类型代码 |
+| `ECONOMIC_FACTOR_CODE` | 经济因素代码 |
+| `EDUCATION_CODE` | 学历代码 |
+| `EMPLOYEE_ID` | 员工标识 |
+| `EMPLOYEE_NO` | 员工编码 |
+| `EMPLOYMENT_CLASSIFY_CODE` | 职业分类代码 |
+| `ENABLED_FLAG` | 启用标志 |
+| `FAMILY_NAME` | 姓 |
+| `FOREIGN_INFO` | 外籍 |
+| `FULL_NAME` | 姓名 |
+| `GCP_SCHEME_NAME` | GCP方案名称 |
+| `GCP_SCHEME_NO` | GCP方案编号 |
+| `GCP_SUBJECT_NO` | GCP受试者编号 |
+| `GCP_TYPE_CODE` | 临床试验项目类型代码 |
+| `GENDER_CODE` | 性别代码 |
+| `GIVEN_NAME` | 名 |
+| `HOSPITAL_SOID` | 医院SOID |
+| `HOUSE_HOLD_CODE` | 户别类型代码 |
+| `HUMAN_SPECIES_CODE` | 患者人种代码 |
+| `IDCARD_NO` | 身份证号 |
+| `IMRN` | 住院号 |
+| `INSURANCE_COMPANY_ID` | 保险公司标识 |
+| `IS_DEL` | 逻辑删除 |
+| `LOCAL_RESIDENCE_FLAG` | 本市户籍标志 |
+| `MARITAL_STATUS_CODE` | 婚姻状况代码 |
+| `MARRIAGE_DATE` | 结婚日期 |
+| `MED_CARD_NO` | 医保卡号 |
+| `MID_NAME` | 中间名 |
+| `MODIFIED_AT` | 最后修改日期时间 |
+| `MPI` | 患者主索引 |
+| `NATIONALITY_CODE` | 国籍代码 |
+| `NATION_CODE` | 民族代码 |
+| `NATIVE_CITY_CODE` | 籍贯-市（地区、州） |
+| `NATIVE_COUNTY_CODE` | 籍贯-区县代码 |
+| `NATIVE_PROV_CODE` | 籍贯-省（自治区、直辖市） |
+| `NATIVE_TOWN_CODE` | 籍贯-乡镇、街道代码 |
+| `OCCUPATION_CODE` | 从业状况代码 |
+| `OMRN` | 门诊号 |
+| `PATIENT_PRIVACY_RULES_ID` | 患者隐私规则标识 |
+| `PERSONNEL_CATEGORY_CODE` | 人员类别代码 |
+| `PERSON_ID` | 个人信息标识 |
+| `PERSON_NO` | 个人信息编码 |
+| `PHONE_NO` | 手机号 |
+| `PINYIN` | 拼音码 |
+| `POPULATION_CATEGORY_CODE` | 人群分类代码 |
+| `PORTRAIT_URL` | 照片链接地址 |
+| `POVERTY_LEVEL_CODE` | 贫困等级代码 |
+| `PREMIUM_CUSTOMER_FLAG` | 高客标志 |
+| `PROFESSIONAL_TITLE_CODE` | 职称代码 |
+| `PSYCHOTROPICS_RECORD_NO` | 精麻药品使用备案号 |
+| `REAL_NAME_AUTH_LEVEL_CODE` | 实名认证级别代码 |
+| `RELIGION_CODE` | 宗教信仰代码 |
+| `REPORT_INPATIENT_NO` | 报病号 |
+| `RESEARCH_PROJECT_CODE_EXT` | 科研项目码 |
+| `RESEARCH_PROJECT_NAME` | 科研项目名称 |
+| `RESIDENCE_TYPE_CODE` | 户籍类型代码 |
+| `RESIDENTIAL_STATUS` | 居住状态 |
+| `RESIDENT_POPULATION_FLAG` | 是否常住人口标志 |
+| `RETURN_PATIENT_IDENTITY_CODE` | 回国患者身份代码 |
+| `SMS_ENABLED_FLAG` | 是否愿意接收短信标志 |
+| `SOURCE_COUNTRY_CODE` | 来源地国家代码 |
+| `SOURCE_HOSPITAL_SOID` | 建档医疗机构 |
+| `SOURCE_LOCATION` | 来源地 |
+| `SPECIAL_CARE_LEVEL_CODE` | 关照等级代码 |
+| `SPECIAL_IDENTITY_TYPE_CODE` | 特殊身份类型代码 |
+| `SPECIAL_TRIP_FLAG` | 是否专程来本埠标志 |
+| `STAY_PERIOD` | 居留期限 |
+| `THREE_NO_BIND_PERSON_ID` | 三无人员绑定的患者标识 |
+| `THREE_NO_FLAG` | 三无人员标志 |
+| `VIP_CARD_NO` | VIP卡号 |
+| `WUBI` | 五笔码 |
+
+### 本节待核实事项
+
+- WxP 元数据与 DF 快照的字段集合差异是版本差异、逻辑模型与物理表差异还是来源错误，未确认。
+- WxP 注释如 `MPI=患者主索引`、`OMRN=门诊号` 与 DF 快照的推断释义不同，需数据库 catalog 或业务确认后裁决；本节不指定哪一方为权威。
+- WxP 未提供类型、主键与非空，不能用于修正上文 DF 快照的物理属性。
+- WxP 血缘查询中 PERSON 作为源有 246 条关系、核心键 `PERSON_ID` 179 条，属平台元数据统计，未作为源系统表间约束证据。
+
+### 本节证据
+
+- WxP MCP `model_query_table_info("PERSON")` → classId `2174AFB3-556B-412C-BB99-A19E4C95E668`，显示名"个人信息"，负责人周钢，项目 WiNEX；查询日期 2026-12-01。
+- WxP MCP `model_query_fields_by_table_name(projectName="WiNEX", tableName="PERSON")` → 79 条字段注释，已逐项列于上表。
+- WxP MCP `model_analyze(classId)` → `context.projectSet=WiNEX`、`component=患者档案`、`moduleName=WiNEX HIS`、`tableName=PERSON`。
+- 字段集合差异由本节 79 字段与上文 DF 快照 95 字段做集合比较得出。
+
 ## 待核实事项
 
 个人是否等于患者、编号唯一范围及记录有效规则待核实。不能以 PERSON_ID 直接统计就诊人次。
