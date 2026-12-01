@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "winning-tfs-2018": {
+      "command": "node",
+      "args": ["/absolute/path/to/winning-tfs-2018-mcp/mcp-server.js"],
+      "env": {
+        "TFS_PAT": "<your-tfs-personal-access-token>",
+        "TFS_DEFAULT_COLLECTION": "<your-tfs-collection>"
+      }
+    }
+  }
+}

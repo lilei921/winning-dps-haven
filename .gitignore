@@ -1,0 +1,5 @@
+# 本地真实凭据与运行时配置：仓库仅提交 .example 模板
+.mcp.json
+**/mcp-config.template.json
+**/df_login_config.json
+**/df_batch_transform.json

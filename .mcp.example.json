@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "df-96": {
+      "type": "http",
+      "url": "http://<datafactory-host>:8888/dataintegration/mcp",
+      "headers": {
+        "Authorization": "<your-datafactory-token>",
+        "Accept-system-org": "<your-org-id>"
+      }
+    }
+  }
+}
