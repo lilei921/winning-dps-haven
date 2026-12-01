@@ -27,7 +27,7 @@ flowchart TD
     end
     subgraph ENG["数据工程资产"]
       direction TB
-      M["04-models：HDW / ODR（DWS、ADS、DIM）"]
+      M["04-models：ODS / HDW / ODR（DWS、ADS、DIM）"]
       E["05-etl：映射、SQL、作业、调度配置"]
       M --> E
     end
@@ -158,6 +158,7 @@ winning-dps-reef/
 ├── 02-indicators/
 ├── 03-sources/
 ├── 04-models/
+│   ├── ods_win60/
 │   ├── hdw/
 │   └── odr/
 │       ├── dws/
@@ -200,7 +201,7 @@ winning-dps-reef/
 | 01-policies/ | 政策原始文档归档、Markdown 转换、独立解读与依据 | 产品 |
 | 02-indicators/ | 指标业务定义、业务术语与标签需求 | 产品 |
 | 03-sources/ | 业务源系统身份、版本、源模型、字段语义、已知差异 | 数据开发主维护，模型及产品协作核实 |
-| 04-models/ | HDW（医院数据中心）、ODR（临床数据仓库，含 DWS、ADS 层及 DIM 表）的模型、粒度、表字段与关联 | 模型设计 |
+| 04-models/ | 独立 ODS（如 ods_win60）、HDW（医院数据中心）、ODR（临床数据仓库，含 DWS、ADS 层及 DIM 表）的模型、粒度、表字段与关联 | 模型设计 |
 | 05-etl/ | 源目标映射、SQL、可版本化作业及调度配置 | 数据开发 |
 | 06-bi/ | 运营决策、质量指标、公立医院绩效考核三个业务板块的指标技术口径、画布及页面配置 | 数据开发 |
 | 07-use-cases/ | 可跨医院复用的数据应用场景、适用条件及价值证据 | 各相关角色 |
@@ -217,6 +218,7 @@ winning-dps-reef/
 
 ## 数据模型体系
 
+- ODS（标签前置源数据同步）：独立模型资产，如 `04-models/ods_win60/`，与 HDW 共库、独立 schema，不属于 HDW。
 - HDW（医院数据中心）：独立的数据模型体系，维护于 `04-models/hdw/`。
 - ODR（临床数据仓库）：独立的数据模型体系，维护于 `04-models/odr/`，包含 DWS、ADS 两个数据层及 DIM 维度表，分别维护于 `dws/`、`ads/`、`dim/`。
 
@@ -256,7 +258,7 @@ DF、BI 是 Reef 数据工程的核心支撑平台，产品功能、内部元数
 | 对象 | 唯一维护位置 |
 | --- | --- |
 | 业务源系统表结构与语义 | `03-sources/` |
-| HDW、ODR 数据仓库业务模型 | `04-models/` |
+| ODS、HDW、ODR 数据模型 | `04-models/` |
 | ETL Job、Task、Mapping 等实际工程配置 | `05-etl/` |
 | BI Metric、Canvas、Page 等实际工程配置 | `06-bi/` |
 | DF、BI 产品内部元数据结构与产品行为知识 | `08-knowledge/<product>/` |

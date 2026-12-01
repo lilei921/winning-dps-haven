@@ -6,7 +6,7 @@
 
 | 属性 | 内容 |
 | --- | --- |
-| 模型归属 | HDW / ODS（WiNEX 原始同步层） |
+| 模型归属 | ODS（WiNEX 原始同步层） |
 | 适用版本 | 未登记，待核实 |
 | 数据库类型 | Greenplum |
 | Schema | `ods_win60` |
@@ -126,7 +126,7 @@
 
 ## 来源与核实
 
-- [winex_batch1.json](../../../05-etl/label-prep/ods/winex_batch1.json)（提取基线 Commit `9354b49`，原始 Excel `winex_batch1_20261201174934.xlsx`）。
+- [winex_batch1.json](../../05-etl/label-prep/ods/winex_batch1.json)（提取基线 Commit `9354b49`，原始 Excel `winex_batch1_20261201174934.xlsx`）。
 - Task `outpatient_record`（`531128499130368`）；按 `etl_task_table.id = etl_task_column.table_id` 关联，表 ID `531128925692129`，并核对 job_id、task_id、table_name。
 - 100 条字段记录，100 个唯一字段。字段映射与同步配置见原始 Job，不在模型文件中重复保存。
 - 待核实：实际产品/模型版本、数据库完整字段、物理主外键/约束、默认值及未提供的业务语义。

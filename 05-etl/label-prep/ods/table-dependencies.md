@@ -56,25 +56,25 @@
 
 | 目标表 | 依赖 Task | 模型快照 |
 | --- | --- | --- |
-| `ods_win60.appointment` | appointment | [52 字段（待核实）](../../../04-models/hdw/ods_win60/appointment.md) |
-| `ods_win60.chart_item_value` | chart_item_value | [49 字段（待核实）](../../../04-models/hdw/ods_win60/chart_item_value.md) |
-| `ods_win60.chart_main` | chart_main | [92 字段（待核实）](../../../04-models/hdw/ods_win60/chart_main.md) |
-| `ods_win60.clibasic_surg_enc_info` | clibasic_surg_enc_info | [50 字段（待核实）](../../../04-models/hdw/ods_win60/clibasic_surg_enc_info.md) |
-| `ods_win60.clibasic_surgery` | clibasic_surgery | [42 字段（待核实）](../../../04-models/hdw/ods_win60/clibasic_surgery.md) |
-| `ods_win60.clinical_order` | clinical_order | [103 字段（待核实）](../../../04-models/hdw/ods_win60/clinical_order.md) |
-| `ods_win60.clinical_order_item` | clinical_order_item | [65 字段（待核实）](../../../04-models/hdw/ods_win60/clinical_order_item.md) |
-| `ods_win60.cycle_emergency_rescue_status` | cycle_emergency_rescue_status | [37 字段（待核实）](../../../04-models/hdw/ods_win60/cycle_emergency_rescue_status.md) |
-| `ods_win60.diagnosis_encounter` | diagnosis_encounter | [14 字段（待核实）](../../../04-models/hdw/ods_win60/diagnosis_encounter.md) |
-| `ods_win60.inp_cli_order_item_ext` | inp_cli_order_item_ext | [76 字段（待核实）](../../../04-models/hdw/ods_win60/inp_cli_order_item_ext.md) |
-| `ods_win60.inpat_admitted` | inpat_admitted | [17 字段（待核实）](../../../04-models/hdw/ods_win60/inpat_admitted.md) |
-| `ods_win60.mahp_dmts_cost` | mahp_dmts_cost | [85 字段（待核实）](../../../04-models/hdw/ods_win60/mahp_dmts_cost.md) |
-| `ods_win60.mras_business_death` | mras_business_death | [46 字段（待核实）](../../../04-models/hdw/ods_win60/mras_business_death.md) |
-| `ods_win60.outpatient_encounter` | outpatient_encounter | [98 字段（待核实）](../../../04-models/hdw/ods_win60/outpatient_encounter.md) |
-| `ods_win60.outpatient_record` | outpatient_record | [100 字段（待核实）](../../../04-models/hdw/ods_win60/outpatient_record.md) |
+| `ods_win60.appointment` | appointment | [52 字段（待核实）](../../../04-models/ods_win60/appointment.md) |
+| `ods_win60.chart_item_value` | chart_item_value | [49 字段（待核实）](../../../04-models/ods_win60/chart_item_value.md) |
+| `ods_win60.chart_main` | chart_main | [92 字段（待核实）](../../../04-models/ods_win60/chart_main.md) |
+| `ods_win60.clibasic_surg_enc_info` | clibasic_surg_enc_info | [50 字段（待核实）](../../../04-models/ods_win60/clibasic_surg_enc_info.md) |
+| `ods_win60.clibasic_surgery` | clibasic_surgery | [42 字段（待核实）](../../../04-models/ods_win60/clibasic_surgery.md) |
+| `ods_win60.clinical_order` | clinical_order | [103 字段（待核实）](../../../04-models/ods_win60/clinical_order.md) |
+| `ods_win60.clinical_order_item` | clinical_order_item | [65 字段（待核实）](../../../04-models/ods_win60/clinical_order_item.md) |
+| `ods_win60.cycle_emergency_rescue_status` | cycle_emergency_rescue_status | [37 字段（待核实）](../../../04-models/ods_win60/cycle_emergency_rescue_status.md) |
+| `ods_win60.diagnosis_encounter` | diagnosis_encounter | [14 字段（待核实）](../../../04-models/ods_win60/diagnosis_encounter.md) |
+| `ods_win60.inp_cli_order_item_ext` | inp_cli_order_item_ext | [76 字段（待核实）](../../../04-models/ods_win60/inp_cli_order_item_ext.md) |
+| `ods_win60.inpat_admitted` | inpat_admitted | [17 字段（待核实）](../../../04-models/ods_win60/inpat_admitted.md) |
+| `ods_win60.mahp_dmts_cost` | mahp_dmts_cost | [85 字段（待核实）](../../../04-models/ods_win60/mahp_dmts_cost.md) |
+| `ods_win60.mras_business_death` | mras_business_death | [46 字段（待核实）](../../../04-models/ods_win60/mras_business_death.md) |
+| `ods_win60.outpatient_encounter` | outpatient_encounter | [98 字段（待核实）](../../../04-models/ods_win60/outpatient_encounter.md) |
+| `ods_win60.outpatient_record` | outpatient_record | [100 字段（待核实）](../../../04-models/ods_win60/outpatient_record.md) |
 
 ## 验证范围
 
 - 25 个 Sheet 的表头和列序与 DF export-schema.json 一致；非空表全部转换，BIGINT 保持字符串，整数按类型保存，Excel 日期转为无时区 ISO 时间（4111 个单元格），14 个科学计数法整数按精确十进制转换。原始 Excel 保留。
 - 本批为普通库表同步，不是 ExecuteScript 作业，无独立 SQL 脚本需要拆分；过滤条件、列映射与节点连线保留在 JSON。
-- 已按表 ID 关联全部 1,822 条字段记录：源端 896、目标端 926，输出 30 份表级 Markdown。源系统版本未登记，暂归 unknown；目标按 HDW/ods_win60 schema 组织。字段级模型不等同数据库完整 DDL。
+- 已按表 ID 关联全部 1,822 条字段记录：源端 896、目标端 926，输出 30 份表级 Markdown。源系统版本未登记，暂归 unknown；目标按独立 ODS 模型目录 04-models/ods_win60 组织。字段级模型不等同数据库完整 DDL。
 - 未连接真实数据库，尚未通过 catalog 核实模型结构或执行 DF 导入回放。
