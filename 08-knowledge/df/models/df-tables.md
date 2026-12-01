@@ -1,10 +1,10 @@
-# winning_datafactory_dev · `etl_*` 表结构清单
+# winning_datafactory_dev · DF 表结构清单
 
 ## 采集说明
 
 - **数据源**：`dbx-134dev` → `172.17.1.134-df`（PostgreSQL），database `winning_datafactory_dev`，schema `public`
 - **采集日期**：2026-12-01
-- **范围**：36 张 `etl_*` 正式表；字段、注释、非空约束、默认值、主键均取自系统 catalog
+- **范围**：36 张 `etl_*` 正式表 + 6 张作业 Excel 导出涉及的非 `etl_*` 表；字段、注释、非空约束、默认值、主键均取自系统 catalog
 - **排除**：备份/历史/临时表 12 张 —— `etl_job_del`、`etl_parameter_1106`、`etl_schedule_job0923`、`etl_schedule_relation0923`、`etl_schedule_relation1226`、`etl_schedule_task0923`、`etl_schedule_task_1119`、`etl_task_del`、`etl_task_del1`、`etl_task_mapping1226`、`etl_topic0228`、`etl_topic1222`
 - **说明**：`timestamp` 为 `timestamp without time zone` 的简写；未列默认值表示该列无默认值；注释“—”表示库中没有列注释
 
@@ -51,6 +51,51 @@ etl_tag_function_config (function_name)
 etl_tag_relation (flag_column / tag_name)
 ```
 
+## 作业导出 JSON ↔ 表模型
+
+样例：`05-etl/hdw/winex/WiNEX-患者信息/WiNEX-患者信息.json`（由同目录 Excel 导出转换，25 个 sheet）。sheet 列名为中文展示名，表中字段为英文；映射依据源码 `winning-dps-df-dataintegration` 中 `ExportJobEnum`（sheet → 实体类）与实体 `@TableName`（实体类 → 表）确定，不是按名称猜测，也不是数据库外键约束。
+
+| sheet | 行数 | 对应表 | 说明 |
+|---|---:|---|---|
+| 作业 | 1 | `etl_job` | 导出省略 `org_id`；`目标数据源schema`/`源端数据源schema` → `target_schema_name`/`source_schema_name`，`是否上线` → `release_state`，`作业类型` → `etl_type` |
+| 任务 | 5 | `etl_task` | `任务详细` → `task_detail`，`是否生成数据质控规则` → `quality_rule` |
+| 时间管理表 | 5 | `datatransfer_job_run` | 22 列对应：`模块`→`module`，`下限/上限`→`lower_bound/upper_bound`，`主表/主表字段/主表字段类型`→`main_table/main_column/main_column_type`，`开始/结束时间戳`→`start_ts/end_ts`，`SCN偏移`→`scn_offset` |
+| 任务属性 | 0 | `etl_task_attribute` | — |
+| SQL任务配置 | 0 | `etl_task_sql` | — |
+| Shell任务配置 | 0 | `etl_task_shell` | 列名为 camelCase，与表字段一一对应 |
+| DataX任务配置 | 0 | `etl_task_datax` | 列名为 camelCase，与表字段一一对应 |
+| 任务表信息 | 28 | `etl_task_table` | `节点ID` → `step_id`，`是否用子节点` → `has_child`，`查询条件` → `where_string`；元数据刷新列不导出 |
+| 任务列信息 | 841 | `etl_task_column` | `JDBC字段类型` → `column_jdbc_type`，kafka 解析节点两列 → `analysis_node`/`analysis_node_map` |
+| 任务节点 | 33 | `etl_task_step` | `步骤代码_2` 是 `columnAliases` 对 `步骤代码` 的重名列；`脚本内容` → `sql_script`，`KafaInput…` 两列 → `template_key`/`topic_name`，`是否全库` → `is_all`，`目标库名` → `target_db_name` |
+| 任务步骤属性 | 0 | `etl_task_step_attribute` | — |
+| 任务步骤库表合并 | 8 | `etl_task_step_join` | `节点ID` → `step_id`；`左/右/join节点ID` → `left_step_id`/`right_step_id`/`join_step_id` |
+| 任务映射信息 | 234 | `etl_task_mapping` | `节点ID` → `step_id`，`来源节点id` → `source_step_id`，`是否选中` → `is_check` |
+| 步骤连线信息 | 28 | `etl_task_step_hop` | `前/后节点ID` → `from_step_id`/`to_step_id` |
+| 主题 | 4 | `etl_topic` | 字段一一对应 |
+| 产品 | 1 | `etl_product` | 字段一一对应 |
+| 数据源 | 2 | `datatransfer_datasource` | 30 列中导出 24 列；`org_id`、`password`、`schema_json`、`id`、`firm_id_tt`、`sys_id_tt` 不导出 |
+| 集群 | 1 | `datatransfer_cluster_manager` | 33 列中导出 30 列；源码导出时清空 `host_password`/`rest_password`，`org_id`、`is_monitor`、`flink_deploy_type` 不导出 |
+| 变量 | 120 | `etl_parameter` | `变量类别` → `param_category` |
+| 调度编排信息 | 2 | `etl_schedule_job` | `集成作业ID` → `job_id`，`流程优先级` → `process_instance_priority`，`上线标记`/`最近一次的执行状态`/`启动模式` → `release_flag`/`execute_state`/`start_mode` |
+| 调度任务信息 | 10 | `etl_schedule_task` | `调度作业id`/`集成作业id`/`集成任务id` → `schedule_job_id`/`job_id`/`task_id`；`上线标记` → `release_flag` |
+| 调度编排关系 | 14 | `etl_schedule_relation` | `前置/后置节点` → `pre_node_id`/`post_node_id`；`is_del` 不导出 |
+| 告警组 | 1 | `base_alertgroup` | 实体 `AlertGroup` 的 7 个 `@ExcelProperty` 与 sheet 一致 |
+| 工作组 | 0 | `base_worker_group` | 实体 `WorkerGroup.systemDefault` 标注 `@TableField(exist=false)`，只出现在 sheet、不落库 |
+| 任务组 | 1 | `base_task_group` | 实体 `TaskGroup` 的 10 个 `@ExcelProperty` 与 sheet 一致 |
+
+该样例的 ID 链条（`WiNEX-患者信息` 作业）：
+
+```text
+268835506336847873  作业 WiNEX-患者信息（作业.主键id）
+├─ 268879443917160449  任务 person_address（任务.作业id → 作业.id）
+│   ├─ 462794606288896  步骤 PERSONAL_ADDRESS / TableInput（任务节点.任务id → 任务.id）
+│   │   ├─ 任务映射信息.节点ID → 步骤.id（234 行映射中的一行）
+│   │   └─ 步骤连线信息.前/后节点ID → 步骤.id
+│   └─ 任务表信息.任务ID → 任务.id（28 行表信息中的一行）
+└─ 调度编排信息 332849258068690944 / 333079878472390656（集成作业ID → 作业.id）
+     └─ 调度任务信息 462794603945985（调度作业id → 调度编排信息.id；集成任务id → 任务.id）
+```
+
 ## 目录
 
 - [作业与任务核心](#作业与任务核心)：[etl_job](#etl_job)、[etl_job_share](#etl_job_share)、[etl_task](#etl_task)、[etl_task_attribute](#etl_task_attribute)、[etl_task_column](#etl_task_column)、[etl_task_table](#etl_task_table)、[etl_task_datax](#etl_task_datax)、[etl_task_shell](#etl_task_shell)、[etl_task_sql](#etl_task_sql)、[etl_topic](#etl_topic)、[etl_product](#etl_product)
@@ -58,6 +103,7 @@ etl_tag_relation (flag_column / tag_name)
 - [调度与巡检](#调度与巡检)：[etl_schedule_job](#etl_schedule_job)、[etl_schedule_task](#etl_schedule_task)、[etl_schedule_relation](#etl_schedule_relation)、[etl_inspection](#etl_inspection)、[etl_inspection_detail](#etl_inspection_detail)、[etl_inspection_log](#etl_inspection_log)、[etl_inspection_report](#etl_inspection_report)
 - [参数、消息与 SQL 配置](#参数消息与-sql-配置)：[etl_parameter](#etl_parameter)、[etl_config](#etl_config)、[etl_msg_source](#etl_msg_source)、[etl_msg_template](#etl_msg_template)、[etl_statistic_sql_config](#etl_statistic_sql_config)
 - [血缘、指标口径与标签](#血缘指标口径与标签)：[etl_caliber_edge](#etl_caliber_edge)、[etl_caliber_node](#etl_caliber_node)、[etl_caliber_node_task](#etl_caliber_node_task)、[etl_indicator_caliber](#etl_indicator_caliber)、[etl_tag_analysis](#etl_tag_analysis)、[etl_tag_function_config](#etl_tag_function_config)、[etl_tag_relation](#etl_tag_relation)、[etl_tag_version](#etl_tag_version)
+- Excel 导出涉及的非 etl 表：[datatransfer_job_run](#datatransfer_job_run)、[datatransfer_datasource](#datatransfer_datasource)、[datatransfer_cluster_manager](#datatransfer_cluster_manager)、[base_alertgroup](#base_alertgroup)、[base_worker_group](#base_worker_group)、[base_task_group](#base_task_group)
 
 ## 作业与任务核心
 
@@ -876,4 +922,159 @@ SQL配置表；主键 `id`，11 列。
 | change_description | varchar(512) | 是 | — | — |
 | operator | varchar(128) | 否 | — | — |
 | create_time | timestamp | 否 | — | — |
+
+## Excel 导出涉及的非 etl 表
+
+以下 6 张表与作业 Excel 导出直接相关，但不在 `etl_*` 命名空间；sheet → 实体 → 表的依据见上文“作业导出 JSON ↔ 表模型”。这些表在库中大多没有列注释，“说明”列填写 Excel 表头或实体 `@ExcelProperty` 值。
+
+### datatransfer_job_run
+
+作业执行时间戳（增量时间窗口）；主键 `(id, org_id)`，22 列。对应 sheet `时间管理表`，22 列一一对应。
+
+| 字段 | 类型 | 可空 | 默认值 | 说明 |
+|---|---|---|---|---|
+| id | bigint | 否 | — | 主键id |
+| module | varchar(32) | 是 | — | 模块 |
+| job_id | bigint | 是 | — | 作业id |
+| job_name | varchar(255) | 是 | — | 作业名称 |
+| task_id | bigint | 是 | — | 任务id |
+| task_name | varchar(255) | 是 | — | 任务名称 |
+| lower_bound | bigint | 是 | — | 下限 |
+| upper_bound | bigint | 是 | — | 上限 |
+| main_table | varchar(64) | 是 | — | 主表 |
+| main_column | varchar(32) | 是 | — | 主表字段 |
+| main_column_type | varchar(32) | 是 | — | 主表字段类型 |
+| create_by | varchar(255) | 是 | — | 创建人 |
+| create_time | timestamp(6) | 是 | — | 创建时间 |
+| update_by | varchar(255) | 是 | — | 更新人 |
+| update_time | timestamp(6) | 是 | — | 更新时间 |
+| remark | varchar(255) | 是 | — | 备注 |
+| is_del | integer | 是 | — | 是否删除 |
+| is_enable | integer | 是 | — | 是否启用 |
+| org_id | bigint | 否 | 1 | 机构id（导出不出现） |
+| start_ts | bigint | 是 | — | 开始时间戳 |
+| end_ts | bigint | 是 | — | 结束时间戳 |
+| scn_offset | varchar(128) | 是 | — | SCN偏移 |
+
+### datatransfer_datasource
+
+数据源管理；主键 `(datasource_id, org_id)`，30 列。对应 sheet `数据源`（导出 24 列；敏感与内部字段不导出）。
+
+| 字段 | 类型 | 可空 | 默认值 | 说明 |
+|---|---|---|---|---|
+| datasource_id | bigint | 否 | — | 主键id |
+| create_by | varchar(255) | 是 | — | 创建者 |
+| create_time | timestamp(6) | 是 | — | 创建时间 |
+| is_del | integer | 是 | — | 是否删除 |
+| is_enable | integer | 是 | — | 是否启用 |
+| remark | varchar(255) | 是 | — | 备注 |
+| update_by | varchar(255) | 是 | — | 更新者 |
+| update_time | timestamp(6) | 是 | — | 更新时间 |
+| alias | varchar(54) | 是 | — | 数据源别名 |
+| cluster_id | bigint | 是 | — | 集群id |
+| db_class | varchar(10) | 是 | — | 数据源分类 |
+| db_name | varchar(32) | 是 | — | 数据库名称 |
+| ip | varchar | 是 | — | 数据库主机名、ip地址 |
+| name | varchar(32) | 是 | — | 数据源名称 |
+| org_id | bigint | 否 | 1 | 机构id（导出不出现） |
+| password | varchar(255) | 是 | — | 数据库密码（导出不出现） |
+| port | integer | 是 | — | 数据库端口 |
+| readonly | integer | 是 | — | 只读 |
+| seq_no | integer | 是 | — | 排序号 |
+| service_type | varchar(255) | 是 | — | oracle服务类型 |
+| type | varchar(16) | 是 | — | 数据源类型 |
+| username | varchar(255) | 是 | — | 数据库用户名 |
+| pdb_name | varchar(255) | 是 | — | oracle增加pdb_name的配置 |
+| firm_id | bigint | 是 | — | 厂商ID |
+| sys_id | bigint | 是 | — | 业务系统ID |
+| id | bigint | 是 | — | — |
+| property_key | varchar(512) | 是 | — | 扩展属性信息 |
+| schema_json | text | 是 | — | Schema JSON串（导出不出现） |
+| firm_id_tt | bigint | 是 | — | — |
+| sys_id_tt | bigint | 是 | — | — |
+
+### datatransfer_cluster_manager
+
+服务器集群管理；主键 `(cluster_id, org_id)`，33 列。对应 sheet `集群`（导出 30 列，源码导出时清空密码字段）。
+
+| 字段 | 类型 | 可空 | 默认值 | 说明 |
+|---|---|---|---|---|
+| cluster_id | bigint | 否 | — | 主键id |
+| create_by | varchar(255) | 是 | — | 创建者 |
+| create_time | timestamp(6) | 是 | — | 创建时间 |
+| is_del | integer | 是 | — | 是否删除 |
+| is_enable | integer | 是 | — | 是否启用 |
+| remark | varchar(255) | 是 | — | 备注 |
+| update_by | varchar(255) | 是 | — | 更新者 |
+| update_time | timestamp(6) | 是 | — | 更新时间 |
+| cluster_type | integer | 是 | — | 集群类型 |
+| description | varchar(512) | 是 | — | 集群描述 |
+| is_default | integer | 是 | — | 是否默认 |
+| label | varchar(64) | 是 | — | 集群标签 |
+| name | varchar(255) | 是 | — | 集群名称 |
+| org_id | bigint | 否 | 1 | 机构id（导出不出现） |
+| rest_address | varchar(64) | 是 | — | 集群地址 |
+| rest_port | integer | 否 | — | 集群端口 |
+| rest_accounts | varchar(255) | 是 | — | REST账户 |
+| rest_password | varchar(255) | 是 | — | REST密码（导出清空） |
+| host_resource_type | varchar(255) | 是 | — | 主机资源类型 |
+| host_accounts | varchar(255) | 是 | — | 账户 |
+| host_password | varchar(255) | 是 | — | 主机密码（导出清空） |
+| remote_protocol | varchar(64) | 是 | — | 远程协议 |
+| ssh_port | integer | 是 | — | SSH端口 |
+| install_directory | varchar(512) | 是 | — | 安装位置 |
+| os_name | varchar(64) | 是 | — | 操作系统名称 |
+| os_version | varchar(64) | 是 | — | 操作系统版本 |
+| extra_info | varchar(1024) | 是 | — | extra_info |
+| srv_type | varchar(10) | 是 | — | srv_type |
+| flink_install_directory | varchar(512) | 是 | — | flink安装文件夹 |
+| rest_route | varchar(8) | 是 | — | rest_route |
+| gateway_port | integer | 是 | — | gateway_port |
+| is_monitor | varchar(2) | 是 | — | 导出不出现 |
+| flink_deploy_type | varchar(2) | 是 | — | 导出不出现 |
+
+### base_alertgroup
+
+告警组；主键 `id`，7 列。对应 sheet `告警组`，说明取自实体 `AlertGroup` 的 `@ExcelProperty`。
+
+| 字段 | 类型 | 可空 | 默认值 | 说明 |
+|---|---|---|---|---|
+| id | bigint | 否 | — | 告警组id |
+| alert_instance_ids | varchar(255) | 是 | NULL::character varying | 告警实例ID数组 |
+| create_user_id | bigint | 是 | — | 创建用户ID |
+| group_name | varchar(255) | 是 | NULL::character varying | 告警组名称 |
+| description | varchar(255) | 是 | NULL::character varying | 告警组描述 |
+| create_time | timestamp(6) | 是 | — | 创建时间 |
+| update_time | timestamp(6) | 是 | — | 修改时间 |
+
+### base_worker_group
+
+工作组；主键 `id`，7 列。对应 sheet `工作组`；实体 `WorkerGroup.systemDefault` 标注 `@TableField(exist=false)`，只出现在导出 sheet，不落库。
+
+| 字段 | 类型 | 可空 | 默认值 | 说明 |
+|---|---|---|---|---|
+| id | bigint | 否 | — | 工作组id |
+| name | varchar(255) | 否 | — | 工作组名称 |
+| addr_list | text | 是 | — | 工作组地址 |
+| create_time | timestamp(6) | 是 | — | 创建时间 |
+| update_time | timestamp(6) | 是 | — | 修改时间 |
+| description | text | 是 | — | 描述 |
+| other_params_json | text | 是 | — | 其他参数 |
+
+### base_task_group
+
+任务组；主键 `id`，10 列。对应 sheet `任务组`，说明取自实体 `TaskGroup` 的 `@ExcelProperty`。
+
+| 字段 | 类型 | 可空 | 默认值 | 说明 |
+|---|---|---|---|---|
+| id | bigint | 否 | — | 任务组ID |
+| name | varchar(255) | 是 | NULL::character varying | 任务组名称 |
+| description | varchar(255) | 是 | NULL::character varying | 任务组 |
+| group_size | integer | 否 | — | 任务组大小 |
+| project_code | bigint | 是 | '0'::bigint | 项目编码 |
+| use_size | integer | 是 | 0 | 使用大小 |
+| user_id | bigint | 是 | — | 用户ID |
+| status | integer | 是 | 1 | 状态 |
+| create_time | timestamp(6) | 是 | — | 创建时间 |
+| update_time | timestamp(6) | 是 | — | 修改时间 |
 
