@@ -12,8 +12,8 @@
 
 | 需要了解 | 唯一知识入口 |
 | --- | --- |
-| BI 对象、产品元数据及配置规则 | [BI 产品知识](../08-knowledge/technical/bi/README.md)、[models](../08-knowledge/technical/bi/models/) |
-| BI API 与 MCP | [API 知识](../08-knowledge/technical/bi/api/)、[MCP 知识](../08-knowledge/technical/bi/mcp/) |
+| BI 对象、产品元数据及配置规则 | [BI 产品知识](../08-knowledge/bi/README.md)、[models](../08-knowledge/bi/models/) |
+| BI API 与 MCP | [API 知识](../08-knowledge/bi/api/)、[MCP 知识](../08-knowledge/bi/mcp/) |
 | 政策、业务指标与标签需求 | [政策](../01-policies/)、[指标](../02-indicators/) |
 | 数据仓库模型与上游加工 | [模型](../04-models/)、[ETL 研发入口](../05-etl/README.md) |
 | 研发方法与工具 | [Agent Skills](../09-agent-assets/skills/)、[MCP 接入资产](../09-agent-assets/mcp/) |

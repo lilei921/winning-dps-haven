@@ -36,7 +36,7 @@ flowchart TD
       B["06-bi：运营决策 / 质量指标 / 公立医院绩效考核<br/>指标技术口径、画布、页面"]
       U["07-use-cases：数据应用场景"]
     end
-    K["08-knowledge：跨领域知识、实施案例、诊断经验"]
+    K["08-knowledge：DF / BI 平台知识、通用知识、实施案例、诊断经验"]
     G["Git：Commit / Branch / PR / Tag / Release"]
     I --> M
     S --> M
@@ -179,6 +179,9 @@ winning-dps-reef/
 │       └── pages/
 ├── 07-use-cases/
 ├── 08-knowledge/
+│   ├── README.md
+│   ├── df/
+│   ├── bi/
 │   ├── references/
 │   ├── business/
 │   ├── technical/
@@ -201,7 +204,7 @@ winning-dps-reef/
 | 05-etl/ | 源目标映射、SQL、可版本化作业及调度配置 | 数据开发 |
 | 06-bi/ | 运营决策、质量指标、公立医院绩效考核三个业务板块的指标技术口径、画布及页面配置 | 数据开发 |
 | 07-use-cases/ | 可跨医院复用的数据应用场景、适用条件及价值证据 | 各相关角色 |
-| 08-knowledge/ | 跨领域参考资料、可复用知识、实施案例与诊断经验 | 各角色 |
+| 08-knowledge/ | DF、BI 核心支撑平台知识、通用业务与技术知识、参考资料、实施案例与诊断经验 | 各角色 |
 | 09-agent-assets/ | Agent 定义、可复用 Skill、MCP 接入资产及引用 | 各角色 |
 | 10-config/ | 环境标识、逻辑资源关系及非敏感连接引用 | 实施及相关人员，具体维护职责待讨论 |
 | 00-docs/、AGENTS.md | 工程设计、导航及公共协作规范 | 共同维护 |
@@ -238,13 +241,13 @@ Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP�
 
 ## 工程知识与 Agent 研发上下文
 
-按三层沉淀工程知识：DF 等产品通用知识放在 `08-knowledge/technical/df/`，ETL 各加工场景的可复用规范放在 `08-knowledge/technical/etl/`，具体作业独有的适用条件、例外与验证注意事项随 `05-etl/<类别>/<Job>/README.md` 就近维护。模型和源系统事实仍在各自领域目录。已有 SQL、映射、配置和 Skill references 已表达的事实以链接引用，不重复抄写。
+按三层沉淀工程知识：DF、BI 核心支撑平台的专有知识分别放在 `08-knowledge/df/`、`08-knowledge/bi/`，不依赖特定产品的 ETL 各加工场景可复用规范放在 `08-knowledge/technical/etl/`，具体作业独有的适用条件、例外与验证注意事项随 `05-etl/<类别>/<Job>/README.md` 就近维护。模型和源系统事实仍在各自领域目录。已有 SQL、映射、配置和 Skill references 已表达的事实以链接引用，不重复抄写。
 
-Agent 先确定任务及实际作业类型，再按需读取专业知识、现有工程资产、源系统与目标模型；通过适用 Skill 和 DF 原生能力研发、调试、验证并回流。优先复用现有 `etl-mapping-flow`、`sql-mapping`、`df-job-auto-config` 等资产，暂不增加重叠的通用 Skill。知识必须区分已观察、已验证与待核实，逐步按真实案例建设。入口：[工程知识导航](../../08-knowledge/technical/README.md)，讨论见 [15](../discussions/15-2026-12-01-etl-engineering-knowledge.md)。
+Agent 先确定任务及实际作业类型，再按需读取专业知识、现有工程资产、源系统与目标模型；通过适用 Skill 和 DF 原生能力研发、调试、验证并回流。优先复用现有 `etl-mapping-flow`、`sql-mapping`、`df-job-auto-config` 等资产，暂不增加重叠的通用 Skill。知识必须区分已观察、已验证与待核实，逐步按真实案例建设。入口：[工程知识导航](../../08-knowledge/README.md)，讨论见 [15](../discussions/15-2026-12-01-etl-engineering-knowledge.md)。
 
 ### 产品技术知识与领域研发入口
 
-DF、BI 产品内部元数据、对象模型、API、MCP 接口知识分别归入 `08-knowledge/technical/df/`、`08-knowledge/technical/bi/`。两者按实际资料使用 `references/`（原始参考资料）、`models/`（产品内部元数据及模型知识）、`api/`、`mcp/`。原始文档与转换或提炼知识通过来源及适用版本关联，不重复维护原生 Tool Schema。已在 Skill references 中维护的资料先引用，后续按职责评审归属，不直接复制。
+DF、BI 是 Reef 数据工程的核心支撑平台，产品功能、内部元数据、对象模型、API、MCP 接口、使用规范、版本差异及部署机制等专有知识分别归入 `08-knowledge/df/`、`08-knowledge/bi/`。两者直接作为 `08-knowledge/` 的子目录，不再归于 `technical/`；`technical/` 专注不依赖具体产品的通用数据工程方法及技术规范。两者按实际资料使用 `references/`（原始参考资料）、`models/`（产品内部元数据及模型知识）、`api/`、`mcp/`。原始文档与转换或提炼知识通过来源及适用版本关联，不重复维护原生 Tool Schema。已在 Skill references 中维护的资料先引用，后续按职责评审归属，不直接复制。
 
 | 对象 | 唯一维护位置 |
 | --- | --- |
@@ -252,12 +255,12 @@ DF、BI 产品内部元数据、对象模型、API、MCP 接口知识分别归�
 | HDW、ODR 数据仓库业务模型 | `04-models/` |
 | ETL Job、Task、Mapping 等实际工程配置 | `05-etl/` |
 | BI Metric、Canvas、Page 等实际工程配置 | `06-bi/` |
-| DF、BI 产品内部元数据结构与产品行为知识 | `08-knowledge/technical/<product>/` |
+| DF、BI 产品内部元数据结构与产品行为知识 | `08-knowledge/<product>/` |
 | MCP 接入资产（非敏感配置模板等） | `09-agent-assets/mcp/` |
 | DF、BI 产品及其原生 MCP Server 实现 | 各自产品研发仓库 |
 | 实际部署、执行及运行状态 | DF、BI 实际环境 |
 
-知识的物理维护位置不等于读取入口。`05-etl/README.md` 和 `06-bi/README.md` 是领域级研发导航，引用实际资产、相关产品知识、业务定义、模型、Skill 与环境约定，Agent 按当前任务选择必要上下文。具体 Job 或 BI 资产的独有知识仍就近维护；不复制通用产品知识，不建设额外 Registry。产品内部模型不能替代业务数据模型，产品配置定义也不能替代实际部署实例。详见 [16](../discussions/16-2026-12-01-df-bi-product-knowledge.md)、[17](../discussions/17-2026-12-01-domain-ownership-and-context-locality.md)。
+知识的物理维护位置不等于读取入口。`05-etl/README.md` 和 `06-bi/README.md` 是领域级研发导航，引用实际资产、相关产品知识、业务定义、模型、Skill 与环境约定，Agent 按当前任务选择必要上下文。具体 Job 或 BI 资产的独有知识仍就近维护；不复制通用产品知识，不建设额外 Registry。产品内部模型不能替代业务数据模型，产品配置定义也不能替代实际部署实例。讨论演进见 [16](../discussions/16-2026-12-01-df-bi-product-knowledge.md)、[17](../discussions/17-2026-12-01-domain-ownership-and-context-locality.md)、[18](../discussions/18-2026-12-01-core-platform-knowledge.md)；当前目录以本设计及 [知识导航](../../08-knowledge/README.md) 为准。
 
 ## 政策文档
 
@@ -305,4 +308,4 @@ HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数
 
 ## 待讨论：参考资料归属
 
-按资料所支撑的业务对象或工程资产就近组织，而非按文件格式集中。政策原文及官方配套依据归入 01-policies/ 对应专题；厂商资料归入 03-sources/ 对应系统、产品及版本；其他领域参考资料随所属资产维护。跨领域通用资料放在 08-knowledge/references/，与已核实知识、实施案例及诊断经验区分。通过来源、版本、适用范围及引用建立追溯，不重复存储。按授权保存原件，必要时转换 Markdown 或提炼独立知识；不得将外部观点当作已确认指标口径。详见[参考资料与知识资产归属](../discussions/07-2026-11-30-reference-materials-and-knowledge.md)。用户确认保留 08-knowledge/，初始化 references/、business/、technical/、implementations/、troubleshooting/；其他细分目录按需建立。
+按资料所支撑的业务对象或工程资产就近组织，而非按文件格式集中。政策原文及官方配套依据归入 01-policies/ 对应专题；厂商资料归入 03-sources/ 对应系统、产品及版本；其他领域参考资料随所属资产维护。跨领域通用资料放在 08-knowledge/references/，与已核实知识、实施案例及诊断经验区分。通过来源、版本、适用范围及引用建立追溯，不重复存储。按授权保存原件，必要时转换 Markdown 或提炼独立知识；不得将外部观点当作已确认指标口径。详见[参考资料与知识资产归属](../discussions/07-2026-11-30-reference-materials-and-knowledge.md)。用户确认保留 08-knowledge/，当前目录包括 df/、bi/、references/、business/、technical/、implementations/、troubleshooting/；其他细分目录按需建立。

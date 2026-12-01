@@ -4,7 +4,7 @@
 
 HDW 四个公版 5x、5x-winex、winex、upload 及非公版。按实际 Job 管理，可含多个抽取任务；数据路径可能为业务系统直采或从湖取数。具体适用源系统、版本及公版差异仍须按实际资产核实，不能仅凭目录名判断。
 
-依据：[HDW 作业资产](../../../05-etl/hdw/)、[数据路径与架构](../../../00-docs/design/02-workspace-architecture.md#hdw-数据集成与标签前置)、[DF 导出结构](../df/configuration-schema.md)。
+依据：[HDW 作业资产](../../../05-etl/hdw/)、[数据路径与架构](../../../00-docs/design/02-workspace-architecture.md#hdw-数据集成与标签前置)、[DF 导出结构](../../df/configuration-schema.md)。
 
 ## 最小研发与验证规范（当前确认方向）
 

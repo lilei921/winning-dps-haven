@@ -13,7 +13,7 @@
 | 环境资源 | 主题、产品、数据源、集群、变量 |
 | 时间与调度 | 时间管理表、调度编排信息 |
 
-依据：[WINEX 样例](../../../05-etl/hdw/winex/WiNEX-患者信息/WiNEX-患者信息.json)、[upload 样例](../../../05-etl/hdw/upload/WN_DataUpLoad-患者域/WN_DataUpLoad-患者域.json)、[导出转换约定](../../../00-docs/discussions/12-2026-12-01-df-jobs-and-schedules.md)。
+依据：[WINEX 样例](../../05-etl/hdw/winex/WiNEX-患者信息/WiNEX-患者信息.json)、[upload 样例](../../05-etl/hdw/upload/WN_DataUpLoad-患者域/WN_DataUpLoad-患者域.json)、[导出转换约定](../../00-docs/discussions/12-2026-12-01-df-jobs-and-schedules.md)。
 
 ## 研发使用边界
 

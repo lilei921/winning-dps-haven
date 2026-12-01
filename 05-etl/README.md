@@ -15,8 +15,8 @@
 
 | 需要了解 | 唯一知识入口 |
 | --- | --- |
-| DF 对象、产品元数据及配置结构 | [DF 产品知识](../08-knowledge/technical/df/README.md)、[models](../08-knowledge/technical/df/models/)、[导出结构](../08-knowledge/technical/df/configuration-schema.md) |
-| DF API 与 MCP | [API 知识](../08-knowledge/technical/df/api/)、[MCP 知识](../08-knowledge/technical/df/mcp/)、[DF 现有资料与方法](../08-knowledge/technical/df/README.md#当前入口) |
+| DF 对象、产品元数据及配置结构 | [DF 产品知识](../08-knowledge/df/README.md)、[models](../08-knowledge/df/models/)、[导出结构](../08-knowledge/df/configuration-schema.md) |
+| DF API 与 MCP | [API 知识](../08-knowledge/df/api/)、[MCP 知识](../08-knowledge/df/mcp/)、[DF 现有资料与方法](../08-knowledge/df/README.md#当前入口) |
 | ETL 场景研发与验证 | [ETL 知识](../08-knowledge/technical/etl/README.md) |
 | 业务定义、源系统与目标模型 | [指标](../02-indicators/)、[源系统](../03-sources/)、[数据仓库模型](../04-models/) |
 | 研发方法与工具 | [Agent Skills](../09-agent-assets/skills/)、[MCP 接入资产](../09-agent-assets/mcp/) |
