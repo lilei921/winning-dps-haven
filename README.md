@@ -45,6 +45,8 @@ AI-Native Data Engineering Workspace
 
 - [13 · 2026-12-01 首个质量指标案例需要哪些材料](00-docs/discussions/13-2026-12-01-first-indicator-case.md)
 
+- [14 · 2026-12-01 DF 原生开发、调试与配置回流](00-docs/discussions/14-2026-12-01-df-native-development-and-versioning.md)
+
 ## 目录导航
 
 初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。当前已初始化基础目录，以 `.gitkeep` 保留尚无资产的目录；新增专题、现场及其他细分目录按实际需求创建。目录初始化不代表整体设计定稿或已有真实业务资产。

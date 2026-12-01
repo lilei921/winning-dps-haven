@@ -230,6 +230,12 @@ DIM 为维度表类别，不定义为独立加工层。目录体现模型归属�
 
 下游的 ODR DWS 和 ADS 均可使用 HDW 数据进行加工。HDW 同时为 BI 应用供数，并通过开放数据服务为患者 360 提供查询数据。
 
+## ETL 作业资产
+
+`05-etl/` 按数据路径、HDW 类别或实际业务专题分类，以 DF 实际 Job 为归档单元；Task、Node 和 Target Table 是作业内的执行、配置和检索对象，不以目标表拆分多表作业。原始导出文件保留时间戳；结构化配置 JSON 使用稳定名称。SQL 型任务可按需独立保存 SQL，同一执行逻辑只有一个日常维护入口。
+
+Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP；验证通过后导出、比较、Review 并回流 Reef。JSON 用于结构化阅读、比较和版本管理，不要求每次修改先编辑 JSON，也不假定 DF 支持 JSON 导入。具体组织方式见[DF 作业与调度](../discussions/12-2026-12-01-df-jobs-and-schedules.md)，平台能力见 [04](04-platform-capabilities.md)。
+
 ## 政策文档
 
 - `01-policies/originals/`：保留授权范围内的原始 PDF、Word、Excel 等文件，作为原文存底与核实依据，不在原件中写入解读。

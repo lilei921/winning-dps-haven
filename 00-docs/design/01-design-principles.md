@@ -17,7 +17,7 @@ Reef 是 AI-Native Data Engineering Workspace，而非新的 BI、ETL、任务�
 - One Rule One Owner：每项事实和规则有唯一权威维护位置，下游引用而不重复定义。
 - Traceability：业务指标可追溯至政策依据、源系统及适用版本、标准模型和技术实现。
 - Tool-Agnostic：不限定 Claude Code、Codex、Multica 或其他 Agent 工具；统一交付物而非工作方式。Agent 按任务读取上下文，不全量加载。
-- Programmable Platform / Native First：DF、BI 通过原生 API、MCP 等提供确定性能力，优先复用已有实现；Skill 沉淀专业方法。
+- Programmable Platform / Native First：Human 优先使用 DF、BI 原生 GUI，Agent 优先通过原生 API / MCP 查询、修改、调试和验证；Skill 沉淀专业方法。Reef 管理共享工程资产和版本基线，经过验证的实现回流 Reef，不重复建设产品已有开发、调试或运行能力。
 - KISS / YAGNI：只建设实际需要的能力。不预建 Reef CLI、Server、Portal、Registry、知识图谱或复杂编排系统。
 
 ## 安全与边界
