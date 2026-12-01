@@ -5,7 +5,7 @@
       "url": "http://172.17.1.96:8888/dataintegration/mcp",
       "headers": {
         "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2MDk1MTc4MzU0LCJleHAiOjE3OTYxODE1Nzh9.J7GlXyfU-mIygfv6TFj8Bf0_UBN4eB4ciPlgWNdsEkW1Soln64KpmbTMy0RuKTW7A0TXVbjH98nKKbHJrEhdyg",
-        "Accept-system-org": "490029692674048"
+        "Accept-system-org": "1"
       }
     },
     "hdw-163": {
