@@ -41,6 +41,8 @@ AI-Native Data Engineering Workspace
 
 - [11 · 2026-12-01 HDW 数据集成、标签前置与患者 360 供数](00-docs/discussions/11-2026-12-01-hdw-data-paths.md)
 
+- [12 · 2026-12-01 DF 作业、来源适配与调度目录](00-docs/discussions/12-2026-12-01-df-jobs-and-schedules.md)
+
 ## 目录导航
 
 初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。当前已初始化基础目录，以 `.gitkeep` 保留尚无资产的目录；新增专题、现场及其他细分目录按实际需求创建。目录初始化不代表整体设计定稿或已有真实业务资产。
