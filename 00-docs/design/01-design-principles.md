@@ -16,6 +16,7 @@ Reef 是 AI-Native Data Engineering Workspace，而非新的 BI、ETL、任务�
 - Knowledge as Code：政策解读、指标定义、模型、映射、SQL 和可版本化配置本身就是知识；不额外强制撰写总结。
 - Knowledge-Driven Engineering：Agent 基于已核实的业务知识、产品结构、研发规范及实际配置开展研发。知识有唯一维护位置，Skill 按任务渐进加载必要上下文；不凭 LLM 记忆推断产品行为，验证后的经验按需回流。
 - One Rule One Owner：每项事实和规则有唯一权威维护位置，下游引用而不重复定义。
+- Domain Ownership / Context Locality：知识按所属专业领域确定唯一维护位置，工程资产入口提供就近的知识引用；Agent 从当前任务按需加载，不为方便读取而复制知识或混淆职责。
 - Traceability：业务指标可追溯至政策依据、源系统及适用版本、标准模型和技术实现。
 - Tool-Agnostic：不限定 Claude Code、Codex、Multica 或其他 Agent 工具；统一交付物而非工作方式。Agent 按任务读取上下文，不全量加载。
 - Programmable Platform / Native First：Human 优先使用 DF、BI 原生 GUI，Agent 优先通过原生 API / MCP 查询、修改、调试和验证；Skill 沉淀专业方法。Reef 管理共享工程资产和版本基线，经过验证的实现回流 Reef，不重复建设产品已有开发、调试或运行能力。

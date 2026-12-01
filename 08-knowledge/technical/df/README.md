@@ -1,5 +1,14 @@
 # DF 产品知识
 
+## 资料归属
+
+- [references/](references/)：获准保存的 DF 原始设计、数据库及 MCP 文档。
+- [models/](models/)：DF 产品内部表结构、对象关系、字段语义等元数据知识，不是 HDW/ODR 模型。
+- [api/](api/)：DF API 契约及必要使用边界。
+- [mcp/](mcp/)：DF MCP Tool 能力、参数/返回语义及必要示例；原生 Tool Schema 可直接获取时只补充必要知识，不重复维护。
+
+上述目录按资料到位逐步填充，知识注明依据及适用产品版本。MCP 接入模板归入 [09-agent-assets/mcp](../../../09-agent-assets/mcp/)，场景操作方法归入对应 Skill，产品源码由 DF 研发仓库维护。实际作业见 [ETL 研发入口](../../../05-etl/README.md)。
+
 ## 当前入口
 
 - [DF 作业配置的导出结构](configuration-schema.md)：已观察的 Excel 转 JSON 结构；不是 DF API Schema。
