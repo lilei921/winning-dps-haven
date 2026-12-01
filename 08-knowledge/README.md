@@ -6,6 +6,7 @@
 | --- | --- |
 | DF 核心支撑平台 | [df/](df/README.md)：产品功能、内部模型、API、MCP、配置、操作、版本差异及部署机制 |
 | BI 核心支撑平台 | [bi/](bi/README.md)：产品功能、内部模型、API、MCP、配置、操作、版本差异及部署机制 |
+| WxP 元数据平台 | [wxp-mcp/](wxp-mcp/README.md)：wxp-mcp 菜单/画布/实体/血缘查询逻辑、工具速查与模型目录设计 |
 | 通用技术 | [technical/](technical/README.md)：跨产品数据工程方法及规范；[ETL 场景知识](technical/etl/README.md) |
 | 通用业务 | [business/](business/)：跨业务领域的通用业务知识 |
 | 参考资料 | [references/](references/)：跨领域原始参考资料 |
