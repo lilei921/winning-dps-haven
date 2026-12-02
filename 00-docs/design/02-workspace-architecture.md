@@ -165,6 +165,8 @@ winning-dps-reef/
 │   ├── quality-indicators/
 │   └── operations/
 ├── 03-sources/
+│   ├── README.md
+│   └── <system>/<vendor-product-family>/
 ├── 04-models/
 │   ├── ods_win60/
 │   ├── hdw/
@@ -173,6 +175,12 @@ winning-dps-reef/
 │       ├── ads/
 │       └── dim/
 ├── 05-etl/
+│   ├── hdw/
+│   ├── label-prep/
+│   │   ├── ods/
+│   │   └── specialty-qc/
+│   ├── odr/
+│   └── schedules/
 ├── 06-bi/
 │   ├── operations/
 │   │   ├── metrics/
@@ -208,9 +216,9 @@ winning-dps-reef/
 | --- | --- | --- |
 | 01-policies/ | 按政策自身业务属性组织的原件、忠实 Markdown、结构化政策提取及独立解读 | 产品 |
 | 02-indicators/ | 指标建设规范、共享语义、按业务对象归集的指标定义、标签与其他需求、调研和校验 | 产品 |
-| 03-sources/ | 业务源系统身份、版本、源模型、字段语义、已知差异 | 数据开发主维护，模型及产品协作核实 |
+| 03-sources/ | 按业务系统与厂商-产品兼容族组织的业务对象、源模型、取数、版本差异知识 | 数据开发主维护，模型及产品协作核实 |
 | 04-models/ | 独立 ODS（如 ods_win60）、HDW（医院数据中心）、ODR（临床数据仓库，含 DWS、ADS 层及 DIM 表）的模型、粒度、表字段与关联 | 模型设计 |
-| 05-etl/ | 源目标映射、SQL、可版本化作业及调度配置 | 数据开发 |
+| 05-etl/ | 源目标映射、完整 Job 配置、同一 Task 的并行 SQL 实现及调度配置 | 数据开发 |
 | 06-bi/ | 运营决策、质量指标、公立医院绩效考核三个业务板块的指标技术口径、画布及页面配置 | 数据开发 |
 | 07-use-cases/ | 可跨医院复用的数据应用场景、适用条件及价值证据 | 各相关角色 |
 | 08-knowledge/ | DF、BI 核心支撑平台知识、通用业务与技术知识、参考资料、实施案例与诊断经验 | 各角色 |
@@ -247,17 +255,21 @@ DIM 为维度表类别，不定义为独立加工层。目录体现模型归属�
 
 下游的 ODR DWS 和 ADS 均可使用 HDW 数据进行加工。HDW 同时为 BI 应用供数，并通过开放数据服务为患者 360 提供查询数据。
 
+## 业务源系统知识
+
+03-sources 按业务系统 / 厂商-产品兼容族两级核心路径组织，例如 emr/winning-5x、emr/winning-60。系统级通用业务对象与产品级模型、取数和兼容性知识分别维护；小版本差异就近记录，实质不兼容才分族。政策声明来源、指标实际数据需求及现场真实系统分别记录；实际源模型与仓库 ODS/HDW/ODR 模型独立维护。详见 [05 业务源系统知识库](05-source-system-knowledge.md)。
+
 ## ETL 作业资产
 
-`05-etl/` 按数据路径、HDW 类别或实际业务专题分类，以 DF 实际 Job 为归档单元；Task、Node 和 Target Table 是作业内的执行、配置和检索对象，不以目标表拆分多表作业。原始导出文件保留时间戳；结构化配置 JSON 使用稳定名称。SQL 型任务可按需独立保存 SQL，同一执行逻辑只有一个日常维护入口。
+`05-etl/` 按数据路径、HDW 类别或实际业务专题分类；DF 实际 Job 是原生配置归档与交付单元，Task 是 SQL 研发及复用单元。不以目标表拆分多表 DF 作业；同一 Task 的并行 SQL 可集中维护。原始导出文件保留时间戳；结构化配置 JSON 使用稳定名称。SQL 型任务可按需独立保存 SQL，同一执行逻辑只有一个日常维护入口。
 
-Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP；验证通过后导出、比较、Review 并回流 Reef。JSON 用于结构化阅读、比较和版本管理，不要求每次修改先编辑 JSON，也不假定 DF 支持 JSON 导入。具体组织方式见[DF 作业与调度](../discussions/12-2026-12-01-df-jobs-and-schedules.md)，平台能力见 [04](04-platform-capabilities.md)。
+Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP；验证通过后导出、比较、Review 并回流 Reef。JSON 用于结构化阅读、比较和版本管理，不要求每次修改先编辑 JSON，也不假定 DF 支持 JSON 导入。具体目录、配置与 SQL 一致性、适用条件、迁移及回流设计见 [09 ETL 工程资产与目录设计](09-etl-assets-and-directory-design.md)，平台能力见 [04](04-platform-capabilities.md)。
 
 ### 专科质控多源系统适配
 
 专科质控标签前置作业可能同时读取病案、EMR、HIS、康复、随访等多个系统。Winning 5X、60 表示公司级系统组合基线，不代表单一系统版本；第三方混合组合与公版属于同类实现。
 
-候选目标结构（适用于具有多个并行实现的专题，不改变 DF Job 执行边界）：
+目标结构（适用于具有多个并行实现的专题，不改变 DF Job 执行边界）：
 
 ```text
 05-etl/label-prep/specialty-qc/
@@ -272,7 +284,7 @@ Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP�
         └── winning-60__emr-a-3x.sql
 ```
 
-第三方组合为命名示例，不代表真实存在的实现。Job 配置、原始 Excel 和 JSON 仍完整保存；同一稳定 Task / 目标加工逻辑的并行 SQL 集中维护，现有作业内 SQL 为配置快照，日常编辑的独立 SQL 与实际执行配置须验证一致。目标表名只有能唯一标识 Task 逻辑时才用作目录名；多任务同表或多目标任务用真实稳定 Task 标识。简单专题不强制预建 jobs/ 或 Task 子目录。现阶段保留完整 SQL，在 SQL 内划分业务逻辑块；出现实际重复才提取公共加工或复用已有 HDW/ODS，不建设模板引擎。文件名仅用于快速检索，完整依赖、源系统组合、兼容版本、关联、增量、目标契约和验证范围就近记录。参见 [21](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md)、[22](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md) 及 [06](06-release-and-implementation-reuse.md)。
+第三方组合为命名示例，不代表真实存在的实现。Job 配置、原始 Excel 和 JSON 仍完整保存；同一稳定 Task / 目标加工逻辑的并行 SQL 集中维护，原生 Excel/JSON 内嵌 SQL 为配置快照，独立 SQL 是日常文本研发入口；应用到 DF 验证后重新导出并核对脚本及配置一致性。目标表名只有能唯一标识 Task 逻辑时才用作目录名；多任务同表或多目标任务用真实稳定 Task 标识。简单专题不强制预建 jobs/ 或 Task 子目录。现阶段保留完整 SQL，在 SQL 内划分业务逻辑块；出现实际重复才提取公共加工或复用已有 HDW/ODS，不建设模板引擎。文件名仅用于快速检索，完整依赖、源系统组合、兼容版本、关联、增量、目标契约和验证范围就近记录。详细规则见 [09](09-etl-assets-and-directory-design.md#3-专科质控业务优先task-集中)，现场选型及回流见 [06](06-release-and-implementation-reuse.md)。目标结构尚未迁移。
 
 ## 工程知识与 Agent 研发上下文
 

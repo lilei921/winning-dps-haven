@@ -1,0 +1,200 @@
+# 09 ETL 工程资产与目录设计
+
+## 1. 定位及设计边界
+
+05-etl 管理真实数据加工实现：DF Job、Task、Node、映射、SQL、原生配置快照与调度。业务定义归 02-indicators；源系统身份、兼容族、模型及取数知识归 03-sources；独立 ODS、HDW、ODR 的模型契约归 04-models；DF 产品元数据、API、MCP 归 08-knowledge/df。ETL 目录不重复维护这些知识，以引用连接。
+
+设计目标是让 Human 和 Agent 按业务目标找到现有实现、比较差异、选择最小改动基线，并将现场成果回流可复用知识。遵循 [01 设计原则](01-design-principles.md) 的 Semantic Path、Business First、Context Locality、Compatibility First / Equal Implementation、Flat First、KISS/YAGNI。路径包含语义，不承担全部适用条件。Job 是原生配置与交付边界，Task 是差异研发和实现复用边界，二者不能混同。现阶段不增加 SQL 生成框架、继承引擎、Registry、CLI 或强制元数据 Schema。
+
+## 2. 整体目录
+
+```text
+05-etl/
+├── README.md
+├── hdw/
+│   ├── 5x/
+│   ├── 5x-winex/
+│   ├── winex/
+│   ├── upload/
+│   └── non-standard/
+├── label-prep/
+│   ├── ods/
+│   └── specialty-qc/
+├── odr/
+│   ├── dws/
+│   └── ads/
+└── schedules/
+```
+
+| 路径 | 数据路径与资产 |
+| --- | --- |
+| hdw/ | 业务系统 → HDW，或湖 → HDW；四种既有公版集成类别与非公版；按实际 Job 归档 |
+| label-prep/ods/ | 业务系统 → 独立标签前置 ODS；保留原生同步 Job 或实际导出批次 |
+| label-prep/specialty-qc/ | ODS 或 HDW → HDW 标签前置表；按业务专题组织，集中并行 Task 实现 |
+| odr/dws/、odr/ads/ | HDW 及真实依赖 → ODR；按实际加工 Job 归档 |
+| schedules/ | 独立或跨 Job 的 DF 调度定义，引用实际 Job |
+
+DIM 是模型类别，不自动建立 ETL 层；实际维表加工归真实 Job 所属场景。业务系统到湖的独立作业有实际资产且需要独立管理时再建立 lake/。不为了目录对称性创建空目录。HDW 的 5x、5x-winex、winex、upload、non-standard 是现有集成类别，不是专科质控系统兼容族，也不等同 03-sources 的单系统产品版本。当前 hdw/V6.0.2612/ 下还有真实的版本批次目录（公版、入湖、MSSQL），暂保留原件及原组织，先核实是否为发布快照、不同执行方言或可复用独立作业，再逐步归集；不按名称直接覆盖既有四类样例。
+
+普通 Job 继续使用平级文件及按需子目录：
+
+```text
+hdw/winex/WiNEX-患者信息/
+├── README.md
+├── WiNEX-患者信息_20261201094934.xlsx
+└── WiNEX-患者信息.json
+```
+
+原文件名、真实 Job 名称和 ID 保留，不以目录名修改 DF 配置。已有 SQL、映射及依赖说明按需就近保存。独立调度引用实际执行的 Job，按输入就绪和真实前驱组织，不预设所有任务必须经过 ODS 或 HDW。
+
+## 3. 专科质控：业务优先、Task 集中
+
+### 3.1 多源系统组合
+
+Winning 5X、60 在专科质控中是公司级系统组合基线，涵盖多个业务系统；不是单个产品的版本号。一个 SQL 可以同时依赖病案、HIS、EMR、护理、康复、LIS、RIS、随访等多个系统及 ODS/HDW 表。不同厂商、产品版本、部署差异、关联和增量方式均可能导致实现不兼容。现场系统组合是实现的适用条件，而非知识库全局分类维度。
+
+公版与第三方适配采用相同组织方式。禁止无语义的 variants/v001、v002 等独立变体分类。一个 Task 只在其实际依赖和目标契约不兼容且需要并行维护时新增实现；不为医院全部系统组合预建目录或复制 SQL。
+
+### 3.2 专题内部组织
+
+简单专题仍可按单 Job 直接保存完整配置与 SQL；存在多个兼容实现且需要横向 Review 时，采用 **业务专题 → Task / 目标加工逻辑 → 系统组合 SQL**，同时保留原生 Job 配置的归档边界。
+
+以仓库已有神经系统专业 5X、60 两份 Job、五个同名 SQL 为例，目标结构：
+
+```text
+05-etl/label-prep/specialty-qc/
+├── README.md
+└── 神经系统专业/
+    ├── README.md
+    ├── jobs/
+    │   ├── winning-5x/
+    │   │   ├── 神经系统专业_5X_20261202091826.xlsx
+    │   │   ├── 神经系统专业_5X.json
+    │   │   └── table-dependencies.md
+    │   └── winning-60/
+    │       ├── 神经系统专业_60_20261201112357.xlsx
+    │       ├── 神经系统专业_60.json
+    │       └── table-dependencies.md
+    ├── neu_qctag_inp_cag/
+    │   ├── winning-5x.sql
+    │   └── winning-60.sql
+    ├── neu_qctag_inp_cas/
+    │   ├── winning-5x.sql
+    │   └── winning-60.sql
+    ├── neu_qctag_inp_ci/
+    │   ├── winning-5x.sql
+    │   └── winning-60.sql
+    ├── neu_qctag_inp_ep_cse/
+    │   ├── winning-5x.sql
+    │   └── winning-60.sql
+    └── neu_qctag_inp_pd/
+        ├── winning-5x.sql
+        └── winning-60.sql
+```
+
+专题 README 是导航：引用政策、已审批指标与目标模型，说明真实 Job、Task、并行实现和必要限制。jobs/ 按实际配置归档，保留原始 Excel（含时间戳）、模型化 JSON、Job 级依赖与 Task/Node 对应关系；同一组合有多个实际 Job 时按真实 Job 名增加必要层级，不合并配置。Task 目录只维护实际完整 SQL 及需要的适用说明。目标表能唯一标识加工逻辑时用表名；同表多 Task 或一个 Task 多目标时按真实稳定 Task 标识，保留执行顺序和节点对应关系，不为了一个表拆开原生 Job。
+
+不强制所有专题立即采用 jobs/ 和 Task 子目录。门诊管理专业_5X 与 门诊管理_60 名称相近，须核实业务目标、目标模型、Task、依赖后才能认定同一专题；门诊专项、住院专项同理，不凭名称合并。
+
+### 3.3 系统组合命名
+
+在同一 Task 目录中集中全部实际需要的兼容实现：
+
+```text
+neu_qctag_inp_ep_cse/
+├── README.md
+├── winning-5x.sql
+├── winning-60.sql
+├── winning-60__emr-a-3x.sql
+├── emr-a-3x__medical-records-b-4x__rehab-c-2x.sql
+└── emr-a-5x__medical-records-b-4x__rehab-c-2x.sql
+```
+
+后三份仅为第三方组合命名示例，不代表已存在、已实现或已验证。规则：
+
+| 类型 | 语义 |
+| --- | --- |
+| winning-5x / winning-60 | 公司级标准组合 |
+| winning-60__emr-a-3x | 在 60 组合基础上替换 EMR 适配条件 |
+| emr-a-3x__medical-records-b-4x__rehab-c-2x | 多厂商组合的显著依赖差异 |
+
+`__` 分隔业务系统条件；`-` 连接系统、厂商/产品兼容族，产品有歧义时补充名称。多条件使用稳定系统标识顺序（例如按系统标识排序），使用 03-sources 受控分类及其短名对应关系。上例 rehab 是 rehabilitation 的示意短名。不得以简写制造歧义；完整依赖的权威说明就近放 SQL 头部或 Task README，不强制把所有系统和小版本编码进文件名。路径应可在 Windows 下正常使用；过长时用有业务语义且唯一的短名并记录完整适用条件，不退化为无语义编号。
+
+若两份 SQL 使用相同厂商但不同小版本，先比较实际表、字段、编码、有效记录、关联、增量及模型契约。兼容时扩展已有实现的验证范围；只有不兼容且需长期并行维护时才另存具有真实差异标识的 SQL。现场未使用的系统变更不构成新实现。不同 SQL 方言、目标模型版本或业务口径确有差异时明确说明，不把业务语义差异伪装为厂商适配。
+
+## 4. 作业、SQL、模型依赖及唯一维护入口
+
+| 资产 | 职责 |
+| --- | --- |
+| 原始 XLSX | DF 导出证据，保留原件、真实 Job/Task/Node 与配置 |
+| 模型化 JSON | 完整结构化配置快照，便于阅读与差异比较；不假定可直接导入 DF |
+| 独立 SQL | SQL 型 Task 日常研发和横向 Review 的唯一文本维护入口；保留完整脚本、变量和执行顺序 |
+| table-dependencies.md | 实际读写表、schema、对应 Task/Node、临时表排除、模型引用、待核实事项 |
+| README.md 或 SQL 文件头 | 实现适用条件、来源与验证依据；引用而非重复维护已有事实 |
+
+初次迁移仅移动原 SQL，保持字节内容；原 Excel 与 JSON 不裁剪。按 Job、Task ID 和实际脚本 Node（如 ExecuteScript）映射独立 SQL；同一 Task 多 Node 时分别维护并保存顺序。已有依赖清单优先就近更新链接，不新增重复的 manifest、mapping.yaml 或 lineage Registry。SQL 依赖清单记载配置观察事实，不等同经数据库核实的模型。物理模型提取、未知字段与冲突处理统一按 [05](05-source-system-knowledge.md#表级模型资产)。
+
+原生 DF GUI/API/MCP 仍是运行和验证入口。SQL 与 JSON 中的脚本字段是不同用途的同一逻辑：独立 SQL 用于研发，Excel/JSON 记录实际导出时点；不得分别手改两个独立权威版本。离线修改 SQL 后，使用 DF 原生方式应用到对应节点并测试，重新导出完整配置，核对脚本一致及必要变量、节点、依赖、调度。DF 现场直接改动时先导出比较并 Review，合入独立 SQL 后同步对应快照。未同步或未验证时明确状态，不宣称已部署或发布；保留历史原始导出。DF 原生导入使用已验证的格式，不臆造 JSON 导入能力。
+
+作业导出、模型化 JSON 格式、Excel 校验沿用 [DF 产品知识](../../08-knowledge/df/README.md)、[df-job-export Skill](../../09-agent-assets/skills/7-df-job-export/SKILL.md) 和实际 DF 能力；本方案不重新定义导出格式、强制配置编辑流程或重复技术规范。
+
+## 5. 实现适用条件与知识复用
+
+每个实际并行实现要能够从本目录定位以下最小事实，内容已在 SQL 头部表达时 README 仅引用：
+
+| 内容 | 说明 |
+| --- | --- |
+| 业务目标 | 专题、Task、目标标签表及对应已审批指标/标签引用 |
+| 来源 | 原始 Job、Task/Node、导出快照、必要的 Git Commit |
+| 实际系统依赖 | System、Vendor、Product、Compatibility Family、具体已知版本和 03-sources 引用；未知标记待核实 |
+| 物理依赖 | 实际 ODS/HDW/其他 schema.table、源表字段与语义、目标模型契约及粒度/主键 |
+| 兼容条件 | 有效状态、编码、跨系统关联及基数、增量/删除处理、数据库方言、变量和必要平台能力 |
+| 证据与限制 | 已观察、已验证、待核实、已知不兼容范围；业务和技术验证依据 |
+
+同一兼容族的产品知识在 03-sources 维护一次，具体 Task 只记录其真正依赖的条件。跨系统且能跨 Job 复用的关联、增量方法放 08-knowledge/technical/etl/；当前 SQL 特有逻辑留在 SQL；现场专有配置不进入共享资产。
+
+四种复用按成本和证据选择，不要求必须有现成完整 SQL：
+
+1. 完整 Job 复用：全部实际依赖、契约、配置兼容。
+2. Task / SQL 复用：保留未受影响的逻辑，仅适配变化部分。
+3. 源系统知识复用：已知表、业务语义、编码、数据获取、跨系统关联及兼容差异。
+4. 业务与模型知识复用：在新组合中基于统一业务定义及目标模型重新实现。
+
+现有 60 的 neu_qctag_inp_ci.sql 约 1,913 行，存在 main 增量、base/diag、order、emr/chart、ct/lab/evt、fu、final 等逻辑块；源系统变化需同时检查 main、关联、增量及受影响下游，不只替换字段。保持完整 ExecuteScript SQL，逻辑模块化即可；出现真实重复开发或一致性问题才提取公共数据能力，优先复用已有 HDW/ODS。不预建抽象层、SQL 拼装器或公共片段库。
+
+## 6. 现场选型、研发、验证及回流
+
+遵循 [06 版本发布、现场回流与实施复用](06-release-and-implementation-reuse.md)。获取现场真实业务范围、各系统及版本、实际源和目标模型、必要平台能力；以专题为入口检索 Job/Task，先核实硬性业务/模型条件，再选择已验证且改动和验证成本最低的候选。允许不同 Task 来自不同基线，最终仍按实际 Job 完整配置执行与验证。不能仅因多个 Task 各自通过就认定整 Job 兼容。无合适 SQL 时复用单系统、跨系统、指标和目标模型知识进行差异研发。
+
+验证至少覆盖实际受影响范围：源字段和业务含义、有效记录、编码、关联键及基数、去重、缺失与异常值、目标粒度/主键、增量及删除重算、DF 配置和调度、目标表及下游指标一致性。对同一目标的不同实现横向 Review，核实它们是否实现同一已审批语义；缺失数据不可静默当作否值或降低业务标准。产品确认业务问题，模型人员确认模型契约，数据开发核实实现和平台执行，记录真实验证结果。
+
+真实案例：Winning 5X 与 60 的 neu_qctag_inp_ep_cse.sql 中，EP_WCA_FLAG、EP_WCA_PREG_FLAG 的年龄锚点、月经史、宣教数据来源存在静态观察差异。政策要求的月经周期正常、年度至少一次咨询、患者或照料者、人数统计仍需结合已审批业务口径和 BI 验证。详见 [08 指标解析](08-indicator-knowledge-and-analysis.md#6-实际案例育龄期女性癫痫患者妊娠宣教执行率)；本设计不修订业务口径、不判定最终指标错误。
+
+| 回流成果 | 位置及处理 |
+| --- | --- |
+| 业务口径修订 | 02-indicators，经产品评审；识别全部受影响实现 |
+| 单系统事实、新产品及版本差异 | 03-sources，对应系统/兼容族 |
+| 标准及 ODS 模型 | 04-models，经模型核实 |
+| 兼容范围扩展 | 更新已有适用条件和验证依据，不复制 SQL |
+| 真实并行实现 | 同一 Task 目录，按有语义的系统组合命名；完整 DF 配置按 Job 归档 |
+| 通用缺陷修复 | Review 所有受影响并行实现，不只修当前现场 |
+| 跨系统方法及实施经验 | 08-knowledge/technical/etl/、implementations/，仅可复用知识 |
+| 现场专有参数、敏感数据 | 现场管理，不进入共享知识库 |
+
+实际回流引用所选基线与交付 Git Commit/Tag、配置和验证证据；Git 记录发布历史，文件名的兼容族不是年度发布版本。TFS 管理实施、验收与回流记录，DF/BI 管理真实部署与运行。不无差别回流现场分支，不建立另一套运行状态库。
+
+## 7. 迁移计划与验收
+
+当前 05-etl/label-prep/specialty-qc/ 已有六个作业目录：神经系统专业_5X、神经系统专业_60、门诊管理专业_5X、门诊管理_60、门诊专项_60、住院专项_60。以神经系统专业作为首个多实现目录迁移案例；其他专题先核实身份与 Task 对应，再应用扁平优先原则。
+
+- 固定迁移基线，清点各 Job 的 Excel/JSON/SQL/依赖清单、实际 ID、目标、已有引用和内容 SHA；核实 Task 是否同一业务加工目标。
+- 迁移两份神经系统配置到 jobs/winning-5x 与 jobs/winning-60，五组独立 SQL 按目标逻辑集中到对应 Task 目录；保留所有原始字节和原始文件名记录，更新旧相对链接与 Job/Task/Node 映射。必要时记录真实导出中 Task 与 SQL 对应关系，不推断未知信息。
+- 迁移前后核对文件数、SHA、SQL 与 JSON 的脚本内容（仅有明确格式规范的换行等差异才允许记录后忽略）、Task/Node 覆盖、变量、依赖说明及引用；对无法核实的差异标记待核实，不修改业务逻辑以求一致。
+- 其他专题及 HDW 历史版本包按真实资产和复用需求逐步整理；不批量重构 SQL，不创造假设三方目录，不自动将不同业务专题合并。
+- 实际 DF 重新部署、数据正确性和小版本兼容性需在授权环境通过 MCP/数据库/DF 验证；目录迁移本身不构成上线或业务审批。
+
+迁移后应能从专题找到完整 Job 配置，从同一 Task 找到各实现，从实现追溯原 Job/Node、源系统知识和目标模型；所有已存原始导出及可复用 SQL 不丢失，无重复日常维护入口，无断链。当前提交只更新设计与导航，不执行文件迁移、SQL 修改或实际 DF 验证。
+
+## 8. 讨论依据
+
+[12 DF 作业、来源适配与调度目录](../discussions/12-2026-12-01-df-jobs-and-schedules.md) · [19 DF 作业模型化 JSON](../discussions/19-2026-12-01-df-model-oriented-json.md) · [20 源系统与数据仓库模型资产](../discussions/20-2026-12-01-source-and-warehouse-model-assets.md) · [21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md)。历史讨论用于追溯，当前规范以正式设计及实际工程知识为准。

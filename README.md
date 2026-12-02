@@ -16,6 +16,7 @@ AI-Native Data Engineering Workspace
 - [06 版本发布、现场回流与实施复用](00-docs/design/06-release-and-implementation-reuse.md)
 - [07 政策知识与解读设计](00-docs/design/07-policy-knowledge-and-extraction.md)
 - [08 指标业务知识与解析设计](00-docs/design/08-indicator-knowledge-and-analysis.md)
+- [09 ETL 工程资产与目录设计](00-docs/design/09-etl-assets-and-directory-design.md)
 
 ## 讨论记录
 
@@ -67,7 +68,7 @@ AI-Native Data Engineering Workspace
 
 研发入口：[ETL](05-etl/README.md)、[BI](06-bi/README.md)、[工程知识](08-knowledge/README.md)。
 
-初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。现有基础目录中仍有 `.gitkeep` 占位；后续按实际资产采用平级文件与目录混合组织，不预建空专题、版本及其他细分目录。01、02 目标结构见 07、08，尚未执行文件迁移。目录初始化不代表整体设计定稿或已有真实业务资产。
+初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。现有基础目录中仍有 `.gitkeep` 占位；后续按实际资产采用平级文件与目录混合组织，不预建空专题、版本及其他细分目录。01、02 目标结构见 07、08；03-sources 详见 [05](00-docs/design/05-source-system-knowledge.md)，05-etl 详见 [09](00-docs/design/09-etl-assets-and-directory-design.md)。上述目标结构尚未执行文件迁移。目录初始化不代表整体设计定稿或已有真实业务资产。
 
 ## 当前阶段
 

@@ -20,6 +20,7 @@ Reef 是 AI-Native Data Engineering Workspace，而非新的 BI、ETL、任务�
 - Semantic Path / Business First：路径优先表达稳定业务对象与真实知识归属；政策的应用场景、评审章节、地方选用关系通过 README 和相对链接表达，不因不同使用场景复制权威知识。
 - Flat First / Progressive Structure：平级文件与目录混合，独立文件直接存放；实际出现成组资产、并行口径或兼容实现时才增加目录层级。不将逻辑分类机械映射为目录，不预建空专题、版本目录。README 承担导航、来源、适用范围和关联关系，知识正文仍归其唯一维护者。
 - Compatibility First / Equal Implementation：按真实模型、语义、取数及执行兼容性决定是否需要并行实现；公版和第三方适配采用一致的资产组织方式，文件名使用有意义的兼容族或系统组合标识，不用无语义序号。不同技术实现不能隐式改变同一业务定义。
+- Knowledge Locality：相同业务目标的并行实现就近维护，单系统事实、跨系统通用方法、具体加工 SQL 各有唯一归属；原生 Job 配置与 Task 研发组织分离但保持可追溯和一致。详见 [05](05-source-system-knowledge.md)、[09](09-etl-assets-and-directory-design.md)。
 - Traceability：业务指标可追溯至政策依据、源系统及适用版本、标准模型和技术实现。
 - Tool-Agnostic：不限定 Claude Code、Codex、Multica 或其他 Agent 工具；统一交付物而非工作方式。Agent 按任务读取上下文，不全量加载。
 - Programmable Platform / Native First：Human 优先使用 DF、BI 原生 GUI，Agent 优先通过原生 API / MCP 查询、修改、调试和验证；Skill 沉淀专业方法。Reef 管理共享工程资产和版本基线，经过验证的实现回流 Reef，不重复建设产品已有开发、调试或运行能力。
