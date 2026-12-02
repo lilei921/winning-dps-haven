@@ -195,7 +195,7 @@ README 记录原政策/指南路径及适用版本、解析标准和字典版本
 
 ## 8. 迁移、版本与回流
 
-当前旧目录包括 2、指标定义、3、指标解析、归档（198 文件）、NCIS（30）、天津（66）、广东（5）、重庆（25）、红房子（48）、运营决策（69）、指标标签解析落地（37）等。归档中包含仍被地方和运营指标复用的国家基线，不能视为废弃。迁移按以下顺序：
+迁移前旧目录包括 2、指标定义、3、指标解析、归档（198 文件）、NCIS（30）、天津（66）、广东（5）、重庆（25）、红房子（48）、运营决策（69）、指标标签解析落地（37）等。归档中包含仍被地方和运营指标复用的国家基线，不能视为废弃。迁移按以下顺序：
 
 1. 清点资产、实际标题、版本、引用和 SHA；保留现有原件及输出。建立旧到新路径对应，先迁移共享 standards 与 semantics，医院系统字典目标归 03-sources。
 2. 按专业、病种、技术、评审和运营主题归集指标、标签、调研、验证；保留所有真实业务差异和历史批次，修正路径引用。无法确定归属的内容暂留原位并登记问题，不任意归类。
@@ -209,4 +209,8 @@ README 记录原政策/指南路径及适用版本、解析标准和字典版本
 
 ## 9. 讨论依据
 
-[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md) · [23 初始目录规划](../discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md) · [24 扁平优先](../discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md) · [25 政策归属](../discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md)。本方案为当前设计基线，不代表全部 CSV、Excel、政策原文已经复核或已迁移。
+[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md) · [23 初始目录规划](../discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md) · [24 扁平优先](../discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md) · [25 政策归属](../discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md)。本方案为当前设计基线，第一轮目录已迁移，不代表全部 CSV、Excel、政策原文已经复核。
+
+## 实施记录
+
+第一轮实际资产迁移见 [迁移记录](../discussions/assets/2026-12-02-policy-indicator-migration/README.md)；保留原资产、历史报告及未决口径，现行规范的路径和稳定交付名称按实际目录调整。未生成政策 Markdown、未实现新 Skill。

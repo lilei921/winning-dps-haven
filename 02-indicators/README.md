@@ -39,4 +39,4 @@
   - [医院管理](quality-indicators/%E5%8C%BB%E9%99%A2%E7%AE%A1%E7%90%86/)
 - [运营决策](operations/README.md)
 
-[设计 08](../00-docs/design/08-indicator-knowledge-and-analysis.md)；[旧路径映射](../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。历史报告、CSV、Excel 中的旧文件名及路径保留；查找实际文件请使用映射。现行规范旧路径和版本引用、缺失脚本、原始政策及审批依据待核实。
+[设计 08](../00-docs/design/08-indicator-knowledge-and-analysis.md)；[旧路径映射](../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。历史报告、CSV、Excel 中的旧文件名及路径保留；查找实际文件请使用映射。现行解析和校验规范的主要路径已调整；历史版本引用、缺失脚本、原始政策及审批依据待核实。

@@ -13,7 +13,7 @@
 | 模型契约、映射及实际 SQL、作业 | 04-models、05-etl |
 | BI 技术口径和呈现 | 06-bi |
 
-政策原文、忠实转换、结构化提取及专业判断分别表达；政策解读不等于指标解析。指标解析在 [08](08-indicator-knowledge-and-analysis.md) 定义。当前方案是已讨论的设计基线，目录迁移及 Skill 实现尚未进行。
+政策原文、忠实转换、结构化提取及专业判断分别表达；政策解读不等于指标解析。指标解析在 [08](08-indicator-knowledge-and-analysis.md) 定义。当前方案是已讨论的设计基线，第一轮目录迁移已实施，Skill 整理和业务复核尚未进行。
 
 ## 2. 目录组织
 
@@ -105,7 +105,7 @@ hospital-assessment/README.md 按评审版本记录：
 
 ## 7. 迁移步骤与验收
 
-当前观察 133 个文件条目（含占位），33 组完全相同的文件包括上述 32 份 PDF 和汇编 PDF；按 SHA 去重后约 100 个条目。计划迁移时先清点路径、SHA、正式标题及版本，建立旧到新路径映射并保留实际来源。只删除可证明重复且已更新引用的副本；不同版本、内容不同、来源不明一律保留。40 份专业提取 CSV 按对应政策归集，第一二章归评审，核心制度归根目录，技术类按实际政策归 medical-technology；未匹配原件标记待补。
+迁移前观察 133 个文件条目（含占位），33 组完全相同的文件包括上述 32 份 PDF 和汇编 PDF；按 SHA 去重后约 100 个条目。计划迁移时先清点路径、SHA、正式标题及版本，建立旧到新路径映射并保留实际来源。只删除可证明重复且已更新引用的副本；不同版本、内容不同、来源不明一律保留。40 份专业提取 CSV 按对应政策归集，第一二章归评审，核心制度归根目录，技术类按实际政策归 medical-technology；未匹配原件标记待补。
 
 专业清单/解析顺序 Excel、MD 是历史工作规划，非政策事实；保留原件，按实际任务或历史讨论归档（迁移时核实后决定，不直接删除）。重点专业+核心制度汇总 CSV、Excel 保留为现有历史批次产物，核对与拆分文件的关系后才决定是否改成按需生成。旧路径、编号、版本、来源及现有引用不能因重命名丢失。
 
@@ -113,4 +113,8 @@ hospital-assessment/README.md 按评审版本记录：
 
 ## 8. 讨论依据
 
-[23 初始目录规划](../discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md) · [24 扁平优先](../discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md) · [25 政策归属与评审章节](../discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md)。本方案整合设计决策，不代表已逐页核查全部 PDF、DOCX 或执行迁移。
+[23 初始目录规划](../discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md) · [24 扁平优先](../discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md) · [25 政策归属与评审章节](../discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md)。本方案整合设计决策，第一轮目录已迁移，不代表已逐页核查全部 PDF、DOCX。
+
+## 实施记录
+
+第一轮实际资产迁移见 [迁移记录](../discussions/assets/2026-12-02-policy-indicator-migration/README.md)；保留原资产、历史报告及未决口径，现行规范的路径和稳定交付名称按实际目录调整。未生成政策 Markdown、未实现新 Skill。
