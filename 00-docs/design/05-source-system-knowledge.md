@@ -24,23 +24,23 @@
 
 ```text
 03-sources/
+├── README.md
+├── 医院系统字典.md
 └── <system>/
-    └── <vendor>/
-        └── <product>/
-            ├── README.md
-            └── <version>/
-                ├── README.md
-                └── models/
-                    └── <table>.md
+    ├── README.md
+    └── <vendor-product-family>/
+        ├── README.md
+        └── models/
+            └── <table>.md
 ```
 
-例如病案系统类型可命名 medical-records。目录为建议结构，不强制每个层级拥有文件；用实际稳定标识建立目录。产品公共知识记录一次，版本专有差异放在对应版本；版本模型可以引用已核实的共用内容，不复制整套模型。版本不明时明确标注 unknown 和待核实事项，不虚构版本或宣称通用兼容。部署专有差异仅在确有必要时补充，避免提交医院可识别信息和敏感细节。
+优先使用系统类型与具有业务意义的厂商、产品兼容族，例如 emr/winning-5x、emr/winning-60。医院系统字典候选归入 03-sources 根目录，由 02-indicators 语义导航引用；产品协作维护受控系统分类。路径不替代完整厂商、产品、版本事实；同一兼容族中的小版本或补丁是否兼容以实际模型、编码及语义验证为准。存在确需并行维护的产品或版本差异再增加目录；版本不明时标明 unknown，不虚构兼容性。旧资产目录按实际使用逐步迁移。
 
-优先使用 Markdown 记录业务语义；已有授权且适合版本管理的 DDL、数据字典等按需保存。未要求统一 YAML Schema 或专用知识库引擎。
+除表结构之外，沉淀业务对象、数据获取方法、有效性规则、跨版本差异及验证依据。初期放在对应 README；多个专题反复使用时再按业务主题拆分 data-access/ 等文件。单系统事实归 03-sources；跨多个系统且可复用的患者身份、就诊、医嘱、报告关联及增量方法归 08-knowledge/technical/etl/（有实际资产时再建立 cross-system/）；当前 SQL 特有 Join 保留在 SQL；现场专有配置由现场管理。优先 Markdown 及现有授权资料，不另建 Registry。讨论见 [21](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md)、[22](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md)。
 
 ## 表级模型资产
 
-采用 One Table, One File：同一模型归属、适用版本及 schema 下，每张物理表（或实际使用的视图）以一个 Markdown 文件维护，文件名保留实际表名及大小写。不同 schema 同名表按需增加 schema 层级，避免冲突。03-sources 按业务系统 / 厂商 / 产品 / 版本组织；04-models 按实际模型归属组织，ODS（如 `ods_win60`）、HDW、ODR 平级；共用数据库或数据源不构成模型从属关系，HDW 初期直接保存表级文件，实际需要时再按正式模型主题分类。不按 Job 或 ETL 来源适配类别重复维护标准模型。
+采用 One Table, One File：同一模型归属、适用版本及 schema 下，每张物理表（或实际使用的视图）以一个 Markdown 文件维护，文件名保留实际表名及大小写。不同 schema 同名表按需增加 schema 层级，避免冲突。03-sources 按业务系统及真实厂商/产品兼容族组织，必要时区分版本；04-models 按实际模型归属组织，ODS（如 `ods_win60`）、HDW、ODR 平级；共用数据库或数据源不构成模型从属关系，HDW 初期直接保存表级文件，实际需要时再按正式模型主题分类。不按 Job 或 ETL 来源适配类别重复维护标准模型。
 
 最小模型内容：所属系统或仓库、适用版本、数据库类型、schema、表名及已有表说明；完整已观察字段清单（字段名、类型、长度、精度、主键标志、非空标志、默认值、字段说明、顺序，以来源实际提供的信息为准）；来源文件或数据库元数据依据、核实状态、已知冲突与待核实事项。业务语义、粒度、关联关系、编码及有效性规则有证据再补充；不得把未知值当成无约束或猜测主外键。不强制 YAML Schema 或统一 DDL。
 

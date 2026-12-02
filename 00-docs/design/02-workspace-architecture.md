@@ -153,9 +153,17 @@ winning-dps-reef/
 │   ├── discussions/
 │   └── releases/
 ├── 01-policies/
-│   ├── originals/
-│   └── markdown/
+│   ├── README.md
+│   ├── 综合政策、核心制度、年度目标等独立文件
+│   ├── hospital-assessment/
+│   ├── specialty-qc/
+│   └── medical-technology/
 ├── 02-indicators/
+│   ├── README.md
+│   ├── standards/
+│   ├── semantics/
+│   ├── quality-indicators/
+│   └── operations/
 ├── 03-sources/
 ├── 04-models/
 │   ├── ods_win60/
@@ -198,8 +206,8 @@ winning-dps-reef/
 
 | 目录 | 内容 | 维护角色 |
 | --- | --- | --- |
-| 01-policies/ | 政策原始文档归档、Markdown 转换、独立解读与依据 | 产品 |
-| 02-indicators/ | 指标业务定义、业务术语与标签需求 | 产品 |
+| 01-policies/ | 按政策自身业务属性组织的原件、忠实 Markdown、结构化政策提取及独立解读 | 产品 |
+| 02-indicators/ | 指标建设规范、共享语义、按业务对象归集的指标定义、标签与其他需求、调研和校验 | 产品 |
 | 03-sources/ | 业务源系统身份、版本、源模型、字段语义、已知差异 | 数据开发主维护，模型及产品协作核实 |
 | 04-models/ | 独立 ODS（如 ods_win60）、HDW（医院数据中心）、ODR（临床数据仓库，含 DWS、ADS 层及 DIM 表）的模型、粒度、表字段与关联 | 模型设计 |
 | 05-etl/ | 源目标映射、SQL、可版本化作业及调度配置 | 数据开发 |
@@ -210,7 +218,7 @@ winning-dps-reef/
 | 10-config/ | 环境标识、逻辑资源关系及非敏感连接引用 | 实施及相关人员，具体维护职责待讨论 |
 | 00-docs/、AGENTS.md | 工程设计、导航及公共协作规范 | 共同维护 |
 
-一级目录统一采用两位数字编号加英文领域名称，编号仅用于导航，不代表强制流程；二级及以下目录不强制编号。按当前讨论基线初始化基础目录，以 `.gitkeep` 跟踪暂未存放资产的叶子目录；后续专题及细分目录按实际资产创建。AGENTS.md 为规划文件，待公共协作规范明确后建立。除政策转换文档等明确约定外，不强制统一文件格式。模型体系见下文；具体表、字段和加工依赖以实际工程为准。DF、BI 产品源代码继续在自身研发仓库维护。
+一级目录统一采用两位数字编号加英文领域名称，编号仅用于导航，不代表强制流程；二级及以下目录不强制编号。目录树为目标组织示意，不等同当前物理目录。已初始化的基础目录暂可保留；新增专题及细分目录仅按实际资产创建，不为逻辑分类或未来需求新增空目录。01、02 采用扁平优先的混合文件与目录组织方式。AGENTS.md 为规划文件，待公共协作规范明确后建立。除政策转换文档等明确约定外，不强制统一文件格式。模型体系见下文；具体表、字段和加工依赖以实际工程为准。DF、BI 产品源代码继续在自身研发仓库维护。
 
 ## BI 业务板块
 
@@ -245,6 +253,27 @@ DIM 为维度表类别，不定义为独立加工层。目录体现模型归属�
 
 Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP；验证通过后导出、比较、Review 并回流 Reef。JSON 用于结构化阅读、比较和版本管理，不要求每次修改先编辑 JSON，也不假定 DF 支持 JSON 导入。具体组织方式见[DF 作业与调度](../discussions/12-2026-12-01-df-jobs-and-schedules.md)，平台能力见 [04](04-platform-capabilities.md)。
 
+### 专科质控多源系统适配
+
+专科质控标签前置作业可能同时读取病案、EMR、HIS、康复、随访等多个系统。Winning 5X、60 表示公司级系统组合基线，不代表单一系统版本；第三方混合组合与公版属于同类实现。
+
+候选目标结构（适用于具有多个并行实现的专题，不改变 DF Job 执行边界）：
+
+```text
+05-etl/label-prep/specialty-qc/
+└── 神经系统专业/
+    ├── README.md
+    ├── jobs/
+    │   ├── winning-5x/
+    │   └── winning-60/
+    └── neu_qctag_inp_ep_cse/
+        ├── winning-5x.sql
+        ├── winning-60.sql
+        └── winning-60__emr-a-3x.sql
+```
+
+第三方组合为命名示例，不代表真实存在的实现。Job 配置、原始 Excel 和 JSON 仍完整保存；同一稳定 Task / 目标加工逻辑的并行 SQL 集中维护，现有作业内 SQL 为配置快照，日常编辑的独立 SQL 与实际执行配置须验证一致。目标表名只有能唯一标识 Task 逻辑时才用作目录名；多任务同表或多目标任务用真实稳定 Task 标识。简单专题不强制预建 jobs/ 或 Task 子目录。现阶段保留完整 SQL，在 SQL 内划分业务逻辑块；出现实际重复才提取公共加工或复用已有 HDW/ODS，不建设模板引擎。文件名仅用于快速检索，完整依赖、源系统组合、兼容版本、关联、增量、目标契约和验证范围就近记录。参见 [21](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md)、[22](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md) 及 [06](06-release-and-implementation-reuse.md)。
+
 ## 工程知识与 Agent 研发上下文
 
 按三层沉淀工程知识：DF、BI 核心支撑平台的专有知识分别放在 `08-knowledge/df/`、`08-knowledge/bi/`，不依赖特定产品的 ETL 各加工场景可复用规范放在 `08-knowledge/technical/etl/`，具体作业独有的适用条件、例外与验证注意事项随 `05-etl/<类别>/<Job>/README.md` 就近维护。模型和源系统事实仍在各自领域目录。已有 SQL、映射、配置和 Skill references 已表达的事实以链接引用，不重复抄写。
@@ -268,12 +297,13 @@ DF、BI 是 Reef 数据工程的核心支撑平台，产品功能、内部元数
 
 知识的物理维护位置不等于读取入口。`05-etl/README.md` 和 `06-bi/README.md` 是领域级研发导航，引用实际资产、相关产品知识、业务定义、模型、Skill 与环境约定，Agent 按当前任务选择必要上下文。具体 Job 或 BI 资产的独有知识仍就近维护；不复制通用产品知识，不建设额外 Registry。产品内部模型不能替代业务数据模型，产品配置定义也不能替代实际部署实例。讨论演进见 [16](../discussions/16-2026-12-01-df-bi-product-knowledge.md)、[17](../discussions/17-2026-12-01-domain-ownership-and-context-locality.md)、[18](../discussions/18-2026-12-01-core-platform-knowledge.md)；当前目录以本设计及 [知识导航](../../08-knowledge/README.md) 为准。
 
-## 政策文档
+## 政策与指标业务知识
 
-- `01-policies/originals/`：保留授权范围内的原始 PDF、Word、Excel 等文件，作为原文存底与核实依据，不在原件中写入解读。
-- `01-policies/markdown/`：面向 Agent 及人员的主要读取入口，保存忠实转换的 Markdown 与独立的政策解读。
+01-policies 保存政策原件、忠实 Markdown、7 列结构化政策提取与独立解读；以业务属性归集，原件与派生文件就近存放，不全局按格式分层。独立政策和综合汇编可直接放根目录；三级医院评审、专科质控、医疗技术分别按真实资产成组。第三章和第五章所涉独立政策按自身业务属性归入专科质控或医疗技术目录，由评审专题 README 记录章节、顺序、适用版本及实际文件链接，不复制原件。正式适用性以政策及配套指南核实为准。详见 [07 政策知识与解读设计](07-policy-knowledge-and-extraction.md)。
 
-两目录尽量采用相同专题路径和文件主名，转换文档明确引用原始文件及适用政策版本。保留条款编号、表格、公式、脚注及影响口径的限定条件；转换不完整或无法确认的内容明确标记，必要时回查原件。原文与转换冲突时以原文为准。政策解读与原文转换独立成文，例如同目录下的 `<政策名称>-解读.md`，不得将分析判断混入原文转换。政策更新时同步维护对应 Markdown，避免不同版本混用。具体转换工具由产品人员自主选择。
+02-indicators 维护 standards（专业方法和约束）、semantics（共享受控业务语义）、quality-indicators（质量指标）、operations（运营决策）等实际业务资产。公立医院绩效考核等有实际资产再建立。按专业、病种、技术等业务对象归集指标、标签需求、字典及修饰词需求、调研和校验。单一基线直接保存文件；地方或版本差异只有达到实际成组维护需要时才建立子目录。政策适用范围与技术实现适用范围分别管理。详见 [08 指标业务知识与解析设计](08-indicator-knowledge-and-analysis.md)。
+
+现阶段政策解读与指标解析分别经 Human 审批；技术数据可获得性不能改变政策语义。政策规定的数据来源、采集路径和佐证要求留在政策知识；指标明确所需业务数据与口径；实际厂商模型和取数方法由 03-sources、04-models、05-etl 维护。
 
 ## 事实边界
 

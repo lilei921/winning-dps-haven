@@ -14,6 +14,8 @@ AI-Native Data Engineering Workspace
 - [04 平台能力](00-docs/design/04-platform-capabilities.md)
 - [05 业务源系统知识库](00-docs/design/05-source-system-knowledge.md)
 - [06 版本发布、现场回流与实施复用](00-docs/design/06-release-and-implementation-reuse.md)
+- [07 政策知识与解读设计](00-docs/design/07-policy-knowledge-and-extraction.md)
+- [08 指标业务知识与解析设计](00-docs/design/08-indicator-knowledge-and-analysis.md)
 
 ## 讨论记录
 
@@ -59,13 +61,13 @@ AI-Native Data Engineering Workspace
 
 - [20 · 2026-12-01 源系统与数据仓库模型资产](00-docs/discussions/20-2026-12-01-source-and-warehouse-model-assets.md)
 
-原始聊天记录（保留讨论原话，界面图示以 Markdown 表达）：[14](00-docs/discussions/transcripts/14-2026-12-01-df-native-development-and-versioning.md)、[15](00-docs/discussions/transcripts/15-2026-12-01-etl-engineering-knowledge.md)、[16](00-docs/discussions/transcripts/16-2026-12-01-df-bi-product-knowledge.md)、[17](00-docs/discussions/transcripts/17-2026-12-01-domain-ownership-and-context-locality.md)、[18](00-docs/discussions/transcripts/18-2026-12-01-core-platform-knowledge.md)、[19](00-docs/discussions/transcripts/19-2026-12-01-df-model-oriented-json.md)、[20](00-docs/discussions/transcripts/20-2026-12-01-source-and-warehouse-model-assets.md)。原始聊天仅供追溯，当前规范以 design/ 和对应工程知识为准。
+原始聊天记录（保留讨论原话，界面图示以 Markdown 表达）：[14](00-docs/discussions/transcripts/14-2026-12-01-df-native-development-and-versioning.md)、[15](00-docs/discussions/transcripts/15-2026-12-01-etl-engineering-knowledge.md)、[16](00-docs/discussions/transcripts/16-2026-12-01-df-bi-product-knowledge.md)、[17](00-docs/discussions/transcripts/17-2026-12-01-domain-ownership-and-context-locality.md)、[18](00-docs/discussions/transcripts/18-2026-12-01-core-platform-knowledge.md)、[19](00-docs/discussions/transcripts/19-2026-12-01-df-model-oriented-json.md)、[20](00-docs/discussions/transcripts/20-2026-12-01-source-and-warehouse-model-assets.md)、[21 多源系统适配](00-docs/discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md)、[22 语义路径与兼容性](00-docs/discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md)、[23 政策与指标目录规划](00-docs/discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md)、[24 扁平优先](00-docs/discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md)、[25 政策归属与评审章节](00-docs/discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md)。原始聊天仅供追溯，当前规范以 design/ 和对应工程知识为准。
 
 ## 目录导航
 
 研发入口：[ETL](05-etl/README.md)、[BI](06-bi/README.md)、[工程知识](08-knowledge/README.md)。
 
-初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。当前已初始化基础目录，以 `.gitkeep` 保留尚无资产的目录；新增专题、现场及其他细分目录按实际需求创建。目录初始化不代表整体设计定稿或已有真实业务资产。
+初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。现有基础目录中仍有 `.gitkeep` 占位；后续按实际资产采用平级文件与目录混合组织，不预建空专题、版本及其他细分目录。01、02 目标结构见 07、08，尚未执行文件迁移。目录初始化不代表整体设计定稿或已有真实业务资产。
 
 ## 当前阶段
 
