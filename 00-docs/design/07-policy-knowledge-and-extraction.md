@@ -17,38 +17,27 @@
 
 ## 2. 目录组织
 
-采用 Semantic Path、Flat First、Context Locality、README as Index。独立文件直接存放；已有成组资产才建目录。不将逻辑分类机械映射为物理目录。
+01-policies 按医疗质量指标、运营决策、公立医院绩效考核三个业务板块建立正式目录，当前即生效，不以是否已经积累政策文件为条件。现有政策资产全部归入 quality-indicators；operations、performance-assessment 目前仅维护入口 README。各板块内部采用 Semantic Path、Flat First、Context Locality、README as Index；独立文件直接存放，已有成组资产才建专题子目录。
 
 ```text
 01-policies/
 ├── README.md
-├── 医疗质量管理与控制指标汇编（8.0）.pdf
-├── 2025年国家医疗质量安全改进目标.pdf
-├── 医疗质量安全核心制度落实情况监测指标（2025年版）.pdf
-├── 医疗质量安全核心制度落实情况监测指标（2025年版）.csv
-├── hospital-assessment/
+├── quality-indicators/
 │   ├── README.md
-│   ├── 三级医院评审标准（2025年版）.pdf
-│   ├── 三级医院评审标准（2025年版）云南省实施细则（试行）.pdf
-│   ├── 三级医院评审标准（2025版）数据指标采集与评价指南.docx
-│   ├── 第一章_资源配置与运行数据指标.csv
-│   └── 第二章_医疗服务能力与医院质量安全指标.csv
-├── specialty-qc/
-│   ├── README.md
-│   ├── 神经系统疾病医疗质量控制指标（2020年版）.pdf
-│   ├── 神经系统疾病医疗质量控制指标（2020年版）.csv
-│   └── ...
-└── medical-technology/
-    ├── README.md
-    ├── 心脏移植技术医疗质量控制指标（2020年版）.pdf
-    ├── 心脏移植技术临床应用质量控制指标（2020年版）.csv
-    ├── 放射性粒子植入治疗技术临床应用质量控制指标（2017年版）.docx
-    └── ...
+│   ├── 综合汇编、核心制度、年度改进目标等独立文件
+│   ├── policy-pdf-parser-最终版.md
+│   ├── hospital-assessment/
+│   ├── specialty-qc/
+│   └── medical-technology/
+├── operations/
+│   └── README.md
+└── performance-assessment/
+    └── README.md
 ```
 
-文件名为目标示例，迁移时根据实际原件正式名称核对，不擅自改变政策标题。PDF/DOCX 与对应 Markdown、CSV 使用相同或可明确关联的主文件名；后续生成转换文件就近存放。若标题存在细微差异，先确认是否确为同一政策版本再建立关系。原件未取得时明确标记，不能将 CSV 当作原文。独立解读按需使用 -解读.md；不强制每个政策建立 README、专业目录或年份目录。新政策版本可先以文件名区分，只有实际维护需要才增加层级。单病种、绩效考核等有真实政策资产时再决定物理目录。
+文件名为目标示例，迁移时根据实际原件正式名称核对，不擅自改变政策标题。PDF/DOCX 与对应 Markdown、CSV 使用相同或可明确关联的主文件名；后续生成转换文件就近存放。若标题存在细微差异，先确认是否确为同一政策版本再建立关系。原件未取得时明确标记，不能将 CSV 当作原文。独立解读按需使用 -解读.md；不强制每个政策建立 README、专业目录或年份目录。新政策版本可先以文件名区分，只有实际维护需要才增加层级。单病种等专题按真实政策资产决定板块内部目录；三个业务板块目录已经建立，不延后。
 
-根 README 作为政策总索引，保留独立政策、专科及专项质控、医疗技术质控的完整文件、版本及提取清单，并链接各专题 README。specialty-qc、medical-technology 的局部 README 提供就近的完整索引；hospital-assessment 的章节应用关系由该专题 README 维护。总索引与局部索引允许为 Human 和 Agent 的不同检索入口重复展示导航信息，更新时保持链接及文件状态说明一致；索引不构成第二套权威政策定义，不复制政策正文或维护任务状态。其他局部 README 按实际导航需求增加。
+根 README 作为三个业务板块的政策导航；quality-indicators/README.md 维护独立政策、专科及专项质控、医疗技术质控的完整文件、版本及提取清单，并链接各专题 README。specialty-qc、medical-technology 的局部 README 提供就近的完整索引；hospital-assessment 的章节应用关系由该专题 README 维护。总索引与局部索引允许为 Human 和 Agent 的不同检索入口重复展示导航信息，更新时保持链接及文件状态说明一致；索引不构成第二套权威政策定义，不复制政策正文或维护任务状态。其他局部 README 按实际导航需求增加。
 
 ## 3. 三级医院评审章节与政策归属
 
@@ -103,7 +92,7 @@ hospital-assessment/README.md 按评审版本记录：
 
 ## 6. Skill 与规范归属
 
-现有 `01-policies/policy-pdf-parser-最终版.md` 同时包含领域规则与执行方法，并引用旧路径。迁移时以该文件实际内容为基础整理候选 `09-agent-assets/skills/policy-pdf-parser/SKILL.md`，将任务入口、处理方法和输出导航与规则区分；规则只维护一处。可以复用通用文件转换能力，不新增重叠解析框架。若需要独立政策提取专业规范，可与政策领域知识就近维护并由 Skill 引用；本阶段不另建多级规范目录，也不修改已有解析规则。未验证的 Skill 不宣称可执行。
+现有 `01-policies/quality-indicators/policy-pdf-parser-最终版.md` 同时包含领域规则与执行方法，并引用旧路径。迁移时以该文件实际内容为基础整理候选 `09-agent-assets/skills/policy-pdf-parser/SKILL.md`，将任务入口、处理方法和输出导航与规则区分；规则只维护一处。可以复用通用文件转换能力，不新增重叠解析框架。若需要独立政策提取专业规范，可与政策领域知识就近维护并由 Skill 引用；本阶段不另建多级规范目录，也不修改已有解析规则。未验证的 Skill 不宣称可执行。
 
 ## 7. 迁移步骤与验收
 
@@ -120,3 +109,7 @@ hospital-assessment/README.md 按评审版本记录：
 ## 实施记录
 
 第一轮实际资产迁移见 [迁移记录](../discussions/assets/2026-12-02-policy-indicator-migration/README.md)；保留原资产、历史报告及未决口径，现行规范的路径和稳定交付名称按实际目录调整。未生成政策 Markdown、未实现新 Skill。
+
+## 业务板块调整
+
+2026-12-02 用户明确 01-policies 必须现在划分 quality-indicators、operations、performance-assessment 三个正式业务目录，而不是未来按资产量再创建。全部既有质量政策原件及派生资产整体迁入 quality-indicators；其他两板块只设置 README，不预建专题。

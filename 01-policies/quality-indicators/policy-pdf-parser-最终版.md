@@ -3,7 +3,7 @@ stage: 政策解读
 output_columns: 7
 output_format: 复合指标 3 行一组（复合行 + 分子行 + 分母行）
 column_names: 标准出处/政策来源, 指标名称, 定义, 计算公式, 说明, 意义, 指标类型
-output_path: 01-policies/对应政策文件旁（批量汇总按需保留）
+output_path: 01-policies/quality-indicators/对应政策文件旁（批量汇总按需保留）
 output_formats: .csv (UTF-8) + .xlsx
 core_constraints:
   - 逐字保留原文

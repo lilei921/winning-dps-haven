@@ -154,10 +154,13 @@ winning-dps-reef/
 │   └── releases/
 ├── 01-policies/
 │   ├── README.md
-│   ├── 综合政策、核心制度、年度目标等独立文件
-│   ├── hospital-assessment/
-│   ├── specialty-qc/
-│   └── medical-technology/
+│   ├── quality-indicators/
+│   │   ├── 综合政策、核心制度、年度目标等独立文件
+│   │   ├── hospital-assessment/
+│   │   ├── specialty-qc/
+│   │   └── medical-technology/
+│   ├── operations/
+│   └── performance-assessment/
 ├── 02-indicators/
 │   ├── README.md
 │   ├── standards/
@@ -311,7 +314,7 @@ DF、BI 是 Reef 数据工程的核心支撑平台，产品功能、内部元数
 
 ## 政策与指标业务知识
 
-01-policies 保存政策原件、忠实 Markdown、7 列结构化政策提取与独立解读；以业务属性归集，原件与派生文件就近存放，不全局按格式分层。独立政策和综合汇编可直接放根目录；三级医院评审、专科质控、医疗技术分别按真实资产成组。第三章和第五章所涉独立政策按自身业务属性归入专科质控或医疗技术目录，由评审专题 README 记录章节、顺序、适用版本及实际文件链接，不复制原件。正式适用性以政策及配套指南核实为准。详见 [07 政策知识与解读设计](07-policy-knowledge-and-extraction.md)。
+01-policies 保存政策原件、忠实 Markdown、7 列结构化政策提取与独立解读；固定按 quality-indicators、operations、performance-assessment 三个业务板块建目录，当前既有政策全部归入质量指标，其余两板块仅 README。板块内以政策业务属性归集，原件与派生文件就近存放，不全局按格式分层。独立政策和综合汇编可直接放板块根目录；三级医院评审、专科质控、医疗技术分别按真实资产成组。第三章和第五章所涉独立政策按自身业务属性归入专科质控或医疗技术目录，由评审专题 README 记录章节、顺序、适用版本及实际文件链接，不复制原件。正式适用性以政策及配套指南核实为准。详见 [07 政策知识与解读设计](07-policy-knowledge-and-extraction.md)。
 
 02-indicators 维护 standards（专业方法和约束）、semantics（共享受控业务语义）、quality-indicators（质量指标）、operations（运营决策）等实际业务资产。公立医院绩效考核等有实际资产再建立。按专业、病种、技术等业务对象归集指标、标签需求、字典及修饰词需求、调研和校验。单一基线直接保存文件；地方或版本差异只有达到实际成组维护需要时才建立子目录。政策适用范围与技术实现适用范围分别管理。详见 [08 指标业务知识与解析设计](08-indicator-knowledge-and-analysis.md)。
 
