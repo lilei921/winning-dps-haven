@@ -1,0 +1,42 @@
+标签需求名,业务定义,默认判定规则
+单发肿瘤直径≤5cm标志,"单发肿瘤，直径不超过5cm",tumor_count = 1 AND max_tumor_diameter <= 5
+多发肿瘤数目≤3个且最大直径≤3cm标志,"多发肿瘤，肿瘤数目不超过3个，最大直径不超过3cm",tumor_count > 1 AND tumor_count <= 3 AND max_tumor_diameter <= 3
+冷缺血时间≤6h标志,冷缺血时间不超过6小时,cold_ischemia_hours <= 6
+6h<冷缺血时间≤12h标志,冷缺血时间在6-12小时,cold_ischemia_hours > 6 AND cold_ischemia_hours <= 12
+冷缺血时间>12h标志,冷缺血时间12小时以上,cold_ischemia_hours > 12
+无肝期≤60min标志,无肝期时间不超过60分钟,anhepatic_phase_minutes <= 60
+60min<无肝期≤120min标志,无肝期在60-120分钟,anhepatic_phase_minutes > 60 AND anhepatic_phase_minutes <= 120
+无肝期>120min标志,无肝期120分钟以上,anhepatic_phase_minutes > 120
+手术时间≤6h标志,手术时间不超过6小时,operation_hours <= 6
+6h<手术时间≤10h标志,手术时间在6-10小时,operation_hours > 6 AND operation_hours <= 10
+手术时间>10h标志,手术时间10小时以上,operation_hours > 10
+成人患者标志,年龄≥18岁,patient_age >= 18
+术中出血量≥2000ml标志,术中出血量在2000ml及以上,intraop_blood_loss_ml >= 2000
+术后EAD标志,术后发生早期肝功能不全,post_ead_flag = 'Y'
+术后非计划二次手术标志,同一次住院期间因各种原因进行的计划外再次手术,unplanned_reoperation_flag = 'Y'
+术后1周内血管并发症标志,术后1周内发生血管并发症,"DATEDIFF(day, surgery_end_time, complication_date) <= 7 AND vascular_complication_flag = 'Y'"
+术后1月内血管并发症标志,术后1月内发生血管并发症,"DATEDIFF(month, surgery_end_time, complication_date) <= 1 AND vascular_complication_flag = 'Y'"
+术后3月内血管并发症标志,术后3月内发生血管并发症,"DATEDIFF(month, surgery_end_time, complication_date) <= 3 AND vascular_complication_flag = 'Y'"
+术后1周内排斥反应标志,术后1周内发生超急性/急性排斥反应,"DATEDIFF(day, surgery_end_time, rejection_date) <= 7 AND rejection_flag = 'Y'"
+术后1月内排斥反应标志,术后1月内发生超急性/急性排斥反应,"DATEDIFF(month, surgery_end_time, rejection_date) <= 1 AND rejection_flag = 'Y'"
+术后6月内排斥反应标志,术后6月内发生超急性/急性排斥反应,"DATEDIFF(month, surgery_end_time, rejection_date) <= 6 AND rejection_flag = 'Y'"
+术后1年内排斥反应标志,术后1年内发生超急性/急性排斥反应,"DATEDIFF(year, surgery_end_time, rejection_date) <= 1 AND rejection_flag = 'Y'"
+术后1月内胆道并发症标志,术后1月内发生胆道并发症,"DATEDIFF(month, surgery_end_time, complication_date) <= 1 AND biliary_complication_flag = 'Y'"
+术后6月内胆道并发症标志,术后6月内发生胆道并发症,"DATEDIFF(month, surgery_end_time, complication_date) <= 6 AND biliary_complication_flag = 'Y'"
+术后1年内胆道并发症标志,术后1年内发生胆道并发症,"DATEDIFF(year, surgery_end_time, complication_date) <= 1 AND biliary_complication_flag = 'Y'"
+术后1周内耐药菌感染标志,术后1周内发生多重耐药菌感染,"DATEDIFF(day, surgery_end_time, infection_date) <= 7 AND mdr_infection_flag = 'Y'"
+术后1月内耐药菌感染标志,术后1月内发生多重耐药菌感染,"DATEDIFF(month, surgery_end_time, infection_date) <= 1 AND mdr_infection_flag = 'Y'"
+术后6月内耐药菌感染标志,术后6月内发生多重耐药菌感染,"DATEDIFF(month, surgery_end_time, infection_date) <= 6 AND mdr_infection_flag = 'Y'"
+术后1年内耐药菌感染标志,术后1年内发生多重耐药菌感染,"DATEDIFF(year, surgery_end_time, infection_date) <= 1 AND mdr_infection_flag = 'Y'"
+术后30天内全因死亡标志,术后30天内全因死亡,"DATEDIFF(day, surgery_end_time, death_date) <= 30"
+术后满1年随访期标志,术后已满1年，进入1年随访评估窗口,"DATEDIFF(year, surgery_end_time, period_end_date) >= 1"
+术后满3年随访期标志,术后已满3年，进入3年随访评估窗口,"DATEDIFF(year, surgery_end_time, period_end_date) >= 3"
+术后满5年随访期标志,术后已满5年，进入5年随访评估窗口,"DATEDIFF(year, surgery_end_time, period_end_date) >= 5"
+术后1年存活标志,术后1年随访确认存活,survival_1y_flag = 'Y'
+术后3年存活标志,术后3年随访确认存活,survival_3y_flag = 'Y'
+术后5年存活标志,术后5年随访确认存活,survival_5y_flag = 'Y'
+术后1年无瘤存活标志,术后1年随访确认无瘤存活,disease_free_survival_1y_flag = 'Y'
+术后3年无瘤存活标志,术后3年随访确认无瘤存活,disease_free_survival_3y_flag = 'Y'
+术后5年无瘤存活标志,术后5年随访确认无瘤存活,disease_free_survival_5y_flag = 'Y'
+72小时内及时报送标志,术后72小时内完成数据填报,report_submit_time - surgery_end_time <= 72h
+受者失访标志,在CLTR系统中标记为失访或超过1年未更新随访状态,lost_to_followup_flag = 'Y'

@@ -1,0 +1,3 @@
+编码,中文名,业务域,度量对象,度量方式,业务逻辑,Gap标志
+LAB_SPT_TAT_SPEC_DUR_PRE,检验前周转时长,LAB,SPEC,DUR,统计每个标本从采集到实验室接收的时长。,G2-原子
+LAB_SPT_TAT_SPEC_DUR_INLAB,实验室内周转时长,LAB,SPEC,DUR,统计每个标本从实验室接收到报告发布的时长。,G2-原子

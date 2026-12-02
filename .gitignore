@@ -3,3 +3,6 @@
 **/mcp-config.template.json
 **/df_login_config.json
 **/df_batch_transform.json
+
+# 超大扫描版参考 PDF（341MB），本地保留不上传
+01-policies/originals/参考-解读/*-扫描版(OCR)-参考用.pdf

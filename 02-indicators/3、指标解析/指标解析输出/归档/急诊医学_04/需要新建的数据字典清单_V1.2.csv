@@ -1,0 +1,4 @@
+序号,字典编码（建议）,字典中文名,用途说明,适用指标编码,字典条目（建议值）,优先级,备注
+1,DICT_TRIAGE,急诊分级字典,"用于急诊预检分诊分级筛选，区分I/II/III/IV级患者","EM_IHR_TRI_PAT_CNT_NIT_EXEC; EM_IHR_VST_PAT_CNT_NIT_IV; EM_IHR_VST_PAT_CNT_NIT_IV_IVF","I级-急危; II级-急重; III级-急症; IV级-非急症/亚急症",高,需确认是否已在数据字典清单中注册；若已存在则合并
+2,DICT_DISCHARGE_MODE,出院方式字典,"用于区分出院时存活与死亡，筛选出院存活/死亡人次","IP_WDO_DIS_PAT_CNT_NIT_OHCA_ALIVE; IP_WDO_DIS_PAT_CNT_NIT_IHCA_ALIVE; IP_WDO_DIS_PAT_CNT_NIT_EICU_SEPSHK_DTH","医嘱离院; 自动离院; 转院; 死亡; 其他",高,需确认是否已在数据字典清单中注册；若已存在则合并
+3,DICT_DEPT,科室字典,"用于限定科室范围（急诊科、EICU等）","HR_HCM_MGT_DOC_DCNT_NIT_EMMD; HR_HCM_MGT_NUR_DCNT_NIT_EMNUR; IP_WDO_DIS_PAT_CNT_NIT_EICU_SEPSHK; IP_WDO_DIS_PAT_CNT_NIT_EICU_SEPSHK_DTH","急诊科; EICU; ICU; 内科; 外科; ...",高,通常为机构级通用字典，需确认是否包含急诊/EICU条目

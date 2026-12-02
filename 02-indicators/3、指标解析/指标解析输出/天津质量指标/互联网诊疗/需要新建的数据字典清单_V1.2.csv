@@ -1,0 +1,2 @@
+字典编码,字典名称,状态,引用指标编码,备注
+DICT_STAFF_TYPE,人员类型（岗位）分类代码概念域,待新建,HR_HCM_MGT_DOC_S_DCNT_MD_NETELIG;HR_HCM_MGT_DOC_S_DCNT_MD_NETELIG_NETREG;HR_HCM_MGT_DOC_S_DCNT_MD_NETELIG_NETREG_NETCONS,修饰词字典主字典 _MD（医师）引用；用于将 HR 基准原子「职工总人数」派生限定为医师；数据字典清单.csv 暂无对应受控 DICT，需评审新建

@@ -1,0 +1,24 @@
+序号,标签需求名称,业务定义,技术判定逻辑,适用指标编码,适用指标中文名,主实体,来源说明,优先级
+1,专职医师标志,"在本医疗机构注册且全职从事急诊工作的执业医师","执业类别=医师 AND 注册机构=本机构 AND 用工状态=全职/在岗",HR_HCM_MGT_DOC_DCNT_NIT_EMMD,急诊专职医师人数,DOC,急诊科医患比-分子,高
+2,专职护士标志,"在本医疗机构注册且全职从事急诊护理工作的注册护士","执业类别=护士 AND 注册机构=本机构 AND 用工状态=全职/在岗",HR_HCM_MGT_NUR_DCNT_NIT_EMNUR,急诊专职护士人数,NUR,急诊科护患比-分子,高
+3,非死亡离开抢救室标志,"患者从进入抢救室到离开抢救室且不包括死亡患者","离开抢救室方式 ≠ 死亡",EM_IHR_RSC_PAT_MED_NIT,抢救室滞留时长中位数,PAT,抢救室滞留时间（中位数）,高
+4,完成分级分诊标志,"急诊预检分诊时依据科学标准完成I-IV级分级判定","triage_level IS NOT NULL AND triage_level ∈ {I,II,III,IV}",EM_IHR_TRI_PAT_CNT_NIT_EXEC,执行分级分诊的急诊预检分诊人次,PAT,急诊分级分诊执行率-分子,高
+5,接受静脉输液治疗标志-字典,"急诊就诊期间接受了静脉输液治疗","EXISTS(医嘱 WHERE 医嘱类型=静脉输液)",EM_IHR_VST_PAT_CNT_NIT_IV_IVF,接受静脉输液治疗的急诊IV级接诊人次,PAT,急诊IV级患者静脉输液使用率-分子,高
+6,行CPR标志,"患者接受了心肺复苏术（CPR）","EXISTS(抢救记录 WHERE 操作类型=心肺复苏)","EM_IHR_RSC_PAT_CNT_NIT_CPR; EM_IHR_RSC_PAT_CNT_NIT_CPR_QM; EM_IHR_RSC_PAT_CNT_NIT_OHCA; EM_IHR_RSC_PAT_CNT_NIT_OHCA_ROSC; EM_IHR_RSC_PAT_CNT_NIT_IHCA; EM_IHR_RSC_PAT_CNT_NIT_IHCA_ROSC",多个CPR相关指标,PAT,CPR相关指标共用,高
+7,CPR质量监测完成标志,"CPR过程中至少实施了按压质量监测（按压深度、频率）或生理指标监测（呼气末二氧化碳分压ETCO2）其中一项","EXISTS(CPR监测记录 WHERE 监测项 ∈ {按压深度,按压频率,ETCO2})",EM_IHR_RSC_PAT_CNT_NIT_CPR_QM,进行CPR质量监测的急诊抢救人次,PAT,CPR质量监测率-分子,高
+8,院前心脏骤停标志,"心脏骤停首次发生于医院外（非院内首发）","cardiac_arrest_location ≠ '院内'","EM_IHR_RSC_PAT_CNT_NIT_OHCA; EM_IHR_RSC_PAT_CNT_NIT_OHCA_ROSC; EM_IHR_RSC_PAT_CNT_NIT_OHCA_ALL; IP_WDO_DIS_PAT_CNT_NIT_OHCA_ALIVE",院前心脏骤停相关指标,PAT,院前心脏骤停相关指标共用,高
+9,院内心脏骤停标志,"心脏骤停事件首发于医院内（单次病程中首发位置为院内）","cardiac_arrest_location = '院内'","EM_IHR_RSC_PAT_CNT_NIT_IHCA; EM_IHR_RSC_PAT_CNT_NIT_IHCA_ROSC; EM_IHR_RSC_PAT_CNT_NIT_IHCA_ALL; IP_WDO_DIS_PAT_CNT_NIT_IHCA_ALIVE",院内心脏骤停相关指标,PAT,院内心脏骤停相关指标共用,高
+10,CPR家属拒绝排除标志,"抢救过程中患者家属（或委托人）要求不再进行心肺复苏","family_refuse_cpr = 1","EM_IHR_RSC_PAT_CNT_NIT_OHCA; EM_IHR_RSC_PAT_CNT_NIT_OHCA_ROSC; EM_IHR_RSC_PAT_CNT_NIT_IHCA; EM_IHR_RSC_PAT_CNT_NIT_IHCA_ROSC",心脏骤停CPR相关指标（排除用），PAT,"原文：抢救过程中患者家属（或委托人）要求不再进行心肺复苏者，不纳入统计",高
+11,"复苏成功标志（胸外按压停止后自主循环或ECMO支持下循环维持≥20min）","胸外按压停止后自主循环（或ECMO支持下循环）维持20分钟及以上，同一患者单次就诊期间行多次CPR有一次成功即视为成功","rosc_duration >= 20 OR ecmo_supported_circulation >= 20","EM_IHR_RSC_PAT_CNT_NIT_OHCA_ROSC; EM_IHR_RSC_PAT_CNT_NIT_IHCA_ROSC; EM_IHR_RSC_PAT_CNT_NIT_ROSC_COMA; EM_IHR_RSC_PAT_CNT_NIT_ROSC_COMA_TTM",复苏成功相关指标,PAT,心脏骤停复苏成功相关指标共用,高
+12,复苏成功后昏迷标志,"复苏成功后患者仍处于昏迷状态","post_rosc_consciousness = '昏迷'","EM_IHR_RSC_PAT_CNT_NIT_ROSC_COMA; EM_IHR_RSC_PAT_CNT_NIT_ROSC_COMA_TTM",复苏成功后昏迷相关指标,PAT,目标体温管理实施率-分母及分子,高
+13,"目标体温管理实施标志（维持体温32℃-36℃至少24小时）","对复苏成功后仍昏迷的患者实施体温控制，维持体温32℃-36℃至少24小时","ttm_implemented = 1 AND target_temp BETWEEN 32 AND 36 AND ttm_duration >= 24h",EM_IHR_RSC_PAT_CNT_NIT_ROSC_COMA_TTM,实施目标体温管理的复苏成功后昏迷急诊抢救人次,PAT,目标体温管理实施率-分子,高
+14,急诊初诊脓毒性休克标志,"急诊就诊时即存在脓毒性休克的初诊患者","visit_type = '初诊' AND EXISTS(急诊诊断 WHERE 诊断 = '脓毒性休克/感染性休克')","EM_IHR_VST_PAT_CNT_NIT_SEPSHK; EM_IHR_VST_PAT_CNT_NIT_SEPSHK_ABX1H",脓毒性休克相关指标,PAT,脓毒性休克1小时内抗菌药物使用率-分母及分子,高
+15,就诊1小时内使用抗菌药物标志,"就诊1小时内给予抗菌药物治疗","first_abx_time - visit_time <= 60min",EM_IHR_VST_PAT_CNT_NIT_SEPSHK_ABX1H,脓毒性休克1小时内使用抗菌药物的急诊接诊人次,PAT,脓毒性休克1小时内抗菌药物使用率-分子,高
+16,急诊创伤患者标志,"急诊就诊且主诉/诊断为创伤的患者","EXISTS(急诊诊断 WHERE 诊断类型=创伤)","EM_IHR_VST_PAT_CNT_NIT_TRAUMA; EM_IHR_VST_PAT_CNT_NIT_TRAUMA_QA",急诊创伤相关指标,PAT,急诊创伤量化评估率-分母及分子,高
+17,"创伤量化评估完成标志（至少使用RTS/AIS/ISS/TRISS/ICISS/ASCOT之一）","应用修正创伤评分（RTS）、简明损伤评分（AIS）、损伤严重度评分（ISS）、TRISS、ICISS、ASCOT等创伤评分系统中至少一种完成量化评估","EXISTS(创伤评估记录 WHERE 评分系统 ∈ {RTS,AIS,ISS,TRISS,ICISS,ASCOT})",EM_IHR_VST_PAT_CNT_NIT_TRAUMA_QA,完成创伤量化评估的急诊创伤接诊人次,PAT,急诊创伤量化评估率-分子,高
+18,"严重创伤患者标志（ISS≥16或RTS＜11或发生创伤性休克，至少符合其一）","严重创伤患者指ISS≥16、RTS＜11或发生创伤性休克的患者（至少符合其一），创伤性休克指因创伤而引起的休克包括失血和非失血原因","ISS >= 16 OR RTS < 11 OR traumatic_shock = 1","EM_IHR_VST_PAT_MED_NIT_SVTRAUMA_D2S; EM_IHR_VST_PAT_CNT_NIT_SVTRAUMA; EM_IHR_VST_PAT_CNT_NIT_SVTRAUMA_24HALIVE",严重创伤相关指标,PAT,严重创伤相关指标共用,高
+19,"急诊后施行手术标志（参照《医疗机构手术分级管理办法》，不包括气管插管、中心静脉置管）","急诊就诊后施行了手术（手术定义参照《医疗机构手术分级管理办法》，不包括气管插管、中心静脉置管）","EXISTS(手术记录 WHERE 手术类型 NOT IN ('气管插管','中心静脉置管'))",EM_IHR_VST_PAT_MED_NIT_SVTRAUMA_D2S,严重创伤患者就诊至手术时长中位数,PAT,严重创伤就诊-手术时间-分子,高
+20,就诊24小时后存活标志,"急诊就诊24小时后患者仍存活","death_time IS NULL OR death_time - visit_time > 24h",EM_IHR_VST_PAT_CNT_NIT_SVTRAUMA_24HALIVE,就诊24小时后存活的严重创伤急诊接诊人次,PAT,严重创伤患者24小时存活率-分子,高
+21,急诊中心静脉置管标志,"在急诊科实施了中心静脉导管置入操作","EXISTS(操作记录 WHERE 操作类型=中心静脉置管 AND 科室=急诊)","EM_IHR_TRT_PAT_CNT_NIT_CVC; EM_IHR_TRT_PAT_CNT_NIT_CVC_COMP",急诊中心静脉置管相关指标,PAT,急诊中心静脉置管并发症率-分母及分子,高
+22,"中心静脉置管早期血管并发症标志（置入时及置入24小时内发生的血管相关并发症，含动脉损伤、严重出血、局部血肿、胸腔积血及腹膜后血肿）","中心静脉导管置入时及置入24小时内发生的血管相关并发症，包括动脉损伤、严重出血、局部血肿、胸腔积血及腹膜后血肿等","complication_time - catheter_insertion_time <= 24h AND complication_type ∈ {动脉损伤,严重出血,局部血肿,胸腔积血,腹膜后血肿}",EM_IHR_TRT_PAT_CNT_NIT_CVC_COMP,发生早期血管并发症的急诊中心静脉置管治疗人次,PAT,急诊中心静脉置管并发症率-分子,高
+23,实施ECPR标志,"患者接受了体外膜肺氧合辅助心肺复苏（ECPR），从启动动静脉置管至体外循环开始运行","EXISTS(ECMO记录 WHERE 类型=ECPR)",EM_IHR_RSC_PAT_MED_NIT_ECPR,ECPR实施时长中位数,PAT,ECPR实施时间（中位数）,高

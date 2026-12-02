@@ -1,0 +1,16 @@
+﻿标签需求名,业务定义,默认判定规则
+热缺血时间≤10分钟标志,供体热缺血时间≤10分钟,warm_ischemia_minutes <= 10
+冷缺血时间≤24小时标志,供肾冷缺血时间≤24小时,cold_ischemia_hours <= 24
+亲属间活体捐献标志,亲属间活体肾脏捐献,living_related_donor_flag = 'Y'
+捐献者术后30天内重大并发症标志,捐献者术后30天内发生重大并发症（含围手术期死亡和≥2000ml大出血）,donor_major_complication_30d_flag = 'Y'
+移植肾功能延迟恢复标志,术后一周内需要透析或术后一周血肌酐未降至400μmol/L以下,dgf_flag = 'Y'
+术后1年内血管并发症标志,术后1年内发生血管并发症,vascular_complication_1y_flag = 'Y'
+术后1年内急性排斥反应标志,术后1年内发生急性排斥反应,acute_rejection_1y_flag = 'Y'
+术后100天内感染标志,术后100天内发生感染（排除无症状下尿路感染）,post_infection_100d_flag = 'Y'
+72小时内及时报送标志,术后72小时内完成数据填报,report_submit_time - surgery_end_time <= 72h
+术后1年移植肾功能正常标志,术后1年随访确认移植肾功能正常,graft_survival_1y_flag = 'Y'
+术后3年移植肾功能正常标志,术后3年随访确认移植肾功能正常,graft_survival_3y_flag = 'Y'
+术后5年移植肾功能正常标志,术后5年随访确认移植肾功能正常,graft_survival_5y_flag = 'Y'
+术后满1年随访期标志,术后已满1年，进入1年随访评估窗口,"DATEDIFF(year, surgery_end_time, period_end_date) >= 1"
+术后满3年随访期标志,术后已满3年，进入3年随访评估窗口,"DATEDIFF(year, surgery_end_time, period_end_date) >= 3"
+术后满5年随访期标志,术后已满5年，进入5年随访评估窗口,"DATEDIFF(year, surgery_end_time, period_end_date) >= 5"

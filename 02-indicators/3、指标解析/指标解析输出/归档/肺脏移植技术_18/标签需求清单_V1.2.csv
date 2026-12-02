@@ -1,0 +1,22 @@
+﻿标签需求名,业务定义,默认判定规则
+绝对适应证标志,符合肺脏移植手术绝对适应证,absolute_indication_flag = 'Y'
+热缺血时间≤1分钟标志,供体热缺血时间≤1分钟,warm_ischemia_minutes <= 1
+冷缺血时间≤12小时标志,供体冷缺血时间≤12小时,cold_ischemia_hours <= 12
+术中异体输血≤1000ml标志,术中输入异体血≤1000ml（含未输血）,intraop_allogenic_blood_ml <= 1000
+术后一个月内二次开胸标志,术后一个月内再次开胸,reopen_within_1m_flag = 'Y'
+术后3个月内细菌感染标志,术后3个月内发生细菌感染,post_bacterial_infection_3m_flag = 'Y'
+术后3个月内真菌感染标志,术后3个月内发生真菌感染,post_fungal_infection_3m_flag = 'Y'
+术后3个月内病毒感染标志,术后3个月内发生病毒感染,post_viral_infection_3m_flag = 'Y'
+术后6个月内气道吻合口并发症标志,术后6个月内发生气道吻合口并发症,airway_anastomosis_complication_6m_flag = 'Y'
+诊断符合标志,术后病理诊断与入院诊断相符合,diagnosis_match_flag = 'Y'
+术后6月存活标志,术后6月随访确认存活,survival_6m_flag = 'Y'
+术后1年存活标志,术后1年随访确认存活,survival_1y_flag = 'Y'
+术后3年存活标志,术后3年随访确认存活,survival_3y_flag = 'Y'
+术后5年存活标志,术后5年随访确认存活,survival_5y_flag = 'Y'
+术后10年存活标志,术后10年随访确认存活,survival_10y_flag = 'Y'
+术后满6月随访期标志,术后已满6月，进入6月随访评估窗口,"DATEDIFF(month, surgery_end_time, period_end_date) >= 6"
+术后满1年随访期标志,术后已满1年，进入1年随访评估窗口,"DATEDIFF(year, surgery_end_time, period_end_date) >= 1"
+术后满3年随访期标志,术后已满3年，进入3年随访评估窗口,"DATEDIFF(year, surgery_end_time, period_end_date) >= 3"
+术后满5年随访期标志,术后已满5年，进入5年随访评估窗口,"DATEDIFF(year, surgery_end_time, period_end_date) >= 5"
+术后满10年随访期标志,术后已满10年，进入10年随访评估窗口,"DATEDIFF(year, surgery_end_time, period_end_date) >= 10"
+72小时内及时报送标志,术后72小时内完成数据填报,report_submit_time - surgery_end_time <= 72h

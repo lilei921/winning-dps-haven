@@ -1,0 +1,4 @@
+﻿字典类型,字典编码/术语体系,缺失项描述,引用指标编码,来源说明
+TERM,ICD-9-CM-3,"33.50 肺移植术, 33.51 单侧肺移植术, 33.52 双侧肺移植术",IP_WDO_DIS_PAT_CNT_LUTX,所有肺脏移植指标共用；需确认完整编码范围（含33.5x全部亚码）
+度量对象,FUP,随访记录,QC_NQI_RPT_PAT_IDX_LUTX_COMPL,参照心脏移植技术_16同类需求
+活动矩阵,RPT,NQI场景新增上报活动,QC_NQI_RPT_PAT_IDX_LUTX_COMPL等3行,字典§4.14.2 NQI活动矩阵仅含MON/OPR/AUD/RCD，需扩展RPT（参照§4.14.1 SDQ已有RPT=上报）

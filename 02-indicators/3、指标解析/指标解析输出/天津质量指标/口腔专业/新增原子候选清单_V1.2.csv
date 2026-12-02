@@ -1,0 +1,5 @@
+﻿编码,中文名,业务域,度量对象,度量方式,业务逻辑,Gap标志
+THR_STO_TRT_PAT_CNT,口腔科诊疗人次,THR,PAT,CNT,统计口腔科诊疗人次，每完成一次口腔诊疗操作计为1。,G2-原子;G1-字典缺失:业务场景THR/STO
+THR_STO_TRT_PAT_DCNT,口腔科诊疗人数,THR,PAT,DCNT,统计口腔科接受诊疗的患者人数，同一患者按1人计（去重）。,G2-原子;G1-字典缺失:业务场景THR/STO
+THR_STO_TRT_ORG_CNT,口腔科根管数,THR,ORG,CNT,统计口腔科根管治疗涉及的根管数量，每个根管计为1。,G2-原子;G1-字典缺失:业务场景THR/STO
+THR_STO_TRT_MAT_CNT,口腔科种植体数,THR,MAT,CNT,统计口腔科种植诊疗植入的种植体数量，每颗种植体计为1。,G2-原子;G1-字典缺失:业务场景THR/STO

@@ -1,0 +1,19 @@
+﻿序号,字典编码,字典中文名（建议）,引用指标,引用次数,状态
+1,修饰词(_RHF_HBV01_N),孕期和（或）产时接受过乙肝检测的产妇,D_IP_WDO_DIS_PAT_CNT_RHF_HBV01_N,1,需新建
+2,修饰词(_RHF_HBV02_N),孕期接受至少一次乙肝检测的孕产妇,D_IP_WDO_DIS_PAT_CNT_RHF_HBV02_N,1,需新建
+3,修饰词(_RHF_HBV03_N),孕早期接受至少一次乙肝检测的孕产妇,D_IP_WDO_DIS_PAT_CNT_RHF_HBV03_N,1,需新建
+4,修饰词(_RHF_HBV04_N),HBsAg 阳性产妇所生婴儿及时接种首剂乙肝疫苗的,D_IP_WDT_NEO_PAT_CNT_RHF_HBV04_N,1,需新建
+5,修饰词(_RHF_HBV04_D),HBsAg 阳性产妇所生婴儿,D_IP_WDT_NEO_PAT_CNT_RHF_HBV04_D,2,需新建
+6,修饰词(_RHF_HBV05_N),HBsAg 阳性产妇所生婴儿及时注射乙肝免疫球蛋白的,D_IP_WDT_NEO_PAT_CNT_RHF_HBV05_N,1,需新建
+7,修饰词(_RHF_HBV06_N),高病毒载量 HBV 感染产妇使用抗病毒治疗,D_IP_WDO_DIS_PAT_CNT_RHF_HBV06_N,1,需新建
+8,修饰词(_RHF_HBV06_D),所有高病毒载量 HBV 感染产妇,D_IP_WDO_DIS_PAT_CNT_RHF_HBV06_D,1,需新建
+9,修饰词(_RHF_HBV07_N),住院期间 HBsAg 阳性产妇规范母乳喂养,D_IP_WDO_DIS_PAT_CNT_RHF_HBV07_N,1,需新建
+10,修饰词(_RHF_HBV07_D),HBsAg 阳性且适宜母乳喂养的产妇,D_IP_WDO_DIS_PAT_CNT_RHF_HBV07_D,1,需新建
+11,修饰词(_RHF_HBV08_N),住院期间 HBV 感染孕产妇接受健康教育的,D_IP_WDO_DIS_PAT_CNT_RHF_HBV08_N,1,需新建
+12,修饰词(_RHF_HBV08_D),所有 HBV 感染孕产妇,D_IP_WDO_DIS_PAT_CNT_RHF_HBV08_D,1,需新建
+13,修饰词(_RHF_HBV09_N),HBV感染分娩出院患者占用总床日,D_IP_WDO_DIS_PAT_DAY_RHF_HBV09_N,1,需新建
+14,修饰词(_RHF_HBV09_D),HBV感染分娩出院患者总人次,D_IP_WDO_DIS_PAT_CNT_RHF_HBV09_D,5,需新建
+15,修饰词(_RHF_HBV10_N),HBV感染分娩出院患者住院总费用,D_IP_WDO_CHG_INC_AMT_RHF_HBV10_N,1,需新建
+16,修饰词(_RHF_HBV11_N),HBV感染分娩出院患者住院药品总费用,D_IP_WDO_CHG_INC_AMT_RHF_HBV11_N,1,需新建
+17,修饰词(_RHF_HBV12_N),HBV感染分娩出院患者住院手术治疗总费用,D_IP_WDO_CHG_INC_AMT_RHF_HBV12_N,1,需新建
+18,修饰词(_RHF_HBV13_N),HBV感染分娩出院患者住院手术用一次性医用材料总费用,D_IP_WDO_CHG_INC_AMT_RHF_HBV13_N,1,需新建

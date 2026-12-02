@@ -1,0 +1,6 @@
+字典编码,字典名称,来源字段,来源指标编码,建议取值域,合入状态,合入版本,合入日期
+DICT_EQP_TYPE,设备类型字典,字段26-筛选条件,EQP_EMM_RCD_EQP_CNT_USX_QCHK;EQP_EMM_RCD_EQP_CNT_USX,超声仪器;CT;MRI;DR;DSA;...,待评审,,
+DICT_EQP_STATUS,设备状态字典,字段26-筛选条件,EQP_EMM_RCD_EQP_CNT_USX,在用;停用;报废;待修;...,待评审,,
+DICT_EXAM_SITE,检查部位字典,字段26-筛选条件,EXM_USX_RPT_RPTD_CNT_BREAST;EXM_USX_RPT_RPTD_CNT_BREAST_BIRADS;EXM_USX_RPT_RPTD_CNT_BREAST_DX_MATCH;EXM_USX_RPT_RPTD_CNT_BREAST_PATH,乳腺;头部;胸部;腹部;...,待评审,,
+G2-原子,RMC_MCH_RCD_PAT_DCNT,孕妇数,字段17b/Gap标志,指标9组（行39-41）,RMC/MCH/RCD；度量=DCNT；统计时间=建档日期；与院内收治产妇数（IP_WDO_DIS_PAT_CNT派生）区分,已合入,原子指标清单V5.26,2026-05-21
+G1-字典缺失:业务场景,MCH,妇幼健康,字段9-10,指标9组,RMC域新增场景；活动矩阵：RCD建档登记/MGT随访管理/RPT区域上报,已合入,业务域编码字典V2.18,2026-05-21

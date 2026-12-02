@@ -1,0 +1,5 @@
+字典编码,字典名称,状态,引用指标编码,备注
+DICT_MED_AESTHETIC_ITEM,医疗美容项目类型分类代码概念域（整形美容手术/注射美容/光电治疗）,待新建,OP_FUL_VST_PAT_CNT_PSSUR;OP_FUL_VST_PAT_CNT_INJ;OP_FUL_VST_PAT_CNT_PHT;OP_FUL_VST_PAT_CNT_INJ_COMP;OP_FUL_VST_PAT_CNT_INJ_BTX;OP_FUL_VST_PAT_CNT_INJ_HA;IP_WDO_DIS_PAT_CNT_PSSUR;IP_WDO_DIS_PAT_CNT_INJ;IP_WDO_DIS_PAT_CNT_PHT;IP_WDO_DIS_PAT_CNT_INJ_COMP;IP_WDO_DIS_PAT_CNT_INJ_BTX;IP_WDO_DIS_PAT_CNT_INJ_HA,用于将门诊就诊人次/出院人次按医疗美容项目类型（整形美容手术、注射美容、光电治疗）派生限定；承载医美三类占比与注射美容相关派生；数据字典清单.csv 暂无对应受控 DICT，需评审新建
+DICT_INJECTION_MATERIAL,注射美容材料分类代码概念域（A型肉毒毒素/玻尿酸(透明质酸)等填充剂，脂肪注射除外）,待新建,OP_FUL_VST_PAT_CNT_INJ_BTX;OP_FUL_VST_PAT_CNT_INJ_HA;IP_WDO_DIS_PAT_CNT_INJ_BTX;IP_WDO_DIS_PAT_CNT_INJ_HA,用于将注射美容人次按注射材料（A型肉毒毒素、玻尿酸）派生限定；承载A型肉毒毒素占比、玻尿酸占比；发文注明填充剂含/不含透明质酸且不含自体脂肪注射；数据字典清单.csv 暂无对应受控 DICT，需评审新建
+DICT_STAFF_TYPE,人员类型（岗位）分类代码概念域（医师/护士等）,待新建,HR_HCM_MGT_DOC_S_DCNT_MD_BURN,修饰词字典主字典 _MD（医师）引用；用于将 HR 基准原子「职工总人数」派生限定为烧伤科医师；数据字典清单.csv 暂无对应受控 DICT，需评审新建
+DICT_WOUND_CLASS,手术切口类型（切口等级）分类代码概念域（I类/II类/III类）,待新建,SUR_IOP_OPR_PAT_CNT_PS_CW1;SUR_IOP_OPR_PAT_CNT_PS_CW1_ABX,用于将整形美容手术派生限定为「I类切口」，作为独立于手术清单的切口条件；属国家版归档整形美容_20 同步修正引入（归档已同步补该条件），本专业作为依赖字典；数据字典清单.csv 暂无对应受控 DICT，需评审新建

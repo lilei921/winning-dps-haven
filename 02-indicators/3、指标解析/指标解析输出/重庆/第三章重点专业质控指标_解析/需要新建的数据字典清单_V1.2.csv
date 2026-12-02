@@ -1,0 +1,6 @@
+序号,字典编码/度量方式,中文名（建议）,类型,引用指标,引用次数,状态
+1,DICT_DRUG_KEYMON,国家重点监控合理用药药品目录（第一批·化药及生物制品20种）,DICT,FIN_DRC_CHG_INC_AMT_DRUG_KEYMON,1,建议新建（承载辅助用药收入分子的药品范围判定）
+—,DICT_LAB_ITEM（检验项目·血培养）,血培养属检验项目字典既有取值，无需新建，仅按"检验项目 ∈ {血培养}"筛选,DICT,LAB_SPT_COL_SPEC_DCNT_BC；LAB_SPT_COL_SPEC_DCNT_BC_CONTAM,2,已存在·无需新建
+—,DICT_INCOME_CATEGORY（收入分类·药品）,收入分类=药品 为财务收入分类字典既有取值，无需新建,DICT,FIN_DRC_CHG_INC_AMT_DRUG,1,已存在·无需新建
+—,DICT_DEPT（科室·ICU）,ICU 科室判定复用既有科室字典,DICT,IP_WDT_WRN_PAT_CNT_ICU_APACHE,1,已存在·无需新建
+—,（无度量方式新建）,本批次变化/新增引用度量方式均为受控值（RATE/DCNT/CNT/AMT），无需新建,度量方式,,0,无需新建

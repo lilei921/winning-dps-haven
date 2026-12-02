@@ -1,0 +1,30 @@
+﻿标签需求名,业务定义,默认判定规则,出现位置,合并前别名,等价TERM/DICT,建议处理,去重裁决备注,参数化测试结果
+住院病案管理人员标志,专职从事住院病历回收、整理、扫描、装订、归档、复印、借阅、编码、统计及质量控制等工作的人员,emp_role = '住院病案管理' AND work_status = '在岗',分母筛选,,,进入标签治理新建,,N/A
+门诊病案管理人员标志,专职从事门诊病案资料整理、装订、归档、复印、借阅、编码、统计及质量控制等工作的人员,emp_role = '门诊病案管理' AND work_status = '在岗',分母筛选,,,进入标签治理新建,,N/A
+病案编码人员标志,对出院病历病案首页各数据项进行信息录入，包括对疾病、手术操作信息进行ICD编码及审核等工作的专业技术人员,emp_role = '病案编码' AND work_status = '在岗',分母筛选,,,进入标签治理新建,,N/A
+入院记录24小时内完成标志,入院记录在患者入院24小时内完成书写,admission_record_time - admission_time <= 24h,分子筛选,,,进入标签治理新建,,N/A
+手术记录24小时内完成标志,手术记录在术后24小时内完成书写,surgery_record_time - surgery_end_time <= 24h,分子筛选,,,进入标签治理新建,,N/A
+出院记录24小时内完成标志,出院记录在患者出院后24小时内完成书写,discharge_record_time - discharge_time <= 24h,分子筛选,,,进入标签治理新建,,N/A
+病案首页24小时内完成标志,病案首页在患者出院后24小时内完成填写,firstpage_complete_time - discharge_time <= 24h,分子筛选,,,进入标签治理新建,,N/A
+CT/MRI检查记录符合标志,CT/MRI相关医嘱、报告单完整，检查结果及分析在病程记录中有相应记录,EXISTS(ct_mri_order) AND EXISTS(ct_mri_report) AND EXISTS(progress_note WHERE content LIKE '%CT/MRI%'),分子筛选,,,进入标签治理新建,,N/A
+病理检查记录符合标志,病理检查报告单完整，取材情况和病理结果分别在手术记录、病程记录中有相应记录,EXISTS(pathology_report) AND EXISTS(surgery_record WHERE content LIKE '%病理%') AND EXISTS(progress_note WHERE content LIKE '%病理%'),分子筛选,,,进入标签治理新建,,N/A
+细菌培养检查记录符合标志,细菌培养检查相关医嘱、报告单完整，培养结果及分析在病程记录中有相应记录,EXISTS(culture_order) AND EXISTS(culture_report) AND EXISTS(progress_note WHERE content LIKE '%培养%'),分子筛选,,,进入标签治理新建,,N/A
+抗菌药物使用记录符合标志,抗菌药物使用相关医嘱单完整，使用情况在病程记录中有相应记录,EXISTS(antibiotic_order) AND EXISTS(progress_note WHERE content LIKE '%抗菌药物%'),分子筛选,,,进入标签治理新建,,N/A
+化学治疗记录符合标志,化学治疗医嘱完整，治疗情况在病程记录中有相应记录,EXISTS(chemo_order) AND EXISTS(progress_note WHERE content LIKE '%化学治疗%'),分子筛选,恶性肿瘤化学治疗记录符合标志,,进入标签治理新建,,泛化
+放射治疗记录符合标志,放射治疗医嘱（治疗单）完整，治疗情况在病程记录中有相应记录,EXISTS(radiation_order) AND EXISTS(progress_note WHERE content LIKE '%放射治疗%'),分子筛选,恶性肿瘤放射治疗记录符合标志,,进入标签治理新建,,泛化
+手术相关记录完整标志,手术医嘱、术前讨论结论、手术记录、手术安全核查表等手术相关内容符合规范要求,EXISTS(surgery_order) AND EXISTS(preop_discussion) AND EXISTS(surgery_record) AND EXISTS(surgery_safety_checklist),分子筛选,,,进入标签治理新建,,N/A
+植入物相关记录符合标志,植入物条形码齐全，植入物种类和数量等情况在手术记录或病程记录中有相应记录,EXISTS(implant_barcode) AND EXISTS(record WHERE content LIKE '%植入物%种类%数量%'),分子筛选,,,进入标签治理新建,,N/A
+存在临床用血标志,住院期间在输血管理系统中存在输血治疗记录,"EXISTS(SELECT 1 FROM TRN.TRN_TRANSFUSION WHERE pat_id = mr.pat_id AND visit_id = mr.visit_id)",分子筛选;分母筛选,,,进入标签治理新建,,N/A
+临床用血相关记录符合标志,输血知情同意书、医嘱、输血记录单等相关内容符合规范要求,EXISTS(transfusion_consent) AND EXISTS(transfusion_order) AND EXISTS(transfusion_record),分子筛选,,,进入标签治理新建,,N/A
+医师查房记录完整标志,医师查房记录符合《医疗质量安全核心制度要点》《病历书写基本规范》要求,ward_round_record_complete_flag = 1,分子筛选,,,进入标签治理新建,,N/A
+接受抢救标志,住院期间接受抢救治疗,EXISTS(rescue_record WHERE visit_id = 当前住院),分子筛选;分母筛选,,,进入标签治理新建,,N/A
+抢救记录及时完成标志,抢救记录的书写时限和内容符合规范要求,rescue_record_timely_flag = 1,分子筛选,,,进入标签治理新建,,N/A
+2个工作日内归档完成标志,出院患者病历在出院后2个工作日内完成归档,archive_time - discharge_time <= 2 working_days,分子筛选,,,进入标签治理新建,,N/A
+归档病历内容完整标志,归档病历内容符合《病历书写基本规范》要求,archive_content_complete_flag = 1,分子筛选,,,进入标签治理新建,,N/A
+主要诊断填写正确标志,病案首页主要诊断填写符合卫生部相关规范要求,primary_diagnosis_correct_flag = 1,分子筛选,,,进入标签治理新建,,N/A
+主要诊断编码正确标志,病案首页主要诊断编码符合《疾病分类与代码国家临床版》要求,primary_diagnosis_code_correct_flag = 1,分子筛选,,,进入标签治理新建,,N/A
+主要手术填写正确标志,病案首页主要手术填写符合卫生部相关规范要求,primary_surgery_correct_flag = 1,分子筛选,,,进入标签治理新建,,N/A
+主要手术编码正确标志,病案首页主要手术编码符合《手术操作与分类代码国家临床版》要求,primary_surgery_code_correct_flag = 1,分子筛选,,,进入标签治理新建,,N/A
+不合理复制病历内容标志,首次病程记录病例特点与入院记录现病史完全相同，或拟诊讨论重复病例特点，或2次以上病程记录完全相同，或同科同种疾病拟诊讨论内容完全相同,unreasonable_copy_flag = 1,分子筛选,,,进入标签治理新建,,N/A
+存在知情同意书签署标志,住院患者病历中存在知情同意书签署记录,EXISTS(informed_consent WHERE visit_id = 当前住院),分子筛选;分母筛选,,,进入标签治理新建,,N/A
+知情同意书规范签署标志,病历中各类知情同意书签署符合《病历书写基本规范》《医疗纠纷预防和处置条例》要求,informed_consent_standard_flag = 1,分子筛选,,,进入标签治理新建,,N/A

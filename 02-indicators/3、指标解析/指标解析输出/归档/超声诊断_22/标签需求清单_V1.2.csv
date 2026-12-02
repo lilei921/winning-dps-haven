@@ -1,0 +1,22 @@
+标签需求名,业务定义,默认判定规则,来源指标编码,参数化测试结果
+超声医师标志,取得医师执业证书且专职从事超声诊疗工作且年工作天数≥6个月,人事系统.岗位类别=医师 AND 科室=超声科 AND 年度工作天数≥180天,HR_HCM_MGT_DOC_S_DCNT_USX,N/A
+年度质检合格标志,由国家认定计量检测机构完成年度计量和成像质量质检且合格,设备管理系统.本年度质检结果=合格,EQP_EMM_RCD_EQP_CNT_USX_QCHK,N/A
+48小时内完成标志,从超声检查申请开具到报告出具时间不超过48小时,report_publish_time - order_create_time ≤ 48h,EXM_USX_RPT_RPTD_CNT_IP_48H,N/A
+10分钟内通报完成标志,危急值报告出具后10分钟内完成临床医生通报,critical_notify_time - report_publish_time ≤ 10min,EXM_USX_CRV_RPTD_CNT_10MIN,N/A
+报告书写合格标志,超声报告书写符合规范要求（无缺签名/漏检/描述结论不一致/明显错误等不合格情形）,质控系统.报告质量评定=合格,EXM_USX_RPT_RPTD_CNT_QUAL,N/A
+乳腺病变标志,超声报告提示乳腺存在病变（含良性/恶性/不确定）,报告结论含乳腺病变描述,EXM_USX_RPT_RPTD_CNT_BREAST_BIRADS;EXM_USX_RPT_RPTD_CNT_BREAST,N/A
+BI-RADS分类完成标志,报告中对乳腺病变完成BI-RADS分类标注,报告结构化字段.BI-RADS分类 IS NOT NULL,EXM_USX_RPT_RPTD_CNT_BREAST_BIRADS,N/A
+报告阳性标志,超声报告中存在异常发现（一份报告含多部位有一项阳性即计为阳性）,报告结论.阳性标识=是,EXM_USX_RPT_RPTD_CNT_OPED_POS;EXM_USX_RPT_RPTD_CNT_IP_POS,N/A
+非体检报告标志,排除健康体检相关超声报告,就诊类型≠体检 AND 申请来源≠体检中心,EXM_USX_RPT_RPTD_CNT_OPED_POS;EXM_USX_RPT_RPTD_CNT_OPED,N/A
+超声产检标志,接受产前超声检查的孕妇,cdu_puerpera_flag=98175,RMC_MCH_RCD_PAT_DCNT_USX;RMC_MCH_RCD_PAT_DCNT_USX_FATAL_MALFORM,N/A
+胎儿重大致死性畸形检出标志,超声筛查发现胎儿重大致死性畸形（无脑儿/严重脑膨出/严重开放性脊柱裂/严重胸腹壁缺损内脏外翻/单腔心/致死性软骨发育不全）,报告结论含致死性畸形诊断,RMC_MCH_RCD_PAT_DCNT_USX_FATAL_MALFORM,N/A
+诊断对照可获得标志,超声诊断有对应病理诊断或临床最终诊断可供对照,存在术后病理/临床检验/随访/其他影像佐证,EXM_USX_RPT_RPTD_CNT_DX_MATCH;EXM_USX_RPT_RPTD_CNT_DX_REF,N/A
+超声诊断符合标志,超声诊断与病理或临床最终诊断结论一致,超声诊断结论与金标准对照判定为符合,EXM_USX_RPT_RPTD_CNT_DX_MATCH,N/A
+乳腺占位标志,超声诊断为乳腺占位性病变,报告结论含乳腺占位描述,EXM_USX_RPT_RPTD_CNT_BREAST_DX_MATCH;EXM_USX_RPT_RPTD_CNT_BREAST_PATH,N/A
+病理检验完成标志,通过穿刺或切除活检获得明确病理诊断结果,存在病理检验报告且诊断明确,EXM_USX_RPT_RPTD_CNT_BREAST_DX_MATCH;EXM_USX_RPT_RPTD_CNT_BREAST_PATH,N/A
+超声诊断与病理一致标志,超声诊断乳腺癌或非乳腺癌的判定与病理结果一致（真阳+真阴）,BI-RADS分类判定与病理金标准对照一致,EXM_USX_RPT_RPTD_CNT_BREAST_DX_MATCH,N/A
+颈动脉狭窄≥50%标志,超声诊断为颈动脉狭窄程度≥50%,报告结论含颈动脉狭窄≥50%描述,EXM_USX_RPT_RPTD_CNT_CA_STENOSIS_DX_MATCH;EXM_USX_RPT_RPTD_CNT_CA_STENOSIS_REF,N/A
+对照影像可获得标志,可获得DSA或CTA等其他影像结果用于对照,存在同期DSA/CTA检查报告,EXM_USX_RPT_RPTD_CNT_CA_STENOSIS_DX_MATCH;EXM_USX_RPT_RPTD_CNT_CA_STENOSIS_REF,N/A
+超声与对照影像符合标志,超声诊断的侧别、狭窄血管和狭窄程度分级与DSA/CTA结果一致,侧别+血管名称+狭窄分级三项均与对照影像一致,EXM_USX_RPT_RPTD_CNT_CA_STENOSIS_DX_MATCH,N/A
+超声引导介入标志,在超声引导下实施的穿刺活检/抽吸/引流/插管/注药/消融等介入操作,手术记录.引导方式=超声,THR_ITR_TRT_SURG_CNT_USX_COMP;THR_ITR_TRT_SURG_CNT_USX,N/A
+主要并发症标志,介入操作相关主要并发症（出血/感染/邻近脏器损伤/神经损伤/针道种植）,术后并发症记录含上述主要并发症诊断,THR_ITR_TRT_SURG_CNT_USX_COMP,N/A
