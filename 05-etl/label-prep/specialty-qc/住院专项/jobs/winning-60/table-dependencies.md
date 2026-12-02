@@ -1,6 +1,8 @@
 # 住院专项_60 — 表依赖与模型补充清单
 
-解析日期：2026-12-01。依据 [住院专项_60.json](住院专项_60.json) 中 `etl_task_step.sql_script` 与同目录 3 份 SQL（逐一比对，内容一致，仅忽略首尾空白）。本文件记录作业的实际表级依赖，不是模型定义。
+解析日期：2026-12-01。依据 [住院专项_60.json](住院专项_60.json) 中 `etl_task_step.sql_script` 与专题内对应 Task 的 3 份 SQL（逐一比对，内容一致，仅忽略首尾空白）。本文件记录作业的实际表级依赖，不是模型定义。
+
+目录迁移：2026-12-02。保留原 Excel、JSON、SQL 的 Git Blob，仅更新本清单中的 SQL 相对链接；原路径见固定迁移基线 `4bc09f9236fea62e78533c10927d7fe99f430364`。
 
 ## 作业及数据源
 
@@ -14,9 +16,9 @@
 
 | Task | Task ID | SQL | 来源表数 | 目标表 | 写入证据（SQL 行号） | 中间表数 |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| `inp_qctag_cp` | `532046322368512` | [inp_qctag_cp.sql](inp_qctag_cp.sql) | 5 | `public.inp_qctag_cp` | DELETE FROM L196；INSERT INTO L202 | 4 |
-| `inp_qctag_bill_sum` | `532046330277888` | [inp_qctag_bill_sum.sql](inp_qctag_bill_sum.sql) | 6 | `public.inp_qctag_bill_sum` | DELETE FROM L256；INSERT INTO L262 | 4 |
-| `inp_qctag_bill_dtl` | `532046335598592` | [inp_qctag_bill_dtl.sql](inp_qctag_bill_dtl.sql) | 8 | `public.inp_qctag_bill_dtl` | DELETE FROM L286；INSERT INTO L292 | 4 |
+| `inp_qctag_cp` | `532046322368512` | [inp_qctag_cp.sql](../../inp_qctag_cp/winning-60.sql) | 5 | `public.inp_qctag_cp` | DELETE FROM L196；INSERT INTO L202 | 4 |
+| `inp_qctag_bill_sum` | `532046330277888` | [inp_qctag_bill_sum.sql](../../inp_qctag_bill_sum/winning-60.sql) | 6 | `public.inp_qctag_bill_sum` | DELETE FROM L256；INSERT INTO L262 | 4 |
+| `inp_qctag_bill_dtl` | `532046335598592` | [inp_qctag_bill_dtl.sql](../../inp_qctag_bill_dtl/winning-60.sql) | 8 | `public.inp_qctag_bill_dtl` | DELETE FROM L286；INSERT INTO L292 | 4 |
 
 ## 来源表清单（10 张，去重）
 

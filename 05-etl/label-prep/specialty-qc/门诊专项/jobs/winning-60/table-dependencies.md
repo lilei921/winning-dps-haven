@@ -1,6 +1,8 @@
 # 门诊专项_60 — 表依赖与模型补充清单
 
-解析日期：2026-12-01。依据 [门诊专项_60.json](门诊专项_60.json) 中 `etl_task_step.sql_script` 与同目录 6 份 SQL（逐一比对，内容一致，仅忽略首尾空白）。本文件记录作业的实际表级依赖，不是模型定义。
+解析日期：2026-12-01。依据 [门诊专项_60.json](门诊专项_60.json) 中 `etl_task_step.sql_script` 与专题内对应 Task 的 6 份 SQL（逐一比对，内容一致，仅忽略首尾空白）。本文件记录作业的实际表级依赖，不是模型定义。
+
+目录迁移：2026-12-02。保留原 Excel、JSON、SQL 的 Git Blob，仅更新本清单中的 SQL 相对链接；原路径见固定迁移基线 `4bc09f9236fea62e78533c10927d7fe99f430364`。
 
 ## 作业及数据源
 
@@ -14,12 +16,12 @@
 
 | Task | Task ID | SQL | 来源表数 | 目标表 | 写入证据（SQL 行号） | 中间表数 |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| `outp_qctag_rx_dtl` | `532040876867584` | [outp_qctag_rx_dtl.sql](outp_qctag_rx_dtl.sql) | 10 | `public.outp_qctag_rx_dtl` | DELETE FROM L258；INSERT INTO L260 | 2 |
-| `outp_qctag_settlement_dtl` | `532040881762304` | [outp_qctag_settlement_dtl.sql](outp_qctag_settlement_dtl.sql) | 11 | `public.outp_qctag_settlement_dtl` | DELETE FROM L261；INSERT INTO L263 | 3 |
-| `outp_qctag_settlement` | `532040886697984` | [outp_qctag_settlement.sql](outp_qctag_settlement.sql) | 6 | `public.outp_qctag_settlement` | DELETE FROM L194；INSERT INTO L196 | 2 |
-| `outp_qctag_enc_app` | `532040891437056` | [outp_qctag_enc_app.sql](outp_qctag_enc_app.sql) | 6 | `public.outp_qctag_enc_app` | DELETE FROM L124；INSERT INTO L126 | 2 |
-| `outp_qctag_enc_reg` | `532040896524288` | [outp_qctag_enc_reg.sql](outp_qctag_enc_reg.sql) | 7 | `public.outp_qctag_enc_reg` | DELETE FROM L159；INSERT INTO L161 | 2 |
-| `outp_qctag_enc` | `532040901718016` | [outp_qctag_enc.sql](outp_qctag_enc.sql) | 11 | `public.outp_qctag_enc` | DELETE FROM L548；INSERT INTO L555 | 2 |
+| `outp_qctag_rx_dtl` | `532040876867584` | [outp_qctag_rx_dtl.sql](../../outp_qctag_rx_dtl/winning-60.sql) | 10 | `public.outp_qctag_rx_dtl` | DELETE FROM L258；INSERT INTO L260 | 2 |
+| `outp_qctag_settlement_dtl` | `532040881762304` | [outp_qctag_settlement_dtl.sql](../../outp_qctag_settlement_dtl/winning-60.sql) | 11 | `public.outp_qctag_settlement_dtl` | DELETE FROM L261；INSERT INTO L263 | 3 |
+| `outp_qctag_settlement` | `532040886697984` | [outp_qctag_settlement.sql](../../outp_qctag_settlement/winning-60.sql) | 6 | `public.outp_qctag_settlement` | DELETE FROM L194；INSERT INTO L196 | 2 |
+| `outp_qctag_enc_app` | `532040891437056` | [outp_qctag_enc_app.sql](../../outp_qctag_enc_app/winning-60.sql) | 6 | `public.outp_qctag_enc_app` | DELETE FROM L124；INSERT INTO L126 | 2 |
+| `outp_qctag_enc_reg` | `532040896524288` | [outp_qctag_enc_reg.sql](../../outp_qctag_enc_reg/winning-60.sql) | 7 | `public.outp_qctag_enc_reg` | DELETE FROM L159；INSERT INTO L161 | 2 |
+| `outp_qctag_enc` | `532040901718016` | [outp_qctag_enc.sql](../../outp_qctag_enc/winning-60.sql) | 11 | `public.outp_qctag_enc` | DELETE FROM L548；INSERT INTO L555 | 2 |
 
 ## 来源表清单（24 张，去重）
 

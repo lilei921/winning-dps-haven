@@ -1,6 +1,8 @@
 # 门诊管理专业_5X — 表依赖与模型补充清单
 
-解析日期：2026-12-02。依据 [门诊管理专业_5X.json](门诊管理专业_5X.json) 的脚本内容及同目录 SQL，逐字核对一致。
+解析日期：2026-12-02。依据 [门诊管理专业_5X.json](门诊管理专业_5X.json) 的脚本内容及专题内对应 Task SQL，逐字核对一致。
+
+目录迁移：2026-12-02。保留原 Excel、JSON、SQL 的 Git Blob，仅更新本清单中的 SQL 相对链接；原路径见固定迁移基线 `4bc09f9236fea62e78533c10927d7fe99f430364`。
 
 - Job ID：`523266686842300424`；6 个 Task、6 份脚本。
 - 原始 Excel：[门诊管理专业_5X_20261202092014.xlsx](门诊管理专业_5X_20261202092014.xlsx)，保留原始 blob。
@@ -11,12 +13,12 @@
 
 | Task | Task ID | SQL | 来源表数 | 写入表及证据 | 中间表数 |
 | --- | --- | --- | ---: | --- | ---: |
-| `OUTP_QCTAG_AE_RPT_5X` | `523266650335078402` | [outp_qctag_ae_rpt.sql](outp_qctag_ae_rpt.sql) | 1 | `public.outp_qctag_ae_rpt` DELETE FROM L244；INSERT INTO L248 | 2 |
-| `CRV_QCTAG_RPT_5X` | `501330274521966592` | [crv_qctag_rpt.sql](crv_qctag_rpt.sql) | 1 | `public.crv_qctag_rpt` DELETE FROM L157；INSERT INTO L161 | 2 |
-| `OUTP_QCTAG_LIS_SPEC_5X` | `523266738381907970` | [outp_qctag_lis_spec.sql](outp_qctag_lis_spec.sql) | 2 | `public.outp_qctag_lis_spec` DELETE FROM L163；INSERT INTO L167 | 2 |
-| `OUTP_QCTAG_OPER_REC_5X` | `523267167878637570` | [outp_qctag_oper_rec.sql](outp_qctag_oper_rec.sql) | 3 | `public.outp_qctag_oper_rec` DELETE FROM L166；INSERT INTO L170 | 2 |
-| `OUTP_QCTAG_ENC_5X` | `501374901379655683` | [outp_qctag_enc.sql](outp_qctag_enc.sql) | 6 | `public.outp_qctag_enc` DELETE FROM L170；INSERT INTO L174 | 2 |
-| `OUTP_QCTAG_SHIFT_REC_5X` | `501409387819558914` | [outp_qctag_shift_rec.sql](outp_qctag_shift_rec.sql) | 3 | `public.outp_qctag_shift_rec` DELETE FROM L151；INSERT INTO L155 | 2 |
+| `OUTP_QCTAG_AE_RPT_5X` | `523266650335078402` | [outp_qctag_ae_rpt.sql](../../outp_qctag_ae_rpt/winning-5x.sql) | 1 | `public.outp_qctag_ae_rpt` DELETE FROM L244；INSERT INTO L248 | 2 |
+| `CRV_QCTAG_RPT_5X` | `501330274521966592` | [crv_qctag_rpt.sql](../../crv_qctag_rpt/winning-5x.sql) | 1 | `public.crv_qctag_rpt` DELETE FROM L157；INSERT INTO L161 | 2 |
+| `OUTP_QCTAG_LIS_SPEC_5X` | `523266738381907970` | [outp_qctag_lis_spec.sql](../../outp_qctag_lis_spec/winning-5x.sql) | 2 | `public.outp_qctag_lis_spec` DELETE FROM L163；INSERT INTO L167 | 2 |
+| `OUTP_QCTAG_OPER_REC_5X` | `523267167878637570` | [outp_qctag_oper_rec.sql](../../outp_qctag_oper_rec/winning-5x.sql) | 3 | `public.outp_qctag_oper_rec` DELETE FROM L166；INSERT INTO L170 | 2 |
+| `OUTP_QCTAG_ENC_5X` | `501374901379655683` | [outp_qctag_enc.sql](../../outp_qctag_enc/winning-5x.sql) | 6 | `public.outp_qctag_enc` DELETE FROM L170；INSERT INTO L174 | 2 |
+| `OUTP_QCTAG_SHIFT_REC_5X` | `501409387819558914` | [outp_qctag_shift_rec.sql](../../outp_qctag_shift_rec/winning-5x.sql) | 3 | `public.outp_qctag_shift_rec` DELETE FROM L151；INSERT INTO L155 | 2 |
 
 ## 来源表候选（13 张，去重）
 

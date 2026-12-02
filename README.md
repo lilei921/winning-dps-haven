@@ -68,7 +68,7 @@ AI-Native Data Engineering Workspace
 
 研发入口：[政策](01-policies/README.md)、[指标](02-indicators/README.md)、[源系统](03-sources/README.md)、[ETL](05-etl/README.md)、[BI](06-bi/README.md)、[工程知识](08-knowledge/README.md)。
 
-初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。现有基础目录中仍有 `.gitkeep` 占位；后续按实际资产采用平级文件与目录混合组织，不预建空专题、版本及其他细分目录。01、02 目标结构见 07、08；03-sources 详见 [05](00-docs/design/05-source-system-knowledge.md)，05-etl 详见 [09](00-docs/design/09-etl-assets-and-directory-design.md)。05-etl 神经系统专业已完成目录试点迁移，见 [专科质控入口](05-etl/label-prep/specialty-qc/README.md)；其余目标结构尚待按实际资产迁移。目录初始化不代表整体设计定稿或已有真实业务资产。
+初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。现有基础目录中仍有 `.gitkeep` 占位；后续按实际资产采用平级文件与目录混合组织，不预建空专题、版本及其他细分目录。01、02 目标结构见 07、08；03-sources 详见 [05](00-docs/design/05-source-system-knowledge.md)，05-etl 详见 [09](00-docs/design/09-etl-assets-and-directory-design.md)。05-etl 专科质控现有四个专题、六套 Job 已完成 Task 优先目录迁移，见 [专科质控入口](05-etl/label-prep/specialty-qc/README.md)；其他目标结构按实际资产逐步整理。目录初始化不代表整体设计定稿或已有真实业务资产。
 
 ## 当前阶段
 

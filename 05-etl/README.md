@@ -11,7 +11,7 @@
 | ODR 加工 | [odr/](odr/) |
 | 独立调度流 | [schedules/](schedules/) |
 
-目录组织、系统组合语义命名、Job/Task 边界、SQL 与配置快照一致性、迁移及回流见 [09 ETL 工程资产与目录设计](../00-docs/design/09-etl-assets-and-directory-design.md)。专科质控目标结构采用业务专题优先，同一 Task 的公版和混合系统实现集中维护；神经系统专业试点已迁移，见 [专科质控入口](label-prep/specialty-qc/README.md)；其余专题按实际需求逐步整理。
+目录组织、系统组合语义命名、Job/Task 边界、SQL 与配置快照一致性、迁移及回流见 [09 ETL 工程资产与目录设计](../00-docs/design/09-etl-assets-and-directory-design.md)。专科质控目标结构采用业务专题优先，同一 Task 的公版和混合系统实现集中维护；现有四个专题、六套 Job 已完成 Task 优先目录迁移，见 [专科质控入口](label-prep/specialty-qc/README.md)。
 
 ## 按任务获取研发上下文
 
