@@ -39,3 +39,7 @@
 ## 后续业务板块调整
 
 2026-12-02 政策目录增加正式业务板块层级，原映射表中的目标路径 `01-policies/<文件或专题>`（政策根 README 除外）现为 `01-policies/quality-indicators/<文件或专题>`。原映射保留为历史迁移证据；现行政策入口见 [01-policies](../../../../01-policies/README.md)。
+
+## 质量指标政策板块扁平化
+
+2026-12-02 再次调整：原 `01-policies/quality-indicators/hospital-assessment/` 下的评审总标准、采集评价指南、云南实施细则和第一、二章 CSV 上移至 `01-policies/quality-indicators/` 根目录，原 README 合并至板块 README，专题目录移除。历史 path-map.csv 保留为原迁移证据，现行路径以 [质量指标政策导航](../../../../01-policies/quality-indicators/README.md) 为准。
