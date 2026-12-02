@@ -284,7 +284,7 @@ Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP�
         └── winning-60__emr-a-3x.sql
 ```
 
-第三方组合为命名示例，不代表真实存在的实现。Job 配置、原始 Excel 和 JSON 仍完整保存；同一稳定 Task / 目标加工逻辑的并行 SQL 集中维护，原生 Excel/JSON 内嵌 SQL 为配置快照，独立 SQL 是日常文本研发入口；应用到 DF 验证后重新导出并核对脚本及配置一致性。目标表名只有能唯一标识 Task 逻辑时才用作目录名；多任务同表或多目标任务用真实稳定 Task 标识。简单专题不强制预建 jobs/ 或 Task 子目录。现阶段保留完整 SQL，在 SQL 内划分业务逻辑块；出现实际重复才提取公共加工或复用已有 HDW/ODS，不建设模板引擎。文件名仅用于快速检索，完整依赖、源系统组合、兼容版本、关联、增量、目标契约和验证范围就近记录。详细规则见 [09](09-etl-assets-and-directory-design.md#3-专科质控业务优先task-集中)，现场选型及回流见 [06](06-release-and-implementation-reuse.md)。目标结构尚未迁移。
+第三方组合为命名示例，不代表真实存在的实现。Job 配置、原始 Excel 和 JSON 仍完整保存；同一稳定 Task / 目标加工逻辑的并行 SQL 集中维护，原生 Excel/JSON 内嵌 SQL 为配置快照，独立 SQL 是日常文本研发入口；应用到 DF 验证后重新导出并核对脚本及配置一致性。目标表名只有能唯一标识 Task 逻辑时才用作目录名；多任务同表或多目标任务用真实稳定 Task 标识。简单专题不强制预建 jobs/ 或 Task 子目录。现阶段保留完整 SQL，在 SQL 内划分业务逻辑块；出现实际重复才提取公共加工或复用已有 HDW/ODS，不建设模板引擎。文件名仅用于快速检索，完整依赖、源系统组合、兼容版本、关联、增量、目标契约和验证范围就近记录。详细规则见 [09](09-etl-assets-and-directory-design.md#3-专科质控业务优先task-集中)，现场选型及回流见 [06](06-release-and-implementation-reuse.md)。神经系统专业已按此结构完成试点迁移，见 [实际资产](../../05-etl/label-prep/specialty-qc/神经系统专业/README.md)；其余专题按实际需求逐步迁移。
 
 ## 工程知识与 Agent 研发上下文
 

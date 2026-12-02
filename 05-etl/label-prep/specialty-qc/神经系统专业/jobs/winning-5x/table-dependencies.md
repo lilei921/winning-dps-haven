@@ -1,6 +1,8 @@
 # 神经系统专业_5X — 表依赖与模型补充清单
 
-解析日期：2026-12-02。依据 [神经系统专业_5X.json](神经系统专业_5X.json) 的脚本内容及同目录 SQL，逐字核对一致。
+解析日期：2026-12-02。依据 [神经系统专业_5X.json](神经系统专业_5X.json) 的脚本内容及专题内对应 Task SQL，逐字核对一致。
+
+目录迁移：2026-12-02；原 Excel、JSON 和 SQL 的 Git Blob 保持不变，仅更新本依赖清单中的 SQL 相对链接。原始证据见迁移基线 `f6c7acc2af2003a6ae47989f19a23a31c0bd2a34`。
 
 - Job ID：`501349979831920640`；5 个 Task、5 份脚本。
 - 原始 Excel：[神经系统专业_5X_20261202091826.xlsx](神经系统专业_5X_20261202091826.xlsx)，保留原始 blob。
@@ -11,11 +13,11 @@
 
 | Task | Task ID | SQL | 来源表数 | 写入表及证据 | 中间表数 |
 | --- | --- | --- | ---: | --- | ---: |
-| `NEU_QCTAG_INP_PD_5X` | `501349979831920651` | [neu_qctag_inp_pd.sql](neu_qctag_inp_pd.sql) | 9 | `public.neu_qctag_inp_pd` DELETE FROM L980；INSERT INTO L988 | 9 |
-| `NEU_QCTAG_INP_EP_CSE_5X` | `501349979831920648` | [neu_qctag_inp_ep_cse.sql](neu_qctag_inp_ep_cse.sql) | 14 | `public.neu_qctag_inp_ep_cse` DELETE FROM L1167；INSERT INTO L1175 | 11 |
-| `NEU_QCTAG_INP_CI_5X` | `501349979831920647` | [neu_qctag_inp_ci.sql](neu_qctag_inp_ci.sql) | 14 | `public.neu_qctag_inp_ci` DELETE FROM L1239；INSERT INTO L1247 | 11 |
-| `NEU_QCTAG_INP_CAS_5X` | `501349979831920644` | [neu_qctag_inp_cas.sql](neu_qctag_inp_cas.sql) | 13 | `public.neu_qctag_inp_cas` DELETE FROM L1144；INSERT INTO L1152 | 11 |
-| `NEU_QCTAG_INP_CAG_5X` | `501349979831920643` | [neu_qctag_inp_cag.sql](neu_qctag_inp_cag.sql) | 9 | `public.neu_qctag_inp_cag` DELETE FROM L932；INSERT INTO L940 | 9 |
+| `NEU_QCTAG_INP_PD_5X` | `501349979831920651` | [neu_qctag_inp_pd.sql](../../neu_qctag_inp_pd/winning-5x.sql) | 9 | `public.neu_qctag_inp_pd` DELETE FROM L980；INSERT INTO L988 | 9 |
+| `NEU_QCTAG_INP_EP_CSE_5X` | `501349979831920648` | [neu_qctag_inp_ep_cse.sql](../../neu_qctag_inp_ep_cse/winning-5x.sql) | 14 | `public.neu_qctag_inp_ep_cse` DELETE FROM L1167；INSERT INTO L1175 | 11 |
+| `NEU_QCTAG_INP_CI_5X` | `501349979831920647` | [neu_qctag_inp_ci.sql](../../neu_qctag_inp_ci/winning-5x.sql) | 14 | `public.neu_qctag_inp_ci` DELETE FROM L1239；INSERT INTO L1247 | 11 |
+| `NEU_QCTAG_INP_CAS_5X` | `501349979831920644` | [neu_qctag_inp_cas.sql](../../neu_qctag_inp_cas/winning-5x.sql) | 13 | `public.neu_qctag_inp_cas` DELETE FROM L1144；INSERT INTO L1152 | 11 |
+| `NEU_QCTAG_INP_CAG_5X` | `501349979831920643` | [neu_qctag_inp_cag.sql](../../neu_qctag_inp_cag/winning-5x.sql) | 9 | `public.neu_qctag_inp_cag` DELETE FROM L932；INSERT INTO L940 | 9 |
 
 ## 来源表候选（15 张，去重）
 

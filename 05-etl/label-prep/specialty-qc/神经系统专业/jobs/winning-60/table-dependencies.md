@@ -1,6 +1,8 @@
 # 神经系统专业_60 — 表依赖与模型补充清单
 
-解析日期：2026-12-01。依据 [神经系统专业_60.json](神经系统专业_60.json) 中 `etl_task_step.sql_script` 与同目录 5 份 SQL（逐一比对，内容一致，仅忽略首尾空白）。本文件记录作业的实际表级依赖，不是模型定义。
+解析日期：2026-12-01。依据 [神经系统专业_60.json](神经系统专业_60.json) 中 `etl_task_step.sql_script` 与专题内对应 Task 的 5 份 SQL（逐一比对，内容一致，仅忽略首尾空白）。本文件记录作业的实际表级依赖，不是模型定义。
+
+目录迁移：2026-12-02；原 Excel、JSON 和 SQL 的 Git Blob 保持不变，仅更新本依赖清单中的 SQL 相对链接。原始证据见迁移基线 `f6c7acc2af2003a6ae47989f19a23a31c0bd2a34`。
 
 ## 作业及数据源
 
@@ -14,11 +16,11 @@
 
 | Task | Task ID | SQL | 来源表数 | 目标表 | 写入证据（SQL 行号） | 中间表数 |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| `NEU_QCTAG_INP_CAG_60` | `501349159493167107` | [neu_qctag_inp_cag.sql](neu_qctag_inp_cag.sql) | 14 | `public.neu_qctag_inp_cag` | DELETE FROM L1015；INSERT INTO L1023 | 10 |
-| `NEU_QCTAG_INP_CAS_60` | `501349314111989762` | [neu_qctag_inp_cas.sql](neu_qctag_inp_cas.sql) | 19 | `public.neu_qctag_inp_cas` | DELETE FROM L1400；INSERT INTO L1408 | 14 |
-| `NEU_QCTAG_INP_CI_60` | `501349548187707394` | [neu_qctag_inp_ci.sql](neu_qctag_inp_ci.sql) | 19 | `public.neu_qctag_inp_ci` | DELETE FROM L1691；INSERT INTO L1699 | 15 |
-| `NEU_QCTAG_INP_EP_CSE_60` | `501349743608719362` | [neu_qctag_inp_ep_cse.sql](neu_qctag_inp_ep_cse.sql) | 23 | `public.neu_qctag_inp_ep_cse` | DELETE FROM L1548；INSERT INTO L1556 | 14 |
-| `NEU_QCTAG_INP_PD_60` | `501349900375025667` | [neu_qctag_inp_pd.sql](neu_qctag_inp_pd.sql) | 13 | `public.neu_qctag_inp_pd` | DELETE FROM L887；INSERT INTO L895 | 7 |
+| `NEU_QCTAG_INP_CAG_60` | `501349159493167107` | [neu_qctag_inp_cag.sql](../../neu_qctag_inp_cag/winning-60.sql) | 14 | `public.neu_qctag_inp_cag` | DELETE FROM L1015；INSERT INTO L1023 | 10 |
+| `NEU_QCTAG_INP_CAS_60` | `501349314111989762` | [neu_qctag_inp_cas.sql](../../neu_qctag_inp_cas/winning-60.sql) | 19 | `public.neu_qctag_inp_cas` | DELETE FROM L1400；INSERT INTO L1408 | 14 |
+| `NEU_QCTAG_INP_CI_60` | `501349548187707394` | [neu_qctag_inp_ci.sql](../../neu_qctag_inp_ci/winning-60.sql) | 19 | `public.neu_qctag_inp_ci` | DELETE FROM L1691；INSERT INTO L1699 | 15 |
+| `NEU_QCTAG_INP_EP_CSE_60` | `501349743608719362` | [neu_qctag_inp_ep_cse.sql](../../neu_qctag_inp_ep_cse/winning-60.sql) | 23 | `public.neu_qctag_inp_ep_cse` | DELETE FROM L1548；INSERT INTO L1556 | 14 |
+| `NEU_QCTAG_INP_PD_60` | `501349900375025667` | [neu_qctag_inp_pd.sql](../../neu_qctag_inp_pd/winning-60.sql) | 13 | `public.neu_qctag_inp_pd` | DELETE FROM L887；INSERT INTO L895 | 7 |
 
 ## 来源表清单（32 张，去重）
 
