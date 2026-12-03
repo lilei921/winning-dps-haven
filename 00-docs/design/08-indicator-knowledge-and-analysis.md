@@ -8,7 +8,7 @@
 
 ## 2. 目录组织
 
-按业务对象组织，保持 Flat First 与 Context Locality。02 已有约 504 个文件条目，业务专题需要适当层级，共享知识暂不进一步拆分。
+按业务对象组织，保持 Flat First 与 Context Locality。业务专题需要适当层级，共享知识暂不进一步拆分。
 
 ```text
 02-indicators/
@@ -37,7 +37,9 @@
 │   ├── medical-technology/
 │   ├── single-disease/
 │   ├── hospital-assessment/
-│   └── ...
+│   ├── core-systems/
+│   ├── quality-improvement/
+│   └── hospital-management/
 └── operations/
     ├── 全院运营/
     ├── 门诊运营/
@@ -45,7 +47,7 @@
     └── ...
 ```
 
-与 06-bi 的业务板块一致：运营决策、质量指标、公立医院绩效考核。performance-assessment、core-systems、quality-improvement 等实际有资产时按需建立；核心制度等单一知识对象也可使用平级文件或直接业务目录，不为对称性建空层级。README 提供领域入口、规范和语义引用、实际专题及对应政策导航。目标文件名示意，不等同当前路径；标准版本与历史来源必须保留。
+与 06-bi 的业务板块一致：运营决策、质量指标、公立医院绩效考核。performance-assessment 等尚无实际指标资产的板块按需建立；质量指标现有七个板块保留，不为对称性建空层级。README 承担知识导航而非仅列出文件，提供业务范围、政策依据、来源关系、规范和语义引用及下游资产入口。质量指标具体目录、三级 README、评审章节组织及渐进迁移方案由 [10 质量指标目录设计](10-quality-indicator-directory-design.md) 维护。目标文件名示意，不等同当前路径；标准版本与历史来源必须保留。
 
 ## 3. 共享规范与语义基础
 
@@ -90,22 +92,9 @@ standards 回答“如何做”，semantics 回答“已有语义是什么”。
 
 ## 4. 专业业务资产与来源关系
 
-一个专业的指标定义、标签需求、修饰词和字典需求、调研及校验应就近维护。单一基线不默认建 national-2020 等层级：
+一个专业的指标定义、标签需求、修饰词和字典需求、调研及校验应就近维护。业务对象决定知识归属，业务语义决定是否复用，政策来源决定适用范围。来源、版本、应用场景及业务定义分别表达，不因来源名称不同默认建立平行体系。单一成组成果优先扁平组织；只有真实业务差异、并行维护或独立任务带来组织收益时才增加层级。
 
-```text
-quality-indicators/specialty-qc/神经系统专业/
-├── README.md
-├── indicators.csv
-├── tag-requirements.csv
-├── modifier-requirements.md
-├── dictionary-requirements.csv
-├── validation.md
-└── 神经系统_调研落地清单_V2.1.xlsx
-```
-
-README 记录原政策/指南路径及适用版本、解析标准和字典版本、基础数据要求、审阅依据、重要差异及相关下游资产引用。版本和应用范围明确记录，不依赖目录名推断。产品确认的语义和使用关系是知识；审批任务状态仍在 TFS。
-
-现有神经系统报告记录 88 复合、176 派生、205 独立指标编码、102 标签需求、107 修饰词新增需求、101 字典新增需求，涵盖癫痫/CSE、脑梗死、帕金森病、颈动脉支架、脑血管造影。初期保留专业级 CSV，利用已有专业字段区分子专题，待实际研发需要且能保证跨专题公共定义一致时再拆分。
+README 记录原政策/指南路径及适用版本、解析标准和字典版本、基础数据要求、审阅依据、重要差异及相关下游资产引用。版本和应用范围明确记录，不依赖目录名推断。产品确认的语义和使用关系是知识；审批任务状态仍在 TFS。质量指标的具体案例与文件组织见 [10](10-quality-indicator-directory-design.md)。
 
 ### 4.1 国家、地方、医院及 NCIS 的复用
 
@@ -120,19 +109,7 @@ README 记录原政策/指南路径及适用版本、解析标准和字典版本
 | 医院特殊需求 | 明确实际适用范围，不默认晋升通用标准 |
 | 仅厂商、产品、版本、数据结构不同 | 03-sources / 04-models / 05-etl 适配，不改业务口径 |
 
-天津放射影像现有报告记录 7 个发文指标、21 行解析结果全部复用国家版。候选组织：
-
-```text
-放射影像专业/
-├── README.md
-├── indicators.csv
-├── tag-requirements.csv
-├── validation.md
-├── tianjin-reuse.csv
-└── tianjin-validation.md
-```
-
-复用映射最少记录来源政策及版本、来源指标标识/名称、已确认的目标指标编码、差异和依据。现有完整 42/43 列地方输出保留，确认映射及可生成性前不裁剪。只有地方形成成组的独立口径及资料，才建立 tianjin/ 等目录；多个国家政策版本需要并行维护时再分层。红房子病种按真实病种集中，例如 single-disease/剖宫产/，在文件或必要的 red-house/ 子目录保留适用范围、复用对照和调研。NCIS 按实际业务对象归集，跨专题索引按需维护，不将报告场景等同独立指标体系。
+复用映射最少记录来源政策及版本、来源指标标识/名称、已确认的目标指标编码、差异和依据。现有完整来源输出（含 42/43/45/47 列等实际结构）在映射及可生成性核实前保留，不将必需的交付展开行误当重复定义。医院评审、NCIS、年度改进目标等应用体系优先引用已有业务定义，仅将确有差异或独有指标归入相应业务对象。原始来源范围和发文顺序仍可追溯。业务语义归并须经产品确认。
 
 ## 5. 指标解析工作方法
 
@@ -158,11 +135,13 @@ README 记录原政策/指南路径及适用版本、解析标准和字典版本
 | 指标清单 | indicators.csv | 42 列主体，沿用实际标准；已有额外列如复用标记保留，核实后处理 |
 | 标签需求清单 | tag-requirements.csv | 标签名称、定义、判定依据、适用范围、数据需求和待核实问题 |
 | 需要新建的数据字典清单 | dictionary-requirements.csv | 待建或待确认的字典需求，不视为正式值域 |
-| 修饰词新建需求清单 | modifier-requirements.md | 有实际需求时输出，原子待建按现有标准治理标记 |
+| 修饰词新建需求清单 | modifier-requirements.md | 有实际需求时输出；保留已有 modifier-candidates.csv 的历史结构，未核实不强制转换 |
+| 原子指标候选 | atomic-candidates.csv | 实际有待建原子时记录候选需求，不能作为已启用原子 |
+| 来源复用映射 | *-reuse.csv | 按需记录来源与已确认指标编码的映射及依据 |
 | 校验报告 | validation.md | 实际校验范围、结果、问题、限制、复核记录或引用 |
 | 调研及复用材料 | 保留现有文件名 | 业务调查和来源证据，不以候选口径替代审批结论 |
 
-行列表沿用 CSV，历史 Excel 原件保留；不新增占位空产物，不强制重建所有旧报告。稳定文件名与政策版本、标准版本、历史产物版本分离，Git 记录资产修订；历史来源可追溯。跨专业共享编码、原子与标签规则只有一个权威维护位置，现有格式为满足交付而重复输出的行需验证一致，不直接删掉必需行。
+已完成解析的专题应具备 indicators.csv 或明确关联的既有指标成果；完成校验后具备 validation.md 或实际校验证据引用。标签、字典、修饰词、原子及来源映射按真实需求输出。行列表沿用 CSV，历史 Excel 原件保留；不新增占位空产物，不强制重建所有旧报告。稳定文件名与政策版本、标准版本、历史产物版本分离，Git 记录资产修订；历史来源可追溯。跨专业共享编码、原子与标签规则只有一个权威维护位置，现有格式为满足交付而重复输出的行需验证一致，不直接删掉必需行。
 
 ### 5.2 校验与审批
 
@@ -207,9 +186,11 @@ README 记录原政策/指南路径及适用版本、解析标准和字典版本
 
 验收条件：所有原有资产有明确去向，业务字段与有效历史信息不因迁移丢失；公共语义及规则有清晰维护者；来源及版本可以追溯；真实文件链接可用；无多余空层级；关键差异明确且未决项未被伪装为已确认。目录迁移不同时执行大规模语义重构。
 
+后续质量指标目录优化按 [10](10-quality-indicator-directory-design.md) 执行：先完善总览和领域导航，再补充专题上下文，随后进行无业务口径变化的目录整理，最后分批评审跨来源复用和真实差异。此次保存方案不执行迁移或重新审批。
+
 ## 9. 讨论依据
 
-[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md) · [23 初始目录规划](../discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md) · [24 扁平优先](../discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md) · [25 政策归属](../discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md)。本方案为当前设计基线，第一轮目录已迁移，不代表全部 CSV、Excel、政策原文已经复核。
+[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md) · [23 初始目录规划](../discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md) · [24 扁平优先](../discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md) · [25 政策归属](../discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md) · [26 质量指标目录规划](../discussions/transcripts/26-2026-12-03-quality-indicator-directory-design.md)。本方案为当前设计基线，第一轮目录已迁移，不代表全部 CSV、Excel、政策原文已经复核。
 
 ## 实施记录
 
