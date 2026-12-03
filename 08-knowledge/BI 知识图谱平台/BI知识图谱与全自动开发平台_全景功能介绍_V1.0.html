@@ -1,0 +1,2610 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="BI 知识图谱与全自动开发平台全景功能介绍：面向新了解平台的研发与产品同学，快速掌握平台定位、核心功能模块、16 个 AI Skill、端到端自动化流水线、产品研发协作模式、技术架构与后续演示路线。">
+<link rel="icon" href="data:,">
+<title>BI 知识图谱与全自动开发平台 · 全景功能介绍（研发 & 产品速览）</title>
+<style>
+:root {
+  --bg: #f3f6fa;
+  --paper: #ffffff;
+  --paper-soft: #f8fafc;
+  --paper-tint: #f1f5fa;
+  --ink: #132234;
+  --ink-2: #3a4a5c;
+  --muted: #5b6b7f;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+
+  --navy: #0d2136;
+  --navy-mid: #153552;
+  --navy-soft: #1e4268;
+
+  --brand: #0d66bd;
+  --brand-hover: #0a4f95;
+  --brand-bg: #e8f2fd;
+  --brand-bd: #b3d4f7;
+
+  --teal: #0d6b61;
+  --teal-bg: #ecf7f4;
+  --teal-bd: #9fd3c8;
+
+  --indigo: #3730a3;
+  --indigo-bg: #eef2ff;
+  --indigo-bd: #a5b4fc;
+
+  --amber: #8a4b08;
+  --amber-bg: #fff6e5;
+  --amber-bd: #e5b774;
+
+  --purple: #6b21a8;
+  --purple-bg: #f5f3ff;
+  --purple-bd: #c4b5fd;
+
+  --green: #166534;
+  --green-bg: #ecfdf3;
+  --green-bd: #86efac;
+
+  --rose: #b91c1c;
+  --rose-bg: #fef2f2;
+  --rose-bd: #fecaca;
+
+  --slate: #475569;
+  --slate-bg: #f1f5f9;
+  --slate-bd: #cbd5e1;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05), 0 1px 3px rgba(15, 23, 42, .04);
+  --shadow-md: 0 10px 28px -8px rgba(13, 33, 54, .09), 0 2px 6px rgba(13, 33, 54, .04);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  font: 14.5px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 440px at 88% -6%, rgba(13, 102, 189, .08), transparent 65%),
+    radial-gradient(960px 380px at 8% 0%, rgba(13, 107, 97, .07), transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--brand); text-decoration: none; }
+a:hover { color: var(--brand-hover); text-decoration: underline; }
+button, input { font: inherit; }
+:focus-visible { outline: 2.5px solid var(--brand); outline-offset: 2px; border-radius: 5px; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -.01em; }
+code {
+  font-family: var(--mono);
+  font-size: .84em;
+  background: #f1f5f9;
+  color: #1e3a5f;
+  border: 1px solid #e2e8f0;
+  padding: .06em .36em;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+/* ==================== Layout Shell ==================== */
+.layout {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 18px 20px 64px;
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.layout.rail-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1360px;
+}
+.layout.rail-collapsed .rail { display: none; }
+
+.rail {
+  position: sticky;
+  top: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 14px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+}
+.rail-brand {
+  padding: 0 4px 11px;
+  border-bottom: 1px solid var(--line);
+}
+.rail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.rail-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-bg);
+  border: 1px solid var(--teal-bd);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+.rail-collapse-btn {
+  border: 1px solid var(--line);
+  background: var(--paper-soft);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.rail-collapse-btn:hover { color: var(--ink); border-color: var(--line-strong); background: #fff; }
+.rail-brand strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.rail-brand span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.rail-nav { display: flex; flex-direction: column; gap: 3px; }
+.rail-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font-size: 12.8px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.rail-nav a:hover { background: var(--paper-soft); color: var(--ink); text-decoration: none; }
+.rail-nav a.active {
+  background: var(--brand-bg);
+  color: var(--brand);
+  font-weight: 700;
+}
+.rail-num {
+  flex: 0 0 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--slate-bg);
+  color: var(--slate);
+}
+.rail-nav a.active .rail-num {
+  background: var(--brand);
+  color: #fff;
+}
+
+.rail-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rail-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  padding: 0 4px;
+}
+.rail-print-btn {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--paper-soft);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.rail-print-btn:hover { background: var(--brand-bg); border-color: var(--brand-bd); color: var(--brand); }
+
+.rail-expand-fab {
+  display: none;
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  z-index: 50;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 650;
+  box-shadow: 0 8px 22px rgba(13, 33, 54, .25);
+  cursor: pointer;
+}
+.rail-expand-fab:hover { background: var(--navy-mid); }
+.layout.rail-collapsed .rail-expand-fab { display: inline-flex; }
+
+/* ==================== Main Sections ==================== */
+.main { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 32px 34px 28px;
+  color: #eef6ff;
+  background: linear-gradient(135deg, #0b1f33 0%, #143657 54%, #0f4c50 100%);
+  box-shadow: var(--shadow-md);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(520px 260px at 92% 14%, rgba(56, 189, 248, .18), transparent 60%),
+    radial-gradient(420px 220px at 14% 96%, rgba(45, 212, 191, .16), transparent 62%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .22);
+  color: #e2f1ff;
+  backdrop-filter: blur(6px);
+}
+.hero-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #41d79f;
+}
+.hero h1 {
+  font-size: clamp(24px, 2.7vw, 33px);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -.015em;
+}
+.hero-lead {
+  margin-top: 10px;
+  max-width: 920px;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: #cfe4f9;
+}
+.hero-lead strong { color: #ffffff; font-weight: 700; }
+
+.hero-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: transform .12s, background .15s;
+}
+.btn-hero:hover { text-decoration: none; transform: translateY(-1px); }
+.btn-hero-primary {
+  background: #ffffff;
+  color: var(--navy);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
+}
+.btn-hero-primary:hover { background: #e8f2fd; color: var(--navy); }
+.btn-hero-ghost {
+  background: rgba(255, 255, 255, .11);
+  color: #eef6ff;
+  border: 1px solid rgba(255, 255, 255, .26);
+}
+.btn-hero-ghost:hover { background: rgba(255, 255, 255, .2); color: #fff; }
+
+.hero-kpis {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.kpi-card {
+  background: rgba(255, 255, 255, .09);
+  border: 1px solid rgba(255, 255, 255, .17);
+  border-radius: 12px;
+  padding: 13px 15px;
+  backdrop-filter: blur(4px);
+}
+.kpi-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+.kpi-val span { font-size: 13px; font-weight: 600; color: #7dd3fc; margin-left: 3px; }
+.kpi-label {
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #e2f1ff;
+}
+.kpi-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #b5d1eb;
+}
+
+/* Section Card */
+.sec {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 26px 28px 28px;
+  scroll-margin-top: 18px;
+}
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.sec-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--brand);
+  background: var(--brand-bg);
+  border: 1px solid var(--brand-bd);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 7px;
+}
+.sec-head h2 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.sec-desc {
+  margin-top: 5px;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 860px;
+}
+.sec-tag {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 650;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+/* Callout */
+.callout {
+  display: flex;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 11px;
+  border: 1px solid var(--brand-bd);
+  border-left: 4px solid var(--brand);
+  background: var(--brand-bg);
+  color: var(--ink);
+  font-size: 13.8px;
+}
+.callout.teal { border-color: var(--teal-bd); border-left-color: var(--teal); background: var(--teal-bg); }
+.callout.amber { border-color: var(--amber-bd); border-left-color: var(--amber); background: var(--amber-bg); }
+.callout.purple { border-color: var(--purple-bd); border-left-color: var(--purple); background: var(--purple-bg); }
+.callout-icon { font-size: 17px; line-height: 1.4; flex-shrink: 0; }
+.callout strong { color: var(--ink); }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.b-ready { background: var(--green-bg); color: var(--green); border-color: var(--green-bd); }
+.b-plan { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-bd); }
+.b-proto { background: var(--slate-bg); color: var(--slate); border-color: var(--slate-bd); }
+.b-llm { background: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-bd); }
+.b-det { background: var(--teal-bg); color: var(--teal); border-color: var(--teal-bd); }
+.b-warn { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-bd); }
+.b-brand { background: var(--brand-bg); color: var(--brand); border-color: var(--brand-bd); }
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+/* Pillar / Value Cards */
+.pillar-card {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 18px 18px 16px;
+  background: var(--paper-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.pillar-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--brand);
+}
+.pillar-card.c-teal::before { background: var(--teal); }
+.pillar-card.c-indigo::before { background: var(--indigo); }
+.pillar-num {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--brand);
+}
+.pillar-card.c-teal .pillar-num { color: var(--teal); }
+.pillar-card.c-indigo .pillar-num { color: var(--indigo); }
+.pillar-card h3 { font-size: 16px; font-weight: 750; color: var(--ink); }
+.pillar-card p { font-size: 13.5px; color: var(--ink-2); }
+.pillar-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chip {
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-weight: 550;
+}
+
+/* Before / After Compare */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.compare-item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.cmp-before {
+  background: var(--rose-bg);
+  border: 1px solid var(--rose-bd);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.cmp-after {
+  background: var(--green-bg);
+  border: 1px solid var(--green-bd);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.cmp-tag { font-size: 11px; font-weight: 800; margin-bottom: 3px; }
+.cmp-before .cmp-tag { color: var(--rose); }
+.cmp-after .cmp-tag { color: var(--green); }
+.cmp-text { font-size: 13px; color: var(--ink); line-height: 1.5; }
+.cmp-arrow { text-align: center; font-weight: 800; color: var(--muted); font-size: 16px; }
+
+/* Portal UI Mini Anatomy Mockup */
+.portal-mock {
+  margin-top: 20px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #173a58;
+  background: #020914;
+  color: #dcecff;
+  box-shadow: var(--shadow-md);
+}
+.pm-topbar {
+  background: #081a2e;
+  border-bottom: 1px solid #143957;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pm-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 750;
+  color: #fff;
+}
+.pm-brand-dot {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: linear-gradient(135deg, #258fff, #2ed4e6);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; color: #020914;
+}
+.pm-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+.pm-tab {
+  font-size: 11.5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  color: #9ab3cc;
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid transparent;
+}
+.pm-tab.active {
+  color: #fff;
+  background: #0a2d50;
+  border-color: #258fff;
+  font-weight: 700;
+}
+.pm-right { display: flex; align-items: center; gap: 7px; font-size: 11.5px; }
+.pm-todo-pill {
+  background: rgba(240, 163, 60, .18);
+  border: 1px solid #f0a33c;
+  color: #ffd08a;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.pm-gear {
+  background: #0d253d;
+  border: 1px solid #22506f;
+  color: #8cc2ff;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.pm-body {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+}
+.pm-side {
+  background: #061526;
+  border-right: 1px solid #143957;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+}
+.pm-side-item {
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: #9ab3cc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pm-side-item.active {
+  background: #0a2d50;
+  color: #ffffff;
+  border-left: 3px solid #258fff;
+  font-weight: 650;
+}
+.pm-side-code { font-family: var(--mono); font-size: 10.5px; color: #55b6fb; }
+.pm-content {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pm-crumb {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #102f48;
+  font-size: 12px;
+}
+.pm-scope {
+  background: #0a2038;
+  border: 1px solid #258fff;
+  color: #7cc4ff;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: 650;
+}
+.pm-annotations {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.pm-note {
+  background: #071727;
+  border: 1px solid #163b5c;
+  border-radius: 9px;
+  padding: 10px 11px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #b8d2ec;
+}
+.pm-note strong { display: block; color: #55b6fb; margin-bottom: 3px; font-size: 12.2px; }
+.portal-mock code {
+  background: rgba(37, 143, 255, .16);
+  color: #8cc2ff;
+  border-color: #1f507a;
+}
+
+/* ==================== Role Switcher ==================== */
+.role-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.role-btn {
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--paper-soft);
+  cursor: pointer;
+  transition: all .15s;
+}
+.role-btn:hover { border-color: var(--line-strong); background: #fff; }
+.role-btn .r-code {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+  background: var(--slate-bg);
+  color: var(--slate);
+}
+.role-btn strong { display: block; font-size: 14.5px; color: var(--ink); }
+.role-btn span { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+
+.role-btn[data-role="product"].active { border-color: var(--teal); background: var(--teal-bg); }
+.role-btn[data-role="product"].active .r-code { background: var(--teal); color: #fff; }
+.role-btn[data-role="developer"].active { border-color: var(--indigo); background: var(--indigo-bg); }
+.role-btn[data-role="developer"].active .r-code { background: var(--indigo); color: #fff; }
+.role-btn[data-role="dev_admin"].active { border-color: var(--amber); background: var(--amber-bg); }
+.role-btn[data-role="dev_admin"].active .r-code { background: var(--amber); color: #fff; }
+.role-btn[data-role="admin_impl"].active { border-color: var(--brand); background: var(--brand-bg); }
+.role-btn[data-role="admin_impl"].active .r-code { background: var(--brand); color: #fff; }
+
+.role-panel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  background: var(--paper-soft);
+}
+.role-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.role-header h3 { font-size: 17px; color: var(--ink); }
+.role-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 16px;
+}
+.role-step {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 13px;
+}
+.role-step-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.role-step strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 4px; }
+.role-step p { font-size: 12.6px; color: var(--ink-2); line-height: 1.5; }
+.role-footer {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-strong);
+}
+.role-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13px;
+}
+.role-box strong { display: block; margin-bottom: 6px; font-size: 12.8px; color: var(--ink); }
+
+/* ==================== Filterable Module Map ==================== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill-btn {
+  border: 1px solid var(--line);
+  background: var(--paper-soft);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .14s;
+}
+.pill-btn:hover { border-color: var(--line-strong); background: #fff; color: var(--ink); }
+.pill-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.search-box {
+  position: relative;
+  min-width: 230px;
+  flex: 0 1 280px;
+}
+.search-box input {
+  width: 100%;
+  padding: 6px 12px 6px 32px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+}
+.search-box::before {
+  content: "⌕";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 14px;
+  pointer-events: none;
+}
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 12.8px;
+  color: var(--muted);
+}
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.mod-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 15px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.mod-card:hover { border-color: var(--brand-bd); box-shadow: var(--shadow-sm); }
+.mod-card.is-proto { background: #fafbfc; border-style: dashed; }
+.mod-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mod-code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 750;
+  color: var(--brand);
+  background: var(--brand-bg);
+  padding: 1px 7px;
+  border-radius: 6px;
+}
+.mod-card.is-proto .mod-code { background: var(--slate-bg); color: var(--slate); }
+.mod-title { font-size: 14.5px; font-weight: 750; color: var(--ink); }
+.mod-desc { font-size: 12.9px; color: var(--ink-2); line-height: 1.54; flex: 1; }
+.mod-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ==================== Pipeline Explorer ==================== */
+.phase-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.phase-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--paper-soft);
+  cursor: pointer;
+  transition: all .15s;
+}
+.phase-btn:hover { background: #fff; border-color: var(--line-strong); }
+.phase-btn.active { border-color: var(--brand); background: var(--brand-bg); }
+.phase-btn.p-plan.active { border-color: var(--purple); background: var(--purple-bg); }
+.phase-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.phase-btn strong { display: block; font-size: 14px; color: var(--ink); }
+.phase-btn small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+
+.pipeline-stage-box {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: var(--paper-soft);
+}
+.step-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.step-node {
+  flex: 1 1 190px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px 13px;
+  position: relative;
+}
+.step-node.is-gate {
+  border-color: var(--amber-bd);
+  background: var(--amber-bg);
+}
+.step-node.is-plan {
+  border-style: dashed;
+  border-color: var(--purple-bd);
+  background: var(--purple-bg);
+}
+.step-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--brand);
+}
+.step-node.is-gate .step-num { color: var(--amber); }
+.step-node.is-plan .step-num { color: var(--purple); }
+.step-node h4 { margin-top: 3px; font-size: 13.5px; color: var(--ink); }
+.step-node p { margin-top: 4px; font-size: 12.2px; color: var(--ink-2); line-height: 1.48; }
+
+/* Skill Cards */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.skill-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.skill-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.skill-head h4 { font-size: 14.5px; color: var(--ink); }
+.skill-id { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.skill-io {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 12.2px;
+}
+.skill-io strong { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.skill-val { font-size: 12.9px; color: var(--ink-2); line-height: 1.5; }
+
+/* SVG Diagrams */
+.diagram-wrap {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fcfdff;
+  padding: 16px;
+  overflow-x: auto;
+}
+.diagram-wrap svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.diagram-cap {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12.2px;
+  color: var(--muted);
+}
+
+/* Tables */
+.tbl-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-top: 14px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #fff;
+}
+th, td {
+  padding: 10px 13px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  background: var(--paper-soft);
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafcff; }
+
+/* Safety Cards */
+.guard-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 17px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.guard-top { display: flex; align-items: center; gap: 9px; }
+.guard-icon {
+  width: 32px; height: 32px; border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+  background: var(--brand-bg);
+}
+.guard-card h3 { font-size: 14.8px; color: var(--ink); }
+.guard-card p { font-size: 13px; color: var(--ink-2); line-height: 1.56; }
+
+/* Roadmap */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.rm-col {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 18px 18px 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rm-col.now { border-top: 4px solid var(--green); }
+.rm-col.next { border-top: 4px solid var(--brand); }
+.rm-col.future { border-top: 4px solid var(--purple); }
+.rm-col h3 { font-size: 15.8px; color: var(--ink); }
+.rm-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rm-list li {
+  font-size: 13px;
+  color: var(--ink-2);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.52;
+}
+.rm-list li::before {
+  content: "•";
+  position: absolute;
+  left: 3px;
+  font-weight: 900;
+  color: var(--brand);
+}
+.rm-col.now .rm-list li::before { color: var(--green); }
+.rm-col.future .rm-list li::before { color: var(--purple); }
+
+/* Demo Storyline & Glossary */
+.demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 15px;
+  border-radius: 11px;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.demo-progress-track {
+  width: 180px;
+  height: 8px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 8px;
+}
+.demo-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--brand), var(--teal));
+  transition: width .2s ease;
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.demo-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.demo-card:hover { border-color: var(--brand-bd); }
+.demo-card.checked { background: var(--green-bg); border-color: var(--green-bd); }
+.demo-check {
+  flex: 0 0 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 6px;
+  border: 2px solid var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: transparent;
+  background: #fff;
+}
+.demo-card.checked .demo-check {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.demo-body { flex: 1; min-width: 0; }
+.demo-body h4 { font-size: 14.2px; color: var(--ink); }
+.demo-body p { margin-top: 4px; font-size: 12.8px; color: var(--ink-2); line-height: 1.5; }
+.demo-watch {
+  margin-top: 7px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.8px;
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 12px;
+}
+.term-card {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px 14px;
+  background: var(--paper-soft);
+}
+.term-card strong { display: block; font-size: 13.5px; color: var(--navy); margin-bottom: 4px; }
+.term-card p { font-size: 12.5px; color: var(--ink-2); line-height: 1.52; }
+
+.sub-title {
+  margin-top: 22px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 750;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sub-title::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--brand);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 28px;
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper-soft);
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+  padding: 8px 0 4px;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 1120px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: none; }
+  .hero-kpis, .role-tabs, .role-steps, .phase-tabs, .pm-annotations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .module-grid, .glossary-grid, .roadmap-grid, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .layout { padding: 12px 12px 44px; }
+  .hero { padding: 22px 18px; }
+  .sec { padding: 18px 16px; }
+  .hero-kpis, .grid-2, .grid-3, .grid-4, .compare-grid, .role-tabs, .role-steps, .role-footer, .phase-tabs, .module-grid, .skill-grid, .roadmap-grid, .demo-grid, .glossary-grid, .pm-body, .pm-annotations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compare-item { grid-template-columns: minmax(0, 1fr); }
+  .cmp-arrow { transform: rotate(90deg); }
+}
+
+/* ==================== Print ==================== */
+@media print {
+  body { background: #fff; }
+  .rail, .rail-expand-fab, .hero-actions, .toolbar, .demo-bar { display: none !important; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .sec { box-shadow: none; break-inside: avoid-page; margin-bottom: 14px; border: 1px solid #cbd5e1; }
+  .hero { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="layout" id="appLayout">
+  <!-- Collapsible Left TOC Rail -->
+  <aside class="rail" aria-label="文档章节目录">
+    <div class="rail-brand">
+      <div class="rail-top">
+        <span class="rail-badge">研发 & 产品速览</span>
+        <button class="rail-collapse-btn" id="collapseRailBtn" type="button" title="收起侧栏以便宽屏投影">收起</button>
+      </div>
+      <strong>BI 知识图谱平台</strong>
+      <span>Winning Data Intelligence</span>
+    </div>
+
+    <nav class="rail-nav" id="railNav">
+      <a href="#sec-overview" class="active"><span class="rail-num">1</span>一句话读懂平台</a>
+      <a href="#sec-roles"><span class="rail-num">2</span>按角色对号入座</a>
+      <a href="#sec-modules"><span class="rail-num">3</span>全平台功能地图</a>
+      <a href="#sec-pipeline"><span class="rail-num">4</span>全自动研发流水线</a>
+      <a href="#sec-safety"><span class="rail-num">5</span>防幻觉与安全门禁</a>
+      <a href="#sec-arch"><span class="rail-num">6</span>技术架构与外部集成</a>
+      <a href="#sec-roadmap"><span class="rail-num">7</span>已落地与演进路线</a>
+      <a href="#sec-demo"><span class="rail-num">8</span>演示跟随与术语表</a>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="rail-meta">
+        数据基线：<code>BI知识库图谱</code> 现网代码 + 2026-12 最新方案（含 V1.3）<br>
+        阅读时长：约 8–10 分钟
+      </div>
+      <button class="rail-print-btn" type="button" onclick="window.print()">打印 / 导出 PDF</button>
+    </div>
+  </aside>
+
+  <button class="rail-expand-fab" id="expandRailBtn" type="button">☰ 展开目录</button>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- ==================== HERO ==================== -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-pills">
+          <span class="hero-pill"><span class="dot"></span>新了解研发 & 产品必读导览</span>
+          <span class="hero-pill">知识图谱统一门户 · Winning Data Intelligence</span>
+          <span class="hero-pill">实机演示前 10 分钟建立全景认知</span>
+        </div>
+        <h1>BI 知识图谱与全自动开发平台 · 全景功能介绍</h1>
+        <p class="hero-lead">
+          这不是一个普通的文档库，也不是孤立的 AI 写代码脚本。它把分散在政策文件、指标表、数仓模型、ETL 脚本、BI 画布与个人经验中的资产沉淀为<strong>可治理的“统一规则大脑”</strong>——对外提供<strong>图谱探索、语义检索、证据化问答与四层血缘追溯</strong>，对内驱动 <strong>TFS 接单 → 16 个 AI Skill 自动研发 → DEV 建表/Bitool/DataFactory 落地 → 成果回流知识库</strong> 的完整闭环。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-hero btn-hero-primary" href="#sec-roles">按我的角色快速看 →</a>
+          <a class="btn-hero btn-hero-ghost" href="#sec-modules">浏览全平台 7 大工作域菜单</a>
+          <a class="btn-hero btn-hero-ghost" href="#sec-pipeline">看懂 17→20 步自动研发链</a>
+          <a class="btn-hero btn-hero-ghost" href="#sec-demo">打开实机演示跟随路线</a>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="kpi-card">
+            <div class="kpi-val">30<span>个实页</span></div>
+            <div class="kpi-label">已实现门户功能页</div>
+            <div class="kpi-sub">29 个授权菜单 + 原文阅读页 KG-01A（另有 16 项二期原型）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">16<span>个 Skills</span></div>
+            <div class="kpi-label">已上架受控 AI 能力</div>
+            <div class="kpi-sub">7 个大模型生成型 + 9 个确定性校验与落地型</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">17 → 20<span>步</span></div>
+            <div class="kpi-label">端到端自动研发流水线</div>
+            <div class="kpi-sub">1–17 步 DEV 全链路已跑通；18–20 步 V1.3 规划中</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">12 层<span>48 类实体</span></div>
+            <div class="kpi-label">知识图谱本体资产</div>
+            <div class="kpi-sub">政策 → 指标 → 字典 → 五层模型 → 血缘 → 画布规则</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 1: OVERVIEW ==================== -->
+    <section class="sec" id="sec-overview">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">Section 01 · 核心定位</span>
+          <h2>一句话读懂：这平台到底是什么、解决什么痛点？</h2>
+          <p class="sec-desc">如果只用 30 秒向新同事介绍这个平台，把它记成<strong>“三大支柱 + 一个越用越聪明的知识飞轮”</strong>即可。</p>
+        </div>
+        <span class="sec-tag">建立全局心智模型</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="pillar-card">
+          <span class="pillar-num">PILLAR 01 · 知识底座</span>
+          <h3>管住资产、立好规矩</h3>
+          <p>把政策原文、42 列指标口径、五大受控字典、ODS→ADS 五层表结构、ETL 源码、BI 画布和校验规则统一入库，保留真源与版本，不再散落在个人电脑里。</p>
+          <div class="pillar-chips">
+            <span class="chip">7 类知识目录</span>
+            <span class="chip">Rules-as-Knowledge</span>
+            <span class="chip">真源版本不可变</span>
+          </div>
+        </div>
+
+        <div class="pillar-card c-teal">
+          <span class="pillar-num">PILLAR 02 · 智能应用</span>
+          <h3>查得快、问得准、追得清</h3>
+          <p>支持中文语义搜指标、关系图谱一跳展开、带 <code>[E1]</code> 原文/SQL 引用的防幻觉问答、改政策查下游影响范围，以及从 BI 指标一路穿透到 ODS 源表的四层血缘。</p>
+          <div class="pillar-chips">
+            <span class="chip">混合语义检索</span>
+            <span class="chip">证据化 GraphRAG</span>
+            <span class="chip">四层指标血缘</span>
+          </div>
+        </div>
+
+        <div class="pillar-card c-indigo">
+          <span class="pillar-num">PILLAR 03 · 自动生产</span>
+          <h3>需求进来，工具落地出去</h3>
+          <p>自动接住 TFS 需求，按图谱同一套规则串联 16 个 AI Skill，完成政策解读、指标拆解、分层建模、ETL 生成、DEV 建表及 Bitool / DataFactory 作业与指标草稿创建。</p>
+          <div class="pillar-chips">
+            <span class="chip">TFS 协同接单</span>
+            <span class="chip">三级人工门禁</span>
+            <span class="chip">AU-09 成果回流</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flywheel SVG -->
+      <div class="diagram-wrap" aria-label="知识图谱与全自动开发飞轮闭环示意图">
+        <svg viewBox="0 0 1040 218" width="1040" height="218" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d66bd"/>
+            </marker>
+            <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d6b61"/>
+            </marker>
+          </defs>
+          <!-- Top Track Label -->
+          <text x="24" y="24" font-size="12" font-weight="700" fill="#5b6b7f">正向业务价值链（需求 → 知识驱动 AI 自动化生产 → 工具落地）</text>
+
+          <!-- 5 Step Boxes -->
+          <rect x="20" y="38" width="176" height="92" rx="12" fill="#ecf7f4" stroke="#9fd3c8" stroke-width="1.5"/>
+          <text x="34" y="61" font-size="11" font-weight="800" fill="#0d6b61">STEP 1 · 知识沉淀</text>
+          <text x="34" y="83" font-size="13.5" font-weight="700" fill="#132234">政策 · 指标 · 规则</text>
+          <text x="34" y="103" font-size="11.5" fill="#425466">专科入链 / OM 血缘</text>
+          <text x="34" y="119" font-size="11.5" fill="#425466">8 套规则卡 + 48 类本体</text>
+
+          <line x1="196" y1="84" x2="224" y2="84" stroke="#0d66bd" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+          <rect x="228" y="38" width="176" height="92" rx="12" fill="#e8f2fd" stroke="#b3d4f7" stroke-width="1.5"/>
+          <text x="242" y="61" font-size="11" font-weight="800" fill="#0d66bd">STEP 2 · 检索与分析</text>
+          <text x="242" y="83" font-size="13.5" font-weight="700" fill="#132234">图谱 · 问答 · 血缘</text>
+          <text x="242" y="103" font-size="11.5" fill="#425466">产品查重 / 查口径依据</text>
+          <text x="242" y="119" font-size="11.5" fill="#425466">研发查表字段与影响面</text>
+
+          <line x1="404" y1="84" x2="432" y2="84" stroke="#0d66bd" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+          <rect x="436" y="38" width="180" height="92" rx="12" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+          <text x="450" y="61" font-size="11" font-weight="800" fill="#3730a3">STEP 3 · AI 自动研发</text>
+          <text x="450" y="83" font-size="13.5" font-weight="700" fill="#132234">AU-03 + 16 Skills</text>
+          <text x="450" y="103" font-size="11.5" fill="#425466">TFS 接单 → 拆指标 →</text>
+          <text x="450" y="119" font-size="11.5" fill="#425466">DWS/HDW/ADS 建模+ETL</text>
+
+          <line x1="616" y1="84" x2="644" y2="84" stroke="#0d66bd" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+          <rect x="648" y="38" width="176" height="92" rx="12" fill="#fff6e5" stroke="#e5b774" stroke-width="1.5"/>
+          <text x="662" y="61" font-size="11" font-weight="800" fill="#8a4b08">STEP 4 · 受控落地</text>
+          <text x="662" y="83" font-size="13.5" font-weight="700" fill="#132234">建表 & 可视化草稿</text>
+          <text x="662" y="103" font-size="11.5" fill="#425466">Gate 人工把关后执行：</text>
+          <text x="662" y="119" font-size="11.5" fill="#425466">DEV 建表 / Bitool / DF</text>
+
+          <line x1="824" y1="84" x2="852" y2="84" stroke="#0d66bd" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+          <rect x="856" y="38" width="164" height="92" rx="12" fill="#ecfdf3" stroke="#86efac" stroke-width="1.5"/>
+          <text x="870" y="61" font-size="11" font-weight="800" fill="#166534">STEP 5 · 审核回流</text>
+          <text x="870" y="83" font-size="13.5" font-weight="700" fill="#132234">AU-09 → KG-08</text>
+          <text x="870" y="103" font-size="11.5" fill="#425466">结单产物打包送审</text>
+          <text x="870" y="119" font-size="11.5" fill="#425466">批准入图反哺下一次</text>
+
+          <!-- Feedback loop arrow -->
+          <path d="M 938 130 L 938 176 Q 938 188 926 188 L 120 188 Q 108 188 108 176 L 108 134" fill="none" stroke="#0d6b61" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrTeal)"/>
+          <rect x="330" y="172" width="380" height="28" rx="14" fill="#ecf7f4" stroke="#9fd3c8"/>
+          <text x="520" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#0d6b61">知识飞轮：新交付的指标、模型、ETL 经审核沉淀入图，下次直接复用查重</text>
+        </svg>
+      </div>
+
+      <h3 class="sub-title">为什么一定要建它？（传统痛点 vs 本平台带来的改变）</h3>
+      <div class="compare-grid">
+        <div class="compare-item">
+          <div class="cmp-before">
+            <div class="cmp-tag">旧痛点 · 看不见 & 找不到</div>
+            <div class="cmp-text">政策文档、指标 Excel、建表 SQL、规则散在各处，查一个指标的完整来源与口径要到处问老同事。</div>
+          </div>
+          <div class="cmp-arrow">→</div>
+          <div class="cmp-after">
+            <div class="cmp-tag">平台解法 · 统一图谱 & 证据问答</div>
+            <div class="cmp-text">7 大目录一站式浏览 + 中文向量语义搜指标 + GraphRAG 带原页/SQL 引用回答，找不到证据直接拒答。</div>
+          </div>
+        </div>
+
+        <div class="compare-item">
+          <div class="cmp-before">
+            <div class="cmp-tag">旧痛点 · 改不全 & 规则两张皮</div>
+            <div class="cmp-text">政策或底表一改，不知道波及哪些指标和报表；建模文档写的规范和实际开发校验各说各话。</div>
+          </div>
+          <div class="cmp-arrow">→</div>
+          <div class="cmp-after">
+            <div class="cmp-tag">平台解法 · 影响分析 & 同源规则</div>
+            <div class="cmp-text">上下游影响分析 + 四层表/列血缘一眼看全；8 套规则卡 + 11 个校验器确保 AI 生成与审核吃同一份规矩。</div>
+          </div>
+        </div>
+
+        <div class="compare-item">
+          <div class="cmp-before">
+            <div class="cmp-tag">旧痛点 · 重复造轮子 & 手工繁琐</div>
+            <div class="cmp-text">新指标从读政策、拆 42 列、画表结构、写 SQL 到在 Bitool/DataFactory 逐个手工配节点，耗时且易出错。</div>
+          </div>
+          <div class="cmp-arrow">→</div>
+          <div class="cmp-after">
+            <div class="cmp-tag">平台解法 · 17 步全自动流水线</div>
+            <div class="cmp-text">TFS 需求自动解析 + 优先复用既有 HDW 表 + AI 生成模型与 ETL + 一键受控建表和创建可视化/指标草稿。</div>
+          </div>
+        </div>
+
+        <div class="compare-item">
+          <div class="cmp-before">
+            <div class="cmp-tag">旧痛点 · 交接断层 & 资产难沉淀</div>
+            <div class="cmp-text">产品提单后研发手工来回沟通；项目做完产出留在本地目录，下个专科继续从零摸索。</div>
+          </div>
+          <div class="cmp-arrow">→</div>
+          <div class="cmp-after">
+            <div class="cmp-tag">平台解法 · TFS 联动 & 回流闭环</div>
+            <div class="cmp-text">Gate 1 确认自动回写 TFS「已分析」，研发建子任务自动接棒开跑；结单走 AU-09 送审入图持续复利。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portal UI Anatomy Preview -->
+      <h3 class="sub-title">提前认脸：实机演示时你会看到的真实门户界面长这样</h3>
+      <p style="font-size:13.3px;color:var(--muted);margin-bottom:10px;">
+        线上门户目前为<strong>深海暗色控制台风格</strong>（浅色主题 V0.7 已评审定稿待上线）。记住下面 4 个固定区域，演示切页面时就不会迷路：
+      </p>
+      <div class="portal-mock" aria-label="知识图谱统一门户真实界面结构示意">
+        <div class="pm-topbar">
+          <div class="pm-brand"><span class="pm-brand-dot">KG</span>知识图谱统一门户</div>
+          <div class="pm-tabs">
+            <span class="pm-tab">工作台</span>
+            <span class="pm-tab">知识目录</span>
+            <span class="pm-tab">知识应用</span>
+            <span class="pm-tab">知识治理</span>
+            <span class="pm-tab active">自动化协同</span>
+            <span class="pm-tab">运营管理</span>
+          </div>
+          <div class="pm-right">
+            <span class="pm-todo-pill">待办 3</span>
+            <span class="pm-gear">⚙ 系统管理</span>
+          </div>
+        </div>
+        <div class="pm-body">
+          <div class="pm-side">
+            <div class="pm-side-item"><span>Skill 与 API 目录</span><span class="pm-side-code">AU-01</span></div>
+            <div class="pm-side-item"><span>规则调用契约</span><span class="pm-side-code">AU-02</span></div>
+            <div class="pm-side-item active"><span>自动化任务中心</span><span class="pm-side-code">AU-03</span></div>
+            <div class="pm-side-item"><span>新增专科入链</span><span class="pm-side-code">AU-07</span></div>
+            <div class="pm-side-item"><span>OM 血缘接入</span><span class="pm-side-code">AU-08</span></div>
+            <div class="pm-side-item"><span>数据回流</span><span class="pm-side-code">AU-09</span></div>
+          </div>
+          <div class="pm-content">
+            <div class="pm-crumb">
+              <span>自动化协同 / <strong style="color:#fff">自动化任务中心（AU-03）</strong> &nbsp;<span style="color:#55b6fb">?</span></span>
+              <span class="pm-scope">专业范围：产科（OB） ▾</span>
+            </div>
+            <div class="pm-annotations">
+              <div class="pm-note">
+                <strong>① 顶部 6 大一级模块</strong>
+                按角色权限动态显示：工作台、目录、应用、治理、自动化、运营；右上齿轮进系统管理（SM）。
+              </div>
+              <div class="pm-note">
+                <strong>② 顶栏独立待办胶囊</strong>
+                每 30 秒自动轮询 AU-03 协作待办（待确认/待指派/待补凭证等），点击直达对应工单。
+              </div>
+              <div class="pm-note">
+                <strong>③ 左侧子菜单与编号</strong>
+                带模块编码（如 <code>KA-02</code>、<code>AU-03</code>），支持关键词过滤；未开放原型不对业务角色显示。
+              </div>
+              <div class="pm-note">
+                <strong>④ 右上角「专业范围」</strong>
+                动态拉取已入链专科（如产科、骨科等），切换后图谱、目录、血缘、检索自动按专科聚焦。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: ROLE LENS ==================== -->
+    <section class="sec" id="sec-roles">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">Section 02 · 角色视角</span>
+          <h2>按角色对号入座：这个平台和我日常工作有什么关系？</h2>
+          <p class="sec-desc">平台内置 5 类稳定角色（每人单一角色 + 细粒度模块与动作授权）。点击下方角色卡片，秒看<strong>你平时用什么、怎么配合、演示时重点听哪几块</strong>。</p>
+        </div>
+        <span class="sec-tag">点击切换角色视角</span>
+      </div>
+
+      <div class="role-tabs" role="tablist" aria-label="用户角色视角切换">
+        <button class="role-btn active" data-role="product" type="button" role="tab" aria-selected="true">
+          <span class="r-code">PRODUCT</span>
+          <strong>我是产品人员</strong>
+          <span>查口径、审政策、做 Gate 1 需求确认</span>
+        </button>
+        <button class="role-btn" data-role="developer" type="button" role="tab" aria-selected="false">
+          <span class="r-code">DEVELOPER</span>
+          <strong>我是数据研发</strong>
+          <span>查血缘、审 AI 建模/ETL、推落地与回流</span>
+        </button>
+        <button class="role-btn" data-role="dev_admin" type="button" role="tab" aria-selected="false">
+          <span class="r-code">DEV_ADMIN</span>
+          <strong>我是研发负责人</strong>
+          <span>TFS 拆子任务、指派改派、双人复核把关</span>
+        </button>
+        <button class="role-btn" data-role="admin_impl" type="button" role="tab" aria-selected="false">
+          <span class="r-code">IMPLEMENTER / ADMIN</span>
+          <strong>我是实施 / 管理员</strong>
+          <span>实施查资产血缘；管理员管权限集成与运维</span>
+        </button>
+      </div>
+
+      <div class="role-panel" id="rolePanel"></div>
+    </section>
+
+    <!-- ==================== SECTION 3: FULL MODULE MAP ==================== -->
+    <section class="sec" id="sec-modules">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">Section 03 · 功能全景</span>
+          <h2>全平台功能地图：7 大工作域 × 46 个功能页面一目了然</h2>
+          <p class="sec-desc">严格核对 <code>module_catalog.py</code>：共 <strong>30 个已实现可用页面</strong>（29 个已开放菜单 + 隐藏政策原文阅读页 <code>KG-01A</code>）可现场直接演示；其余 16 个明确标为<strong>原型占位 / 规划未开放</strong>，避免演示预期混淆。</p>
+        </div>
+        <span class="sec-tag">支持分组、状态与关键词筛选</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="domainFilters">
+          <button class="pill-btn active" data-domain="all" type="button">全部工作域 (46)</button>
+          <button class="pill-btn" data-domain="workspace" type="button">工作台 (1)</button>
+          <button class="pill-btn" data-domain="catalog" type="button">知识目录 (8)</button>
+          <button class="pill-btn" data-domain="application" type="button">知识应用 (7)</button>
+          <button class="pill-btn" data-domain="governance" type="button">知识治理 (11)</button>
+          <button class="pill-btn" data-domain="automation" type="button">自动化协同 (9)</button>
+          <button class="pill-btn" data-domain="operations" type="button">运营管理 (5)</button>
+          <button class="pill-btn" data-domain="system" type="button">系统管理 (5)</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="modSearch" placeholder="搜功能、编号或关键词（如 血缘 / TFS / 语义）" aria-label="搜索平台功能">
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div class="filter-pills" id="statusFilters">
+          <button class="pill-btn active" data-status="all" type="button">全部状态 (46)</button>
+          <button class="pill-btn" data-status="ready" type="button">✅ 已实现可用 (30)</button>
+          <button class="pill-btn" data-status="proto" type="button">🔮 原型占位 / 未开放 (16)</button>
+        </div>
+        <span id="modCountText">当前展示 46 项功能</span>
+      </div>
+
+      <div class="module-grid" id="moduleGrid"></div>
+
+      <div class="callout teal" style="margin-top:16px;">
+        <span class="callout-icon">💡</span>
+        <div>
+          <strong>新同学防困惑提示：</strong>部分原型编号的真实业务能力已经提前落地在更顺手的页面中——例如指标批量导入、在线编辑、冲突复核与按专业导出已完整落地在 <strong><code>CAT-INDICATOR</code>（知识目录 → 指标）</strong>；Skill 规则契约试调落地在 <strong><code>AU-01</code></strong>；LLM 与集成配置落地在 <strong><code>SM-05</code></strong>。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: PIPELINE & SKILLS ==================== -->
+    <section class="sec" id="sec-pipeline">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">Section 04 · 王牌流水线</span>
+          <h2>端到端全自动研发（AU-03）与 16 个 AI Skill 武器库</h2>
+          <p class="sec-desc">从 TFS 提一条指标需求开始，平台如何在人工把关下自动跑完政策解读、指标拆解、分层建模、SQL 生成、DEV 建表与 Bitool/DataFactory 落地？点击下方 4 个阶段逐段拆解。</p>
+        </div>
+        <span class="sec-tag">1–17 步已实测全通 · 18–20 步 V1.3 规划</span>
+      </div>
+
+      <!-- 4-Phase Interactive Tabs -->
+      <div class="phase-tabs" id="phaseTabs" role="tablist">
+        <button class="phase-btn active" data-phase="p1" type="button" role="tab">
+          <div class="phase-top">
+            <span class="badge b-ready">已跑通</span>
+            <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted)">Steps 01–04</span>
+          </div>
+          <strong>Phase 1 · 需求准备与确认</strong>
+          <small>TFS 接单 → 政策/指标解析 → Gate 1</small>
+        </button>
+
+        <button class="phase-btn" data-phase="p2" type="button" role="tab">
+          <div class="phase-top">
+            <span class="badge b-ready">已跑通</span>
+            <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted)">Steps 05–10</span>
+          </div>
+          <strong>Phase 2 · AI 建模与 ETL 研发</strong>
+          <small>自动接棒 → 5 大开发 Skill → Gate 2</small>
+        </button>
+
+        <button class="phase-btn" data-phase="p3" type="button" role="tab">
+          <div class="phase-top">
+            <span class="badge b-ready">93 现网全通</span>
+            <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted)">Steps 11–17</span>
+          </div>
+          <strong>Phase 3 · DEV 建表与可视化落地</strong>
+          <small>ODR/HDW 建表 → Bitool/DF → v2 指标草稿</small>
+        </button>
+
+        <button class="phase-btn p-plan" data-phase="p4" type="button" role="tab">
+          <div class="phase-top">
+            <span class="badge b-plan">V1.3 规划 + AU-09</span>
+            <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted)">Steps 18–20</span>
+          </div>
+          <strong>Phase 4 · 打包终审与 TFS 交付</strong>
+          <small>5 目录导出打包 → Gate 3 → 提交 TFS & 回流</small>
+        </button>
+      </div>
+
+      <div class="pipeline-stage-box" id="pipelineStageBox"></div>
+
+      <!-- 5-Lane Collaboration Swimlane SVG -->
+      <h3 class="sub-title">产品 ↔ TFS ↔ 平台 ↔ 研发负责人 ↔ 普通研发：五泳道协作怎么配合？</h3>
+      <div class="diagram-wrap" aria-label="产品与研发五泳道协作流程图">
+        <svg viewBox="0 0 1060 366" width="1060" height="366" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+            </marker>
+          </defs>
+
+          <!-- Lane backgrounds -->
+          <rect x="8" y="8" width="1044" height="64" rx="8" fill="#ecf7f4" stroke="#cdeae2"/>
+          <rect x="8" y="78" width="1044" height="64" rx="8" fill="#f1f5f9" stroke="#dbe3ec"/>
+          <rect x="8" y="148" width="1044" height="68" rx="8" fill="#eef4fa" stroke="#cbddf0"/>
+          <rect x="8" y="222" width="1044" height="64" rx="8" fill="#fff6e5" stroke="#f0d4a4"/>
+          <rect x="8" y="292" width="1044" height="66" rx="8" fill="#eef2ff" stroke="#cbd2fc"/>
+
+          <!-- Lane Headers -->
+          <text x="22" y="36" font-size="12.5" font-weight="800" fill="#0d5e54">产品人员</text>
+          <text x="22" y="54" font-size="10.5" fill="#3c736b">PRODUCT</text>
+
+          <text x="22" y="106" font-size="12.5" font-weight="800" fill="#334155">TFS 2018</text>
+          <text x="22" y="124" font-size="10.5" fill="#64748b">需求任务源</text>
+
+          <text x="22" y="177" font-size="12.5" font-weight="800" fill="#1e4268">自动化中心</text>
+          <text x="22" y="195" font-size="10.5" fill="#4b6b8f">AU-03 引擎</text>
+
+          <text x="22" y="250" font-size="12.5" font-weight="800" fill="#8a4b08">研发负责人</text>
+          <text x="22" y="268" font-size="10.5" fill="#a06824">DEV_ADMIN</text>
+
+          <text x="22" y="321" font-size="12.5" font-weight="800" fill="#3730a3">普通研发</text>
+          <text x="22" y="339" font-size="10.5" fill="#5b57b6">DEVELOPER</text>
+
+          <!-- Vertical Divider after header -->
+          <line x1="112" y1="8" x2="112" y2="358" stroke="#cbd5e1" stroke-width="1"/>
+
+          <!-- Nodes -->
+          <!-- 1. Product raises requirement -->
+          <rect x="126" y="18" width="128" height="44" rx="8" fill="#ffffff" stroke="#0d6b61" stroke-width="1.3"/>
+          <text x="190" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#132234">① 提「活动」需求</text>
+          <text x="190" y="52" text-anchor="middle" font-size="10.2" fill="#425466">附政策PDF/指标表</text>
+
+          <!-- 2. TFS holds requirement -->
+          <rect x="126" y="88" width="128" height="44" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+          <text x="190" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#132234">TFS 父需求单</text>
+          <text x="190" y="122" text-anchor="middle" font-size="10.2" fill="#425466">接口只读扫描拉取</text>
+
+          <line x1="190" y1="62" x2="190" y2="85" stroke="#334155" stroke-width="1.4" marker-end="url(#arrDark)"/>
+
+          <!-- 3. AU-03 Phase 1 -->
+          <rect x="126" y="160" width="146" height="44" rx="8" fill="#ffffff" stroke="#0d66bd" stroke-width="1.4"/>
+          <text x="199" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#132234">② 自动政策/指标解析</text>
+          <text x="199" y="194" text-anchor="middle" font-size="10.2" fill="#425466">产出 42 列规范清单</text>
+
+          <line x1="190" y1="132" x2="190" y2="157" stroke="#334155" stroke-width="1.4" marker-end="url(#arrDark)"/>
+
+          <!-- 4. Product Gate 1 -->
+          <rect x="292" y="18" width="150" height="44" rx="8" fill="#ffffff" stroke="#0d6b61" stroke-width="1.6"/>
+          <text x="367" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0d5e54">③ Gate 1 需求确认</text>
+          <text x="367" y="52" text-anchor="middle" font-size="10.2" fill="#425466">成熟后可热切给负责人</text>
+
+          <path d="M 272 182 L 284 182 L 284 40 L 289 40" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrDark)"/>
+
+          <!-- 5. TFS Writeback -->
+          <rect x="292" y="88" width="150" height="44" rx="8" fill="#ffffff" stroke="#0d66bd" stroke-width="1.3"/>
+          <text x="367" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#132234">自动回写「已分析」</text>
+          <text x="367" y="122" text-anchor="middle" font-size="10.2" fill="#425466">携带 rev 乐观锁防冲突</text>
+
+          <line x1="367" y1="62" x2="367" y2="85" stroke="#334155" stroke-width="1.4" marker-end="url(#arrDark)"/>
+
+          <!-- 6. Dev Admin creates subtask -->
+          <rect x="466" y="232" width="152" height="44" rx="8" fill="#ffffff" stroke="#8a4b08" stroke-width="1.5"/>
+          <text x="542" y="251" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a4b08">④ TFS 建子任务指派</text>
+          <text x="542" y="266" text-anchor="middle" font-size="10.2" fill="#425466">1对多时回平台勾选兜底</text>
+
+          <path d="M 442 110 L 456 110 L 456 254 L 463 254" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrDark)"/>
+
+          <!-- 7. AU-03 AUTO_START 5 Dev Skills -->
+          <rect x="466" y="158" width="176" height="48" rx="8" fill="#ffffff" stroke="#0d66bd" stroke-width="1.6"/>
+          <text x="554" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0d66bd">⑤ 感知子任务 AUTO_START</text>
+          <text x="554" y="194" text-anchor="middle" font-size="10.2" fill="#425466">防抖+5凭证预检 → 连跑5研发Skill</text>
+
+          <line x1="542" y1="232" x2="542" y2="209" stroke="#334155" stroke-width="1.4" marker-end="url(#arrDark)"/>
+
+          <!-- 8. Developer Gate 2 -->
+          <rect x="672" y="302" width="170" height="46" rx="8" fill="#ffffff" stroke="#3730a3" stroke-width="1.6"/>
+          <text x="757" y="321" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">⑥ Gate 2 开发审核</text>
+          <text x="757" y="337" text-anchor="middle" font-size="10.2" fill="#425466">零点击直达 / 返修调试 / 修订</text>
+
+          <path d="M 642 182 L 656 182 L 656 325 L 669 325" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrDark)"/>
+
+          <!-- 9. AU-03 Phase 3 DEV Execution -->
+          <rect x="672" y="158" width="170" height="48" rx="8" fill="#ffffff" stroke="#0d66bd" stroke-width="1.5"/>
+          <text x="757" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#132234">⑦ Steps 11–17 DEV 落地</text>
+          <text x="757" y="194" text-anchor="middle" font-size="10.2" fill="#425466">建表 / Bitool / DF / 指标草稿</text>
+
+          <line x1="757" y1="302" x2="757" y2="209" stroke="#334155" stroke-width="1.4" marker-end="url(#arrDark)"/>
+
+          <!-- 10. Phase 4 Delivery + AU-09 -->
+          <rect x="872" y="158" width="166" height="48" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="955" y="178" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5b21b6">⑧ V1.3 打包 & Gate 3</text>
+          <text x="955" y="194" text-anchor="middle" font-size="10.1" fill="#5b21b6">Step 20 提交 TFS Git/附件</text>
+
+          <line x1="842" y1="182" x2="869" y2="182" stroke="#334155" stroke-width="1.4" marker-end="url(#arrDark)"/>
+
+          <rect x="872" y="88" width="166" height="44" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="5 3"/>
+          <text x="955" y="107" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5b21b6">TFS 收到交付包与回执</text>
+          <text x="955" y="122" text-anchor="middle" font-size="10.1" fill="#5b21b6">子任务更新终态，不误关父单</text>
+
+          <line x1="955" y1="158" x2="955" y2="135" stroke="#5b21b6" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#arrDark)"/>
+
+          <rect x="872" y="302" width="166" height="46" rx="8" fill="#ecfdf3" stroke="#166534" stroke-width="1.5"/>
+          <text x="955" y="321" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">⑨ AU-09 知识库回流</text>
+          <text x="955" y="337" text-anchor="middle" font-size="10.1" fill="#166534">仅执行研发打包送审 KG-08</text>
+
+          <path d="M 842 196 L 858 196 L 858 325 L 869 325" fill="none" stroke="#166534" stroke-width="1.4" marker-end="url(#arrDark)"/>
+        </svg>
+        <div class="diagram-cap">实线框为现网代码已实现并验收通过的能力；紫色虚线框为 2026-12-02 定稿的 V1.3 交付闭环增量（Steps 18–20）。</div>
+      </div>
+
+      <!-- 16 AI Skills Arsenal -->
+      <h3 class="sub-title">16 个已上架 AI Skill 全景（7 个 LLM 生成型 + 9 个确定性校验/落地型）</h3>
+      <div class="toolbar" style="margin-bottom:8px;">
+        <div class="filter-pills" id="skillTabs">
+          <button class="pill-btn active" data-stage="all" type="button">全部 Skill (16)</button>
+          <button class="pill-btn" data-stage="s1" type="button">① 政策与指标解析 (3)</button>
+          <button class="pill-btn" data-stage="s2" type="button">② 分层数仓建模 (4)</button>
+          <button class="pill-btn" data-stage="s3" type="button">③ 分层 ETL 生成 (2)</button>
+          <button class="pill-btn" data-stage="s4" type="button">④ 受控 DDL 建表 (3)</button>
+          <button class="pill-btn" data-stage="s5" type="button">⑤ 可视化与指标草稿 (4)</button>
+        </div>
+        <div class="filter-pills" id="skillTypeFilter">
+          <button class="pill-btn active" data-kind="all" type="button">全部类型</button>
+          <button class="pill-btn" data-kind="llm" type="button">🧠 LLM 生成型 (7)</button>
+          <button class="pill-btn" data-kind="det" type="button">⚙️ 确定性代码型 (9)</button>
+        </div>
+      </div>
+      <div class="skill-grid" id="skillGrid"></div>
+    </section>
+
+    <!-- ==================== SECTION 5: SAFETY & GOVERNANCE ==================== -->
+    <section class="sec" id="sec-safety">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">Section 05 · 质量与安全护栏</span>
+          <h2>研发和产品最关心的问题：怎么防 AI 瞎编、防搞坏生产？</h2>
+          <p class="sec-desc">平台不是“放飞大模型裸跑”，而是用<strong>规则约束、强制门禁、只增执行、沙箱隔离</strong>把自动化牢牢关在安全护栏里。</p>
+        </div>
+        <span class="sec-tag">6 道工程级护栏</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="guard-card">
+          <div class="guard-top"><span class="guard-icon">📐</span><h3>1. Rules-as-Knowledge 生成校验同源</h3></div>
+          <p>8 套规范 YAML（政策解析、指标分析、HDW/DWS/ADS 建模、DDL、ETL 模板）入图治理，配套 <strong>11 个确定性规则校验器</strong>。AI 生成期调用同一套规则上下文，输出后必须过同一套硬校验门禁。</p>
+        </div>
+
+        <div class="guard-card">
+          <div class="guard-top"><span class="guard-icon">🔍</span><h3>2. 诚实暴露缺口，绝不静默造假</h3></div>
+          <p>证据化问答强制带 <code>[E1]</code> 原文/SQL 引用，无证据自动拒答；DWS/HDW ETL 遇到未核实的字段映射，显式标 <code>NULL</code> 注释或输出参数模板与问题清单，交给研发确认而非瞎猜字段名。</p>
+        </div>
+
+        <div class="guard-card">
+          <div class="guard-top"><span class="guard-icon">🚦</span><h3>3. 阶段内自动、阶段间人工门禁</h3></div>
+          <p>设立 Gate 1（需求确认）、Gate 2（开发 14 项证据确认）、Gate 3（V1.3 交付终审）及技术异常条件门禁；支持双人复核（禁止自审）；返修重跑递增代次 <code>generation</code>，彻底隔离作废旧脚本。</p>
+        </div>
+
+        <div class="guard-card">
+          <div class="guard-top"><span class="guard-icon">🛡️</span><h3>4. 只增建表 & 只存草稿，绝不误伤线上</h3></div>
+          <p>3 个建表 Skill 强制 <code>CREATE_ONLY</code>（只建不存在的新表，绝不 DROP/ALTER 覆盖旧表）；DataFactory/Bitool 只创建可视化配置与 <strong>指标草稿</strong>，绝不自动跑业务 SQL、绝不自动发布线上指标。</p>
+        </div>
+
+        <div class="guard-card">
+          <div class="guard-top"><span class="guard-icon">📦</span><h3>5. Skill 沙箱隔离 + Loopback 能力网关</h3></div>
+          <p>每个 Skill 版本构建独立离线 venv 与不可变 Release，运行在内存/进程/超时硬限的受限沙箱内，仅放行审批 LLM 域名；回调平台 API 必须持单次短时 Token 经本机回环网关（<code>127.0.0.1:8011</code>）并全量留痕。</p>
+        </div>
+
+        <div class="guard-card">
+          <div class="guard-top"><span class="guard-icon">🔐</span><h3>6. 五角色最小权限 & 个人凭证加密隔离</h3></div>
+          <p>SM-01 按模块 + 7 类动作后端强鉴权（如强制拦阻产品下载工程 SQL 或发起回流）；SM-05 将公共连接、个人 TFS PAT / LLM Key、对外机机 API Key 全部用 <strong>AES-256-GCM</strong> 加密存储，互不可见且永不明文回显。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: ARCHITECTURE & INTEGRATIONS ==================== -->
+    <section class="sec" id="sec-arch">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">Section 06 · 架构与集成</span>
+          <h2>给研发同学的 3 分钟技术架构与外部系统地图</h2>
+          <p class="sec-desc">记住<strong>“双库单主 + 四服务读写分离”</strong>的核心架构原则，就能快速看懂平台代码库（<code>BI知识库图谱</code>）里每个模块的位置与边界。</p>
+        </div>
+        <span class="sec-tag">部署环境：93 服务器容器化</span>
+      </div>
+
+      <!-- Architecture SVG -->
+      <div class="diagram-wrap" aria-label="BI 知识图谱平台技术分层架构图">
+        <svg viewBox="0 0 1040 368" width="1040" height="368" xmlns="http://www.w3.org/2000/svg">
+          <!-- Layer 1: Portal Frontend -->
+          <rect x="16" y="14" width="1008" height="62" rx="11" fill="#0d2136"/>
+          <text x="34" y="38" font-size="12" font-weight="800" fill="#7dd3fc">表现层 · 统一门户前端（bi-kg-portal-web :5173）</text>
+          <text x="34" y="59" font-size="12" fill="#e2f1ff">React 19 + Ant Design + Cytoscape.js（图谱/血缘/影响）+ ECharts（运营看板）+ PDF.js（政策原页高亮预览）</text>
+
+          <!-- Layer 2: Backend Services -->
+          <rect x="16" y="92" width="1008" height="96" rx="11" fill="#eef4fa" stroke="#b3c8df"/>
+          <text x="34" y="114" font-size="11.5" font-weight="800" fill="#1e4268">应用与控制服务层（FastAPI 读写隔离 + 沙箱网关）</text>
+
+          <rect x="34" y="124" width="320" height="52" rx="8" fill="#ffffff" stroke="#0d66bd" stroke-width="1.4"/>
+          <text x="48" y="145" font-size="12.5" font-weight="750" fill="#132234">portal-api（:8010）+ Loopback 网关（:8011）</text>
+          <text x="48" y="164" font-size="11" fill="#425466">270+ 路由 · SM-01/05 · AU-01 沙箱 · AU-03 协作引擎</text>
+
+          <rect x="372" y="124" width="308" height="52" rx="8" fill="#ffffff" stroke="#0d6b61" stroke-width="1.4"/>
+          <text x="386" y="145" font-size="12.5" font-weight="750" fill="#132234">kg-builder 只读服务（:8000）</text>
+          <text x="386" y="164" font-size="11" fill="#425466">图查询 · 11 类规则校验器 · BGE 语义检索 · OM 只读</text>
+
+          <rect x="698" y="124" width="308" height="52" rx="8" fill="#ffffff" stroke="#8a4b08" stroke-width="1.4"/>
+          <text x="712" y="145" font-size="12.5" font-weight="750" fill="#132234">kg-writer 专写服务（:8020）</text>
+          <text x="712" y="164" font-size="11" fill="#425466">最小写权限 · 10 大 Loader 入图 · MinIO 写入 · 审核落盘</text>
+
+          <!-- Layer 3: Dual-Master Storage -->
+          <rect x="16" y="204" width="1008" height="82" rx="11" fill="#ecf7f4" stroke="#9fd3c8"/>
+          <text x="34" y="225" font-size="11.5" font-weight="800" fill="#0d5e54">存储与真源层（严格贯彻「双库单主」与真源不可变原则）</text>
+
+          <rect x="34" y="235" width="232" height="40" rx="8" fill="#ffffff" stroke="#0d6b61"/>
+          <text x="46" y="252" font-size="12" font-weight="750" fill="#132234">Neo4j 5.26（语义图谱主投影）</text>
+          <text x="46" y="267" font-size="10.5" fill="#425466">48 类节点 · 45 关系 · 512维向量索引</text>
+
+          <rect x="280" y="235" width="236" height="40" rx="8" fill="#ffffff" stroke="#0d66bd"/>
+          <text x="292" y="252" font-size="12" font-weight="750" fill="#132234">OpenMetadata（表/列/血缘主库）</text>
+          <text x="292" y="267" font-size="10.5" fill="#425466">表结构唯一真源 · 表/列级技术血缘</text>
+
+          <rect x="530" y="235" width="236" height="40" rx="8" fill="#ffffff" stroke="#3730a3"/>
+          <text x="542" y="252" font-size="12" font-weight="750" fill="#132234">PostgreSQL kg_control_db</text>
+          <text x="542" y="267" font-size="10.5" fill="#425466">用户角色 · 加密凭证 · Skill/流程状态</text>
+
+          <rect x="780" y="235" width="226" height="40" rx="8" fill="#ffffff" stroke="#8a4b08"/>
+          <text x="792" y="252" font-size="12" font-weight="750" fill="#132234">MinIO S3 + ClamAV + BGE</text>
+          <text x="792" y="267" font-size="10.5" fill="#425466">不可变真源/产物 · 扫毒 · 中文向量</text>
+
+          <!-- Layer 4: External Systems -->
+          <rect x="16" y="302" width="1008" height="54" rx="11" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="34" y="323" font-size="11.5" font-weight="800" fill="#475569">外部对接生态（经 SM-05 统一集成与受控能力网关管理）</text>
+          <text x="34" y="343" font-size="11.8" fill="#132234">TFS 2018（需求/回写） · Bitool v2（可视化/指标草稿） · DataFactory（HDW 作业） · DEV PG（ODR/HDW 建表） · LLM（DeepSeek/Kimi） · WinKnow 报表 · 对外 X-API-Key</text>
+        </svg>
+      </div>
+
+      <h3 class="sub-title">已集成的外部系统与基础组件清单</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>类别</th>
+              <th>对接系统 / 组件</th>
+              <th>实际用途（已在代码中跑通）</th>
+              <th>管理入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>需求协作</strong></td>
+              <td>TFS 2018（REST API 4.1）</td>
+              <td>WIQL 扫描需求、拉取 PDF/Excel 附件与父子任务关系；Gate 1 确认后乐观锁写回 <code>System.State="已分析"</code> 及评论（支持个人 PAT）。</td>
+              <td><code>SM-05</code> / <code>AU-03</code></td>
+            </tr>
+            <tr>
+              <td><strong>BI 指标与可视化</strong></td>
+              <td>Bitool（WiNEX BI v2）</td>
+              <td>查表目录/维度/度量，幂等创建 DWS/ADS 可视化 SQL 步骤节点，按 <code>domainType=6</code> 新体系创建/复用原子/派生/复合指标草稿并回读验真。</td>
+              <td><code>SM-05</code> / <code>AU-03</code></td>
+            </tr>
+            <tr>
+              <td><strong>数仓作业平台</strong></td>
+              <td>DataFactory（DI 平台）</td>
+              <td>查询父作业与子转换，按模板幂等创建/更新 HDW <code>ExecuteScript</code> 转换作业并挂接父作业、回读核验（不触发执行）。</td>
+              <td><code>SM-05</code> / <code>AU-03</code></td>
+            </tr>
+            <tr>
+              <td><strong>目标数仓库</strong></td>
+              <td>PostgreSQL（DEV ODR / HDW）</td>
+              <td>供 3 个 DDL Skill 按 <code>CREATE_ONLY</code> 受控建表；支持只读查询 <code>information_schema</code> 实时获取 DIM/HDW/ODS 表结构。</td>
+              <td><code>SM-05</code></td>
+            </tr>
+            <tr>
+              <td><strong>元数据与血缘</strong></td>
+              <td>OpenMetadata + Neo4j 5.26</td>
+              <td>OM 管表/列与 PG/Greenplum/MySQL 采集及表列血缘；Neo4j 存 12 层本体图谱与 512 维向量索引，二者通过 <code>om_fqn</code> 双向打通。</td>
+              <td><code>AU-08</code> / <code>KA-07</code></td>
+            </tr>
+            <tr>
+              <td><strong>模型与检索底座</strong></td>
+              <td>DeepSeek / Kimi LLM & BGE Embedding</td>
+              <td>支持共享模型与个人模型凭证（OpenAI / Anthropic 协议），驱动 7 个生成型 Skill、政策抽取与证据化问答；<code>bge-small-zh-v1.5</code> 驱动语义检索。</td>
+              <td><code>SM-05</code> / <code>OP-02</code></td>
+            </tr>
+            <tr>
+              <td><strong>文件与外部回流</strong></td>
+              <td>MinIO + ClamAV + LibreOffice + WinKnow</td>
+              <td>真源/产物版本化存储、上传强扫毒、Word 自动转 PDF 分页预览；对接 WinKnow 查询数据平台报表供 <code>AU-09</code> 回流。</td>
+              <td><code>KG-01</code> / <code>AU-09</code></td>
+            </tr>
+            <tr>
+              <td><strong>对外开放能力</strong></td>
+              <td>受控机机网关（<code>X-API-Key</code>）</td>
+              <td>面向外部 BI/业务系统开放指标检索、批量查询、HDW <code>_flag</code> 血缘查询、按专业异步导出（带权限范围、限流与双 Key 无缝轮换）。</td>
+              <td><code>SM-05 对外接口凭证</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout amber" style="margin-top:16px;">
+        <span class="callout-icon">⚠️</span>
+        <div>
+          <strong>坦诚的现网边界提醒（避免理解偏差）：</strong>
+          ① <strong>WxP / Oracle 元数据</strong>：运行时不直连业务库，而是通过预先采集入 OpenMetadata / Neo4j 供只读消费；
+          ② <strong>纯扫描件 PDF 的 OCR</strong>：当前支持原生文本 PDF 与 Word 转 PDF 预览，纯图片扫描件的自动 OCR 预处理已出完整 V1.0 方案，尚未内置到现网；
+          ③ <strong>93 演示环境保护</strong>：当前处于受控验证期，默认关闭自动定时发布等高危开关，以人工触发与门禁确认演示为主；AU-03 V1.2（自动回写与 <code>AUTO_START</code>）已完成本地验收并待切上 93 现网。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 7: ROADMAP ==================== -->
+    <section class="sec" id="sec-roadmap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">Section 07 · 演进蓝图</span>
+          <h2>现在能用什么？接下来要做什么？</h2>
+          <p class="sec-desc">区分清“今天演示就能看到的现网实力”与“已评审定稿、即将迭代的规划能力”，方便产品与研发对齐分工节奏。</p>
+        </div>
+        <span class="sec-tag">三阶段清晰演进</span>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="rm-col now">
+          <div><span class="badge b-ready">NOW · 已落地可用</span></div>
+          <h3>现网基线 + V1.2 已验收</h3>
+          <ul class="rm-list">
+            <li><strong>30 个门户实页</strong>完整可用（29 授权菜单 + 原文阅读页 <code>KG-01A</code>）：7 类知识目录、图谱/混合检索/证据化问答、影响分析与四层血缘追溯。</li>
+            <li><strong>指标治理实用闭环</strong>：五段式内码 ↔ HSI 旧码双向查、定义语义检索、Excel 批量导入、冲突逐字段复核与按专业导出。</li>
+            <li><strong>16 个 AI Skill + 17 步流水线</strong>：93 环境实测跑通从政策/需求到 DEV 建表、Bitool 作业、DataFactory 转换与 Bitool v2 指标草稿。</li>
+            <li><strong>产品研发协作 V1.2</strong>：Gate 1 回写 TFS「已分析」、子任务感知与 <code>AUTO_START</code> 自动接棒、返修代次隔离、顶栏待办胶囊。</li>
+            <li><strong>入链与回流闭环</strong>：AU-07 专科四步入链、AU-08 OM 血缘 7 步接入、AU-09 成果回流 + KG-08 审核中心、SM-01/05 权限与集成。</li>
+          </ul>
+        </div>
+
+        <div class="rm-col next">
+          <div><span class="badge b-brand">NEXT · 方案定稿待开发</span></div>
+          <h3>近期重点迭代（V1.3 + OCR + 体验）</h3>
+          <ul class="rm-list">
+            <li><strong>AU-03 V1.3 交付闭环（M1→M3）</strong>：Bitool v2 27 域词表前置预检；Gate 2 在线参数绑定 + 修订 SQL 上传回填；Step 18 导出打包 5 目录 <code>deliverable_bundle.zip</code>；Step 19 Gate 3 终审；Step 20 TFS Git + 附件 + 子任务状态三通道受控提交。</li>
+            <li><strong>参考资料与 OCR 预处理（V1.0）</strong>：复用指导文件目录，接入独立文档/OCR Worker（识别扫描 PDF/临床指南表格与公式），以 <code>AUXILIARY_ONLY</code> 辅助指标生成并强制证据防伪核验。</li>
+            <li><strong>门户体验升级（V0.7 + V1.4）</strong>：上线 WCAG 2.1 AA <strong>浅色主题</strong>与深浅一键切换，以及按角色权限动态裁剪的三层非破坏性新手引导。</li>
+          </ul>
+        </div>
+
+        <div class="rm-col future">
+          <div><span class="badge b-plan">FUTURE · 二期规划蓝图</span></div>
+          <h3>产品资产化与全景治理升级</h3>
+          <ul class="rm-list">
+            <li><strong>产品知识库与方案组装器（<code>KA-08</code> / <code>CAT-PRODUCT</code> / <code>KG-05</code>）</strong>：输入“数据应用方向 + 医院已有源业务系统 + 产品形态（大屏/PC/移动）”，自动求解三态可行性（✅就绪 / 🟡缺系统可解锁 / 🔴待研发缺口），导出方案书并一键下发研发缺口。</li>
+            <li><strong>深度治理在线化</strong>：本体版本变更提案（<code>KG-06</code>）、映射契约在线管理（<code>KG-07</code>）、时序快照（<code>KG-09</code>）、孤儿节点与冲突质量待办（<code>KG-10</code>）。</li>
+            <li><strong>运维增强</strong>：数据权限精细策略（<code>SM-02</code>）、漂移巡检告警（<code>OP-03</code>）与跨库联合备份恢复演练（<code>OP-05</code>）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 8: DEMO GUIDE & GLOSSARY ==================== -->
+    <section class="sec" id="sec-demo">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">Section 08 · 演示跟随手册</span>
+          <h2>后续详细功能演示：6 站跟随路线 & 高频术语速查</h2>
+          <p class="sec-desc">开演示会时可以把这一节留在副屏：每讲完一站可点击卡片打勾；遇到听不懂的缩写词，直接在下方术语表一秒查含义。</p>
+        </div>
+        <span class="sec-tag">实机演示实战辅助</span>
+      </div>
+
+      <div class="demo-bar">
+        <div>
+          <strong>演示跟进进度：</strong>
+          <span class="demo-progress-track"><span class="demo-progress-fill" id="demoProgressFill"></span></span>
+          <span id="demoProgressText">0 / 6 站已完成（点击下方卡片可标记）</span>
+        </div>
+        <button class="pill-btn" type="button" id="resetDemoBtn">重置勾选</button>
+      </div>
+
+      <div class="demo-grid" id="demoGrid">
+        <div class="demo-card" data-demo="1" tabindex="0" role="checkbox" aria-checked="false">
+          <span class="demo-check">✓</span>
+          <div class="demo-body">
+            <h4>第 1 站：查资产 & 语义搜指标（建立“知识库”体感）</h4>
+            <p>打开 <code>CAT-INDICATOR</code> 演示用自然语言语义搜指标、新旧码（五段式/HSI）互查、冲突复核与导出；顺带浏览 <code>CAT-MODEL</code>（看表字段）、<code>CAT-ETL</code>（看源码）、<code>CAT-CANVAS</code>（看画布）。</p>
+            <div class="demo-watch">
+              <span class="badge b-det">产品看：查重与口径核对</span>
+              <span class="badge b-llm">研发看：模型字段与源码真源</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-card" data-demo="2" tabindex="0" role="checkbox" aria-checked="false">
+          <span class="demo-check">✓</span>
+          <div class="demo-body">
+            <h4>第 2 站：图谱、问答、影响分析与四层血缘（建立“图谱”体感）</h4>
+            <p>在 <code>KA-02</code> 展开专业全局图谱与 ETL 证据；在 <code>KA-04</code> 问业务问题看 <code>[E1]</code> 引用溯源与拒答机制；在 <code>KA-06</code> 查政策/表变更影响面；在 <code>KA-07</code> 穿透 ADS→DWS→HDW→ODS 四层与字段级血缘。</p>
+            <div class="demo-watch">
+              <span class="badge b-det">产品看：问答证据 & 改政策影响</span>
+              <span class="badge b-llm">研发看：列级血缘 & 人工覆盖提案</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-card" data-demo="3" tabindex="0" role="checkbox" aria-checked="false">
+          <span class="demo-check">✓</span>
+          <div class="demo-body">
+            <h4>第 3 站：政策原文阅读、语义复核与规则治理（看“规则大脑”）</h4>
+            <p>进 <code>KG-01</code> / <code>KG-01A</code> 看 PDF 分页高亮与条款定位、LLM 抽指标候选；进 <code>KG-02</code> 看职责分离人工复核；进 <code>KG-04</code> 看规则卡怎样约束 AI 生成与校验。</p>
+            <div class="demo-watch">
+              <span class="badge b-det">产品看：政策拆指标怎么省事</span>
+              <span class="badge b-llm">研发看：规则卡与校验器同源机制</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-card" data-demo="4" tabindex="0" role="checkbox" aria-checked="false">
+          <span class="demo-check">✓</span>
+          <div class="demo-body">
+            <h4>第 4 站：核心大戏——跑通一条 TFS 指标全自动研发单</h4>
+            <p>打开 <code>AU-03</code> + <code>AU-01</code>：看需求来源冻结 → 政策/指标解析 → <strong>Gate 1 确认回写 TFS</strong> → 子任务触发 <code>AUTO_START</code> 连跑 5 大研发 Skill → <strong>Gate 2 核验/调试/返修</strong> → DEV 建表、Bitool 作业、DataFactory 转换与 v2 指标草稿落地。</p>
+            <div class="demo-watch">
+              <span class="badge b-det">产品看：Gate 1 怎么审、怎么回写 TFS</span>
+              <span class="badge b-llm">研发看：5 研发 Skill 产物、调试与落地回执</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-card" data-demo="5" tabindex="0" role="checkbox" aria-checked="false">
+          <span class="demo-check">✓</span>
+          <div class="demo-body">
+            <h4>第 5 站：闭环沉淀——专科入链、血缘接入与成果回流</h4>
+            <p>快速了解“知识怎么进来的”：<code>AU-07</code> 四步向导新增专科、<code>AU-08</code> 7 步灌入 OpenMetadata 血缘、<code>AU-09</code> 一键打包结单产物或 WinKnow 报表送审 <code>KG-08</code> 审核中心入图。</p>
+            <div class="demo-watch">
+              <span class="badge b-det">产品看：交付完怎么沉淀不流失</span>
+              <span class="badge b-llm">研发看：干跑预检、隔离区与审核入图</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-card" data-demo="6" tabindex="0" role="checkbox" aria-checked="false">
+          <span class="demo-check">✓</span>
+          <div class="demo-body">
+            <h4>第 6 站：平台底座——权限、个人凭证、集成与运行监控</h4>
+            <p>扫一眼 <code>SM-01</code>（5 大角色与细粒度授权）、<code>SM-05</code>（新同事必配的「我的凭证」：TFS PAT / 个人 LLM Key，及对外 API Key）、<code>OP-01/02/04</code>（调用趋势、11 组件探活与全链路审计）。</p>
+            <div class="demo-watch">
+              <span class="badge b-det">全员必看：个人凭证在哪配</span>
+              <span class="badge b-llm">研发/管理看：外部集成与监控审计</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-title">演示高频术语口袋速查</h3>
+      <div class="toolbar" style="margin-bottom:4px;">
+        <span style="font-size:12.8px;color:var(--muted);">听演示时遇到缩写或平台专有词？输入关键词秒查大白话解释：</span>
+        <div class="search-box">
+          <input type="search" id="termSearch" placeholder="搜术语（如 Gate / HSI / Bitool / 双库）" aria-label="搜索高频术语">
+        </div>
+      </div>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </section>
+
+    <footer class="footer-note">
+      BI 知识图谱与全自动开发平台 · 全景功能介绍 V1.0 ｜ 素材来源：项目最新设计方案（含 V1.3 协作方案）及 <code>BI知识库图谱</code> 现网源码核实 ｜ 整理日期：2026-12-02
+    </footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  /* ==================== 1. Collapsible Rail & ScrollSpy ==================== */
+  const layout = document.getElementById('appLayout');
+  const collapseBtn = document.getElementById('collapseRailBtn');
+  const expandBtn = document.getElementById('expandRailBtn');
+  collapseBtn?.addEventListener('click', () => layout.classList.add('rail-collapsed'));
+  expandBtn?.addEventListener('click', () => layout.classList.remove('rail-collapsed'));
+
+  const navLinks = Array.from(document.querySelectorAll('#railNav a'));
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = '#' + entry.target.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-18% 0px -68% 0px', threshold: 0.01 });
+  sections.forEach(sec => spy.observe(sec));
+
+  /* ==================== 2. Role Lens Switcher ==================== */
+  const ROLES = {
+    product: {
+      title: '产品人员（PRODUCT）：查口径、审政策、把好需求第一道门',
+      badge: '核心关注：知识目录 + 政策复核 + Gate 1',
+      badgeClass: 'b-det',
+      summary: '你不再需要翻几十份零散 Excel 和找研发反复确认“这指标以前做过没”。在平台里查重、看政策原页、确认 42 列标准口径后，点一下确认就自动把 TFS 状态改好并交给研发团队。',
+      steps: [
+        { n: '场景 01', t: '需求前查重与查口径', d: '用 CAT-INDICATOR 语义搜指标、查五段式/HSI 新旧码，或用 KA-04 问答快速确认现有口径与政策依据。' },
+        { n: '场景 02', t: '政策入库与语义复核', d: '在 KG-01 上传政策文件、KG-01A 高亮看原页，在 KG-02 人工复核 AI 抽出的候选指标定义与公式。' },
+        { n: '场景 03', t: 'AU-03 做 Gate 1 确认', d: 'TFS 提「活动」需求后，平台自动解读拆出 42 列清单；你点开顶栏待办核对确认，系统自动回写 TFS「已分析」。' },
+        { n: '场景 04', t: '看影响面与交付进展', d: '政策变更时用 KA-06 查受波及指标和画布；全流程可只读跟踪研发进度（二期还可用 KA-08 组装方案）。' }
+      ],
+      entries: ['CAT-INDICATOR 指标目录', 'CAT-POLICY / GUIDANCE', 'KA-03 统一检索', 'KA-04 证据化问答', 'KA-06 影响分析', 'KG-01/02 政策管理与复核', 'AU-03 自动化任务中心'],
+      demoFocus: '演示时重点看：① 指标语义检索与冲突复核；② 问答如何带原页引用防胡编；③ Gate 1 需求确认如何一键回写 TFS「已分析」；④ 注意权限边界：产品只下载准备阶段清单，不碰工程 SQL 与回流。'
+    },
+    developer: {
+      title: '数据研发（DEVELOPER）：查血缘、审 AI 产出、一键受控落地与沉淀',
+      badge: '核心关注：血缘/模型 + AU-03 + AU-09',
+      badgeClass: 'b-llm',
+      summary: '把大量重复的建表 SQL、分段 ETL、Bitool/DataFactory 点点点交给 16 个 AI Skill，你聚焦在“把关设计合理性、处理真实字段缺口、验收落地并回流沉淀”。',
+      steps: [
+        { n: '场景 01', t: '开工前先配个人凭证', d: '在 SM-05「我的凭证」配好个人 TFS PAT 与 LLM Key 等 5 项凭证，即可享受 AUTO_START 零点击自动开跑。' },
+        { n: '场景 02', t: '查模型字段与四层血缘', d: '用 CAT-MODEL 看 OpenMetadata 实时字段，KA-07 穿透 ADS→DWS→HDW→ODS 列级血缘及 HDW _flag 含义。' },
+        { n: '场景 03', t: 'Gate 2 把关 & 推 DEV 落地', d: '5 大研发 Skill 跑完直抵 Gate 2：审 14 项证据，必要时节点调试或返修重跑；通过后自动建表+配 Bitool/DF+建指标草稿。' },
+        { n: '场景 04', t: '入链、接血缘与成果回流', d: '结单后在 AU-09 一键打包有效代次产物送审 KG-08 入图；也可用 AU-07 新增专科、AU-08 灌入 OM 血缘。' }
+      ],
+      entries: ['SM-05 我的凭证', 'CAT-MODEL / CAT-ETL', 'KA-07 血缘追溯', 'AU-01 Skill 目录', 'AU-03 自动化任务中心', 'AU-07/08 入链与血缘', 'AU-09 数据回流'],
+      demoFocus: '演示时重点看：① 5 个研发 Skill 怎样优先复用老 HDW 表、遇到缺口怎么诚实留痕；② 指定节点调试 & 返修代次隔离；③ Steps 11–17 怎样以 CREATE_ONLY 建表并落 Bitool v2 草稿；④ AU-09 打包回流。'
+    },
+    dev_admin: {
+      title: '研发负责人（DEV_ADMIN）：TFS 派单衔接、异常兜底与双人复核',
+      badge: '核心关注：派单调度 + 质量审核 + 热切策略',
+      badgeClass: 'b-warn',
+      summary: '连接产品需求与研发执行的关键枢纽：平时照旧在 TFS 建子任务分派研发即可触发自动流水线，遇到 1 对多拆单、运行中改派或双人复核时再到平台一键处理。',
+      steps: [
+        { n: '场景 01', t: 'TFS 建子任务自动触发', d: '看到需求变为「已分析」后在 TFS 建子任务指派研发；1 对 1 时平台防抖自动接棒跑完 5 大研发 Skill。' },
+        { n: '场景 02', t: '1 对多拆单兜底 & 改派', d: '同一需求拆了多个子任务时，顶栏提醒进 AU-03 勾选归属；运行中若需换人支持安全中止（abort）并改派。' },
+        { n: '场景 03', t: '确认人热切与双人复核', d: '成熟后可在 AU-03 免发版热切，由研发负责人接管 Gate 1；也可开启 Gate 2/3 双人复核防止研发自审。' },
+        { n: '场景 04', t: '审核中心把关入图质量', d: '在 KG-08 核验专科入链与 AU-09 回流成果包差异快照，确认无指纹漂移与违规后批准正式入图。' }
+      ],
+      entries: ['AU-03 协作策略与执行队列', 'KG-08 审核中心', 'KG-04 规则治理', 'KA-06 影响分析', 'OP-01 运营看板'],
+      demoFocus: '演示时重点看：① TFS 建子任务如何自动触发 AUTO_START 及四道防线；② 缺凭证或 1 对多时如何安全降级等待；③ 确认人热切换配置；④ KG-08 审核抽屉与证据校验。'
+    },
+    admin_impl: {
+      title: '实施人员（IMPLEMENTER）& 系统管理员（ADMIN）：实施查资产 / 底座保安全',
+      badge: '实施重应用 · 管理重权限集成与运维',
+      badgeClass: 'b-brand',
+      summary: '实施同学专注按授权查指标、画布、指导文件与血缘支撑现场交付；系统管理员掌控账号角色授权、10 类外部集成、Skill 沙箱上架与 11 项基础设施健康监控。',
+      steps: [
+        { n: '实施高频', t: '查指标、画布与指导文件', d: '按专业切换上下文，在知识目录查阅指导文件（支持 PDF/HTML 预览）、BI 画布关联指标及四层血缘。' },
+        { n: '管理 · 权限', t: 'SM-01 五大角色细粒度授权', d: '管理账号启停/解锁/改密，为 4 个业务角色逐模块勾选访问与 7 类操作动作，变更即时吊销旧会话。' },
+        { n: '管理 · 集成', t: 'SM-05 集成与对外 API Key', d: '统一管 Neo4j/OM/TFS/Bitool/DF/LLM 不可变配置并支持热切换；签发和轮换对外 X-API-Key 机机凭证。' },
+        { n: '管理 · 能力运维', t: 'AU-01 Skill 上架 & OP 监控', d: '审核上传 Skill ZIP、离线构建激活/回滚、登记 Managed API；在 OP-01/02/04 看调用看板、11 组件探活与审计日志。' }
+      ],
+      entries: ['CAT-GUIDANCE / CANVAS', 'SM-01 用户与角色', 'SM-05 统一集成配置', 'AU-01 Skill 与 API 发布', 'OP-01/02 看板与探活', 'OP-04 审计日志'],
+      demoFocus: '演示时重点看：① SM-01 模块+动作两级授权（后端强鉴权）；② SM-05 公共集成测试热切与个人凭证隔离；③ AU-01 不可变发布与回滚；④ OP-02 实时探活 11 项底座服务。'
+    }
+  };
+
+  const roleBtns = Array.from(document.querySelectorAll('.role-btn'));
+  const rolePanel = document.getElementById('rolePanel');
+  function renderRole(key) {
+    const r = ROLES[key];
+    roleBtns.forEach(b => {
+      const active = b.dataset.role === key;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    rolePanel.innerHTML = `
+      <div class="role-header">
+        <h3>${r.title}</h3>
+        <span class="badge ${r.badgeClass}">${r.badge}</span>
+      </div>
+      <p style="font-size:13.8px;color:var(--ink-2);">${r.summary}</p>
+      <div class="role-steps">
+        ${r.steps.map(s => `
+          <div class="role-step">
+            <div class="role-step-num">${s.n}</div>
+            <strong>${s.t}</strong>
+            <p>${s.d}</p>
+          </div>
+        `).join('')}
+      </div>
+      <div class="role-footer">
+        <div class="role-box">
+          <strong>常用门户入口</strong>
+          <div class="pillar-chips">${r.entries.map(e => `<span class="chip">${e}</span>`).join('')}</div>
+        </div>
+        <div class="role-box">
+          <strong>接下来详细演示时，建议你重点看</strong>
+          <div style="color:var(--ink-2);line-height:1.55;">${r.demoFocus}</div>
+        </div>
+      </div>
+    `;
+  }
+  roleBtns.forEach(b => b.addEventListener('click', () => renderRole(b.dataset.role)));
+  renderRole('product');
+
+  /* ==================== 3. Full Module Directory (45 Pages) ==================== */
+  const MODULES = [
+    // Workspace (1)
+    { code: 'KA-01', name: '工作台', domain: 'workspace', domainName: '工作台', status: 'ready', roles: '全角色', desc: '个人首页：自动加载轻量 AU-03 协作待办；按需加载专业资产统计、趋势图、个人可编辑快捷入口与平台健康摘要。' },
+    // Catalog (8)
+    { code: 'CAT-POLICY', name: '政策目录', domain: 'catalog', domainName: '知识目录', status: 'ready', roles: '产品 / 研发 / 实施', desc: '实时浏览 MinIO 政策原件（PDF/Word/MD/CSV），支持按专业和类型筛选、在线分页预览与受控下载。' },
+    { code: 'CAT-GUIDANCE', name: '指导文件目录', domain: 'catalog', domainName: '知识目录', status: 'ready', roles: '产品 / 实施 / 研发', desc: '按专业或全部专业导入临床指南/业务说明（最大 100MB），支持沙箱 HTML 内联预览、PDF 预览与下载；未来承接 OCR 预处理。' },
+    { code: 'CAT-MODEL', name: '模型目录', domain: 'catalog', domainName: '知识目录', status: 'ready', roles: '研发 / 产品', desc: '按 ODS / HDW / DIM / DWS / ADS 五层浏览表资产，右侧直接展示 OpenMetadata 最新表结构与全部字段注释/约束。' },
+    { code: 'CAT-ETL', name: 'ETL 源码目录', domain: 'catalog', domainName: '知识目录', status: 'ready', roles: '研发', desc: '查看 MinIO 当前及历史版本 ETL 整包中的 SQL / KTR / KJB / PY 源码，支持在线只读预览、单脚本与整包下载。' },
+    { code: 'CAT-INDICATOR', name: '指标目录（含导入复核）', domain: 'catalog', domainName: '知识目录', status: 'ready', roles: '产品 / 研发 / 实施', desc: '核心指标工作台：原子/派生/复合分类筛选、五段式↔HSI 新旧码互查、中文向量定义语义检索、Excel 批量导入、在线编辑、冲突逐字段复核、按专业批量导出。' },
+    { code: 'CAT-CANVAS', name: 'BI 画布目录', domain: 'catalog', domainName: '知识目录', status: 'ready', roles: '产品 / 实施', desc: '按 BI 菜单路径浏览已导入的画布资源，支持内嵌画布布局可视化预览、查看关联指标列表并一键跳图谱。' },
+    { code: 'CAT-RULE', name: '规则目录', domain: 'catalog', domainName: '知识目录', status: 'ready', roles: '产品 / 研发', desc: '按政策解析、指标解析、指标定义、指标管理四域浏览已入图规范规则、MUST/SHOULD 级别、校验逻辑与来源证据。' },
+    { code: 'CAT-PRODUCT', name: '产品目录', domain: 'catalog', domainName: '知识目录', status: 'proto', roles: '二期规划', desc: '原型占位（当前为固定产科样例数据），二期用于承载 Solution → Product → Page → Widget 产品资产组合目录。' },
+    // Application (7)
+    { code: 'KA-02', name: '知识图谱探索', domain: 'application', domainName: '知识应用', status: 'ready', roles: '全角色', desc: '基于 Cytoscape.js 加载专业全局图谱（最大 5000 节点/10000 边），支持精确定位、双击展开一跳、关系过滤及查看表/指标的 ETL 原文 SQL 证据。' },
+    { code: 'KA-03', name: '统一知识检索', domain: 'application', domainName: '知识应用', status: 'ready', roles: '全角色', desc: '支持混合/精确/全文/向量/图关系 5 种检索模式与 SSE 流式返回，具备多维筛选、找相似资产、最多 4 项横向对比与降级透明提示。' },
+    { code: 'KA-04', name: '证据化问答（GraphRAG）', domain: 'application', domainName: '知识应用', status: 'ready', roles: '全角色', desc: '基于授权证据流式生成回答，带 [E1] 行内角标可点开溯源原页或完整 SQL，支持多轮会话与点赞反馈，无证据时强制拒答防幻觉。' },
+    { code: 'KA-05', name: '资产目录', domain: 'application', domainName: '知识应用', status: 'ready', roles: '研发 / 管理', desc: '跨 Neo4j 与 OpenMetadata 的统一资产台账，支持保存个人筛选视图、7 Tab 深度详情（含规则覆盖/版本差异/审计）与异步 CSV/JSON 导出。' },
+    { code: 'KA-06', name: '影响分析', domain: 'application', domainName: '知识应用', status: 'ready', roles: '产品 / 研发', desc: '选中任意政策、指标或底表，确定性计算下游影响/上游依赖/双向传播路径及高/中/低风险等级，直观回答“改这里会影响谁”。' },
+    { code: 'KA-07', name: '血缘追溯', domain: 'application', domainName: '知识应用', status: 'ready', roles: '研发 / 实施', desc: '支持专业全景血缘、表级/字段级切换、指标向四层（ADS→DWS→HDW→ODS 含 HDW _flag 中文名）穿透追溯，并支持提交人工血缘覆盖提案。' },
+    { code: 'KA-08', name: '方案组装器', domain: 'application', domainName: '知识应用', status: 'proto', roles: '二期规划', desc: '原型占位（四步静态演示）。二期按“应用方向 + 医院源系统 + 产品形态”自动求解就绪/可解锁/研发缺口并导出方案书。' },
+    // Governance (11)
+    { code: 'KG-01', name: '政策管理', domain: 'governance', domainName: '知识治理', status: 'ready', roles: '产品 / 治理', desc: '登记政策、上传多版本原件（自动 ClamAV 扫毒、Word 转 PDF、条款分段）、调用个人 LLM 分批解析候选指标及逻辑废止。' },
+    { code: 'KG-01A', name: '政策原文阅读器', domain: 'governance', domainName: '知识治理', status: 'ready', roles: '产品 / 治理', desc: '隐藏详情页（由政策/复核/问答跳转进入）：三栏专业阅读器，PDF.js 分页渲染 + 全文高亮搜索 + 条款点击定位与 SHA-256 校验信息。' },
+    { code: 'KG-02', name: '政策语义复核', domain: 'governance', domainName: '知识治理', status: 'ready', roles: '产品 / 治理', desc: '左候选指标 + 中原文摘录（一键定位原页）+ 右人工修订批准/驳回，强制职责分离（提交人不能终审自己）。' },
+    { code: 'KG-04', name: '规则治理', domain: 'governance', domainName: '知识治理', status: 'ready', roles: '研发 / 治理', desc: 'Rules-as-Knowledge 全生命周期管理：编写规则说明、阶段、级别、校验表达式与正反例，支持校验、克隆、版本对比与审发废止。' },
+    { code: 'KG-08', name: '审核中心', domain: 'governance', domainName: '知识治理', status: 'ready', roles: '研发负责人 / 管理', desc: '统一审批「专科入链（AU-07）」与「成果回流（AU-09）」两类工单，抽屉直读差异、CSV/Excel 多 Sheet 预览，指纹漂移自动失效。' },
+    { code: 'KG-03', name: '指标管理（占位）', domain: 'governance', domainName: '知识治理', status: 'proto', roles: '原型占位', desc: '原型占位页；实际指标人工导入、编辑、冲突复核与导出功能均已完整落地在知识目录「CAT-INDICATOR」。' },
+    { code: 'KG-05', name: '产品资产管理', domain: 'governance', domainName: '知识治理', status: 'proto', roles: '二期规划', desc: '原型占位，二期用于管理 Solution / Product / Page / Widget / LayoutTemplate 与大屏/PC/移动端形态变体。' },
+    { code: 'KG-06', name: '本体管理', domain: 'governance', domainName: '知识治理', status: 'proto', roles: '规划演进', desc: '原型占位；当前本体由仓库 ontology.yaml（12 层 48 类节点）驱动代码生成，未来提供在线版本树与变更提案。' },
+    { code: 'KG-07', name: '映射契约管理', domain: 'governance', domainName: '知识治理', status: 'proto', roles: '规划演进', desc: '原型占位；当前专科入链三件套 YAML 契约的生成、编辑与转正已在 AU-07 第二步中落地使用。' },
+    { code: 'KG-09', name: '版本与快照', domain: 'governance', domainName: '知识治理', status: 'proto', roles: '规划演进', desc: '原型占位，用于未来管理全图时序快照发布、冻结版本比对与历史回溯。' },
+    { code: 'KG-10', name: '冲突与质量待办', domain: 'governance', domainName: '知识治理', status: 'proto', roles: '规划演进', desc: '原型占位，用于未来集中处置孤儿节点、断裂血缘与入图隔离区异常待办。' },
+    // Automation (9)
+    { code: 'AU-01', name: 'Skill 与 API 目录', domain: 'automation', domainName: '自动化协同', status: 'ready', roles: '研发 / 管理', desc: '能力目录试调 + Skill ZIP 不可变发布/离线 venv 构建/原子激活回滚/受控执行 + 完整执行轨迹与产物下载 + OpenAPI 导入登记 Managed API。' },
+    { code: 'AU-02', name: '规则调用契约', domain: 'automation', domainName: '自动化协同', status: 'ready', roles: '研发', desc: '只读查看 rules.resolve 等平台规则解析接口契约规范，支持一键跳转 AU-01 做受控参数试调。' },
+    { code: 'AU-03', name: '自动化任务中心', domain: 'automation', domainName: '自动化协同', status: 'ready', roles: '产品 / 研发 / 负责人', desc: '核心端到端流水线引擎：TFS 作业与节点流程配置、协作策略热配置、手工试运行、全协作执行队列（Gate1/2、自动接棒、返修、单节点调试）与自动调度。' },
+    { code: 'AU-07', name: '新增专科入链', domain: 'automation', domainName: '自动化协同', status: 'ready', roles: '研发 / 治理', desc: '4 步标准向导：前置盘点 → 专科登记与三件套契约脚手架在线定稿 → 上传文件干跑预检送审 KG-08 → 探活、同步向量索引与 om_fqn 回写。' },
+    { code: 'AU-08', name: 'OM 血缘接入', domain: 'automation', domainName: '自动化协同', status: 'ready', roles: '研发 / 管理', desc: 'OpenMetadata 血缘门户化 5 页签：数据源注册采集（PG/GP/MySQL）、上传 HDW→ODR 与 ODS→HDW 包、7 步流水线实时监控续跑、表列对账与受控清理。' },
+    { code: 'AU-09', name: '数据回流', domain: 'automation', domainName: '自动化协同', status: 'ready', roles: '研发', desc: '两大回流通道：拉取 WinKnow 数据平台报表附件，或打包 AU-03 结单有效代次全套产物，预检后整套送审 KG-08 沉淀入图。' },
+    { code: 'AU-04', name: '数据装载批次', domain: 'automation', domainName: '自动化协同', status: 'proto', roles: '原型占位', desc: '原型占位，当前入链执行批次与六计数统计可在 AU-07、KG-08 及 OP-04 中查看。' },
+    { code: 'AU-05', name: '检索索引批次', domain: 'automation', domainName: '自动化协同', status: 'proto', roles: '原型占位', desc: '原型占位，当前向量索引同步与状态检查已在 AU-07 第四步和检索 API 中提供。' },
+    { code: 'AU-06', name: '执行结果回流（旧占位）', domain: 'automation', domainName: '自动化协同', status: 'proto', roles: '原型占位', desc: '原型占位，真实成果包回流与送审能力已由 AU-09（数据回流）完整承接上线。' },
+    // Operations (5)
+    { code: 'OP-01', name: '服务看板（运营看板）', domain: 'operations', domainName: '运营管理', status: 'ready', roles: '管理 / 负责人', desc: '实时展示全专业入图资产总数、累计与当日调用量、自动化作业运行/失败统计、近 30 日调用趋势与各角色活跃排行。' },
+    { code: 'OP-02', name: '服务状态', domain: 'operations', domainName: '运营管理', status: 'ready', roles: '管理 / 研发', desc: '探活监控 11 项平台组件（门户/MinIO/ClamAV/Neo4j/OM/PG/检索/TEI/LLM/编排器等），显示延迟、依赖拓扑并支持单组件即时检测。' },
+    { code: 'OP-04', name: '审计日志', domain: 'operations', domainName: '运营管理', status: 'ready', roles: '管理 / 审计', desc: '只读聚合专科入链审核、契约草稿与映射提案全链路轨迹，支持多维筛选、快照与隔离区明细抽屉查看及 CSV 导出。' },
+    { code: 'OP-03', name: '巡检与告警', domain: 'operations', domainName: '运营管理', status: 'proto', roles: '规划演进', desc: '原型占位，规划用于漂移巡检、规则异常告警与值班通知策略。' },
+    { code: 'OP-05', name: '备份与恢复', domain: 'operations', domainName: '运营管理', status: 'proto', roles: '规划演进', desc: '原型占位，规划用于跨库（PG/Neo4j/MinIO/OM）联合备份任务可视化与恢复演练记录。' },
+    // System (5)
+    { code: 'SM-01', name: '用户与角色管理', domain: 'system', domainName: '系统管理', status: 'ready', roles: '仅 ADMIN', desc: '管理账号新建/启停/解锁/改密（变更秒吊销旧会话）；为 4 个业务角色逐模块勾选页面访问与 7 类操作动作授权。' },
+    { code: 'SM-05', name: '统一集成配置中心', domain: 'system', domainName: '系统管理', status: 'ready', roles: '全员个人凭证 / 管理公共集成', desc: '4 页签：10 类公共集成不可变版本管理与热切、共享 LLM 配置、全员独立「我的凭证」（TFS PAT/LLM Key 加密隔离）、对外 X-API-Key 签发轮换。' },
+    { code: 'SM-02', name: '数据权限策略', domain: 'system', domainName: '系统管理', status: 'proto', roles: '规划演进', desc: '原型占位，规划用于更细粒度的专业域与数据行级隔离策略配置。' },
+    { code: 'SM-03', name: '专业域与受控字典', domain: 'system', domainName: '系统管理', status: 'proto', roles: '规划演进', desc: '原型占位，当前专业登记已在 AU-07 实现，字典通过标准入图契约管理。' },
+    { code: 'SM-04', name: '检索与模型配置', domain: 'system', domainName: '系统管理', status: 'proto', roles: '原型占位', desc: '原型占位（当前只读展示 bge-small-zh-v1.5 512d 配置）；LLM Profile 管理已在 SM-05 落地。' }
+  ];
+
+  let curDomain = 'all';
+  let curStatus = 'all';
+  let curQuery = '';
+
+  const moduleGrid = document.getElementById('moduleGrid');
+  const modCountText = document.getElementById('modCountText');
+
+  function renderModules() {
+    const q = curQuery.trim().toLowerCase();
+    const list = MODULES.filter(m => {
+      if (curDomain !== 'all' && m.domain !== curDomain) return false;
+      if (curStatus !== 'all' && m.status !== curStatus) return false;
+      if (q) {
+        const hay = `${m.code} ${m.name} ${m.domainName} ${m.roles} ${m.desc}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const readyCount = list.filter(x => x.status === 'ready').length;
+    modCountText.textContent = `当前展示 ${list.length} 项（其中 ${readyCount} 项已实现可用，${list.length - readyCount} 项为原型占位）`;
+
+    if (!list.length) {
+      moduleGrid.innerHTML = `<div class="empty-state">未找到匹配「${q}」的功能模块，请清空搜索词或切换分组试试。</div>`;
+      return;
+    }
+    moduleGrid.innerHTML = list.map(m => `
+      <article class="mod-card ${m.status === 'proto' ? 'is-proto' : ''}">
+        <div class="mod-top">
+          <span class="mod-code">${m.code}</span>
+          <span class="badge ${m.status === 'ready' ? 'b-ready' : 'b-proto'}">${m.status === 'ready' ? '已实现可用' : '原型 / 未开放'}</span>
+        </div>
+        <div class="mod-title">${m.name}</div>
+        <p class="mod-desc">${m.desc}</p>
+        <div class="mod-meta">
+          <span>分组：${m.domainName}</span>
+          <span>角色：${m.roles}</span>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  document.querySelectorAll('#domainFilters .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      curDomain = btn.dataset.domain;
+      document.querySelectorAll('#domainFilters .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderModules();
+    });
+  });
+  document.querySelectorAll('#statusFilters .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      curStatus = btn.dataset.status;
+      document.querySelectorAll('#statusFilters .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderModules();
+    });
+  });
+  document.getElementById('modSearch').addEventListener('input', e => {
+    curQuery = e.target.value;
+    renderModules();
+  });
+  renderModules();
+
+  /* ==================== 4. 4-Phase Pipeline Explorer ==================== */
+  const PHASES = {
+    p1: {
+      title: 'Phase 1 · 需求准备与确认（Steps 01–04｜已实测跑通）',
+      desc: '解决“读政策、拆指标、对口径、防重复”的前置痛点。同时支持「政策 PDF 自动解读」与「团队手工 42 列 Excel 直接校验」两条分支。',
+      steps: [
+        { num: 'STEP 01', name: '需求来源冻结', desc: '从 TFS 2018 拉取活动需求描述与 PDF/Excel 附件，动态识别专科/专业域（JOB_PARAM）并固化输入快照。' },
+        { num: 'STEP 02', name: '政策解读（或直通校验）', desc: '调用 policy_interpretation 从政策 PDF 逐字抽取 7 列指标定义与公式；若上传 42 列手工表则改走 indicator-list-validator。' },
+        { num: 'STEP 03', name: '指标解析与查重', desc: '调用 indicator_parser 拆解为 42 列标准指标、标签需求与字典修饰词，自动对图谱既有原子指标查重。（V1.3 增 Bitool v2 词表预检）' },
+        { num: 'STEP 04 · GATE 1', name: 'Gate 1 需求确认（人工门禁）', desc: '现阶段由产品确认（成熟后可一键热切给研发负责人）。确认通过后自动 PATCH 回写 TFS 状态为「已分析」并带乐观锁冲突重试。', gate: true }
+      ]
+    },
+    p2: {
+      title: 'Phase 2 · AI 分层建模与 ETL 研发（Steps 05–10｜已实测跑通）',
+      desc: '研发负责人在 TFS 建子任务后，满足「1对1 + 防抖 + 参数齐全 + 5 项个人凭证预检全过」时自动触发 AUTO_START，零点击连跑 5 大核心开发 Skill 直达 Gate 2。',
+      steps: [
+        { num: 'STEP 05', name: 'DWS 模型研发', desc: '实时查 DIM 维表清单与结构，一次完成 DWS 建模、最多 3 轮校验修复与建表 DDL 生成。' },
+        { num: 'STEP 06', name: 'HDW 模型复用与新增', desc: '先查图谱既有 HDW 模型覆盖度，能复用绝不重造，仅对真实缺口生成新表模型、DDL 与复用交接计划。' },
+        { num: 'STEP 07', name: 'DWS ETL 生成', desc: '继承指标口径与 HDW 复用计划生成按 -- STEP N 分段的增量 ETL，未核实字段显式留痕不造假。' },
+        { num: 'STEP 08', name: 'ADS 模型与逻辑研发', desc: '生成快照/非快照/明细类 ADS 模型、建表 DDL、聚合 ETL 及 8 章指标映射表。' },
+        { num: 'STEP 09', name: 'HDW ETL 生成', desc: '检索历史 ETL 与真实 ODS 元数据生成 ODS→HDW 增量脚本，未知映射输出参数化模板与问题清单。' },
+        { num: 'STEP 10 · GATE 2', name: 'Gate 2 开发确认（人工门禁）', desc: '强核验 14 项交付证据，支持单/双人复核、单节点调试、返修代次隔离。（V1.3 增强：在线参数绑定 + 修订 SQL 上传回填并强制复验）', gate: true }
+      ]
+    },
+    p3: {
+      title: 'Phase 3 · DEV 环境受控建表与可视化落地（Steps 11–17｜93 现网 1.0.77 已全通）',
+      desc: 'Gate 2 放行后，7 个确定性执行 Skill 按顺序完成 DEV 建表、Bitool 与 DataFactory 可视化配置，以及 Bitool 新指标体系 v2 草稿创建（产科实单 29 项指标 17/17 步已全通验证）。',
+      steps: [
+        { num: 'STEP 11', name: 'DWS 受控建表', desc: 'dws-ddl-executor 在 DEV ODR 库按 CREATE_ONLY 只建不存在的 DWS 表。' },
+        { num: 'STEP 12', name: 'Bitool DWS 可视化', desc: 'dws-sql-creator 解析 -- STEP N 自动区分 HDW/ODR 数据源，幂等保存并启用 DWS 节点。' },
+        { num: 'STEP 13', name: 'HDW 受控建表', desc: 'hdw-ddl-executor 在 DEV HDW 库按 CREATE_ONLY 受控建新增 HDW 表。' },
+        { num: 'STEP 14', name: 'DataFactory HDW 作业', desc: 'hdw-etl-visualizer 按模板幂等创建/更新 _60 转换作业、挂载父作业并回读验证。' },
+        { num: 'STEP 15', name: 'ADS 受控建表', desc: 'ads-ddl-executor 在 DEV ODR 库按 CREATE_ONLY 建 ADS 表。' },
+        { num: 'STEP 16', name: 'Bitool ADS 可视化', desc: 'ads-sql-creator 为每张 ADS 表创建 ODR 抽取节点并严格回读核验一致。' },
+        { num: 'STEP 17', name: 'Bitool v2 指标草稿', desc: 'indicator-creator-from-ads 按 domainType=6 核对维度/度量，创建原子/派生/复合指标草稿，既有指标零覆盖（只存草稿不自动发布）。' }
+      ]
+    },
+    p4: {
+      title: 'Phase 4 · 工程打包、终审交付与知识库回流（Steps 18–20 V1.3 规划 + AU-09 已实现）',
+      desc: 'V1.3 方案（2026-12-02 评审通过）补齐“从 DEV 落地到正式交付 TFS 归档”的最后三公里；同时已上线的 AU-09 负责将结单有效产物送审入图完成知识飞轮。',
+      steps: [
+        { num: 'STEP 18 · V1.3 规划', name: '只读导出与 5 目录工程打包', desc: '调用 3 个只读脱敏导出能力（DF/Bitool 节点与指标），打包生成含 5 大目录的 deliverable_bundle.zip 与逐文件 SHA-256 清单。', plan: true },
+        { num: 'STEP 19 · GATE 3', name: 'Gate 3 交付终审（V1.3 规划）', desc: '展示打包清单、Gate 2 人工修订 Diff、11–17 落地回执与 TFS 目标预览，确认后冻结交付包哈希。', gate: true, plan: true },
+        { num: 'STEP 20 · V1.3 规划', name: '三通道受控提交 TFS', desc: '独立开关控制：通道 A 提交 TFS Git；通道 B 传子任务附件（超限自动降级挂清单链接）；通道 C 乐观锁更新子任务终态（父需求仅追加回执不误关）。', plan: true },
+        { num: '闭环 · AU-09 已实现', name: '结单产物回流知识库', desc: '仅限执行研发在 AU-09 打包当前有效代次全套资产 → 送审 KG-08 审核中心 → 批准后正式入图供后续项目复用。' }
+      ]
+    }
+  };
+
+  const phaseBtns = Array.from(document.querySelectorAll('#phaseTabs .phase-btn'));
+  const pipelineStageBox = document.getElementById('pipelineStageBox');
+  function renderPhase(key) {
+    const p = PHASES[key];
+    phaseBtns.forEach(b => b.classList.toggle('active', b.dataset.phase === key));
+    pipelineStageBox.innerHTML = `
+      <h3 style="font-size:16px;color:var(--ink);">${p.title}</h3>
+      <p style="margin-top:4px;font-size:13.3px;color:var(--ink-2);">${p.desc}</p>
+      <div class="step-flow">
+        ${p.steps.map(s => `
+          <div class="step-node ${s.gate ? 'is-gate' : ''} ${s.plan ? 'is-plan' : ''}">
+            <div class="step-num">${s.num}</div>
+            <h4>${s.name}</h4>
+            <p>${s.desc}</p>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  phaseBtns.forEach(b => b.addEventListener('click', () => renderPhase(b.dataset.phase)));
+  renderPhase('p1');
+
+  /* ==================== 5. 16 AI Skills Arsenal ==================== */
+  const SKILLS = [
+    { stage: 's1', id: 'policy_interpretation', name: '政策解读', kind: 'llm', inp: '政策原文（PDF/DOCX/MD）', out: '7 列 policy_csv / xlsx + 解读报告', val: '依据图谱政策解析规则，从政策原文逐字抽取保留指标定义与公式，输出标准 7 列清单。' },
+    { stage: 's1', id: 'indicator_parser', name: '指标解析与查重', kind: 'llm', inp: '7 列指标清单 + 专科 specialty', out: '42 列标准指标、标签需求、校验/查重报告、字典补充清单', val: '按图谱受控字典与规范自动拆解域/场景/活动/度量/修饰词，闭环校验并对原子目录查重。' },
+    { stage: 's1', id: 'indicator-list-validator', name: '指标清单查重和校验', kind: 'det', inp: '人工填写的 42 列 CSV/XLSX', out: '校验通过的 42 列清单、标签需求与合规报告', val: '跳过政策解读，直接校验团队手工整理的 42 列指标表，零违规才放行进入数仓建模。' },
+
+    { stage: 's2', id: 'dws_model_developer', name: 'DWS 模型研发（三合一）', kind: 'llm', inp: '42 列指标 + 标签需求 + DIM 源', out: 'DWS/DIM/映射 3 Sheet Excel + 设计文档 + DDL ZIP', val: '实时拉取真实 DIM 维表清单与结构，完成建模、最多 3 轮校验自修与确定性 DDL 渲染。' },
+    { stage: 's2', id: 'hdw_model_generator', name: 'HDW 模型生成（复用优先）', kind: 'llm', inp: 'DWS 工作簿 + domain', out: 'HDW 模型 Excel、DDL、复用计划 reuse_plan 与复用报告', val: '先检索图谱既有 HDW 表逐字段比覆盖度，优先复用老表，仅对真实缺口建新表并补齐公共字段。' },
+    { stage: 's2', id: 'hdw_model_renderer', name: 'HDW 模型渲染器', kind: 'det', inp: '人工审核后的 18 列 HDW Excel', out: 'model_json、DDL SQL、模型 MD、结构升级表', val: '纯确定性代码复核人工修改后的 HDW 定义，渲染 4 类交付物（可独立调用）。' },
+    { stage: 's2', id: 'ads_model_developer', name: 'ADS 模型与逻辑研发', kind: 'llm', inp: '42 列指标 + DWS 模型结构', out: 'ADS 3 Sheet Excel、DDL+ETL 脚本、8 章指标映射表', val: '自动生成快照/非快照/明细类 ADS 模型结构、建表 SQL、聚合 ETL 与映射文档并通过校验门禁。' },
+
+    { stage: 's3', id: 'dws-etl-generator', name: 'DWS ETL 自动生成', kind: 'llm', inp: '指标清单 + DWS/HDW 模型 + 复用计划', out: '按 -- STEP N 分段的 DWS 增量 ETL ZIP + 问题/维度报告', val: '结合真实表结构与维表关系生成分段 ETL；未核实映射明确标 NULL+头部注释，不静默造假。' },
+    { stage: 's3', id: 'hdw-etl-generator', name: 'HDW ETL 自动生成', kind: 'llm', inp: 'HDW 模型/DDL + 复用计划 + 历史 ETL', out: 'ODS→HDW 增量 ETL + 覆盖度/问题报告 + 参数模板', val: '检索历史 ETL 与真实 ODS 元数据逐字段生成增量脚本；老表只读不改，缺口输出参数化模板。' },
+
+    { stage: 's4', id: 'dws-ddl-executor', name: 'DWS DDL 受控执行', kind: 'det', inp: '上游 DWS ddl_sql', out: 'ddl_execution_report 建表回执', val: '通过白名单语法校验，在 DEV ODR 库以 CREATE_ONLY 模式只建不存在的新表，杜绝删改。' },
+    { stage: 's4', id: 'hdw-ddl-executor', name: 'HDW DDL 受控执行', kind: 'det', inp: '上游 HDW model_ddl', out: 'ddl_execution_report 建表回执', val: '在 DEV HDW 库以严格 CREATE_ONLY 模式受控建新增 HDW 表。' },
+    { stage: 's4', id: 'ads-ddl-executor', name: 'ADS DDL 受控执行', kind: 'det', inp: '上游 ADS ddl_sql', out: 'ddl_execution_report 建表回执', val: '在 DEV ODR 库以 CREATE_ONLY 模式受控建 ADS 目标表。' },
+
+    { stage: 's5', id: 'dws-sql-creator', name: 'DWS 可视化作业创建', kind: 'det', inp: 'DWS etl_sql + 目标节点名', out: 'Bitool 可视化落地回执报告', val: '按 -- STEP N 自动拆分并识别 HDW/ODR 数据源，在 Bitool 中幂等创建/更新并启用 DWS 节点。' },
+    { stage: 's5', id: 'hdw-etl-visualizer', name: 'HDW-ETL 可视化创建', kind: 'det', inp: 'hdw_etl_sql + 父作业名', out: 'DataFactory 转换落地回执报告', val: '对接 DataFactory 按默认模板幂等创建/更新转换作业、挂载至父作业并回读校验一致。' },
+    { stage: 's5', id: 'ads-sql-creator', name: 'ADS 可视化作业创建', kind: 'det', inp: 'ADS etl_sql + 目标节点名', out: 'Bitool ADS 节点落地回执报告', val: '将每张 ADS 表保存为 ODR 抽取步骤，在 Bitool 中幂等创建/复用并严格回读验证。' },
+    { stage: 's5', id: 'indicator-creator-from-ads', name: 'ADS 指标草稿创建（Bitool v2）', kind: 'det', inp: '42 列指标 + ADS 映射/模型 + 建表回执', out: '创建/复用/失败明细报告 + 指标公式草稿', val: '对接 Bitool v2（domainType=6）实时核对维度与度量，先建原子/派生草稿再组装复合公式草稿，只存草稿不发布。' }
+  ];
+
+  let curSkillStage = 'all';
+  let curSkillKind = 'all';
+  const skillGrid = document.getElementById('skillGrid');
+
+  function renderSkills() {
+    const list = SKILLS.filter(s => {
+      if (curSkillStage !== 'all' && s.stage !== curSkillStage) return false;
+      if (curSkillKind !== 'all' && s.kind !== curSkillKind) return false;
+      return true;
+    });
+    skillGrid.innerHTML = list.map(s => `
+      <div class="skill-card">
+        <div class="skill-head">
+          <div>
+            <h4>${s.name}</h4>
+            <div class="skill-id">${s.id}</div>
+          </div>
+          <span class="badge ${s.kind === 'llm' ? 'b-llm' : 'b-det'}">${s.kind === 'llm' ? '🧠 LLM 生成型' : '⚙️ 确定性代码型'}</span>
+        </div>
+        <div class="skill-io">
+          <div><strong>主要输入</strong>${s.inp}</div>
+          <div><strong>核心产出</strong>${s.out}</div>
+        </div>
+        <div class="skill-val">${s.val}</div>
+      </div>
+    `).join('');
+  }
+  document.querySelectorAll('#skillTabs .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      curSkillStage = btn.dataset.stage;
+      document.querySelectorAll('#skillTabs .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderSkills();
+    });
+  });
+  document.querySelectorAll('#skillTypeFilter .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      curSkillKind = btn.dataset.kind;
+      document.querySelectorAll('#skillTypeFilter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderSkills();
+    });
+  });
+  renderSkills();
+
+  /* ==================== 6. Demo Follow-Along Checklist ==================== */
+  const demoCards = Array.from(document.querySelectorAll('#demoGrid .demo-card'));
+  const fillEl = document.getElementById('demoProgressFill');
+  const textEl = document.getElementById('demoProgressText');
+
+  function updateDemoProgress() {
+    const done = demoCards.filter(c => c.classList.contains('checked')).length;
+    fillEl.style.width = `${(done / demoCards.length) * 100}%`;
+    textEl.textContent = `${done} / ${demoCards.length} 站已完成${done === demoCards.length ? ' 🎉 演示全景已全部掌握！' : '（点击下方卡片可标记）'}`;
+  }
+  demoCards.forEach(c => {
+    const toggle = () => {
+      const next = !c.classList.contains('checked');
+      c.classList.toggle('checked', next);
+      c.setAttribute('aria-checked', String(next));
+      updateDemoProgress();
+    };
+    c.addEventListener('click', toggle);
+    c.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+  });
+  document.getElementById('resetDemoBtn').addEventListener('click', () => {
+    demoCards.forEach(c => { c.classList.remove('checked'); c.setAttribute('aria-checked', 'false'); });
+    updateDemoProgress();
+  });
+
+  /* ==================== 7. Glossary Quick Search ==================== */
+  const TERMS = [
+    { t: 'KA / KG / AU / OP / SM / CAT', d: '门户 6 大业务前缀编码：KA=知识应用、KG=知识治理、AU=自动化协同、OP=运营管理、SM=系统管理、CAT=知识目录。演示报编号时按首字母就能知道在哪个大菜单。' },
+    { t: 'ODS → HDW → DIM → DWS → ADS', d: '医疗数仓五层模型：ODS（源系统贴源层）→ HDW（医院明细宽表/质控子表）+ DIM（公共维表）→ DWS（专科轻度汇总层）→ ADS（面向指标与应用的结果层）。' },
+    { t: '原子 / 派生 / 复合指标', d: '指标三级体系：原子指标（最基础度量，如“剖宫产例数”）、派生指标（原子+维度/修饰词，如“初产妇剖宫产例数”）、复合指标（分子/分母等公式组合，如“剖宫产率”）。' },
+    { t: '五段式内码 vs HSI 编码', d: '平台标准指标使用五段式语义内码（域/场景/活动等），同时兼容历史 HSI 编码与曾用码；在 CAT-INDICATOR 支持双向互查并保留旧码历史。' },
+    { t: 'Rules-as-Knowledge（规则卡）', d: '把原本散在 Word 和代码里的研发规范拆成「原则 → 规则(MUST/SHOULD) → 校验器 → 正反例」入图，确保 AI 生成和人工/机器校验吃同一套标准。' },
+    { t: 'Skill & Loopback 能力网关', d: 'Skill 是封装单一专业任务的受控插件（运行在沙箱 venv 中）；它不能随便访问外部系统，必须持单次短时 Token 通过本机回环网关调用受控能力。' },
+    { t: 'Gate 1 / Gate 2 / Gate 3', d: '流水线三级强制人工门禁：Gate 1 确认需求口径并回写 TFS；Gate 2 审核 5 大研发 Skill 产物（14 项证据）；Gate 3（V1.3）终审交付包再提交 TFS。' },
+    { t: 'AUTO_START（四道防线）', d: '研发负责人建 TFS 子任务后自动启动 5 大开发 Skill 的机制，需同时满足：1 对 1 匹配 + 2~3 分钟防抖 + 参数齐备 + 研发 5 项个人凭证预检全过；不满足则安全降级等待。' },
+    { t: '代次隔离（Generation Isolation）', d: 'Gate 2 返修重跑某节点时自动递增代次，下游废弃产物立即失效隐藏，确保交付物与 AU-09 知识库回流绝不混入旧脚本。' },
+    { t: '双库单主（Neo4j + OpenMetadata）', d: '表/列结构与技术血缘以 OpenMetadata 为唯一主库，语义图谱/政策/指标/规则以 Neo4j 为主投影，两边靠 om_fqn 精准关联；控制态全存在独立的 kg_control_db。' },
+    { t: 'CREATE_ONLY 安全建表', d: 'DEV 环境建表 Skill 的硬约束：只执行建新表语句，表已存在则跳过并留痕，严禁 DROP/TRUNCATE 或破坏性变更既有表。' },
+    { t: 'Bitool v2 & DataFactory', d: '公司实际使用的两套落地工具：DataFactory（DI 平台）承接 HDW-ETL 转换作业；Bitool（WiNEX BI 新指标体系 domainType=6）承接 DWS/ADS 可视化作业和指标草稿。' },
+    { t: 'AU-09 数据回流', d: '把 AU-03 结单有效产物或 WinKnow 报表附件打包预检后送审 KG-08，批准入图形成知识闭环；仅限执行研发发起。' },
+    { t: 'GraphRAG 证据化问答', d: '先按权限融合精确/全文/512 维向量与图扩展召回证据，再让大模型基于证据生成带 [E1] 角标的回答，程序强制核验引用，无证据直接拒答。' },
+    { t: '方案组装器（二期 KA-08）', d: '规划中的产品级能力：选定应用方向并勾选医院已有源业务系统（HIS/EMR/手麻等），自动推导哪些指标开箱即用、哪些缺系统、哪些待研发。' }
+  ];
+
+  const glossaryGrid = document.getElementById('glossaryGrid');
+  function renderTerms(q = '') {
+    const kw = q.trim().toLowerCase();
+    const list = TERMS.filter(item => !kw || `${item.t} ${item.d}`.toLowerCase().includes(kw));
+    if (!list.length) {
+      glossaryGrid.innerHTML = `<div class="empty-state">未找到包含「${q}」的术语。</div>`;
+      return;
+    }
+    glossaryGrid.innerHTML = list.map(item => `
+      <div class="term-card">
+        <strong>${item.t}</strong>
+        <p>${item.d}</p>
+      </div>
+    `).join('');
+  }
+  document.getElementById('termSearch').addEventListener('input', e => renderTerms(e.target.value));
+  renderTerms();
+})();
+</script>
+</body>
+</html>
