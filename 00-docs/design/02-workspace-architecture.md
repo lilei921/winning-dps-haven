@@ -8,7 +8,7 @@
 flowchart TD
   subgraph COL["01 角色协作层"]
     direction TB
-    R["产品 · 模型设计 · 数据开发 · 实施 · 工具研发"]
+    R["产品 · 模型设计 · 数据开发 · 实施验证 · 工具研发"]
     HA["Human / Agent 协作"]
     TFS["TFS：需求、任务、问题、验收"]
     R --- HA
@@ -111,7 +111,7 @@ flowchart TD
 
 | 部分 | 核心职责 |
 | --- | --- |
-| 角色协作 | 各专业角色与 Agent 协作，TFS 管理任务、问题与验收 |
+| 角色协作 | 各专业角色与 Agent 协作，TFS 管理任务、问题与验收；实施验证可由研发兼任，职责不可省略，具体见 [03](03-roles-and-collaboration.md) |
 | 共享工程资产 | Git 管理政策、指标、源系统知识、模型、ETL、BI、应用场景和实践知识 |
 | Agent 与环境 | Agent 负责专业语义判断、Skill 提供可复用方法、MCP 接入能力，Environment Profile 明确目标资源；沿用原生 Runtime |
 | 运行与工具 | DF、BI、数据库及其他系统提供实际数据、运行配置、执行结果与权限 |

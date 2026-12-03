@@ -2,7 +2,7 @@
 
 AI-Native Data Engineering Workspace
 
-面向数据产品全生命周期的共享工程工作空间，连接产品、模型设计、数据开发、工具研发人员与 Agent。
+面向数据产品全生命周期的共享工程工作空间，连接产品、模型设计、数据开发、实施验证、工具研发人员与 Agent。
 
 以 Git 管理共享知识和工程资产，以 TFS 串联需求与任务，以 DF / BI 承担执行与运行。
 
@@ -64,7 +64,7 @@ AI-Native Data Engineering Workspace
 
 - [20 · 2026-12-01 源系统与数据仓库模型资产](00-docs/discussions/20-2026-12-01-source-and-warehouse-model-assets.md)
 
-原始聊天记录（保留讨论原话，界面图示以 Markdown 表达）：[14](00-docs/discussions/transcripts/14-2026-12-01-df-native-development-and-versioning.md)、[15](00-docs/discussions/transcripts/15-2026-12-01-etl-engineering-knowledge.md)、[16](00-docs/discussions/transcripts/16-2026-12-01-df-bi-product-knowledge.md)、[17](00-docs/discussions/transcripts/17-2026-12-01-domain-ownership-and-context-locality.md)、[18](00-docs/discussions/transcripts/18-2026-12-01-core-platform-knowledge.md)、[19](00-docs/discussions/transcripts/19-2026-12-01-df-model-oriented-json.md)、[20](00-docs/discussions/transcripts/20-2026-12-01-source-and-warehouse-model-assets.md)、[21 多源系统适配](00-docs/discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md)、[22 语义路径与兼容性](00-docs/discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md)、[23 政策与指标目录规划](00-docs/discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md)、[24 扁平优先](00-docs/discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md)、[25 政策归属与评审章节](00-docs/discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md)、[26 质量指标目录规划](00-docs/discussions/transcripts/26-2026-12-03-quality-indicator-directory-design.md)、[27 政策变更到指标落地全生命周期](00-docs/discussions/transcripts/27-2026-12-03-policy-indicator-lifecycle.md)。原始聊天仅供追溯，当前规范以 design/ 和对应工程知识为准。
+原始聊天记录（保留讨论原话，界面图示以 Markdown 表达）：[14](00-docs/discussions/transcripts/14-2026-12-01-df-native-development-and-versioning.md)、[15](00-docs/discussions/transcripts/15-2026-12-01-etl-engineering-knowledge.md)、[16](00-docs/discussions/transcripts/16-2026-12-01-df-bi-product-knowledge.md)、[17](00-docs/discussions/transcripts/17-2026-12-01-domain-ownership-and-context-locality.md)、[18](00-docs/discussions/transcripts/18-2026-12-01-core-platform-knowledge.md)、[19](00-docs/discussions/transcripts/19-2026-12-01-df-model-oriented-json.md)、[20](00-docs/discussions/transcripts/20-2026-12-01-source-and-warehouse-model-assets.md)、[21 多源系统适配](00-docs/discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md)、[22 语义路径与兼容性](00-docs/discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md)、[23 政策与指标目录规划](00-docs/discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md)、[24 扁平优先](00-docs/discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md)、[25 政策归属与评审章节](00-docs/discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md)、[26 质量指标目录规划](00-docs/discussions/transcripts/26-2026-12-03-quality-indicator-directory-design.md)、[27 政策变更到指标落地全生命周期](00-docs/discussions/transcripts/27-2026-12-03-policy-indicator-lifecycle.md)、[28 角色协作、职责边界与 Agent 门禁验收](00-docs/discussions/transcripts/28-2026-12-03-roles-collaboration-and-agent-gates.md)。原始聊天仅供追溯，当前规范以 design/ 和对应工程知识为准。
 
 ## 目录导航
 
