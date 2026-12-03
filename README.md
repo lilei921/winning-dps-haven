@@ -18,6 +18,7 @@ AI-Native Data Engineering Workspace
 - [08 指标业务知识与解析设计](00-docs/design/08-indicator-knowledge-and-analysis.md)
 - [09 ETL 工程资产与目录设计](00-docs/design/09-etl-assets-and-directory-design.md)
 - [10 质量指标目录设计](00-docs/design/10-quality-indicator-directory-design.md)
+- [11 政策变更与指标落地生命周期](00-docs/design/11-policy-indicator-lifecycle.md)
 
 ## 讨论记录
 
