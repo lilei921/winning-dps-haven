@@ -33,12 +33,13 @@
 │   ├── 分析维度标准.md
 │   └── 数据字典清单.csv
 ├── quality-indicators/
+│   ├── README.md
+│   ├── 年度改进目标_调研落地清单_V2.1.xlsx
 │   ├── specialty-qc/
 │   ├── medical-technology/
 │   ├── single-disease/
 │   ├── hospital-assessment/
 │   ├── core-systems/
-│   ├── quality-improvement/
 │   └── hospital-management/
 └── operations/
     ├── 全院运营/
@@ -47,7 +48,7 @@
     └── ...
 ```
 
-与 06-bi 的业务板块一致：运营决策、质量指标、公立医院绩效考核。performance-assessment 等尚无实际指标资产的板块按需建立；质量指标现有七个板块保留，不为对称性建空层级。README 承担知识导航而非仅列出文件，提供业务范围、政策依据、来源关系、规范和语义引用及下游资产入口。质量指标具体目录、三级 README、评审章节组织及渐进迁移方案由 [10 质量指标目录设计](10-quality-indicator-directory-design.md) 维护。目标文件名示意，不等同当前路径；标准版本与历史来源必须保留。
+与 06-bi 的业务板块一致：运营决策、质量指标、公立医院绩效考核。performance-assessment 等尚无实际指标资产的板块按需建立；质量指标按六个业务领域组织；年度改进目标属于阶段性政策及指标应用关系，不设独立指标知识领域。现有年度调研 Excel 平级保留，具体归属和组织规则见设计 10。不为对称性建空层级。README 承担知识导航而非仅列出文件，提供业务范围、政策依据、来源关系、规范和语义引用及下游资产入口。质量指标具体目录、三级 README、评审章节组织及渐进迁移方案由 [10 质量指标目录设计](10-quality-indicator-directory-design.md) 维护。目标文件名示意，不等同当前路径；标准版本与历史来源必须保留。
 
 ## 3. 共享规范与语义基础
 

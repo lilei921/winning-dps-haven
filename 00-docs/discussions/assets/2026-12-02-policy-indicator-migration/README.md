@@ -43,3 +43,7 @@
 ## 质量指标政策板块扁平化
 
 2026-12-02 再次调整：原 `01-policies/quality-indicators/hospital-assessment/` 下的评审总标准、采集评价指南、云南实施细则和第一、二章 CSV 上移至 `01-policies/quality-indicators/` 根目录，原 README 合并至板块 README，专题目录移除。历史 path-map.csv 保留为原迁移证据，现行路径以 [质量指标政策导航](../../../../01-policies/quality-indicators/README.md) 为准。
+
+## 2026-12-03 年度改进目标指标资产扁平化
+
+根据设计 10 的业务知识归属规则，年度改进目标不再单列一级指标业务领域。历史 path-map.csv 保持原迁移证据不变；其中年度改进目标 Excel 的旧目标路径 `02-indicators/quality-indicators/quality-improvement/年度改进目标_调研落地清单_V2.1.xlsx` 已调整为 [02-indicators/quality-indicators/年度改进目标_调研落地清单_V2.1.xlsx](../../../../02-indicators/quality-indicators/%E5%B9%B4%E5%BA%A6%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx)，原 Git Blob SHA `659886d9afdb2ad818557cfb65e8a7f9b06c4a9e` 保持不变。原 quality-improvement/README.md 的来源与审批限制合并到 [质量指标总 README](../../../../02-indicators/quality-indicators/README.md#年度医疗质量安全改进目标)，原目录移除。未解析或修改 Excel 内容、指标定义及审批状态。
