@@ -2,127 +2,122 @@
 
 ## 整体逻辑架构
 
-> Exploration / Brainstorming：基于当前讨论基线整合的逻辑架构，不是最终设计、物理部署拓扑或强制流程。
+> Exploration / Brainstorming：当前设计基线的逻辑架构，不是物理部署拓扑或强制执行流程。专业角色、交接、门禁及验收规则由 [03 角色与协作](03-roles-and-collaboration.md) 维护。
+
+Reef 是面向数据产品全生命周期的 AI-Native Data Engineering Workspace。以 TFS 为任务协作入口，以 Human / Agent 承担专业执行，以 Git 为共享知识与工程资产基座，以 DF / BI / DB 等实际环境承担运行和事实验证。架构按职责分为四个域，实施验证与知识回流贯穿各域，而不是独立的末端流水线或额外系统。
 
 ```mermaid
 flowchart TD
-  subgraph COL["01 角色协作层"]
-    direction TB
-    R["产品 · 模型设计 · 数据开发 · 实施验证 · 工具研发"]
-    HA["Human / Agent 协作"]
-    TFS["TFS：需求、任务、问题、验收"]
-    R --- HA
-    HA --- TFS
+  subgraph TASK["任务协作域 · TFS"]
+    direction LR
+    T["需求 / 任务 / 问题<br/>责任 / 审批 / 验收"]
   end
 
-  subgraph REEF["02 共享工程资产层 · winning-dps-reef"]
+  subgraph EXEC["专业执行域 · Human / Agent"]
     direction TB
-    DOC["00-docs / AGENTS.md：设计与协作规范"]
-    subgraph IN["业务需求与知识输入"]
+    R["五类专业角色<br/>产品 · 模型设计 · 数据开发<br/>工具研发 · 实施验证"]
+    H["Human + Agent + Skill + Tool<br/>专业责任 · 语义判断 · 场景方法 · 确定性操作"]
+    E["按任务执行与验证<br/>Entry Gate → Execution Boundary → Exit Gate<br/>原生 Runtime / GUI"]
+    R --> H --> E
+  end
+
+  subgraph REEF["共享资产域 · Reef / Git"]
+    direction TB
+    GOV["00-docs / AGENTS.md（规划）<br/>设计、原则与协作契约"]
+    BIZ["业务与源系统知识<br/>01-policies · 02-indicators · 03-sources"]
+    ENG["数据工程资产<br/>04-models · 05-etl · 06-bi"]
+    KNOW["应用与实践知识<br/>07-use-cases · 08-knowledge"]
+    CAP["能力与环境上下文<br/>09-agent-assets · 10-config"]
+    BIZ --> ENG
+    ENG --> KNOW
+    GOV -.- BIZ
+    CAP -.- ENG
+    G["Git · Commit / Branch / Tag / Release<br/>共享资产版本、交付基线、差异及回流"]
+    KNOW --- G
+  end
+
+  subgraph RUN["实际运行域 · DEV / UAT / 医院现场"]
+    direction TB
+    A["原生 GUI / API / MCP / Database Tools<br/>环境身份与授权 · 强制权限边界"]
+    subgraph PLATFORM["执行与运行事实"]
       direction LR
-      P["01-policies：原文、转换、解读"]
-      I["02-indicators：指标业务定义"]
-      S["03-sources：源系统知识"]
-      P --> I
+      DF["DF<br/>集成 / 加工 / 调度 / 日志"]
+      BI["BI<br/>指标 / 测试 / 画布 / 发布"]
+      DB["DB / 业务源系统 / 湖（如适用）<br/>独立 ODS / HDW / ODR"]
     end
-    subgraph ENG["数据工程资产"]
-      direction TB
-      M["04-models：ODS / HDW / ODR（DWS、ADS、DIM）"]
-      E["05-etl：映射、SQL、作业、调度配置"]
-      M --> E
-    end
-    subgraph OUT["数据消费与应用资产"]
-      direction LR
-      B["06-bi：运营决策 / 质量指标 / 公立医院绩效考核<br/>指标技术口径、画布、页面"]
-      U["07-use-cases：数据应用场景"]
-    end
-    K["08-knowledge：DF / BI 平台知识、通用知识、实施案例、诊断经验"]
-    G["Git：Commit / Branch / PR / Tag / Release"]
-    I --> M
-    S --> M
-    S --> E
-    I --> B
-    E --> B
-    M --> U
-    E --> U
-    B -.按需引用.-> U
-    DOC -.- IN
-    K -.- ENG
-    OUT --- G
+    A --> DF & BI & DB
+    DF --- DB
+    BI --- DB
+    OUT["实际数据产品<br/>运营决策 / 质量指标 / 公立医院绩效考核<br/>其他业务应用 / 数据服务"]
+    BI --> OUT
+    DB --> OUT
   end
 
-  subgraph CAP["03 Agent 能力与环境上下文"]
-    direction TB
-    A["09-agent-assets：Agent / Skill / MCP 接入资产"]
-    C["10-config：Environment Profile / 资源引用"]
-    RT["Human / Agent Runtime：按需加载资产及环境"]
-    A --> RT
-    C --> RT
-  end
+  T -->|任务、范围、审批及责任| R
+  E <-->|按需加载、研发及回流| REEF
+  T -.固定 Git 版本及证据引用.-> G
+  E <-->|受控调用与真实结果| A
+  G -.发布基线及现场选型.-> E
+  OUT -->|实际交付结果| V["实施验证 · 贯穿研发与交付<br/>独立预期 / 对账 / 诊断 / 复验 / 价值核实"]
+  DB -->|源数据及运行证据| V
+  E <-->|开发验证及问题修复| V
+  V -.问题、证据、验收结论.-> T
+  V -->|经确认的可复用资产及经验| REEF
 
-  subgraph RUN["04 实际运行与工具平台 · 选定 DEV / UAT / 医院现场"]
-    direction TB
-    TOOL["Native API / MCP / Database Tools：受控访问"]
-    DF["DF：集成、加工、调度、日志"]
-    BI["BI：三大业务板块<br/>共享指标、测试、画布、发布能力"]
-    SRC["实际业务源系统"]
-    HDW["实际 HDW 数据库"]
-    ODR["实际 ODR 数据库"]
-    APP["其他数据应用 / 数据服务"]
-    TOOL --> DF
-    TOOL --> BI
-    TOOL --> SRC
-    TOOL --> HDW
-    TOOL --> ODR
-    DF --> SRC
-    DF --> HDW
-    DF --> ODR
-    BI --> HDW
-    BI --> ODR
-    APP --> HDW
-    APP --> ODR
-  end
-
-  subgraph VAL["05 交付与价值实现"]
-    direction TB
-    PROD["BI：运营决策 / 质量指标 / 公立医院绩效考核<br/>及其他业务数据应用"]
-    CHECK["现场实施验证、问题诊断、复验"]
-    VALUE["实际使用、业务价值及商业价值核实"]
-    PROD --> CHECK
-    PROD --> VALUE
-    FB["可复用资产、适用条件、验证及诊断经验回流"]
-    CHECK --> FB
-    VALUE --> FB
-  end
-
-  HA <-->|读取、修改及协作| REEF
-  TFS -.任务与版本引用.-> G
-  REEF <-->|按需读取知识和交付资产| RT
-  HA <--> RT
-  RT <-->|确定性调用与实际结果| TOOL
-  BI --> PROD
-  APP --> PROD
-  G -.发布基线与选型.-> CHECK
-  FB -->|Review 后回流对应目录| REEF
-  CHECK -.问题、责任及验收证据.-> TFS
+  classDef role fill:#e6f4ef,stroke:#0d9488,color:#164e46
+  classDef context fill:#eef2ff,stroke:#6366f1,color:#312e81
+  classDef verification fill:#fff4df,stroke:#d97706,color:#78350f
+  class R,H,E role
+  class GOV,BIZ,ENG,KNOW,CAP,G context
+  class V verification
 ```
 
-五个部分是逻辑职责分组，不要求每次任务逐层执行。09-agent-assets 和 10-config 仍属于同一个 Reef Git 仓库，此处单独绘制以突出 Agent 能力和环境上下文。00-docs、08-knowledge 及 Git 版本管理服务于全部共享资产，不只作用于图中相邻节点。箭头表示依赖、调用、信息及回流关系，不限定数据库之间的数据加工顺序。DF、BI 原生 API/MCP 能力仍需实际核实；其他应用由其实际运行系统承载。
+图中实施验证节点表示专业活动及闭环关系，与专业执行域内的实施验证角色对应，不代表独立部署组件、额外岗位或固定人工关卡。角色可以兼任，研发自测与交付验证均不可省略；证据要求、权限约束及实际通过条件以 03 为准。箭头表示任务、依赖、操作、证据及回流关系，不限定数据库之间的加工顺序，也不要求任务依次经过四个域。具体协作图及政策流程分别见 [03](03-roles-and-collaboration.md) 和 [11](11-policy-indicator-lifecycle.md)。
 
-| 部分 | 核心职责 |
-| --- | --- |
-| 角色协作 | 各专业角色与 Agent 协作，TFS 管理任务、问题与验收；实施验证可由研发兼任，职责不可省略，具体见 [03](03-roles-and-collaboration.md) |
-| 共享工程资产 | Git 管理政策、指标、源系统知识、模型、ETL、BI、应用场景和实践知识 |
-| Agent 与环境 | Agent 负责专业语义判断、Skill 提供可复用方法、MCP 接入能力，Environment Profile 明确目标资源；沿用原生 Runtime |
-| 运行与工具 | DF、BI、数据库及其他系统提供实际数据、运行配置、执行结果与权限 |
-| 交付与价值 | 标准版本选型、现场最小适配、独立验证、诊断、复验、实际业务使用和资产回流 |
+### 四个架构域与职责
+
+| 架构域 | 核心职责 | 边界 |
+| --- | --- | --- |
+| 任务协作域（TFS） | 需求、任务、责任人、问题、审批及验收，关联固定 Git 版本及运行证据 | 不复制完整业务知识、代码或运行数据 |
+| 专业执行域（Human / Agent） | 专业角色承担语义判断及责任，Skill 提供方法，Tool 提供确定性操作；按任务准入、执行和验证 | 不预设统一 Agent Framework、固定 Agent 数量或额外 Gate Service；不能代替必要 Human 审批 |
+| 共享资产域（Reef / Git） | 00–10 的设计、业务知识、模型、ETL、BI、应用场景、实践知识、Agent 资产及环境引用；版本和回流 | 09、10 与其他目录同属 Reef Git 仓库；不保存任务状态、实际运行状态或凭据 |
+| 实际运行域（DF / BI / DB 等） | 数据、实际部署配置、运行结果、原生 API / MCP、权限及其他数据应用 | 不以 Git 配置或 Agent 声明替代实际运行事实；产品源码和原生 MCP 实现仍归各产品仓库 |
+
+原生 Runtime 属于专业执行域；其所需的 Agent Instructions、Skill、MCP 接入资产及 Environment Profile 等持久化上下文属于 Reef 共享资产域；实际连接、认证、工具权限和运行状态由原生机制管理。00-docs、08-knowledge 及 Git 版本管理作用于全部共享资产，不仅限于图中相邻节点。DF、BI 原生能力及环境选择能力仍需实际核实。
+
+### 三个权威事实来源
+
+| 事实类型 | 权威来源 | 典型引用 |
+| --- | --- | --- |
+| 任务与决策事实 | TFS | Work Item、责任人、审批范围、验收结论 |
+| 知识与工程资产事实 | Reef / Git | Commit SHA / Tag、路径、资产差异及适用条件 |
+| 实际运行与数据事实 | DF / BI / DB 等实际系统 | 环境与资源身份、部署版本、运行日志、数据水位、查询结果 |
+
+同一次交付通过 TFS 关联所用 Git 版本及实际运行证据，不能用其中一个事实来源替代另外两个。Git Commit 不代表审批或验收通过，TFS 任务完成不代表实际部署成功，运行成功不代表业务计算正确。
 
 ### 两条需求主线与两个闭环
 
-- Policy-Driven：政策和指标驱动，交付合规统计、质量指标及 BI 数据产品。
-- Scenario-Driven：医院业务问题驱动，复用 HDW/ODR 等数据资产形成实际应用，可使用 BI，也可通过其他获准系统实现。
-- 正向建设与反向诊断：从业务定义到实现，从实际结果反向核对 BI、数据加工、模型、源数据和政策依据；独立验证证据优先，定位后由专业责任人修复。
-- 发布与复用回流：Git Tag 固定标准发布点，按目标环境及实际兼容条件选择已有资产，最小适配、验证、交付、回流；后续现场复用经过验证的资产，不默认采用最新版本。
+- Policy-Driven：政策和指标驱动，交付合规统计、质量指标及 BI 数据产品；按 03、11 执行必要业务审批。
+- Scenario-Driven：医院业务问题驱动，复用 HDW/ODR 等数据资产形成实际应用，可使用 BI，也可通过其他获准系统实现；已有正式业务依据的工程任务直接进入实际变更范围。
+- 正向建设与反向诊断：从已确认的业务定义、模型和工程资产到实际运行结果；实施验证基于独立预期及真实证据反向核对 BI、加工、模型、源数据和政策依据，定位后由对应专业责任人修复，按实际影响复验。
+- 发布与复用回流：Git Tag 固定标准发布点，按目标环境及实际兼容条件选择已有资产，最小适配、验证、授权交付、实际部署复验及回流；后续现场复用经过验证的资产，不默认采用最新版本。
+
+```mermaid
+flowchart LR
+  T["TFS · 任务及已确认业务依据"] --> E["专业执行 · 按需研发 / 复用"]
+  G["Reef / Git · 版本化资产"] --> E
+  E --> R["实际运行 · DF / BI / DB"]
+  R --> V{"独立证据验证<br/>及必要验收"}
+  V -->|PASS| D["授权交付 / 实际部署复验"]
+  V -->|FAIL / BLOCKED| F["反馈对应责任人<br/>修复或解除阻塞"]
+  F --> E
+  D -->|可复用知识、配置、经验| G
+  D -->|验收及版本引用| T
+  D -.实际部署异常.-> F
+  G -.下一次选型复用.-> E
+```
+
+此图用于说明整体闭环，不另定义任务状态机或审批规则；具体准入、异常路由及门禁语义见 03。验证贯穿开发、发布前和实际部署后的必要环节，可由研发人员兼任实施验证；未获得必要证据时不得宣称通过。可复用验证方法与脱敏证据按实际资产归属就近维护，任务验收引用保留在 TFS，实际数据与运行结果保留在获准环境。
 
 Reef 不承载数据库实际数据、DF/BI 运行时或 TFS 任务状态；不强制统一 Agent Framework、独立环境管理、Registry 或全量血缘平台。实际连接、权限与凭据由现有运行机制管理，未核实的能力不视为已实现。
 
@@ -140,7 +135,7 @@ flowchart TD
   B --> C[画布、页面与数据产品]
 ```
 
-以上为依赖关系，不是强制执行顺序；已有模型、加工结果和指标可复用。源系统知识设计见 [05](05-source-system-knowledge.md)。
+以上为持久化业务及工程资产的依赖关系，不是强制执行顺序，也不是实际数据库数据流。已有模型、加工结果和指标可复用；实际实现及数据通过授权环境核实，实施验证按 [03](03-roles-and-collaboration.md) 执行。源系统知识设计见 [05](05-source-system-knowledge.md)。
 
 ## 目录规划
 
@@ -226,7 +221,7 @@ winning-dps-reef/
 | 07-use-cases/ | 可跨医院复用的数据应用场景、适用条件及价值证据 | 各相关角色 |
 | 08-knowledge/ | DF、BI 核心支撑平台知识、通用业务与技术知识、参考资料、实施案例与诊断经验 | 各角色 |
 | 09-agent-assets/ | Agent 定义、可复用 Skill、MCP 接入资产及引用 | 各角色 |
-| 10-config/ | 环境标识、逻辑资源关系及非敏感连接引用 | 实施及相关人员，具体维护职责待讨论 |
+| 10-config/ | 环境标识、逻辑资源关系及非敏感连接引用 | 实施验证及环境责任人，具体维护权限待讨论 |
 | 00-docs/、AGENTS.md | 工程设计、导航及公共协作规范 | 共同维护 |
 
 一级目录统一采用两位数字编号加英文领域名称，编号仅用于导航，不代表强制流程；二级及以下目录不强制编号。目录树为目标组织示意，不等同当前物理目录。已初始化的基础目录暂可保留；新增专题及细分目录仅按实际资产创建，不为逻辑分类或未来需求新增空目录。01、02 采用扁平优先的混合文件与目录组织方式。AGENTS.md 为规划文件，待公共协作规范明确后建立。除政策转换文档等明确约定外，不强制统一文件格式。模型体系见下文；具体表、字段和加工依赖以实际工程为准。DF、BI 产品源代码继续在自身研发仓库维护。
