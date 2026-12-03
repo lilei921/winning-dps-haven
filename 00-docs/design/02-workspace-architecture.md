@@ -207,7 +207,7 @@ winning-dps-reef/
 │   ├── skills/
 │   └── mcp/
 └── 10-config/
-    └── environments/
+    └── env/
 ```
 
 | 目录 | 内容 | 维护角色 |
@@ -346,7 +346,7 @@ HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数
 
 ## 待讨论：环境配置
 
-同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/environments/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。目录纳入当前规划；实际配置格式、维护职责和原生连接机制仍待讨论，不创建真实现场配置或环境管理平台。详见[环境配置与连接](../discussions/04-2026-11-28-environment-profiles-and-connections.md)。
+同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/env/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。目录纳入当前规划；实际配置格式、维护职责和原生连接机制仍待讨论，不创建真实现场配置或环境管理平台。详见[环境配置与连接](../discussions/04-2026-11-28-environment-profiles-and-connections.md)。
 
 ## 待讨论：Agent 资产目录
 

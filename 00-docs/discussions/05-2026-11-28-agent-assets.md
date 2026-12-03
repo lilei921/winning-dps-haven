@@ -52,7 +52,7 @@ Reef 是人和 Agent 共同使用的工程工作空间。原 09-skills/ 仅体�
 | Skill | 可复用场景方法及必要操作指导 | 指标诊断、明细集合比对 |
 | MCP | 工具能力接入、结构化操作；由原生服务执行确定性查询或操作 | 查询 DF 作业、BI 口径、获准数据库元数据 |
 | Knowledge | 已核实事实、业务知识及历史经验 | 08-knowledge/ 中脱敏故障案例；具体业务知识就近存放 |
-| Config | 任务对应的环境及资源关联 | 10-config/environments/ 中 Environment Profile |
+| Config | 任务对应的环境及资源关联 | 10-config/env/ 中 Environment Profile |
 
 ```mermaid
 flowchart TD
@@ -78,7 +78,7 @@ flowchart TD
 | Agent 定义、Skill | 09-agent-assets/ |
 | 可共享 MCP 接入资产及引用 | 09-agent-assets/mcp/ |
 | 产品 MCP Server / API 源码 | DF、BI 等产品研发仓库 |
-| 环境标识及资源关系 | 10-config/environments/ |
+| 环境标识及资源关系 | 10-config/env/ |
 | 实际 MCP 客户端配置、启动、认证、连接参数 | 原生客户端 / Runtime / 受控配置 |
 | 密码、Token、医院敏感连接信息 | 受控秘密或本地运行环境，不进入共享 Git |
 
