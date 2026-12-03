@@ -35,7 +35,7 @@
   - [medical-technology](quality-indicators/medical-technology/)
   - [single-disease](quality-indicators/single-disease/)
   - [specialty-qc](quality-indicators/specialty-qc/)
-  - [医院管理](quality-indicators/%E5%8C%BB%E9%99%A2%E7%AE%A1%E7%90%86/)
+  - [hospital-management](quality-indicators/hospital-management/)
 - [运营决策](operations/README.md)
 
 年度改进目标作为指标应用关系，见 [质量指标总览](quality-indicators/README.md#年度医疗质量安全改进目标)，不单列业务目录。

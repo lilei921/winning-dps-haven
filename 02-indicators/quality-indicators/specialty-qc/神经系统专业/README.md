@@ -1,5 +1,29 @@
 # 神经系统专业
 
+## 专题定位与研发入口
+
+检索范围：癫痫与惊厥性癫痫持续状态、脑梗死、帕金森病、颈动脉支架置入术、脑血管造影术。实际纳入对象、统计时间、计数单位、公式及标签规则以适用政策和指标清单为准，不以导航概述替代业务定义。
+
+指标入口：[indicators.csv](indicators.csv)。
+
+历史校验依据：[validation.md](validation.md)。校验报告不是重新审批的证据。
+
+历史校验报告记录 88 个复合指标、176 个派生指标、205 个独立编码、102 项标签需求、107 项新增修饰词需求、101 项新增字典需求。
+
+| 子专题 | 复合指标 | 派生指标 | 已有标签前置加工入口 |
+| --- | ---: | ---: | --- |
+| 癫痫与惊厥性癫痫持续状态 | 20 | 40 | [neu_qctag_inp_ep_cse](../../../../05-etl/label-prep/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_ep_cse/) |
+| 脑梗死 | 31 | 62 | [neu_qctag_inp_ci](../../../../05-etl/label-prep/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_ci/) |
+| 帕金森病 | 11 | 22 | [neu_qctag_inp_pd](../../../../05-etl/label-prep/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_pd/) |
+| 颈动脉支架置入术 | 19 | 38 | [neu_qctag_inp_cas](../../../../05-etl/label-prep/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_cas/) |
+| 脑血管造影术 | 7 | 14 | [neu_qctag_inp_cag](../../../../05-etl/label-prep/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_cag/) |
+
+业务数据检索涉及诊断、诊疗事件、手术操作、检查检验、药物、评估及随访。按实际标签定义确认数据粒度及可获得性，不以现有 SQL 倒推指标口径。现有 ETL 仅表示资产存在，不代表业务验收。
+
+研发时根据指标的业务粒度和筛选条件读取本专题需求文件，按需引用 [共享语义](../../../semantics/) 和 [解析标准](../../../standards/)，再查找实际模型、ETL、BI 资产。未建立明确映射的下游实现不推定已完成。
+
+## 来源与已有资产
+
 本目录归集既有成果；迁移不代表重新校验或人工审批通过。
 
 政策提取：[神经系统疾病医疗质量控制指标（2020 年版）.csv](../../../../01-policies/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E7%96%BE%E7%97%85%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882020%20%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 原件：[神经系统疾病医疗质量控制指标（2020 年版）.pdf](../../../../01-policies/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E7%96%BE%E7%97%85%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882020%20%E5%B9%B4%E7%89%88%EF%BC%89.pdf)。

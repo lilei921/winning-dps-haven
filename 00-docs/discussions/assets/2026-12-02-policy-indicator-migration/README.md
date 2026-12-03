@@ -47,3 +47,33 @@
 ## 2026-12-03 年度改进目标指标资产扁平化
 
 根据设计 10 的业务知识归属规则，年度改进目标不再单列一级指标业务领域。历史 path-map.csv 保持原迁移证据不变；其中年度改进目标 Excel 的旧目标路径 `02-indicators/quality-indicators/quality-improvement/年度改进目标_调研落地清单_V2.1.xlsx` 已调整为 [02-indicators/quality-indicators/年度改进目标_调研落地清单_V2.1.xlsx](../../../../02-indicators/quality-indicators/%E5%B9%B4%E5%BA%A6%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx)，原 Git Blob SHA `659886d9afdb2ad818557cfb65e8a7f9b06c4a9e` 保持不变。原 quality-improvement/README.md 的来源与审批限制合并到 [质量指标总 README](../../../../02-indicators/quality-indicators/README.md#年度医疗质量安全改进目标)，原目录移除。未解析或修改 Excel 内容、指标定义及审批状态。
+
+## 2026-12-03 质量指标专题目录整理
+
+依据设计 10，以业务对象为主归属。单一来源成组成果上移，医院管理和评审第一、二章采用稳定业务名称。原 path-map.csv 保持历史记录；以下为此次前缀迁移对应关系，按最长匹配前缀查找；原路径后缀不变。重庆、广东整组成果及多来源专题保留原结构，未进行语义归并或裁剪。
+
+| 原目录（相对于 02-indicators/quality-indicators/） | 现行目录 |
+| --- | --- |
+| `single-disease/HBV 感染分娩母婴阻断/red-house/` | [single-disease/HBV 感染分娩母婴阻断/](../../../../02-indicators/quality-indicators/single-disease/HBV%20%E6%84%9F%E6%9F%93%E5%88%86%E5%A8%A9%E6%AF%8D%E5%A9%B4%E9%98%BB%E6%96%AD/) |
+| `single-disease/乳腺癌/red-house/` | [single-disease/乳腺癌/](../../../../02-indicators/quality-indicators/single-disease/%E4%B9%B3%E8%85%BA%E7%99%8C/) |
+| `single-disease/剖宫产/red-house/` | [single-disease/剖宫产/](../../../../02-indicators/quality-indicators/single-disease/%E5%89%96%E5%AE%AB%E4%BA%A7/) |
+| `single-disease/卵巢癌/red-house/` | [single-disease/卵巢癌/](../../../../02-indicators/quality-indicators/single-disease/%E5%8D%B5%E5%B7%A2%E7%99%8C/) |
+| `single-disease/口腔/tianjin/` | [single-disease/口腔/](../../../../02-indicators/quality-indicators/single-disease/%E5%8F%A3%E8%85%94/) |
+| `single-disease/子宫内膜异位症/red-house/` | [single-disease/子宫内膜异位症/](../../../../02-indicators/quality-indicators/single-disease/%E5%AD%90%E5%AE%AB%E5%86%85%E8%86%9C%E5%BC%82%E4%BD%8D%E7%97%87/) |
+| `single-disease/子宫内膜癌/red-house/` | [single-disease/子宫内膜癌/](../../../../02-indicators/quality-indicators/single-disease/%E5%AD%90%E5%AE%AB%E5%86%85%E8%86%9C%E7%99%8C/) |
+| `single-disease/子宫肌瘤/red-house/` | [single-disease/子宫肌瘤/](../../../../02-indicators/quality-indicators/single-disease/%E5%AD%90%E5%AE%AB%E8%82%8C%E7%98%A4/) |
+| `single-disease/宫颈癌/red-house/` | [single-disease/宫颈癌/](../../../../02-indicators/quality-indicators/single-disease/%E5%AE%AB%E9%A2%88%E7%99%8C/) |
+| `single-disease/异位妊娠/red-house/` | [single-disease/异位妊娠/](../../../../02-indicators/quality-indicators/single-disease/%E5%BC%82%E4%BD%8D%E5%A6%8A%E5%A8%A0/) |
+| `single-disease/盆腔器官脱垂/red-house/` | [single-disease/盆腔器官脱垂/](../../../../02-indicators/quality-indicators/single-disease/%E7%9B%86%E8%85%94%E5%99%A8%E5%AE%98%E8%84%B1%E5%9E%82/) |
+| `specialty-qc/互联网诊疗/tianjin/` | [specialty-qc/互联网诊疗/](../../../../02-indicators/quality-indicators/specialty-qc/%E4%BA%92%E8%81%94%E7%BD%91%E8%AF%8A%E7%96%97/) |
+| `specialty-qc/儿科专业/ncis/` | [specialty-qc/儿科专业/](../../../../02-indicators/quality-indicators/specialty-qc/%E5%84%BF%E7%A7%91%E4%B8%93%E4%B8%9A/) |
+| `specialty-qc/免疫学（含变态反应）专业/ncis/` | [specialty-qc/免疫学（含变态反应）专业/](../../../../02-indicators/quality-indicators/specialty-qc/%E5%85%8D%E7%96%AB%E5%AD%A6%EF%BC%88%E5%90%AB%E5%8F%98%E6%80%81%E5%8F%8D%E5%BA%94%EF%BC%89%E4%B8%93%E4%B8%9A/) |
+| `specialty-qc/内分泌专业/ncis/` | [specialty-qc/内分泌专业/](../../../../02-indicators/quality-indicators/specialty-qc/%E5%86%85%E5%88%86%E6%B3%8C%E4%B8%93%E4%B8%9A/) |
+| `specialty-qc/口腔专业/tianjin/` | [specialty-qc/口腔专业/](../../../../02-indicators/quality-indicators/specialty-qc/%E5%8F%A3%E8%85%94%E4%B8%93%E4%B8%9A/) |
+| `specialty-qc/烧伤整形和医学美容/tianjin/` | [specialty-qc/烧伤整形和医学美容/](../../../../02-indicators/quality-indicators/specialty-qc/%E7%83%A7%E4%BC%A4%E6%95%B4%E5%BD%A2%E5%92%8C%E5%8C%BB%E5%AD%A6%E7%BE%8E%E5%AE%B9/) |
+| `specialty-qc/皮肤和性传播疾病专业/ncis/` | [specialty-qc/皮肤和性传播疾病专业/](../../../../02-indicators/quality-indicators/specialty-qc/%E7%9A%AE%E8%82%A4%E5%92%8C%E6%80%A7%E4%BC%A0%E6%92%AD%E7%96%BE%E7%97%85%E4%B8%93%E4%B8%9A/) |
+| `specialty-qc/眼科专业/ncis/` | [specialty-qc/眼科专业/](../../../../02-indicators/quality-indicators/specialty-qc/%E7%9C%BC%E7%A7%91%E4%B8%93%E4%B8%9A/) |
+| `医院管理/tianjin/` | [hospital-management/](../../../../02-indicators/quality-indicators/hospital-management/) |
+| `医院管理/` | [hospital-management/](../../../../02-indicators/quality-indicators/hospital-management/) |
+| `hospital-assessment/第一章_资源配置与运行/` | [hospital-assessment/资源配置与运行/](../../../../02-indicators/quality-indicators/hospital-assessment/%E8%B5%84%E6%BA%90%E9%85%8D%E7%BD%AE%E4%B8%8E%E8%BF%90%E8%A1%8C/) |
+| `hospital-assessment/第二章_医疗服务能力与医院质量安全/` | [hospital-assessment/医疗服务能力与医院质量安全/](../../../../02-indicators/quality-indicators/hospital-assessment/%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E8%83%BD%E5%8A%9B%E4%B8%8E%E5%8C%BB%E9%99%A2%E8%B4%A8%E9%87%8F%E5%AE%89%E5%85%A8/) |

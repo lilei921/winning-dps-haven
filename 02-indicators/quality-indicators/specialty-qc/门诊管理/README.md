@@ -1,5 +1,19 @@
 # 门诊管理
 
+## 专题定位与研发入口
+
+检索范围：门诊就诊流程、服务质量与医疗安全。实际纳入对象、统计时间、计数单位、公式及标签规则以适用政策和指标清单为准，不以导航概述替代业务定义。
+
+指标入口：[indicators.csv](indicators.csv)、[tianjin-indicators.csv](tianjin-indicators.csv)。
+
+历史校验依据：[tianjin-validation.md](tianjin-validation.md)、[validation.md](validation.md)。校验报告不是重新审批的证据。
+
+已有 [门诊管理专业标签前置 ETL](../../../../05-etl/label-prep/specialty-qc/%E9%97%A8%E8%AF%8A%E7%AE%A1%E7%90%86%E4%B8%93%E4%B8%9A/)，需按实际指标和标签核对可复用关系，不代表已验收。
+
+研发时根据指标的业务粒度和筛选条件读取本专题需求文件，按需引用 [共享语义](../../../semantics/) 和 [解析标准](../../../standards/)，再查找实际模型、ETL、BI 资产。未建立明确映射的下游实现不推定已完成。
+
+## 来源与已有资产
+
 本目录归集既有成果；迁移不代表重新校验或人工审批通过。
 
 政策提取：[门诊管理医疗质量控制指标（2024 年版）.csv](../../../../01-policies/quality-indicators/specialty-qc/%E9%97%A8%E8%AF%8A%E7%AE%A1%E7%90%86%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882024%20%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 原件：[门诊管理医疗质量控制指标（2024 年版）.pdf](../../../../01-policies/quality-indicators/specialty-qc/%E9%97%A8%E8%AF%8A%E7%AE%A1%E7%90%86%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882024%20%E5%B9%B4%E7%89%88%EF%BC%89.pdf)。
