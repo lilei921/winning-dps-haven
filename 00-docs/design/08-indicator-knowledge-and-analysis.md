@@ -124,7 +124,7 @@ Indicator Definition 表达指标自身的稳定业务语义，Policy Mapping �
 | policy_version | 政策版本 |
 | source_indicator_id | 发文编号（存在时）；否则以原文定位补充识别 |
 | source_indicator_name | 发文原名 |
-| indicator_code | 经确认的 Reef 指标编码 |
+| indicator_code | 经确认的 Haven 指标编码 |
 | applicability | 实际适用对象、有效时间或范围；需要时记录选用解除 |
 | notes | 复用差异及依据；必要时引用固定定义版本 |
 
@@ -185,7 +185,7 @@ Indicator Definition 表达指标自身的稳定业务语义，Policy Mapping �
 
 ### 5.3 政策变更的增量解析
 
-政策差异分析（新旧政策之间）由 01-policies 负责；指标语义差异分析（新政策与 Reef 已有业务定义之间）由本层负责。对本次范围内的新增、修订、保留、取消选用要求逐项形成处理结论；可在专题 README、实际来源映射或 validation.md 中记录必要依据，不另建工作流状态表或强制增加 42 列字段。
+政策差异分析（新旧政策之间）由 01-policies 负责；指标语义差异分析（新政策与 Haven 已有业务定义之间）由本层负责。对本次范围内的新增、修订、保留、取消选用要求逐项形成处理结论；可在专题 README、实际来源映射或 validation.md 中记录必要依据，不另建工作流状态表或强制增加 42 列字段。
 
 | 分析分类 | 处理 |
 | --- | --- |

@@ -4,7 +4,7 @@
 
 > Exploration / Brainstorming：当前设计基线的逻辑架构，不是物理部署拓扑或强制执行流程。专业角色、交接、门禁及验收规则由 [03 角色与协作](03-roles-and-collaboration.md) 维护。
 
-Reef 是面向数据产品全生命周期的 AI-Native Data Engineering Workspace。以 TFS 为任务协作入口，以 Human / Agent 承担专业执行，以 Git 为共享知识与工程资产基座，以 DF / BI / DB 等实际环境承担运行和事实验证。架构按职责分为四个域，实施验证与知识回流贯穿各域，而不是独立的末端流水线或额外系统。
+Haven 是面向数据产品全生命周期的 AI-Native Data Engineering Workspace。以 TFS 为任务协作入口，以 Human / Agent 承担专业执行，以 Git 为共享知识与工程资产基座，以 DF / BI / DB 等实际环境承担运行和事实验证。架构按职责分为四个域，实施验证与知识回流贯穿各域，而不是独立的末端流水线或额外系统。
 
 ```mermaid
 flowchart TD
@@ -21,7 +21,7 @@ flowchart TD
     R --> H --> E
   end
 
-  subgraph REEF["共享资产域 · Reef / Git"]
+  subgraph HAVEN["共享资产域 · Haven / Git"]
     direction TB
     GOV["00-docs / AGENTS.md（规划）<br/>设计、原则与协作契约"]
     BIZ["业务与源系统知识<br/>01-policies · 02-indicators · 03-sources"]
@@ -54,7 +54,7 @@ flowchart TD
   end
 
   T -->|任务、范围、审批及责任| R
-  E <-->|按需加载、研发及回流| REEF
+  E <-->|按需加载、研发及回流| HAVEN
   T -.固定 Git 版本及证据引用.-> G
   E <-->|受控调用与真实结果| A
   G -.发布基线及现场选型.-> E
@@ -62,7 +62,7 @@ flowchart TD
   DB -->|源数据及运行证据| V
   E <-->|开发验证及问题修复| V
   V -.问题、证据、验收结论.-> T
-  V -->|经确认的可复用资产及经验| REEF
+  V -->|经确认的可复用资产及经验| HAVEN
 
   classDef role fill:#e6f4ef,stroke:#0d9488,color:#164e46
   classDef context fill:#eef2ff,stroke:#6366f1,color:#312e81
@@ -80,17 +80,17 @@ flowchart TD
 | --- | --- | --- |
 | 任务协作域（TFS） | 需求、任务、责任人、问题、审批及验收，关联固定 Git 版本及运行证据 | 不复制完整业务知识、代码或运行数据 |
 | 专业执行域（Human / Agent） | 专业角色承担语义判断及责任，Skill 提供方法，Tool 提供确定性操作；按任务准入、执行和验证 | 不预设统一 Agent Framework、固定 Agent 数量或额外 Gate Service；不能代替必要 Human 审批 |
-| 共享资产域（Reef / Git） | 00–10 的设计、业务知识、模型、ETL、BI、应用场景、实践知识、Agent 资产及环境引用；版本和回流 | 09、10 与其他目录同属 Reef Git 仓库；不保存任务状态、实际运行状态或凭据 |
+| 共享资产域（Haven / Git） | 00–10 的设计、业务知识、模型、ETL、BI、应用场景、实践知识、Agent 资产及环境引用；版本和回流 | 09、10 与其他目录同属 Haven Git 仓库；不保存任务状态、实际运行状态或凭据 |
 | 实际运行域（DF / BI / DB 等） | 数据、实际部署配置、运行结果、原生 API / MCP、权限及其他数据应用 | 不以 Git 配置或 Agent 声明替代实际运行事实；产品源码和原生 MCP 实现仍归各产品仓库 |
 
-原生 Runtime 属于专业执行域；其所需的 Agent Instructions、Skill、MCP 接入资产及 Environment Profile 等持久化上下文属于 Reef 共享资产域；实际连接、认证、工具权限和运行状态由原生机制管理。00-docs、08-knowledge 及 Git 版本管理作用于全部共享资产，不仅限于图中相邻节点。DF、BI 原生能力及环境选择能力仍需实际核实。
+原生 Runtime 属于专业执行域；其所需的 Agent Instructions、Skill、MCP 接入资产及 Environment Profile 等持久化上下文属于 Haven 共享资产域；实际连接、认证、工具权限和运行状态由原生机制管理。00-docs、08-knowledge 及 Git 版本管理作用于全部共享资产，不仅限于图中相邻节点。DF、BI 原生能力及环境选择能力仍需实际核实。
 
 ### 三个权威事实来源
 
 | 事实类型 | 权威来源 | 典型引用 |
 | --- | --- | --- |
 | 任务与决策事实 | TFS | Work Item、责任人、审批范围、验收结论 |
-| 知识与工程资产事实 | Reef / Git | Commit SHA / Tag、路径、资产差异及适用条件 |
+| 知识与工程资产事实 | Haven / Git | Commit SHA / Tag、路径、资产差异及适用条件 |
 | 实际运行与数据事实 | DF / BI / DB 等实际系统 | 环境与资源身份、部署版本、运行日志、数据水位、查询结果 |
 
 同一次交付通过 TFS 关联所用 Git 版本及实际运行证据，不能用其中一个事实来源替代另外两个。Git Commit 不代表审批或验收通过，TFS 任务完成不代表实际部署成功，运行成功不代表业务计算正确。
@@ -105,7 +105,7 @@ flowchart TD
 ```mermaid
 flowchart LR
   T["TFS · 任务及已确认业务依据"] --> E["专业执行 · 按需研发 / 复用"]
-  G["Reef / Git · 版本化资产"] --> E
+  G["Haven / Git · 版本化资产"] --> E
   E --> R["实际运行 · DF / BI / DB"]
   R --> V{"独立证据验证<br/>及必要验收"}
   V -->|PASS| D["授权交付 / 实际部署复验"]
@@ -119,11 +119,11 @@ flowchart LR
 
 此图用于说明整体闭环，不另定义任务状态机或审批规则；具体准入、异常路由及门禁语义见 03。验证贯穿开发、发布前和实际部署后的必要环节，可由研发人员兼任实施验证；未获得必要证据时不得宣称通过。可复用验证方法与脱敏证据按实际资产归属就近维护，任务验收引用保留在 TFS，实际数据与运行结果保留在获准环境。
 
-Reef 不承载数据库实际数据、DF/BI 运行时或 TFS 任务状态；不强制统一 Agent Framework、独立环境管理、Registry 或全量血缘平台。实际连接、权限与凭据由现有运行机制管理，未核实的能力不视为已实现。
+Haven 不承载数据库实际数据、DF/BI 运行时或 TFS 任务状态；不强制统一 Agent Framework、独立环境管理、Registry 或全量血缘平台。实际连接、权限与凭据由现有运行机制管理，未核实的能力不视为已实现。
 
 ### 两个核心工程子流程
 
-已确认业务知识驱动数据开发；已有兼容工程资产可直接进入实施验证。两个子流程均基于 Reef 共享知识与工程资产，通过 TFS、Git 和实际平台关联任务、版本及运行证据。不是两个独立系统或强制串行流水线。
+已确认业务知识驱动数据开发；已有兼容工程资产可直接进入实施验证。两个子流程均基于 Haven 共享知识与工程资产，通过 TFS、Git 和实际平台关联任务、版本及运行证据。不是两个独立系统或强制串行流水线。
 
 ```mermaid
 flowchart TD
@@ -132,7 +132,7 @@ flowchart TD
   D["数据开发<br/>模型 / SQL / ETL / BI<br/>调试 / 自测 / Commit & Push"] --> I["实施验证<br/>最小改动量选型 / 环境 / 适配<br/>检出表 / 数据核对 / 验收"]
   S["现场业务系统清单"] --> I
   E["Environment Profile"] -.执行资源.-> I
-  D <--> R["Reef · 共享知识与工程资产"]
+  D <--> R["Haven · 共享知识与工程资产"]
   I <--> R
   I -.工程缺口与修复.-> D
   I -.业务语义问题.-> P
@@ -165,7 +165,7 @@ flowchart TD
 ## 目录规划
 
 ```text
-winning-dps-reef/
+winning-dps-haven/
 ├── README.md
 ├── AGENTS.md
 ├── 00-docs/
@@ -287,7 +287,7 @@ DIM 为维度表类别，不定义为独立加工层。目录体现模型归属�
 
 `05-etl/` 按数据路径、HDW 类别或实际业务专题分类；DF 实际 Job 是原生配置归档与交付单元，Task 是 SQL 研发及复用单元。不以目标表拆分多表 DF 作业；同一 Task 的并行 SQL 可集中维护。原始导出文件保留时间戳；结构化配置 JSON 使用稳定名称。SQL 型任务可按需独立保存 SQL，同一执行逻辑只有一个日常维护入口。
 
-Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP；验证通过后导出、比较、Review 并回流 Reef。JSON 用于结构化阅读、比较和版本管理，不要求每次修改先编辑 JSON，也不假定 DF 支持 JSON 导入。具体目录、配置与 SQL 一致性、适用条件、迁移及回流设计见 [09 ETL 工程资产与目录设计](09-etl-assets-and-directory-design.md)，平台能力见 [04](04-platform-capabilities.md)。
+Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP；验证通过后导出、比较、Review 并回流 Haven。JSON 用于结构化阅读、比较和版本管理，不要求每次修改先编辑 JSON，也不假定 DF 支持 JSON 导入。具体目录、配置与 SQL 一致性、适用条件、迁移及回流设计见 [09 ETL 工程资产与目录设计](09-etl-assets-and-directory-design.md)，平台能力见 [04](04-platform-capabilities.md)。
 
 ### 专科质控多源系统适配
 
@@ -318,7 +318,7 @@ Agent 先确定任务及实际作业类型，再按需读取专业知识、现�
 
 ### 产品技术知识与领域研发入口
 
-DF、BI 是 Reef 数据工程的核心支撑平台，产品功能、内部元数据、对象模型、API、MCP 接口、使用规范、版本差异及部署机制等专有知识分别归入 `08-knowledge/df/`、`08-knowledge/bi/`。两者直接作为 `08-knowledge/` 的子目录，不再归于 `technical/`；`technical/` 专注不依赖具体产品的通用数据工程方法及技术规范。两者按实际资料使用 `references/`（原始参考资料）、`models/`（产品内部元数据及模型知识）、`api/`、`mcp/`。原始文档与转换或提炼知识通过来源及适用版本关联，不重复维护原生 Tool Schema。已在 Skill references 中维护的资料先引用，后续按职责评审归属，不直接复制。
+DF、BI 是 Haven 数据工程的核心支撑平台，产品功能、内部元数据、对象模型、API、MCP 接口、使用规范、版本差异及部署机制等专有知识分别归入 `08-knowledge/df/`、`08-knowledge/bi/`。两者直接作为 `08-knowledge/` 的子目录，不再归于 `technical/`；`technical/` 专注不依赖具体产品的通用数据工程方法及技术规范。两者按实际资料使用 `references/`（原始参考资料）、`models/`（产品内部元数据及模型知识）、`api/`、`mcp/`。原始文档与转换或提炼知识通过来源及适用版本关联，不重复维护原生 Tool Schema。已在 Skill references 中维护的资料先引用，后续按职责评审归属，不直接复制。
 
 | 对象 | 唯一维护位置 |
 | --- | --- |
@@ -345,18 +345,18 @@ DF、BI 是 Reef 数据工程的核心支撑平台，产品功能、内部元数
 
 | 事实 | 权威来源 |
 | --- | --- |
-| 政策原文 | 发文机构；Reef 保存授权副本或可追溯引用 |
-| 政策 Markdown 转换 | Reef，派生自对应政策原文；冲突时以原文为准 |
-| 已确认政策解读及指标定义 | Reef |
-| 已核实的源系统模型和语义知识 | Reef，引用实际元数据、版本及依据 |
-| 标准仓库模型设计 | Reef |
-| SQL 源代码、可版本化期望配置 | Reef |
+| 政策原文 | 发文机构；Haven 保存授权副本或可追溯引用 |
+| 政策 Markdown 转换 | Haven，派生自对应政策原文；冲突时以原文为准 |
+| 已确认政策解读及指标定义 | Haven |
+| 已核实的源系统模型和语义知识 | Haven，引用实际元数据、版本及依据 |
+| 标准仓库模型设计 | Haven |
+| SQL 源代码、可版本化期望配置 | Haven |
 | 实际数据库结构 | 对应数据库或源系统 |
 | 已部署作业、调度状态与执行结果 | DF |
 | 已发布指标、画布、页面与计算结果 | BI |
 | 需求、责任人、任务与验收状态 | TFS |
 
-Reef 保存设计、已知知识和期望状态；运行系统提供实际状态。关键配置优先具备导入、导出、比较和验证能力，初期不强制完整 GitOps 或配置漂移治理平台。
+Haven 保存设计、已知知识和期望状态；运行系统提供实际状态。关键配置优先具备导入、导出、比较和验证能力，初期不强制完整 GitOps 或配置漂移治理平台。
 
 ## 关联与追溯
 
@@ -372,7 +372,7 @@ HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数
 
 ## 现场业务系统清单与环境配置
 
-同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/env/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。现场系统清单（Site System Inventory）描述现场实际系统及版本，逻辑归 10-config/sites/，是实施选型的输入；Environment Profile 描述执行资源，通过引用关联清单，不重复维护厂商产品及版本。不同环境仅在系统组合及适用范围一致时复用同一清单。真实清单和敏感资源在获准环境保存，公共仓库仅提供 [非敏感模板及使用说明](../../10-config/README.md)。具体清单契约及选型见 [13](13-implementation-validation-workflow.md)。实际原生连接及权限机制仍待实证，不建设环境管理平台。详见[环境配置与连接](../discussions/04-2026-11-28-environment-profiles-and-connections.md)。
+同一 Haven 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/env/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。现场系统清单（Site System Inventory）描述现场实际系统及版本，逻辑归 10-config/sites/，是实施选型的输入；Environment Profile 描述执行资源，通过引用关联清单，不重复维护厂商产品及版本。不同环境仅在系统组合及适用范围一致时复用同一清单。真实清单和敏感资源在获准环境保存，公共仓库仅提供 [非敏感模板及使用说明](../../10-config/README.md)。具体清单契约及选型见 [13](13-implementation-validation-workflow.md)。实际原生连接及权限机制仍待实证，不建设环境管理平台。详见[环境配置与连接](../discussions/04-2026-11-28-environment-profiles-and-connections.md)。
 
 ## 待讨论：Agent 资产目录
 

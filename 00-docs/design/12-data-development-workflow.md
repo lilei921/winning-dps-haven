@@ -2,7 +2,7 @@
 
 ## 1. 定位与适用范围
 
-数据开发（Data Development）是 Reef 的核心工程子流程之一，将已确认的业务定义转化为可执行、可验证、可复用的模型、SQL、ETL 和按需 BI 工程资产。适用于新增指标、模型扩展、作业开发、技术缺陷修复及优化。具有正式业务依据的工程任务可直接进入；已有资产满足需求时复用，不重复研发。
+数据开发（Data Development）是 Haven 的核心工程子流程之一，将已确认的业务定义转化为可执行、可验证、可复用的模型、SQL、ETL 和按需 BI 工程资产。适用于新增指标、模型扩展、作业开发、技术缺陷修复及优化。具有正式业务依据的工程任务可直接进入；已有资产满足需求时复用，不重复研发。
 
 本文件维护研发执行路径及阶段交付。通用角色、职责、权限、审批和门禁由 [03](03-roles-and-collaboration.md) 维护；源系统知识见 [05](05-source-system-knowledge.md)，ETL 资产组织及唯一维护入口见 [09](09-etl-assets-and-directory-design.md)，业务输入见 [11](11-policy-indicator-lifecycle.md)，现场选型、独立数据验证与交付见 [13](13-implementation-validation-workflow.md)。不重新定义上述规则。
 
@@ -13,7 +13,7 @@ flowchart TD
   T["TFS · 研发任务 / 已确认业务依据"] --> E{"Entry Gate"}
   E -->|满足| A["理解指标 / 检索资产 / 影响分析"]
   E -->|缺失| X["阻塞 / 反馈责任人"]
-  R["Reef · 知识及固定版本资产"] -.-> A
+  R["Haven · 知识及固定版本资产"] -.-> A
   A --> M{"模型满足需求？"}
   M -->|是| S["复用模型 / SQL 设计与研发"]
   M -->|否| N["模型设计 / 扩展"]
@@ -97,7 +97,7 @@ Data Engineer Agent 是候选专业执行者，覆盖指标理解、资产检索
 ```mermaid
 flowchart TD
   T["TFS Task"] --> A["Data Engineer · Human / Agent"]
-  K["Reef Knowledge"] --> A
+  K["Haven Knowledge"] --> A
   S["Skill · 专业方法"] --> A
   A --> M["原生 Tool / MCP"]
   F["Environment Profile"] --> M

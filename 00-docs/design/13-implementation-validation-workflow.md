@@ -2,7 +2,7 @@
 
 ## 1. 定位与适用范围
 
-实施验证（Implementation & Validation）是 Reef 的另一核心工程子流程：基于已确认业务定义及实际环境，选择满足要求且改动最小的已有工程资产，完成必要适配、调试、检出表生成、数据验证、交付复验及知识回流。
+实施验证（Implementation & Validation）是 Haven 的另一核心工程子流程：基于已确认业务定义及实际环境，选择满足要求且改动最小的已有工程资产，完成必要适配、调试、检出表生成、数据验证、交付复验及知识回流。
 
 适用于新医院实施、现有医院变更、研发交付验证及现场诊断。已有实现可直接进入，发现工程缺口才进入 [12 数据开发](12-data-development-workflow.md)。研发人员可兼任实施验证，独立预期及证据要求不降低。
 
@@ -22,7 +22,7 @@ flowchart TD
     C --> D["形成作业选型清单 / 固定基线"]
     JD["Job / Task 业务系统依赖清单"] --> C
   end
-  R["Reef · 已有工程资产与知识"] -.-> B
+  R["Haven · 已有工程资产与知识"] -.-> B
   subgraph DEBUG["阶段二 · 环境与适配"]
     D --> F["选择 Environment Profile"]
     EP["Environment Profile · 执行资源引用"] --> F

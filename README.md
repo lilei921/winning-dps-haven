@@ -1,6 +1,8 @@
-# Reef
+# Haven
 
 AI-Native Data Engineering Workspace
+
+> Haven 原名 Reef，2026 年 12 月 4 日完成 GitHub 仓库更名。历史讨论及原始聊天记录保留原始名称。
 
 面向数据产品全生命周期的共享工程工作空间，连接产品、模型设计、数据开发、实施验证、工具研发人员与 Agent。
 
