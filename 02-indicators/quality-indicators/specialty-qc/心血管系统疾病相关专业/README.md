@@ -14,7 +14,7 @@
 
 本目录归集既有成果；迁移不代表重新校验或人工审批通过。
 
-政策提取：[心血管系统疾病相关专业医疗质量控制指标（2021年版）.csv](../../../../01-policies/quality-indicators/specialty-qc/%E5%BF%83%E8%A1%80%E7%AE%A1%E7%B3%BB%E7%BB%9F%E7%96%BE%E7%97%85%E7%9B%B8%E5%85%B3%E4%B8%93%E4%B8%9A%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882021%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 原件：[心血管系统疾病相关专业医疗质量控制指标（2021年版）.pdf](../../../../01-policies/quality-indicators/specialty-qc/%E5%BF%83%E8%A1%80%E7%AE%A1%E7%B3%BB%E7%BB%9F%E7%96%BE%E7%97%85%E7%9B%B8%E5%85%B3%E4%B8%93%E4%B8%9A%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882021%E5%B9%B4%E7%89%88%EF%BC%89.pdf)。
+政策提取：[心血管系统疾病相关专业医疗质量控制指标（2021年版）.csv](../../../../01-policies/quality-indicators/national/specialty-qc/%E5%BF%83%E8%A1%80%E7%AE%A1%E7%B3%BB%E7%BB%9F%E7%96%BE%E7%97%85%E7%9B%B8%E5%85%B3%E4%B8%93%E4%B8%9A%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882021%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 原件：[心血管系统疾病相关专业医疗质量控制指标（2021年版）.pdf](../../../../01-policies/quality-indicators/national/specialty-qc/%E5%BF%83%E8%A1%80%E7%AE%A1%E7%B3%BB%E7%BB%9F%E7%96%BE%E7%97%85%E7%9B%B8%E5%85%B3%E4%B8%93%E4%B8%9A%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882021%E5%B9%B4%E7%89%88%EF%BC%89.pdf)。
 
 | 来源 | 当前文件 | 原文件名（版本线索） |
 | --- | --- | --- |

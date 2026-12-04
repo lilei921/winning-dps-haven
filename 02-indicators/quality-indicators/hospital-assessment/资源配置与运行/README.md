@@ -10,9 +10,9 @@
 
 本目录归集既有成果；迁移不代表重新校验或人工审批通过。
 
-政策提取：[第一章_资源配置与运行数据指标.csv](../../../../01-policies/quality-indicators/%E7%AC%AC%E4%B8%80%E7%AB%A0_%E8%B5%84%E6%BA%90%E9%85%8D%E7%BD%AE%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%95%B0%E6%8D%AE%E6%8C%87%E6%A0%87.csv)。 章节提取，关联总体评审原件及采集评价指南。
+政策提取：[第一章_资源配置与运行数据指标.csv](../../../../01-policies/quality-indicators/national/%E7%AC%AC%E4%B8%80%E7%AB%A0_%E8%B5%84%E6%BA%90%E9%85%8D%E7%BD%AE%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%95%B0%E6%8D%AE%E6%8C%87%E6%A0%87.csv)。 章节提取，关联总体评审原件及采集评价指南。
 
-评审依据候选：[《三级医院评审标准（2025年版）》.pdf](../../../../01-policies/quality-indicators/%E3%80%8A%E4%B8%89%E7%BA%A7%E5%8C%BB%E9%99%A2%E8%AF%84%E5%AE%A1%E6%A0%87%E5%87%86%EF%BC%882025%E5%B9%B4%E7%89%88%EF%BC%89%E3%80%8B.pdf)；[三级医院评审标准（2025版）数据指标采集与评价指南_合并版_.docx](../../../../01-policies/quality-indicators/%E4%B8%89%E7%BA%A7%E5%8C%BB%E9%99%A2%E8%AF%84%E5%AE%A1%E6%A0%87%E5%87%86%EF%BC%882025%E7%89%88%EF%BC%89%E6%95%B0%E6%8D%AE%E6%8C%87%E6%A0%87%E9%87%87%E9%9B%86%E4%B8%8E%E8%AF%84%E4%BB%B7%E6%8C%87%E5%8D%97_%E5%90%88%E5%B9%B6%E7%89%88_.docx)。实际适用版本待核实。
+评审依据候选：[三级医院评审标准（2025版）.pdf](../../../../01-policies/quality-indicators/national/%E4%B8%89%E7%BA%A7%E5%8C%BB%E9%99%A2%E8%AF%84%E5%AE%A1%E6%A0%87%E5%87%86%EF%BC%882025%E7%89%88%EF%BC%89.pdf)；[三级医院评审标准（2025版）数据指标采集与评价指南_合并版_.docx](../../../../01-policies/quality-indicators/national/%E4%B8%89%E7%BA%A7%E5%8C%BB%E9%99%A2%E8%AF%84%E5%AE%A1%E6%A0%87%E5%87%86%EF%BC%882025%E7%89%88%EF%BC%89%E6%95%B0%E6%8D%AE%E6%8C%87%E6%A0%87%E9%87%87%E9%9B%86%E4%B8%8E%E8%AF%84%E4%BB%B7%E6%8C%87%E5%8D%97_%E5%90%88%E5%B9%B6%E7%89%88_.docx)。实际适用版本待核实。
 
 | 来源 | 当前文件 | 原文件名（版本线索） |
 | --- | --- | --- |

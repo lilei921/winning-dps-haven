@@ -14,7 +14,7 @@
 
 本目录归集既有成果；迁移不代表重新校验或人工审批通过。
 
-政策提取：[放射性粒子植入治疗技术临床应用质量控制指标（2022年版）.csv](../../../../01-policies/quality-indicators/medical-technology/%E6%94%BE%E5%B0%84%E6%80%A7%E7%B2%92%E5%AD%90%E6%A4%8D%E5%85%A5%E6%B2%BB%E7%96%97%E6%8A%80%E6%9C%AF%E4%B8%B4%E5%BA%8A%E5%BA%94%E7%94%A8%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882022%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 同名独立原件待核实。
+政策提取：[放射性粒子植入治疗技术临床应用质量控制指标（2022年版）.csv](../../../../01-policies/quality-indicators/national/medical-technology/%E6%94%BE%E5%B0%84%E6%80%A7%E7%B2%92%E5%AD%90%E6%A4%8D%E5%85%A5%E6%B2%BB%E7%96%97%E6%8A%80%E6%9C%AF%E4%B8%B4%E5%BA%8A%E5%BA%94%E7%94%A8%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882022%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 同名独立原件待核实。
 
 | 来源 | 当前文件 | 原文件名（版本线索） |
 | --- | --- | --- |
