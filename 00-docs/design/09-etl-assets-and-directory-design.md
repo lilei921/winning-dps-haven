@@ -8,6 +8,8 @@
 
 ## 2. 整体目录
 
+按加工目的区分基础及共享数据加工与业务专用加工。基础数据按数据体系组织，业务专用加工按业务领域组织；模型归属、业务归属与 Job / Task 实现是独立维度，不强制镜像目录。以下为已确认的目标结构，不代表物理迁移已经完成。
+
 ```text
 05-etl/
 ├── README.md
@@ -17,22 +19,65 @@
 │   ├── winex/
 │   ├── upload/
 │   └── non-standard/
-├── label-prep/
-│   ├── ods/
-│   └── specialty-qc/
 ├── odr/
 │   ├── dws/
 │   └── ads/
+├── quality-indicators/
+│   ├── README.md
+│   ├── ods/
+│   ├── hospital-assessment/
+│   ├── specialty-qc/
+│   ├── medical-technology/
+│   ├── single-disease/
+│   ├── core-systems/
+│   └── hospital-management/
+├── operations/
+├── performance-assessment/
 └── schedules/
 ```
 
 | 路径 | 数据路径与资产 |
 | --- | --- |
-| hdw/ | 业务系统 → HDW，或湖 → HDW；四种既有公版集成类别与非公版；按实际 Job 归档 |
-| label-prep/ods/ | 业务系统 → 独立标签前置 ODS；保留原生同步 Job 或实际导出批次 |
-| label-prep/specialty-qc/ | ODS 或 HDW → HDW 标签前置表；按业务专题组织，集中并行 Task 实现 |
-| odr/dws/、odr/ads/ | HDW 及真实依赖 → ODR；按实际加工 Job 归档 |
-| schedules/ | 独立或跨 Job 的 DF 调度定义，引用实际 Job |
+| hdw/ | 基础数据集成：业务系统 → HDW，或湖 → HDW；四种既有公版集成类别与非公版；按实际 Job 归档 |
+| odr/dws/、odr/ads/ | HDW 及真实依赖 → 通用或跨业务板块共享 ODR 加工；只维护一份 |
+| quality-indicators/ods/ | 质量指标共用源数据准备：业务系统 → 独立标签前置 ODS；保留原生同步 Job 或实际导出批次 |
+| quality-indicators/<业务领域>/<专题>/ | 质量指标专用加工，包括标签前置、DWS、ADS 等实际实现；按稳定业务专题组织 |
+| operations/ | 运营决策专用加工 |
+| performance-assessment/ | 公立医院绩效考核专用加工 |
+| schedules/ | 独立或跨 Job / 领域的 DF 调度定义，引用实际 Job |
+
+### 2.1 归属与业务链路
+
+按作业为何存在、所服务的稳定业务目标决定归属，不因目标表写入 HDW 或 ODR 就归入同名 ETL 目录。患者、就诊、医嘱等基础集成仍归 hdw；通用住院就诊宽表等共享加工归 odr；神经系统质控专用 ADS 归 quality-indicators/specialty-qc/神经系统专业/；运营成本分析专用 ADS 和国考专用 ADS 分别归 operations 与 performance-assessment。共享加工只维护一次，下游引用；真实跨板块复用后再评估提升为公共能力，不因潜在复用提前抽象。暂不增加 shared/ 包装层。
+
+```mermaid
+flowchart TD
+  S["医院业务系统 / 数据湖"] --> H["HDW 基础集成"]
+  H --> O["共享 ODR · DWS / ADS / DIM"]
+  S --> P["质量指标共用 ODS 同步"]
+  H --> Q["质量指标 · 专用标签前置 / DWS / ADS"]
+  P --> Q
+  O --> Q
+  H --> A["运营决策专用加工"]
+  O --> A
+  H --> B["绩效考核专用加工"]
+  O --> B
+  Q --> C["BI / 其他业务应用 / 数据服务"]
+  A --> C
+  B --> C
+  H --> C
+  O --> C
+```
+
+图表示加工职责与候选依赖，非固定执行顺序；标签前置可直接读取 HDW，也可按需要读取独立 ODS。04-models 仍按真实模型归属维护 ods_win60、hdw、odr；标签前置写入的 HDW 表仍属 HDW 模型，业务专用 ADS 仍属 ODR 模型，不因 ETL 目录迁移拆分或复制模型。01-policies、02-indicators、05-etl、06-bi 使用相同稳定业务语义导航，03-sources 和 04-models 通过引用提供源系统知识和模型契约；不强制各目录完全同构。
+
+### 2.2 质量指标业务域
+
+quality-indicators 的业务分类与 02-indicators/quality-indicators 的六个业务领域保持语义一致。共用标签前置 ODS 放在 quality-indicators/ods/，由各专题引用，不在每个专业重复同步；如果经核实变为跨板块通用同步再调整公共归属。标签前置是加工类型，不再是全局一级目录，也不强制在质量指标下建立统一 label-prep/ 包装层。
+
+专题仅有一种实际加工资产时直接维护 Job、Task；出现多种成组加工资产且有组织收益时，再在专题内按 label-prep/、dws/、ads/ 等实际加工类型细分。业务板块 → 业务领域 → 业务专题 → 加工类型（按需）→ Task / Job / SQL。保留第 3 节 Task 优先方案及 Job 原生边界。未出现真实资产的领域或加工类型不预建空目录。
+
+国家基线与地方 Overlay 的业务适用规则仍由设计 07、08 维护。完全沿用国家口径时复用 ETL；仅改变评价阈值通常不修改 ETL；仅修改 BI 统计范围且下游能满足时在 BI 配置处理；新增标签或真实计算语义差异按需增加 Task、扩展或维护并行实现。政策来源、业务语义差异与源系统兼容差异分别表达，不按国家/省份复制全套作业。
 
 DIM 是模型类别，不自动建立 ETL 层；实际维表加工归真实 Job 所属场景。业务系统到湖的独立作业有实际资产且需要独立管理时再建立 lake/。不为了目录对称性创建空目录。HDW 的 5x、5x-winex、winex、upload、non-standard 是现有集成类别，不是专科质控系统兼容族，也不等同 03-sources 的单系统产品版本。当前 hdw/V6.0.2612/ 下还有真实的版本批次目录（公版、入湖、MSSQL），暂保留原件及原组织，先核实是否为发布快照、不同执行方言或可复用独立作业，再逐步归集；不按名称直接覆盖既有四类样例。
 
@@ -62,7 +107,7 @@ Winning 5X、60 在专科质控中是公司级系统组合基线，涵盖多个�
 以仓库已有神经系统专业 5X、60 两份 Job、五个同名 SQL 为例，目标结构：
 
 ```text
-05-etl/label-prep/specialty-qc/
+05-etl/quality-indicators/specialty-qc/
 ├── README.md
 └── 神经系统专业/
     ├── README.md
@@ -201,6 +246,20 @@ SQL 读取 ODS/HDW 不等于直接依赖某业务系统；须沿已知映射核�
 
 ## 7. 迁移计划与验收
 
+### 7.1 业务归属迁移（本次设计已确认，物理迁移待执行）
+
+| 当前实际路径 | 目标路径 / 处理 |
+| --- | --- |
+| 05-etl/label-prep/ods/ | 05-etl/quality-indicators/ods/ |
+| 05-etl/label-prep/specialty-qc/ | 05-etl/quality-indicators/specialty-qc/ |
+| 05-etl/hdw/ | 保持不变 |
+| 05-etl/odr/ | 保留通用及共享加工；实际业务专用作业经核实后归入相应板块 |
+| 05-etl/schedules/ | 保留独立及跨领域调度 |
+
+本轮仅更新设计，不移动工程资产。实施时固定基线，逐一核实 ODS 批次、ODR 作业及历史版本包的业务用途；移动现有四个专科质控专题，保留六套 Job、21 个 Task 目录、29 份 SQL 的内部结构、原始文件、Job/Task/Node ID 与配置内容。同步现行设计、各级 README、Skill、依赖清单和其他有效路径引用；历史讨论原文不改写。核对迁移前后文件数、原始内容 SHA 与链接完整性；不修改 SQL 业务逻辑，不宣称完成部署或业务验收。原 label-prep/ 路径在迁移前仍是实际资产入口，迁移完成后再移除。
+
+### 7.2 已完成的专题内部 Task 优先迁移及验收依据
+
 迁移前 05-etl/label-prep/specialty-qc/ 有六个作业目录：神经系统专业_5X、神经系统专业_60、门诊管理专业_5X、门诊管理_60、门诊专项_60、住院专项_60。以神经系统专业作为首个多实现目录迁移案例，随后核实其他专题的 Job、Task、Node 与目标，迁移现有四套剩余 Job。
 
 - 固定迁移基线，清点各 Job 的 Excel/JSON/SQL/依赖清单、实际 ID、目标、已有引用和内容 SHA；核实 Task 是否同一业务加工目标。
@@ -209,8 +268,10 @@ SQL 读取 ODS/HDW 不等于直接依赖某业务系统；须沿已知映射核�
 - 其他专题及 HDW 历史版本包按真实资产和复用需求逐步整理；不批量重构 SQL，不创造假设三方目录，不自动将不同业务专题合并。
 - 实际 DF 重新部署、数据正确性和小版本兼容性需在授权环境通过 MCP/数据库/DF 验证；目录迁移本身不构成上线或业务审批。
 
-迁移后应能从专题找到完整 Job 配置，从同一 Task 找到各实现，从实现追溯原 Job/Node、源系统知识和目标模型；所有已存原始导出及可复用 SQL 不丢失，无重复日常维护入口，无断链。现有四个专题、六套 Job、21 个 Task 目录、29 份 SQL 已完成目录迁移，见 [专科质控总入口](../../05-etl/label-prep/specialty-qc/README.md)。保留原始 Excel、JSON、SQL 内容及原始依赖清单的事实，仅调整路径和引用；未执行 SQL 或实际 DF 验证。门诊专项与门诊管理专业的 Winning 60 outp_qctag_enc 写入同名目标但脚本不同，保留真实归属，待核实模型、语义、增量与调度冲突风险。03-sources 资产尚未迁移。
+迁移后应能从专题找到完整 Job 配置，从同一 Task 找到各实现，从实现追溯原 Job/Node、源系统知识和目标模型；所有已存原始导出及可复用 SQL 不丢失，无重复日常维护入口，无断链。现有四个专题、六套 Job、21 个 Task 目录、29 份 SQL 已完成专题内部 Task 优先迁移（尚未迁至 quality-indicators），见 [专科质控总入口](../../05-etl/label-prep/specialty-qc/README.md)。保留原始 Excel、JSON、SQL 内容及原始依赖清单的事实，仅调整路径和引用；未执行 SQL 或实际 DF 验证。门诊专项与门诊管理专业的 Winning 60 outp_qctag_enc 写入同名目标但脚本不同，保留真实归属，待核实模型、语义、增量与调度冲突风险。03-sources 资产尚未迁移。
 
 ## 8. 讨论依据
 
 [12 DF 作业、来源适配与调度目录](../discussions/12-2026-12-01-df-jobs-and-schedules.md) · [19 DF 作业模型化 JSON](../discussions/19-2026-12-01-df-model-oriented-json.md) · [20 源系统与数据仓库模型资产](../discussions/20-2026-12-01-source-and-warehouse-model-assets.md) · [21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md)。历史讨论用于追溯，当前规范以正式设计及实际工程知识为准。
+
+[34 · ETL 业务领域优先目录规划](../discussions/transcripts/34-2026-12-04-etl-business-domain-directory.md)。

@@ -208,10 +208,12 @@ winning-dps-haven/
 │       └── dim/
 ├── 05-etl/
 │   ├── hdw/
-│   ├── label-prep/
+│   ├── odr/
+│   ├── quality-indicators/
 │   │   ├── ods/
 │   │   └── specialty-qc/
-│   ├── odr/
+│   ├── operations/
+│   ├── performance-assessment/
 │   └── schedules/
 ├── 06-bi/
 │   ├── operations/
@@ -290,7 +292,7 @@ DIM 为维度表类别，不定义为独立加工层。目录体现模型归属�
 | 标签前置（取业务源数据） | 业务系统 → ODS → HDW 标签前置表。这里的 ODS 与 HDW 位于同一数据库，使用独立 schema，供标签前置取数。 |
 | 标签前置（复用 HDW 数据） | HDW → HDW 标签前置表。部分标签前置表直接使用已有 HDW 数据。 |
 
-下游的 ODR DWS 和 ADS 均可使用 HDW 数据进行加工。HDW 同时为 BI 应用供数，并通过开放数据服务为患者 360 提供查询数据。
+下游的 ODR DWS 和 ADS 均可使用 HDW 数据进行加工。HDW 同时为 BI 应用供数，并通过开放数据服务为患者 360 提供查询数据。基础及共享加工、质量指标专用 ODS 及各业务专用加工的职责与依赖图见 [09 整体目录](09-etl-assets-and-directory-design.md#2-整体目录)；业务专用加工的目录归属不改变其物理数据路径和模型契约。
 
 ## 业务源系统知识
 
@@ -298,7 +300,7 @@ DIM 为维度表类别，不定义为独立加工层。目录体现模型归属�
 
 ## ETL 作业资产
 
-`05-etl/` 按数据路径、HDW 类别或实际业务专题分类；DF 实际 Job 是原生配置归档与交付单元，Task 是 SQL 研发及复用单元。不以目标表拆分多表 DF 作业；同一 Task 的并行 SQL 可集中维护。原始导出文件保留时间戳；结构化配置 JSON 使用稳定名称。SQL 型任务可按需独立保存 SQL，同一执行逻辑只有一个日常维护入口。
+`05-etl/` 按加工目的组织：hdw/ 管理基础数据集成，odr/ 管理通用及跨业务板块共享加工，quality-indicators/、operations/、performance-assessment/ 管理各业务专用加工，schedules/ 管理独立或跨领域调度。质量指标内部按六个稳定业务领域及专题组织，共用标签前置 ODS 归 quality-indicators/ods/，标签前置、DWS、ADS 等加工类型仅在专题实际需要时细分。04-models 保持模型归属不变，跨领域共享加工唯一维护并引用；不为尚无资产的目录预建结构。目标路径已确认，物理迁移尚待执行；当前实际入口仍为 [05-etl README](../../05-etl/README.md)。DF 实际 Job 是原生配置归档与交付单元，Task 是 SQL 研发及复用单元。不以目标表拆分多表 DF 作业；同一 Task 的并行 SQL 可集中维护。原始导出文件保留时间戳；结构化配置 JSON 使用稳定名称。SQL 型任务可按需独立保存 SQL，同一执行逻辑只有一个日常维护入口。
 
 Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP；验证通过后导出、比较、Review 并回流 Haven。JSON 用于结构化阅读、比较和版本管理，不要求每次修改先编辑 JSON，也不假定 DF 支持 JSON 导入。具体目录、配置与 SQL 一致性、适用条件、迁移及回流设计见 [09 ETL 工程资产与目录设计](09-etl-assets-and-directory-design.md)，平台能力见 [04](04-platform-capabilities.md)。
 
@@ -309,7 +311,7 @@ Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP�
 目标结构（适用于具有多个并行实现的专题，不改变 DF Job 执行边界）：
 
 ```text
-05-etl/label-prep/specialty-qc/
+05-etl/quality-indicators/specialty-qc/
 └── 神经系统专业/
     ├── README.md
     ├── jobs/
@@ -321,7 +323,7 @@ Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP�
         └── winning-60__emr-a-3x.sql
 ```
 
-第三方组合为命名示例，不代表真实存在的实现。Job 配置、原始 Excel 和 JSON 仍完整保存；同一稳定 Task / 目标加工逻辑的并行 SQL 集中维护，原生 Excel/JSON 内嵌 SQL 为配置快照，独立 SQL 是日常文本研发入口；应用到 DF 验证后重新导出并核对脚本及配置一致性。目标表名只有能唯一标识 Task 逻辑时才用作目录名；多任务同表或多目标任务用真实稳定 Task 标识。简单专题不强制预建 jobs/ 或 Task 子目录。现阶段保留完整 SQL，在 SQL 内划分业务逻辑块；出现实际重复才提取公共加工或复用已有 HDW/ODS，不建设模板引擎。文件名仅用于快速检索，完整依赖、源系统组合、兼容版本、关联、增量、目标契约和验证范围就近记录。详细规则见 [09](09-etl-assets-and-directory-design.md#3-专科质控业务优先task-集中)，现场选型及回流见 [06](06-release-and-implementation-reuse.md)。现有神经系统专业、门诊管理专业、门诊专项、住院专项均已按此结构迁移，见 [实际资产](../../05-etl/label-prep/specialty-qc/README.md)。同名目标表不必然表示同一业务加工逻辑，跨专题实现保留真实 Job 归属，待核实可复用性。
+第三方组合为命名示例，不代表真实存在的实现。Job 配置、原始 Excel 和 JSON 仍完整保存；同一稳定 Task / 目标加工逻辑的并行 SQL 集中维护，原生 Excel/JSON 内嵌 SQL 为配置快照，独立 SQL 是日常文本研发入口；应用到 DF 验证后重新导出并核对脚本及配置一致性。目标表名只有能唯一标识 Task 逻辑时才用作目录名；多任务同表或多目标任务用真实稳定 Task 标识。简单专题不强制预建 jobs/ 或 Task 子目录。现阶段保留完整 SQL，在 SQL 内划分业务逻辑块；出现实际重复才提取公共加工或复用已有 HDW/ODS，不建设模板引擎。文件名仅用于快速检索，完整依赖、源系统组合、兼容版本、关联、增量、目标契约和验证范围就近记录。详细规则见 [09](09-etl-assets-and-directory-design.md#3-专科质控业务优先task-集中)，现场选型及回流见 [06](06-release-and-implementation-reuse.md)。现有神经系统专业、门诊管理专业、门诊专项、住院专项均已完成专题内部 Task 优先迁移，上级业务路径尚未迁移，见 [实际资产](../../05-etl/label-prep/specialty-qc/README.md)。同名目标表不必然表示同一业务加工逻辑，跨专题实现保留真实 Job 归属，待核实可复用性。
 
 ## 工程知识与 Agent 研发上下文
 

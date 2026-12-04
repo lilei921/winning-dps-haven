@@ -4,6 +4,8 @@
 
 ## 作业资产
 
+以下为当前实际资产入口。已确认的目标架构为 hdw（基础集成）、odr（通用及共享加工）、quality-indicators（质量指标专用加工）、operations（运营决策专用加工）、performance-assessment（绩效考核专用加工）与 schedules（独立及跨领域调度）。现有 label-prep/ods/、label-prep/specialty-qc/ 将分别迁入 quality-indicators/ods/、quality-indicators/specialty-qc/；本轮仅更新设计，物理迁移尚待执行。已有链接继续指向真实资产；不预建无实际资产的目录。
+
 | 分类 | 入口 |
 | --- | --- |
 | HDW 集成 | [hdw/](hdw/) |
