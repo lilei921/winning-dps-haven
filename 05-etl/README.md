@@ -4,16 +4,16 @@
 
 ## 作业资产
 
-以下为当前实际资产入口。已确认的目标架构为 hdw（基础集成）、odr（通用及共享加工）、quality-indicators（质量指标专用加工）、operations（运营决策专用加工）、performance-assessment（绩效考核专用加工）与 schedules（独立及跨领域调度）。现有 label-prep/ods/、label-prep/specialty-qc/ 将分别迁入 quality-indicators/ods/、quality-indicators/specialty-qc/；本轮仅更新设计，物理迁移尚待执行。已有链接继续指向真实资产；不预建无实际资产的目录。
+按加工目的组织基础及共享数据加工与业务专用加工。现有标签前置 ODS 和专科质控资产已归入 quality-indicators/；运营决策、绩效考核专用加工按实际资产建立，不预建空目录。模型归属仍由 04-models 维护。
 
 | 分类 | 入口 |
 | --- | --- |
 | HDW 集成 | [hdw/](hdw/) |
-| 标签前置 | [label-prep/](label-prep/) |
-| ODR 加工 | [odr/](odr/) |
+| 质量指标专用加工 | [quality-indicators/](quality-indicators/README.md) |
+| 通用及共享 ODR 加工 | [odr/](odr/) |
 | 独立调度流 | [schedules/](schedules/) |
 
-目录组织、系统组合语义命名、Job/Task 边界、SQL 与配置快照一致性、迁移及回流见 [09 ETL 工程资产与目录设计](../00-docs/design/09-etl-assets-and-directory-design.md)。专科质控目标结构采用业务专题优先，同一 Task 的公版和混合系统实现集中维护；现有四个专题、六套 Job 已完成 Task 优先目录迁移，见 [专科质控入口](label-prep/specialty-qc/README.md)。
+目录组织、系统组合语义命名、Job/Task 边界、SQL 与配置快照一致性、迁移及回流见 [09 ETL 工程资产与目录设计](../00-docs/design/09-etl-assets-and-directory-design.md)。专科质控目标结构采用业务专题优先，同一 Task 的公版和混合系统实现集中维护；现有四个专题、六套 Job 已完成 Task 优先目录迁移，见 [专科质控入口](quality-indicators/specialty-qc/README.md)。
 
 ## 按任务获取研发上下文
 

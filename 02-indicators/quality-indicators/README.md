@@ -50,7 +50,7 @@
 
 ## 下游研发导航
 
-按任务渐进加载专题 README、政策、指标及标签需求，再读取实际 [源系统知识](../../03-sources/README.md)、[模型资产](../../04-models/)、[ETL 工程资产](../../05-etl/README.md) 和 [BI 工程资产](../../06-bi/README.md)。已观察的 [神经系统标签前置](../../05-etl/label-prep/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/) 和 [门诊管理标签前置](../../05-etl/label-prep/specialty-qc/%E9%97%A8%E8%AF%8A%E7%AE%A1%E7%90%86%E4%B8%93%E4%B8%9A/) 可作为复用检索入口，具体指标映射及验证仍须核实。源系统差异不改变业务定义。
+按任务渐进加载专题 README、政策、指标及标签需求，再读取实际 [源系统知识](../../03-sources/README.md)、[模型资产](../../04-models/)、[ETL 工程资产](../../05-etl/README.md) 和 [BI 工程资产](../../06-bi/README.md)。已观察的 [神经系统标签前置](../../05-etl/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/) 和 [门诊管理标签前置](../../05-etl/quality-indicators/specialty-qc/%E9%97%A8%E8%AF%8A%E7%AE%A1%E7%90%86%E4%B8%93%E4%B8%9A/) 可作为复用检索入口，具体指标映射及验证仍须核实。源系统差异不改变业务定义。
 
 ## 使用与维护
 

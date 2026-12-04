@@ -2,7 +2,7 @@
 
 本批 DF Job 未登记源系统版本，暂放 unknown；不将其认定为已有 V1.0 模型，也不代表新的正式产品版本。Oracle / WINDBA。
 
-来源：[winex_batch1](../../../../../05-etl/label-prep/ods/winex_batch1.json)。共 15 张表、896 个已观察字段。均为 DF 作业快照，待核实。
+来源：[winex_batch1](../../../../../05-etl/quality-indicators/ods/winex_batch1.json)。共 15 张表、896 个已观察字段。均为 DF 作业快照，待核实。
 
 | 表 | 字段数 | 导出表说明 |
 | --- | ---: | --- |

@@ -100,7 +100,7 @@ TFS 中可按一个政策变更适配需求关联必要的政策解读、指标�
 
 ## 6. 最小闭环：神经系统专业
 
-现有仓库具备 [神经系统专业指标资产](../../02-indicators/quality-indicators/specialty-qc/神经系统专业/README.md)、[政策入口](../../01-policies/quality-indicators/specialty-qc/README.md)、[标签前置 ETL](../../05-etl/label-prep/specialty-qc/神经系统专业/) 等基础。选择真实政策及现有指标做一次最小闭环，不假设有新政策发布，不开展无依据的全量重解析。
+现有仓库具备 [神经系统专业指标资产](../../02-indicators/quality-indicators/specialty-qc/神经系统专业/README.md)、[政策入口](../../01-policies/quality-indicators/specialty-qc/README.md)、[标签前置 ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/) 等基础。选择真实政策及现有指标做一次最小闭环，不假设有新政策发布，不开展无依据的全量重解析。
 
 | 顺序 | 实施与验证 |
 | --- | --- |

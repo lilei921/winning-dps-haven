@@ -2,7 +2,7 @@
 
 专科质控按实际临床、医技、护理与专项管理业务对象集中维护指标和标签需求。国家、天津、NCIS、医院来源是适用关系，不是平行知识体系；同口径复用已有编码，真实差异保留。医院评审第三章及其他场景按需引用本领域及医疗技术指标。
 
-[专科质控政策入口](../../../01-policies/quality-indicators/specialty-qc/README.md) · [标签前置 ETL 入口](../../../05-etl/label-prep/specialty-qc/README.md) · [质量指标总览](../README.md)
+[专科质控政策入口](../../../01-policies/quality-indicators/specialty-qc/README.md) · [标签前置 ETL 入口](../../../05-etl/quality-indicators/specialty-qc/README.md) · [质量指标总览](../README.md)
 
 ## 专业索引
 
