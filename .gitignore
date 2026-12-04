@@ -9,3 +9,6 @@
 
 
 .cache
+
+# Office 文档打开时生成的临时锁文件（Word/Excel/PowerPoint 的 ~$xxx.docx 等），忽略其提交
+~$*
