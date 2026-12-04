@@ -2,7 +2,7 @@
 
 面向 Human 与 Agent 的 BI 产品技术知识，不保存具体指标、画布或页面实现；实际工程资产见 [BI 研发入口](../../06-bi/README.md)。
 
-BI 是 Reef 核心支撑平台。产品专有功能、版本差异与部署机制等知识按需在此维护；通用数据工程方法见 [technical/](../technical/README.md)。
+BI 是 Haven 核心支撑平台。产品专有功能、版本差异与部署机制等知识按需在此维护；通用数据工程方法见 [technical/](../technical/README.md)。
 
 ## 资料归属
 

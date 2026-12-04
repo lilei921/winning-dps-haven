@@ -2,7 +2,7 @@
 
 ## 原则
 
-以实际 Job 为单元，沿用 DF 原生关系模型；用户核实原生 Excel 导入导出按 Job ID 汇集相关表，每张表单独一个 Sheet，按行列存储。Reef 不引入新的 ETL DSL。原始 Excel 保留，JSON 用于 Git Diff、阅读、评审和按需编辑；实际应用、调试、验证优先 DF GUI / API / MCP。
+以实际 Job 为单元，沿用 DF 原生关系模型；用户核实原生 Excel 导入导出按 Job ID 汇集相关表，每张表单独一个 Sheet，按行列存储。Haven 不引入新的 ETL DSL。原始 Excel 保留，JSON 用于 Git Diff、阅读、评审和按需编辑；实际应用、调试、验证优先 DF GUI / API / MCP。
 
 ## Model-oriented JSON（试点 v1）
 
