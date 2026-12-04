@@ -131,7 +131,14 @@ flowchart TD
   P --> I
   D["数据开发<br/>模型 / SQL / ETL / BI<br/>调试 / 自测 / Commit & Push"] --> I["实施验证<br/>最小改动量选型 / 环境 / 适配<br/>检出表 / 数据核对 / 验收"]
   S["现场业务系统清单"] --> I
-  E["Environment Profile"] -.执行资源.-> I
+  E["Site Context / Environment Profile"] -.执行资源.-> I
+  E -.执行资源.-> D
+  D -.知识缺口.-> SD["Source Discovery · 按需探索"]
+  I -.知识缺口.-> SD
+  DS["实际数据源"] --> SD
+  E -.授权访问引用.-> DS
+  SD --> SK["03-sources · 源模型与取数知识"]
+  SK --> R
   D <--> R["Haven · 共享知识与工程资产"]
   I <--> R
   I -.工程缺口与修复.-> D
@@ -232,8 +239,12 @@ winning-dps-haven/
 │   ├── skills/
 │   └── mcp/
 └── 10-config/
-    ├── env/
-    └── sites/
+    ├── env/                         # 非现场专属 DEV / UAT 等环境
+    └── sites/                       # Site Context，公共仓库仅模板及说明
+        └── <site-id>/               # 逻辑路径，真实配置在获准私有环境
+            ├── systems.md
+            ├── prod.yaml
+            └── uat.yaml
 ```
 
 | 目录 | 内容 | 维护角色 |
@@ -247,7 +258,7 @@ winning-dps-haven/
 | 07-use-cases/ | 可跨医院复用的数据应用场景、适用条件及价值证据 | 各相关角色 |
 | 08-knowledge/ | DF、BI 核心支撑平台知识、通用业务与技术知识、参考资料、实施案例与诊断经验 | 各角色 |
 | 09-agent-assets/ | Agent 定义、可复用 Skill、MCP 接入资产及引用 | 各角色 |
-| 10-config/ | 现场业务系统清单模板、环境标识、逻辑资源关系及非敏感连接引用 | 实施验证及环境责任人，实际清单在获准私有环境维护 |
+| 10-config/ | 通用环境与现场上下文；现场系统清单、Environment Profile、数据源及工具资源引用 | 实施验证及环境责任人，真实现场上下文在获准私有环境维护 |
 | 00-docs/、AGENTS.md | 工程设计、导航及公共协作规范 | 共同维护 |
 
 一级目录统一采用两位数字编号加英文领域名称，编号仅用于导航，不代表强制流程；二级及以下目录不强制编号。目录树为目标组织示意，不等同当前物理目录。已初始化的基础目录暂可保留；新增专题及细分目录仅按实际资产创建，不为逻辑分类或未来需求新增空目录。01、02 采用扁平优先的混合文件与目录组织方式。AGENTS.md 为规划文件，待公共协作规范明确后建立。除政策转换文档等明确约定外，不强制统一文件格式。模型体系见下文；具体表、字段和加工依赖以实际工程为准。DF、BI 产品源代码继续在自身研发仓库维护。
@@ -281,7 +292,7 @@ DIM 为维度表类别，不定义为独立加工层。目录体现模型归属�
 
 ## 业务源系统知识
 
-03-sources 按业务系统 / 厂商-产品兼容族两级核心路径组织，例如 emr/winning-5x、emr/winning-60。系统级通用业务对象与产品级模型、取数和兼容性知识分别维护；小版本差异就近记录，实质不兼容才分族。政策声明来源、指标实际数据需求及现场真实系统分别记录；实际源模型与仓库 ODS/HDW/ODR 模型独立维护。详见 [05 业务源系统知识库](05-source-system-knowledge.md)。
+03-sources 按业务系统 / 厂商-产品兼容族两级核心路径组织，例如 emr/winning-5x、emr/winning-60。系统级通用业务对象与产品级模型、取数和兼容性知识分别维护；小版本差异就近记录，实质不兼容才分族。政策声明来源、指标实际数据需求及现场真实系统分别记录；实际源模型与仓库 ODS/HDW/ODR 模型独立维护。Data Source 是实际事实来源，Source Model 是可选知识输入和增量输出；两个核心流程共享 Source Discovery，从获准数据源发现、核实并沉淀缺失知识，不要求接入前具备完整源模型。详见 [05 业务源系统知识库](05-source-system-knowledge.md)。
 
 ## ETL 作业资产
 
@@ -370,9 +381,11 @@ Haven 保存设计、已知知识和期望状态；运行系统提供实际状�
 
 HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数据应用、规则、数据服务及其他消费方式。拟将可跨医院复用的应用场景作为独立资产，引用已有模型、ETL、BI 等实现，记录业务目标、适用条件、交付与验证、实际价值和限制。当前目录规划为 07-use-cases/，按实际资产创建；场景粒度和分类仍待讨论。详见[数据应用场景与商业价值复用](../discussions/03-2026-11-28-data-use-cases-and-business-value.md)。
 
-## 现场业务系统清单与环境配置
+## 现场上下文与环境配置
 
-同一 Haven 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/env/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。现场系统清单（Site System Inventory）描述现场实际系统及版本，逻辑归 10-config/sites/，是实施选型的输入；Environment Profile 描述执行资源，通过引用关联清单，不重复维护厂商产品及版本。不同环境仅在系统组合及适用范围一致时复用同一清单。真实清单和敏感资源在获准环境保存，公共仓库仅提供 [非敏感模板及使用说明](../../10-config/README.md)。具体清单契约及选型见 [13](13-implementation-validation-workflow.md)。实际原生连接及权限机制仍待实证，不建设环境管理平台。详见[环境配置与连接](../discussions/04-2026-11-28-environment-profiles-and-connections.md)。
+按使用场景组织而非按 Markdown/YAML 格式划分目录。10-config/env/ 组织非现场专属 DEV、UAT 等通用环境；10-config/sites/ 是 Site Context 的逻辑入口，按现场聚合 Site System Inventory（systems.md）及该现场专属 Environment Profile（prod.yaml、uat.yaml 等，按实际需要平铺）。结构、关联及安全边界统一见 [10-config](../../10-config/README.md)。
+
+Site System Inventory 维护部署事实及数据提供方式；Environment Profile 维护 mcpServers、dataSources、resources 等执行上下文，系统实例与数据源通过资源引用关联，允许共库、多数据源及经中间库供数。Profile 引用适用清单，不重复维护厂商、产品、版本；不同环境仅在部署事实及适用范围相同时共享清单。真实现场清单和配置在获准私有环境或原生平台维护；公共仓库仅提供非敏感模板、示意及获准公开引用。清单与选型契约见 [13](13-implementation-validation-workflow.md)，探索方法见 [05](05-source-system-knowledge.md)。不新建环境管理平台；实际工具契约仍需实证。
 
 ## 待讨论：Agent 资产目录
 

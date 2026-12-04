@@ -78,7 +78,7 @@ AI-Native Data Engineering Workspace
 
 初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。现有基础目录中仍有 `.gitkeep` 占位；后续按实际资产采用平级文件与目录混合组织，不预建空专题、版本及其他细分目录。01、02 目标结构见 07、08，质量指标专题目录与知识导航详见 [10](00-docs/design/10-quality-indicator-directory-design.md)；03-sources 详见 [05](00-docs/design/05-source-system-knowledge.md)，05-etl 详见 [09](00-docs/design/09-etl-assets-and-directory-design.md)。05-etl 专科质控现有四个专题、六套 Job 已完成 Task 优先目录迁移，见 [专科质控入口](05-etl/label-prep/specialty-qc/README.md)；其他目标结构按实际资产逐步整理。目录初始化不代表整体设计定稿或已有真实业务资产。
 
-现场系统及环境上下文入口：[10-config](10-config/README.md)，现场系统清单模板及使用方法见 [sites](10-config/sites/README.md)。真实现场清单在获准私有环境维护。
+现场与环境上下文入口：[10-config](10-config/README.md)。通用环境归 env，现场系统清单及专属 Environment Profile 就近组织于 [sites](10-config/sites/README.md)；真实现场上下文在获准私有环境维护。已有 Source Model 是可选输入，数据开发与实施验证共享 [Source Discovery](00-docs/design/05-source-system-knowledge.md#源系统探索source-discovery)，按需从获准数据源积累源模型知识。
 
 ## 当前阶段
 

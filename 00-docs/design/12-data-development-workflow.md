@@ -14,9 +14,18 @@ flowchart TD
   E -->|满足| A["理解指标 / 检索资产 / 影响分析"]
   E -->|缺失| X["阻塞 / 反馈责任人"]
   R["Haven · 知识及固定版本资产"] -.-> A
-  A --> M{"模型满足需求？"}
-  M -->|是| S["复用模型 / SQL 设计与研发"]
-  M -->|否| N["模型设计 / 扩展"]
+  A --> SM{"必要 Source Model 知识充分？"}
+  SM -->|是| M{"Target Model 满足需求？"}
+  SM -->|否| SD["Source Discovery · 按需探索"]
+  DS["获准实际数据源"] --> SD
+  F -.授权访问.-> DS
+  SD --> SQ{"必要取数条件明确？"}
+  SQ -->|否| X
+  SQ -->|是| SK["新增 / 完善源模型及取数知识"]
+  SK --> R
+  SK --> M
+  M -->|是| S["复用目标模型 / 源目标映射 / SQL 研发"]
+  M -->|否| N["目标模型设计 / 扩展"]
   N --> S
   S --> J["ETL Job / Task 配置（按需）"]
   J --> B["BI 技术口径 / 画布（按需）"]
@@ -33,12 +42,12 @@ flowchart TD
   H --> I["实施验证（按实际交付目标）"]
   H --> R
   classDef gate fill:#fff4df,stroke:#d97706,color:#78350f
-  class E,M,Q,G gate
+  class E,SM,SQ,M,Q,G gate
 ```
 
 图为典型路径，不是固定串行状态机。模型、ETL、BI 按实际缺口跳过、复用或并行，实际依赖决定先后。首次查询、配置或调试实际环境前先选择 Environment Profile，核实连接身份及权限；离线设计不代表实际运行通过。
 
-模型设计仍是对应专业责任；数据开发人员或 Agent 可在明确职责与授权下兼任。指标语义问题反馈产品，模型不足反馈模型设计，平台能力不足反馈工具研发。不得将缺少数据或不明确的业务规则自行转化为默认值。
+Source Discovery 与 Target Model 设计可按实际依赖并行，最终确认源目标映射可行性。源知识充分时复用并核实必要差异；不足时按 [05](05-source-system-knowledge.md#源系统探索source-discovery) 从获准数据源探索，不要求已有完整 Source Model。目标模型设计仍是对应专业责任；数据开发人员或 Agent 可在明确职责与授权下兼任。指标语义问题反馈产品，模型不足反馈模型设计，平台能力不足反馈工具研发。不得将缺少数据或不明确的业务规则自行转化为默认值。
 
 ## 3. 输入与交付物
 
@@ -46,13 +55,14 @@ flowchart TD
 | --- | --- | --- |
 | 输入 | 任务、范围、责任、必要审批和验收条件 | TFS |
 | 输入 | 已确认指标、标签、统计粒度、数据需求及政策依据（按需） | 01-policies / 02-indicators 固定版本 |
-| 输入 | 系统、厂商、产品版本、源模型、编码及取数知识 | 03-sources / 实际源端 |
-| 输入 | 现有 ODS、HDW、ODR 模型和工程实现 | 04-models / 05-etl / 06-bi |
+| 输入 | 实际系统、厂商、产品版本及获准 Data Source 引用（按任务需要） | Site Context / 通用 Environment Profile / 实际源端 |
+| 输入（可选） | 已有 Source Model、业务语义、编码及取数知识 | 03-sources |
+| 输入（可选） | 现有 Target Model（ODS、HDW、ODR）和工程实现 | 04-models / 05-etl / 06-bi |
 | 输入 | DF、BI、SQL 研发知识、工具及环境引用 | 08-knowledge / 09-agent-assets / 10-config/env |
 | 输出 | 经确认的模型增量 | 04-models |
 | 输出 | SQL、源目标映射、完整 Job 配置及必要调度 | 05-etl |
 | 输出 | BI 技术口径、画布等实际变更（按需） | 06-bi |
-| 输出 | 新核实的源系统知识及可复用方法（按需） | 03-sources / 08-knowledge |
+| 输出（按需） | 新增或完善 Source Model、语义、取数知识及证据 | 03-sources / 08-knowledge |
 | 输出 | 远程可追溯 Commit、调试自测证据、适用条件及限制 | Git / TFS / 实际运行环境 |
 
 不要求每项输入或输出均产生文件，按任务引用已有资产、版本及证据；Git 不保存患者明细、凭据或运行状态。
@@ -63,7 +73,8 @@ flowchart TD
 | --- | --- | --- |
 | 1. 需求理解 | 阅读指标解析、标签、时间、计数单位、数据需求 | 正式业务依据和必要审批可追溯；无关键业务歧义 |
 | 2. 检索与影响分析 | 查找已有模型、SQL、Job、Task、BI、源知识 | 明确复用、缺口及受影响依赖 |
-| 3. 模型设计 | 复用或设计粒度、字段、主键、类型、关联、目标契约 | 对应专业责任人确认必要变更 |
+| 3a. Source Discovery（按需） | 复用已有源知识；缺失时通过获准数据源探索表字段、语义、关联和取数方法 | 必要取数条件有可信依据；新增可复用源知识按 05 沉淀 |
+| 3b. Target Model 设计 | 复用或设计粒度、字段、主键、类型、关联、目标契约 | 对应专业责任人确认必要变更，源目标映射可行 |
 | 4. SQL 研发 | 抽取、关联、转换、标签计算、增量加工 | 源字段真实可用、逻辑符合业务定义和目标模型 |
 | 5. ETL 配置 | 按 Job 边界配置 Task、变量、依赖、增量、调度 | 配置完整，不假设未经验证的导入能力 |
 | 6. BI 配置（按需） | 技术口径、分子分母、过滤、聚合、画布绑定 | 与业务定义、模型一致 |
@@ -77,9 +88,9 @@ Human 优先利用 DF GUI，Agent 优先使用已核实的原生 API / MCP；SQL
 
 | 契约 | 本流程的必要检查 |
 | --- | --- |
-| Entry Gate | 任务明确、正式业务依据及必要审批有效、依赖可定位；运行前环境、工具、权限可用 |
+| Entry Gate | 任务明确、正式业务依据及必要审批有效；源模型缺失可进入探索，运行前环境、实际数据源、工具、权限可用 |
 | Execution Boundary | 遵守 03 专业职责及原生权限，不擅自改变指标定义、虚构源模型或越权生产写入 |
-| 研发交付检查 | 实际调试、自测、回归和资产同步满足要求，已知限制明确 |
+| 研发交付检查 | 必要源字段、语义及映射有可信依据；实际调试、自测、回归及资产同步满足要求，新增可复用源知识已归档或纳入本次提交，已知限制明确 |
 | Exit Gate | 研发交付检查通过，Commit & Push 成功且远程可追溯，TFS 能引用交付物和证据 |
 
 研发交付检查在提交前进行，Exit Gate 在远程版本核实后完成，避免循环条件。沿用通用门禁，不新增固定人工审批。
@@ -108,7 +119,7 @@ flowchart TD
 
 | 候选能力（非独立 Skill 清单） | Data Engineer | Implementation Agent |
 | --- | --- | --- |
-| indicator-understanding / source-system-analysis | 是 | 是 |
+| indicator-understanding / source-system-analysis（含按需 Source Discovery，见 05） | 是 | 是 |
 | model-design / sql-development | 是 | 按需 |
 | etl-development / asset-selection / environment-selection | 是 | 是 |
 | data-verification / data-diagnosis / asset-feedback | 是 | 是 |

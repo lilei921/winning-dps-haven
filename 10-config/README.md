@@ -1,10 +1,38 @@
 # 现场与环境上下文
 
-| 逻辑位置 | 作用 |
+## 定位与目录
+
+按实际使用场景聚合上下文，而非按文件格式划分目录。
+
+```text
+10-config/
+├── README.md
+├── env/                         # 非现场专属通用环境
+│   └── dev-96.yaml              # 现有配置
+└── sites/                       # Site Context
+    ├── README.md
+    ├── systems.template.md
+    └── <site-id>/               # 逻辑示意，真实现场在获准私有环境
+        ├── systems.md
+        ├── prod.yaml
+        └── uat.yaml
+```
+
+env 组织通用 DEV、UAT 等环境；sites 按现场聚合部署事实与该现场专属执行配置。现场 Profile 不再放入全局 env 或单独建立现场 env 子目录；只有实际需要时创建文件。不同环境部署事实及适用范围一致时共享清单，不同时按需区分。公共仓库只提供非敏感模板、示意及获准公开引用，不创建假设现场目录。
+
+## 资产归属与关联
+
+| 内容 | 唯一维护入口 |
 | --- | --- |
-| [sites/](sites/README.md) | Site System Inventory 模板，描述现场实际业务系统、厂商、产品、版本及核实依据，用于选型 |
-| [env/](env/) | Environment Profile，描述实际执行环境与获准资源引用，用于查询、调试和验证 |
+| 现场业务系统、厂商、产品、实际版本、实例、数据提供方式 | Site System Inventory（systems.md） |
+| MCP 工具、数据源配置及资源绑定 | Environment Profile（YAML；通用 env/ 或现场 sites/<site-id>/） |
+| 通用源模型、业务语义、取数及兼容性知识 | 03-sources |
+| 实际连接、认证、权限及运行事实 | 原生平台、获准本地/私有配置 |
 
-环境配置按需引用适用清单及系统实例，不重复登记厂商、产品和版本。实际环境、连接、认证和权限仍由原生平台管理；不因模板存在就视为工具能力已验证。
+Environment Profile 沿用现有 dev-96.yaml 的 mcpServers、dataSources、resources 三层职责；resources 关联业务系统实例与实际数据源及工具，一个资源可按实际需要关联多个数据源，多个系统可共用一个数据源。现场清单不重复维护实际数据源 ID、连接参数；Profile 不重复登记厂商、产品、版本。现有原生资源清单可引用而非复制。
 
-当前公共仓库只新增非敏感清单模板及说明，真实医院部署清单、可识别信息、敏感连接和凭据、患者明细留在获准私有环境。已有环境资产保留原样，本次不修改连接配置。详见 [02 工作空间架构](../00-docs/design/02-workspace-architecture.md)、[13 实施验证工作流程](../00-docs/design/13-implementation-validation-workflow.md)。
+Markdown 便于 Human/Agent 维护现场清单，YAML 便于执行环境结构化读取。若以后确需机器读取清单，可转换为结构化唯一维护入口，不同时人工维护两份同一事实。关联示例见 [sites](sites/README.md)，清单契约见 [13](../00-docs/design/13-implementation-validation-workflow.md)，源系统探索见 [05](../00-docs/design/05-source-system-knowledge.md)。
+
+## 安全与实施边界
+
+真实现场清单、可识别部署信息、网络地址、账号、凭据和患者明细在获准私有环境或原生系统维护；连接权限与认证由实际工具控制。Profile 的示例引用不赋予权限，不代表已支持自动切换或解析；不建设配置管理平台。现有 dev-96.yaml 保持原样，本次不迁移实际连接资源。
