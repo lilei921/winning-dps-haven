@@ -27,7 +27,7 @@ flowchart TD
     BIZ["业务与源系统知识<br/>01-policies · 02-indicators · 03-sources"]
     ENG["数据工程资产<br/>04-models · 05-etl · 06-bi"]
     KNOW["应用与实践知识<br/>07-use-cases · 08-knowledge"]
-    CAP["能力与环境上下文<br/>09-agent-assets · 10-config"]
+    CAP["能力、现场系统及环境上下文<br/>09-agent-assets · 10-config"]
     BIZ --> ENG
     ENG --> KNOW
     GOV -.- BIZ
@@ -130,6 +130,8 @@ flowchart TD
   P["业务知识建设 · 政策 / 指标"] --> D
   P --> I
   D["数据开发<br/>模型 / SQL / ETL / BI<br/>调试 / 自测 / Commit & Push"] --> I["实施验证<br/>最小改动量选型 / 环境 / 适配<br/>检出表 / 数据核对 / 验收"]
+  S["现场业务系统清单"] --> I
+  E["Environment Profile"] -.执行资源.-> I
   D <--> R["Reef · 共享知识与工程资产"]
   I <--> R
   I -.工程缺口与修复.-> D
@@ -230,7 +232,8 @@ winning-dps-reef/
 │   ├── skills/
 │   └── mcp/
 └── 10-config/
-    └── env/
+    ├── env/
+    └── sites/
 ```
 
 | 目录 | 内容 | 维护角色 |
@@ -244,7 +247,7 @@ winning-dps-reef/
 | 07-use-cases/ | 可跨医院复用的数据应用场景、适用条件及价值证据 | 各相关角色 |
 | 08-knowledge/ | DF、BI 核心支撑平台知识、通用业务与技术知识、参考资料、实施案例与诊断经验 | 各角色 |
 | 09-agent-assets/ | Agent 定义、可复用 Skill、MCP 接入资产及引用 | 各角色 |
-| 10-config/ | 环境标识、逻辑资源关系及非敏感连接引用 | 实施验证及环境责任人，具体维护权限待讨论 |
+| 10-config/ | 现场业务系统清单模板、环境标识、逻辑资源关系及非敏感连接引用 | 实施验证及环境责任人，实际清单在获准私有环境维护 |
 | 00-docs/、AGENTS.md | 工程设计、导航及公共协作规范 | 共同维护 |
 
 一级目录统一采用两位数字编号加英文领域名称，编号仅用于导航，不代表强制流程；二级及以下目录不强制编号。目录树为目标组织示意，不等同当前物理目录。已初始化的基础目录暂可保留；新增专题及细分目录仅按实际资产创建，不为逻辑分类或未来需求新增空目录。01、02 采用扁平优先的混合文件与目录组织方式。AGENTS.md 为规划文件，待公共协作规范明确后建立。除政策转换文档等明确约定外，不强制统一文件格式。模型体系见下文；具体表、字段和加工依赖以实际工程为准。DF、BI 产品源代码继续在自身研发仓库维护。
@@ -367,9 +370,9 @@ Reef 保存设计、已知知识和期望状态；运行系统提供实际状态
 
 HDW、ODR 不仅服务于 BI 指标和画布，还支撑业务场景驱动的数据应用、规则、数据服务及其他消费方式。拟将可跨医院复用的应用场景作为独立资产，引用已有模型、ETL、BI 等实现，记录业务目标、适用条件、交付与验证、实际价值和限制。当前目录规划为 07-use-cases/，按实际资产创建；场景粒度和分类仍待讨论。详见[数据应用场景与商业价值复用](../discussions/03-2026-11-28-data-use-cases-and-business-value.md)。
 
-## 待讨论：环境配置
+## 现场业务系统清单与环境配置
 
-同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/env/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。目录纳入当前规划；实际配置格式、维护职责和原生连接机制仍待讨论，不创建真实现场配置或环境管理平台。详见[环境配置与连接](../discussions/04-2026-11-28-environment-profiles-and-connections.md)。
+同一 Reef 资产需要面向 DEV、UAT 及不同医院现场运行或验证。当前讨论方案采用 10-config/env/，以 Environment Profile 关联业务源系统、HDW、ODR、DF、BI 的逻辑资源及连接引用，区分共享非敏感配置与实际连接、凭据及运行事实。现场系统清单（Site System Inventory）描述现场实际系统及版本，逻辑归 10-config/sites/，是实施选型的输入；Environment Profile 描述执行资源，通过引用关联清单，不重复维护厂商产品及版本。不同环境仅在系统组合及适用范围一致时复用同一清单。真实清单和敏感资源在获准环境保存，公共仓库仅提供 [非敏感模板及使用说明](../../10-config/README.md)。具体清单契约及选型见 [13](13-implementation-validation-workflow.md)。实际原生连接及权限机制仍待实证，不建设环境管理平台。详见[环境配置与连接](../discussions/04-2026-11-28-environment-profiles-and-connections.md)。
 
 ## 待讨论：Agent 资产目录
 
