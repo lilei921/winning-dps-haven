@@ -19,6 +19,10 @@ AI-Native Data Engineering Workspace
 - [09 ETL 工程资产与目录设计](00-docs/design/09-etl-assets-and-directory-design.md)
 - [10 质量指标目录设计](00-docs/design/10-quality-indicator-directory-design.md)
 - [11 政策变更与指标落地生命周期](00-docs/design/11-policy-indicator-lifecycle.md)
+- [12 数据开发工作流程](00-docs/design/12-data-development-workflow.md)
+- [13 实施验证工作流程](00-docs/design/13-implementation-validation-workflow.md)
+
+核心工程流程：数据开发将已确认业务定义转化为模型、SQL、ETL/BI 工程资产并调试、提交推送；实施验证按现场系统及版本选择最小改动量实现，核实环境、适配调试、生成检出表并独立验证，完成交付与回流。两者可按任务连续或独立启动。
 
 ## 讨论记录
 
@@ -64,7 +68,7 @@ AI-Native Data Engineering Workspace
 
 - [20 · 2026-12-01 源系统与数据仓库模型资产](00-docs/discussions/20-2026-12-01-source-and-warehouse-model-assets.md)
 
-原始聊天记录（保留讨论原话，界面图示以 Markdown 表达）：[14](00-docs/discussions/transcripts/14-2026-12-01-df-native-development-and-versioning.md)、[15](00-docs/discussions/transcripts/15-2026-12-01-etl-engineering-knowledge.md)、[16](00-docs/discussions/transcripts/16-2026-12-01-df-bi-product-knowledge.md)、[17](00-docs/discussions/transcripts/17-2026-12-01-domain-ownership-and-context-locality.md)、[18](00-docs/discussions/transcripts/18-2026-12-01-core-platform-knowledge.md)、[19](00-docs/discussions/transcripts/19-2026-12-01-df-model-oriented-json.md)、[20](00-docs/discussions/transcripts/20-2026-12-01-source-and-warehouse-model-assets.md)、[21 多源系统适配](00-docs/discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md)、[22 语义路径与兼容性](00-docs/discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md)、[23 政策与指标目录规划](00-docs/discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md)、[24 扁平优先](00-docs/discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md)、[25 政策归属与评审章节](00-docs/discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md)、[26 质量指标目录规划](00-docs/discussions/transcripts/26-2026-12-03-quality-indicator-directory-design.md)、[27 政策变更到指标落地全生命周期](00-docs/discussions/transcripts/27-2026-12-03-policy-indicator-lifecycle.md)、[28 角色协作、职责边界与 Agent 门禁验收](00-docs/discussions/transcripts/28-2026-12-03-roles-collaboration-and-agent-gates.md)。原始聊天仅供追溯，当前规范以 design/ 和对应工程知识为准。
+原始聊天记录（保留讨论原话，界面图示以 Markdown 表达）：[14](00-docs/discussions/transcripts/14-2026-12-01-df-native-development-and-versioning.md)、[15](00-docs/discussions/transcripts/15-2026-12-01-etl-engineering-knowledge.md)、[16](00-docs/discussions/transcripts/16-2026-12-01-df-bi-product-knowledge.md)、[17](00-docs/discussions/transcripts/17-2026-12-01-domain-ownership-and-context-locality.md)、[18](00-docs/discussions/transcripts/18-2026-12-01-core-platform-knowledge.md)、[19](00-docs/discussions/transcripts/19-2026-12-01-df-model-oriented-json.md)、[20](00-docs/discussions/transcripts/20-2026-12-01-source-and-warehouse-model-assets.md)、[21 多源系统适配](00-docs/discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md)、[22 语义路径与兼容性](00-docs/discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md)、[23 政策与指标目录规划](00-docs/discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md)、[24 扁平优先](00-docs/discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md)、[25 政策归属与评审章节](00-docs/discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md)、[26 质量指标目录规划](00-docs/discussions/transcripts/26-2026-12-03-quality-indicator-directory-design.md)、[27 政策变更到指标落地全生命周期](00-docs/discussions/transcripts/27-2026-12-03-policy-indicator-lifecycle.md)、[28 角色协作、职责边界与 Agent 门禁验收](00-docs/discussions/transcripts/28-2026-12-03-roles-collaboration-and-agent-gates.md)、[29 知识图谱平台协同](00-docs/discussions/transcripts/29-2026-12-03-reef-knowledge-graph-platform-integration.md)、[30 数据开发与实施验证](00-docs/discussions/transcripts/30-2026-12-03-data-development-and-implementation-validation.md)。原始聊天仅供追溯，当前规范以 design/ 和对应工程知识为准。
 
 ## 目录导航
 

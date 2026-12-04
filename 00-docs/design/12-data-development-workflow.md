@@ -1,0 +1,127 @@
+# 12 数据开发工作流程
+
+## 1. 定位与适用范围
+
+数据开发（Data Development）是 Reef 的核心工程子流程之一，将已确认的业务定义转化为可执行、可验证、可复用的模型、SQL、ETL 和按需 BI 工程资产。适用于新增指标、模型扩展、作业开发、技术缺陷修复及优化。具有正式业务依据的工程任务可直接进入；已有资产满足需求时复用，不重复研发。
+
+本文件维护研发执行路径及阶段交付。通用角色、职责、权限、审批和门禁由 [03](03-roles-and-collaboration.md) 维护；源系统知识见 [05](05-source-system-knowledge.md)，ETL 资产组织及唯一维护入口见 [09](09-etl-assets-and-directory-design.md)，业务输入见 [11](11-policy-indicator-lifecycle.md)，现场选型、独立数据验证与交付见 [13](13-implementation-validation-workflow.md)。不重新定义上述规则。
+
+## 2. 工作流程
+
+```mermaid
+flowchart TD
+  T["TFS · 研发任务 / 已确认业务依据"] --> E{"Entry Gate"}
+  E -->|满足| A["理解指标 / 检索资产 / 影响分析"]
+  E -->|缺失| X["阻塞 / 反馈责任人"]
+  R["Reef · 知识及固定版本资产"] -.-> A
+  A --> M{"模型满足需求？"}
+  M -->|是| S["复用模型 / SQL 设计与研发"]
+  M -->|否| N["模型设计 / 扩展"]
+  N --> S
+  S --> J["ETL Job / Task 配置（按需）"]
+  J --> B["BI 技术口径 / 画布（按需）"]
+  B --> V["实际调试 / 开发自测"]
+  F["获准环境 · DEV / UAT 等"] -.-> V
+  V --> Q{"自测通过？"}
+  Q -->|否| D["定位并修复"]
+  D --> A
+  Q -->|是| K["同步 SQL / 导出配置 / Review"]
+  K --> G{"研发交付检查"}
+  G -->|失败或缺失| D
+  G -->|满足| C["Git Commit & Push"]
+  C --> H["核实远程版本 / 更新 TFS 交付引用"]
+  H --> I["实施验证（按实际交付目标）"]
+  H --> R
+  classDef gate fill:#fff4df,stroke:#d97706,color:#78350f
+  class E,M,Q,G gate
+```
+
+图为典型路径，不是固定串行状态机。模型、ETL、BI 按实际缺口跳过、复用或并行，实际依赖决定先后。首次查询、配置或调试实际环境前先选择 Environment Profile，核实连接身份及权限；离线设计不代表实际运行通过。
+
+模型设计仍是对应专业责任；数据开发人员或 Agent 可在明确职责与授权下兼任。指标语义问题反馈产品，模型不足反馈模型设计，平台能力不足反馈工具研发。不得将缺少数据或不明确的业务规则自行转化为默认值。
+
+## 3. 输入与交付物
+
+| 类型 | 内容 | 权威来源 / 归属 |
+| --- | --- | --- |
+| 输入 | 任务、范围、责任、必要审批和验收条件 | TFS |
+| 输入 | 已确认指标、标签、统计粒度、数据需求及政策依据（按需） | 01-policies / 02-indicators 固定版本 |
+| 输入 | 系统、厂商、产品版本、源模型、编码及取数知识 | 03-sources / 实际源端 |
+| 输入 | 现有 ODS、HDW、ODR 模型和工程实现 | 04-models / 05-etl / 06-bi |
+| 输入 | DF、BI、SQL 研发知识、工具及环境引用 | 08-knowledge / 09-agent-assets / 10-config/env |
+| 输出 | 经确认的模型增量 | 04-models |
+| 输出 | SQL、源目标映射、完整 Job 配置及必要调度 | 05-etl |
+| 输出 | BI 技术口径、画布等实际变更（按需） | 06-bi |
+| 输出 | 新核实的源系统知识及可复用方法（按需） | 03-sources / 08-knowledge |
+| 输出 | 远程可追溯 Commit、调试自测证据、适用条件及限制 | Git / TFS / 实际运行环境 |
+
+不要求每项输入或输出均产生文件，按任务引用已有资产、版本及证据；Git 不保存患者明细、凭据或运行状态。
+
+## 4. 执行步骤与必要验收
+
+| 步骤 | 核心工作 | 必要产物 / 通过条件 |
+| --- | --- | --- |
+| 1. 需求理解 | 阅读指标解析、标签、时间、计数单位、数据需求 | 正式业务依据和必要审批可追溯；无关键业务歧义 |
+| 2. 检索与影响分析 | 查找已有模型、SQL、Job、Task、BI、源知识 | 明确复用、缺口及受影响依赖 |
+| 3. 模型设计 | 复用或设计粒度、字段、主键、类型、关联、目标契约 | 对应专业责任人确认必要变更 |
+| 4. SQL 研发 | 抽取、关联、转换、标签计算、增量加工 | 源字段真实可用、逻辑符合业务定义和目标模型 |
+| 5. ETL 配置 | 按 Job 边界配置 Task、变量、依赖、增量、调度 | 配置完整，不假设未经验证的导入能力 |
+| 6. BI 配置（按需） | 技术口径、分子分母、过滤、聚合、画布绑定 | 与业务定义、模型一致 |
+| 7. 调试与开发自测 | 在获准环境执行受影响 SQL、ETL、BI，验证数据及边界 | 真实运行证据、预期实际对照、必要回归 |
+| 8. 资产同步与 Review | 同步独立 SQL 与实际配置，导出并比较 | 脚本和配置一致，变更范围、限制可追溯 |
+| 9. 提交推送 | 按约定直接 Commit & Push，核实远程版本 | TFS 引用 Commit、路径、证据、适用范围和限制 |
+
+Human 优先利用 DF GUI，Agent 优先使用已核实的原生 API / MCP；SQL 与配置同步遵循 [09](09-etl-assets-and-directory-design.md#4-作业sql模型依赖及唯一维护入口)。运行结果未知先核实实际状态，再安全重试。缺少环境、权限、真实字段或必要证据时，按 03 记录 BLOCKED，不虚构结果。
+
+## 5. 门禁、自测及交接
+
+| 契约 | 本流程的必要检查 |
+| --- | --- |
+| Entry Gate | 任务明确、正式业务依据及必要审批有效、依赖可定位；运行前环境、工具、权限可用 |
+| Execution Boundary | 遵守 03 专业职责及原生权限，不擅自改变指标定义、虚构源模型或越权生产写入 |
+| 研发交付检查 | 实际调试、自测、回归和资产同步满足要求，已知限制明确 |
+| Exit Gate | 研发交付检查通过，Commit & Push 成功且远程可追溯，TFS 能引用交付物和证据 |
+
+研发交付检查在提交前进行，Exit Gate 在远程版本核实后完成，避免循环条件。沿用通用门禁，不新增固定人工审批。
+
+自测覆盖受影响范围的字段、类型、空值、重复、关联基数、编码、时间边界、增量、删除重算、目标粒度和下游回归；按 [09](09-etl-assets-and-directory-design.md) 和实际风险确定范围。不以 SQL 语法、DF 成功日志或同源待测逻辑作为业务正确性的唯一证据。
+
+研发交付不等于正式发布或现场验收。实施验证职责不可省略，研发人员可兼任，在 DEV/UAT 或实际交付环境依据 [13](13-implementation-validation-workflow.md) 取得独立业务证据。若本任务需完整业务验收，必须通过该验证才可完成对应验收。
+
+交接依 [03](03-roles-and-collaboration.md)，通过 TFS 引用已确认输入、交付 Commit、资产路径、适用条件、证据及限制。不新增强制 handoff 文件。发现通用缺陷回到研发，按影响范围复验；未变化的业务审批不重复。
+
+## 6. Agent 与能力落地
+
+Data Engineer Agent 是候选专业执行者，覆盖指标理解、资产检索、模型分析（按授权）、SQL 研发、作业配置、调试、自测及提交。
+
+```mermaid
+flowchart TD
+  T["TFS Task"] --> A["Data Engineer · Human / Agent"]
+  K["Reef Knowledge"] --> A
+  S["Skill · 专业方法"] --> A
+  A --> M["原生 Tool / MCP"]
+  F["Environment Profile"] --> M
+  M --> D["DF / BI / DB / Git"]
+  D --> A
+  A --> O["交付资产及验证证据"]
+```
+
+| 候选能力（非独立 Skill 清单） | Data Engineer | Implementation Agent |
+| --- | --- | --- |
+| indicator-understanding / source-system-analysis | 是 | 是 |
+| model-design / sql-development | 是 | 按需 |
+| etl-development / asset-selection / environment-selection | 是 | 是 |
+| data-verification / data-diagnosis / asset-feedback | 是 | 是 |
+| verification-table | 按需 | 是 |
+
+先通过真实任务核实工具能力和重复工作，再按需沉淀 Skill 至 09-agent-assets；平台专有知识仍归 08-knowledge/df、bi。共享环境选择、调试、数据验证等方法，不按操作步骤拆分 Agent，不引入额外编排器或重复 MCP 封装。
+
+## 7. 最小落地与验收
+
+沿用 [11](11-policy-indicator-lifecycle.md) 的神经系统专业案例，选择已确认业务输入及真实 Job/Task，核实模型、SQL、配置、DEV/UAT 调试、自测及远程交付路径。若审批、连接或工具尚未具备，明确阻塞。
+
+通过标准：能从 TFS 和固定 Git 版本恢复任务、复用已有资产、取得真实调试及必要测试结果、同步并提交实际变更，再由实施验证取得独立业务证据。初期观察模型及 Task 复用率、研发周期、自测结果，不新增指标采集平台。
+
+当前状态：流程设计基线；实际 Agent、Skill、工具权限、MCP 能力及真实数据验证尚需按案例核实。
+
+讨论原文：[30 · 数据开发与实施验证核心流程](../discussions/transcripts/30-2026-12-03-data-development-and-implementation-validation.md)。

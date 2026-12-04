@@ -121,6 +121,29 @@ flowchart LR
 
 Reef 不承载数据库实际数据、DF/BI 运行时或 TFS 任务状态；不强制统一 Agent Framework、独立环境管理、Registry 或全量血缘平台。实际连接、权限与凭据由现有运行机制管理，未核实的能力不视为已实现。
 
+### 两个核心工程子流程
+
+已确认业务知识驱动数据开发；已有兼容工程资产可直接进入实施验证。两个子流程均基于 Reef 共享知识与工程资产，通过 TFS、Git 和实际平台关联任务、版本及运行证据。不是两个独立系统或强制串行流水线。
+
+```mermaid
+flowchart TD
+  P["业务知识建设 · 政策 / 指标"] --> D
+  P --> I
+  D["数据开发<br/>模型 / SQL / ETL / BI<br/>调试 / 自测 / Commit & Push"] --> I["实施验证<br/>最小改动量选型 / 环境 / 适配<br/>检出表 / 数据核对 / 验收"]
+  D <--> R["Reef · 共享知识与工程资产"]
+  I <--> R
+  I -.工程缺口与修复.-> D
+  I -.业务语义问题.-> P
+  R --- T["TFS / Git"]
+  R --- F["DF / BI / DB / MCP"]
+  classDef dev fill:#e0f2fe,stroke:#0284c7,color:#075985
+  classDef imp fill:#dcfce7,stroke:#16a34a,color:#166534
+  class D dev
+  class I imp
+```
+
+具体执行及阶段产物见 [12 数据开发工作流程](12-data-development-workflow.md)、[13 实施验证工作流程](13-implementation-validation-workflow.md)。开发自测与独立业务验证不可相互替代，实施验证可由研发兼任，贯穿实际交付。实际患者级检出表留在获准环境，可复用检出逻辑按资产归属回流。
+
 ## 业务资产依赖链路
 
 ```mermaid
