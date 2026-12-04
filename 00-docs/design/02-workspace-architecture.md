@@ -350,7 +350,7 @@ DF、BI 是 Haven 数据工程的核心支撑平台，产品功能、内部元�
 
 ## 政策与指标业务知识
 
-01-policies 保存政策原件、忠实 Markdown、7 列结构化提取、专业解读及必要差异对照；按 quality-indicators、operations、performance-assessment 三个业务板块组织。质量指标目标目录为 national/（完整国家基线及配套依据）、local/<省市>/（完整地方政策与差异）、ncis/<调查年度>/（采集与填报要求，非独立行政发文层级）。原件及派生文件就近保存，国家评审总标准和指南不拆原件，五章引用由 README 导航。地方在已确认国家基线上继承、覆盖、扩展，不删减国家基线；按实际场景和政策版本选择，不全局覆盖国家口径。现有文件路径及迁移前状态以政策 README 为准，本次仅更新目标设计。详见 [07 政策知识与解读设计](07-policy-knowledge-and-extraction.md)。
+01-policies 保存政策原件、忠实 Markdown、7 列结构化提取、专业解读及必要差异对照；按 quality-indicators、operations、performance-assessment 三个业务板块组织。质量指标目录为 national/（完整国家基线及配套依据）、local/<省市>/（完整地方政策与差异）、ncis/<调查年度>/（采集与填报要求，非独立行政发文层级）。原件及派生文件就近保存，国家评审总标准和指南不拆原件，五章引用由 README 导航。地方在已确认国家基线上继承、覆盖、扩展，不删减国家基线；按实际场景和政策版本选择，不全局覆盖国家口径。现有政策资产已按该结构迁移，具体文件及待核实状态以政策 README 为准。详见 [07 政策知识与解读设计](07-policy-knowledge-and-extraction.md)。
 
 02-indicators 维护 standards（专业方法和约束）、semantics（共享受控业务语义）、quality-indicators（质量指标）、operations（运营决策）等实际业务资产。公立医院绩效考核等有实际资产再建立。按专业、病种、技术等业务对象归集指标、标签需求、字典及修饰词需求、调研和校验。国家基础定义直接保存；地方仅维护已确认的新增或实质差异，优先复用其他来源的等价定义；成组差异按需建立来源子目录。NCIS 选用及独立采集语义按实际应用映射，不能覆盖国家或地方评审口径。政策适用范围与技术实现适用范围分别管理。详见 [08 指标业务知识与解析设计](08-indicator-knowledge-and-analysis.md)。
 

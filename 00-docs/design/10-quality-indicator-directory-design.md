@@ -83,14 +83,14 @@
 
 | 资产或关系 | 归属与处理 |
 | --- | --- |
-| 年度政策原件、目标要求与忠实提取 | 01-policies/quality-indicators/national/（目标路径），按实际政策版本保留 |
+| 年度政策原件、目标要求与忠实提取 | 01-policies/quality-indicators/national/，按实际政策版本保留 |
 | 年度选用指标 | 总 README 说明应用关系，按需记录已有指标编码和来源映射 |
 | 新增指标定义及标签业务需求 | 经产品确认后归入对应专业、病种、技术、制度或管理专题 |
 | 原始年度调研成果 | 平级保留在质量指标根目录，作为业务调研与历史证据 |
 | 实际年度监测画布与技术口径 | 06-bi 对应应用资产 |
 | 改进任务、执行进度与实际结果 | TFS 或对应业务管理及运行系统，不重复登记运行状态 |
 
-当前仅有一份 [年度改进目标调研落地 Excel](../../02-indicators/quality-indicators/%E5%B9%B4%E5%BA%A6%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx) 及原目录 README，没有足够的独立成组指标定义支持 quality-improvement/ 作为一级业务领域。取消该子目录，原 Excel 以相同 Git Blob 保存至根目录，原 README 的来源和审批限制合并至总 README。对应的 [2025 年国家医疗质量安全改进目标政策原件](../../01-policies/quality-indicators/2025%20%E5%B9%B4%E5%9B%BD%E5%AE%B6%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E5%AE%89%E5%85%A8%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf) 已在政策层保留；Excel 实际适用年度、工作表内容及指标归属仍待核实。此次不拆分 Excel、不修改业务定义、不将调研成果视为已审批指标。
+当前仅有一份 [年度改进目标调研落地 Excel](../../02-indicators/quality-indicators/%E5%B9%B4%E5%BA%A6%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx) 及原目录 README，没有足够的独立成组指标定义支持 quality-improvement/ 作为一级业务领域。取消该子目录，原 Excel 以相同 Git Blob 保存至根目录，原 README 的来源和审批限制合并至总 README。对应的 [2025 年国家医疗质量安全改进目标政策原件](../../01-policies/quality-indicators/national/2025%20%E5%B9%B4%E5%9B%BD%E5%AE%B6%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E5%AE%89%E5%85%A8%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf) 已在政策层保留；Excel 实际适用年度、工作表内容及指标归属仍待核实。此次不拆分 Excel、不修改业务定义、不将调研成果视为已审批指标。
 
 ## 4. 专题内部组织规则
 
@@ -239,7 +239,7 @@ README 不是迁移登记表，也不是重复政策正文或规则的知识副�
 | 下游研发导航 | 对应实际模型、ETL、BI 资产及必要源系统知识 |
 | 校验与确认 | 引用实际校验报告、适用版本及审批依据；未核实则说明 |
 
-神经系统专业示例：政策原件与提取链接到 01-policies/quality-indicators/specialty-qc/ 下的 2020 年版；五个子专题使用 4.2 的业务索引；关键数据需求包括诊断、诊疗事件、手术操作、检查检验、药物治疗、临床评估、随访。对应现有 [标签前置 ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/) 的加工专题为 neu_qctag_inp_ep_cse、neu_qctag_inp_ci、neu_qctag_inp_pd、neu_qctag_inp_cas、neu_qctag_inp_cag。资产存在不表示已完整满足业务定义或已通过实际数据验证。
+神经系统专业示例：政策原件与提取链接到 01-policies/quality-indicators/national/specialty-qc/ 下的 2020 年版；五个子专题使用 4.2 的业务索引；关键数据需求包括诊断、诊疗事件、手术操作、检查检验、药物治疗、临床评估、随访。对应现有 [标签前置 ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/) 的加工专题为 neu_qctag_inp_ep_cse、neu_qctag_inp_ci、neu_qctag_inp_pd、neu_qctag_inp_cas、neu_qctag_inp_cag。资产存在不表示已完整满足业务定义或已通过实际数据验证。
 
 ## 7. 专业文件与格式
 

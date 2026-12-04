@@ -86,4 +86,4 @@ AI-Native Data Engineering Workspace
 
 design/ 是当前候选方案，discussions/ 保存问题背景、观点、备选方案、案例和图示；合并到 main 仅表示保存当前讨论基线，不代表正式评审通过或实施授权。区分明确的现状与需求、候选设计建议、假设性示例及未决问题。后续按讨论更新，不提前冻结目录、格式和流程。
 
-政策目录按三个正式业务板块组织：[医疗质量指标](01-policies/quality-indicators/README.md)、[运营决策](01-policies/operations/README.md)、[公立医院绩效考核](01-policies/performance-assessment/README.md)。目前实际政策资产全部归入医疗质量指标。
+政策目录按三个正式业务板块组织：[医疗质量指标](01-policies/quality-indicators/README.md)、[运营决策](01-policies/operations/README.md)、[公立医院绩效考核](01-policies/performance-assessment/README.md)。医疗质量指标及公立医院绩效考核均已有政策资产；质量指标已按国家基线、地方差异和 NCIS 年度采集归集。

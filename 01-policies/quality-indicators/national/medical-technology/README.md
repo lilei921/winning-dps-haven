@@ -37,6 +37,6 @@
 
 ## 使用与维护
 
-原件与 CSV 分别表达政策依据和结构化提取；同名文件的存在不代表已完成原文逐项核对、政策适用性确认或 Human 审批。需要忠实 Markdown 时按实际需求补充，业务口径由 02-indicators 维护。新增政策或提取时就近更新本索引；评审章节及原归集顺序见 [医院评审导航](../README.md)，不重复维护章节关系。
+原件与 CSV 分别表达政策依据和结构化提取；同名文件的存在不代表已完成原文逐项核对、政策适用性确认或 Human 审批。需要忠实 Markdown 时按实际需求补充，业务口径由 02-indicators 维护。新增政策或提取时就近更新本索引；评审章节及原归集顺序见 [医院评审导航](../../README.md)，不重复维护章节关系。
 
-[返回政策知识导航](../README.md) · [政策指标拆分规范](../policy-pdf-parser-最终版.md) · [07 政策知识与解读设计](../../../00-docs/design/07-policy-knowledge-and-extraction.md) · [指标业务知识](../../../02-indicators/)
+[返回政策知识导航](../../README.md) · [政策指标拆分规范](../../policy-pdf-parser-%E6%9C%80%E7%BB%88%E7%89%88.md) · [07 政策知识与解读设计](../../../../00-docs/design/07-policy-knowledge-and-extraction.md) · [指标业务知识](../../../../02-indicators/)
