@@ -240,7 +240,7 @@
 
 | 来源 | 用途 | 版本与追溯 |
 | --- | --- | --- |
-| [01 质量指标核查协作.xlsx][source-xlsx] | 保留原有 49 条专题记录及历史复合指标数量 | 「目录」Sheet；源 Git Blob `b603ca61d56ac4546d3639ad5db61a473e4bf1ae`；保留原表行号 |
+| [01 质量指标核查协作.xlsx][source-xlsx] | 历史来源（已从当前分支移除，固定 Commit）；保留原有 49 条专题记录及历史复合指标数量 | 「目录」Sheet；源 Git Blob `b603ca61d56ac4546d3639ad5db61a473e4bf1ae`；保留原表行号 |
 | [三级医院评审标准（2025版）数据指标采集与评价指南（DOCX）][source-docx] | 出版指南原件；核对章节、目录、病种名称 | 武汉大学出版社，2026 年 6 月第 1 版；Git Blob `1f328dbe1bea7ef4f9ee1a53a0a3afad5697dd65` |
 | [同指南（Markdown）][source-md] | 正文导航、原书页码、章节及表 9 索引 | Git Blob `2a189492ce80009e9143cc744bbff741eb531508` |
 
@@ -325,6 +325,6 @@
 [g4s-1]: <../../01-policies/quality-indicators/national/三级医院评审标准（2025版）数据指标采集与评价指南_合并版_.md#guide-chapter-4-section-1>
 [g4s-2]: <../../01-policies/quality-indicators/national/三级医院评审标准（2025版）数据指标采集与评价指南_合并版_.md#guide-chapter-4-section-2>
 [g4s-3]: <../../01-policies/quality-indicators/national/三级医院评审标准（2025版）数据指标采集与评价指南_合并版_.md#guide-chapter-4-section-3>
-[source-xlsx]: <../../01-policies/quality-indicators/01 质量指标核查协作.xlsx>
+[source-xlsx]: <https://github.com/lilei921/winning-dps-haven/blob/67640c089565258b0abe76f8698c440224734105/01-policies/quality-indicators/01%20%E8%B4%A8%E9%87%8F%E6%8C%87%E6%A0%87%E6%A0%B8%E6%9F%A5%E5%8D%8F%E4%BD%9C.xlsx>
 [source-docx]: <../../01-policies/quality-indicators/national/三级医院评审标准（2025版）数据指标采集与评价指南_合并版_.docx>
 [source-md]: <../../01-policies/quality-indicators/national/三级医院评审标准（2025版）数据指标采集与评价指南_合并版_.md>

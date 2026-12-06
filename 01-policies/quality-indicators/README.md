@@ -16,7 +16,7 @@
 - [国家基线及配套资料完整清单](national/README.md)，含新增国家中医医院评审、OCR 辅助版和汇编版本。
 - [地方政策完整清单](local/README.md)，征求意见稿仅供预研。
 - [NCIS 2025 调查资料完整清单](ncis/2025/README.md)。
-- [01 质量指标核查协作.xlsx](01%20%E8%B4%A8%E9%87%8F%E6%8C%87%E6%A0%87%E6%A0%B8%E6%9F%A5%E5%8D%8F%E4%BD%9C.xlsx)：暂留原位置，具体内容、归属及审批状态待确认，不作为正式政策证据。
+- [01 质量指标核查协作.xlsx（历史固定版本）](https://github.com/lilei921/winning-dps-haven/blob/67640c089565258b0abe76f8698c440224734105/01-policies/quality-indicators/01%20%E8%B4%A8%E9%87%8F%E6%8C%87%E6%A0%87%E6%A0%B8%E6%9F%A5%E5%8D%8F%E4%BD%9C.xlsx)：已从当前分支移除，仅作为 Catalog 历史来源追溯，不作为正式政策证据。
 
 ## 五章业务导航
 
