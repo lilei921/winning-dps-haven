@@ -8,7 +8,7 @@
 
 - [国家政策及配套依据](national/README.md)；[地方政策](local/README.md)；[NCIS 年度采集](ncis/README.md)。
 - [专科及专项质控](national/03-specialty-qc/README.md)：27 份独立 PDF 及对应提取。
-- [医疗技术质控](national/05-medical-technology/README.md)：原第三章资料目录归集的 5 份、原第五章资料目录归集的 16 份原件及对应提取，不同年份不得互相替代。
+- [医疗技术质控](national/05-medical-technology/README.md)：原第三章资料目录归集的 5 份、原第五章资料目录归集的 16 份原件及对应提取，另已补充国卫办医发〔2022〕6号两份完整附件；不同年份不得互相替代。
 - [政策指标拆分规范](policy-pdf-parser-最终版.md)；[设计 07](../../00-docs/design/07-policy-knowledge-and-extraction.md)；[迁移记录](../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/README.md)。
 
 ## 各来源入口与维护边界
