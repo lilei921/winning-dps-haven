@@ -2,6 +2,10 @@
 
 完整保存国家发文及派生资产。配套指南、汇编、OCR 辅助版及历史汇总不等同正式发文；实际生效、适用与替代关系待核实。国家指标完整覆盖；地方差异见 [地方政策](../local/README.md) 与 [设计 07](../../../00-docs/design/07-policy-knowledge-and-extraction.md)。目录归集不表示解读或审批完成。
 
+## 专题化目标结构
+
+按 [设计 07](../../../00-docs/design/07-policy-knowledge-and-extraction.md) 的 L1–L4 粒度，完整政策原件上置，专题 Markdown/提取/解读按实际业务范围维护，指标及条款具有独立来源定位。目标五章主题为 `01-resource-operation/`、`02-service-quality-safety/`、`03-specialty-qc/`、`04-single-disease/`、`05-medical-technology/`。现阶段先验证神经系统专业的癫痫专题，尚未物理迁移或批量拆分；下方索引仍指向实际资产，不预建空目录。
+
 ## 综合政策与相关资料
 
 - [2025 年国家医疗质量安全改进目标.pdf](2025%20%E5%B9%B4%E5%9B%BD%E5%AE%B6%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E5%AE%89%E5%85%A8%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf)
