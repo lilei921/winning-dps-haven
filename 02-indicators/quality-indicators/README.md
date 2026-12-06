@@ -77,7 +77,7 @@
 
 | 资产 | 说明 |
 | --- | --- |
-| [2025 年国家医疗质量安全改进目标.pdf](../../01-policies/quality-indicators/national/2025%20%E5%B9%B4%E5%9B%BD%E5%AE%B6%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E5%AE%89%E5%85%A8%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf) | 政策原件，具体适用性待核实 |
+| [2025 年国家医疗质量安全改进目标.pdf](../../01-policies/quality-indicators/national/02-service-quality-safety/2025%20%E5%B9%B4%E5%9B%BD%E5%AE%B6%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E5%AE%89%E5%85%A8%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf) | 政策原件，具体适用性待核实 |
 | [年度改进目标_调研落地清单_V2.1.xlsx](%E5%B9%B4%E5%BA%A6%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx) | 指标标签解析落地的原始调研成果，保留原文件名、版本线索及内容；Excel 对应年度、业务输入和审批证据以实际核实为准 |
 
 原 quality-improvement/ 中的 Excel 已上移至本目录，原目录 README 的来源及限制在此保留。迁移不代表重新校验或人工审批通过。后续按实际内容将新增业务定义及标签需求归入对应专题，不因年度目标变化重复定义指标。

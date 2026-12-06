@@ -4,7 +4,7 @@
 
 按实际医疗技术维护诊疗过程及质量安全指标。器官移植、内镜等可能被评审第三章引用，限制类技术可能被第五章引用；具体评审归属和技术政策版本以原文和指南核实，不将所有技术视为限制类。不同政策版本保留，技术相同不等同口径一致。
 
-[医疗技术政策入口](../../../01-policies/quality-indicators/national/medical-technology/README.md) · [医院评审](../hospital-assessment/README.md) · [质量指标总览](../README.md)
+[医疗技术政策入口](../../../01-policies/quality-indicators/national/05-medical-technology/README.md) · [医院评审](../hospital-assessment/README.md) · [质量指标总览](../README.md)
 
 ## 技术索引
 

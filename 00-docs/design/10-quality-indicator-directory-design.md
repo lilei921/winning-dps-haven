@@ -91,7 +91,7 @@
 | 实际年度监测画布与技术口径 | 06-bi 对应应用资产 |
 | 改进任务、执行进度与实际结果 | TFS 或对应业务管理及运行系统，不重复登记运行状态 |
 
-当前仅有一份 [年度改进目标调研落地 Excel](../../02-indicators/quality-indicators/%E5%B9%B4%E5%BA%A6%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx) 及原目录 README，没有足够的独立成组指标定义支持 quality-improvement/ 作为一级业务领域。取消该子目录，原 Excel 以相同 Git Blob 保存至根目录，原 README 的来源和审批限制合并至总 README。对应的 [2025 年国家医疗质量安全改进目标政策原件](../../01-policies/quality-indicators/national/2025%20%E5%B9%B4%E5%9B%BD%E5%AE%B6%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E5%AE%89%E5%85%A8%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf) 已在政策层保留；Excel 实际适用年度、工作表内容及指标归属仍待核实。此次不拆分 Excel、不修改业务定义、不将调研成果视为已审批指标。
+当前仅有一份 [年度改进目标调研落地 Excel](../../02-indicators/quality-indicators/%E5%B9%B4%E5%BA%A6%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx) 及原目录 README，没有足够的独立成组指标定义支持 quality-improvement/ 作为一级业务领域。取消该子目录，原 Excel 以相同 Git Blob 保存至根目录，原 README 的来源和审批限制合并至总 README。对应的 [2025 年国家医疗质量安全改进目标政策原件](../../01-policies/quality-indicators/national/02-service-quality-safety/2025%20%E5%B9%B4%E5%9B%BD%E5%AE%B6%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E5%AE%89%E5%85%A8%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf) 已在政策层保留；Excel 实际适用年度、工作表内容及指标归属仍待核实。此次不拆分 Excel、不修改业务定义、不将调研成果视为已审批指标。
 
 ## 4. 专题内部组织规则
 
@@ -190,7 +190,7 @@ hospital-assessment/
 
 ### 5.1 政策专题与指标业务专题的关联
 
-政策层目标结构见 [设计 07](07-policy-knowledge-and-extraction.md#31-五章主题与专题粒度)：national 按五章业务主题组织派生知识，跨章原件完整上置；地方按实际专题及固定国家基线组织，NCIS 保留年度表单结构。02-indicators 仍使用现有六个稳定业务领域，不因政策目录编号、章节调整或政策版本变化而迁移指标定义。
+政策层已实施的五章主题结构见 [设计 07](07-policy-knowledge-and-extraction.md#31-五章主题与专题粒度)：national 按五章业务主题组织派生知识，跨章原件完整上置；地方按实际专题及固定国家基线组织，NCIS 保留年度表单结构。02-indicators 仍使用现有六个稳定业务领域，不因政策目录编号、章节调整或政策版本变化而迁移指标定义。
 
 | 政策主题（目标路径） | 指标知识导航 |
 | --- | --- |
@@ -200,7 +200,7 @@ hospital-assessment/
 | 04-single-disease | single-disease 及可复用专业指标 |
 | 05-medical-technology | medical-technology 及可复用专业指标 |
 
-专题 README 关联政策原件、专题忠实 Markdown、逐项解读、适用的 7 列提取及固定审批范围；指标级关系通过既有来源引用或必要映射表达，Catalog 仍是专题索引而非政策条款或指标定义清单。现有链接在物理迁移时同步更新；本次设计更新不预建空目录，不改已有业务文件。以神经系统专业的癫痫专题验证一条完整追溯链后再推广；各层无需一指标一文件、一指标一模型或一指标一作业。
+专题 README 关联政策原件、专题忠实 Markdown、逐项解读、适用的 7 列提取及固定审批范围；指标级关系通过既有来源引用或必要映射表达，Catalog 仍是专题索引而非政策条款或指标定义清单。五章政策路径及指标专题导航已同步更新；不改已有业务定义，不预建空子专题。以神经系统专业的癫痫专题验证一条完整追溯链后再推广；各层无需一指标一文件、一指标一模型或一指标一作业。
 
 ## 6. 三级 README 知识导航
 
@@ -262,7 +262,7 @@ README 不是迁移登记表，也不是重复政策正文或规则的知识副�
 | 下游研发导航 | 对应实际模型、ETL、BI 资产及必要源系统知识 |
 | 校验与确认 | 引用实际校验报告、适用版本及审批依据；未核实则说明 |
 
-神经系统专业示例：政策原件与提取链接到 01-policies/quality-indicators/national/specialty-qc/ 下的 2020 年版；五个子专题使用 4.2 的业务索引；关键数据需求包括诊断、诊疗事件、手术操作、检查检验、药物治疗、临床评估、随访。对应现有 [标签前置 ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/) 的加工专题为 neu_qctag_inp_ep_cse、neu_qctag_inp_ci、neu_qctag_inp_pd、neu_qctag_inp_cas、neu_qctag_inp_cag。资产存在不表示已完整满足业务定义或已通过实际数据验证。
+神经系统专业示例：政策原件与提取链接到 01-policies/quality-indicators/national/03-specialty-qc/ 下的 2020 年版；五个子专题使用 4.2 的业务索引；关键数据需求包括诊断、诊疗事件、手术操作、检查检验、药物治疗、临床评估、随访。对应现有 [标签前置 ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/) 的加工专题为 neu_qctag_inp_ep_cse、neu_qctag_inp_ci、neu_qctag_inp_pd、neu_qctag_inp_cas、neu_qctag_inp_cag。资产存在不表示已完整满足业务定义或已通过实际数据验证。
 
 ## 7. 专业文件与格式
 
