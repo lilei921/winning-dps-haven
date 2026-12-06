@@ -1,0 +1,26 @@
+字典编码,字典名称,字典项代码,字典项中文名,来源业务域,提交状态,备注
+DICT_RX_TYPE,处方类型,OP,门诊,PHM/OP/EM,待提交,门诊处方审核率等多处使用
+DICT_RX_TYPE,处方类型,EM,急诊,PHM/OP/EM,待提交,急诊处方审核率等多处使用
+DICT_ORDER_TYPE,医嘱类型,DRUG,用药,IP,待提交,住院患者用药医嘱审核率
+DICT_REVIEW_STATUS,点评状态,REVIEWED,已点评,PHM,待提交,处方点评率系列
+DICT_REVIEW_RESULT,点评结果,OK,合理,PHM,待提交,处方合理率系列
+DICT_ADMIN_ROUTE,用药方式,IVF,静脉输液,IP/PHM,待提交,静脉输液使用率等
+DICT_ADMIN_ROUTE,用药方式,IV,静脉,IP/PHM,待提交,静脉用药品种数
+DICT_ADMIN_ROUTE,用药方式,IVPUMP,静脉输液泵,IP/PHM,待提交,静脉输液泵使用率
+DICT_DRUG_CATEGORY,药品分类,AB,抗菌药物,PHM,待提交,抗菌药物使用率/使用强度
+DICT_AB_LEVEL,抗菌药物管理级别,SPECIAL,特殊使用级,PHM,待提交,特殊使用级抗菌药物使用强度
+DICT_DRUG_MONITOR,重点监控标签,KD,重点监控合理用药药品,IP/PHM,待提交,重点监控药品点评率/合理率
+DICT_INCISION_TYPE,切口类型,C1,Ⅰ类,SUR,待提交,Ⅰ类切口手术抗菌药物比例
+DICT_INCISION_TYPE,切口类型,C2,Ⅱ类,SUR,待提交,Ⅱ类切口手术抗菌药物比例
+DICT_ADR_TYPE,不良反应类型,SERIOUS,严重,PHM,待提交,严重或新的药品不良反应上报比例
+DICT_ADR_TYPE,不良反应类型,NEW,新的,PHM,待提交,严重或新的药品不良反应上报比例
+DICT_ERROR_LEVEL,用药错误级别,C-I,C-I级,PHM,待提交,用药错误报告率（NCC MERP分级）
+DICT_JOB_ROLE,岗位类型,REG_DOC,注册医师,HR,待提交,医师人数与药师人数之比
+DICT_JOB_ROLE,岗位类型,PHARMACIST,药师,HR,待提交,医师人数与药师人数之比
+DICT_JOB_ROLE,岗位类型,CLIN_PHARMACIST,临床药师,HR,待提交,每百张床位临床药师人数
+DICT_PHM_CARE,药学监护标志,YES,是,IP/PHM,待提交,住院患者药学监护率
+DICT_EVENT_TYPE,事件类型,MED_ERROR,用药错误,PHM,待提交,用药错误报告率分子筛选
+DICT_DRUG_STATUS,用药状态,MEDICATED,已用药,OP/EM/IP,待提交,跨域SUM加数行用药患者筛选
+DICT_VISIT_TYPE,就诊类型,OP,门诊,OP,待提交,跨域SUM加数行门诊用药患者
+DICT_VISIT_TYPE,就诊类型,EM,急诊,EM,待提交,跨域SUM加数行急诊用药患者
+DICT_BIZ_SCENE,业务场景,EPX,急诊药房发药,PHM,待提交,急诊处方审核率/点评率系列——新建PHM域急诊药房场景

@@ -1,0 +1,126 @@
+﻿专业,指标名称,定义,计算公式,说明,意义,业务域代码,业务域中文名,业务场景代码,业务场景中文名,业务活动代码,业务活动中文名,度量对象代码,度量对象名称,度量方式代码,度量方式名称,修饰词后缀,修饰词后缀名称,指标编码,指标中文名,原子指标名称,指标类型,分子指标编码,分母指标编码,单位（UNIT_CODE）,单位名称,业务口径-统计时间,事件时间字段,业务口径-业务逻辑,业务口径-计算方式,业务口径-筛选条件（三段式）,标签需求,依赖标准术语 TERM,依赖数据字典 DICT,Gap 标志,主实体,事实粒度,唯一键,源系统/源主题表,分析维度,实时属性,备注,复用三级评审
+全院运营,门诊人次,"数据来源：门诊就诊信息、门急诊登记信息
+统计时间：挂号时间","来源: 门诊(outp)门诊就诊
+统计时间: 通用时间代理键(挂号时间和挂号取消时间)
+计算方式: 求和(挂号人次(不含退号))",,运营管理部,OP,门急诊诊疗,FUL,就医履约,REG,挂号,PAT,患者,CNT,计数,/,/,OP_FUL_REG_PAT_CNT,门诊挂号人次,门诊挂号人次,原子指标,/,/,UNIT_VISIT,人次,挂号时间,registration_time,统计门诊挂号人次，每名患者每次挂号计为1。,求和,,,,,,PAT,一行一次挂号,pat_id+visit_id,HIS.OUT_REGISTER,院区;挂号科室;挂号方式;挂号类别;初复诊;性别;年龄段;挂号时间,否,,
+全院运营,门诊就诊人次,门诊挂号已就诊患者人次,"来源: 门诊(outp)门诊就诊
+统计时间: 通用时间代理键(挂号时间和挂号取消时间)
+计算方式: 求和(就诊人次)",,运营管理部,OP,门急诊诊疗,FUL,就医履约,VST,就诊/接诊,PAT,患者,CNT,计数,/,/,OP_FUL_VST_PAT_CNT,门诊就诊人次,门诊就诊人次,原子指标,/,/,UNIT_VISIT,人次,就诊时间,visit_time,统计完成接诊的人次，每名患者每次就诊计为1。,求和,/,,,,,PAT,一行一次门诊就诊,pat_id+visit_id,HIS.OP_VISIT,院区;就诊科室;接诊医生;初复诊;门诊病种;性别;年龄段;就诊时间,否,,是
+全院运营,急诊人次,急诊患者人次,"来源: 门诊(outp)门诊就诊
+统计时间: 通用时间代理键(挂号时间和挂号取消时间)
+计算方式: 求和(挂号人次(不含退号))",,运营管理部,EM,急救医学,IHR,院内救治,VST,就诊/接诊,PAT,患者,CNT,计数,/,/,EM_IHR_VST_PAT_CNT,急诊接诊人次,急诊接诊人次,原子指标,/,/,UNIT_VISIT,人次,接诊时间,visit_time,统计完成急诊医生接诊的患者人次，每名患者每次接诊计为1。,求和,,,,,,PAT,一行一次急诊接诊,pat_id+visit_id,HIS.ET_VISIT,院区;就诊科室;接诊医生;急诊分级;急诊类型;性别;年龄段;接诊时间,否,,
+全院运营,急诊预检分诊人次,急诊预检分诊患者人次,"来源: 急诊(emer)急诊就诊
+统计时间: 挂号时间
+计算方式: 求和(挂号人次(不含退号))",,运营管理部,EM,急救医学,IHR,院内救治,TRI,预检分诊,PAT,患者,CNT,计数,/,/,EM_IHR_TRI_PAT_CNT,急诊预检分诊人次,急诊预检分诊人次,原子指标,/,/,UNIT_VISIT,人次,分诊时间,triage_time,完成急诊预检分诊的人次，每名患者每次分诊计为1。,求和,,,,,,PAT,一行一次分诊,pat_id+visit_id,HIS.ET_TRIAGE,院区;急诊分级;性别;年龄段;分诊时间,否,,
+全院运营,入院人次,入院人次,"来源: 住院(inp)患者就诊
+统计时间: 入院登记日期时间
+计算方式: 求和(入区人次)",,运营管理部,IP,住院诊疗,WDI,收治入科,ADM,入院,PAT,患者,CNT,计数,/,/,IP_WDI_ADM_PAT_CNT,入院人次,入院人次,原子指标,/,/,UNIT_VISIT,人次,入院时间,admission_time,统计入院人次，每名患者每次入院计为1。,求和,,,,,,PAT,一行一次入院,pat_id+visit_id,HIS.IP_ADMISSION,院区;入院科室;诊疗组;入区病区;性别;年龄段;入院诊断;患者来源;入院时间,否,,是
+全院运营,出院人次,出院人次（HIS出区时间）,"来源: 住院(inp)住院就诊
+统计时间: 出院日期时间
+计算方式: 求和(出区人次)",,运营管理部,IP,住院诊疗,WDO,出院结算,DIS,出院,PAT,患者,CNT,计数,/,/,IP_WDO_DIS_PAT_CNT,出院人次,出院人次,原子指标,/,/,UNIT_VISIT,人次,出院时间,discharge_time,统计出院人次，每名患者每次出院计为1。,求和,,,,,,PAT,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE,院区;出院科室;诊疗组;病区;主治医生;性别;年龄段;医保类型;主要诊断;出院转归;出院时间,否,,是
+全院运营,在院人数,在院人数,"来源: 住院(inp)住院就诊
+统计时间: 结算日期时间
+计算方式: 求和(在院人次)",,运营管理部,IP,住院诊疗,WDT,诊疗,MON,监测,PAT,患者,S_DCNT,快照去重计数,/,/,IP_WDT_MON_PAT_S_DCNT,在院患者数,在院患者数,原子指标,/,/,UNIT_PERSON,人,当前时间,current_time,统计在院患者人数，每名在院患者计为1。,计数去重,,,,,,PAT,一行一名住院患者,pat_id+visit_id,HIS.IP_DAILY_CENSUS,院区;科室;病区;诊疗组;性别;年龄段;统计日期,是,,
+全院运营,手术例数,住院手术例数,"来源: 手术麻醉(oper)
+计算方式: 求和(手术人次)",,运营管理部,SUR,手术与麻醉,IOP,术中操作,OPR,手术,SURG,手术台次,CNT,计数,/,/,SUR_IOP_OPR_SURG_CNT,手术实施台次,手术实施台次,原子指标,/,/,UNIT_OPER,台次,手术结束时间,surgery_end_time,统计手术台次，每台手术计为1。,求和,,,,,,SURG,一行一台手术,pat_id+visit_id+surgery_id,HIS.OPER_SCHEDULE,院区;患者所属科室;主刀医生所在科室;诊疗组;主刀医生;一助;二助;麻醉医生;手术级别;手术方式;麻醉方式;切口类型;手术间;性别;年龄段;手术结束时间,否,科室变体患者所属科室/主刀医生所在科室按业务口径推导，分析维度标准§4现列手术科室，建议扩充,
+全院运营,出院患者占用总床日数,出院患者占用总床日数,"来源: 住院(inp)住院就诊
+统计时间: 出院日期时间
+计算方式: 求和(实际住院天数)",,运营管理部,IP,住院诊疗,WDO,出院结算,DIS,出院,PAT,患者,DAY,天数,/,/,IP_WDO_DIS_PAT_DAY,出院占用总床日数,出院占用总床日数,原子指标,/,/,UNIT_DAY,天,出院时间,discharge_time,统计出院患者住院总床日数，每名患者每次出院的住院天数求和。,求和,,,,,,PAT,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE,院区;出院科室;诊疗组;病区;主治医生;性别;年龄段;医保类型;主要诊断;出院时间,否,,
+全院运营,门诊就诊等待时长,门诊就诊等待时长,"来源: 门诊(outp)门诊就诊
+统计时间: 挂号时间
+计算方式: 求和(候诊时长)",,运营管理部,OP,门急诊诊疗,FUL,就医履约,TRI,分诊,PAT,患者,DUR,时长,/,/,OP_FUL_TRI_PAT_DUR,门诊候诊时长,门诊候诊时长,原子指标,/,/,UNIT_MIN,分钟,挂号时间,registration_time,统计每名患者从挂号到接诊的候诊时长（以分钟为单位）。,求和,,,,,,PAT,一行一次就诊,pat_id+visit_id,HIS.OP_VISIT,院区;就诊科室;挂号类别;时段;性别;年龄段;挂号时间,是,,
+全院运营,门诊候诊人次,门诊患者候诊人次,"来源: 门诊(outp)门诊就诊
+统计时间: 挂号时间
+计算方式: 求和(候诊人次)",,运营管理部,OP,门急诊诊疗,FUL,就医履约,TRI,分诊,PAT,患者,CNT,计数,/,/,OP_FUL_TRI_PAT_CNT,门诊候诊人次,门诊候诊人次,原子指标,/,/,UNIT_VISIT,人次,挂号时间,registration_time,统计门诊候诊人次，每名患者每次候诊计为1。,求和,,,,,/,PAT,一行一次候诊,pat_id+visit_id,HIS.OP_VISIT,院区;就诊科室;挂号类别;时段;性别;年龄段;挂号时间,是,名称对齐V5（原门诊分诊人次）,
+全院运营,门急诊手术人次,门急诊手术人次,"来源: 手术麻醉(oper)
+统计时间: 手术结束时间
+计算方式: 求和(门诊手术人次)",,运营管理部,SUR,手术与麻醉,IOP,术中操作,OPR,手术,SURG,手术台次,CNT,计数,_OPEM,门急诊,SUR_IOP_OPR_SURG_CNT_OPEM,门急诊手术台次,手术实施台次,派生指标,/,/,UNIT_OPER,台次,手术结束时间,surgery_end_time,统计手术台次，每台手术计为1。,求和,"DICT:DICT_PAT_TYPE.患者类别 ∈ {门诊,急诊}",,,DICT_PAT_TYPE,,SURG,一行一台手术,pat_id+visit_id+surgery_id,HIS.OPER_SCHEDULE,院区;患者所属科室;主刀医生所在科室;主刀医生;一助;二助;手术级别;手术方式;手术间;性别;年龄段;手术结束时间,否,科室变体患者所属科室/主刀医生所在科室按业务口径推导，分析维度标准§4现列手术科室，建议扩充,
+全院运营,门急诊检查预约人次,门急诊预约检查项目的患者人次,"来源: 医技(medtech)
+统计时间: 预约检查时间
+计算方式: 计数去重(预约数量)",,运营管理部,EXM,检查与诊断,IEX,影像检查,SCH,排班预约,PAT,患者,CNT,计数,_OPEM,门急诊,EXM_IEX_SCH_PAT_CNT_OPEM,门急诊检查预约人次,检查预约人次,派生指标,/,/,UNIT_VISIT,人次,预约时间,appointment_time,统计检查预约人次，每名患者每次预约计为1。,求和,"DICT:DICT_PAT_TYPE.患者类别 ∈ {门诊,急诊}",,,DICT_PAT_TYPE,,PAT,一行一次预约,pat_id+appointment_id,HIS.EXAM_APPOINTMENT,院区;开单科室;执行科室;检查类型;性别;年龄段;预约时间,否,,
+全院运营,门诊总费用,门诊患者医疗费用,"来源: 门诊(outp)门诊费用
+统计时间: 结算日期时间
+计算方式: 求和(不含体检费总费用)",,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,/,/,OP_FUL_CHG_INC_AMT,门诊收费金额,门诊收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;费用类别;医保类型;性别;年龄段;结算时间,否,,
+全院运营,急诊费用,急诊患者医疗费用,"来源: 门诊(outp)门诊费用
+统计时间: 结算日期时间
+计算方式: 求和(总费用)",,财务部,EM,急救医学,IHR,院内救治,CHG,收费结算,INC,收入,AMT,金额,/,/,EM_IHR_CHG_INC_AMT,急诊收费金额,急诊收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计急诊患者收费结算的收入金额，每笔急诊结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.EMR_FEE,院区;就诊科室;费用类别;医保类型;性别;年龄段;结算时间,否,,
+全院运营,体检收费金额,体检患者医疗费用,,,财务部,PE,健康体检,HCK,体检就检履约,CHG,收费结算,INC,收入,AMT,金额,/,/,PE_HCK_CHG_INC_AMT,体检收费金额,体检收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计健康体检患者收费结算的收入金额，每笔体检结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;体检类型;体检套餐;费用类别;性别;年龄段;结算时间,否,,
+全院运营,住院患者费用,按出院时间统计，出院患者在院期间住院费用,"来源: 住院(inp)住院费用
+统计时间: 出院日期时间
+计算方式: 求和(总费用)",,财务部,IP,住院诊疗,WDO,出院结算,CHG,收费结算,INC,收入,AMT,金额,/,/,IP_WDO_CHG_INC_AMT,出院结算金额,出院结算金额,原子指标,/,/,UNIT_RMB,元,出院时间,discharge_time,统计出院患者在院期间的结算收入金额，按出院时间统计，每笔住院结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE;HIS.IP_FEE,院区;出院科室;诊疗组;费用类别;医保类型;主要诊断;出院时间,否,,
+全院运营,门急诊费用,门诊患者医疗费用,"来源: 门诊(outp)门诊费用
+统计时间: 结算日期时间
+计算方式: 求和(不含体检费总费用)",,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,/,/,OP_FUL_CHG_INC_AMT,门诊收费金额,门诊收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;费用类别;医保类型;性别;年龄段;结算时间,否,,
+全院运营,门急诊药品费用,门急诊患者药品费用,"来源: 门诊(outp)门诊费用
+统计时间: 结算日期时间
+计算方式: 求和(药品费用)",,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,_DRUG,药品,OP_FUL_CHG_INC_AMT_DRUG,门急诊药品费用,门诊收费金额,派生指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,"DICT:DICT_FEE_TYPE.费用类别 ∈ {西药费,中成药费,中草药费}",,,DICT_FEE_TYPE,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;药品分类;医保类型;结算时间,否,,
+全院运营,住院患者药品费用,按出区时间统计，出院患者在院期间药品费用,"来源: 住院(inp)住院费用
+统计时间: 出院日期时间
+计算方式: 求和(药品费用)",,财务部,IP,住院诊疗,WDO,出院结算,CHG,收费结算,INC,收入,AMT,金额,_DRUG,药品,IP_WDO_CHG_INC_AMT_DRUG,住院患者药品费用,出院结算金额,派生指标,/,/,UNIT_RMB,元,出院时间,discharge_time,统计出院患者在院期间的结算收入金额，按出院时间统计，每笔住院结算单据的总费用求和。退费以负值冲减。,求和,"DICT:DICT_FEE_TYPE.费用类别 ∈ {西药费,中成药费,中草药费}",,,DICT_FEE_TYPE,,INC,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE;HIS.IP_FEE,院区;出院科室;诊疗组;药品分类;医保类型;主要诊断;出院时间,否,,
+全院运营,门急诊卫生材料费用,门急诊患者卫生材料费用,"来源: 门诊(outp)门诊费用
+统计时间: 结算日期时间
+计算方式: 求和(材料费用)",,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,_MAT,卫生材料,OP_FUL_CHG_INC_AMT_MAT,门急诊卫生材料费用,门诊收费金额,派生指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,DICT:DICT_FEE_TYPE.费用类别 ∈ {卫生材料费},,,DICT_FEE_TYPE,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;医保类型;结算时间,否,,
+全院运营,住院患者卫生材料费用,出院患者在院期间卫生材料费用,"来源: 住院(inp)住院费用
+统计时间: 出院日期时间
+计算方式: 求和(材料费用)",,财务部,IP,住院诊疗,WDO,出院结算,CHG,收费结算,INC,收入,AMT,金额,_MAT,卫生材料,IP_WDO_CHG_INC_AMT_MAT,住院患者卫生材料费用,出院结算金额,派生指标,/,/,UNIT_RMB,元,出院时间,discharge_time,统计出院患者在院期间的结算收入金额，按出院时间统计，每笔住院结算单据的总费用求和。退费以负值冲减。,求和,DICT:DICT_FEE_TYPE.费用类别 ∈ {卫生材料费},,,DICT_FEE_TYPE,,INC,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE;HIS.IP_FEE,院区;出院科室;诊疗组;医保类型;主要诊断;出院时间,否,,
+全院运营,门急诊医疗服务费用,门急诊患者医疗服务费用（不包括药品、耗材、检查检验费用）,"来源: 门诊(outp)门诊费用
+统计时间: 结算日期时间
+计算方式: 求和(医疗服务费用)",,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,_SVC,医疗服务,OP_FUL_CHG_INC_AMT_SVC,门急诊医疗服务费用,门诊收费金额,派生指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,"DICT:DICT_FEE_TYPE.费用类别 ∈ {诊查费,治疗费,护理费,手术费,麻醉费}",,,DICT_FEE_TYPE,G1-字典缺失:修饰词,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;费用类别;医保类型;结算时间,否,,
+全院运营,出院患者医疗服务费用,出院患者医疗服务费用,"来源: 住院(inp)住院费用
+统计时间: 出院日期时间
+计算方式: 求和(医疗服务费用)",,财务部,IP,住院诊疗,WDO,出院结算,CHG,收费结算,INC,收入,AMT,金额,_SVC,医疗服务,IP_WDO_CHG_INC_AMT_SVC,出院患者医疗服务费用,出院结算金额,派生指标,/,/,UNIT_RMB,元,出院时间,discharge_time,统计出院患者在院期间的结算收入金额，按出院时间统计，每笔住院结算单据的总费用求和。退费以负值冲减。,求和,"DICT:DICT_FEE_TYPE.费用类别 ∈ {诊查费,治疗费,护理费,手术费,麻醉费}",,,DICT_FEE_TYPE,G1-字典缺失:修饰词,INC,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE;HIS.IP_FEE,院区;出院科室;诊疗组;费用类别;医保类型;主要诊断;出院时间,否,,
+全院运营,门急诊人次,门急诊患者人次，不含退号,,,运营管理部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_PAT_CNT_OPEM,门急诊人次,/,复合指标,OP_FUL_REG_PAT_CNT,EM_IHR_TRI_PAT_CNT,UNIT_VISIT,人次,/,/,/,EXPR:{OP_FUL_REG_PAT_CNT} + {EM_IHR_TRI_PAT_CNT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门诊人次,,,,运营管理部,OP,门急诊诊疗,FUL,就医履约,REG,挂号,PAT,患者,CNT,计数,/,/,OP_FUL_REG_PAT_CNT,门诊挂号人次,门诊挂号人次,原子指标,/,/,UNIT_VISIT,人次,挂号时间,registration_time,统计门诊挂号人次，每名患者每次挂号计为1。,求和,,,,,,PAT,一行一次挂号,pat_id+visit_id,HIS.OUT_REGISTER,院区;挂号科室;挂号方式;挂号类别;初复诊;性别;年龄段;挂号时间,否,,
+全院运营,急诊预检分诊人次,,,,运营管理部,EM,急救医学,IHR,院内救治,TRI,预检分诊,PAT,患者,CNT,计数,/,/,EM_IHR_TRI_PAT_CNT,急诊预检分诊人次,急诊预检分诊人次,原子指标,/,/,UNIT_VISIT,人次,分诊时间,triage_time,完成急诊预检分诊的人次，每名患者每次分诊计为1。,求和,,,,,,PAT,一行一次分诊,pat_id+visit_id,HIS.ET_TRIAGE,院区;急诊分级;性别;年龄段;分诊时间,否,,
+全院运营,门急诊接诊人次,门急诊接诊患者人次,,,运营管理部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_PAT_CNT_OPEM_VST,门急诊接诊人次,/,复合指标,OP_FUL_VST_PAT_CNT,EM_IHR_VST_PAT_CNT,UNIT_VISIT,人次,/,/,/,EXPR:{OP_FUL_VST_PAT_CNT} + {EM_IHR_VST_PAT_CNT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门诊就诊人次,,,,运营管理部,OP,门急诊诊疗,FUL,就医履约,VST,就诊/接诊,PAT,患者,CNT,计数,/,/,OP_FUL_VST_PAT_CNT,门诊就诊人次,门诊就诊人次,原子指标,/,/,UNIT_VISIT,人次,就诊时间,visit_time,统计完成接诊的人次，每名患者每次就诊计为1。,求和,/,,,,,PAT,一行一次门诊就诊,pat_id+visit_id,HIS.OP_VISIT,院区;就诊科室;接诊医生;初复诊;门诊病种;性别;年龄段;就诊时间,否,,是
+全院运营,急诊人次,,,,运营管理部,EM,急救医学,IHR,院内救治,VST,就诊/接诊,PAT,患者,CNT,计数,/,/,EM_IHR_VST_PAT_CNT,急诊接诊人次,急诊接诊人次,原子指标,/,/,UNIT_VISIT,人次,接诊时间,visit_time,统计完成急诊医生接诊的患者人次，每名患者每次接诊计为1。,求和,,,,,,PAT,一行一次急诊接诊,pat_id+visit_id,HIS.ET_VISIT,院区;就诊科室;接诊医生;急诊分级;急诊类型;性别;年龄段;接诊时间,否,,
+全院运营,门急诊费用,门急诊费用,,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_OPEM,门急诊费用,/,复合指标,OP_FUL_CHG_INC_AMT,EM_IHR_CHG_INC_AMT,UNIT_RMB,元,/,/,/,EXPR:{OP_FUL_CHG_INC_AMT} + {EM_IHR_CHG_INC_AMT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门诊总费用,,,,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,/,/,OP_FUL_CHG_INC_AMT,门诊收费金额,门诊收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;费用类别;医保类型;性别;年龄段;结算时间,否,,
+全院运营,急诊费用,,,,财务部,EM,急救医学,IHR,院内救治,CHG,收费结算,INC,收入,AMT,金额,/,/,EM_IHR_CHG_INC_AMT,急诊收费金额,急诊收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计急诊患者收费结算的收入金额，每笔急诊结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.EMR_FEE,院区;就诊科室;费用类别;医保类型;性别;年龄段;结算时间,否,,
+全院运营,门急诊费用含体检,门急诊费用含体检,,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_OPEM_PE,门急诊费用含体检,/,复合指标,SUM_HA_INC_AMT_OPEM,PE_HCK_CHG_INC_AMT,UNIT_RMB,元,/,/,/,EXPR:{SUM_HA_INC_AMT_OPEM} + {PE_HCK_CHG_INC_AMT},/,/,/,/,/,/,/,/,/,,否,含体检,
+全院运营,门诊总费用,,,,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,/,/,OP_FUL_CHG_INC_AMT,门诊收费金额,门诊收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;费用类别;医保类型;性别;年龄段;结算时间,否,,
+全院运营,体检收费金额,,,,财务部,PE,健康体检,HCK,体检就检履约,CHG,收费结算,INC,收入,AMT,金额,/,/,PE_HCK_CHG_INC_AMT,体检收费金额,体检收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计健康体检患者收费结算的收入金额，每笔体检结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;体检类型;体检套餐;费用类别;性别;年龄段;结算时间,否,,
+全院运营,急诊费用,,,,财务部,EM,急救医学,IHR,院内救治,CHG,收费结算,INC,收入,AMT,金额,/,/,EM_IHR_CHG_INC_AMT,急诊收费金额,急诊收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计急诊患者收费结算的收入金额，每笔急诊结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.EMR_FEE,院区;就诊科室;费用类别;医保类型;性别;年龄段;结算时间,否,,
+全院运营,医疗费用,门急诊费用+出院患者费用,@门急诊费用+@住院患者费用,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_TOTAL,医疗费用,/,复合指标,SUM_HA_INC_AMT_OPEM,IP_WDO_CHG_INC_AMT,UNIT_RMB,元,/,/,/,EXPR:{SUM_HA_INC_AMT_OPEM} + {IP_WDO_CHG_INC_AMT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门急诊费用,,,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_OPEM,门急诊费用,/,复合指标,OP_FUL_CHG_INC_AMT,EM_IHR_CHG_INC_AMT,UNIT_RMB,元,/,/,/,EXPR:{OP_FUL_CHG_INC_AMT} + {EM_IHR_CHG_INC_AMT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,住院患者费用,,,,财务部,IP,住院诊疗,WDO,出院结算,CHG,收费结算,INC,收入,AMT,金额,/,/,IP_WDO_CHG_INC_AMT,出院结算金额,出院结算金额,原子指标,/,/,UNIT_RMB,元,出院时间,discharge_time,统计出院患者在院期间的结算收入金额，按出院时间统计，每笔住院结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE;HIS.IP_FEE,院区;出院科室;诊疗组;费用类别;医保类型;主要诊断;出院时间,否,,
+全院运营,药品费用,门急诊药品费用+出院患者药品费用,@门急诊药品费用+@住院患者药品费用,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_DRUG,药品费用,/,复合指标,OP_FUL_CHG_INC_AMT_DRUG,IP_WDO_CHG_INC_AMT_DRUG,UNIT_RMB,元,/,/,/,EXPR:{OP_FUL_CHG_INC_AMT_DRUG} + {IP_WDO_CHG_INC_AMT_DRUG},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门急诊药品费用,,,,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,_DRUG,药品,OP_FUL_CHG_INC_AMT_DRUG,门急诊药品费用,门诊收费金额,派生指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,"DICT:DICT_FEE_TYPE.费用类别 ∈ {西药费,中成药费,中草药费}",,,DICT_FEE_TYPE,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;药品分类;医保类型;结算时间,否,,
+全院运营,住院患者药品费用,,,,财务部,IP,住院诊疗,WDO,出院结算,CHG,收费结算,INC,收入,AMT,金额,_DRUG,药品,IP_WDO_CHG_INC_AMT_DRUG,住院患者药品费用,出院结算金额,派生指标,/,/,UNIT_RMB,元,出院时间,discharge_time,统计出院患者在院期间的结算收入金额，按出院时间统计，每笔住院结算单据的总费用求和。退费以负值冲减。,求和,"DICT:DICT_FEE_TYPE.费用类别 ∈ {西药费,中成药费,中草药费}",,,DICT_FEE_TYPE,,INC,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE;HIS.IP_FEE,院区;出院科室;诊疗组;药品分类;医保类型;主要诊断;出院时间,否,,
+全院运营,卫生材料费用,门急诊卫生材料费用+出院患者卫生材料费用,@住院患者卫生材料费用+@门急诊卫生材料费用,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_MAT,卫生材料费用,/,复合指标,OP_FUL_CHG_INC_AMT_MAT,IP_WDO_CHG_INC_AMT_MAT,UNIT_RMB,元,/,/,/,EXPR:{OP_FUL_CHG_INC_AMT_MAT} + {IP_WDO_CHG_INC_AMT_MAT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门急诊卫生材料费用,,,,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,_MAT,卫生材料,OP_FUL_CHG_INC_AMT_MAT,门急诊卫生材料费用,门诊收费金额,派生指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,DICT:DICT_FEE_TYPE.费用类别 ∈ {卫生材料费},,,DICT_FEE_TYPE,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;医保类型;结算时间,否,,
+全院运营,住院患者卫生材料费用,,,,财务部,IP,住院诊疗,WDO,出院结算,CHG,收费结算,INC,收入,AMT,金额,_MAT,卫生材料,IP_WDO_CHG_INC_AMT_MAT,住院患者卫生材料费用,出院结算金额,派生指标,/,/,UNIT_RMB,元,出院时间,discharge_time,统计出院患者在院期间的结算收入金额，按出院时间统计，每笔住院结算单据的总费用求和。退费以负值冲减。,求和,DICT:DICT_FEE_TYPE.费用类别 ∈ {卫生材料费},,,DICT_FEE_TYPE,,INC,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE;HIS.IP_FEE,院区;出院科室;诊疗组;医保类型;主要诊断;出院时间,否,,
+全院运营,医疗服务费用（收费、出院）,医疗服务费用（收费、出院）,@门急诊医疗服务费用+@出院患者医疗服务费用,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_SVC,医疗服务费用,/,复合指标,OP_FUL_CHG_INC_AMT_SVC,IP_WDO_CHG_INC_AMT_SVC,UNIT_RMB,元,/,/,/,EXPR:{OP_FUL_CHG_INC_AMT_SVC} + {IP_WDO_CHG_INC_AMT_SVC},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门急诊医疗服务费用,,,,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,_SVC,医疗服务,OP_FUL_CHG_INC_AMT_SVC,门急诊医疗服务费用,门诊收费金额,派生指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,"DICT:DICT_FEE_TYPE.费用类别 ∈ {诊查费,治疗费,护理费,手术费,麻醉费}",,,DICT_FEE_TYPE,G1-字典缺失:修饰词,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;费用类别;医保类型;结算时间,否,,
+全院运营,出院患者医疗服务费用,,,,财务部,IP,住院诊疗,WDO,出院结算,CHG,收费结算,INC,收入,AMT,金额,_SVC,医疗服务,IP_WDO_CHG_INC_AMT_SVC,出院患者医疗服务费用,出院结算金额,派生指标,/,/,UNIT_RMB,元,出院时间,discharge_time,统计出院患者在院期间的结算收入金额，按出院时间统计，每笔住院结算单据的总费用求和。退费以负值冲减。,求和,"DICT:DICT_FEE_TYPE.费用类别 ∈ {诊查费,治疗费,护理费,手术费,麻醉费}",,,DICT_FEE_TYPE,G1-字典缺失:修饰词,INC,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE;HIS.IP_FEE,院区;出院科室;诊疗组;费用类别;医保类型;主要诊断;出院时间,否,,
+全院运营,平均住院日,平均住院日,@出院患者占用总床日数/@出院人次,,运营管理部,/,/,/,/,/,/,/,/,AVG,均值,AVG_,均值,AVG_IP_WDO_ALOS,平均住院日,/,复合指标,IP_WDO_DIS_PAT_DAY,IP_WDO_DIS_PAT_CNT,UNIT_DAY,天,/,/,/,出院占用总床日数 / 出院人次,/,/,/,/,/,/,/,/,/,,否,,
+全院运营,出院患者占用总床日数,,,,运营管理部,IP,住院诊疗,WDO,出院结算,DIS,出院,PAT,患者,DAY,天数,/,/,IP_WDO_DIS_PAT_DAY,出院占用总床日数,出院占用总床日数,原子指标,/,/,UNIT_DAY,天,出院时间,discharge_time,统计出院患者住院总床日数，每名患者每次出院的住院天数求和。,求和,,,,,,PAT,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE,院区;出院科室;诊疗组;病区;主治医生;性别;年龄段;医保类型;主要诊断;出院时间,否,,
+全院运营,出院人次,,,,运营管理部,IP,住院诊疗,WDO,出院结算,DIS,出院,PAT,患者,CNT,计数,/,/,IP_WDO_DIS_PAT_CNT,出院人次,出院人次,原子指标,/,/,UNIT_VISIT,人次,出院时间,discharge_time,统计出院人次，每名患者每次出院计为1。,求和,,,,,,PAT,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE,院区;出院科室;诊疗组;病区;主治医生;性别;年龄段;医保类型;主要诊断;出院转归;出院时间,否,,是
+全院运营,住院患者次均费用,出院患者费用/出院人次,@住院患者费用/@出院人次,,财务部,/,/,/,/,/,/,/,/,AVG,均值,AVG_,均值,AVG_IP_WDO_CHG_INC_PCOST,住院患者次均费用,/,复合指标,IP_WDO_CHG_INC_AMT,IP_WDO_DIS_PAT_CNT,UNIT_RMB,元,/,/,/,出院结算金额 / 出院人次,/,/,/,/,/,/,/,/,/,,否,,
+全院运营,住院患者费用,,,,财务部,IP,住院诊疗,WDO,出院结算,CHG,收费结算,INC,收入,AMT,金额,/,/,IP_WDO_CHG_INC_AMT,出院结算金额,出院结算金额,原子指标,/,/,UNIT_RMB,元,出院时间,discharge_time,统计出院患者在院期间的结算收入金额，按出院时间统计，每笔住院结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE;HIS.IP_FEE,院区;出院科室;诊疗组;费用类别;医保类型;主要诊断;出院时间,否,,
+全院运营,出院人次,,,,财务部,IP,住院诊疗,WDO,出院结算,DIS,出院,PAT,患者,CNT,计数,/,/,IP_WDO_DIS_PAT_CNT,出院人次,出院人次,原子指标,/,/,UNIT_VISIT,人次,出院时间,discharge_time,统计出院人次，每名患者每次出院计为1。,求和,,,,,,PAT,一行一次出院,pat_id+visit_id,HIS.IP_DISCHARGE,院区;出院科室;诊疗组;病区;主治医生;性别;年龄段;医保类型;主要诊断;出院转归;出院时间,否,,是
+全院运营,门急诊均次费用,门急诊费用/门急诊人次,@门诊收费金额/@门急诊人次,,财务部,/,/,/,/,/,/,/,/,AVG,均值,AVG_HA_,均值-全院,AVG_HA_INC_OPEM_PCOST,门急诊均次费用,/,复合指标,OP_FUL_CHG_INC_AMT,SUM_HA_PAT_CNT_OPEM,UNIT_RMB,元,/,/,/,门诊收费金额 / 门急诊人次,/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门诊总费用,,,,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,/,/,OP_FUL_CHG_INC_AMT,门诊收费金额,门诊收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;费用类别;医保类型;性别;年龄段;结算时间,否,,
+全院运营,门急诊人次,,,,运营管理部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_PAT_CNT_OPEM,门急诊人次,/,复合指标,OP_FUL_REG_PAT_CNT,EM_IHR_TRI_PAT_CNT,UNIT_VISIT,人次,/,/,/,EXPR:{OP_FUL_REG_PAT_CNT} + {EM_IHR_TRI_PAT_CNT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门急诊均次药品费用,门急诊患者药品费用/门急诊人次,@门急诊药品费用/@门急诊人次,,财务部,/,/,/,/,/,/,/,/,AVG,均值,AVG_HA_,均值-全院,AVG_HA_INC_OPEM_DRUG_PCOST,门急诊均次药品费用,/,复合指标,OP_FUL_CHG_INC_AMT_DRUG,SUM_HA_PAT_CNT_OPEM,UNIT_RMB,元,/,/,/,门急诊药品费用 / 门急诊人次,/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门急诊药品费用,,,,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,_DRUG,药品,OP_FUL_CHG_INC_AMT_DRUG,门急诊药品费用,门诊收费金额,派生指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,"DICT:DICT_FEE_TYPE.费用类别 ∈ {西药费,中成药费,中草药费}",,,DICT_FEE_TYPE,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;药品分类;医保类型;结算时间,否,,
+全院运营,门急诊人次,,,,运营管理部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_PAT_CNT_OPEM,门急诊人次,/,复合指标,OP_FUL_REG_PAT_CNT,EM_IHR_TRI_PAT_CNT,UNIT_VISIT,人次,/,/,/,EXPR:{OP_FUL_REG_PAT_CNT} + {EM_IHR_TRI_PAT_CNT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门诊均次费用,门诊费用/门诊人次,@门诊费用（不含急诊）/@门诊人次,,财务部,/,/,/,/,/,/,/,/,AVG,均值,AVG_,均值,AVG_OP_FUL_CHG_INC_PCOST,门诊均次费用,/,复合指标,OP_FUL_CHG_INC_AMT,OP_FUL_REG_PAT_CNT,UNIT_RMB,元,/,/,/,门诊收费金额 / 门诊挂号人次,/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门诊总费用,,,,财务部,OP,门急诊诊疗,FUL,就医履约,CHG,收费结算,INC,收入,AMT,金额,/,/,OP_FUL_CHG_INC_AMT,门诊收费金额,门诊收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计门诊患者收费结算的收入金额，每笔门诊结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.OUT_FEE,院区;就诊科室;费用类别;医保类型;性别;年龄段;结算时间,否,,
+全院运营,门诊人次,,,,财务部,OP,门急诊诊疗,FUL,就医履约,REG,挂号,PAT,患者,CNT,计数,/,/,OP_FUL_REG_PAT_CNT,门诊挂号人次,门诊挂号人次,原子指标,/,/,UNIT_VISIT,人次,挂号时间,registration_time,统计门诊挂号人次，每名患者每次挂号计为1。,求和,,,,,,PAT,一行一次挂号,pat_id+visit_id,HIS.OUT_REGISTER,院区;挂号科室;挂号方式;挂号类别;初复诊;性别;年龄段;挂号时间,否,,
+全院运营,门诊就诊平均等待时长,门诊就诊平均等待时长,@门诊患者候诊时长/@门诊就诊人次,,运营管理部,/,/,/,/,/,/,/,/,AVG,均值,AVG_,均值,AVG_OP_FUL_TRI_PAT_WAIT,门诊平均候诊时长,/,复合指标,OP_FUL_TRI_PAT_DUR,OP_FUL_VST_PAT_CNT,UNIT_MIN,分钟,/,/,/,门诊候诊时长 / 门诊就诊人次,/,/,/,/,/,/,/,/,/,,否,,
+全院运营,门诊就诊等待时长,,,,运营管理部,OP,门急诊诊疗,FUL,就医履约,TRI,分诊,PAT,患者,DUR,时长,/,/,OP_FUL_TRI_PAT_DUR,门诊候诊时长,门诊候诊时长,原子指标,/,/,UNIT_MIN,分钟,挂号时间,registration_time,统计每名患者从挂号到接诊的候诊时长（以分钟为单位）。,求和,,,,,,PAT,一行一次就诊,pat_id+visit_id,HIS.OP_VISIT,院区;就诊科室;挂号类别;时段;性别;年龄段;挂号时间,是,,
+全院运营,门诊就诊人次,,,,运营管理部,OP,门急诊诊疗,FUL,就医履约,VST,就诊/接诊,PAT,患者,CNT,计数,/,/,OP_FUL_VST_PAT_CNT,门诊就诊人次,门诊就诊人次,原子指标,/,/,UNIT_VISIT,人次,就诊时间,visit_time,统计完成接诊的人次，每名患者每次就诊计为1。,求和,/,,,,,PAT,一行一次门诊就诊,pat_id+visit_id,HIS.OP_VISIT,院区;就诊科室;接诊医生;初复诊;门诊病种;性别;年龄段;就诊时间,否,,是
+全院运营,药占比,药占比说明,@药品费用/@医疗费用,,财务部,/,/,/,/,/,/,/,/,RATE,比率,RATE_HA_,比率-全院,RATE_HA_INC_DRUG_RATIO,药占比,/,复合指标,SUM_HA_INC_AMT_DRUG,SUM_HA_INC_AMT_TOTAL,UNIT_PCT,百分比,/,/,/,药品费用 / 医疗费用 × 100%,/,/,/,/,/,/,/,/,/,,否,,
+全院运营,药品费用,,,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_DRUG,药品费用,/,复合指标,OP_FUL_CHG_INC_AMT_DRUG,IP_WDO_CHG_INC_AMT_DRUG,UNIT_RMB,元,/,/,/,EXPR:{OP_FUL_CHG_INC_AMT_DRUG} + {IP_WDO_CHG_INC_AMT_DRUG},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,医疗费用,,,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_TOTAL,医疗费用,/,复合指标,SUM_HA_INC_AMT_OPEM,IP_WDO_CHG_INC_AMT,UNIT_RMB,元,/,/,/,EXPR:{SUM_HA_INC_AMT_OPEM} + {IP_WDO_CHG_INC_AMT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,服务费用占比,服务费用占比,@医疗服务费用/@医疗费用,,财务部,/,/,/,/,/,/,/,/,RATE,比率,RATE_HA_,比率-全院,RATE_HA_INC_SVC_RATIO,服务费用占比,/,复合指标,SUM_HA_INC_AMT_SVC,SUM_HA_INC_AMT_TOTAL,UNIT_PCT,百分比,/,/,/,医疗服务费用 / 医疗费用 × 100%,/,/,/,/,/,/,/,/,/,,否,,
+全院运营,医疗服务费用（收费、出院）,,,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_SVC,医疗服务费用,/,复合指标,OP_FUL_CHG_INC_AMT_SVC,IP_WDO_CHG_INC_AMT_SVC,UNIT_RMB,元,/,/,/,EXPR:{OP_FUL_CHG_INC_AMT_SVC} + {IP_WDO_CHG_INC_AMT_SVC},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,医疗费用,,,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_TOTAL,医疗费用,/,复合指标,SUM_HA_INC_AMT_OPEM,IP_WDO_CHG_INC_AMT,UNIT_RMB,元,/,/,/,EXPR:{SUM_HA_INC_AMT_OPEM} + {IP_WDO_CHG_INC_AMT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,卫生材料费用占比,卫生材料费用/医疗费用x100%,@卫生材料费用/@医疗总费用,,财务部,/,/,/,/,/,/,/,/,RATE,比率,RATE_HA_,比率-全院,RATE_HA_INC_MAT_RATIO,卫生材料费用占比,/,复合指标,SUM_HA_INC_AMT_MAT,SUM_HA_INC_AMT_TOTAL,UNIT_PCT,百分比,/,/,/,卫生材料费用 / 医疗费用 × 100%,/,/,/,/,/,/,/,/,/,,否,,
+全院运营,卫生材料费用,,,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_MAT,卫生材料费用,/,复合指标,OP_FUL_CHG_INC_AMT_MAT,IP_WDO_CHG_INC_AMT_MAT,UNIT_RMB,元,/,/,/,EXPR:{OP_FUL_CHG_INC_AMT_MAT} + {IP_WDO_CHG_INC_AMT_MAT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,医疗费用,,,,财务部,/,/,/,/,/,/,/,/,/,/,SUM_HA_,加总-全院,SUM_HA_INC_AMT_TOTAL,医疗费用,/,复合指标,SUM_HA_INC_AMT_OPEM,IP_WDO_CHG_INC_AMT,UNIT_RMB,元,/,/,/,EXPR:{SUM_HA_INC_AMT_OPEM} + {IP_WDO_CHG_INC_AMT},/,/,/,/,/,/,/,/,/,,否,,
+全院运营,急诊均次费用,,,,财务部,/,/,/,/,/,/,/,/,AVG,均值,AVG_,均值,AVG_EM_IHR_CHG_INC_PCOST,急诊均次费用,/,复合指标,EM_IHR_CHG_INC_AMT,EM_IHR_VST_PAT_CNT,UNIT_RMB,元,/,/,/,急诊收费金额 / 急诊接诊人次,/,/,/,/,/,/,/,/,/,,否,扩展:纵向补全,
+全院运营,急诊费用,,,,财务部,EM,急救医学,IHR,院内救治,CHG,收费结算,INC,收入,AMT,金额,/,/,EM_IHR_CHG_INC_AMT,急诊收费金额,急诊收费金额,原子指标,/,/,UNIT_RMB,元,结算时间,settlement_time,统计急诊患者收费结算的收入金额，每笔急诊结算单据的总费用求和。退费以负值冲减。,求和,,,,,,INC,一行一笔结算,receipt_id,HIS.EMR_FEE,院区;就诊科室;费用类别;医保类型;性别;年龄段;结算时间,否,扩展:纵向补全,
+全院运营,急诊人次,,,,财务部,EM,急救医学,IHR,院内救治,VST,就诊/接诊,PAT,患者,CNT,计数,/,/,EM_IHR_VST_PAT_CNT,急诊接诊人次,急诊接诊人次,原子指标,/,/,UNIT_VISIT,人次,接诊时间,visit_time,统计完成急诊医生接诊的患者人次，每名患者每次接诊计为1。,求和,,,,,,PAT,一行一次急诊接诊,pat_id+visit_id,HIS.ET_VISIT,院区;就诊科室;接诊医生;急诊分级;急诊类型;性别;年龄段;接诊时间,否,扩展:纵向补全,

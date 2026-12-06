@@ -1,0 +1,10 @@
+字典编码,字典名称,字典类型,使用场景,引用指标编码,优先级,备注
+DICT_DEPT,科室字典,DICT,康复医学科科室筛选,全部含_RHB后缀的指标,已有,已在数据字典清单中
+DICT_ICD10,ICD-10疾病诊断字典,TERM,脑卒中/脊髓损伤/神经源性膀胱诊断筛选,全部含_STROKE/_SCI/_NGB后缀的指标,已有,已在数据字典清单中
+DICT_ICD9CM3,ICD-9-CM-3手术操作字典,TERM,髋膝关节置换术筛选,全部含_TKA后缀的指标,已有,已在数据字典清单中
+DICT_ASSESS_MOTOR,运动功能评定量表字典,待新建,运动功能评定标志判断——Brunnstrom分期/Fugl-Meyer运动功能评分/上田敏偏瘫功能评价/Rivermead运动指数评分,IP_WDO_DIS_PAT_CNT_RHB_STROKE_MOTOR,待新建,建议收录Brunnstrom/Fugl-Meyer/上田敏/Rivermead等量表
+DICT_ASSESS_SPEECH,言语功能评定量表字典,待新建,言语功能评定标志判断——失语症筛查表/BDAE/WAB/Frenchay评定,IP_WDO_DIS_PAT_CNT_RHB_STROKE_SPEECH,待新建,建议收录失语症筛查表/BDAE/WAB/Frenchay等量表
+DICT_ASSESS_SWALL,吞咽功能评定量表字典,待新建,吞咽功能评定标志判断——洼田饮水试验/V-VST/VFSS/FEES,IP_WDO_DIS_PAT_CNT_RHB_STROKE_SWALL,待新建,建议收录洼田饮水试验/V-VST/VFSS/FEES等量表
+DICT_ASSESS_NEURO,神经功能评定量表字典,待新建,神经功能评定标志判断——NLI/AIS,IP_WDO_DIS_PAT_CNT_RHB_SCI_NEURO,待新建,建议收录ASIA NLI和AIS评定标准
+DICT_ASSESS_FUNCT,术后功能评定量表字典,待新建,术后功能评定标志判断——HHS/HSS/Knee Score,IP_WDO_DIS_PAT_CNT_RHB_TKA_FUNCT,待新建,建议收录HHS评分/HSS评分/Knee Score评分等量表
+DICT_ASSESS_ADL,ADL评定量表字典,待新建,ADL改善标志判断——Barthel指数/改良Barthel指数/SCIM,"IP_WDO_DIS_PAT_CNT_RHB_ADLI, IP_WDO_DIS_PAT_CNT_RHB_SCI_ADLI, IP_WDO_DIS_PAT_CNT_RHB_STROKE_ADLI",待新建,建议收录Barthel指数/改良Barthel指数/SCIM等量表

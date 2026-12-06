@@ -1,0 +1,4 @@
+﻿字典编码,关联指标编码,关联指标中文名,Gap标志
+DICT_SURG,IP_WDO_DIS_PAT_CNT_OVC_1SURG_SURGNOTE,初次手术治疗的手术记录完整的卵巢癌患者人次,G1-字典缺失:修饰词
+DICT_DRUG,IP_WDO_DIS_PAT_CNT_OVC_AB_ABSTD,预防性抗菌药物选择与使用规范的卵巢癌手术出院人次,G1-字典缺失:修饰词
+DICT_FEE,IP_WDT_ACK_INC_AMT_OVC_DRUG,卵巢癌手术患者住院药品费用,G2-原子

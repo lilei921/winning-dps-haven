@@ -1,0 +1,13 @@
+标签需求名,标签类型,业务定义,默认判定规则,引用指标,来源
+围手术期预防性抗菌药物使用标志（包括口服、肌肉注射、静脉滴注、静脉注射等全身给药方式的预防性抗菌药物使用）,原子-行为,整形美容I类切口手术围手术期使用了预防性抗菌药物,prophylactic_abx_flag = 1,SUR_IOP_OPR_PAT_CNT_CW1_ABX,新建
+切口甲级愈合标志（手术切口达到甲级愈合标准）,原子-状态,整形美容手术切口愈合等级评定为甲级,wound_healing_grade = '甲',SUR_IOP_OPR_PAT_CNT_PS_GRA,新建
+术后30天内手术部位感染标志（假体植入手术后30天内发生手术部位感染，含住院、随访、复诊发现）,原子-状态,假体植入术后30天内发生手术部位感染,ssi_within_30d = 1,SUR_IOP_OPR_PAT_CNT_IMPL_SSI,新建
+早期毛囊炎标志（毛发移植术后10天内发生且数量≥10个毛囊单位的毛囊炎，含住院、随访、复诊发现）,原子-状态,毛发移植术后10天内发生≥10个毛囊单位的毛囊炎,folliculitis_early_flag = 1,SUR_IOP_OPR_PAT_CNT_HAIR_FOLL,新建
+二次手术修复标志（重睑术后因患者不满意、并发症等原因再次行手术修复）,原子-行为,重睑术后因不满意或并发症再次手术,revision_surgery_flag = 1,SUR_IOP_OPR_PAT_CNT_BLPH_REOP,新建
+直肠损伤标志（阴道紧缩手术导致的直肠破裂、直肠阴道瘘、直肠出血等直肠组织损伤）,原子-状态,阴道紧缩术后发生直肠组织损伤,rectal_injury_flag = 1,SUR_IOP_OPR_PAT_CNT_VAGT_RINJ,新建
+皮瓣血管危象标志（术后出现动脉痉挛、堵塞或静脉堵塞）,原子-状态,皮瓣移植术后发生血管危象,flap_vascular_crisis = 1,SUR_IOP_OPR_PAT_CNT_FLAP_VCRS; SUR_IOP_OPR_PAT_CNT_FLAP_VCRS_VCID,新建
+皮瓣血管危象48小时内识别标志（皮瓣移植术后48小时内准确识别皮瓣血管危象）,原子-行为,48小时内准确识别皮瓣血管危象,vascular_crisis_identified_48h = 1,SUR_IOP_OPR_PAT_CNT_FLAP_VCRS_VCID,新建
+注射美容并发症标志,原子-状态,注射美容后发生不良反应或并发症,injection_complication_flag = 1,OP_FUL_VST_PAT_CNT_INJ_COMP; IP_WDO_DIS_PAT_CNT_INJ_COMP,新建
+延迟复苏标志,原子-行为,烧伤患者入院后延迟接受液体复苏治疗,delayed_resuscitation_flag = 1,IP_WDO_DIS_PAT_CNT_BURN_DELRES,新建
+气管切开标志,原子-行为,烧伤患者住院期间行气管切开,tracheotomy_flag = 1,IP_WDO_DIS_PAT_CNT_BURN_TRACH,新建
+机械通气标志,原子-行为,烧伤患者住院期间使用呼吸机（含有创或无创机械通气）,ventilation_flag = 1,IP_WDO_DIS_PAT_CNT_BURN_VENT,新建

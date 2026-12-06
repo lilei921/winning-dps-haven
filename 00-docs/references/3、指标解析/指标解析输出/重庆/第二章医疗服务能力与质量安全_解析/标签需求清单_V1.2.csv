@@ -1,0 +1,28 @@
+﻿标签需求名,业务定义,默认判定规则,出现位置(引用指标编码),合并前别名,等价 TERM/DICT,建议处理,去重裁决备注
+住院静脉输液标志,住院期间使用了静脉输液的出院患者,静脉输液医嘱存在 = 是,IP_WDO_DIS_PAT_CNT_IVF；IP_WDO_DIS_PAT_CNT_IVF_COMPLY,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+静脉输液规范使用标志,静脉输液的必要性、药物选择、溶媒、剂量、疗程及输液装置等符合权威指南与医院规定,iv_compliant_flag = 1,IP_WDO_DIS_PAT_CNT_IVF_COMPLY,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+跌倒标志,住院患者在医疗机构任何场所发生的跌倒（含坠床），同一患者多次按实际例次计,fall_flag = 1,QC_AEM_RPT_ENC_CNT_NAE_FALL,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+有创机械通气标志,住院期间使用有创机械通气治疗（气管插管或气管切开连接呼吸机）,ventilator_type = '有创' AND ventilator_order_flag = 1,IP_WDT_STP_ITM_DAY_VENT,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+血管导管标志,血管导管包括中心静脉导管（CVC）、经外周置入中心静脉导管（PICC）、输液港（PORT）、脐静脉导管,"catheter_type IN ('CVC','PICC','PORT','脐静脉导管')",IP_WDT_STP_ITM_DAY_VC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+导尿管标志,留置导尿管的治疗医嘱,urinary_catheter_flag = 1,IP_WDT_STP_ITM_DAY_UC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+使用抗菌药物标志,住院期间使用抗菌药物治疗的出院患者病历,abx_use_flag = 1,IP_WDO_DIS_PAT_CNT_ABX；IP_WDO_DIS_PAT_CNT_ABX_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+抗菌药物使用记录符合标志,抗菌药物使用相关医嘱单完整且病程记录相应记录,abx_record_match = 1,IP_WDO_DIS_PAT_CNT_ABX_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+接受化疗标志,住院期间接受恶性肿瘤化学治疗的出院患者病历,chemo_flag = 1,IP_WDO_DIS_PAT_CNT_CHEMO；IP_WDO_DIS_PAT_CNT_CHEMO_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+化疗记录符合标志,化学治疗医嘱完整且病程记录相应记录,chemo_record_match = 1,IP_WDO_DIS_PAT_CNT_CHEMO_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+接受放疗标志,住院期间接受恶性肿瘤放射治疗的出院患者病历,rt_flag = 1,IP_WDO_DIS_PAT_CNT_RT；IP_WDO_DIS_PAT_CNT_RT_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+放疗记录符合标志,放射治疗医嘱（治疗单）完整且病程记录相应记录,rt_record_match = 1,IP_WDO_DIS_PAT_CNT_RT_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+手术患者标志,本次住院期间施行过手术或介入操作的出院患者,手术标志 = 是,IP_WDO_DIS_PAT_CNT_SURG；IP_WDO_DIS_PAT_CNT_SURG_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+手术相关记录完整标志,手术医嘱、术前讨论结论、手术记录、手术安全核查表等完整,surg_record_complete = 1,IP_WDO_DIS_PAT_CNT_SURG_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+使用植入物标志,住院期间使用植入物的出院患者病历,implant_flag = 1,IP_WDO_DIS_PAT_CNT_IMPLANT；IP_WDO_DIS_PAT_CNT_IMPLANT_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+植入物记录符合标志,植入物条形码齐全、种类数量在手术记录或病程记录中有相应记录,implant_record_match = 1,IP_WDO_DIS_PAT_CNT_IMPLANT_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+临床用血标志,住院期间存在临床用血的出院患者病历,blood_use_flag = 1,IP_WDO_DIS_PAT_CNT_BLOOD；IP_WDO_DIS_PAT_CNT_BLOOD_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+用血记录符合标志,输血知情同意书、医嘱、输血记录单等相关内容符合规范,blood_record_match = 1,IP_WDO_DIS_PAT_CNT_BLOOD_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+医师查房记录完整标志,医师查房记录符合《医疗质量安全核心制度要点》《病历书写基本规范》要求,round_record_complete = 1,IP_WDO_DIS_PAT_CNT_ROUND_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+接受抢救标志,住院期间接受抢救的出院患者病历,rescue_flag = 1,IP_WDO_DIS_PAT_CNT_RESCUE；IP_WDO_DIS_PAT_CNT_RESCUE_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+抢救记录及时完成标志,抢救记录书写时限和内容符合《病历书写基本规范》要求,rescue_record_timely = 1,IP_WDO_DIS_PAT_CNT_RESCUE_REC,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+检验项目标志,属于实验室检验（LIS）的项目,exam_category = '检验',EXM_IEX_RPT_ITM_CNT_MUTUAL_RECOG_LAB；EXM_IEX_RPT_ITM_CNT_MUTUAL_SCOPE_LAB,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+互认采纳标志,实际采纳外院/院内互认结果的检验,互认采纳 = 是,EXM_IEX_RPT_ITM_CNT_MUTUAL_RECOG_LAB,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+互认适用范围标志,属于互认范围内的检验总量,互认适用 = 是,EXM_IEX_RPT_ITM_CNT_MUTUAL_RECOG_LAB；EXM_IEX_RPT_ITM_CNT_MUTUAL_SCOPE_LAB,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+手术并发症标志,择期手术患者发生的手术相关并发症,surg_complication_flag = 1,QC_NQI_OPR_PAT_CNT_COMP,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+Ⅰ类切口手术标志,未进入炎症区、未进入呼吸消化及泌尿生殖道的手术，不包含介入手术,wound_class = 'I',SUR_IOP_OPR_SURG_CNT_CW1；SUR_IOP_OPR_SURG_CNT_CW1_SSI,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志
+手术部位感染标志,无植入物Ⅰ类切口术后30天内或有植入物Ⅰ类切口术后90天内发生手术部位感染,ssi_flag = 1 AND ((implant_flag = 0 AND ssi_days <= 30) OR (implant_flag = 1 AND ssi_days <= 90)),SUR_IOP_OPR_SURG_CNT_CW1_SSI,,,新建业务标签,本批次重庆新增/变化重解析产生的过程合规/诊疗行为标志

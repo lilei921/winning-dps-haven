@@ -1,0 +1,6 @@
+﻿编码,中文名,业务域,度量对象,度量方式,业务逻辑,Gap标志
+SUP_PMI_PUR_DRUG_DCNT,采购药品品种数,SUP,DRUG,DCNT,统计采购药品品种数，每个通用名+剂型+规格计为1。,G2-原子
+PHM_OPX_DSP_DRUG_DCNT,门诊发药药品品种数,PHM,DRUG,DCNT,统计门诊发药的药品品种数，每个品种计为1。,G2-原子
+PHM_PDM_MGT_DRUG_QTY,同种药品用量,PHM,DRUG,QTY,统计集采范围药品用量(按中选药品最小规格折算)。,G2-原子
+PHM_PDM_MGT_DRUG_DCNT,集采药品品种数,PHM,DRUG,DCNT,统计集采药品品种数，每个品种计为1。,G2-原子
+IP_WDT_TRT_DRUG_QTY,住院用药数量,IP,DRUG,QTY,统计住院患者实际使用药品的数量。,G2-原子(概念)

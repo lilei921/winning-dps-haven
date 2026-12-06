@@ -1,0 +1,43 @@
+标签需求名,业务定义,默认判定规则,参数化测试结果
+入院48小时内转科,入院登记后48小时内发生首次转科的患者,admission_time + 48h > transfer_out_time,保留
+ICU转科,转入或转出ICU的转科记录,dept_type = ICU,保留
+入院8小时内开具医嘱,入院登记后8小时内开具检查或治疗类医嘱,"admission_time + 8h > first_order_time AND order_type ∈ {检查,治疗}",保留
+上级医师查房记录规范完整,住院病历中含有上级医师查房记录且内容规范完整,senior_doctor_round_record_complete = Y,保留
+非计划手术,非择期安排的紧急或临时追加手术,surgery_plan_type = 非计划,保留
+急会诊,患者病情危及生命需其他科室立刻协助的会诊,consultation_type = 急会诊,保留
+10分钟内到位,会诊请求发出后10分钟内到达现场,arrival_time - request_time ≤ 10min,保留
+急会诊后开具医嘱,急会诊申请后40分钟内开具相关医嘱,order_time - consultation_request_time ≤ 40min,保留
+普通会诊后开具医嘱,普通会诊申请后24小时内开具相关医嘱,order_time - consultation_request_time ≤ 24h,保留
+普通会诊,非急会诊的常规会诊,consultation_type = 普通会诊,保留
+24小时内完成,会诊申请后24小时内电子签章完成,sign_time - request_time ≤ 24h,保留
+手术患者,住院期间接受手术操作的患者,has_surgery = Y,泛化
+出院时护理级别为特级或一级,出院时最后一次护理级别评估为特级或一级,"nursing_level_at_discharge ∈ {特级,一级}",保留
+手术当日床旁交接班,手术当日存在床旁交接班纸质或影像记录,bedside_handover_date = surgery_date,保留
+非计划再次住院或手术,31天内非计划再次住院或非计划再次手术的患者,readmission_plan_type = 非计划 OR reoperation_plan_type = 非计划,保留
+完成疑难病例讨论,针对该患者完成疑难病例讨论并有记录,difficult_case_discussion_complete = Y,保留
+讨论结论记入病历,疑难病例讨论结论已记入病程记录,discussion_conclusion_in_medical_record = Y,保留
+高额异常费用患者,住院周期内医疗费用≥20万元的患者,total_cost ≥ 200000,保留
+抢救成功,急危重患者经抢救后存活超过24小时或存活至下一次抢救开始,survive_hours > 24 OR survive_to_next_rescue = Y,保留
+术前讨论完成,术前讨论完成时间早于手术医嘱开具时间和手术同意书签署时间,preop_discussion_time < surgery_order_time AND preop_discussion_time < consent_sign_time,保留
+术者参加术前讨论,手术主要完成人参加了术前讨论,primary_surgeon_in_discussion = Y,保留
+术前计划手术一致,实际开展手术的术式与术前讨论计划的术式一致,actual_procedure = planned_procedure,保留
+术者一致,实际主刀医师与术前计划的主刀医师为同一人,actual_surgeon = planned_surgeon,保留
+死亡病例5日内完成讨论,患者死亡后5个工作日内完成死亡病例讨论,discussion_time - death_time ≤ 5 workdays,保留
+医务部门组织死亡讨论,由医务部门（非科室自行）组织的死亡病例讨论,discussion_organizer = 医务部门,保留
+发生医疗纠纷,死亡病例发生医疗纠纷,medical_dispute = Y,保留
+科主任主持死亡讨论,死亡病例讨论由科主任主持,discussion_chair_role = 科主任,保留
+死亡患者病案已上传,按HQMS要求完整上传的死亡患者病案,hqms_upload_status = 完整上传,保留
+HQMS应上传死亡病案,HQMS每月反馈的须上传死亡患者病案清单,hqms_required_upload = Y,保留
+长期医嘱,医嘱类型为长期医嘱,order_duration_type = 长期,保留
+当日终止,医嘱开具当日即停止执行,stop_date = order_date,保留
+手术医师时间重合,手术未结束时同一主刀医师的其他手术已开始,surgeon_overlap = Y,保留
+麻醉医师时间重合,手术未结束时同一麻醉医师的其他手术已开始,anesthetist_overlap = Y,保留
+术前MDT讨论完成,术前完成多学科团队讨论,preop_mdt_complete = Y,保留
+住院患者危急值,住院患者的危急值报告项目,visit_type = 住院 AND is_critical = Y,保留
+当日处置,危急值出现当日病程记录中有对应处置记录,treatment_date = critical_value_date,保留
+特殊使用级抗菌药物,抗菌药物分级管理中特殊使用级的药物,antibiotic_level = 特殊使用级,保留
+有对应会诊记录,使用前经抗菌药物管理专业人员会诊同意,has_antibiotic_consultation = Y,保留
+输血后评估记录规范,输血治疗后规范书写评估输血记录,post_transfusion_evaluation_complete = Y,保留
+术中输血,术中进行输血治疗,transfusion_timing = 术中,保留
+自体血回输,使用患者自体血进行回输,blood_source = 自体血,保留
+手术并发症,并发于手术或术后的疾病或情况,has_surgical_complication = Y,新增(M12嵌套展开)

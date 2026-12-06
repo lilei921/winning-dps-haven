@@ -1,0 +1,2 @@
+序号,字典编码,字典中文名（建议）,引用指标,引用次数,状态
+1,DICT_VISIT,就诊类型字典,"OP_FUL_CRV_RPTD_CNT_30MIN（30分钟内完成通报的门诊危急值报告数）;OP_FUL_CRV_RPTD_CNT（门诊危急值报告数）;LAB_SPT_COL_SPEC_CNT_OP_ERR（门诊静脉采血差错标本数）;LAB_SPT_COL_SPEC_CNT_OP（门诊静脉采血标本数）;SUR_IOP_OPR_SURG_CNT_OP_COMP（门诊手术并发症台次）;SUR_IOP_OPR_SURG_CNT_OP（门诊手术台次）;OP_FUL_ADR_PAT_CNT（门诊不良事件例数）",7,需新建

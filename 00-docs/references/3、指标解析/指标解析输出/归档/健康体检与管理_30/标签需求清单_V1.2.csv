@@ -1,0 +1,10 @@
+序号,标签需求名,业务定义,默认判定规则,来源指标编码,来源发文指标,出现位置（row#）,合并前别名,等价 TERM/DICT,建议处理,去重裁决备注
+1,高级职称医师签署主检结论标志（副主任医师以上专业技术职务任职资格的内科或外科执业医师签署主检结论）,高级职称医师签署体检报告主检结论,senior_physician_signed_flag = 1,PE_HCK_RPT_RPTD_CNT_SNMD,高级职称医师签署报告率,分子#1,/,/,进入标签治理新建,需关联医师职称信息系统
+2,健康体检问卷完成标志（完成包含个人基本信息、健康史、生活方式等内容的健康体检问卷）,体检者完成健康体检问卷,health_questionnaire_completed_flag = 1,PE_HCK_VST_PAT_CNT_HQST,健康体检问卷完成率,分子#2,/,/,进入标签治理新建,/
+3,体检来源标志（来源于健康体检的超声检查）,超声检查来源为健康体检,exam_source = 'PE',EXM_USX_TST_ORG_CNT_PE;EXM_USX_TST_DOC_S_DCNT_PE,超声医师日均负担超声检查部位数,分子#3;内层操作数1#3,/,/,进入标签治理新建,需区分体检来源与临床检查来源
+4,大便常规检查项目开具标志（健康体检中开具大便常规检查项目）,体检套餐包含大便常规检查项目,stool_test_ordered_flag = 1,PE_HCK_VST_PAT_CNT_STOOL;PE_HCK_VST_PAT_CNT_STOOL_ORD,大便标本留取率,分子#4;分母#4,/,/,进入标签治理新建,/
+5,大便标本留取标志（健康体检中实际留取大便标本）,体检者实际留取大便标本,stool_specimen_collected_flag = 1,PE_HCK_VST_PAT_CNT_STOOL,大便标本留取率,分子#4,/,/,进入标签治理新建,/
+6,高危异常结果检出标志（检出《健康体检重要异常结果管理专家共识》A类指标或临床危急值）,体检者检出高危异常结果,critical_abnormal_detected_flag = 1,PE_HCK_VST_PAT_CNT_CRIT;PE_HCK_VST_PAT_CNT_CRIT_NTF,高危异常结果通知率,分子#6;分母#6,/,/,进入标签治理新建,A类指标清单需参照专家共识确认
+7,高危异常结果通知完成标志（发现高危异常结果后完成对受检者本人及家属的通知）,已完成高危异常结果通知,critical_abnormal_notified_flag = 1,PE_HCK_VST_PAT_CNT_CRIT_NTF,高危异常结果通知率,分子#6,/,/,进入标签治理新建,/
+8,"重要异常结果检出标志（检出《健康体检重要异常结果管理专家共识》所列重要异常结果，涵盖高危异常结果）",体检者检出重要异常结果,important_abnormal_detected_flag = 1,PE_HCK_VST_PAT_CNT_IMABN;PE_HCK_VST_PAT_CNT_IMABN_FUP,重要异常结果随访率,分子#7;分母#7,/,/,进入标签治理新建,重要异常结果范围需参照专家共识确认
+9,重要异常结果随访完成标志（对检出重要异常结果的受检者完成随访）,已完成重要异常结果随访,important_abnormal_followed_flag = 1,PE_HCK_VST_PAT_CNT_IMABN_FUP,重要异常结果随访率,分子#7,/,/,进入标签治理新建,/

@@ -1,0 +1,3 @@
+字典编码,字典名称,缺失来源字段,触发指标编码,说明
+DICT_EXAM_TYPE,检查类型字典,字段29-依赖数据字典DICT,EXM_IEX_TST_PAT_CNT_BONE等,需包含全身骨显像/SPECT/PET/CT/18F-FDG PET/CT等核医学检查类型取值
+DICT_VISIT_TYPE,就诊类型字典,字段29-依赖数据字典DICT,EXM_IEX_RPT_RPTD_CNT_PETCT_FDG_IP_1ST_PATH等,需包含住院/门诊/急诊等就诊类型取值

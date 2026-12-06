@@ -1,0 +1,4 @@
+序号,字典编码,字典中文名（建议）,引用指标,引用次数,状态
+1,DICT_EXAM,检查类型字典,"放射影像检查报告数(EXM_IEX_RPT_RPTD_CNT_CTMRI)、急诊放射影像检查报告数(EXM_IEX_RPT_RPTD_CNT_EM_XRCT)、增强CT检查人次(EXM_IEX_TST_PAT_CNT_CT_ENH)、前列腺病变磁共振报告数(EXM_IEX_RPT_RPTD_CNT_MRI_PROSTATE)、乳腺钼靶报告数(EXM_IEX_RPT_RPTD_CNT_MAMMO_BREAST)",10,需新建
+2,DICT_EXAM_SITE,检查部位字典,"前列腺病变磁共振报告数(EXM_IEX_RPT_RPTD_CNT_MRI_PROSTATE)、乳腺钼靶报告数(EXM_IEX_RPT_RPTD_CNT_MAMMO_BREAST)",4,需新建
+3,DICT_DEPT,科室字典,急诊放射影像检查报告数(EXM_IEX_RPT_RPTD_CNT_EM_XRCT),2,需新建

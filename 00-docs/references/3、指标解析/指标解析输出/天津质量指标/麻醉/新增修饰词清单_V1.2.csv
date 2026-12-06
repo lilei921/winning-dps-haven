@@ -1,0 +1,14 @@
+修饰词后缀,中文名,类别,挂载原子,派生指标编码,筛选条件（三段式）,依赖数据字典,状态,备注
+_ASA1,ASAⅠ级,业务限定,SUR_IOP_ANS_ANES_CNT,SUR_IOP_ANS_ANES_CNT_ASA1,DICT:DICT_ASA.ASA分级 = Ⅰ级,DICT_ASA,待评审,各ASA分级麻醉患者比例拆分
+_ASA2,ASAⅡ级,业务限定,SUR_IOP_ANS_ANES_CNT,SUR_IOP_ANS_ANES_CNT_ASA2,DICT:DICT_ASA.ASA分级 = Ⅱ级,DICT_ASA,待评审,各ASA分级麻醉患者比例拆分
+_ASA3,ASAⅢ级,业务限定,SUR_IOP_ANS_ANES_CNT,SUR_IOP_ANS_ANES_CNT_ASA3,DICT:DICT_ASA.ASA分级 = Ⅲ级,DICT_ASA,待评审,各ASA分级麻醉患者比例拆分
+_ASA4,ASAⅣ级,业务限定,SUR_IOP_ANS_ANES_CNT,SUR_IOP_ANS_ANES_CNT_ASA4,DICT:DICT_ASA.ASA分级 = Ⅳ级,DICT_ASA,待评审,各ASA分级麻醉患者比例拆分
+_ASA5,ASAⅤ级,业务限定,SUR_IOP_ANS_ANES_CNT,SUR_IOP_ANS_ANES_CNT_ASA5,DICT:DICT_ASA.ASA分级 = Ⅴ级,DICT_ASA,待评审,各ASA分级麻醉患者比例拆分
+_NEURAX,椎管内麻醉,业务限定,SUR_IOP_ANS_ANES_CNT,SUR_IOP_ANS_ANES_CNT_NEURAX,DICT:DICT_ANES_METHOD.麻醉方式 ∈ {硬膜外麻醉,蛛网膜下腔麻醉,腰硬联合麻醉,骶管麻醉,鞍区麻醉},DICT_ANES_METHOD,待评审,各类麻醉方式比例拆分（发文第一类）
+_INTGA,插管全身麻醉,业务限定,SUR_IOP_ANS_ANES_CNT,SUR_IOP_ANS_ANES_CNT_INTGA,DICT:DICT_ANES_METHOD.麻醉方式 ∈ {支气管插管全身麻醉,气管插管全身麻醉,喉罩全身麻醉,喉罩+气管插管全身麻醉},DICT_ANES_METHOD,待评审,各类麻醉方式比例拆分（发文第二类）；与国家版_ETT口径相近但值域按天津发文
+_NONINTGA,非插管全身麻醉,业务限定,SUR_IOP_ANS_ANES_CNT,SUR_IOP_ANS_ANES_CNT_NONINTGA,DICT:DICT_ANES_METHOD.麻醉方式 ∈ {非插管全身麻醉},DICT_ANES_METHOD,待评审,各类麻醉方式比例拆分（发文第三类）
+_NB,神经阻滞麻醉,业务限定,SUR_IOP_ANS_ANES_CNT,SUR_IOP_ANS_ANES_CNT_NB,DICT:DICT_ANES_METHOD.麻醉方式 ∈ {神经阻滞麻醉},DICT_ANES_METHOD,待评审,各类麻醉方式比例拆分（发文第四类）
+_COMBOANES,联合麻醉,业务限定,SUR_IOP_ANS_ANES_CNT,SUR_IOP_ANS_ANES_CNT_COMBOANES,DICT:DICT_ANES_METHOD.麻醉方式 ∈ {插管全麻+椎管内麻醉,非插管全麻+椎管内麻醉,插管全麻+神经阻滞,非插管全麻+神经阻滞,椎管内麻醉+神经阻滞},DICT_ANES_METHOD,待评审,各类麻醉方式比例拆分（发文第五类）
+_OTHERANES,其他麻醉方式,业务限定,SUR_IOP_ANS_ANES_CNT,SUR_IOP_ANS_ANES_CNT_OTHERANES,DICT:DICT_ANES_METHOD.麻醉方式 ∈ {MAC,局麻强化MAC},DICT_ANES_METHOD,待评审,各类麻醉方式比例拆分（发文第六类）
+_GIE,胃肠镜,业务限定,EXM_END_TST_PAT_CNT,EXM_END_TST_PAT_CNT_GIE,DICT:DICT_EXAM_ITEM.内镜类型 ∈ {胃镜,肠镜},DICT_EXAM_ITEM,待评审,无痛胃肠镜比例分母
+_GIE_ANES,胃肠镜+无痛,业务限定,EXM_END_TST_PAT_CNT,EXM_END_TST_PAT_CNT_GIE_ANES,DICT:DICT_EXAM_ITEM.内镜类型 ∈ {胃镜,肠镜} + TAG:无痛麻醉标志=是,DICT_EXAM_ITEM,待评审,无痛胃肠镜比例分子（胃肠镜且麻醉/镇静下完成）

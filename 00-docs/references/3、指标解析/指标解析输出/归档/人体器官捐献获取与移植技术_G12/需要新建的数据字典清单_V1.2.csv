@@ -1,0 +1,13 @@
+缺失类型,缺失项编码,缺失项名称,缺失位置（字段#）,关联指标编码,说明,闭环状态,闭环版本,闭环日期
+G1-字典缺失:业务域,PUB,公共服务,7,PUB_OPO_RFL_PAT_CNT;PUB_OPO_CFM_PAT_CNT;PUB_OPO_PRO_ORG_CNT及其派生,业务域编码字典 §一 新增业务域 PUB（公共服务），归属主题=综合支撑,已合入,字典V2.16,2026-05-21
+G1-字典缺失:业务场景,OPO,器官捐献与获取,9,PUB_OPO_RFL_PAT_CNT;PUB_OPO_CFM_PAT_CNT;PUB_OPO_PRO_ORG_CNT及其派生,业务域编码字典 §二 / §4.26.1 新增 OPO（器官捐献与获取）覆盖器官捐献获取全流程,已合入,字典V2.16,2026-05-21
+G1-字典缺失:业务活动,RFL,转介,11,PUB_OPO_RFL_PAT_CNT,业务域编码字典 §三 新增 RFL（转介）；原方案曾拟用 REF 表示转介，因与 REF=退费冲突，改用 RFL（Referral, public service），用于跨机构公共服务转介报送（含医疗机构向OPO报送潜在器官捐献者）,已合入,字典V2.16,2026-05-21
+G1-字典缺失:业务活动,CFM,确认,11,PUB_OPO_CFM_PAT_CNT;PUB_OPO_CFM_PAT_CNT_PROCURE;PUB_OPO_CFM_PAT_CNT_DBD;PUB_OPO_CFM_PAT_CNT_DCD;PUB_OPO_CFM_PAT_CNT_DBCD,业务域编码字典 §三 新增 CFM（确认）；专用于跨机构/公共服务场景的身份/意愿/状态确认（含 OPO 器官捐献者确认与 DBD/DCD/DBCD 死亡判定）；与 ACK（医嘱接受确认）区分,已合入,字典V2.16,2026-05-21
+G1-字典缺失:业务活动,PRO,获取,11,PUB_OPO_PRO_ORG_CNT;PUB_OPO_PRO_ORG_CNT_TXPL;PUB_OPO_PRO_ORG_CNT_BIOPSY_PRE;PUB_OPO_PRO_ORG_CNT_BIOPSY_POST;PUB_OPO_PRO_ORG_CNT_MARGINAL;PUB_OPO_PRO_ORG_CNT_CULTURE_POS,业务域编码字典 §三 新增 PRO（获取）；专用于供体器官获取手术（含获取前/后活检、保存液病原菌培养等器官级质量评估）；与 OPR（受体手术）区分,已合入,字典V2.16,2026-05-21
+误判修订:度量对象,ORG,器官/部位,13/13b,PUB_OPO_PRO_ORG_CNT;PUB_OPO_PRO_ORG_CNT_TXPL;PUB_OPO_PRO_ORG_CNT_MARGINAL;PUB_OPO_PRO_ORG_CNT_BIOPSY_PRE;PUB_OPO_PRO_ORG_CNT_BIOPSY_POST;PUB_OPO_PRO_ORG_CNT_CULTURE_POS,原校验报告将 ORG 误判为字典缺失；ORG 实际已存在于字典 §五（"器官/部位 Organ"），仅释义需扩展。V2.16 已在 §五 扩展释义为"①SUR 域受体手术涉及的器官/部位；②PUB/OPO 域供体器官获取与移植的实体器官单位",语义扩展（误判已撤回）,字典V2.16,2026-05-21
+G2-原子,PUB_OPO_RFL_PAT_CNT,OPO报送潜在器官捐献者人次,19,PUB_OPO_RFL_PAT_CNT,原子指标清单 §2.26 新增；业务域=公共服务/器官捐献与获取/转介，度量对象=患者，度量方式=计数；源系统=OPO.DONOR_REPORT；统计时间=报送时间,已合入,原子清单V5.24,2026-05-21
+G2-原子,PUB_OPO_CFM_PAT_CNT,器官捐献者人次,19,PUB_OPO_CFM_PAT_CNT,原子指标清单 §2.26 新增；业务域=公共服务/器官捐献与获取/确认，度量对象=患者，度量方式=计数；源系统=OPO.ORGAN_PROCUREMENT；统计时间=捐献确认时间,已合入,原子清单V5.24,2026-05-21
+G2-原子,PUB_OPO_PRO_ORG_CNT,获取器官例数,19,PUB_OPO_PRO_ORG_CNT,原子指标清单 §2.26 新增；业务域=公共服务/器官捐献与获取/获取，度量对象=器官，度量方式=计数；源系统=OPO.ORGAN_PROCUREMENT；统计时间=器官获取时间,已合入,原子清单V5.24,2026-05-21
+G1-字典缺失:专业,人体器官捐献获取与移植技术,人体器官捐献获取与移植技术,1,（全批次60行）,当前专业枚举（19个）不包含该专业名称，需在Step 3扩展专业枚举时纳入；建议依据：三级医院评审标准（2020年版）实施细则 第四章第三十九节、人体器官获取组织质量控制指标（国卫办医函〔2019〕197号）,待Step 3专业枚举扩展,—,—
+建议同步新建字典:DICT_DONOR_DEATH,DICT_DONOR_DEATH,捐献者死亡判定类型,—,PUB_OPO_CFM_PAT_CNT_DBD/DCD/DBCD 及其下游 SUR 派生,V2.16 §7.2 已声明依赖 DICT_DONOR_DEATH（DBD/DCD/DBCD 取值集）；建议在数据字典管理平台同步新建该字典,待数据字典平台新建,—,—
+建议同步新建字典:DICT_ORGAN_TYPE,DICT_ORGAN_TYPE,器官类型,—,涉及器官类型派生（按肾/肝/心/肺/胰腺/小肠分组）,V2.16 §7.2 已声明依赖 DICT_ORGAN_TYPE（器官种类取值集）；建议在数据字典管理平台同步新建该字典,待数据字典平台新建,—,—

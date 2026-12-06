@@ -1,0 +1,7 @@
+字典编码,字典名称,来源指标编码,来源字段,说明
+DICT_CSL_TYPE,会诊类型字典,IP_WDR_CSL_PAT_CNT_EMG,筛选条件,区分急会诊/普通会诊/MDT等会诊类型
+DICT_SURG_PLAN,手术计划类型字典,SUR_IOP_OPR_PAT_CNT_UNPLAN,筛选条件,区分计划手术/非计划手术
+DICT_SURG_LEVEL,手术分级字典,SUR_IOP_OPR_PAT_CNT_LV4,筛选条件,区分一至四级手术级别
+DICT_NURSING_LEVEL,护理级别字典,IP_WDO_DIS_PAT_CNT_SUR_NL1,筛选条件,区分特级/一级/二级/三级护理
+DICT_ANTIBIOTIC_LEVEL,抗菌药物分级字典,PHM_PDM_AUD_ITM_CNT_ABXSP,筛选条件,区分非限制/限制/特殊使用级抗菌药物
+DICT_BLOOD_SOURCE,血液来源字典,TRN_BTU_TRT_PAT_CNT_AUTO,筛选条件,区分异体血/自体血/成分血来源
