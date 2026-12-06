@@ -14,7 +14,7 @@
 
 本目录归集既有成果；迁移不代表重新校验或人工审批通过。
 
-政策提取：[整形美容专业医疗质量控制指标（2023年版）.csv](../../../../01-policies/quality-indicators/national/03-specialty-qc/%E6%95%B4%E5%BD%A2%E7%BE%8E%E5%AE%B9%E4%B8%93%E4%B8%9A%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882023%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 原件：[整形美容专业医疗质量控制指标（2023年版）.pdf](../../../../01-policies/quality-indicators/national/03-specialty-qc/%E6%95%B4%E5%BD%A2%E7%BE%8E%E5%AE%B9%E4%B8%93%E4%B8%9A%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882023%E5%B9%B4%E7%89%88%EF%BC%89.pdf)。
+政策提取：[整形美容专业医疗质量控制指标（2023年版）.csv](../../../../01-policies/quality-indicators/national/03-specialty-qc/19-%E6%95%B4%E5%BD%A2%E7%BE%8E%E5%AE%B9%E4%B8%93%E4%B8%9A/%E6%95%B4%E5%BD%A2%E7%BE%8E%E5%AE%B9%E4%B8%93%E4%B8%9A%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882023%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 原件：[整形美容专业医疗质量控制指标（2023年版）.pdf](../../../../01-policies/quality-indicators/national/03-specialty-qc/19-%E6%95%B4%E5%BD%A2%E7%BE%8E%E5%AE%B9%E4%B8%93%E4%B8%9A/%E6%95%B4%E5%BD%A2%E7%BE%8E%E5%AE%B9%E4%B8%93%E4%B8%9A%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882023%E5%B9%B4%E7%89%88%EF%BC%89.pdf)。
 
 | 来源 | 当前文件 | 原文件名（版本线索） |
 | --- | --- | --- |

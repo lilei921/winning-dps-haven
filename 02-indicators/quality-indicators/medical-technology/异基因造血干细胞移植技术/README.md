@@ -14,7 +14,7 @@
 
 本目录归集既有成果；迁移不代表重新校验或人工审批通过。
 
-政策提取：[异基因造血干细胞移植技术临床应用质量控制指标（2022年版）.csv](../../../../01-policies/quality-indicators/national/05-medical-technology/%E5%BC%82%E5%9F%BA%E5%9B%A0%E9%80%A0%E8%A1%80%E5%B9%B2%E7%BB%86%E8%83%9E%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF%E4%B8%B4%E5%BA%8A%E5%BA%94%E7%94%A8%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882022%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 同名独立原件待核实。
+政策提取：[异基因造血干细胞移植技术临床应用质量控制指标（2022年版）.csv](../../../../01-policies/quality-indicators/national/05-medical-technology/01-%E5%9B%BD%E5%AE%B6%E9%99%90%E5%88%B6%E7%B1%BB%E5%8C%BB%E7%96%97%E6%8A%80%E6%9C%AF/01-%E5%BC%82%E5%9F%BA%E5%9B%A0%E9%80%A0%E8%A1%80%E5%B9%B2%E7%BB%86%E8%83%9E%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF/%E5%BC%82%E5%9F%BA%E5%9B%A0%E9%80%A0%E8%A1%80%E5%B9%B2%E7%BB%86%E8%83%9E%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF%E4%B8%B4%E5%BA%8A%E5%BA%94%E7%94%A8%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882022%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 同名独立原件待核实。
 
 | 来源 | 当前文件 | 原文件名（版本线索） |
 | --- | --- | --- |

@@ -54,6 +54,8 @@ Evidence First 约束判断依据，First Principles 约束推导方法，Tracea
 
 路径是语义线索与导航，不替代权威正文、完整适用条件或验证证据。优先使用稳定且有意义的名称；不以无语义编号代替可表达的业务含义，也不否定真实 ID、规范编号、原始文件名与 Git 版本的价值。
 
+**保留来源知识的原始结构**：具有明确章节、分类、层级及顺序的政策、标准和规范，按实际知识组织收益保留来源的业务结构及原有顺序。目录编号应有明确来源版本及章节依据，不为形式统一编造编号；指南之外的独立政策不强行编号，独立原件保持原文件名。编号仅供导航和追溯，不作为政策、专业或指标的稳定身份，也不强制复制到下游研发资产。具体规则见 [设计 07](07-policy-knowledge-and-extraction.md)。
+
 Stable Identity（稳定身份）：已有业务编码、真实工程对象 ID 或明确业务键用于识别资产，路径用于发现资产；目录迁移不应无故改变资产身份或丢失引用。尚无独立标识需求时可使用明确路径及版本引用，不预建全局 ID 系统。
 
 不将所有标签、关系、厂商和小版本机械编码进路径。多维关系通过文件内容、README、相对链接及固定版本表达，与 Flat First、One Rule One Owner、Context Locality 和 KISS / YAGNI 配合使用。例如 `03-sources/emr/winning-60/` 提示系统与兼容族，不证明所有小版本已验证兼容。具体目录见 [05](05-source-system-knowledge.md)、[07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md)、[09](09-etl-assets-and-directory-design.md)。

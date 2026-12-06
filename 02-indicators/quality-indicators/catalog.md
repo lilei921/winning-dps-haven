@@ -56,6 +56,8 @@
 
 ## 第三章 重点专业质量控制指标
 
+政策资产入口：[第三章编号目录](../../01-policies/quality-indicators/national/03-specialty-qc/README.md)。
+
 业务领域：`specialty-qc`。
 
 按指南顺序组织；临床检验专业和药事管理专业分别保留协作表旧发文线索，并单列指南 2025 年版，不覆盖既有历史数量或业务定义。
@@ -180,6 +182,8 @@
 | 55 | 急性重症胰腺炎(初始治疗) | — |
 
 ## 第五章 重点医疗技术临床应用质量控制指标
+
+政策资产入口：[第五章编号目录](../../01-policies/quality-indicators/national/05-medical-technology/README.md)。本 Catalog 保持业务专题身份与来源顺序，不将目录编号用作指标编码。
 
 业务领域：`medical-technology`。有协作表行号的记录，原名称与专题名称一致。
 

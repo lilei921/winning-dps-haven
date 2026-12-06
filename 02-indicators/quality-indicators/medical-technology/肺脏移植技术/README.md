@@ -14,7 +14,7 @@
 
 本目录归集既有成果；迁移不代表重新校验或人工审批通过。
 
-政策提取：[肺脏移植技术医疗质量控制指标（2020 年版）.csv](../../../../01-policies/quality-indicators/national/05-medical-technology/%E8%82%BA%E8%84%8F%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882020%20%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 原件：[肺脏移植技术医疗质量控制指标（2020 年版）.pdf](../../../../01-policies/quality-indicators/national/05-medical-technology/%E8%82%BA%E8%84%8F%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882020%20%E5%B9%B4%E7%89%88%EF%BC%89.pdf)。
+政策提取：[肺脏移植技术医疗质量控制指标（2020 年版）.csv](../../../../01-policies/quality-indicators/national/05-medical-technology/02-%E4%BA%BA%E4%BD%93%E5%99%A8%E5%AE%98%E6%8D%90%E7%8C%AE%E3%80%81%E8%8E%B7%E5%8F%96%E4%B8%8E%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF/07-%E8%82%BA%E8%84%8F%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF/%E8%82%BA%E8%84%8F%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882020%20%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 原件：[肺脏移植技术医疗质量控制指标（2020 年版）.pdf](../../../../01-policies/quality-indicators/national/05-medical-technology/02-%E4%BA%BA%E4%BD%93%E5%99%A8%E5%AE%98%E6%8D%90%E7%8C%AE%E3%80%81%E8%8E%B7%E5%8F%96%E4%B8%8E%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF/07-%E8%82%BA%E8%84%8F%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF/%E8%82%BA%E8%84%8F%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882020%20%E5%B9%B4%E7%89%88%EF%BC%89.pdf)。
 
 | 来源 | 当前文件 | 原文件名（版本线索） |
 | --- | --- | --- |

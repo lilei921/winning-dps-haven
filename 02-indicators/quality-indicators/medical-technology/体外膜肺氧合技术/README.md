@@ -14,7 +14,7 @@
 
 本目录归集既有成果；迁移不代表重新校验或人工审批通过。
 
-政策提取：[体外膜肺氧合（ECMO）技术临床应用质量控制指标（2022年版）.csv](../../../../01-policies/quality-indicators/national/05-medical-technology/%E4%BD%93%E5%A4%96%E8%86%9C%E8%82%BA%E6%B0%A7%E5%90%88%EF%BC%88ECMO%EF%BC%89%E6%8A%80%E6%9C%AF%E4%B8%B4%E5%BA%8A%E5%BA%94%E7%94%A8%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882022%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 同名独立原件待核实。
+政策提取：[体外膜肺氧合（ECMO）技术临床应用质量控制指标（2022年版）.csv](../../../../01-policies/quality-indicators/national/05-medical-technology/01-%E5%9B%BD%E5%AE%B6%E9%99%90%E5%88%B6%E7%B1%BB%E5%8C%BB%E7%96%97%E6%8A%80%E6%9C%AF/11-%E4%BD%93%E5%A4%96%E8%86%9C%E8%82%BA%E6%B0%A7%E5%90%88%EF%BC%88ECMO%EF%BC%89%E6%8A%80%E6%9C%AF/%E4%BD%93%E5%A4%96%E8%86%9C%E8%82%BA%E6%B0%A7%E5%90%88%EF%BC%88ECMO%EF%BC%89%E6%8A%80%E6%9C%AF%E4%B8%B4%E5%BA%8A%E5%BA%94%E7%94%A8%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882022%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 同名独立原件待核实。
 
 | 来源 | 当前文件 | 原文件名（版本线索） |
 | --- | --- | --- |

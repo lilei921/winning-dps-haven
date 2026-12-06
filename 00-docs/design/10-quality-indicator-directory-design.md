@@ -190,7 +190,7 @@ hospital-assessment/
 
 ### 5.1 政策专题与指标业务专题的关联
 
-政策层已实施的五章主题结构见 [设计 07](07-policy-knowledge-and-extraction.md#31-五章主题与专题粒度)：national 按五章业务主题组织派生知识，跨章原件完整上置；地方按实际专题及固定国家基线组织，NCIS 保留年度表单结构。02-indicators 仍使用现有六个稳定业务领域，不因政策目录编号、章节调整或政策版本变化而迁移指标定义。
+政策层已实施的五章主题结构见 [设计 07](07-policy-knowledge-and-extraction.md#31-五章主题与专题粒度)：national 按五章业务主题组织派生知识，跨章原件完整上置；地方按实际专题及固定国家基线组织，NCIS 保留年度表单结构。第三、第五章政策专题保留指南来源编号与分类；指南外独立政策不强行编号，具体以设计 07 及政策 README 为准。02-indicators 仍使用现有六个稳定业务领域，不因政策目录编号、章节调整或政策版本变化而迁移指标定义。
 
 | 政策主题（目标路径） | 指标知识导航 |
 | --- | --- |
@@ -262,7 +262,7 @@ README 不是迁移登记表，也不是重复政策正文或规则的知识副�
 | 下游研发导航 | 对应实际模型、ETL、BI 资产及必要源系统知识 |
 | 校验与确认 | 引用实际校验报告、适用版本及审批依据；未核实则说明 |
 
-神经系统专业示例：政策原件与提取链接到 01-policies/quality-indicators/national/03-specialty-qc/神经系统专业/ 下的 2020 年版；五个子专题使用 4.2 的业务索引；关键数据需求包括诊断、诊疗事件、手术操作、检查检验、药物治疗、临床评估、随访。对应现有 [标签前置 ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/) 的加工专题为 neu_qctag_inp_ep_cse、neu_qctag_inp_ci、neu_qctag_inp_pd、neu_qctag_inp_cas、neu_qctag_inp_cag。资产存在不表示已完整满足业务定义或已通过实际数据验证。
+神经系统专业示例：政策原件与提取链接到 01-policies/quality-indicators/national/03-specialty-qc/05-神经系统专业/ 下的 2020 年版；五个子专题使用 4.2 的业务索引；关键数据需求包括诊断、诊疗事件、手术操作、检查检验、药物治疗、临床评估、随访。对应现有 [标签前置 ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/) 的加工专题为 neu_qctag_inp_ep_cse、neu_qctag_inp_ci、neu_qctag_inp_pd、neu_qctag_inp_cas、neu_qctag_inp_cag。资产存在不表示已完整满足业务定义或已通过实际数据验证。
 
 ## 7. 专业文件与格式
 
