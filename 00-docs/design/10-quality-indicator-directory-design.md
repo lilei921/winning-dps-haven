@@ -262,7 +262,7 @@ README 不是迁移登记表，也不是重复政策正文或规则的知识副�
 | 下游研发导航 | 对应实际模型、ETL、BI 资产及必要源系统知识 |
 | 校验与确认 | 引用实际校验报告、适用版本及审批依据；未核实则说明 |
 
-神经系统专业示例：政策原件与提取链接到 01-policies/quality-indicators/national/03-specialty-qc/ 下的 2020 年版；五个子专题使用 4.2 的业务索引；关键数据需求包括诊断、诊疗事件、手术操作、检查检验、药物治疗、临床评估、随访。对应现有 [标签前置 ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/) 的加工专题为 neu_qctag_inp_ep_cse、neu_qctag_inp_ci、neu_qctag_inp_pd、neu_qctag_inp_cas、neu_qctag_inp_cag。资产存在不表示已完整满足业务定义或已通过实际数据验证。
+神经系统专业示例：政策原件与提取链接到 01-policies/quality-indicators/national/03-specialty-qc/神经系统专业/ 下的 2020 年版；五个子专题使用 4.2 的业务索引；关键数据需求包括诊断、诊疗事件、手术操作、检查检验、药物治疗、临床评估、随访。对应现有 [标签前置 ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/) 的加工专题为 neu_qctag_inp_ep_cse、neu_qctag_inp_ci、neu_qctag_inp_pd、neu_qctag_inp_cas、neu_qctag_inp_cag。资产存在不表示已完整满足业务定义或已通过实际数据验证。
 
 ## 7. 专业文件与格式
 

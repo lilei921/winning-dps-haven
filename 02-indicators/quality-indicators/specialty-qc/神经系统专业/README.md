@@ -22,11 +22,13 @@
 
 研发时根据指标的业务粒度和筛选条件读取本专题需求文件，按需引用 [共享语义](../../../semantics/) 和 [解析标准](../../../standards/)，再查找实际模型、ETL、BI 资产。未建立明确映射的下游实现不推定已完成。
 
+[癫痫政策专题](../../../../01-policies/quality-indicators/national/03-specialty-qc/神经系统专业/癫痫与惊厥性癫痫持续状态/README.md)：已建立专题转换、提取和待确认解读；并非 Human Gate 1 通过。
+
 ## 来源与已有资产
 
 本目录归集既有成果；迁移不代表重新校验或人工审批通过。
 
-政策提取：[神经系统疾病医疗质量控制指标（2020 年版）.csv](../../../../01-policies/quality-indicators/national/03-specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E7%96%BE%E7%97%85%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882020%20%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 原件：[神经系统疾病医疗质量控制指标（2020 年版）.pdf](../../../../01-policies/quality-indicators/national/03-specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E7%96%BE%E7%97%85%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882020%20%E5%B9%B4%E7%89%88%EF%BC%89.pdf)。
+政策提取：[神经系统疾病医疗质量控制指标（2020 年版）.csv](../../../../01-policies/quality-indicators/national/03-specialty-qc/神经系统专业/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E7%96%BE%E7%97%85%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882020%20%E5%B9%B4%E7%89%88%EF%BC%89.csv)。 原件：[神经系统疾病医疗质量控制指标（2020 年版）.pdf](../../../../01-policies/quality-indicators/national/03-specialty-qc/神经系统专业/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E7%96%BE%E7%97%85%E5%8C%BB%E7%96%97%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E6%8C%87%E6%A0%87%EF%BC%882020%20%E5%B9%B4%E7%89%88%EF%BC%89.pdf)。
 
 | 来源 | 当前文件 | 原文件名（版本线索） |
 | --- | --- | --- |
