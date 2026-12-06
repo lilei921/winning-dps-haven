@@ -2,33 +2,33 @@
 
 ## 国家基线、地方差异与 NCIS
 
-采用 [Baseline + Overlay](../../00-docs/design/07-policy-knowledge-and-extraction.md)：national/ 完整国家基线及配套依据；local/<省市>/ 完整原件、完整提取、-解读.md 和 -差异.csv；ncis/<年度>/ 独立调查与填报要求（非行政发文层级）。国家指标完整保留，地方未调整继承、明确调整仅在适用地方场景覆盖、新增扩展，不删除国家基线；各地方固定实际国家基线版本。NCIS 不默认覆盖任何行政政策。已按本结构完成资产迁移；以下索引指向实际文件。发文、生效、替代关系及实际指标差异仍待核实。
+采用 [Baseline + Overlay](../../00-docs/design/07-policy-knowledge-and-extraction.md)：national/ 完整国家基线及配套依据；local/<省市>/ 完整原件、完整提取、-解读.md 和 -差异.csv；ncis/<年度>/ 独立调查与填报要求（非行政发文层级）。国家基线要求完整保留（仓库现有资产不等于已证明完整覆盖），地方未调整继承、明确调整仅在适用地方场景覆盖、新增扩展，不删除国家基线；各地方固定实际国家基线版本。NCIS 不默认覆盖任何行政政策。以下索引指向当前实际资产。发文、生效、替代关系及实际指标差异仍待核实。
 
-按政策自身业务属性归集原件和结构化提取。保留政策名称及实际版本，Markdown 后续按需忠实转换。本次迁移不代表完成政策解读或审批。
+按政策自身业务属性归集原件和结构化提取。保留政策名称及实际版本，部分指南已按业务章节忠实拆分，其他原件按实际任务转换；归集、提取、解读和审批分别记录。
 
 - [国家政策及配套依据](national/README.md)；[地方政策](local/README.md)；[NCIS 年度采集](ncis/README.md)。
 - [专科及专项质控](national/03-specialty-qc/README.md)：27 份独立 PDF 及对应提取。
 - [医疗技术质控](national/05-medical-technology/README.md)：原第三章资料目录归集的 5 份、原第五章资料目录归集的 16 份原件及对应提取，不同年份不得互相替代。
 - [政策指标拆分规范](policy-pdf-parser-最终版.md)；[设计 07](../../00-docs/design/07-policy-knowledge-and-extraction.md)；[迁移记录](../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/README.md)。
 
-## 资产入口补充
+## 各来源入口与维护边界
 
-- [国家基线及配套资料完整清单](national/README.md)，含新增国家中医医院评审、OCR 辅助版和汇编版本。
+- [国家基线及配套资料清单](national/README.md)：五章导航、国家评审标准及辅助资料；详细资产由各章 README 维护。
 - [地方政策完整清单](local/README.md)，征求意见稿仅供预研。
 - [NCIS 2025 调查资料完整清单](ncis/2025/README.md)。
 - [01 质量指标核查协作.xlsx（历史固定版本）](https://github.com/lilei921/winning-dps-haven/blob/67640c089565258b0abe76f8698c440224734105/01-policies/quality-indicators/01%20%E8%B4%A8%E9%87%8F%E6%8C%87%E6%A0%87%E6%A0%B8%E6%9F%A5%E5%8D%8F%E4%BD%9C.xlsx)：已从当前分支移除，仅作为 Catalog 历史来源追溯，不作为正式政策证据。
 
 ## 五章业务导航
 
-三级医院评审标准及数据指标采集与评价指南是整个医疗质量指标业务板块的全局性知识，覆盖五章。地方实施细则归 local/<省市>/；第一、第二章现有提取各一份 CSV，已归对应章节主题；核心制度与年度改进目标归第二章主题。独立专科及医疗技术政策按自身业务属性组织，并可供其他质量管理场景复用。第一、二、四章保留指南分节，第三章保留指南 26 节顺序并以神经系统专业为内部拆分案例，第五章保留三节分类及节内原序号；指南未单列的独立政策不强行编号，完整来源映射见对应章节 README。
+三级医院评审标准及数据指标采集与评价指南是整个医疗质量指标业务板块的全局性知识，覆盖五章。地方实施细则归 local/<省市>/；第一、第二章章级历史提取各一份 CSV，分别已有六节、三节指南正文摘录；核心制度与年度改进目标归第二章第二节业务范围，原件和提取仍留章级并引用。独立专科及医疗技术政策按自身业务属性组织，并可供其他质量管理场景复用。第一、二、四章保留指南分节，第三章保留指南 26 节顺序并追加 Haven 导航编号 27（核医学专业），以神经系统专业为内部拆分案例，第五章保留三节分类及节内原序号；指南未单列的独立政策原则上不强行编号，完整来源映射见对应章节 README。
 
 | 正式章节 | 业务内容 | 当前政策资产入口 |
 | --- | --- | --- |
-| 第一章 | 资源配置与运行数据指标 | [01-resource-operation](national/01-resource-operation/README.md)，总体标准与指南 |
-| 第二章 | 医疗服务能力与医院质量安全指标 | [02-service-quality-safety](national/02-service-quality-safety/README.md)，总体标准与指南 |
-| 第三章 | 重点专业质量控制指标 | [03-specialty-qc](national/03-specialty-qc/README.md)，总体标准与指南 |
+| 第一章 | 资源配置与运行数据指标 | [01-resource-operation](national/01-resource-operation/README.md)：六节指南摘录、章级 CSV |
+| 第二章 | 医疗服务能力与医院质量安全指标 | [02-service-quality-safety](national/02-service-quality-safety/README.md)：三节指南摘录、章级 CSV、核心制度及年度目标 |
+| 第三章 | 重点专业质量控制指标 | [03-specialty-qc](national/03-specialty-qc/README.md)：26 个指南专业 + 27 核医学（补充）；神经系统案例 |
 | 第四章 | 单病种（术种）质量控制指标 | [04-single-disease](national/04-single-disease/README.md)，总体标准与指南、三节正文摘录；尚无独立政策原件 |
-| 第五章 | 重点医疗技术临床应用质量控制指标 | [05-medical-technology](national/05-medical-technology/README.md)，总体标准与指南 |
+| 第五章 | 重点医疗技术临床应用质量控制指标 | [05-medical-technology](national/05-medical-technology/README.md)：20 个指南条目、额外技术及来源差异 |
 
 章节业务映射不等于逐条确认政策适用性；具体指标、发文版本及正式引用范围以原件与指南核实为准。
 
@@ -53,9 +53,13 @@
 | [重点专业+核心制度.csv](national/%E9%87%8D%E7%82%B9%E4%B8%93%E4%B8%9A%2B%E6%A0%B8%E5%BF%83%E5%88%B6%E5%BA%A6.csv) | — | 历史汇总，未重新校验 |
 | [重点专业+核心制度.xlsx](national/%E9%87%8D%E7%82%B9%E4%B8%93%E4%B8%9A%2B%E6%A0%B8%E5%BF%83%E5%88%B6%E5%BA%A6.xlsx) | [CSV](national/%E9%87%8D%E7%82%B9%E4%B8%93%E4%B8%9A%2B%E6%A0%B8%E5%BF%83%E5%88%B6%E5%BA%A6.csv) | 历史汇总，未重新校验 |
 
+## 知识使用顺序
+
+先确定国家、地方或 NCIS 的适用来源及版本，再定位章、节、专业或技术；读取原件、固定来源的忠实 Markdown 及结构化提取，核验定义、公式、共享上下文和版本差异。完成政策解读与 Human Gate 1 后，再进入 [指标专题 Catalog](../../02-indicators/quality-indicators/catalog.md) 和指标解析。指南摘录、历史 CSV 和资产数量均不是审批或实际研发完成的证据。
+
 ## 专科及专项质控
 
-[第三章政策导航](national/03-specialty-qc/README.md) 按指南原有 26 节顺序维护专业政策、结构化提取及已有专题解读入口；指南未单列的独立专业政策不补编序号。具体文件、版本及缺失状态由第三章 README 就近维护，本总览不重复列出逐项文件。
+[第三章政策导航](national/03-specialty-qc/README.md) 按指南原有 26 节顺序维护专业政策、结构化提取及已有专题解读入口；核医学沿历史协作表顺序补充 Haven 导航编号 27，非指南原序号；其他独立专业政策原则上不补编序号。具体文件、版本及缺失状态由第三章 README 就近维护，本总览不重复列出逐项文件。
 
 ## 医疗技术质控
 
