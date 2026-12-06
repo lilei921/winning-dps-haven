@@ -6,7 +6,7 @@
 
 ## 质量指标概览（Catalog）
 
-[**catalog.md**](catalog.md) 是按医院评审五章组织的跨领域专题级业务索引，供 Human 与 Agent 浏览、检索和定位来源。保留 [01 质量指标核查协作.xlsx](../../01-policies/quality-indicators/01%20质量指标核查协作.xlsx)「目录」Sheet 的 49 条原记录（38 条有数量，历史复合指标共 959 个；11 条数量未登记），并结合 2025 版评审数据指标采集与评价指南 DOCX 和 Markdown 补充章节、版本、原书页码、55 个病种（术种）及重点医疗技术目录。来源、数量与覆盖边界统一在 Catalog 维护；不等同于当前政策总量、审批或研发进度。
+[**catalog.md**](catalog.md) 是按医院评审五章组织的跨领域专题级业务索引，供 Human 与 Agent 浏览、检索和定位来源。保留 [01 质量指标核查协作.xlsx（历史固定版本）](https://github.com/lilei921/winning-dps-haven/blob/67640c089565258b0abe76f8698c440224734105/01-policies/quality-indicators/01%20%E8%B4%A8%E9%87%8F%E6%8C%87%E6%A0%87%E6%A0%B8%E6%9F%A5%E5%8D%8F%E4%BD%9C.xlsx)「目录」Sheet 的 49 条原记录（38 条有数量，历史复合指标共 959 个；11 条数量未登记），并结合 2025 版评审数据指标采集与评价指南 DOCX 和 Markdown 补充章节、版本、原书页码、55 个病种（术种）及重点医疗技术目录。来源、数量与覆盖边界统一在 Catalog 维护；不等同于当前政策总量、审批或研发进度。
 
 原协作 Excel 完整保留，不是政策原件。源表 A、B、D 是概览信息，行号用于追溯；C、E、F、H–L、N–Q 为过程信息，不进入 Catalog；G、M 按内容区分，不整体导入指标业务定义。
 

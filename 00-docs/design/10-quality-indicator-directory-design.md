@@ -229,7 +229,7 @@ README 不是迁移登记表，也不是重复政策正文或规则的知识副�
 
 在质量指标根目录维护 [catalog.md](../../02-indicators/quality-indicators/catalog.md)，作为 README 之后供 Human 与 Agent 共同检索的 Markdown 表格型专题概览。按医院评审五章组织，保留业务领域、专题名称、来源原名与行号、历史复合指标数，并登记指南章节、版本、原书页码及表 9 序号。指南下级主题用于导航，不重复计算专题数量；不新增指标编码、Registry 或空目录。详细指标业务定义仍由专题 `indicators.csv` 负责；国家基线与地方覆盖遵循设计 07、08。
 
-初始来源为 [01 质量指标核查协作.xlsx](../../01-policies/quality-indicators/01%20质量指标核查协作.xlsx)「目录」Sheet，保留全部 49 条原记录、原始数量及来源行。A、B、D 直接提取，G、M 按数据需求、技术问题和过程状态分类，具体见 [质量指标总览](../../02-indicators/quality-indicators/README.md#质量指标概览catalog)。人员、进度、脚本生成与验证任务信息不进入 Catalog，原 Excel 不裁剪、不覆盖。
+初始来源为 [01 质量指标核查协作.xlsx（历史固定版本）](https://github.com/lilei921/winning-dps-haven/blob/67640c089565258b0abe76f8698c440224734105/01-policies/quality-indicators/01%20%E8%B4%A8%E9%87%8F%E6%8C%87%E6%A0%87%E6%A0%B8%E6%9F%A5%E5%8D%8F%E4%BD%9C.xlsx)「目录」Sheet，保留全部 49 条原记录、原始数量及来源行。A、B、D 直接提取，G、M 按数据需求、技术问题和过程状态分类，具体见 [质量指标总览](../../02-indicators/quality-indicators/README.md#质量指标概览catalog)。人员、进度、脚本生成与验证任务信息不进入 Catalog，原 Excel 已从当前分支移除，固定 Commit 保留历史来源，不重新复制或改写。
 
 补充来源为《三级医院评审标准（2025版）数据指标采集与评价指南》DOCX 及其 Markdown 转换版。按指南五章补全 55 个单病种（术种）和重点医疗技术索引，保留协作表额外专题；指南版本和原表发文线索并列，不互相覆盖。原表数量空值不等于零，指南病种/技术条目数不是复合指标数；出版指南不等同于正式政策原件，不据此确认政策适用性、指标编码、公式或审批。年度目标仍是应用关系，核心制度按实际领域归属。
 

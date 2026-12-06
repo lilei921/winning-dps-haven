@@ -8,7 +8,7 @@
 
 历史校验依据：[tianjin-validation.md](tianjin-validation.md)、[validation.md](validation.md)。校验报告不是重新审批的证据。
 
-已有 [门诊管理专业标签前置 ETL](../../../../05-etl/label-prep/specialty-qc/%E9%97%A8%E8%AF%8A%E7%AE%A1%E7%90%86%E4%B8%93%E4%B8%9A/)，需按实际指标和标签核对可复用关系，不代表已验收。
+已有 [门诊管理专业标签前置 ETL](../../../../05-etl/quality-indicators/specialty-qc/%E9%97%A8%E8%AF%8A%E7%AE%A1%E7%90%86%E4%B8%93%E4%B8%9A/)，需按实际指标和标签核对可复用关系，不代表已验收。
 
 研发时根据指标的业务粒度和筛选条件读取本专题需求文件，按需引用 [共享语义](../../../semantics/) 和 [解析标准](../../../standards/)，再查找实际模型、ETL、BI 资产。未建立明确映射的下游实现不推定已完成。
 
