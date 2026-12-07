@@ -7,7 +7,7 @@
 | 属性 | 内容 |
 | --- | --- |
 | 模型归属 | WiNEX（候选 HIS 分类，winning 厂商） |
-| 适用版本 | DF 登记 V1.0（真实产品/模型版本待核实） |
+| 适用版本 | WiNEX v6.0（按 v6.0 归类；DF 原登记 V1.0，实际产品版本待核实） |
 | 数据库 | Oracle |
 | Schema | WINDBA |
 | 表名 | `PERSONAL_IDENTITY` |

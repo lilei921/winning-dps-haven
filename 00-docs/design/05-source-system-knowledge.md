@@ -206,7 +206,7 @@ Source Discovery 纳入共享 source-system-analysis 候选能力；Agent 负责
 
 ## 迁移与验收
 
-当前实际资产位于 `03-sources/his/winning/winex/unknown/`（15 张 DF 快照表）和 `03-sources/his/winning/winex/v1.0/`（11 张表，含 WxP 查询来源与冲突记录）。V1.0 是作业登记值，HIS 分类和实际产品版本均待核实；unknown 批次未登记源系统版本。不可直接将二者合并或映射为 winning-60，也不可仅凭 MAHP、CHART 等表名拆分到病案、护理系统。
+当前实际资产位于 `03-sources/his/winning/winex/v6.0/`，共 26 张表：15 张来自原 `unknown` 批次的 DF 快照（`winex_batch1`），9 张来自 WiNEX-患者信息 DF 作业（原登记 V1.0），2 张来自 WxP 模型设计器元数据。2026-12-07 用户确认将上述批次统一归为 WiNEX v6.0；DF 原登记 V1.0 仅作为历史登记值保留，实际产品版本、HIS 分类与字段语义仍待核实。不可仅凭 MAHP、CHART 等表名拆分到病案、护理系统。
 
 迁移先清点原文件、引用、真实系统归属与版本证据；能确认的按两级语义路径迁移，暂不能确认的保留原事实和待核实路径。保留原始快照、冲突、来源与固定 Git 版本；迁移时修复实际相对链接，不因整理目录改变字段定义或删除未核实信息。新增系统及产品目录仅有真实资产时创建。
 

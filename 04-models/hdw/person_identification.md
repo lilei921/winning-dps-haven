@@ -13,7 +13,7 @@
 | Schema | `public` |
 | 表名 | `person_identification` |
 | 表说明 | —（来源未提供） |
-| 适用版本 | 未标明（作业的 V1.0 为 WiNEX 源系统版本，不代表 HDW 模型版本） |
+| 适用版本 | 未标明（作业原登记 V1.0，源模型已统一归入 WiNEX v6.0，不代表 HDW 模型版本） |
 | 作业角色 | 目标表 |
 | 快照状态 | DF 作业快照，待核实 |
 
@@ -23,7 +23,7 @@
 
 来自 PERSONAL_IDENTIFICATION；证件号直接映射，包含证件类型、来源与到期时间。
 
-相关模型：[person](person.md)、[PERSONAL_IDENTIFICATION](../../03-sources/his/winning/winex/v1.0/models/PERSONAL_IDENTIFICATION.md)、[VALUE_SET](../../03-sources/his/winning/winex/v1.0/models/VALUE_SET.md)、[basedata_organization](basedata_organization.md)、[value_mapping](value_mapping.md)。
+相关模型：[person](person.md)、[PERSONAL_IDENTIFICATION](../../03-sources/his/winning/winex/v6.0/models/PERSONAL_IDENTIFICATION.md)、[VALUE_SET](../../03-sources/his/winning/winex/v6.0/models/VALUE_SET.md)、[basedata_organization](basedata_organization.md)、[value_mapping](value_mapping.md)。
 
 ## 字段清单
 

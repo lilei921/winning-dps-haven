@@ -13,7 +13,7 @@
 | Schema | `public` |
 | 表名 | `person` |
 | 表说明 | C.11.9.01.01.1.001 个人信息 #PERSON# |
-| 适用版本 | 未标明（作业的 V1.0 为 WiNEX 源系统版本，不代表 HDW 模型版本） |
+| 适用版本 | 未标明（作业原登记 V1.0，源模型已统一归入 WiNEX v6.0，不代表 HDW 模型版本） |
 | 作业角色 | 目标表 |
 | 快照状态 | DF 作业快照，待核实 |
 
@@ -23,7 +23,7 @@
 
 主要来源 PERSON 与 PERSON_AGGREGATE；person_id 取 PERSON.PERSON_ID，idcard_no、identity_no 取 PERSON_AGGREGATE.IDCARD_NO，omrn/imrn 取汇总表，gender_code/name 通过 valueMapping，gender_no 通过 valueset。
 
-相关模型：[PERSON](../../03-sources/his/winning/winex/v1.0/models/PERSON.md)、[PERSON_AGGREGATE](../../03-sources/his/winning/winex/v1.0/models/PERSON_AGGREGATE.md)、[VALUE_SET](../../03-sources/his/winning/winex/v1.0/models/VALUE_SET.md)、[value_mapping](value_mapping.md)、[basedata_organization](basedata_organization.md)。
+相关模型：[PERSON](../../03-sources/his/winning/winex/v6.0/models/PERSON.md)、[PERSON_AGGREGATE](../../03-sources/his/winning/winex/v6.0/models/PERSON_AGGREGATE.md)、[VALUE_SET](../../03-sources/his/winning/winex/v6.0/models/VALUE_SET.md)、[value_mapping](value_mapping.md)、[basedata_organization](basedata_organization.md)。
 
 ## 字段清单
 

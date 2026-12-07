@@ -7,7 +7,7 @@
 | 属性 | 内容 |
 | --- | --- |
 | 模型归属 | WiNEX（候选 HIS 分类，winning 厂商） |
-| 适用版本 | DF 登记 V1.0；WxP 模型设计器元数据版本未知，两者是否同版待核实 |
+| 适用版本 | WiNEX v6.0（按 v6.0 归类；DF 原登记 V1.0，WxP 元数据原未登记版本） |
 | 元数据来源 | WxP 模型设计器，实体 classId `4bf6ef1f-6a49-4266-2ca8-8bfc92440a8a` |
 | 画布 | `患者档案`（canvasId `7526BD84-715A-4F39-98FC-C7586E9DD85E`），moduleName `WiNEX HIS` |
 | 表名 | `PERSON_MERGE_FILE` |

@@ -36,21 +36,21 @@
 
 | 来源表 | 依赖 Task | 模型快照 |
 | --- | --- | --- |
-| `WINDBA.APPOINTMENT` | appointment | [50 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/APPOINTMENT.md) |
-| `WINDBA.CHART_ITEM_VALUE` | chart_item_value | [47 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/CHART_ITEM_VALUE.md) |
-| `WINDBA.CHART_MAIN` | chart_main | [90 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/CHART_MAIN.md) |
-| `WINDBA.CLIBASIC_SURGERY` | clibasic_surgery | [40 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/CLIBASIC_SURGERY.md) |
-| `WINDBA.CLIBASIC_SURG_ENC_INFO` | clibasic_surg_enc_info | [48 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/CLIBASIC_SURG_ENC_INFO.md) |
-| `WINDBA.CLINICAL_ORDER` | clinical_order | [101 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/CLINICAL_ORDER.md) |
-| `WINDBA.CLINICAL_ORDER_ITEM` | clinical_order_item | [63 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/CLINICAL_ORDER_ITEM.md) |
-| `WINDBA.CYCLE_EMERGENCY_RESCUE_STATUS` | cycle_emergency_rescue_status | [35 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/CYCLE_EMERGENCY_RESCUE_STATUS.md) |
-| `WINDBA.DIAGNOSIS_ENCOUNTER` | diagnosis_encounter | [12 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/DIAGNOSIS_ENCOUNTER.md) |
-| `WINDBA.INPAT_ADMITTED` | inpat_admitted | [15 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/INPAT_ADMITTED.md) |
-| `WINDBA.INP_CLI_ORDER_ITEM_EXT` | inp_cli_order_item_ext | [74 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/INP_CLI_ORDER_ITEM_EXT.md) |
-| `WINDBA.MAHP_DMTS_COST` | mahp_dmts_cost | [83 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/MAHP_DMTS_COST.md) |
-| `WINDBA.MRAS_BUSINESS_DEATH` | mras_business_death | [44 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/MRAS_BUSINESS_DEATH.md) |
-| `WINDBA.OUTPATIENT_ENCOUNTER` | outpatient_encounter | [96 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/OUTPATIENT_ENCOUNTER.md) |
-| `WINDBA.OUTPATIENT_RECORD` | outpatient_record | [98 字段（待核实）](../../../03-sources/his/winning/winex/unknown/models/OUTPATIENT_RECORD.md) |
+| `WINDBA.APPOINTMENT` | appointment | [50 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/APPOINTMENT.md) |
+| `WINDBA.CHART_ITEM_VALUE` | chart_item_value | [47 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/CHART_ITEM_VALUE.md) |
+| `WINDBA.CHART_MAIN` | chart_main | [90 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/CHART_MAIN.md) |
+| `WINDBA.CLIBASIC_SURGERY` | clibasic_surgery | [40 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/CLIBASIC_SURGERY.md) |
+| `WINDBA.CLIBASIC_SURG_ENC_INFO` | clibasic_surg_enc_info | [48 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/CLIBASIC_SURG_ENC_INFO.md) |
+| `WINDBA.CLINICAL_ORDER` | clinical_order | [101 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/CLINICAL_ORDER.md) |
+| `WINDBA.CLINICAL_ORDER_ITEM` | clinical_order_item | [63 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/CLINICAL_ORDER_ITEM.md) |
+| `WINDBA.CYCLE_EMERGENCY_RESCUE_STATUS` | cycle_emergency_rescue_status | [35 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/CYCLE_EMERGENCY_RESCUE_STATUS.md) |
+| `WINDBA.DIAGNOSIS_ENCOUNTER` | diagnosis_encounter | [12 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/DIAGNOSIS_ENCOUNTER.md) |
+| `WINDBA.INPAT_ADMITTED` | inpat_admitted | [15 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/INPAT_ADMITTED.md) |
+| `WINDBA.INP_CLI_ORDER_ITEM_EXT` | inp_cli_order_item_ext | [74 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/INP_CLI_ORDER_ITEM_EXT.md) |
+| `WINDBA.MAHP_DMTS_COST` | mahp_dmts_cost | [83 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/MAHP_DMTS_COST.md) |
+| `WINDBA.MRAS_BUSINESS_DEATH` | mras_business_death | [44 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/MRAS_BUSINESS_DEATH.md) |
+| `WINDBA.OUTPATIENT_ENCOUNTER` | outpatient_encounter | [96 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/OUTPATIENT_ENCOUNTER.md) |
+| `WINDBA.OUTPATIENT_RECORD` | outpatient_record | [98 字段（待核实）](../../../03-sources/his/winning/winex/v6.0/models/OUTPATIENT_RECORD.md) |
 
 ## 目标表清单（15 张，去重）
 
@@ -76,5 +76,5 @@
 
 - 25 个 Sheet 的表头和列序与 DF export-schema.json 一致；非空表全部转换，BIGINT 保持字符串，整数按类型保存，Excel 日期转为无时区 ISO 时间（4111 个单元格），14 个科学计数法整数按精确十进制转换。原始 Excel 保留。
 - 本批为普通库表同步，不是 ExecuteScript 作业，无独立 SQL 脚本需要拆分；过滤条件、列映射与节点连线保留在 JSON。
-- 已按表 ID 关联全部 1,822 条字段记录：源端 896、目标端 926，输出 30 份表级 Markdown。源系统版本未登记，暂归 unknown；目标按独立 ODS 模型目录 04-models/ods_win60 组织。字段级模型不等同数据库完整 DDL。
+- 已按表 ID 关联全部 1,822 条字段记录：源端 896、目标端 926，输出 30 份表级 Markdown。源系统版本未登记，源模型已统一归入 WiNEX v6.0；目标按独立 ODS 模型目录 04-models/ods_win60 组织。字段级模型不等同数据库完整 DDL。
 - 未连接真实数据库，尚未通过 catalog 核实模型结构或执行 DF 导入回放。

@@ -7,7 +7,7 @@
 | 属性 | 内容 |
 | --- | --- |
 | 模型归属 | WiNEX（winning；沿用仓库 HIS 产品分类） |
-| 适用版本 | 未登记，待核实 |
+| 适用版本 | WiNEX v6.0（按 v6.0 归类；原未登记版本） |
 | 数据库类型 | Oracle |
 | Schema | `WINDBA` |
 | 表名 | `CLIBASIC_SURG_ENC_INFO` |
