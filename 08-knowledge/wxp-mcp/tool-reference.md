@@ -103,6 +103,25 @@
 - **体积**：单次 230 KB～1.7 MB（画布越大越大），必然超限落盘；不要内联读取。
 - **与 `model_analyze` 的字段差异**：`model_analyze.context.existingModelsInComponent[].fields` **缺少审计字段**（`CREATED_AT/BY`、`MODIFIED_AT/BY`、`HOSPITAL_SOID`、`IS_DEL` 等），且不含类型说明的 `description`。采集完整模型必须用 `table_analysis`，不能用 `model_analyze` 的字段列表代替。
 - **采集技巧**：对同一画布的任一表调用一次，就能得到画布内绝大多数表；`canvasTables` 可能比 `existingModelsInComponent` 少几张（实测 119 vs 126），差异表需逐表补采。
-- **ENAME 限制**：**没有"模块 → 画布列表"的枚举接口**。`model_query_canvas_info` 只支持画布名或表名**精确**查询（通配符 `*` 无效）；`model_query_class_id` 必须给表名。定位模块下的画布只能靠已知实体反查 `model_analyze.context`（`moduleName` + `component`）。
+- **枚举限制**：当前 wxp-mcp 没有模块下画布列表的枚举工具。`model_query_canvas_info` 支持按画布名或表名精确查询，`model_query_class_id` 需要表名。已知实体可通过 `model_analyze.context` 反查模块和画布；全量目录可以在模型设计器中递归展开后读取，包含没有实体的画布。
 - **实证（2026-12-07，moduleName=`WiNEX HIS`）**：画布「患者档案」127 表 / 1871 字段；画布「账户中心」16 表 / 271 字段；两画布 moduleName 相同但 component 不同，说明**一个模块可以有多个画布**。采集结果落在 `03-sources/his/winning/winex/v6.0/models/`。
+
+## 13. 模型设计器画布目录与表数量
+
+- 2026-12-07 递归展开 WiNEX HIS 目录得到 129 个画布，其中业务态 69、定义态 58、应急管理 2；逐画布明细见 [统计清单](winex-his-canvas-table-count.md)。
+- 逐个打开画布，读取实体节点的表名，在画布内去重。统计包括引用实体和标记为不生成物理表的实体，排除视图及说明图形；14 个画布计数为 0。
+- 画布表数量之和为 1,713，画布之间可能重复，未计算全模块去重总数。目录和表数量均为采集时快照。
+- 「患者档案」本次画布节点统计为 128 张表。上文 127 表是先前表结构采集结果，`model_analyze` 的 126 是其 `existingModelsInComponent` 返回条数，三次结果的集合差异尚未逐项核对。
+
+## 14. 模块画布枚举与逐画布表计数（2026-12-07 新增，ego-browser）
+
+- **背景**：wxp-mcp 没有"模块 → 画布列表"接口，`model_query_canvas_info(projectName="WiNEX", canvasName="病案管理")` 返回 0；模块下画布只能从模型设计器目录树读取。
+- **入口**：WxP 运营平台 `https://wxpcpp.winning.com.cn:2443/login/`，登录后进入 `/cloud/wxp-ops/index.html#/page/model-designer`，模型设计器在 iframe 内（`/mdclient/app/win/mdDesigner?ssoToken=...`）。同源，`page.evaluate` 可直接读 `iframe.contentDocument`。
+- **目录树**：`ul.ltree`，节点 `li` 的 id 为 `treenode_metaDataTree<UUID>`（下划线形式）；图标区分类型：`new_package.svg` 目录、`new_file.svg` 画布、`component_review_resources.svg` 审核中画布、`new_domain.svg` 模块。懒加载：点击 `:scope > span.switch` 展开，子节点出现在 `:scope > ul > li`。
+- **逐画布计数**：点击画布 `<a>` 触发 `POST /mdclient/core`（`requestType=processEvent`，响应 0.5～4.5 MB）。取 `contents[0].pagemeta.exec[1]`，内容是 `setOptions({...})` 字符串，去掉函数名前缀与末尾括号后 `JSON.parse`；其中 `componentId`（画布 ID + `_0`）、`componentName`、`dmClass[]`（画布实体数组）可用。按 `dmClass[].defaulttblname` 去重即画布表数。
+- **计数口径核对**：`dmClass.length` 含画布全部实体（含引用实体），与 `table_analysis` 的 `canvasTables`（不含被分析表自身）+ 1 相等；`model_analyze.context.existingModelsInComponent` 也不含自身。实测「病案无纸化主数据」三者均为 70/69/69。
+- **执行限制**：单次 `page.evaluate` 约 15 秒上限，批量打开画布时每次 evaluate 只处理 1～3 张，勿一次遍历整个模块。
+- **实证结果**：病案管理 14 画布 / 680 表；WiNEX护理文书 26 画布（业务态 9、定义态 12、护理智能体 5，含 2 个审核中）/ 535 表。明细见 [病案管理清单](winex-medical-records-canvas-table-count.md)、[护理文书清单](winex-nursing-doc-canvas-table-count.md)。
+- 2026-12-07 对病案管理模块使用相同口径，递归读取 14 个画布，画布内数量之和与跨画布按表名去重数量均为 680。`model_query_canvas_info` 抽查 3 个实体的画布 ID 与目录结果一致，完整路径及 ID 见 [病案管理清单](winex-medical-records-canvas-table-count.md)。
+- 同日对 `WiNEX电子病历` 递归读取 38 个画布，画布内数量之和为 654，跨画布按表名不区分大小写去重为 643。`model_query_canvas_info` 查询同名“病历模板”返回的路径和 ID 与目录结果一致；完整路径及 ID 见 [电子病历清单](winex-emr-canvas-table-count.md)。
 
