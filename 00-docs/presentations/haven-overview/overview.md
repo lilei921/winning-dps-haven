@@ -1,0 +1,600 @@
+# Haven 建设方案与实践规划 · 汇报内容母版
+
+> 日期：2026-12-07；设计基线：[`215e801d2070629c00c2e187cb60dedce0b9e9ad`](https://github.com/lilei921/winning-dps-haven/commit/215e801d2070629c00c2e187cb60dedce0b9e9ad)。
+> 本文为汇报材料，不是新增设计规则。当前处于 Exploration / Brainstorming，真实闭环、Agent 能力及成效尚待实证。
+
+## 汇报视图
+
+- [领导汇报版 HTML](leadership.html)：16 个主题页，20～30 分钟，聚焦业务挑战、整体架构、价值、进展及试点支持。
+- [团队讲解版 HTML](team.html)：39 个主题页，60～90 分钟，聚焦专业设计、工作方法、案例演示及验收。
+
+## 统一叙事
+
+WHY → WHAT → HOW → CASE → VALUE → ROADMAP。Human / Agent 使用同一套可信知识和工程资产，复用原生平台，实际业务结果独立验证，合格增量持续回流。
+
+## 01 · Haven
+
+**面向数据产品全生命周期的 AI-Native 研发与交付体系**
+
+| 主题 | 内容 |
+| --- | --- |
+| 业务目标 | 可信数据产品 |
+| 工程目标 | 知识和工程资产复用 |
+| 组织目标 | 持续积累专业能力 |
+
+讲解与边界：用一句话界定 Haven：以知识和工程资产为基础，以人机协同为执行方式，以实际业务结果为验收依据。当前是设计与验证阶段，不是生产上线发布。
+
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/02-workspace-architecture.md)
+
+## 02 · 医疗数据产品：跨专业、跨系统、跨现场
+
+**三大业务领域共享数据工程能力，但政策、统计口径和数据来源存在真实差异。**
+
+| 主题 | 内容 |
+| --- | --- |
+| 医疗质量指标 | 医院评审、专科质控、单病种、医疗技术、NCIS |
+| 运营决策 | 运营分析、管理决策与业务应用 |
+| 公立医院绩效考核 | 绩效监测、指标统计与评价分析 |
+
+政策与业务需求 → 源系统与数据事实 → 模型及加工 → 数据产品与业务应用
+
+讲解与边界：从自身业务出发，而不是从 AI 模型或工具功能出发。除 BI 外，也存在患者 360 等数据服务及应用场景；本次优先验证质量指标。
+
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/02-workspace-architecture.md)、[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/07-policy-knowledge-and-extraction.md)
+
+## 03 · 真正的挑战在知识、协作和交付
+
+**AI 能提升个人执行效率，但如果上下文不可信、业务契约不清晰，错误可能被放大。**
+
+| 挑战 | 典型表现 | 潜在影响 |
+| --- | --- | --- |
+| 知识分散 | 政策、表格、SQL、作业及经验分散 | 查找与理解成本 |
+| 协作断层 | 产品、模型、开发、实施上下文不同 | 信息传递损失 |
+| 语义偏差 | 政策、指标、标签、SQL、BI 可能不一致 | 数据质量风险 |
+| 现场差异 | 厂商、产品、版本与部署差异 | 重复适配 |
+| 经验未回流 | 现场问题处理未成为通用资产 | 重复投入 |
+| 验证不足 | 只核对运行成功或聚合数 | 定位与验收困难 |
+
+讲解与边界：语义差异已在神经系统案例的静态分析中观察到；其余挑战属于待实测的业务假设，不能当成全团队已有量化结论。
+
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/01-design-principles.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/08-indicator-knowledge-and-analysis.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 04 · 从个人 AI 提效，走向组织工作模式升级
+
+**不是重建数据平台、不是简单的知识库、也不是只让 AI 写 SQL。**
+
+| 传统模式（对照假设） | AI-Native 目标模式 |
+| --- | --- |
+| 知识主要由个人掌握 | 专业知识形成可版本化共享资产 |
+| 以项目组织资料 | 以业务语义组织资产 |
+| 人工查找、传递上下文 | Human / Agent 按任务共享可信上下文 |
+| 重复研发及现场适配 | 已有资产优先、最小差异研发 |
+| 经验随项目结束 | 实践验证、知识持续回流 |
+
+讲解与边界：AI-Native 不等于无人化。工作模式目标是知识资产化、研发工程化、专业协作、实施复用和受控人机协同。
+
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/02-workspace-architecture.md)
+
+## 05 · 四个逻辑域，一套协作闭环
+
+**TFS 管任务，Human / Agent 做专业工作，Haven / Git 管共享资产，实际系统承担运行和验证。**
+
+逻辑关系：TFS → 专业执行；专业执行 ↔ Haven / Git、专业执行 ↔ DF / BI / DB；独立验证与知识回流贯穿各域。
+
+讲解与边界：这不是物理部署拓扑。专业执行者同时按需读取资产、调用实际系统；验证贯穿研发与交付，合格的增量才回流。不要将 Git 或 Agent 的声明当成运行事实。
+
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/02-workspace-architecture.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/03-roles-and-collaboration.md)
+
+## 06 · 三个权威事实来源不能相互替代
+
+**交付通过 TFS 关联固定 Git 版本及实际运行证据。**
+
+| 事实 | 权威来源 | 例子 |
+| --- | --- | --- |
+| 任务与决策 | TFS | 责任、审批、验收范围、Work Item |
+| 知识与工程资产 | Haven / Git | Commit、Tag、路径、适用条件 |
+| 实际运行与数据 | DF / BI / DB | 配置、日志、水位、数据查询结果 |
+
+讲解与边界：Git Commit 不等于审批通过；TFS 完成不等于真实部署成功；运行成功也不等于业务计算正确。
+
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/02-workspace-architecture.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/03-roles-and-collaboration.md)
+
+## 07 · 两个基础输入共同约束工程实现
+
+**政策和业务需求定义要解决什么；实际源系统定义能取得什么数据及其语义。**
+
+政策/业务需求 → 指标定义；实际源系统 → 源模型及取数；两者共同约束模型、ETL、BI / 数据产品。
+
+讲解与边界：业务语义不能由技术实现反推修改。缺少源字段时，产品与实施、开发共同核实限制并裁决业务方案。此图是资产依赖关系，不是数据库物理链路。
+
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/02-workspace-architecture.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/05-source-system-knowledge.md)
+
+## 08 · 从实际业务问题推导最小充分设计
+
+**First Principles、KISS、YAGNI：当前是设计验证阶段，不为未形成的历史兼容承诺增加抽象。**
+
+| 主题 | 内容 |
+| --- | --- |
+| First Principles | 实际业务目标、数据事实、约束和成本 |
+| KISS / YAGNI | 复用原生能力，不预建平台、Registry、编排引擎 |
+| Specialist Focus | 角色负责专业判断，按实际任务协作 |
+| One Rule One Owner | 规则由唯一权威维护处拥有，不复制 |
+
+讲解与边界：设计原则不是机械检查清单。真实外部契约、政策原件、已确认事实和安全约束必须保留；不为历史包袱保留无价值机制。
+
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/01-design-principles.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/03-roles-and-collaboration.md)
+
+## 09 · 目录本身就是知识、索引和上下文
+
+**让 Human 与 Agent 能够依业务语义发现资产，而不是每次遍历全部仓库。**
+
+| 原则 | 落地方式 |
+| --- | --- |
+| Semantic Path / Business First | 业务对象优先，稳定且有意义的系统、专题、厂商和版本命名 |
+| Flat First | 平级文件与目录混合，真实内容出现后再拆分 |
+| Context Locality | 说明、源引用和适用差异就近维护 |
+| One Rule One Owner | README 负责导航，业务定义与技术实现各自唯一维护 |
+
+讲解与边界：路径是知识的一部分，但不是全部兼容条件。任务按 README、业务专题、固定引用渐进加载；不要求复制所有规则或建设统一图谱。
+
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/01-design-principles.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/09-etl-assets-and-directory-design.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/10-quality-indicator-directory-design.md)
+
+## 10 · 共享资产体系：业务知识驱动工程
+
+**00–10 按专业权威归属组织，让知识可追溯、实现可复用、经验可回流。**
+
+| 资产组 | 目录 | 内容 |
+| --- | --- | --- |
+| 设计与治理 | 00-docs | 原则、架构、流程、协作契约 |
+| 业务及源系统知识 | 01-policies / 02-indicators / 03-sources | 政策、指标、源系统及取数语义 |
+| 工程资产 | 04-models / 05-etl / 06-bi | 模型、SQL、DF Job、BI 口径和画布 |
+| 应用与实践 | 07-use-cases / 08-knowledge | 应用场景、DF/BI 知识、验证方法和经验 |
+| 能力及执行上下文 | 09-agent-assets / 10-config | Agent、Skill、工具引用、现场与环境 |
+
+讲解与边界：资产目录是设计的体现，不是设计的目的。没有真实资产不预建空细分目录；不要提交患者明细或真实敏感现场配置。
+
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/02-workspace-architecture.md)、[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/08-indicator-knowledge-and-analysis.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/09-etl-assets-and-directory-design.md)
+
+## 11 · 政策知识：从原文到可信的专业解读
+
+**原件、忠实转换、结构化提取与专业判断分别表达，政策解读不等于指标解析。**
+
+原件及适用版本 → 忠实 Markdown → 适用的 7 列提取 → 差异解读 → Human Gate 1
+
+| 政策组织 | 规则 |
+| --- | --- |
+| 国家基线 | 保留国家正式政策和适用历史依据 |
+| 地方覆盖 / 扩展 | 在适用国家基线基础上确认地方调整与新增；不全局覆盖国家定义 |
+| NCIS 年度采集 | 独立采集及映射要求，不视为与国家、地方并列行政层级 |
+
+讲解与边界：大型政策按业务专题、条款细粒度组织，保留原章节编号及原文定位。具体替代、废止、生效及地方适用关系必须核实正式依据。
+
+依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/07-policy-knowledge-and-extraction.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/10-quality-indicator-directory-design.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/11-policy-indicator-lifecycle.md)
+
+## 12 · 指标业务定义独立于政策和技术实现
+
+**业务对象决定知识归属，语义决定是否复用，政策来源决定适用范围。**
+
+已审批政策 / 已确认业务需求 → 统一指标语义与标签 → 标准、字典及自动校验 → Human Gate 2
+
+| 对象 | 权威内容 |
+| --- | --- |
+| 政策提取 | 01：原文出处、提取和解读 |
+| 业务定义 | 02：42 列业务定义、统计对象、公式、时间、过滤、标签与数据需求 |
+| 技术口径 | 06：实际计算、维度及呈现 |
+| 映射 | 固定政策版本、指标编码与实际适用关系 |
+
+讲解与边界：国家、地方、NCIS 或医院场景若真实业务语义相同可复用；存在真实差异则保留，不强行合并。现有标准和字典版本关系仍需产品确认。
+
+依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/08-indicator-knowledge-and-analysis.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/10-quality-indicator-directory-design.md)
+
+## 13 · 源系统知识：以实际兼容性为依据
+
+**同一医院的多个系统可能来自不同厂商和版本，不能仅依据产品名判断兼容。**
+
+| 维度 | 需要维护的知识 |
+| --- | --- |
+| System | HIS、EMR、MR、LIS、PACS 等 |
+| Vendor / Product / Version | 厂商、具体产品、产品版本和兼容族 |
+| Schema / Semantics | 表、字段、键、粒度、枚举、状态及时间语义 |
+| Differences / Evidence | 补丁、现场差异、取数方法、限制及证据 |
+
+讲解与边界：03-sources 记录业务系统自身模型；04-models 记录数据仓库模型。最新仓库已记录 WiNEX v6.0 归档及源模型积累，但不等于现场数据兼容性完成验证。
+
+依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/05-source-system-knowledge.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 14 · 数据模型：明确源、目标与实际数据链路
+
+**政策与源系统知识共同约束模型契约；模型归属不等同于作业归属。**
+
+| 模型层 | 定位 |
+| --- | --- |
+| 03-sources | 源系统自身表及语义 |
+| 04-models / ODS | 特定场景独立 ODS，和 HDW 平级 |
+| 04-models / HDW | 基础数据整合、共享数据资产 |
+| 04-models / ODR | DWS / ADS / DIM 等面向应用的模型 |
+| BI / 数据服务 | 技术指标、画布及其他数据应用 |
+
+讲解与边界：一般链路为业务系统→HDW；湖仓适用时业务系统→湖→HDW；标签前置按实际链路使用独立 ODS 或 HDW。不能假定所有数据必须经过全部层。
+
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/02-workspace-architecture.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/09-etl-assets-and-directory-design.md)
+
+## 15 · ETL：Job 交付完整性，Task 复用粒度
+
+**按业务目标和实际系统组合组织实现，避免把同一 Task 的多个版本分散维护。**
+
+| 工程对象 | 职责 |
+| --- | --- |
+| Job | 原生作业配置、依赖、调度、完整交付 |
+| Task | 研发、比较差异及复用边界 |
+| SQL | 便于专业评审和维护的实际逻辑 |
+| JSON / 原始导出 | 原生配置快照，保留导入导出所需事实 |
+| 依赖清单 | 关联源系统、模型和兼容性证据 |
+
+讲解与边界：专科质控已有 Task 优先迁移；SQL 与实际原生配置应同步核实，不能只改 Git 而未同步真实 DF。选取不同 Task 组合时需核实完整 Job。
+
+依据：[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 16 · BI 与其他数据应用：复用语义，而不是复制口径
+
+**将经过确认的指标业务定义、模型契约和技术口径关联，支持画布与其他业务应用。**
+
+| 主题 | 内容 |
+| --- | --- |
+| 06-bi | 技术口径、指标计算、画布配置、发布及验证 |
+| 07-use-cases | 患者 360 等实际业务应用与复用机会 |
+| 08-knowledge | DF / BI 原生产品知识、通用研发及验证方法 |
+
+讲解与边界：技术口径归工程实现，不能在 BI 中擅自改变业务统计对象；应用价值不限于 BI。实际 API、配置导入导出、发布和调试能力需实测。
+
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/02-workspace-architecture.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/04-platform-capabilities.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/08-indicator-knowledge-and-analysis.md)
+
+## 17 · 五类专业角色：明确职责与交付物
+
+**角色表示专业责任，不等于固定岗位或固定 Agent 数量。**
+
+| 角色 | 责任 | 交付物 |
+| --- | --- | --- |
+| 产品 | 政策、指标语义及业务决策 | 政策解读、指标定义及审批 |
+| 模型设计 | 粒度、关系、模型契约 | 模型及必要变更 |
+| 数据开发 | SQL、DF、BI 研发、自测 | 工程资产、调试证据 |
+| 实施验证 | 选型、适配、独立核对及验收 | 选型清单、检出结果、结论 |
+| 工具研发 | 原生平台与工具能力 | 可验证工具能力 |
+
+讲解与边界：研发人员可以兼任验证角色，但不能省略独立预期与真实证据。职责聚焦，按任务实际缺口交接，不要求所有任务经过所有角色。
+
+依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/03-roles-and-collaboration.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 18 · Human、Agent、Skill、Tool 各司其职
+
+**把语义决策与确定性操作分离，专业角色拥有责任，工具承担可靠执行。**
+
+| 主题 | 内容 |
+| --- | --- |
+| Human | 业务决策、责任承担、必要审批及授权 |
+| Agent | 专业理解、语义判断、分析及执行 |
+| Skill | 可复用的专业场景工作方法 |
+| Tool | 确定性查询、配置、执行、取证 |
+
+讲解与边界：Instructions 定义专业职责和边界，Skill 引用专业规范而非复制，Tool 复用原生 API / MCP / GUI；强制权限由 Runtime、API 和数据库控制。
+
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/01-design-principles.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/03-roles-and-collaboration.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/04-platform-capabilities.md)
+
+## 19 · 门禁：把必要判断与证据放在正确位置
+
+**以准入、执行边界、交付门禁及必要 Human Gate 保障可信交接，不新增审批引擎。**
+
+Entry Gate → 专业执行 / Execution Boundary → Exit Gate → Handoff
+
+| 门禁 | 要求 |
+| --- | --- |
+| Entry | 任务范围、已确认依据、必要授权及输入 |
+| Execution | 按授权操作；明确环境；不擅自改业务语义 |
+| Exit | 交付物、证据、版本、限制与结论 |
+| Human Gate 1 / 2 | 政策解读和指标业务定义正式审批 |
+
+讲解与边界：PASS / FAIL / BLOCKED 必须基于证据。TFS 管理任务及审批，原生平台执行权限约束。具体映射及 Agent Eval 待实证。
+
+依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/03-roles-and-collaboration.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/11-policy-indicator-lifecycle.md)
+
+## 20 · 以可信资产交接，而不是口头上下文
+
+**交接明确责任、输入版本、交付物、证据和待解决事项。**
+
+| 交接 | 最小输入 / 输出 |
+| --- | --- |
+| 产品 → 模型 / 开发 | 已确认指标定义、政策来源、标签与数据需求 |
+| 模型 → 开发 | 目标粒度、字段、键、增量契约 |
+| 开发 → 实施验证 | 固定工程版本、依赖、适用条件、自测及限制 |
+| 验证 → 对应责任人 | 独立预期、实际结果、首个差异、证据 |
+| 交付 → 回流 | 实际交付版本、验收及可复用增量 |
+
+讲解与边界：交接不强制 JSON/YAML 协议。业务语义问题回产品，模型问题回模型设计，通用工程缺陷回数据开发，工具问题回工具研发。
+
+依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/03-roles-and-collaboration.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/06-release-and-implementation-reuse.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 21 · 政策变化不意味着全链路重做
+
+**政策版本变化、指标语义变化、工程实现变化是独立判断；按影响范围进行最小增量研发。**
+
+政策差异 → Human Gate 1 → 指标语义差异 → Human Gate 2 → 按实际缺口复用或增量研发 → 必要验证、发布与回流。
+
+讲解与边界：核实原件和适用范围、差异解读、Human Gate 1、指标分析与 Human Gate 2。语义不变时可更新映射并复用已有实现；语义变化后也只改受影响资产。运营需求可从已确认业务定义直接进入。
+
+依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/08-indicator-knowledge-and-analysis.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/11-policy-indicator-lifecycle.md)
+
+## 22 · 数据开发：从确认的业务语义到可复用工程资产
+
+**检索优先、按差异研发、实际调试、自测及版本化交付。**
+
+已确认定义 → 检索 / Source Discovery → 模型及差异分析 → SQL / ETL / BI → 实际调试及自测 → Commit & Push
+
+| 关键判断 | 处理方式 |
+| --- | --- |
+| 已有模型和实现满足 | 复用，不重做 |
+| 源知识不足 | 获准 Source Discovery，必要时补充源模型 |
+| 模型或实现缺口 | 在专业责任和授权范围内增量修改 |
+| 运行或自测未通过 | 记录问题、证据及限制，修复再验证 |
+
+讲解与边界：示范研发任务可以独立启动，依赖已确认的正式业务依据。Git 提交不代替实际 DF/BI 运行证据；涉及业务语义变化反馈产品。
+
+依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)
+
+## 23 · Source Discovery：没有源模型也可以逐步积累
+
+**从获准实际数据源出发，逐步沉淀可核实的源模型及取数知识。**
+
+识别环境及数据源 → Metadata 查询 → 有界 Data Profiling → 语义与取数核实 → 03-sources 增量回流
+
+讲解与边界：源模型是可选输入；真实数据源和授权才是探索前提。结构不自动证明业务语义。核实粒度、关联基数、枚举及时间，必要业务语义由责任人确认。未知不伪装为已核实。
+
+依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/04-platform-capabilities.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/05-source-system-knowledge.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 24 · 实施验证：从现场真实条件出发
+
+**与数据开发连续或独立启动，先核实适用业务，再选择最小改动的实现，最后独立验证。**
+
+现场系统清单 → 兼容性与最小改动选型 → 环境选择及差异适配 → 配置 / 调试 → 检出表及独立核对 → 验收与回流
+
+| 三类核心清单 | 生命周期 |
+| --- | --- |
+| Site System Inventory | 输入：现场系统身份、厂商、产品、版本及证据 |
+| Job Selection List | 中间产物：候选基线、差异、改动和复验范围 |
+| Verification Table | 输出：独立预期、实际结果及差异 |
+
+讲解与边界：仅核对当前任务实际依赖，不要求完整调查全院所有系统。真实环境与权限通过原生机制确认；检出表是验证产物，不是新的统一生产模型。
+
+依据：[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/06-release-and-implementation-reuse.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 25 · 反向诊断：找到首个不一致边界
+
+**先建立独立业务预期，再由实际结果反向定位问题；按影响范围复验。**
+
+| 证据边界 | 要核实什么 |
+| --- | --- |
+| 业务定义 / 预期 | 固定语义、统计粒度、范围、水位及独立参照 |
+| 源系统 | 记录是否存在、有效性、时间、枚举和关联 |
+| ODS / HDW / ODR / 标签 | 实际链路中的映射、转换、增量及计数 |
+| BI | 实际分子分母、明细、聚合与技术口径 |
+| 处理 | 漏计、多计、重复、未知；按根因反馈、复验 |
+
+讲解与边界：独立预期不能以同源待测 SQL 为唯一真值；保留预期独有和实际独有对象，不能只比交集。患者级数据保留在获准环境，TFS 引用结论与证据。
+
+依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/03-roles-and-collaboration.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 26 · 发布版本与实际现场版本分开管理
+
+**Git Tag 固定标准发布基线，实施时绑定真实适用版本；不默认选最新。**
+
+| 版本维度 | 需固定的内容 |
+| --- | --- |
+| 政策组合 | 国家基线、地方覆盖、独立 NCIS 要求及适用时间 |
+| 指标定义 | 已确认编码、Policy Mapping、固定 Commit |
+| 工程实现 | 模型、Job/Task、SQL、BI 的 Tag / Commit 和路径 |
+| 现场 | 系统清单、环境、实际部署及验证证据 |
+
+讲解与边界：实际发布遵循既定年度节奏和真实范围；Tag 不代表仓库全部资产已验证或实际部署。新旧口径切换或历史重算需明确业务审批和复验范围。
+
+依据：[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/06-release-and-implementation-reuse.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/11-policy-indicator-lifecycle.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 27 · 最小改动量选型：按真实依赖比较
+
+**先核实政策、口径、目标模型与数据可用性，再比较兼容性、改动量及复验成本。**
+
+| 候选实现（假设） | 现场：HIS/EMR Winning 60 + 第三方 MR | 判断 |
+| --- | --- | --- |
+| Winning 5X | 可能涉及多个系统差异 | 比较实际依赖 |
+| Winning 60 | 可能主要涉及病案适配 | 候选，待证据核实 |
+| Winning 60 + 第三方 MR | 可能少量调整 | 优先核实实际存在性与兼容性 |
+
+讲解与边界：这是设计推演，不表示第三方 MR 组合已存在或验证。系统版本相同不意味着字段及语义一致；未知保持待核实。源知识缺失时进行 Source Discovery。
+
+依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/05-source-system-knowledge.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/06-release-and-implementation-reuse.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/09-etl-assets-and-directory-design.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 28 · 每一次有效实施，都为下一次积累能力
+
+**标准资产→现场选型→适配验证→可复用增量回流→后续发布及实施。**
+
+标准资产 → 最小改动量选型 → 多现场适配验证 → 可复用增量 → 后续标准资产。
+
+讲解与边界：回流的是经过确认、适用条件明确的通用增量，不是整套医院分支或患者数据；实际现场问题按根因修复。长期可支撑 BI 和其他业务应用。
+
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/02-workspace-architecture.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/06-release-and-implementation-reuse.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 29 · 主案例：育龄期女性癫痫患者妊娠宣教执行率
+
+**已有真实政策、指标解析、标签与 Winning 5X / 60 SQL 资产；端到端业务结果尚未验证。**
+
+政策与指南 → 指标 / 标签 → 源模型 / 目标模型 → 5X / 60 SQL / DF → BI 口径 → 独立验证与回流
+
+| 已记录静态观察 | 待核实风险 |
+| --- | --- |
+| 统计对象 | 人数 vs 出院人次、年度去重 |
+| 育龄期条件 | 年龄、月经状态和生育可能 |
+| 咨询要求 | 一年内至少一次咨询及取数依据 |
+| 技术差异 | 年龄锚点、月经史、宣教来源 |
+
+讲解与边界：案例指标代码 RATE_IP_WDO_DIS_PAT_CNT_EP_WCA_PREG。不能把未记录绝经直接等同月经周期正常；不能把单次住院文书自动当作年度咨询证据。静态差异不等于认定最终结果错误。
+
+依据：[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/08-indicator-knowledge-and-analysis.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/11-policy-indicator-lifecycle.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 30 · 案例第一步：确认政策与指标语义
+
+**从正式原件裁决业务条件，固定已确认语义；保留尚未决策的取数限制。**
+
+| 专业检查 | 输出 |
+| --- | --- |
+| 正式政策及指南版本 | 原件位置、适用范围及政策关系 |
+| 年龄、月经状态、生育可能 | 产品确认的业务条件、未知处理 |
+| 年度咨询及计数粒度 | 时间锚点、对象键、分子分母、去重 |
+| 标签与指标关系 | 统一定义、映射、共享字典及审批引用 |
+
+讲解与边界：现有政策提取和指标清单是待核实输入，不是假定已审批。演示可打开仓库真实资产，检查标准版本和政策映射；实际修改需走对应业务审批。
+
+依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/08-indicator-knowledge-and-analysis.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/11-policy-indicator-lifecycle.md)
+
+## 31 · 案例第二步：对比已有实现并选择最小改动
+
+**以统一语义比较 5X 与 60 SQL、源字段、目标模型和完整 Job 依赖。**
+
+| 演示对象 | 核实重点 |
+| --- | --- |
+| Job / Task | 按专题查找同一 Task 的不同实现 |
+| 5X / 60 SQL | 年龄锚点、月经史、宣教取数及真实差异 |
+| 源目标模型 | 字段、粒度、关联和取数证据 |
+| 实际 DF / BI | 配置、调试结果、数据水位和最终口径 |
+
+讲解与边界：不直接将不同版本 SQL 合并为万能脚本。先由产品裁决语义，源模型和数据开发确认必要适配，再做运行验证。已有 SQL 迁移不等于 SQL 已运行。
+
+依据：[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/08-indicator-knowledge-and-analysis.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/09-etl-assets-and-directory-design.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/11-policy-indicator-lifecycle.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)
+
+## 32 · 同样是 40%，明细仍可能错
+
+**示意检出表：两边分子分母相同，但六个业务对象中四个存在差异。**
+
+预期和实际均 40%，但 4/6 个对象存在差异。虚构样本。
+
+| 对象 | 预期分母 | 实际分母 | 预期分子 | 实际分子 | 结论 |
+| --- | --- | --- | --- | --- | --- |
+| V001 | 1 | 1 | 1 | 1 | 一致 |
+| V002 | 1 | 1 | 0 | 0 | 一致 |
+| V003 | 1 | 1 | 1 | 0 | 分子漏计 |
+| V004 | 1 | 0 | 0 | 0 | 分母漏计 |
+| V005 | 0 | 1 | 0 | 0 | 分母多计 |
+| V006 | 1 | 1 | 0 | 1 | 分子多计 |
+| 合计 | 5 | 5 | 2 | 2 | 4 个对象差异 |
+
+讲解与边界：设计 13 的虚构样本，非真实医院数据。预期和实际均 2/5=40%；明细差异仍需诊断、修复与复验。不能以结果一样替代业务正确性。
+
+依据：[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 33 · 辅助案例：从作业资产到可复用知识
+
+**以 WiNEX-患者信息作业展示作业解析，以多厂商组合假设展示实施选型。**
+
+| 主题 | 内容 |
+| --- | --- |
+| 真实资产：WiNEX-患者信息 | DF 原始配置、源目标模型关系、SQL 与工程化存储 |
+| 假设场景：多厂商组合 | 病案、EMR、康复等系统来自不同产品及版本，按 Task 真实依赖选型 |
+
+讲解与边界：团队现场演示：先打开 01/02 业务知识；再查看 03-sources、05-etl Job/Task；最后展示现场清单、候选选型与示意检出表。不要声称假设组合已上线。
+
+依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/09-etl-assets-and-directory-design.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 34 · 复用现有平台，把真实缺口转化为能力需求
+
+**Haven 不重建 DF、BI、TFS 或运行平台；优先验证原生能力及授权操作。**
+
+| DF 目标能力 | BI 目标能力 |
+| --- | --- |
+| 数据源、表字段和元数据 | 指标定义及技术口径 |
+| SQL 校验和执行 | 指标计算、调试、明细与聚合 |
+| Job / Task 配置与导入导出 | 画布配置管理及发布 |
+| 运行、日志、调度与差异 | 版本、实际配置及结果验证 |
+
+讲解与边界：上述是目标能力需求，不表示全部可调用。MCP / API 复用原生执行，实际身份与授权由原生平台控制，产品 MCP 源码仍归各产品仓库。
+
+依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/04-platform-capabilities.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 35 · 与知识图谱平台协同：能力需求先于对接
+
+**设计验证阶段先确定真实业务需要什么，再评估知识图谱平台的能力匹配。**
+
+| 维度 | Haven | 知识图谱平台 |
+| --- | --- | --- |
+| 关注点 | 专业工作模式、知识契约、工程资产与验证 | 知识关联及相关平台能力 |
+| 当前关系 | 独立完成必要设计和验证 | 后续可能协同 |
+| 未来方向 | 提出经过实践验证的能力需求 | 评估能力匹配与必要对接 |
+
+讲解与边界：不将知识图谱平台现有自动化流程作为 Haven 强制设计约束，不预建额外全量图谱、选型引擎或全自动编排。
+
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/01-design-principles.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/04-platform-capabilities.md)
+
+## 36 · 当前已有设计基线和部分真实资产整理
+
+**严格区分设计、静态资产整理、已验证运行和实际效果。**
+
+| 主题 | 内容 |
+| --- | --- |
+| 13 | 现行设计文档（README 列表） |
+| 5 / 2 | 专业角色 / 核心工程子流程 |
+| 4 / 6 | 专科质控专题 / Job |
+| 21 / 29 | Task 目录 / SQL 文件 |
+
+| 已有 | 仍待实际验证 |
+| --- | --- |
+| 架构、角色、知识资产、研发和实施流程设计 | 专业 Agent / Skill、工具权限、完整业务闭环 |
+| 国家、地方、NCIS 第一轮归集及专题目录整理 | 逐项正式政策、语义审批及复用映射 |
+| 专科质控 Job / Task / SQL 迁移 | 实际运行、数据一致性、效率提升 |
+
+讲解与边界：数字来自现行 README 和设计 09 的迁移记录，不是重新全仓统计，也不是通过验证的数量。最新源模型沉淀按仓库实际记录核实。当前仍为 Exploration / Brainstorming。
+
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/02-workspace-architecture.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/05-source-system-knowledge.md)、[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/07-policy-knowledge-and-extraction.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/09-etl-assets-and-directory-design.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/10-quality-indicator-directory-design.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/11-policy-indicator-lifecycle.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 37 · 价值必须用可比任务的真实证据度量
+
+**先积累传统执行模式基线和试点真实结果，不预设效率提升百分比。**
+
+| 优先指标 | 建议定义 |
+| --- | --- |
+| 研发周期 | 同类范围从确认输入到工程资产交付的时间 |
+| 实施周期 | 现场识别至验证交付的时间 |
+| Task 复用率 | 实际复用 Task / 本次需实施 Task，区分直接复用与适配 |
+| 首次验证通过率 | 首次独立验证通过任务 / 已实际执行首次验证任务 |
+| 现场问题重复发生 | 按同类已知根因及可比统计范围观察 |
+
+讲解与边界：记录任务复杂度、数据可用性、实际人工返工与复验范围；优先利用 TFS 与 Git 现有证据，不建设额外度量平台。AI 交付质量与人工修正成本可随真实试点增量评估。
+
+依据：[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/06-release-and-implementation-reuse.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 38 · 先完成一个真实闭环，再逐步扩展
+
+**当前目标不是全自动化，而是以最小案例验证必要能力及收益。**
+
+| 阶段 | 目标与验收 |
+| --- | --- |
+| 1 · 设计与资产基础（当前） | 候选架构、流程及可用于试点的真实资产 |
+| 2 · 最小业务闭环 | 神经系统指标：真实审批、运行、独立数据核对与回流 |
+| 3 · Agent 与平台能力 | 按实际阻塞完善 Skill、MCP、权限和专业任务交付 |
+| 4 · 多现场复用 | 多系统、多版本选型，实际复用及质量对比 |
+| 5 · 规模化推广 | 扩展业务板块，持续积累与渐进自动化 |
+
+讲解与边界：各阶段可以重叠，不是新的强制审批流水线。先明确试点范围和权威责任，再讨论具体投入。
+
+依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/04-platform-capabilities.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/06-release-and-implementation-reuse.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/11-policy-indicator-lifecycle.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
+## 39 · 本次希望形成的共识与支持
+
+**确定一个真实指标试点，验证工作方式，再决定推广和能力建设。**
+
+| 主题 | 内容 |
+| --- | --- |
+| 业务范围 | 确认代表性神经系统指标及正式政策 / 指标责任人 |
+| 协作支持 | 产品、模型、开发、实施验证与工具研发参与 |
+| 环境与权限 | 获得必要测试环境、原生工具、获准数据及验证条件 |
+| 验收共识 | 审批、固定版本、独立证据、缺口记录和回流 |
+
+讲解与边界：领导版结束时明确支持事项，不预先承诺未实证的效率和人员投入。团队版落实到真实 TFS 任务、责任及可验收产物。
+
+依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/03-roles-and-collaboration.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/04-platform-capabilities.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/11-policy-indicator-lifecycle.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/215e801d2070629c00c2e187cb60dedce0b9e9ad/00-docs/design/13-implementation-validation-workflow.md)
+
