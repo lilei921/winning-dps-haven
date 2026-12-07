@@ -9,7 +9,8 @@ wxp-mcp 里有多个"看起来同名"的层级，工具只认其中一个。混�
 | 命名空间 | 值示例 | 归属体系 | 用什么工具查 |
 |---|---|---|---|
 | 项目集 `projectSet` | `WiNEX`、`WiNEXRegion`、`基础集成`、`数据平台` | 模型设计器 | `model_query_tables_by_project`、`model_query_canvas_info(projectName=...)` |
-| 模块 `moduleName` | `WiNEX HIS` | 模型画布目录（截图左侧树的一级节点） | `model_analyze(classId)` 的 `context.moduleName`；**不能当 projectName 用** |
+| 模块 `moduleName` | `WiNEX HIS` | 模型画布目录（截图左侧树的一级节点） | `model_analyze(classId)` 的 `context.moduleName`；`model_query_class_id(moduleName=...)` 可做**精确匹配**校验（少 `WiNEX ` 前缀即查不到）；**不能当 projectName 用**。清单与核验状态见 [module-inventory.md](module-inventory.md) |
+| 目录树显示名 | `WiNEX医务管理` | UI 目录树一级节点文案 | `model_query_canvas_info` **多命中**时的 `path` 第二段（`项目集>>节点>>文件夹>>画布`）。⚠️ 与 `moduleName` 存储值**可能不同**：实测 `WiNEX医务管理` ↔ `医务管理` |
 | 画布 `component` | `患者档案` | 模型画布（截图右侧 tab） | `model_query_canvas_info(canvasName=...)` → canvasId |
 | 文件夹 | `业务态`、`患者域`、`核心模型`、`费用域` | 模型画布目录 | ⚠️ `model_query_canvas_info` 查不到（不是画布）；只能从截图或 `model_analyze.context` 推断 |
 | 系统 `systemName` | `配置管理`、`门诊收费`、`his配置系统` | 菜单路由树 level 1 | `menu_route_query(systemKeyword=系统名)` |

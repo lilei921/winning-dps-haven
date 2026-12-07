@@ -13,6 +13,7 @@
 | [query-playbook.md](query-playbook.md) | 查询逻辑：命名空间区分、工具选择决策、踩坑纠正记录、完整实战链路 |
 | [tool-reference.md](tool-reference.md) | 本次用过的工具速查：参数、返回结构、大结果处理 |
 | [canvas-directory-design.md](canvas-directory-design.md) | 基于本次实证的模型目录设计思考（建议方案，未实施） |
+| [module-inventory.md](module-inventory.md) | WiNEX 模块清单（模型设计器一级节点）核验记录：34 个 UI 模块的 MCP 侧确认状态、名称不一致项、核验方法 |
 
 ## 三条最重要结论
 
