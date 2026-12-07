@@ -15,3 +15,8 @@
 
 # Multica 运行时本地数据：daemon 任务上下文与项目资源路径随机器变化，不入库
 .multica/
+
+# Multica 运行时生成的本机配置：Agent 身份简报与内置技能随 agent/版本变化，不入库
+# 注意：仅忽略 multica-* 内置技能，.claude/skills/ 下的项目自有技能仍需版本管理
+/CLAUDE.md
+/.claude/skills/multica-*/
