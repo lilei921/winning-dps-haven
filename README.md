@@ -26,6 +26,11 @@ AI-Native Data Engineering Workspace
 
 核心工程流程：数据开发将已确认业务定义转化为模型、SQL、ETL/BI 工程资产并调试、提交推送；实施验证按现场系统及版本选择最小改动量实现，核实环境、适配调试、生成检出表并独立验证，完成交付与回流。两者可按任务连续或独立启动。
 
+## 汇报与讲解材料
+
+- [Haven 建设方案与实践规划](00-docs/presentations/README.md)：汇报内容母版、领导汇报版与团队内部讲解版 HTML，依据固定设计版本整理，不替代现行设计规范。
+- [37 · 汇报与团队讲解方案讨论原文](00-docs/discussions/transcripts/37-2026-12-07-haven-presentation-planning.md)
+
 ## 讨论记录
 
 按讨论形成顺序连续编号，文件名采用 `NN-YYYY-MM-DD-topic.md`；新增讨论使用下一个编号，不按日期重置。
