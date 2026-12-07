@@ -1,8 +1,41 @@
-# 04 DF / BI 平台能力
+# 04 面向 Agent 的平台能力
 
 ## 目标
 
 让数据开发人员及 Agent 可以在 Haven Workspace 通过工程化方式开展工作，不必完全依赖 DF、BI 可视化界面。GUI 和程序调用应共享产品原生能力，避免形成两套实现。
+
+## 面向 Agent 的现有平台能力整合
+
+围绕真实专业任务，Human / Agent 使用 Haven 中的业务知识、工程资产、Instructions、Skill 与环境上下文，按需发现并调用下表能力；原生 API / MCP / GUI / DB Tools 承担确定性操作与强制权限。不新增统一 MCP Gateway、二次平台、固定工作流编排或统一 Agent Runtime。逻辑架构见 [02](02-workspace-architecture.md#面向-agent-的能力整合与工程反馈)。
+
+| 平台 | 能力定位 | Agent 的目标用法 |
+| --- | --- | --- |
+| Haven / Git | Knowledge & Engineering Workspace | 获取固定版本的上下文，修改、比较及版本化资产 |
+| BI 知识图谱平台 | Knowledge Discovery / Serving | 知识及资产检索、GraphRAG、关系、血缘、影响分析、按需规则查询 |
+| DF | Data Engineering | 数据源及模型查询、Job / Task / Node 配置、SQL 测试、执行、日志、原生导出 |
+| BI | BI Engineering | 数据集、指标技术口径、画布配置、原生计算及展示查询、配置导出 |
+| WxP MCP | Model Discovery | 按需发现 WiNEX 模型画布、表、字段及关系，结合实际环境核实 |
+| DB | Data Exploration & Verification | 实际元数据、数据探索、SQL 及独立业务证据 |
+| TFS | Task Management | 获取任务和责任、审批、记录版本及实际交付证据 |
+
+一次典型任务：从 TFS 与 Haven 固定版本获得业务依据 → 按需用图谱发现相关资产及影响范围 → 通过 WxP / DB 获取必要源模型或真实数据证据 → 修改工程资产、调用 DF 原生工具调试 → 按需用 BI 原生查询验证实际数据产品 → 按 [12](12-data-development-workflow.md#研发工程反馈循环) 形成经过测试的交付物与证据。工具按实际需求选择，缺少图谱不阻断其他已获准的 Git / DF / BI / DB 路径。
+
+### BI 知识图谱平台协同边界
+
+优先评估其知识目录、混合检索、GraphRAG、政策和指标查询、模型与工程资产关联、上下游血缘及影响分析等独立能力；规则校验、知识治理、入图与同步按真实需求及权限评估。**整合平台能力，不采用其全自动研发流程或固定步骤研发编排。** 当前是目标能力与对接方案设计，尚未完成正式对接及独立能力验证；不以是否入图作为研发准入条件。
+
+坚持 One Rule One Owner：Haven/Git 保持现有知识与工程资产的版本化维护入口，图谱可按固定版本引用、索引或受控同步；TFS 保持任务、决策与验收事实；DF / BI / DB 保持实际配置与运行事实。对接时再逐类核实图谱特有资产的权威归属、身份及版本引用、读写权限和同步差异，不假设已有完整同步或双向自动覆盖，不重复维护同一业务规则，不将患者明细及凭据入共享 Git 或未经授权入图。图谱检索结果不能代替正式政策或真实运行证据。
+
+### 已有技术基础与待验证能力
+
+| 能力 | 仓库事实及证据 | 仍需验证 |
+| --- | --- | --- |
+| DF MCP | [df-96 工具清单](../../08-knowledge/df/mcp/df-96-tool-list.md)：2026-12-01 实际获取 144 个注册工具、24 个功能域；[配置 Skill](../../09-agent-assets/skills/6-df-job-auto-config/SKILL.md) 和 [导出 Skill](../../09-agent-assets/skills/7-df-job-export/SKILL.md) 已有方法、样例及部分实测记录 | 目标环境中实际工具 schema、修改/测试/日志/导出完整往返、权限与配置一致性；不能以工具注册证明可用 |
+| WxP MCP | [WxP 查询知识与采集记录](../../08-knowledge/wxp-mcp/README.md) 涵盖 WiNEX HIS、病案、护理文书、EMR 模型发现 | 具体模型适用性、实际数据库字段与语义，模块枚举缺口 |
+| BI | [BI 产品知识](../../08-knowledge/bi/README.md) 及本设计的目标能力 | 实际配置修改、计算、明细、筛选与画布查询、导出能力及权限 |
+| 知识图谱 | [协同讨论](../discussions/transcripts/29-2026-12-03-reef-knowledge-graph-platform-integration.md) 中对功能资料的分析 | 可独立调用能力、真实 API/MCP、固定版本引用与受控入图 |
+
+优先通过实际任务完成最小闭环，识别阻塞交付的原生工具缺口；不要求全部工具均 MCP 化后才开展研发。讨论依据：[38](../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.md)。
 
 ## DF
 
@@ -57,6 +90,12 @@ Agent 负责语义判断、证据核对及知识组织，工具执行元数据�
 | 画布与组件 | 查询、创建、更新画布、图表、表格及筛选器 |
 | 页面与发布 | 配置布局、发布、查询实际版本 |
 | 配置 | 导出、比较、导入指标及呈现配置 |
+
+### BI 原生研发反馈能力
+
+BI 原生配置应用、实际指标计算、原生聚合及明细查询、筛选和画布/组件结果验证、配置导出，是闭合数据研发反馈的关键目标能力。按变更范围核对实际配置、统计期间、数据水位、筛选参数和展示结果；直接数据库查询可用于独立预期及诊断，但不能证明 BI 实际展示正确。缺少原生 API/MCP 时，可复用获准 GUI 的真实查询及证据；无可靠证据时明确 BLOCKED，不模拟成功。
+
+DF、BI 的 Edit / Validate / Test / Build 执行与验收统一见 [12](12-data-development-workflow.md#研发工程反馈循环)。DF 资产和配置一致性见 [09](09-etl-assets-and-directory-design.md#4-作业sql模型依赖及唯一维护入口)。Compile 是 SQL/配置校验的工程抽象，Build 是从已测试的实际配置导出并形成可版本化产物，不引入独立编译器或构建平台。
 
 ## API、MCP、Skill
 

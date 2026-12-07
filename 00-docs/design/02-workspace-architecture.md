@@ -153,6 +153,32 @@ flowchart TD
 
 具体执行及阶段产物见 [12 数据开发工作流程](12-data-development-workflow.md)、[13 实施验证工作流程](13-implementation-validation-workflow.md)。开发自测与独立业务验证不可相互替代，实施验证可由研发兼任，贯穿实际交付。实际患者级检出表留在获准环境，可复用检出逻辑按资产归属回流。
 
+## 面向 Agent 的能力整合与工程反馈
+
+Haven 的四项核心能力是知识工程、面向 Agent 的平台能力整合、数据研发工程化、实施验证与持续复用。Human / Agent 的专业协作贯穿各项能力。能力整合与工程反馈是专业执行域的内部能力视角，不新增架构域、运行平台或固定 Agent 数量；可理解为 Data Engineering Agent Harness 的设计特征，不改变 Haven 的 AI-Native Data Engineering Workspace 定位。
+
+```mermaid
+flowchart TD
+ T["TFS · 任务 / 责任 / 审批"] --> A["专业执行 · Human / Agent / Skill<br/>原生 Runtime / 工具选择"]
+ A <-->|可信上下文、编辑、版本| G["Haven / Git<br/>政策、指标、源知识、模型、工程资产"]
+ A <-->|按任务选择、原生 API / MCP / DB Tools| K["BI 知识图谱平台<br/>知识发现、关系、血缘、影响分析"]
+ A <-->|获准修改、校验、测试、日志、导出| D["DF<br/>Job / Task / Node / SQL"]
+ A <-->|配置、原生查询、明细、展示验证| B["BI<br/>指标 / 数据集 / 画布"]
+ A <-->|模型发现| W["WxP MCP"]
+ A <-->|实际元数据、SQL、数据证据| DB["DB / 业务源系统"]
+ D & B & DB --> V["实际运行证据 / 独立业务验证"]
+ V --> A
+ A -->|已验证资产 Build / Review / Commit| G
+ A -->|交付与验收引用| T
+ G -.固定来源引用 / 按需受控同步.-> K
+```
+
+知识图谱是候选公共知识服务而非研发控制器；按场景核实并复用可独立调用的能力，设计验证不依赖其自动研发流程或正式对接完成。图中连接表示能力组合，不表示新增 Gateway、统一 SDK 或同步服务。实际环境、权限和工具能力由原生机制核实，图谱或模型元数据不能代替实际部署的数据事实。能力职责、证据与对接边界由 [04 平台能力](04-platform-capabilities.md) 维护。
+
+专业任务内部形成 Context → Edit → Validate → Test → Build → Review → Commit 的迭代研发反馈；失败按根因反馈修改，必要的 BI 原生查询作为端到端研发测试。具体执行及验收由 [12 数据开发工作流程](12-data-development-workflow.md#研发工程反馈循环) 维护，ETL 资产契约由 [09](09-etl-assets-and-directory-design.md) 维护。该循环嵌入数据开发子流程，现场适配也可按需复用，不代替 [13](13-implementation-validation-workflow.md) 独立业务验证。
+
+讨论依据：[38 · Agent 平台能力整合与数据研发工程化](../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.md)。
+
 ## 业务资产依赖链路
 
 ```mermaid
