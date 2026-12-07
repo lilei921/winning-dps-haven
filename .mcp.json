@@ -4,10 +4,19 @@
       "type": "http",
       "url": "http://172.17.1.96:8888/dataintegration/mcp",
       "headers": {
-        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2MDk1MTc4MzU0LCJleHAiOjE3OTYxODE1Nzh9.J7GlXyfU-mIygfv6TFj8Bf0_UBN4eB4ciPlgWNdsEkW1Soln64KpmbTMy0RuKTW7A0TXVbjH98nKKbHJrEhdyg",
+        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2NjA5MjgyOTY2LCJleHAiOjE3OTY2OTU2ODJ9._2QVzdFbOX2V_CM2pjWqF2S7XpV92aOSRBxV3rkNAgL9Y1E4zx8eOW5SDtrhvmBwyRRqaU8zC2EDvheRPOVUYw",
         "Accept-system-org": "1"
       }
     },
+    "df-150": {
+      "type": "http",
+      "url": "http://172.17.0.150/dataintegration/mcp",
+      "headers": {
+        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2NjA4NTQxODU0LCJleHAiOjE3OTY2OTQ5NDF9.iEsDxsXXADgP9C41hoWl9dCMzqlJXxqTzqnHLYQbbkTyznOerq93XTwHgB7P0OqV_vB2TGf2fXunpT-wPjremQ",
+        "Accept-system-org": "531834332663808"
+      }
+    }
+    ,
     "hdw-163": {
       "type": "stdio",
       "command": "C:/Users/lilei/.dbx/bin/dbx-mcp.exe",
