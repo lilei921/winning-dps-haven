@@ -57,3 +57,30 @@ person_contact 按 ROLE.BIZ_ROLE_ID、HOSPITAL_SOID 左连接本表；SQL 条件
 - [WiNEX-患者信息.json](../../../../../../05-etl/hdw/winex/WiNEX-患者信息/WiNEX-患者信息.json)（提取基线 Commit `d09b5b4`，源 blob `e923e55941fec4d660444541049ab5b4ac8db5de`）。
 - 表记录与字段通过 `etl_task_table.id = etl_task_column.table_id` 并核对 task_id 关联。Task：`person_contact`。
 - 业务用途及关联依据为该作业的 etl_task_step、etl_task_step_join、etl_task_mapping；实际数据、数据库 catalog 与原始 Excel 尚未独立校验。
+
+## WxP 模型设计器元数据（2026-12-07 采集）
+
+> 与上文来源**并列保留、不互相覆盖**。以下为 WxP 模型设计器（`moduleName=WiNEX HIS`，画布 `患者档案`，canvasId `7526BD84-715A-4F39-98FC-C7586E9DD85E`）登记值；类型为 `java.*` 逻辑类型，不是物理 DDL。
+> 实体 classId：`818D1CED-53CC-4289-B4C7-C0EF91070384`。
+
+| 位置 | 字段 | 中文名 | 类型 | 长度 | 精度 | 主键 | 非空 | 说明 | 术语 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- | --- |
+| 0 | `BIZ_ROLE_CONTACT_ID` | 业务角色联系人信息标识 | java.lang.Long | 19 | 0 | 是 | 是 | 业务角色联系人信息标识是业务角色联系人信息表的唯一标识 | — |
+| 1 | `BIZ_ROLE_ID` | 业务角色标识 | java.lang.Long | 19 | 0 | 否 | 是 | — | — |
+| 2 | `CONTACT_RELATIONSHIP_CODE` | 联系人关系代码 | java.lang.Long | 19 | 0 | 否 | 否 | — | 联系人关系代码 |
+| 3 | `CONTACT_TYPE_CODES` | 联系人类型代码集合 | java.lang.String | 1024 | 0 | 否 | 否 | 联系人类型代码集合 | — |
+| 4 | `PINYIN` | 拼音码 | java.lang.String | 64 | 0 | 否 | 否 | — | — |
+| 5 | `WUBI` | 五笔码 | java.lang.String | 64 | 0 | 否 | 否 | — | — |
+| 6 | `CONTACT_NAME` | 联系人姓名 | java.lang.String | 128 | 0 | 否 | 否 | — | — |
+| 7 | `GENDER_CODE` | 性别代码 | java.lang.Long | 19 | 0 | 否 | 否 | description12 | — |
+| 8 | `BIRTH_DATE` | 出生日期 | java.util.Date | — | 0 | 否 | 否 | description13 | — |
+| 9 | `BIRTH_TIME` | 出生时间 | java.lang.String | 10 | 0 | 否 | 否 | description14 | — |
+| 10 | `DEFAULT_FLAG` | 是否默认 | java.lang.Long | 19 | 0 | 否 | 否 | — | — |
+| 11 | `AGE` | 年龄 | java.lang.String | 32 | 0 | 否 | 否 | — | — |
+| 12 | `CONTACT_LANGUAGE_CODE` | 联系人语种代码 | java.lang.Long | 19 | 0 | 否 | 否 | 联系人语种代码 | 语种名称代码 |
+| 13 | `HOSPITAL_SOID` | 医院SOID | java.lang.Long | 19 | 0 | 否 | 是 | — | — |
+| 14 | `IS_DEL` | 逻辑删除 | java.lang.Boolean | — | 0 | 否 | 是 | — | — |
+| 15 | `CREATED_AT` | 创建日期时间 | java.time.LocalDateTime | — | 0 | 否 | 是 | — | — |
+| 16 | `MODIFIED_AT` | 最后修改日期时间 | java.time.LocalDateTime | — | 0 | 否 | 否 | — | — |
+
+本节的待核实事项与同批采集的其他表一致：物理类型、长度语义、默认值、自增、索引与主外键约束未从设计器导出；字段顺序为设计器返回顺序；表/字段说明为设计器登记值，业务口径未确认。

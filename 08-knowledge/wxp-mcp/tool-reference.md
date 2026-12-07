@@ -1,6 +1,6 @@
 # WxP MCP 工具速查（实证部分）
 
-> 本次会话实际调用并验证的 10 个工具。工具名省略公共前缀 `mcp__wxp-mcp__`。
+> 本次会话实际调用并验证的工具（§12 为 2026-12-07 补充）。工具名省略公共前缀 `mcp__wxp-mcp__`。
 > 未调用过的工具（DDL/DML patch、菜单血缘保存、模型实体保存、提交评审等）不在本文范围，需要时按 MCP schema 现场确认。
 
 ## 1. `menu_route_query` —— 菜单路由树
@@ -92,3 +92,17 @@
 `PERSON_MERGE_FILE` 字段：主键 `PERSON_MERGE_FILE_ID`、`PERSON_ID`（个人信息标识）、`MASTER_PERSON_ID`（主档案标识）、`EMPI`（EMPI号）、`HIS_MERGE_FLAG`（HIS合并档案标志）、`HOSPITAL_SOID`（医院SOID）、`IS_DEL`（逻辑删除）、`CREATED_AT/BY`、`MODIFIED_AT/BY`。
 
 画布"患者档案"中 40 个患者/个人相关实体举例：`PERSONAL_TRAUMA_HISTORY`（个人外伤史）、`PERSONAL_DISEASE_HISTORY`（个人疾病史）、`PERSONAL_RELEVANT_FILE`（个人相关资料）、`BUSINESS_HOSPITAL`（个人有业务发生的医院列表）、`PERSON_PREVIEW`（预建档个人信息）、`PERSON_STATUS`（个人状况）、`PERSONAL_BLACKLIST`（黑名单）等。
+
+## 12. `table_analysis` —— 表结构 + 同画布全量表（2026-12-07 新增实证）
+
+- **用途**：一次调用拿到指定表的**完整字段元数据**，以及**同画布全部表**的完整字段元数据；是"按画布批量采集模型"的最高效工具。
+- **参数**：`tableName`（英文表名）、`projectName`（默认 `winex`，简称映射见 `model_query_class_id`）。
+- **返回顶层键**：`tableName`、`className`、`projectName`、`deptOwner`、`centerOwner`、`fieldCount`、`fields`、`indexes`、`terminologyInfos`、`canvasTables`、`productNames`。
+- **字段结构**（`fields` 与 `canvasTables[].properties` 同构）：`fieldName`、`displayName`、`dataType`（Java 逻辑类型，如 `java.lang.Long`）、`attrLen`、`precise`、`nullable`、`isPk`、`description`、`codeSystemId/Name`、`conceptDomainName`、`relations[]`、`references[]`、`publishTime`、`workItemId`、`demandId`。
+- **`canvasTables`**：同画布其他表，含 `classId`、`className`、`tableName`、`properties[]`、`terminologyInfos[]`；**不含被分析表自身**。
+- **体积**：单次 230 KB～1.7 MB（画布越大越大），必然超限落盘；不要内联读取。
+- **与 `model_analyze` 的字段差异**：`model_analyze.context.existingModelsInComponent[].fields` **缺少审计字段**（`CREATED_AT/BY`、`MODIFIED_AT/BY`、`HOSPITAL_SOID`、`IS_DEL` 等），且不含类型说明的 `description`。采集完整模型必须用 `table_analysis`，不能用 `model_analyze` 的字段列表代替。
+- **采集技巧**：对同一画布的任一表调用一次，就能得到画布内绝大多数表；`canvasTables` 可能比 `existingModelsInComponent` 少几张（实测 119 vs 126），差异表需逐表补采。
+- **ENAME 限制**：**没有"模块 → 画布列表"的枚举接口**。`model_query_canvas_info` 只支持画布名或表名**精确**查询（通配符 `*` 无效）；`model_query_class_id` 必须给表名。定位模块下的画布只能靠已知实体反查 `model_analyze.context`（`moduleName` + `component`）。
+- **实证（2026-12-07，moduleName=`WiNEX HIS`）**：画布「患者档案」127 表 / 1871 字段；画布「账户中心」16 表 / 271 字段；两画布 moduleName 相同但 component 不同，说明**一个模块可以有多个画布**。采集结果落在 `03-sources/his/winning/winex/v6.0/models/`。
+

@@ -53,3 +53,25 @@ person_contact 按 PERSONAL_TELECOM.PERSON_ID、HOSPITAL_SOID 左连接本表，
 - [WiNEX-患者信息.json](../../../../../../05-etl/hdw/winex/WiNEX-患者信息/WiNEX-患者信息.json)（提取基线 Commit `d09b5b4`，源 blob `e923e55941fec4d660444541049ab5b4ac8db5de`）。
 - 表记录与字段通过 `etl_task_table.id = etl_task_column.table_id` 并核对 task_id 关联。Task：`person_contact`。
 - 业务用途及关联依据为该作业的 etl_task_step、etl_task_step_join、etl_task_mapping；实际数据、数据库 catalog 与原始 Excel 尚未独立校验。
+
+## WxP 模型设计器元数据（2026-12-07 采集）
+
+> 与上文来源**并列保留、不互相覆盖**。以下为 WxP 模型设计器（`moduleName=WiNEX HIS`，画布 `患者档案`，canvasId `7526BD84-715A-4F39-98FC-C7586E9DD85E`）登记值；类型为 `java.*` 逻辑类型，不是物理 DDL。
+> 实体 classId：`B56B93BD-8009-45BA-8570-66A6C69724A5`。
+
+| 位置 | 字段 | 中文名 | 类型 | 长度 | 精度 | 主键 | 非空 | 说明 | 术语 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- | --- |
+| 0 | `BIZ_ROLE_ID` | 业务角色标识 | java.lang.Long | 19 | 0 | 是 | 是 | 业务角色标识是业务角色信息表的唯一标识 | — |
+| 1 | `PERSON_ID` | 个人信息标识 | java.lang.Long | 19 | 0 | 否 | 是 | 业务角色信息中的个人信息标识 | — |
+| 2 | `BIZ_ROLE_TYPE_CODE` | 业务角色类型代码 | java.lang.Long | 19 | 0 | 否 | 否 | 业务角色类型在特定编码体系中的代码 | 业务角色类型代码 |
+| 3 | `CONFIDENTIALITY_CODE` | 信息保密方式代码 | java.lang.Long | 19 | 0 | 否 | 否 | 信息保密方式在特定编码体系中的代码 | 信息保密方式代码 |
+| 4 | `DESENSITISE_SCHEME_ID` | 脱敏方案标识 | java.lang.Long | 19 | 0 | 否 | 否 | 业务角色信息中的脱敏方案标识 | — |
+| 5 | `CONFIDENTIALITY_LEVEL_CODE` | 信息保密等级代码 | java.lang.Long | 19 | 0 | 否 | 否 | 标识患者信息保密等级的代码 | — |
+| 6 | `ANONYM` | 化名 | java.lang.String | 128 | 0 | 否 | 否 | 化名 | — |
+| 7 | `FAKE_IDENTITY_FLAG` | 假身份标志 | java.lang.Long | 19 | 0 | 否 | 否 | 业务角色信息中的假身份标志 | 标志代码 |
+| 8 | `HOSPITAL_SOID` | 医院SOID | java.lang.Long | 19 | 0 | 否 | 是 | — | — |
+| 9 | `IS_DEL` | 逻辑删除 | java.lang.Boolean | — | 0 | 否 | 是 | — | — |
+| 10 | `CREATED_AT` | 创建日期时间 | java.time.LocalDateTime | — | 0 | 否 | 是 | — | — |
+| 11 | `MODIFIED_AT` | 最后修改日期时间 | java.time.LocalDateTime | — | 0 | 否 | 否 | — | — |
+
+本节的待核实事项与同批采集的其他表一致：物理类型、长度语义、默认值、自增、索引与主外键约束未从设计器导出；字段顺序为设计器返回顺序；表/字段说明为设计器登记值，业务口径未确认。

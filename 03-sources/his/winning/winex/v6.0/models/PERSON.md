@@ -280,3 +280,91 @@ WxP 来源未提供类型、长度、精度、主键/非空标志及字段顺序
 - [WiNEX-患者信息.json](../../../../../../05-etl/hdw/winex/WiNEX-患者信息/WiNEX-患者信息.json)（提取基线 Commit `d09b5b4`，源 blob `e923e55941fec4d660444541049ab5b4ac8db5de`）。
 - 表记录与字段通过 `etl_task_table.id = etl_task_column.table_id` 并核对 task_id 关联。Task：`person`。
 - 业务用途及关联依据为该作业的 etl_task_step、etl_task_step_join、etl_task_mapping；实际数据、数据库 catalog 与原始 Excel 尚未独立校验。
+
+## WxP 模型设计器元数据（2026-12-07 采集）
+
+> 与上文来源**并列保留、不互相覆盖**。以下为 WxP 模型设计器（`moduleName=WiNEX HIS`，画布 `患者档案`，canvasId `7526BD84-715A-4F39-98FC-C7586E9DD85E`）登记值；类型为 `java.*` 逻辑类型，不是物理 DDL。
+
+| 位置 | 字段 | 中文名 | 类型 | 长度 | 精度 | 主键 | 非空 | 说明 | 术语 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- | --- |
+| 0 | `PERSON_ID` | 个人信息标识 | java.lang.Long | 19 | 0 | 是 | 是 | 个人信息标识是个人信息表的唯一标识 | — |
+| 1 | `PERSON_NO` | 个人信息编码 | java.lang.String | 64 | 0 | 否 | 否 | 个人信息在编码体系中的编码 | — |
+| 2 | `FAMILY_NAME` | 姓 | java.lang.String | 64 | 0 | 否 | 否 | 个体在公安户籍管理部门正式登记注册的姓氏 | — |
+| 3 | `GIVEN_NAME` | 名 | java.lang.String | 64 | 0 | 否 | 否 | 个体在公安户籍管理部门正式登记注册的名称 | — |
+| 4 | `MID_NAME` | 中间名 | java.lang.String | 128 | 0 | 否 | 否 | 个体在公安户籍管理部门正式登记注册的姓氏和名称之间的名字 | — |
+| 5 | `FULL_NAME` | 姓名 | java.lang.String | 128 | 0 | 否 | 否 | 个体在公安户籍管理部门正式登记注册的姓氏和名称 | — |
+| 6 | `GENDER_CODE` | 性别代码 | java.lang.Long | 19 | 0 | 否 | 否 | 个体生理性别在特定编码体系中的代码 | 生理性别代码 |
+| 7 | `BIRTH_DATE` | 出生日期 | java.time.LocalDate | 0 | 0 | 否 | 否 | 个体出生当天的公元纪年日期的完整描述 | — |
+| 8 | `BIRTH_TIME` | 出生时间 | java.lang.String | 10 | 0 | 否 | 否 | 出生当时的公元纪年的完整时间 | — |
+| 9 | `IDCARD_NO` | 身份证号 | java.lang.String | 64 | 0 | 否 | 否 | 个体的身份证件上的唯一法定标识符 | — |
+| 10 | `MED_CARD_NO` | 医保卡号 | java.lang.String | 64 | 0 | 否 | 否 | 患者所参加的医疗保险使用的卡号 | — |
+| 11 | `PHONE_NO` | 手机号 | java.lang.String | 64 | 0 | 否 | 否 | 患者档案中个人手机号 | — |
+| 12 | `OMRN` | 门诊号 | java.lang.String | 64 | 0 | 否 | 否 | 按照某一特定编码规则赋予门诊就诊对象的顺序号 | — |
+| 13 | `IMRN` | 住院号 | java.lang.String | 64 | 0 | 否 | 否 | 按照某一特定编码规则赋予住院就诊对象的顺序号 | — |
+| 14 | `NATIVE_PROV_CODE` | 籍贯-省（自治区、直辖市） | java.lang.Long | 19 | 0 | 否 | 否 | 患者祖居地或原籍所在地的省、自治区或直辖市名称 | — |
+| 15 | `NATIVE_CITY_CODE` | 籍贯-市（地区、州） | java.lang.Long | 19 | 0 | 否 | 否 | 患者祖居地或原籍所在地的市、地区或州的名称 | — |
+| 16 | `NATIVE_COUNTY_CODE` | 籍贯-区县代码 | java.lang.Long | 19 | 0 | 否 | 否 | 籍贯-区县代码 | 行政区划代码 |
+| 17 | `NATIVE_TOWN_CODE` | 籍贯-乡镇、街道代码 | java.lang.Long | 19 | 0 | 否 | 否 | 籍贯-乡镇、街道代码 | 行政区划代码 |
+| 18 | `NATIONALITY_CODE` | 国籍代码 | java.lang.Long | 19 | 0 | 否 | 否 | 个体所属国籍在特定编码体系中的代码 | 世界各国和地区名称代码 |
+| 19 | `NATION_CODE` | 民族代码 | java.lang.Long | 19 | 0 | 否 | 否 | 个体所属民族的类别再特定编码体系中的代码 | 民族类别代码 |
+| 20 | `MARITAL_STATUS_CODE` | 婚姻状况代码 | java.lang.Long | 19 | 0 | 否 | 否 | 个体当前婚姻状况在特定编码体系中的代码 | 婚姻状况（国标）代码 |
+| 21 | `PINYIN` | 拼音码 | java.lang.String | 64 | 0 | 否 | 否 | 拼音码 | — |
+| 22 | `WUBI` | 五笔码 | java.lang.String | 64 | 0 | 否 | 否 | 五笔码 | — |
+| 23 | `EDUCATION_CODE` | 学历代码 | java.lang.Long | 19 | 0 | 否 | 否 | 个体受教育最高程度的类别在特定编码体系中的代码 | 学历（国标）代码 |
+| 24 | `DEGREE_CODE` | 学位代码 | java.lang.Long | 19 | 0 | 否 | 否 | 学位代码在特定编码体系中的代码 | 学位（卫宁标）代码 |
+| 25 | `RELIGION_CODE` | 宗教信仰代码 | java.lang.Long | 19 | 0 | 否 | 否 | 个体的宗教信仰再特定编码体系中的代码 | 宗教信仰代码 |
+| 26 | `RESIDENCE_TYPE_CODE` | 户籍类型代码 | java.lang.Long | 19 | 0 | 否 | 否 | 标识本人户籍类型的代码 | — |
+| 27 | `OCCUPATION_CODE` | 从业状况代码 | java.lang.Long | 19 | 0 | 否 | 否 | 个体从事职业所属类别在特定编码体系中的代码 | 从业状况(个人身份)代码 |
+| 28 | `EMPLOYMENT_CLASSIFY_CODE` | 职业分类代码 | java.lang.Long | 19 | 0 | 否 | 否 | 职业分类 | 职业分类与代码(2015版) |
+| 29 | `PROFESSIONAL_TITLE_CODE` | 职称代码 | java.lang.Long | 19 | 0 | 否 | 否 | 职称在特定编码体系中的代码 | 专业技术职务代码 |
+| 30 | `SPECIAL_CARE_LEVEL_CODE` | 关照等级代码 | java.lang.Long | 19 | 0 | 否 | 否 | 关照等级在特定编码体系中的代码 | 关照等级代码 |
+| 31 | `POVERTY_LEVEL_CODE` | 贫困等级代码 | java.lang.Long | 19 | 0 | 否 | 否 | 贫困等级在特定编码体系中的代码 | 贫困等级代码 |
+| 32 | `PORTRAIT_URL` | 照片链接地址 | java.lang.String | 256 | 0 | 否 | 否 | 患者档案中个人信息照片链接地址 | — |
+| 33 | `DOCUMENT_TYPE_CODE` | 档案类型代码 | java.lang.Long | 19 | 0 | 否 | 否 | 档案类型在特定编码体系中的代码 | 档案类型代码 |
+| 34 | `REAL_NAME_AUTH_LEVEL_CODE` | 实名认证级别代码 | java.lang.Long | 19 | 0 | 否 | 否 | 实名认证级别在特定编码体系中的代码 | 实名认证等级代码 |
+| 35 | `ENABLED_FLAG` | 启用标志 | java.lang.Long | 19 | 0 | 否 | 否 | 标识个人信息是否启用 | 标志代码 |
+| 36 | `MARRIAGE_DATE` | 结婚日期 | java.time.LocalDate | 0 | 0 | 否 | 否 | 个体当前婚姻办理结婚登记的公元纪年日期 | — |
+| 37 | `PERSONNEL_CATEGORY_CODE` | 人员类别代码 | java.lang.Long | 19 | 0 | 否 | 否 | 患者类别的标识代码 | — |
+| 38 | `SOURCE_HOSPITAL_SOID` | 建档医疗机构 | java.lang.Long | 19 | 0 | 否 | 否 | 建档医疗机构 | — |
+| 39 | `RESIDENT_POPULATION_FLAG` | 是否常住人口标志 | java.lang.Long | 19 | 0 | 否 | 否 | 是否是常住人口标志 | — |
+| 40 | `SPECIAL_TRIP_FLAG` | 是否专程来本埠标志 | java.lang.Long | 19 | 0 | 否 | 否 | 是否专程来本埠标志 | — |
+| 41 | `VIP_CARD_NO` | VIP卡号 | java.lang.String | 256 | 0 | 否 | 否 | VIP卡号 | — |
+| 42 | `PSYCHOTROPICS_RECORD_NO` | 精麻药品使用备案号 | java.lang.String | 256 | 0 | 否 | 否 | 精麻药品使用备案号在编码体系中的代码 | — |
+| 43 | `RESIDENTIAL_STATUS` | 居住状态 | java.lang.Long | 19 | 0 | 否 | 否 | 居民居住状态在特定编码体系中的代码 | — |
+| 44 | `EMPLOYEE_ID` | 员工标识 | java.lang.Long | 19 | 0 | 否 | 否 | 个人信息中的员工标识 | — |
+| 45 | `EMPLOYEE_NO` | 员工编码 | java.lang.String | 64 | 0 | 否 | 否 | 员工在编码体系中的编码 | — |
+| 46 | `SPECIAL_IDENTITY_TYPE_CODE` | 特殊身份类型代码 | java.lang.Long | 19 | 0 | 否 | 否 | 特殊身份类型代码 | — |
+| 47 | `INSURANCE_COMPANY_ID` | 保险公司标识 | java.lang.Long | 19 | 0 | 否 | 否 | 个人信息中的保险公司标识 | — |
+| 48 | `ECONOMIC_FACTOR_CODE` | 经济因素代码 | java.lang.Long | 19 | 0 | 否 | 否 | 标识患者经济状况的代码 | — |
+| 49 | `MPI` | 患者主索引 | java.lang.String | 64 | 0 | 否 | 否 | 患者主索引信息在编码体系中的代码 | — |
+| 50 | `CREATION_CHANNEL_CODE` | 建档渠道代码 | java.lang.Long | 19 | 0 | 否 | 否 | 标识患者建档渠道在特定编码体系中的代码 | — |
+| 51 | `PREMIUM_CUSTOMER_FLAG` | 高客标志 | java.lang.Long | 19 | 0 | 否 | 否 | 是否是高客标志 | — |
+| 52 | `THREE_NO_FLAG` | 三无人员标志 | java.lang.Long | 19 | 0 | 否 | 否 | 三无人员标志 | — |
+| 53 | `THREE_NO_BIND_PERSON_ID` | 三无人员绑定的患者标识 | java.lang.Long | 19 | 0 | 否 | 否 | 三无人员绑定的患者标识 | — |
+| 54 | `ASSUMED_NAME` | 患者别名 | java.lang.String | 128 | 0 | 否 | 否 | 患者别名 | — |
+| 55 | `PATIENT_PRIVACY_RULES_ID` | 患者隐私规则标识 | java.lang.Long | 19 | 0 | 否 | 否 | 患者隐私规则标识 | — |
+| 56 | `HUMAN_SPECIES_CODE` | 患者人种代码 | java.lang.Long | 19 | 0 | 否 | 否 | 患者人种 | 人种代码 |
+| 57 | `SOURCE_LOCATION` | 来源地 | java.lang.String | 256 | 0 | 否 | 否 | 来源地 | — |
+| 58 | `SOURCE_COUNTRY_CODE` | 来源地国家代码 | java.lang.Long | 19 | 0 | 否 | 否 | 来源地国家 | 世界各国和地区名称代码 |
+| 59 | `RETURN_PATIENT_IDENTITY_CODE` | 回国患者身份代码 | java.lang.Long | 19 | 0 | 否 | 否 | 回国患者身份 | 回国患者身份代码 |
+| 60 | `RESEARCH_PROJECT_CODE_EXT` | 科研项目码 | java.lang.String | 50 | 0 | 否 | 否 | 科研项目码 | — |
+| 61 | `RESEARCH_PROJECT_NAME` | 科研项目名称 | — | 512 | 0 | 否 | 否 | 科研项目名称 | — |
+| 62 | `GCP_SCHEME_NO` | GCP方案编号 | java.lang.String | 256 | 0 | 否 | 否 | GCP方案编号 | — |
+| 63 | `GCP_SCHEME_NAME` | GCP方案名称 | java.lang.String | 512 | 0 | 否 | 否 | GCP方案名称 | — |
+| 64 | `GCP_SUBJECT_NO` | GCP受试者编号 | java.lang.String | 256 | 0 | 否 | 否 | GCP受试者编号 | — |
+| 65 | `SMS_ENABLED_FLAG` | 是否愿意接收短信标志 | java.lang.Long | 19 | 0 | 否 | 否 | 是否愿意接收短信标志 | 标志代码 |
+| 66 | `GCP_TYPE_CODE` | 临床试验项目类型代码 | java.lang.Long | 19 | 0 | 否 | 否 | 临床试验项目类型代码 | 临床试验项目类型代码 |
+| 67 | `FOREIGN_INFO` | 外籍 | java.lang.String | 256 | 0 | 否 | 否 | 外籍 | — |
+| 68 | `HOUSE_HOLD_CODE` | 户别类型代码 | java.lang.Long | 19 | 0 | 否 | 否 | 户别类型 | 户籍性质代码 |
+| 69 | `DEATH_DATE` | 死亡日期时间 | java.time.LocalDateTime | — | 0 | 否 | 否 | 死亡日期时间 | — |
+| 70 | `STAY_PERIOD` | 居留期限 | java.lang.String | 256 | 0 | 否 | 否 | 居留期限，比如居住满6个月 | — |
+| 71 | `LOCAL_RESIDENCE_FLAG` | 本市户籍标志 | java.lang.Long | 19 | 0 | 否 | 否 | 本市户籍标志 | — |
+| 72 | `POPULATION_CATEGORY_CODE` | 人群分类代码 | java.lang.Long | 19 | 0 | 否 | 否 | 人群分类 | 人群分类代码 |
+| 73 | `ARRIVE_CITY_DATE` | 抵达城市日期 | java.util.Date | — | 0 | 否 | 否 | 抵达城市日期 | — |
+| 74 | `HOSPITAL_SOID` | 医院SOID | java.lang.Long | 19 | 0 | 否 | 是 | — | — |
+| 75 | `REPORT_INPATIENT_NO` | 报病号 | java.lang.String | 128 | 0 | 否 | 否 | 报病号 | — |
+| 76 | `IS_DEL` | 逻辑删除 | java.lang.Boolean | — | 0 | 否 | 是 | — | — |
+| 77 | `CREATED_AT` | 创建日期时间 | java.time.LocalDateTime | — | 0 | 否 | 是 | — | — |
+| 78 | `MODIFIED_AT` | 最后修改日期时间 | java.time.LocalDateTime | — | 0 | 否 | 否 | — | — |
+
+本节的待核实事项与同批采集的其他表一致：物理类型、长度语义、默认值、自增、索引与主外键约束未从设计器导出；字段顺序为设计器返回顺序；表/字段说明为设计器登记值，业务口径未确认。

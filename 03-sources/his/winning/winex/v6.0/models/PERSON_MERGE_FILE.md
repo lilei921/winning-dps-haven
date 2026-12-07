@@ -1,6 +1,6 @@
 # PERSON_MERGE_FILE · 患者合并档案表
 
-> 核实状态：WxP 模型设计器元数据，版本待核实；非数据库 catalog 或 DF 作业快照验证。字段仅含 WxP 返回的中文名与注释，类型、长度、主键/非空标志、顺序未从该来源导出，不推断。
+> 核实状态：WxP 模型设计器元数据，版本待核实；非数据库 catalog 或 DF 作业快照验证。字段仅含 WxP 返回的中文名与注释，类型、长度、主键/非空标志、顺序未从该来源导出，不推断。（2026-12-07 经 `table_analysis` 重新采集，类型与主键标志见文末「WxP 模型设计器元数据」一节。）
 
 ## 基本信息
 
@@ -52,3 +52,24 @@ WxP 来源仅提供字段名与注释；下表保留原样，未导出项明确�
 - WxP MCP `model_query_fields_by_table_name(projectName="WiNEX", tableName="PERSON_MERGE_FILE")` → 11 条字段注释。
 - WxP MCP `model_query_canvas_info` 三次查询（表名 PERSON_MERGE_FILE、表名 PERSON、画布名患者档案）返回同一 canvasId。
 - 未使用数据库 catalog、DF 导出或厂商资料独立校验。
+
+## WxP 模型设计器元数据（2026-12-07 采集）
+
+> 与上文来源**并列保留、不互相覆盖**。以下为 WxP 模型设计器（`moduleName=WiNEX HIS`，画布 `患者档案`，canvasId `7526BD84-715A-4F39-98FC-C7586E9DD85E`）登记值；类型为 `java.*` 逻辑类型，不是物理 DDL。
+> 实体 classId：`4bf6ef1f-6a49-4266-2ca8-8bfc92440a8a`。
+
+| 位置 | 字段 | 中文名 | 类型 | 长度 | 精度 | 主键 | 非空 | 说明 | 术语 |
+| ---: | --- | --- | --- | ---: | ---: | --- | --- | --- | --- |
+| 0 | `PERSON_MERGE_FILE_ID` | 患者合并档案表标识 | java.lang.Long | 19 | 0 | 是 | 是 | 患者合并档案标识是患者合并档案表的主键标识 | — |
+| 1 | `PERSON_ID` | 个人信息标识 | java.lang.Long | 19 | 0 | 否 | 否 | — | — |
+| 2 | `EMPI` | EMPI号 | java.lang.String | 128 | 0 | 否 | 否 | — | — |
+| 3 | `MASTER_PERSON_ID` | 主档案标识 | java.lang.Long | 19 | 0 | 否 | 否 | — | — |
+| 4 | `HIS_MERGE_FLAG` | HIS合并档案标志 | java.lang.Long | 19 | 0 | 否 | 否 | — | — |
+| 5 | `HOSPITAL_SOID` | 医院SOID | java.lang.Long | 19 | 0 | 否 | 否 | — | — |
+| 6 | `IS_DEL` | 逻辑删除 | java.lang.Integer | — | 0 | 否 | 否 | — | — |
+| 7 | `CREATED_AT` | 创建日期时间 | java.time.LocalDateTime | — | 0 | 否 | 否 | — | — |
+| 8 | `MODIFIED_AT` | 最后修改日期时间 | java.time.LocalDateTime | — | 0 | 否 | 否 | — | — |
+| 9 | `CREATED_BY` | 创建人员标识 | java.lang.Long | 19 | 0 | 否 | 否 | — | — |
+| 10 | `MODIFIED_BY` | 最后修改人员标识 | java.lang.Long | 19 | 0 | 否 | 否 | — | — |
+
+本节的待核实事项与同批采集的其他表一致：物理类型、长度语义、默认值、自增、索引与主外键约束未从设计器导出；字段顺序为设计器返回顺序；表/字段说明为设计器登记值，业务口径未确认。
