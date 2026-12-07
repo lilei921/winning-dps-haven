@@ -13,7 +13,7 @@ AI-Native Data Engineering Workspace
 - [01 设计原则](00-docs/design/01-design-principles.md)
 - [02 工作空间架构](00-docs/design/02-workspace-architecture.md)
 - [03 角色与协作](00-docs/design/03-roles-and-collaboration.md)
-- [04 平台能力](00-docs/design/04-platform-capabilities.md)
+- [04 面向 Agent 的平台能力](00-docs/design/04-platform-capabilities.md)
 - [05 业务源系统知识库](00-docs/design/05-source-system-knowledge.md)
 - [06 版本发布、现场回流与实施复用](00-docs/design/06-release-and-implementation-reuse.md)
 - [07 政策知识与解读设计](00-docs/design/07-policy-knowledge-and-extraction.md)
@@ -24,12 +24,16 @@ AI-Native Data Engineering Workspace
 - [12 数据开发工作流程](00-docs/design/12-data-development-workflow.md)
 - [13 实施验证工作流程](00-docs/design/13-implementation-validation-workflow.md)
 
+核心能力：知识工程、面向 Agent 的平台能力整合、数据研发工程化、实施验证与持续复用。专业 Agent 按需组合知识图谱、DF、BI、WxP MCP、DB 原生能力，通过 Edit / Validate / Test / Build / Review 获取真实研发反馈；完整能力及闭环仍待实际验证。
+
 核心工程流程：数据开发将已确认业务定义转化为模型、SQL、ETL/BI 工程资产并调试、提交推送；实施验证按现场系统及版本选择最小改动量实现，核实环境、适配调试、生成检出表并独立验证，完成交付与回流。两者可按任务连续或独立启动。
 
 ## 汇报与讲解材料
 
 - [Haven 建设方案与实践规划](00-docs/presentations/README.md)：汇报内容母版、领导汇报版与团队内部讲解版 HTML，依据固定设计版本整理，不替代现行设计规范。
 - [37 · 汇报与团队讲解方案讨论原文](00-docs/discussions/transcripts/37-2026-12-07-haven-presentation-planning.md)
+
+- [38 · Agent 平台能力整合与数据研发工程化](00-docs/discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.md)
 
 ## 讨论记录
 
