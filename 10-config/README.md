@@ -31,7 +31,7 @@ env 组织通用 DEV、UAT 等环境；sites 按现场聚合部署事实与该�
 
 Environment Profile 沿用现有 dev-96.yaml 的 mcpServers、dataSources、resources 三层职责；resources 关联业务系统实例与实际数据源及工具，一个资源可按实际需要关联多个数据源，多个系统可共用一个数据源。现场清单不重复维护实际数据源 ID、连接参数；Profile 不重复登记厂商、产品、版本。现有原生资源清单可引用而非复制。
 
-Markdown 便于 Human/Agent 维护现场清单，YAML 便于执行环境结构化读取。若以后确需机器读取清单，可转换为结构化唯一维护入口，不同时人工维护两份同一事实。关联示例见 [sites](sites/README.md)，清单契约见 [现场实施与清单契约](../00-docs/design/06-implementation-delivery.md)，源系统探索见 [Source Discovery 专业规则](../00-docs/design/11-source-system-knowledge.md#源系统探索source-discovery)。
+Markdown 便于 Human/Agent 维护现场清单，YAML 便于执行环境结构化读取。若以后确需机器读取清单，可转换为结构化唯一维护入口，不同时人工维护两份同一事实。关联示例见 [sites](sites/README.md)，现场清单契约见 [实施可信业务交付 · 现场业务系统清单](../00-docs/design/06-implementation-delivery.md#42-现场业务系统清单site-system-inventory)。Source Model 不足时，通过 [业务源系统知识入口](../03-sources/README.md) 获取 Source Discovery 专业规则。
 
 ## 安全与实施边界
 
