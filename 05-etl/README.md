@@ -13,7 +13,7 @@
 | 通用及共享 ODR 加工 | [odr/](odr/) |
 | 独立调度流 | [schedules/](schedules/) |
 
-目录组织、系统组合语义命名、Job/Task 边界、SQL 与配置快照一致性、迁移及回流见 [09 数据研发工程化](../00-docs/design/09-data-engineering.md)。专科质控目标结构采用业务专题优先，同一 Task 的公版和混合系统实现集中维护；现有四个专题、六套 Job 已完成 Task 优先目录迁移，见 [专科质控入口](quality-indicators/specialty-qc/README.md)。
+目录组织、系统组合语义命名、Job/Task 边界、SQL 与配置快照一致性、迁移及回流见 [04 数据研发工程化](../00-docs/design/04-data-engineering.md)。专科质控目标结构采用业务专题优先，同一 Task 的公版和混合系统实现集中维护；现有四个专题、六套 Job 已完成 Task 优先目录迁移，见 [专科质控入口](quality-indicators/specialty-qc/README.md)。
 
 ## 按任务获取研发上下文
 
@@ -27,8 +27,8 @@
 | 实际环境 | [10-config](../10-config/) |
 | 现场经验与诊断 | [implementations](../08-knowledge/implementations/)、[troubleshooting](../08-knowledge/troubleshooting/) |
 
-按当前 Job、Task 和变更范围选择上下文；具体作业的特殊知识在对应目录按需维护。优先复用 DF 原生研发、调试、验证和配置回流能力，见 [04 平台能力](../00-docs/design/04-platform-capabilities.md)。目录入口不是全量阅读清单。
+按当前 Job、Task 和变更范围选择上下文；具体作业的特殊知识在对应目录按需维护。优先复用 DF 原生研发、调试、验证和配置回流能力，见 [03 平台能力](../00-docs/design/03-platform-capabilities.md)。目录入口不是全量阅读清单。
 
 ## 作业与模型关联
 
-Job README 按需引用实际使用的源系统及数据仓库表模型。作业内的表和字段结构作为配置快照完整保留；从中沉淀独立模型时按真实系统归属分类，而非 SOURCE/TARGET 标记，先记录快照及差异，核实后再确认。详见 [表级模型资产与提取约定](../00-docs/design/05-source-system-knowledge.md#表级模型资产)。
+Job README 按需引用实际使用的源系统及数据仓库表模型。作业内的表和字段结构作为配置快照完整保留；从中沉淀独立模型时按真实系统归属分类，而非 SOURCE/TARGET 标记，先记录快照及差异，核实后再确认。详见 [表级模型资产与提取约定](../00-docs/design/11-source-system-knowledge.md#表级模型资产)。

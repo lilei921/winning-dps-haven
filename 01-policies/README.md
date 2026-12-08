@@ -8,6 +8,6 @@
 | 运营决策 | [operations](operations/README.md) | 暂无政策资产 |
 | 公立医院绩效考核 | [performance-assessment](performance-assessment/README.md) | 已有绩效监测手册及相关目录 |
 
-业务板块内部采用 Flat First，原件和派生文件就近归集，不复制权威政策。[设计 07](../00-docs/design/07-policy-knowledge-and-extraction.md)。
+业务板块内部采用 Flat First，原件和派生文件就近归集，不复制权威政策。[设计 08](../00-docs/design/08-policy-knowledge-and-extraction.md)。
 
-质量指标采用 national/（完整国家基线）、local/（地方完整原件与差异解读）、ncis/（年度采集要求）。政策目录已迁移，详见 [设计 07](../00-docs/design/07-policy-knowledge-and-extraction.md)。
+质量指标采用 national/（完整国家基线）、local/（地方完整原件与差异解读）、ncis/（年度采集要求）。政策目录已迁移，详见 [设计 08](../00-docs/design/08-policy-knowledge-and-extraction.md)。

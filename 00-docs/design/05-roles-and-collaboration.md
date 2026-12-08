@@ -1,10 +1,10 @@
-# 03 角色与协作
+# 05 角色与协作
 
 ## 1. 设计目标与适用范围
 
 Haven 是具有明确专业责任、共享上下文、可信交付物和可验证边界的人机协同数据工程工作空间。本设计定义通用协作契约：谁负责、如何交接、何时允许执行、如何验收。适用于政策驱动、运营决策、模型优化、ETL / BI 开发、现场实施及问题排查，不要求每个任务经过全部角色。
 
-遵循 [01 设计原则](01-design-principles.md)、[02 工作空间架构](02-workspace-architecture.md)。政策变更的具体生命周期由 [11](11-policy-indicator-lifecycle.md) 维护；专业知识、格式和校验标准由 [05](05-source-system-knowledge.md)、[07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md)、[09](09-data-engineering.md)、[10](10-quality-indicator-directory-design.md) 等领域设计维护；平台能力见 [04](04-platform-capabilities.md)，发布与现场复用见 [06](06-implementation-and-reuse.md)。不在本设计重复维护专业规则。
+遵循 [01 设计原则](01-design-principles.md)、[02 工作空间架构](02-workspace-architecture.md)。政策变更的具体生命周期由 [12](12-policy-indicator-lifecycle.md) 维护；专业知识、格式和校验标准由 [11](11-source-system-knowledge.md)、[08](08-policy-knowledge-and-extraction.md)、[09](09-indicator-knowledge-and-analysis.md)、[04](04-data-engineering.md)、[10](10-quality-indicator-directory-design.md) 等领域设计维护；平台能力见 [03](03-platform-capabilities.md)，发布与现场复用见 [06](06-implementation-and-reuse.md)。不在本设计重复维护专业规则。
 
 ## 2. 专业角色定义
 
@@ -22,7 +22,7 @@ Haven 是具有明确专业责任、共享上下文、可信交付物和可验�
 
 基于指标定义、HDW、ODR 模型与实际源系统，识别厂商、产品、版本及部署差异；编写和验证抽取、加工 SQL，维护源目标映射，通过 DF 配置数据集成、加工、调度，通过 BI 完成指标技术口径、测试、画布和页面。
 
-主维护 03-sources/ 中源系统知识；与实施验证共享 [Source Discovery](05-source-system-knowledge.md#源系统探索source-discovery)，按需从获准数据源提取物理模型、核实语义并沉淀知识。发现语义歧义反馈产品，发现模型不足反馈模型设计；不得在 SQL 中擅自改变业务指标定义。遇到数据缺失或不支持时记录限制并确认处理方式。对实际研发结果负责，必须完成相应开发验证；承担实施验证角色时，还应依据独立预期或证据开展端到端验证，而非仅重复运行待测 SQL。
+主维护 03-sources/ 中源系统知识；与实施验证共享 [Source Discovery](11-source-system-knowledge.md#源系统探索source-discovery)，按需从获准数据源提取物理模型、核实语义并沉淀知识。发现语义歧义反馈产品，发现模型不足反馈模型设计；不得在 SQL 中擅自改变业务指标定义。遇到数据缺失或不支持时记录限制并确认处理方式。对实际研发结果负责，必须完成相应开发验证；承担实施验证角色时，还应依据独立预期或证据开展端到端验证，而非仅重复运行待测 SQL。
 
 ### 2.4 工具研发（Platform Engineer）
 
@@ -83,7 +83,7 @@ Agent 是专业角色的能力延伸，不是第六类业务角色。可由各�
 
 ## 4. 端到端协作流程
 
-采用增量驱动、按需流转、交付物驱动。政策驱动需求按 [11](11-policy-indicator-lifecycle.md) 经过两个业务审批点；非政策业务需求直接进入指标定义；已具有正式业务依据的工程需求直接进入影响分析。未变化且已获审批的资产直接复用，不虚构政策输入，不重复审批。
+采用增量驱动、按需流转、交付物驱动。政策驱动需求按 [12](12-policy-indicator-lifecycle.md) 经过两个业务审批点；非政策业务需求直接进入指标定义；已具有正式业务依据的工程需求直接进入影响分析。未变化且已获审批的资产直接复用，不虚构政策输入，不重复审批。
 
 ```mermaid
 flowchart TD
@@ -140,7 +140,7 @@ flowchart TD
 
 | 子流程 | 主要责任 | 输入与交付边界 | 详细执行 |
 | --- | --- | --- | --- |
-| 数据开发 | 数据开发，模型设计按需协作或兼任 | 已确认业务依据 → 模型、SQL、ETL/BI 实现、实际调试自测及远程 Commit | [09](09-data-engineering.md) |
+| 数据开发 | 数据开发，模型设计按需协作或兼任 | 已确认业务依据 → 模型、SQL、ETL/BI 实现、实际调试自测及远程 Commit | [04](04-data-engineering.md) |
 | 实施验证 | 实施验证，可由数据开发兼任 | 业务定义、已有工程资产、实际环境 → 最小改动量选型、适配调试、检出表、独立验证、交付复验与回流 | [06](06-implementation-and-reuse.md) |
 
 已有实现可直接进入实施验证，发现真实工程缺口才进入数据开发。研发交付不是现场验收；实际交付须取得与目标相符的独立验证证据。两个流程沿用本文件协作、权限、审批及门禁契约，不强制新增岗位、Agent、Task 或审批节点。
@@ -311,7 +311,7 @@ Entry Gate 与 Exit Gate 是通用检查契约，不等于新增两个固定人�
 | 环境 | 涉及运行操作时确认环境及实际资源身份 |
 | 能力 | 具备必要工具及权限 |
 
-仅检查与当前任务有关的必要条件。目标模型契约缺口反馈模型设计；源模型知识缺口按 [05](05-source-system-knowledge.md#源系统探索source-discovery) 进入按需探索，不直接阻塞。必要数据源或可信证据不可获得、关键语义无法核实、数据无法支撑业务需求或必要权限缺失时，才阻塞相应实现或验收范围；仅有未审批指标草稿可做明确标识的可行性探索，不作为正式研发交付依据；未确认实际连接环境不得写入或调度。
+仅检查与当前任务有关的必要条件。目标模型契约缺口反馈模型设计；源模型知识缺口按 [11](11-source-system-knowledge.md#源系统探索source-discovery) 进入按需探索，不直接阻塞。必要数据源或可信证据不可获得、关键语义无法核实、数据无法支撑业务需求或必要权限缺失时，才阻塞相应实现或验收范围；仅有未审批指标草稿可做明确标识的可行性探索，不作为正式研发交付依据；未确认实际连接环境不得写入或调度。
 
 ### 8.3 Execution Boundary：执行边界
 
@@ -340,7 +340,7 @@ Prompt 约束不是安全权限。需要强制阻断的操作由原生 Runtime �
 | Human Gate 1 · 政策解读 | 产品 Human | 原文、适用版本、转换及提取完整性、采集与佐证要求、配套依据和政策差异 |
 | Human Gate 2 · 指标口径 | 产品 Human | 业务对象、时间、计数单位、公式、标签、术语、字典、数据需求、复用及影响范围 |
 
-具体标准见 [07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md) 和 [11](11-policy-indicator-lifecycle.md)。审批记录引用固定 Git Commit/路径及 TFS 记录，关键未决口径不得作为正式业务依据；已确认且依赖独立的部分可分批交接。发生实质语义变化，对受影响范围重新审批；未变化的已确认资产不重复审批。其他专业评审和发布授权按实际风险、责任及已有权限机制执行，不预设全流程人工流水线或无人化。
+具体标准见 [08](08-policy-knowledge-and-extraction.md)、[09](09-indicator-knowledge-and-analysis.md) 和 [12](12-policy-indicator-lifecycle.md)。审批记录引用固定 Git Commit/路径及 TFS 记录，关键未决口径不得作为正式业务依据；已确认且依赖独立的部分可分批交接。发生实质语义变化，对受影响范围重新审批；未变化的已确认资产不重复审批。其他专业评审和发布授权按实际风险、责任及已有权限机制执行，不预设全流程人工流水线或无人化。
 
 ## 9. 专业交付及验收矩阵
 
@@ -448,7 +448,7 @@ flowchart TD
 | 实施验证：独立核实结果 | 依据已确认定义，通过独立查询、授权样本或可靠参照对照源端、加工结果与 BI；即使同一研发人员兼任也必须完成 |
 | 交付与回流 | 核实实际交付版本、适用范围及验收结果，回流可复用知识、工程资产和验证方法 |
 
-该案例用于检验专业边界、语义阻塞、持久化交接、复用、证据门禁及问题路由。实际最小闭环按 [11](11-policy-indicator-lifecycle.md) 第 6 节推进。
+该案例用于检验专业边界、语义阻塞、持久化交接、复用、证据门禁及问题路由。实际最小闭环按 [12](12-policy-indicator-lifecycle.md) 第 6 节推进。
 
 ## 14. 规则归属、实施路线与未决事项
 

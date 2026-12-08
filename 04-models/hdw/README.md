@@ -12,4 +12,4 @@
 | [person_identity](person_identity.md) | 个人身份信息 | 20 | DF 作业快照，待核实 |
 | [value_mapping](value_mapping.md) | 值域映射辅助表 | 12 | DF 作业快照，待核实 |
 
-来源：[WiNEX-患者信息作业](../../05-etl/hdw/winex/WiNEX-患者信息/README.md)。表级组织规则见 [业务源系统知识库设计](../../00-docs/design/05-source-system-knowledge.md)。不宣称本索引为系统全部模型。
+来源：[WiNEX-患者信息作业](../../05-etl/hdw/winex/WiNEX-患者信息/README.md)。表级组织规则见 [业务源系统知识库设计](../../00-docs/design/11-source-system-knowledge.md)。不宣称本索引为系统全部模型。

@@ -8,4 +8,4 @@ NCIS 是采集、监测及填报应用维度，不是行政发文层级，不默
 
 表单版本、调查年度、上报编码和采集字段应与实际应用对应；同名国家质量指标不默认与 NCIS 口径等价，须验证后复用。年度文件与映射就近保存，不复制国家或地方政策原件。
 
-[质量指标政策导航](../README.md) · [设计 07](../../../00-docs/design/07-policy-knowledge-and-extraction.md)。
+[质量指标政策导航](../README.md) · [设计 08](../../../00-docs/design/08-policy-knowledge-and-extraction.md)。

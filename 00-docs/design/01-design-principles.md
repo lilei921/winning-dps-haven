@@ -19,7 +19,7 @@
 | Evidence First | 知识建设、设计决策、模型核实、研发与 Review | 基于实际证据判断，区分已观察、已核实、推断、假设、未决事项及专业确认结果；发生冲突时保留来源与差异并核实。不凭 LLM 记忆、文件名、多数结果或更新时间替代证据；不能核实的事实不宣称已确认。 |
 | Domain First | 业务资产分类、数据产品和模型设计 | 从真实业务语义和数据事实出发，而非以工具或页面为中心；不要求外部工具及运行时目录按业务领域重排。 |
 | Business Value First | 数据产品、用数场景、能力建设及实施复用 | 从实际用户、业务问题、交付目标与可核实的价值出发；不把知识数量、页面数量或自动化程度等同于业务价值。区分预期价值、实际采用与已验证效果。 |
-| AI-Native / Human & Agent First-class Participants | 产品能力设计、专业研发、Haven 跨平台工程协作 | 从真实专业任务出发，将 Human 与 Agent 作为一等参与者，共享可信知识、专业能力与权限边界；Agent 能获得真实执行反馈并迭代，Human 承担专业责任、关键决策及必要审批。不以无人化程度衡量 AI-Native。总体设计见 [02](02-workspace-architecture.md#三ai-native-设计)，产品能力要求见 [04](04-platform-capabilities.md#ai-native-产品能力要求)。 |
+| AI-Native / Human & Agent First-class Participants | 产品能力设计、专业研发、Haven 跨平台工程协作 | 从真实专业任务出发，将 Human 与 Agent 作为一等参与者，共享可信知识、专业能力与权限边界；Agent 能获得真实执行反馈并迭代，Human 承担专业责任、关键决策及必要审批。不以无人化程度衡量 AI-Native。总体设计见 [02](02-workspace-architecture.md#三ai-native-设计)，产品能力要求见 [03](03-platform-capabilities.md#ai-native-产品能力要求)。 |
 | Separation of Concerns | 架构边界、知识归属、工程及运行对象设计 | 具有不同语义、责任、变化周期或权威来源的对象保持逻辑职责分离，通过契约和引用关联。逻辑分离不必然要求物理目录、文件、服务或团队分离。 |
 | KISS / YAGNI | 新增层级、抽象、工具、流程、自动化 | 采用满足当前实际需求的最简单方案，优先复用现有能力。只有真实业务需求、复用收益或工程瓶颈明确时才增加能力；不预建无充分需求的工具、抽象层、平台或编排机制。优先完成最小真实业务闭环，再按验证结果渐进演进（Progressive Delivery）。不以简化为由丢弃必要事实、验证或安全约束。 |
 
@@ -27,7 +27,7 @@ Evidence First 约束判断依据，First Principles 约束推导方法，Tracea
 
 当前 Haven 处于设计与验证阶段。Review 先判断目标设计是否合理，再判断如何实现；若从零设计不会选择当前方案，则重新核实其存在依据，不以迁移方便或兼容尚未成立的约束作为保留理由。设计变更同步收敛现行文档、引用与候选 Skill，Git 保留演进证据，不在现行设计中为已被否定的机制保留并行入口。最小真实闭环用于检验设计，而非证明已有方案正确。
 
-业务范围、当前能力边界与阶段性规划见 [02 工作空间架构](02-workspace-architecture.md)、[04 平台能力](04-platform-capabilities.md)。
+业务范围、当前能力边界与阶段性规划见 [02 工作空间架构](02-workspace-architecture.md)、[03 平台能力](03-platform-capabilities.md)。
 
 ## 二、知识组织与资产管理
 
@@ -49,11 +49,11 @@ Evidence First 约束判断依据，First Principles 约束推导方法，Tracea
 
 路径是语义线索与导航，不替代权威正文、完整适用条件或验证证据。优先使用稳定且有意义的名称；不以无语义编号代替可表达的业务含义，也不否定真实 ID、规范编号、原始文件名与 Git 版本的价值。
 
-**保留来源知识的原始结构**：具有明确章节、分类、层级及顺序的政策、标准和规范，按实际知识组织收益保留来源的业务结构及原有顺序。政策知识目录以真实知识内容、业务语义与维护边界决定，不以是否取得独立原件为前提；综合政策或配套指南中具有独立业务意义的章节、专题，可通过带来源的忠实 Markdown 建立实际知识入口。单个指标或简单条款优先合并存放，不机械复制全部层级；原件、转换、解读和审批状态分别表达。目录编号应有明确来源版本及章节依据，不为形式统一编造编号；指南之外的独立政策原则上不强行编号；确需补充导航编号时，明确其为仓库自定义编号及来源，不冒充原指南编号。独立原件保持原文件名。编号仅供导航和追溯，不作为政策、专业或指标的稳定身份，也不强制复制到下游研发资产。具体规则见 [设计 07](07-policy-knowledge-and-extraction.md)。
+**保留来源知识的原始结构**：具有明确章节、分类、层级及顺序的政策、标准和规范，按实际知识组织收益保留来源的业务结构及原有顺序。政策知识目录以真实知识内容、业务语义与维护边界决定，不以是否取得独立原件为前提；综合政策或配套指南中具有独立业务意义的章节、专题，可通过带来源的忠实 Markdown 建立实际知识入口。单个指标或简单条款优先合并存放，不机械复制全部层级；原件、转换、解读和审批状态分别表达。目录编号应有明确来源版本及章节依据，不为形式统一编造编号；指南之外的独立政策原则上不强行编号；确需补充导航编号时，明确其为仓库自定义编号及来源，不冒充原指南编号。独立原件保持原文件名。编号仅供导航和追溯，不作为政策、专业或指标的稳定身份，也不强制复制到下游研发资产。具体规则见 [设计 08](08-policy-knowledge-and-extraction.md)。
 
 Stable Identity（稳定身份）：已有业务编码、真实工程对象 ID 或明确业务键用于识别资产，路径用于发现资产；目录迁移不应无故改变资产身份或丢失引用。尚无独立标识需求时可使用明确路径及版本引用，不预建全局 ID 系统。
 
-不将所有标签、关系、厂商和小版本机械编码进路径。多维关系通过文件内容、README、相对链接及固定版本表达，与 Flat First、One Rule One Owner、Context Locality 和 KISS / YAGNI 配合使用。例如 `03-sources/emr/winning-60/` 提示系统与兼容族，不证明所有小版本已验证兼容。具体目录见 [05](05-source-system-knowledge.md)、[07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md)、[09](09-data-engineering.md)。
+不将所有标签、关系、厂商和小版本机械编码进路径。多维关系通过文件内容、README、相对链接及固定版本表达，与 Flat First、One Rule One Owner、Context Locality 和 KISS / YAGNI 配合使用。例如 `03-sources/emr/winning-60/` 提示系统与兼容族，不证明所有小版本已验证兼容。具体目录见 [11](11-source-system-knowledge.md)、[08](08-policy-knowledge-and-extraction.md)、[09](09-indicator-knowledge-and-analysis.md)、[04](04-data-engineering.md)。
 
 ### 其他知识组织原则
 
@@ -63,7 +63,7 @@ Stable Identity（稳定身份）：已有业务编码、真实工程对象 ID �
 | One Rule One Owner / Domain Ownership | 跨专题、跨领域共享事实、规则、模型及取数知识 | 按真实专业归属确定每项事实或规则的唯一权威维护位置；下游引用而不重复定义。原始证据、历史快照及交付所需副本可以保留，但不成为多个独立日常维护入口。 |
 | Context Locality / Knowledge Locality | Agent 检索、专业研发、同一业务目标的并行实现 | 在任务入口提供就近导航，相同加工目标的不同实现尽量集中阅读、比较和维护；跨领域共享事实仍归其唯一维护者，不为就近复制，不改变原生执行边界。 |
 | Flat First / Progressive Structure | 新增专题、产品、模型及作业目录 | 独立文件直接存放，平级文件与目录可混合；实际存在独立业务知识、成组资产、并行口径或兼容实现且有组织收益时才增加层级；政策来源为综合文件时可用真实摘录而非空目录表达专题。README 提供导航、来源、范围及关系，不预建空目录。 |
-| Fit-for-Purpose Granularity | 大型政策、专业知识、审批与下游研发 | 保持原始证据完整；依据独立上下文、变化范围和维护成本选择知识存储单元，按实际业务条款或指标表达最小可追溯单元；审批按依赖完整的实际范围，模型和作业按事实粒度及复用契约组织，不强制各层路径或文件一一对应。政策专题应支撑指标解析，指标专题应支撑独立研发、审批与复用；最小可追溯单元与物理存储单元分离，跨层语义协同而非路径同构。具体政策粒度由设计 07 维护，指标专题规则见设计 10。 |
+| Fit-for-Purpose Granularity | 大型政策、专业知识、审批与下游研发 | 保持原始证据完整；依据独立上下文、变化范围和维护成本选择知识存储单元，按实际业务条款或指标表达最小可追溯单元；审批按依赖完整的实际范围，模型和作业按事实粒度及复用契约组织，不强制各层路径或文件一一对应。政策专题应支撑指标解析，指标专题应支撑独立研发、审批与复用；最小可追溯单元与物理存储单元分离，跨层语义协同而非路径同构。具体政策粒度由设计 08 维护，指标专题规则见设计 10。 |
 | Traceability | 政策、指标、模型、SQL、配置、发布及验证 | 按实际需要关联来源、定位、适用范围、固定版本和证据；能从业务目标找到实现，也能从结果追溯依据。不另建重复血缘或追溯平台。 |
 
 Projection, Not Duplication（派生投影而非双主）：知识索引、图谱、检索摘要、结构化派生文件等应关联权威资产及来源版本；不把派生内容自动提升为正式定义。若外部平台承担正式治理或维护，先明确唯一权威来源及变更回写边界，避免双主编辑和无依据覆盖。知识服务是可选增强，不成为读取已有 Haven 资产的必要前提。不要求所有文件额外维护 manifest 或 Rule Card。
@@ -93,7 +93,7 @@ Capability Separation（能力分工）是 Specialist Focus 与 Knowledge-Driven
 
 Agent 可以直接使用合适的原生工具，不强制每次调用经过 Skill，不为能力分工预设固定 Agent 数量、统一 Framework 或复杂编排。
 
-现阶段政策解读和指标解析分别需要 Human 审批；具体交接、审批对象及版本要求由 [03 角色与协作](03-roles-and-collaboration.md)、[07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md) 维护。平台能力见 [04](04-platform-capabilities.md)。
+现阶段政策解读和指标解析分别需要 Human 审批；具体交接、审批对象及版本要求由 [05 角色与协作](05-roles-and-collaboration.md)、[08](08-policy-knowledge-and-extraction.md)、[09](09-indicator-knowledge-and-analysis.md) 维护。平台能力见 [03](03-platform-capabilities.md)。
 
 ## 四、业务语义与实现复用
 
@@ -101,7 +101,7 @@ Agent 可以直接使用合适的原生工具，不强制每次调用经过 Skil
 
 | 原则 | 适用场景 | 要求与边界 |
 | --- | --- | --- |
-| Baseline + Overlay | 具有明确基线和增量适用规则的质量指标业务 | 完整保留国家基线；地方未调整则继承，明确调整则仅在适用地方场景覆盖，新增则扩展，不提供地方删除基线操作。国家定义及历史版本仍可用；NCIS 采集要求按应用映射，不参与行政层级覆盖。具体规则由 [07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md) 维护，不泛化为其他业务的强制规则。 |
+| Baseline + Overlay | 具有明确基线和增量适用规则的质量指标业务 | 完整保留国家基线；地方未调整则继承，明确调整则仅在适用地方场景覆盖，新增则扩展，不提供地方删除基线操作。国家定义及历史版本仍可用；NCIS 采集要求按应用映射，不参与行政层级覆盖。具体规则由 [08](08-policy-knowledge-and-extraction.md)、[09](09-indicator-knowledge-and-analysis.md) 维护，不泛化为其他业务的强制规则。 |
 | Policy Fidelity | 政策原件、忠实转换、专业解读 | 原件存底或引用权威原件，Markdown 为 Agent 主要读取入口；忠实转换与专业解读分开。冲突时核对正式原文及适用版本，不因技术便利或数据现状擅自改变政策语义。 |
 | Contract First / Semantic Consistency | 指标、标签、模型、映射、ETL、BI 及跨系统实现 | 以已确认业务定义、数据模型和必要执行契约约束实现。同一业务目标允许多种技术实现，但不得隐式改变统计语义、粒度、值域或其他已确认约束。无法满足契约时反馈专业责任人，不静默补偿或把未知当作否值。 |
 | Compatibility First | 厂商、产品、版本、模型、SQL 及现场差异 | 根据实际模型、语义、取数、关联、增量、执行及目标契约判断兼容性，版本名称仅为线索。兼容时扩展验证范围及知识，只有确需并行维护的不兼容差异才新增实现。 |
@@ -110,7 +110,7 @@ Agent 可以直接使用合适的原生工具，不强制每次调用经过 Skil
 
 Contract 指已有专业交付物中的业务契约（定义、范围、粒度、计数单位等）、数据契约（模型、主键、字段及值域等）及必要执行契约（输入输出、依赖、变量及行为）。不另建 Contract Registry 或强制统一 YAML。
 
-专业规则由 [05 源系统知识](05-source-system-knowledge.md)、[07 政策知识](07-policy-knowledge-and-extraction.md)、[08 指标知识](08-indicator-knowledge-and-analysis.md)、[09 数据研发工程化](09-data-engineering.md) 维护；现场选型见 [06](06-implementation-and-reuse.md)。
+专业规则由 [11 源系统知识](11-source-system-knowledge.md)、[08 政策知识](08-policy-knowledge-and-extraction.md)、[09 指标知识](09-indicator-knowledge-and-analysis.md)、[04 数据研发工程化](04-data-engineering.md) 维护；现场选型见 [06](06-implementation-and-reuse.md)。
 
 ## 五、平台与工具执行
 
@@ -123,7 +123,7 @@ Contract 指已有专业交付物中的业务契约（定义、范围、粒度�
 | Native Preservation | 原生配置导出、资产转换、迁移与回写 | 保留原始证据及真实对象结构、标识、数据类型、值、未知字段和必要执行顺序；派生格式须可追溯，关键转换按实际需要核对一致性。未经验证不宣称无损或可原生导入，不因整理目录修改业务逻辑。 |
 | Environment Separation | DEV、UAT、医院现场及多 Agent 并行执行 | 可复用知识及工程资产尽可能与具体部署环境解耦。查询、验证和部署明确目标环境、连接及授权资源，不猜测连接、不默认生产、不依赖共享可变的全局环境选择。优先引用原生连接和权限机制，不复制凭据或运行状态。 |
 
-Native First 约束能力选择，Native Preservation 约束信息保真；二者不能相互替代。环境和连接的具体设计见 [02](02-workspace-architecture.md)、[04](04-platform-capabilities.md) 及 [环境配置讨论](../discussions/04-2026-11-28-environment-profiles-and-connections.md)，不由本原则引入新的连接代理或配置平台。
+Native First 约束能力选择，Native Preservation 约束信息保真；二者不能相互替代。环境和连接的具体设计见 [02](02-workspace-architecture.md)、[03](03-platform-capabilities.md) 及 [环境配置讨论](../discussions/04-2026-11-28-environment-profiles-and-connections.md)，不由本原则引入新的连接代理或配置平台。
 
 ## 六、资产生命周期与知识演进
 
@@ -148,7 +148,7 @@ Definition / Instance / Runtime 分别表达产品结构与规则、具体工程
 | Independent Verification / End-to-End Validation | 关键业务结果、跨层加工及现场交付 | 局部正确不能替代端到端正确。基于已确认业务定义、实际部署版本、可比统计范围与数据水位，以及独立于待测逻辑的有效证据核实结果。运行成功、配置一致、重复执行原查询或汇总相等均不足以单独证明业务正确。按风险核对必要的明细、边界及相关依赖，明确验证范围、限制、未决差异和残余风险；缺少证据不得宣称通过。独立性首先是验证方法要求，不强制新增独立部门或固定多人审批。 |
 | Root Cause First | 跨层差异、数据异常、口径错误及运行故障 | 从实际症状与证据定位最早可确认的不一致边界，继续核实根因，由相应责任人修复并对受影响范围复验。不在下游静默补偿以掩盖上游错误；已有直接证据时可跳至相关环节，不机械逐层扫描。 |
 
-验证结论关联实际输入、版本、环境、范围及证据。静态检查、结构校验、专业审批、实际运行与业务验收是不同事实，不能相互替代。实施验证角色及具体验收机制仍按 [03](03-roles-and-collaboration.md)、[06](06-implementation-and-reuse.md) 的实际设计演进；方法依据见 [实施验证与端到端问题定位](../discussions/02-2026-11-28-implementation-validation-and-diagnosis.md)。
+验证结论关联实际输入、版本、环境、范围及证据。静态检查、结构校验、专业审批、实际运行与业务验收是不同事实，不能相互替代。实施验证角色及具体验收机制仍按 [05](05-roles-and-collaboration.md)、[06](06-implementation-and-reuse.md) 的实际设计演进；方法依据见 [实施验证与端到端问题定位](../discussions/02-2026-11-28-implementation-validation-and-diagnosis.md)。
 
 ## 八、原则之间的取舍
 

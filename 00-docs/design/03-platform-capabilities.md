@@ -1,4 +1,4 @@
-# 04 面向 Agent 的平台能力
+# 03 面向 Agent 的平台能力
 
 ## 目标
 
@@ -58,7 +58,7 @@ flowchart TD
 | DB | Data Exploration & Verification | 实际元数据、数据探索、SQL 及独立业务证据 |
 | TFS | Task Management | 获取任务和责任、审批、记录版本及实际交付证据 |
 
-一次典型任务：从 TFS 与 Haven 固定版本获得业务依据 → 按需用图谱发现相关资产及影响范围 → 通过 WxP / DB 获取必要源模型或真实数据证据 → 修改工程资产、调用 DF 原生工具调试 → 按需用 BI 原生查询验证实际数据产品 → 按 [09](09-data-engineering.md#4-研发工程反馈循环) 形成经过测试的交付物与证据。工具按实际需求选择，缺少图谱不阻断其他已获准的 Git / DF / BI / DB 路径。
+一次典型任务：从 TFS 与 Haven 固定版本获得业务依据 → 按需用图谱发现相关资产及影响范围 → 通过 WxP / DB 获取必要源模型或真实数据证据 → 修改工程资产、调用 DF 原生工具调试 → 按需用 BI 原生查询验证实际数据产品 → 按 [04](04-data-engineering.md#4-研发工程反馈循环) 形成经过测试的交付物与证据。工具按实际需求选择，缺少图谱不阻断其他已获准的 Git / DF / BI / DB 路径。
 
 ### BI 知识图谱平台协同边界
 
@@ -92,7 +92,7 @@ flowchart TD
 
 ### Source Discovery 所需能力
 
-两个核心流程共享 [05 源系统探索](05-source-system-knowledge.md#源系统探索source-discovery)。优先复用现有 DB / DF GUI、API、MCP；以下是能力需求，不代表工具已经实现。
+两个核心流程共享 [11 源系统探索](11-source-system-knowledge.md#源系统探索source-discovery)。优先复用现有 DB / DF GUI、API、MCP；以下是能力需求，不代表工具已经实现。
 
 | 能力 | 最小要求 |
 | --- | --- |
@@ -135,7 +135,7 @@ Agent 负责语义判断、证据核对及知识组织，工具执行元数据�
 
 BI 原生配置应用、实际指标计算、原生聚合及明细查询、筛选和画布/组件结果验证、配置导出，是闭合数据研发反馈的关键目标能力。按变更范围核对实际配置、统计期间、数据水位、筛选参数和展示结果；直接数据库查询可用于独立预期及诊断，但不能证明 BI 实际展示正确。缺少原生 API/MCP 时，可复用获准 GUI 的真实查询及证据；无可靠证据时明确 BLOCKED，不模拟成功。
 
-DF、BI 的 Edit / Validate / Test / Build 执行与验收统一见 [09](09-data-engineering.md#4-研发工程反馈循环)。DF 资产和配置一致性见 [09](09-data-engineering.md#71-作业sql模型依赖及唯一维护入口)。Compile 是 SQL/配置校验的工程抽象，Build 是从已测试的实际配置导出并形成可版本化产物，不引入独立编译器或构建平台。
+DF、BI 的 Edit / Validate / Test / Build 执行与验收统一见 [04](04-data-engineering.md#4-研发工程反馈循环)。DF 资产和配置一致性见 [04](04-data-engineering.md#71-作业sql模型依赖及唯一维护入口)。Compile 是 SQL/配置校验的工程抽象，Build 是从已测试的实际配置导出并形成可版本化产物，不引入独立编译器或构建平台。
 
 ## API、MCP、Skill
 
@@ -149,7 +149,7 @@ DF、BI 的 Edit / Validate / Test / Build 执行与验收统一见 [09](09-data
 
 ## 政策与指标专业能力
 
-通用文件转换优先评估已有 file-to-md Skill；其现有能力以表结构类文档为重点，不能直接假定对所有政策版式、公式、脚注均保真。政策提取与指标解析使用独立专业方法，具体标准由产品领域维护，Skill 引用而不复制规则与受控字典。政策解析、指标解析 Skill 的整理及实现待真实案例验证；先沿用现有 7 列、42 列规范，不建设统一编排引擎。关键业务语义仍分别由 Human 审批。详见 [07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md)。
+通用文件转换优先评估已有 file-to-md Skill；其现有能力以表结构类文档为重点，不能直接假定对所有政策版式、公式、脚注均保真。政策提取与指标解析使用独立专业方法，具体标准由产品领域维护，Skill 引用而不复制规则与受控字典。政策解析、指标解析 Skill 的整理及实现待真实案例验证；先沿用现有 7 列、42 列规范，不建设统一编排引擎。关键业务语义仍分别由 Human 审批。详见 [08](08-policy-knowledge-and-extraction.md)、[09](09-indicator-knowledge-and-analysis.md)。
 
 ## 实施路线
 

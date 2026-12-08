@@ -20,4 +20,4 @@
 
 各省市固定实际适用的国家基线版本，保存地方完整原件、忠实转换及提取；国家与地方指标逐项映射，地方未调整的继承、明确调整的覆盖、新增的扩展。征求意见稿仅供预研，不能自动纳入正式基线。具体文件清单、版本和解读状态由省市 README 维护。
 
-[国家基线](../national/README.md) · [质量指标政策导航](../README.md) · [设计 07](../../../00-docs/design/07-policy-knowledge-and-extraction.md)。
+[国家基线](../national/README.md) · [质量指标政策导航](../README.md) · [设计 08](../../../00-docs/design/08-policy-knowledge-and-extraction.md)。

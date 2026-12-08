@@ -80,7 +80,7 @@ flowchart TD
 
 业务定义、工程工作流程与任务内部研发循环是不同粒度的活动。政策驱动任务按实际影响完成政策解读和指标解析的必要人工审批；已有正式依据的工程任务直接进入实际变更范围。政策变化不一定导致指标变化，指标变化也不一定导致工程变更。数据开发与实施验证可以直接复用、按缺口迭代，不强制所有任务经过所有角色或阶段。
 
-政策与指标生命周期详见 [11](11-policy-indicator-lifecycle.md)，研发详见 [09](09-data-engineering.md)，实施验证详见 [06](06-implementation-and-reuse.md)。
+政策与指标生命周期详见 [12](12-policy-indicator-lifecycle.md)，研发详见 [04](04-data-engineering.md)，实施验证详见 [06](06-implementation-and-reuse.md)。
 
 ## 三、AI-Native 设计
 
@@ -123,7 +123,7 @@ flowchart TD
 | BI 知识图谱 | 按需知识检索、来源、血缘及影响分析；候选能力待实证，不采用其全自动研发流程 |
 | WxP / DB | 原生模型发现、实际元数据和源数据事实查询 |
 
-Human 优先使用原生 GUI，Agent 优先使用 API / MCP；共享各自产品的业务逻辑、权限及实际反馈。知识图谱和 WxP 是按需服务，不是必经环节；图谱和模型发现结果不等同真实部署或数据事实。当前设计验证不依赖知识图谱正式对接。产品能力要求及实际证据由 [04 平台能力](04-platform-capabilities.md) 维护。
+Human 优先使用原生 GUI，Agent 优先使用 API / MCP；共享各自产品的业务逻辑、权限及实际反馈。知识图谱和 WxP 是按需服务，不是必经环节；图谱和模型发现结果不等同真实部署或数据事实。当前设计验证不依赖知识图谱正式对接。产品能力要求及实际证据由 [03 平台能力](03-platform-capabilities.md) 维护。
 
 讨论依据：[38 · 平台能力整合与数据研发工程化](../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.html)、[39 · AI-Native 产品与 Haven 体系转型](../discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)。
 
@@ -161,7 +161,7 @@ Agent 按任务及实际适用版本渐进加载最小充分上下文：先定�
 | BI / 数据应用 | 引用已确认业务口径、实际加工结果和数据模型 |
 | 经验与验证 | 关联实现、环境及版本；可复用内容回流对应资产 |
 
-这是资产依赖关系，不是实际数据流或强制研发顺序。政策原件、忠实转换与专业解读区分；国家基线、地方继承/覆盖/扩展和 NCIS 应用映射按 [07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md)、[10](10-quality-indicator-directory-design.md) 执行；地方不得删减国家基线，NCIS 不作为行政覆盖层。源模型与实际数据源区分，源系统探索和表级模型归属由 [05](05-source-system-knowledge.md) 维护。
+这是资产依赖关系，不是实际数据流或强制研发顺序。政策原件、忠实转换与专业解读区分；国家基线、地方继承/覆盖/扩展和 NCIS 应用映射按 [08](08-policy-knowledge-and-extraction.md)、[09](09-indicator-knowledge-and-analysis.md)、[10](10-quality-indicator-directory-design.md) 执行；地方不得删减国家基线，NCIS 不作为行政覆盖层。源模型与实际数据源区分，源系统探索和表级模型归属由 [11](11-source-system-knowledge.md) 维护。
 
 ### 目录规划
 
@@ -179,7 +179,7 @@ Agent 按任务及实际适用版本渐进加载最小充分上下文：先定�
 | [09-agent-assets](../../09-agent-assets/) | Agent Instructions、Skill、MCP 接入资产（按需） | 各专业角色 |
 | [10-config](../../10-config/README.md) | 通用环境、现场清单及环境资源引用 | 实施验证、环境责任人 |
 
-一级两位数字编号仅导航，不代表执行顺序；二级及以下不强制编号，政策原有章节编号按 07 保留。细粒度目录和实际资产状态由各领域 README 与专项设计维护，不预建空目录。01、02 采用扁平优先的文件与目录混合方式。原生配置、导出和真实 ID 保真；不强制所有资产使用统一格式。
+一级两位数字编号仅导航，不代表执行顺序；二级及以下不强制编号，政策原有章节编号按 08 保留。细粒度目录和实际资产状态由各领域 README 与专项设计维护，不预建空目录。01、02 采用扁平优先的文件与目录混合方式。原生配置、导出和真实 ID 保真；不强制所有资产使用统一格式。
 
 DF、BI、WxP 专有知识分别归 `08-knowledge/df/`、`08-knowledge/bi/`、`08-knowledge/wxp-mcp/`；通用工程知识归 `08-knowledge/technical/`，资产独有知识就近维护。Agent 资产不复制专业规则，不维护原生产品实现或凭据。Agent 目录和数据应用场景的细粒度组织按实际资产与验证需求演进，见 [Agent 资产讨论](../discussions/05-2026-11-28-agent-assets.md) 与 [数据应用场景讨论](../discussions/03-2026-11-28-data-use-cases-and-business-value.md)。
 
@@ -195,7 +195,7 @@ DF、BI、WxP 专有知识分别归 `08-knowledge/df/`、`08-knowledge/bi/`、`0
 | ODR | 临床数据仓库；DWS / ADS 按实际依赖使用 HDW，DIM 为维度表类别而非独立加工层 |
 | 数据消费 | HDW / ODR 支撑 BI；HDW 可经开放数据服务支撑患者 360 等实际用数 |
 
-目录表达模型归属，不预设物理加工顺序。标准模型不按作业或来源适配类别重复维护，作业内模型结构为配置快照，提取后须核实。模型资产约定见 [05](05-source-system-knowledge.md#表级模型资产)，加工及目录契约见 [09](09-data-engineering.md)。
+目录表达模型归属，不预设物理加工顺序。标准模型不按作业或来源适配类别重复维护，作业内模型结构为配置快照，提取后须核实。模型资产约定见 [11](11-source-system-knowledge.md#表级模型资产)，加工及目录契约见 [04](04-data-engineering.md)。
 
 ## 五、研发工程化设计
 
@@ -205,7 +205,7 @@ DF、BI、WxP 专有知识分别归 `08-knowledge/df/`、`08-knowledge/bi/`、`0
 
 Source Discovery 在数据开发与实施验证中共用：缺少源模型时，从获准实际 Data Source 发现、查询、核实并沉淀至 03-sources；Source Model 是可选知识输入及增量输出，不要求现场接入前已有完整源模型。目标模型缺口反馈模型设计，关键语义缺口反馈产品，平台缺口反馈工具研发。
 
-DF Job 为原生配置归档与交付单元，Task 为 SQL 研发及复用单元；相同目标的并行 SQL 按真实业务逻辑集中管理。SQL 型 Task 的独立 SQL 为日常文本维护入口，原生 Excel / JSON 为配置快照；实际修改、测试及回流以 DF 原生能力和一致性证据为准，不假定 JSON 可原生导入。完整规则见 [09](09-data-engineering.md)。
+DF Job 为原生配置归档与交付单元，Task 为 SQL 研发及复用单元；相同目标的并行 SQL 按真实业务逻辑集中管理。SQL 型 Task 的独立 SQL 为日常文本维护入口，原生 Excel / JSON 为配置快照；实际修改、测试及回流以 DF 原生能力和一致性证据为准，不假定 JSON 可原生导入。完整规则见 [04](04-data-engineering.md)。
 
 ### 研发工程反馈循环
 
@@ -243,7 +243,7 @@ flowchart TD
 | Review | 核对 Diff、脚本配置一致性、完整性及测试证据 |
 | Commit / Push | 固定远程资产版本，TFS 关联交付与证据 |
 
-Compile 是校验的工程抽象，Build 是版本化产物形成，不另建编译器或构建平台。SQL 语法通过、作业运行成功与业务计算正确不是同一结论。实际反馈驱动诊断、修复及受影响范围复验；缺少必要证据不得宣称通过。详见 [09 数据研发工程化](09-data-engineering.md#4-研发工程反馈循环)。
+Compile 是校验的工程抽象，Build 是版本化产物形成，不另建编译器或构建平台。SQL 语法通过、作业运行成功与业务计算正确不是同一结论。实际反馈驱动诊断、修复及受影响范围复验；缺少必要证据不得宣称通过。详见 [04 数据研发工程化](04-data-engineering.md#4-研发工程反馈循环)。
 
 ## 六、协作专业化设计
 
@@ -276,7 +276,7 @@ Compile 是校验的工程抽象，Build 是版本化产物形成，不另建编
 
 现阶段政策解读与指标解析分别需要产品 Human 审批，关联明确版本及范围；语义实质变化重新审批受影响部分，不因纯技术修复重复审批。Agent 不代替必要 Human 审批；强制权限由原生机制落实。更换执行者、LLM 或会话后，应可通过任务和持久化资产恢复上下文。
 
-详见 [03 角色与协作](03-roles-and-collaboration.md)，专业审批与生命周期见 [07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md)、[11](11-policy-indicator-lifecycle.md)。
+详见 [05 角色与协作](05-roles-and-collaboration.md)，专业审批与生命周期见 [08](08-policy-knowledge-and-extraction.md)、[09](09-indicator-knowledge-and-analysis.md)、[12](12-policy-indicator-lifecycle.md)。
 
 ## 七、实施复用化设计
 
@@ -343,7 +343,7 @@ Site System Inventory 记录现场业务系统、厂商、产品、版本及数�
 
 ### 权限与环境
 
-实际连接、权限、凭据及运行状态由原生机制管理。涉及实际查询和写入前确认获准环境与资源身份；生产写入、回填、调度、发布遵循明确授权。患者数据及敏感现场信息不进入共享 Git。Prompt 约束不替代真实强制权限；未验证能力不视为已实现。详见 [03](03-roles-and-collaboration.md)、[04](04-platform-capabilities.md)、[10-config](../../10-config/README.md)。
+实际连接、权限、凭据及运行状态由原生机制管理。涉及实际查询和写入前确认获准环境与资源身份；生产写入、回填、调度、发布遵循明确授权。患者数据及敏感现场信息不进入共享 Git。Prompt 约束不替代真实强制权限；未验证能力不视为已实现。详见 [05](05-roles-and-collaboration.md)、[03](03-platform-capabilities.md)、[10-config](../../10-config/README.md)。
 
 ## 九、建设验证与演进路线
 
@@ -369,23 +369,25 @@ Site System Inventory 记录现场业务系统、厂商、产品、版本及数�
 | 4 · 多现场复用验证 | 多系统、厂商、版本的选型、适配、独立验证和回流 |
 | 5 · 规模化推广 | 按实际业务需求扩大专题、应用场景及自动化覆盖 |
 
-建设重点可交叉推进，不是固定流水线。代表性案例见 [11 最小闭环](11-policy-indicator-lifecycle.md#6-最小闭环神经系统专业)、[政策](../../01-policies/quality-indicators/national/03-specialty-qc/README.md)、[指标](../../02-indicators/quality-indicators/specialty-qc/神经系统专业/README.md)、[ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/)。实际审批、运行验证及效能数据仍待实证；汇报示例不作为医院真实证据。
+建设重点可交叉推进，不是固定流水线。代表性案例见 [12 最小闭环](12-policy-indicator-lifecycle.md#6-最小闭环神经系统专业)、[政策](../../01-policies/quality-indicators/national/03-specialty-qc/README.md)、[指标](../../02-indicators/quality-indicators/specialty-qc/神经系统专业/README.md)、[ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/)。实际审批、运行验证及效能数据仍待实证；汇报示例不作为医院真实证据。
 
 ## 十、专项设计索引
 
 02 负责建设目标、总体架构、能力关系及架构验证；专业规则由对应专项设计唯一维护。HTML 只作 Human 阅读投影，随 Markdown 权威源更新。
 
-| 专项设计 | 主要职责 |
-| --- | --- |
-| [01 设计原则](01-design-principles.md) | 稳定原则、场景与取舍 |
-| [03 角色与协作](03-roles-and-collaboration.md) | 专业职责、门禁、交接、验收、Agent Eval |
-| [04 面向 Agent 的平台能力](04-platform-capabilities.md) | 原生能力、产品级 AI-Native 与整合 |
-| [05 业务源系统知识](05-source-system-knowledge.md) | 源模型、兼容性、Source Discovery |
-| [06 实施验证与持续复用](06-implementation-and-reuse.md) | 版本、选型、适配、独立验证、交付与回流 |
-| [07 政策知识与解读](07-policy-knowledge-and-extraction.md) | 政策资产与解读 |
-| [08 指标业务知识与解析](08-indicator-knowledge-and-analysis.md) | 指标语义及专业规则 |
-| [09 数据研发工程化](09-data-engineering.md) | 工程资产、研发流程、原生测试、Build 与交付 |
-| [10 质量指标目录](10-quality-indicator-directory-design.md) | 质量指标领域、专题与导航 |
-| [11 政策变更与指标落地](11-policy-indicator-lifecycle.md) | 业务生命周期及增量决策 |
+| 建设目标 / 设计层次 | 专项设计 | 主要职责 |
+| --- | --- | --- |
+| 全局设计 | [01 设计原则](01-design-principles.md) | 稳定原则、场景与取舍 |
+| AI-Native 化 | [03 面向 Agent 的平台能力](03-platform-capabilities.md) | 原生能力、产品级 AI-Native 与整合 |
+| 研发工程化 | [04 数据研发工程化](04-data-engineering.md) | 工程资产、研发流程、原生测试、Build 与交付 |
+| 协作专业化 | [05 角色与协作](05-roles-and-collaboration.md) | 专业职责、门禁、交接、验收、Agent Eval |
+| 实施复用化 | [06 实施验证与持续复用](06-implementation-and-reuse.md) | 版本、选型、适配、独立验证、交付与回流 |
+| 知识资产化 · 政策 | [08 政策知识与解读](08-policy-knowledge-and-extraction.md) | 政策资产与解读 |
+| 知识资产化 · 指标 | [09 指标业务知识与解析](09-indicator-knowledge-and-analysis.md) | 指标语义及专业规则 |
+| 知识资产化 · 指标 | [10 质量指标目录](10-quality-indicator-directory-design.md) | 质量指标领域、专题与导航 |
+| 知识资产化 · 源系统与元数据 | [11 业务源系统知识](11-source-system-knowledge.md) | 源模型、兼容性、Source Discovery |
+| 跨领域业务流程 | [12 政策变更与指标落地](12-policy-indicator-lifecycle.md) | 业务生命周期及增量决策 |
+
+07 编号预留，不创建占位文档。
 
 汇报入口：[Haven 建设方案与实践规划](../presentations/README.md)。

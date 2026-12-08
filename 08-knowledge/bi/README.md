@@ -15,4 +15,4 @@ BI 是 Haven 核心支撑平台。产品专有功能、版本差异与部署机�
 
 原始文档与提炼知识通过来源、适用产品版本关联。MCP 接入模板见 [09-agent-assets/mcp](../../09-agent-assets/mcp/)，场景操作方法由对应 Skill 维护，产品源代码在 BI 产品研发仓库。
 
-现阶段尚未核实 BI 产品内部表结构、API、MCP 及发布机制；仅初始化目录，不推断接口或模型。平台目标能力见 [04 平台能力](../../00-docs/design/04-platform-capabilities.md)。
+现阶段尚未核实 BI 产品内部表结构、API、MCP 及发布机制；仅初始化目录，不推断接口或模型。平台目标能力见 [03 平台能力](../../00-docs/design/03-platform-capabilities.md)。

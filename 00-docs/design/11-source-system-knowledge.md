@@ -1,4 +1,4 @@
-# 05 业务源系统知识库
+# 11 业务源系统知识库
 
 ## 定位
 
@@ -91,7 +91,7 @@
 
 政策原文的数据来源及采集路径保留在 01-policies；经产品确认的业务对象、所需数据、来源要求与标签定义归 02-indicators。Agent 同时阅读政策定义、说明与采集路径，不能只读取“数据来源”栏；将受控系统分类和业务数据需求对应起来，再按现场系统的实际厂商、产品、版本检索 03-sources。政策来源、业务数据需求、现场真实来源三个概念分别记录。
 
-例如育龄期女性癫痫患者妊娠宣教执行率：截图中数据来源列为 EMRS、病案首页系统，分子采集路径另提及随访系统；需要病案患者身份、诊断、年龄、月经周期及咨询事件、时间、对象等数据。这里只说明如何查找源系统知识，不修改该指标口径；业务条件和 SQL 待核实差异见 [08 指标业务知识与解析设计](08-indicator-knowledge-and-analysis.md#6-实际案例育龄期女性癫痫患者妊娠宣教执行率)。
+例如育龄期女性癫痫患者妊娠宣教执行率：截图中数据来源列为 EMRS、病案首页系统，分子采集路径另提及随访系统；需要病案患者身份、诊断、年龄、月经周期及咨询事件、时间、对象等数据。这里只说明如何查找源系统知识，不修改该指标口径；业务条件和 SQL 待核实差异见 [09 指标业务知识与解析设计](09-indicator-knowledge-and-analysis.md#6-实际案例育龄期女性癫痫患者妊娠宣教执行率)。
 
 | 知识类型 | 示例 | 维护位置 |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ Demand-Driven Discovery：数据库整体按实际需求探索，不要求全库
 
 输出按现有归属保存：源表、单系统语义及取数知识归 03-sources，仓库模型归 04-models，具体源目标映射归 05-etl，通用跨系统方法归 08-knowledge/technical/etl，任务限制归 TFS。新厂商按实际身份和证据创建语义化目录，未知归属保留待核实事实，不强行归入已有兼容族。仅回流获准、可复用知识，不提交患者明细、敏感现场资料或连接凭据。
 
-Source Discovery 纳入共享 source-system-analysis 候选能力；Agent 负责语义分析及知识表达，DB/DF 原生工具负责元数据与查询执行，必要时厂商、现场业务或产品人员确认。不另建 Discovery 知识库、统一元数据平台、独立 Agent 或强制成熟度系统。工具需求见 [04](04-platform-capabilities.md)，触发与交付见 [09](09-data-engineering.md)、[06](06-implementation-and-reuse.md)。
+Source Discovery 纳入共享 source-system-analysis 候选能力；Agent 负责语义分析及知识表达，DB/DF 原生工具负责元数据与查询执行，必要时厂商、现场业务或产品人员确认。不另建 Discovery 知识库、统一元数据平台、独立 Agent 或强制成熟度系统。工具需求见 [03](03-platform-capabilities.md)，触发与交付见 [04](04-data-engineering.md)、[06](06-implementation-and-reuse.md)。
 
 ## 现场业务系统清单边界
 
@@ -220,4 +220,4 @@ Source Discovery 纳入共享 source-system-analysis 候选能力；Agent 负责
 
 ## 讨论与关联设计
 
-[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.html) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.html) · [09 数据研发工程化](09-data-engineering.md) · [06 实施验证与持续复用](06-implementation-and-reuse.md)。本方案明确目标目录及维护规则，尚未执行资产迁移或现场数据库兼容性验证。
+[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.html) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.html) · [04 数据研发工程化](04-data-engineering.md) · [06 实施验证与持续复用](06-implementation-and-reuse.md)。本方案明确目标目录及维护规则，尚未执行资产迁移或现场数据库兼容性验证。

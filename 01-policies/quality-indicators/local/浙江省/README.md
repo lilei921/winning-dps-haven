@@ -11,4 +11,4 @@
 
 按文件名初步归集，发文主体、文号、发布日期、生效时间、适用范围、替代关系和实际国家基线版本待核实。尚未完成忠实提取、差异解读及 Human Gate 1 审批。征求意见稿仅用于预研；试行文件以正式依据确认适用性。后续忠实 Markdown、完整提取、政策解读及差异表按实际任务就近保存；与国家基线逐项建立 Inherit / Override / Extend 关系，不能因地方文件未列出国家指标而删除国家基线。
 
-[地方政策导航](../README.md) · [国家基线](../../national/README.md) · [设计 07](../../../../00-docs/design/07-policy-knowledge-and-extraction.md)。
+[地方政策导航](../README.md) · [国家基线](../../national/README.md) · [设计 08](../../../../00-docs/design/08-policy-knowledge-and-extraction.md)。

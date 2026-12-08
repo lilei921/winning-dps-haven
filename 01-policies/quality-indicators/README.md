@@ -2,14 +2,14 @@
 
 ## 国家基线、地方差异与 NCIS
 
-采用 [Baseline + Overlay](../../00-docs/design/07-policy-knowledge-and-extraction.md)：national/ 完整国家基线及配套依据；local/<省市>/ 完整原件、完整提取、-解读.md 和 -差异.csv；ncis/<年度>/ 独立调查与填报要求（非行政发文层级）。国家基线要求完整保留（仓库现有资产不等于已证明完整覆盖），地方未调整继承、明确调整仅在适用地方场景覆盖、新增扩展，不删除国家基线；各地方固定实际国家基线版本。NCIS 不默认覆盖任何行政政策。以下索引指向当前实际资产。发文、生效、替代关系及实际指标差异仍待核实。
+采用 [Baseline + Overlay](../../00-docs/design/08-policy-knowledge-and-extraction.md)：national/ 完整国家基线及配套依据；local/<省市>/ 完整原件、完整提取、-解读.md 和 -差异.csv；ncis/<年度>/ 独立调查与填报要求（非行政发文层级）。国家基线要求完整保留（仓库现有资产不等于已证明完整覆盖），地方未调整继承、明确调整仅在适用地方场景覆盖、新增扩展，不删除国家基线；各地方固定实际国家基线版本。NCIS 不默认覆盖任何行政政策。以下索引指向当前实际资产。发文、生效、替代关系及实际指标差异仍待核实。
 
 按政策自身业务属性归集原件和结构化提取。保留政策名称及实际版本，部分指南已按业务章节忠实拆分，其他原件按实际任务转换；归集、提取、解读和审批分别记录。
 
 - [国家政策及配套依据](national/README.md)；[地方政策](local/README.md)；[NCIS 年度采集](ncis/README.md)。
 - [专科及专项质控](national/03-specialty-qc/README.md)：27 份独立 PDF 及对应提取。
 - [医疗技术质控](national/05-medical-technology/README.md)：原第三章资料目录归集的 5 份、原第五章资料目录归集的 16 份原件及对应提取，另已补充国卫办医发〔2022〕6号两份完整附件；不同年份不得互相替代。
-- [政策指标拆分规范](policy-pdf-parser-最终版.md)；[设计 07](../../00-docs/design/07-policy-knowledge-and-extraction.md)；[迁移记录](../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/README.md)。
+- [政策指标拆分规范](policy-pdf-parser-最终版.md)；[设计 08](../../00-docs/design/08-policy-knowledge-and-extraction.md)；[迁移记录](../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/README.md)。
 
 ## 各来源入口与维护边界
 

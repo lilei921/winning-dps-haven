@@ -19,7 +19,7 @@ DF 是 Haven 核心支撑平台。本目录维护产品专有知识，包括功�
 - [df-job-auto-config Skill](../../09-agent-assets/skills/6-df-job-auto-config/SKILL.md)：现有作业配置、研发与调试方法；先识别实际产品页面和版本。
 - [旧版 Process Design API 观察](../../09-agent-assets/skills/6-df-job-auto-config/references/datafactory-api.md)。
 - [新版 Data Integration 观察](../../09-agent-assets/skills/6-df-job-auto-config/references/new-data-integration-observations.md)。
-- [平台能力设计](../../00-docs/design/04-platform-capabilities.md)：Native First 和验证回流流程、待验证能力。
+- [平台能力设计](../../00-docs/design/03-platform-capabilities.md)：Native First 和验证回流流程、待验证能力。
 
 上述 Skill 和 references 是已存在的工程资料，引用而不复制；实际接口、字段和权限须以当前目标环境核实，不直接套用旧版 payload。不得将页面观察或样例推断为所有版本的产品契约。
 

@@ -9,9 +9,9 @@ description: 按已确认政策版本提取忠实 Markdown、组织大型政策�
 
 ## 权威知识
 
-- [07 政策知识与解读设计](../../../00-docs/design/07-policy-knowledge-and-extraction.md)：政策知识粒度、目录、版本、解读、差异、交付及 Human Gate 1。
+- [08 政策知识与解读设计](../../../00-docs/design/08-policy-knowledge-and-extraction.md)：政策知识粒度、目录、版本、解读、差异、交付及 Human Gate 1。
 - [政策指标拆分规范](../../../01-policies/quality-indicators/policy-pdf-parser-最终版.md)：7 列、复合行/分子行/分母行、字段与公式提取规则。
-- [11 政策变更与指标落地生命周期](../../../00-docs/design/11-policy-indicator-lifecycle.md)：跨阶段交接、影响范围和审批。
+- [12 政策变更与指标落地生命周期](../../../00-docs/design/12-policy-indicator-lifecycle.md)：跨阶段交接、影响范围和审批。
 - [质量指标政策导航](../../../01-policies/quality-indicators/README.md)：现有实际文件入口。设计中的目标路径与实际路径分开核实。
 
 ## 工作方法

@@ -198,4 +198,4 @@
 - WxP 模型设计器元数据（早期单表查询）：2026-12-01 经 wxp-mcp 查询，含 PERSON_MERGE_FILE、ENIS_PATIENT_INFO。
 - WxP 模型设计器元数据（模块采集）：2026-12-07 经 wxp-mcp `table_analysis` 采集 WiNEX HIS 模块 2 个画布；画布与模块归属由 `model_analyze.context` 确认。
 
-表级组织规则见 [业务源系统知识库设计](../../../../../00-docs/design/05-source-system-knowledge.md)。版本归类为用户确认结果；实际产品版本、字段集合与业务释义仍待数据库 catalog 或厂商资料核实。不同来源字段集合或释义存在差异时并列保留、不互相覆盖。不宣称本索引为系统全部模型。
+表级组织规则见 [业务源系统知识库设计](../../../../../00-docs/design/11-source-system-knowledge.md)。版本归类为用户确认结果；实际产品版本、字段集合与业务释义仍待数据库 catalog 或厂商资料核实。不同来源字段集合或释义存在差异时并列保留、不互相覆盖。不宣称本索引为系统全部模型。

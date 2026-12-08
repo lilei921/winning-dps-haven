@@ -20,4 +20,4 @@
 | 实际环境 | [10-config](../10-config/) |
 | 现场经验与诊断 | [implementations](../08-knowledge/implementations/)、[troubleshooting](../08-knowledge/troubleshooting/) |
 
-从具体指标、画布或页面出发按需加载上下文；独有实现约束随资产维护。优先复用 BI 原生能力开展研发与验证，见 [04 平台能力](../00-docs/design/04-platform-capabilities.md)。产品接口与元数据尚待核实，不能依据目录存在推断能力已开放。
+从具体指标、画布或页面出发按需加载上下文；独有实现约束随资产维护。优先复用 BI 原生能力开展研发与验证，见 [03 平台能力](../00-docs/design/03-platform-capabilities.md)。产品接口与元数据尚待核实，不能依据目录存在推断能力已开放。
