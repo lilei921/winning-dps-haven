@@ -15,4 +15,4 @@
 
 具体工程实现及独有知识仍随 [ETL](../05-etl/README.md)、[BI](../06-bi/README.md) 资产维护；源系统、目标模型与业务定义分别见 [03-sources](../03-sources/)、[04-models](../04-models/)、[02-indicators](../02-indicators/)；研发方法与接入资产见 [09-agent-assets](../09-agent-assets/)。
 
-知识记录至少说明适用范围、依据、规则及未核实事项（按需补充验证证据）。已有配置、源代码或知识引用能表达的内容不重复抄写；讨论记录不作为产品契约。详见 [02 工作空间架构](../00-docs/design/02-workspace-architecture.md)。
+知识记录至少说明适用范围、依据、规则及未核实事项（按需补充验证证据）。已有配置、源代码或知识引用能表达的内容不重复抄写；讨论记录不作为产品契约。详见 [总体架构](../00-docs/design/02-workspace-architecture.md)；DF / BI 原生能力与待验证目标见 [平台能力设计](../00-docs/design/03-platform-capabilities.md)。

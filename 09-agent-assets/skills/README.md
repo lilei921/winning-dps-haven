@@ -19,7 +19,7 @@
 
 | 目录 | 技能名 | 职责 |
 | --- | --- | --- |
-| [policy-pdf-parser/](policy-pdf-parser/SKILL.md) | policy-pdf-parser | 大型政策专题拆分、忠实转换、原文定位、7 列提取、指标级解读及差异；引用设计 07 与既有解析规范。尚待真实任务验证，未打包或安装。 |
+| [policy-pdf-parser/](policy-pdf-parser/SKILL.md) | policy-pdf-parser | 大型政策专题拆分、忠实转换、原文定位、7 列提取、指标级解读及差异；引用权威政策设计与既有解析规范。尚待真实任务验证，未打包或安装。 |
 
 候选 Skill 不纳入现有 1–6 发布包的默认编排；验证后按实际需要发布。
 

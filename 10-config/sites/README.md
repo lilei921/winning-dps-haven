@@ -13,7 +13,7 @@
 
 ## Site System Inventory
 
-使用 [systems.template.md](systems.template.md)；已有可靠清单可直接引用。维护实际系统、厂商、产品、版本、实例、范围、数据提供方式及核实依据，使用 [医院系统字典](../../03-sources/医院系统字典.md) 的正式系统代码。数据提供方式可描述原始业务库、第三方中间库或接口等，不重复维护实际数据源 ID 和连接参数。完整契约、维护责任和选型使用见 [06](../../00-docs/design/06-implementation-and-reuse.md#42-现场业务系统清单site-system-inventory)。
+使用 [systems.template.md](systems.template.md)；已有可靠清单可直接引用。维护实际系统、厂商、产品、版本、实例、范围、数据提供方式及核实依据，使用 [医院系统字典](../../03-sources/医院系统字典.md) 的正式系统代码。数据提供方式可描述原始业务库、第三方中间库或接口等，不重复维护实际数据源 ID 和连接参数。完整契约、维护责任和选型使用见 [现场与环境上下文](../README.md)中的清单契约。
 
 ## Environment Profile
 
@@ -59,6 +59,6 @@ resources:
 
 示意 HIS、EMR 共用一份数据源，病案独立供数，LIS 经中间库供数。若一个实例对应多个数据源，按实际已支持的资源表达或多个逻辑资源映射，不规定未经验证的数组字段。Profile 引用清单及实例，清单不重复资源绑定；不同环境只在部署事实及适用范围相同的情况下共享清单。实际配置、认证及权限由原生工具或授权机制落实。
 
-Source Model 不足时，从适用 Profile 定位获准 Data Source，执行 [Source Discovery](../../00-docs/design/11-source-system-knowledge.md#源系统探索source-discovery)，可复用源模型与语义归 03-sources，不把知识和实际连接混存。每次实施在 TFS 引用适用清单版本及实际环境；系统变化后核实受影响作业。
+Source Model 不足时，从适用 Profile 定位获准 Data Source，执行 [现场与环境上下文](../README.md)所列 Source Discovery 专业规则，可复用源模型与语义归 03-sources，不把知识和实际连接混存。每次实施在 TFS 引用适用清单版本及实际环境；系统变化后核实受影响作业。
 
 公共仓库仅维护非敏感模板及示意，不提交真实现场清单、医院可识别信息、网络地址、凭据、敏感证据或患者数据。不建立现场资产数据库、统一 Schema 或配置代理。

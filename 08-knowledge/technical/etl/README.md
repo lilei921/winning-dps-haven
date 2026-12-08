@@ -4,7 +4,7 @@
 | --- | --- |
 | HDW 数据集成 | [HDW 研发与验证](hdw.md) |
 | 标签前置 ODS | 待建设：源数据同步、完整性、来源适配 |
-| 专科质控标签前置 | [目录与多源适配设计](../../../00-docs/design/04-data-engineering.md)；待建设：可复用场景技术规范；[门诊专项实例](../../../05-etl/quality-indicators/specialty-qc/门诊专项/README.md) |
+| 专科质控标签前置 | [专科质控作业导航](../../../05-etl/quality-indicators/specialty-qc/README.md)；待建设：可复用场景技术规范；[门诊专项实例](../../../05-etl/quality-indicators/specialty-qc/门诊专项/README.md) |
 | ODR DWS | 待建设：主题关联、聚合与粒度 |
 | ODR ADS | 待建设：统计维度、口径一致性 |
 | 调度 | 待建设：真实作业依赖、周期、数据就绪条件 |
