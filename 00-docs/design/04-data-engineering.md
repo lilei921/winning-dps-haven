@@ -6,7 +6,7 @@
 
 以实际研发反馈缩短迭代周期、提高交付质量并积累可复用资产；遵循 [01 设计原则](01-design-principles.md)，不建设独立编译器、构建引擎或重复平台。具有正式业务依据的工程任务可按实际缺口直接进入。
 
-通用职责、审批、门禁由 [05](05-roles-and-collaboration.md) 维护，原生产品能力由 [03](03-platform-capabilities.md) 维护，业务输入由 [12](12-policy-indicator-lifecycle.md) 维护；正式发布、现场选型和独立业务验证由 [06 实施可信业务交付](06-implementation-delivery.md) 维护；尚未进入权威资产的研发、诊断及实施候选增量按 [07](07-asset-feedback-and-reuse.md) 独立治理，已正式交付的共享资产不重复回流。
+通用职责、审批、门禁由 [05](05-roles-and-collaboration.md) 维护，原生产品能力由 [03](03-platform-capabilities.md) 维护，政策指标业务输入由 [12](12-policy-indicator-lifecycle.md) 维护，非指标型场景依据 [02](02-workspace-architecture.md#数据应用场景data-use-case) 及 05 的业务确认和交接契约；正式发布、现场选型和独立业务验证由 [06 实施可信业务交付](06-implementation-delivery.md) 维护；尚未进入权威资产的研发、诊断及实施候选增量按 [07](07-asset-feedback-and-reuse.md) 独立治理，已正式交付的共享资产不重复回流。
 
 ## 2. 总体研发架构
 
