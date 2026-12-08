@@ -4,11 +4,11 @@
 - 初始讨论：[37 · Haven 项目汇报与团队讲解方案设计](../../discussions/transcripts/37-2026-12-07-haven-presentation-planning.md)
 - 补充讨论：[38 · Agent 平台能力整合与数据研发工程化](../../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.md)
 - 开场专题讨论：[39 · AI-Native 产品与 Haven 体系转型](../../discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
-- 设计基线：[`d920d5dc441ea96c79d137dc09b21a9d8e3740f4`](https://github.com/lilei921/winning-dps-haven/commit/d920d5dc441ea96c79d137dc09b21a9d8e3740f4)
+- 设计基线：[`977f10f081cb47d8a7d4708df881d729c145abd8`](https://github.com/lilei921/winning-dps-haven/commit/977f10f081cb47d8a7d4708df881d729c145abd8)
 
 ## 定位与统一叙事
 
-AI-Native Data Engineering Workspace：知识工程、面向 Agent 的平台能力整合、数据研发工程化、实施验证与持续复用四项核心能力，Human / Agent 专业协作贯穿全过程。以“为什么转型 → 产品如何演进 → 为什么建设 Haven → Haven 如何实现 → 如何保障正确性 → 如何验证建设价值”为主线。开场直接解释 Human-Centric / AI-Assisted / AI-Native、DF/BI/知识图谱产品级转型及 Haven 体系级转型，再引入自身业务和四项核心能力。研发反馈循环是一次任务内部机制，不改变专业责任体系，不建设新的 Runtime/Gateway/编译器/构建引擎。
+AI-Native Data Engineering Workspace：知识工程、面向 Agent 的平台能力整合、数据研发工程化、实施验证与持续复用四项核心能力，Human / Agent 专业协作贯穿全过程。以“为什么转型 → 产品如何演进 → 为什么建设 Haven → Haven 如何实现 → 如何保障正确性 → 如何验证建设价值”为主线。开场直接解释 Human-Centric / AI-Assisted / AI-Native、DF/BI/知识图谱产品级转型及 Haven 体系级转型，再引入自身业务和四项核心能力。研发反馈是跨域的任务内部机制，可在现场适配时按需复用；四项核心能力不与四域一一对应。三个流程层次为业务生命周期、核心工程子流程及任务内部反馈。不改变专业责任体系，不建设新的 Runtime/Gateway/编译器/构建引擎。
 
 ## 十二章内容体系
 
@@ -16,16 +16,16 @@ AI-Native Data Engineering Workspace：知识工程、面向 Agent 的平台能�
 | --- | --- | --- |
 | 01 | AI-Native 转型、背景与业务挑战 | AI-Native 定义、必要性、产品级与体系级转型，业务复杂性、知识分散、研发调试耗时 |
 | 02 | 建设愿景 | 四项核心能力与业务价值 |
-| 03 | 整体架构 | 四域及三个事实来源 |
-| 04 | 知识工程 | 业务、源系统、模型、ETL、BI 资产 |
+| 03 | 整体架构 | 四项核心能力与四域的不同视角、原生服务及三个事实来源 |
+| 04 | 知识工程 | 业务、源系统、模型、ETL、BI 资产；建设、组织、使用与回流 |
 | 05 | 面向 Agent 的平台能力整合 | 知识图谱、DF、BI、WxP、DB 原生组合 |
 | 06 | 专业角色与人机协同 | 专业责任、Human Gate、Skill/Tool |
-| 07 | 端到端业务流程 | 政策、指标、数据开发及独立实施验证 |
+| 07 | 端到端业务流程 | 业务生命周期、两个工程子流程、任务内研发反馈三个层次 |
 | 08 | 数据研发工程化 | Edit、Validate、Test、Build、Review；DF/BI 反馈循环 |
 | 09 | 版本、实施与回流 | 选型、适配及复用 |
 | 10 | 业务案例 | 真实神经系统资产及研发演示计划 |
 | 11 | 平台能力建设 | AI-Native 六项能力要求、已有技术基础、待验证缺口 |
-| 12 | 进展、价值与路线 | 研发效能、真实试点、必要支持 |
+| 12 | 进展、价值与路线 | 02 架构验证五阶段、研发与实施效能、真实试点、必要支持 |
 
 ## 内容母版与交付
 

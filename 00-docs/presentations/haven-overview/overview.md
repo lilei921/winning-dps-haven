@@ -1,6 +1,6 @@
 # Haven 建设方案与实践规划 · 汇报内容母版
 
-> 日期：2026-12-08；设计基线：[`d920d5dc441ea96c79d137dc09b21a9d8e3740f4`](https://github.com/lilei921/winning-dps-haven/commit/d920d5dc441ea96c79d137dc09b21a9d8e3740f4)。
+> 日期：2026-12-08；设计基线：[`977f10f081cb47d8a7d4708df881d729c145abd8`](https://github.com/lilei921/winning-dps-haven/commit/977f10f081cb47d8a7d4708df881d729c145abd8)。
 > 本文为汇报材料，不是新增设计规则。当前处于 Exploration / Brainstorming，真实闭环、Agent 能力及成效尚待实证。
 
 ## 汇报视图
@@ -26,7 +26,7 @@ WHY AI-NATIVE → PRODUCT EVOLUTION → WHY HAVEN → WHAT → HOW → CASE → 
 
 讲解与边界：我们不是为了使用 AI 而建设 Haven，而是为了适应 AI-Native 工作模式，重新思考数据产品应该如何设计、研发、验证、交付和持续演进。以知识和工程资产为基础，以人机协同为执行方式，以实际业务结果为验收依据。当前是设计与验证阶段，不是生产上线发布。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)
 
 ## 02 · 什么是 AI-Native？
 
@@ -42,7 +42,7 @@ Human-Centric → AI-Assisted → AI-Native；从以人为主要操作者，到 
 
 讲解与边界：这是 Haven 场景的分析框架，不是严格行业分类。AI-Native 不等于增加聊天窗口、提供几个 MCP Tool 或全自动化，不放弃 GUI。Human 保留专业责任、业务判断及必要审批。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[04 面向 Agent 的平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[39 AI-Native 原始讨论与图表](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[04 面向 Agent 的平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[39 AI-Native 原始讨论与图表](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
 
 ## 03 · 为什么需要 AI-Native？
 
@@ -59,7 +59,7 @@ Human-Centric → AI-Assisted → AI-Native；从以人为主要操作者，到 
 
 讲解与边界：效率瓶颈是需要真实任务测量的假设，不承诺效率提升比例。AI 生成 SQL 不等于完整研发；减少人工操作不等于降低质量标准。原有组织工作模式升级内容合并至本页及 Haven 核心能力页。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[04 面向 Agent 的平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[39 AI-Native 原始讨论与图表](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[04 面向 Agent 的平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[39 AI-Native 原始讨论与图表](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
 
 ## 04 · DF、BI、知识图谱平台如何向 AI-Native 演进？
 
@@ -75,7 +75,7 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：ChatBI / 自然语言问数是数据消费场景，Haven 当前聚焦 BI Engineering。知识图谱作为独立知识服务，不采用全自动研发流程。所有能力是演进要求，不能以注册工具、功能介绍或原型证明完整实现。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[04 面向 Agent 的平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[39 AI-Native 原始讨论与图表](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[04 面向 Agent 的平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[39 AI-Native 原始讨论与图表](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
 
 ## 05 · 从产品级 AI-Native 到体系级 AI-Native
 
@@ -90,7 +90,7 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：两层相互促进：真实业务任务驱动产品能力建设，原生能力支撑跨产品研发。图示是逻辑能力关系，不增加架构域、统一 Runtime 或 Gateway，不代表产品已经完成转型。引出 Haven 四项核心能力。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[04 面向 Agent 的平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[39 AI-Native 原始讨论与图表](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[04 面向 Agent 的平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[39 AI-Native 原始讨论与图表](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
 
 ## 06 · 医疗数据产品：跨专业、跨系统、跨现场
 
@@ -106,7 +106,7 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：从自身业务出发，而不是从 AI 模型或工具功能出发。除 BI 外，也存在患者 360 等数据服务及应用场景；本次优先验证质量指标。
 
-依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/07-policy-knowledge-and-extraction.md)
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/07-policy-knowledge-and-extraction.md)
 
 ## 07 · 真正的挑战在知识、协作和交付
 
@@ -124,7 +124,7 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：语义差异已在神经系统案例的静态分析中观察到；其余挑战属于待实测的业务假设，不能当成全团队已有量化结论。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/08-indicator-knowledge-and-analysis.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/08-indicator-knowledge-and-analysis.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 08 · Haven 的四项核心能力
 
@@ -137,19 +137,19 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 | 03 · 数据研发工程化 | Edit → Validate → Test → Build → Review 的反馈循环 |
 | 04 · 实施验证与持续复用 | 选型、适配、独立验证、交付、回流 |
 
-讲解与边界：Agent Harness 是专业能力建设视角，不改变 AI-Native Data Engineering Workspace 的总体定位，不增加独立 Harness Runtime。
+讲解与边界：四项核心能力是功能视角，四个逻辑域是职责与事实归属视角，不一一对应。研发反馈、验证及回流跨域开展。Agent Harness 是专业能力建设视角，不新增 Runtime。
 
-依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 09 · 四个逻辑域，一套协作闭环
 
 **TFS 管任务，Human / Agent 做专业工作，Haven / Git 管共享资产，实际系统承担运行和验证。**
 
-逻辑关系：TFS → 专业执行；专业执行 ↔ Haven / Git、专业执行 ↔ DF / BI / DB；独立验证与知识回流贯穿各域。
+逻辑关系：TFS → 专业执行；专业执行 ↔ Haven / Git、专业执行 ↔ 原生服务（DF / BI / DB 提供真实运行事实；知识图谱、WxP 提供按需知识及模型服务）。研发反馈与实施验证、交付和回流是跨域机制，不新增架构域。
 
-讲解与边界：这不是物理部署拓扑。专业执行者同时按需读取资产、调用实际系统；验证贯穿研发与交付，合格的增量才回流。不要将 Git 或 Agent 的声明当成运行事实。
+讲解与边界：四域是职责及事实归属视角，不是物理部署或固定串行流程。知识图谱及 WxP 是按需原生服务，不等同实际运行事实；知识图谱正式协同待实证。跨域研发反馈、独立验证及资产回流贯穿研发和交付。
 
-依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/03-roles-and-collaboration.md)
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/03-roles-and-collaboration.md)
 
 ## 10 · 三个权威事实来源不能相互替代
 
@@ -161,9 +161,9 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 | 知识与工程资产 | Haven / Git | Commit、Tag、路径、适用条件 |
 | 实际运行与数据 | DF / BI / DB | 配置、日志、水位、数据查询结果 |
 
-讲解与边界：Git Commit 不等于审批通过；TFS 完成不等于真实部署成功；运行成功也不等于业务计算正确。
+讲解与边界：Git Commit 不等于审批通过；TFS 完成不等于真实部署成功；运行成功不等于业务计算正确。三个来源是交付协作事实类别，图谱检索或 WxP 模型知识不能替代正式政策、固定 Git、TFS 审批或实际数据库。
 
-依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/03-roles-and-collaboration.md)
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/03-roles-and-collaboration.md)
 
 ## 11 · 两个基础输入共同约束工程实现
 
@@ -173,7 +173,7 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：业务语义不能由技术实现反推修改。缺少源字段时，产品与实施、开发共同核实限制并裁决业务方案。此图是资产依赖关系，不是数据库物理链路。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/05-source-system-knowledge.md)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/05-source-system-knowledge.md)
 
 ## 12 · 从实际业务问题推导最小充分设计
 
@@ -188,7 +188,7 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：设计原则不是机械检查清单。真实外部契约、政策原件、已确认事实和安全约束必须保留；不为历史包袱保留无价值机制。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/03-roles-and-collaboration.md)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/03-roles-and-collaboration.md)
 
 ## 13 · 目录本身就是知识、索引和上下文
 
@@ -203,23 +203,25 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：路径是知识的一部分，但不是全部兼容条件。任务按 README、业务专题、固定引用渐进加载；不要求复制所有规则或建设统一图谱。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/10-quality-indicator-directory-design.md)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/10-quality-indicator-directory-design.md)
 
 ## 14 · 共享资产体系：业务知识驱动工程
 
 **00–10 按专业权威归属组织，让知识可追溯、实现可复用、经验可回流。**
 
+知识工程：知识建设 → 知识组织 → 按任务发现与使用 → 验证及增量回流 ↻。
+
 | 资产组 | 目录 | 内容 |
 | --- | --- | --- |
-| 设计与治理 | 00-docs | 原则、架构、流程、协作契约 |
+| 设计与治理 | 00-docs | 原则、架构、流程、协作契约；受保护参考资料与汇报 |
 | 业务及源系统知识 | 01-policies / 02-indicators / 03-sources | 政策、指标、源系统及取数语义 |
 | 工程资产 | 04-models / 05-etl / 06-bi | 模型、SQL、DF Job、BI 口径和画布 |
-| 应用与实践 | 07-use-cases / 08-knowledge | 应用场景、DF/BI 知识、验证方法和经验 |
+| 应用与实践 | 07-use-cases / 08-knowledge | 应用场景、DF/BI/WxP 知识、验证方法和经验 |
 | 能力及执行上下文 | 09-agent-assets / 10-config | Agent、Skill、工具引用、现场与环境 |
 
-讲解与边界：资产目录是设计的体现，不是设计的目的。没有真实资产不预建空细分目录；不要提交患者明细或真实敏感现场配置。
+讲解与边界：知识工程是建设、组织、按任务使用及验证回流的闭环。Context Engineering 按业务对象渐进加载 Git 知识、按需查询图谱 / WxP / 实际数据源。00-docs/references 默认只读，presentations 不是规范；08-knowledge/wxp-mcp 维护实际查询知识。没有真实资产不预建细分目录，不提交患者明细或敏感配置。
 
-依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/08-indicator-knowledge-and-analysis.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/08-indicator-knowledge-and-analysis.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)
 
 ## 15 · 政策知识：从原文到可信的专业解读
 
@@ -233,9 +235,9 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 | 地方覆盖 / 扩展 | 在适用国家基线基础上确认地方调整与新增；不全局覆盖国家定义 |
 | NCIS 年度采集 | 独立采集及映射要求，不视为与国家、地方并列行政层级 |
 
-讲解与边界：大型政策按业务专题、条款细粒度组织，保留原章节编号及原文定位。具体替代、废止、生效及地方适用关系必须核实正式依据。
+讲解与边界：国家政策采用已实施五章编号导航 01–05；大型政策按业务专题、条款细粒度组织，保留原章节编号及原文定位。具体替代、废止、生效及地方适用关系必须核实正式依据。
 
-依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/07-policy-knowledge-and-extraction.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/10-quality-indicator-directory-design.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/11-policy-indicator-lifecycle.md)
+依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/07-policy-knowledge-and-extraction.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/10-quality-indicator-directory-design.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/11-policy-indicator-lifecycle.md)
 
 ## 16 · 指标业务定义独立于政策和技术实现
 
@@ -252,7 +254,7 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：国家、地方、NCIS 或医院场景若真实业务语义相同可复用；存在真实差异则保留，不强行合并。现有标准和字典版本关系仍需产品确认。
 
-依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/08-indicator-knowledge-and-analysis.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/10-quality-indicator-directory-design.md)
+依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/08-indicator-knowledge-and-analysis.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/10-quality-indicator-directory-design.md)
 
 ## 17 · 源系统知识：以实际兼容性为依据
 
@@ -267,7 +269,7 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：03-sources 记录业务系统自身模型；04-models 记录数据仓库模型。最新仓库已记录 WiNEX v6.0 归档及源模型积累，但不等于现场数据兼容性完成验证。
 
-依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/05-source-system-knowledge.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/05-source-system-knowledge.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 18 · 数据模型：明确源、目标与实际数据链路
 
@@ -283,7 +285,7 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：一般链路为业务系统→HDW；湖仓适用时业务系统→湖→HDW；标签前置按实际链路使用独立 ODS 或 HDW。不能假定所有数据必须经过全部层。
 
-依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)
 
 ## 19 · ETL：Job 交付完整性，Task 复用粒度
 
@@ -299,7 +301,7 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：专科质控已有 Task 优先迁移；SQL 与实际原生配置应同步核实，不能只改 Git 而未同步真实 DF。选取不同 Task 组合时需核实完整 Job。
 
-依据：[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 20 · BI 与其他数据应用：复用语义，而不是复制口径
 
@@ -313,17 +315,17 @@ Human → GUI；Agent → API / MCP；两者使用各产品自身统一原生能
 
 讲解与边界：技术口径归工程实现，不能在 BI 中擅自改变业务统计对象；应用价值不限于 BI。实际 API、配置导入导出、发布和调试能力需实测。
 
-依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/08-indicator-knowledge-and-analysis.md)
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/08-indicator-knowledge-and-analysis.md)
 
 ## 21 · 将现有平台整合为 Agent 的专业研发环境
 
 **不是重新建平台，而是让 Agent 按任务获取可信上下文、选择原生工具、取得真实反馈并沉淀资产。**
 
-TFS → 专业 Human / Agent；Agent ↔ Haven/Git，并直接按需调用知识图谱、DF、BI、WxP MCP、DB 原生能力；真实执行反馈驱动修改与验证，通过后回流资产。
+TFS → 专业 Human / Agent；Agent ↔ Haven/Git，并直接按需调用知识图谱、DF、BI、WxP MCP、DB 原生能力，不通过 Git 中转；真实反馈驱动修改与验证，通过后回流资产。
 
-讲解与边界：图示是能力组合而非串行路由或物理部署。知识图谱提供候选公共知识服务，不成为控制器，不是准入条件；WxP 模型知识与 DB 实际数据事实须区分。当前部分 DF/WxP 能力已有实测记录，BI/图谱完整对接仍待核实。
+讲解与边界：Agent 直接读取 Git 与调用原生服务，不通过 Git 路由工具调用。图示是跨域能力组合而非串行路由或物理部署。知识图谱是待验证的独立知识服务，不成为控制器或准入条件；WxP 模型知识与 DB 实际数据事实须区分。当前部分 DF/WxP 已有实测记录，BI/图谱完整对接待核实。
 
-依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[WxP MCP 实测知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/08-knowledge/wxp-mcp/README.md)、[知识图谱协同讨论](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/discussions/transcripts/29-2026-12-03-reef-knowledge-graph-platform-integration.md)
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[WxP MCP 实测知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/08-knowledge/wxp-mcp/README.md)、[知识图谱协同讨论](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/discussions/transcripts/29-2026-12-03-reef-knowledge-graph-platform-integration.md)
 
 ## 22 · 与知识图谱平台协同：能力需求先于对接
 
@@ -337,7 +339,7 @@ TFS → 专业 Human / Agent；Agent ↔ Haven/Git，并直接按需调用知识
 
 讲解与边界：不将知识图谱平台现有自动化流程作为 Haven 强制设计约束，不预建额外全量图谱、选型引擎或全自动编排。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)
 
 ## 23 · 五类专业角色：明确职责与交付物
 
@@ -353,7 +355,7 @@ TFS → 专业 Human / Agent；Agent ↔ Haven/Git，并直接按需调用知识
 
 讲解与边界：研发人员可以兼任验证角色，但不能省略独立预期与真实证据。职责聚焦，按任务实际缺口交接，不要求所有任务经过所有角色。
 
-依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/03-roles-and-collaboration.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/03-roles-and-collaboration.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 24 · Human、Agent、Skill、Tool 各司其职
 
@@ -368,7 +370,7 @@ TFS → 专业 Human / Agent；Agent ↔ Haven/Git，并直接按需调用知识
 
 讲解与边界：Instructions 定义专业职责和边界，Skill 引用专业规范而非复制，Tool 复用原生 API / MCP / GUI；强制权限由 Runtime、API 和数据库控制。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/03-roles-and-collaboration.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/03-roles-and-collaboration.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)
 
 ## 25 · 门禁：把必要判断与证据放在正确位置
 
@@ -385,7 +387,7 @@ Entry Gate → 专业执行 / Execution Boundary → Exit Gate → Handoff
 
 讲解与边界：PASS / FAIL / BLOCKED 必须基于证据。TFS 管理任务及审批，原生平台执行权限约束。具体映射及 Agent Eval 待实证。
 
-依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/03-roles-and-collaboration.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/11-policy-indicator-lifecycle.md)
+依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/03-roles-and-collaboration.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/11-policy-indicator-lifecycle.md)
 
 ## 26 · 以可信资产交接，而不是口头上下文
 
@@ -401,7 +403,7 @@ Entry Gate → 专业执行 / Execution Boundary → Exit Gate → Handoff
 
 讲解与边界：交接不强制 JSON/YAML 协议。业务语义问题回产品，模型问题回模型设计，通用工程缺陷回数据开发，工具问题回工具研发。
 
-依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/03-roles-and-collaboration.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/06-release-and-implementation-reuse.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/03-roles-and-collaboration.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/06-release-and-implementation-reuse.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 27 · 政策变化不意味着全链路重做
 
@@ -411,11 +413,13 @@ Entry Gate → 专业执行 / Execution Boundary → Exit Gate → Handoff
 
 讲解与边界：核实原件和适用范围、差异解读、Human Gate 1、指标分析与 Human Gate 2。语义不变时可更新映射并复用已有实现；语义变化后也只改受影响资产。运营需求可从已确认业务定义直接进入。
 
-依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/08-indicator-knowledge-and-analysis.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/11-policy-indicator-lifecycle.md)
+依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/08-indicator-knowledge-and-analysis.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/11-policy-indicator-lifecycle.md)
 
 ## 28 · 数据开发：从确认的业务语义到可复用工程资产
 
 **检索优先、按差异研发、实际调试、自测及版本化交付。**
+
+三个流程层次：业务生命周期（11）决定工程范围 → 数据开发（12）或实施验证（13）按任务选择 → 任务内部研发反馈按需复用。
 
 已确认定义 → 检索 / Source Discovery → 模型及差异分析 → SQL / ETL / BI → 实际调试及自测 → Commit & Push
 
@@ -428,7 +432,7 @@ Entry Gate → 专业执行 / Execution Boundary → Exit Gate → Handoff
 
 讲解与边界：示范研发任务可以独立启动，依赖已确认的正式业务依据。Git 提交不代替实际 DF/BI 运行证据；涉及业务语义变化反馈产品。
 
-依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)
+依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)
 
 ## 29 · Source Discovery：没有源模型也可以逐步积累
 
@@ -438,7 +442,7 @@ Entry Gate → 专业执行 / Execution Boundary → Exit Gate → Handoff
 
 讲解与边界：源模型是可选输入；真实数据源和授权才是探索前提。结构不自动证明业务语义。核实粒度、关联基数、枚举及时间，必要业务语义由责任人确认。未知不伪装为已核实。
 
-依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/05-source-system-knowledge.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/05-source-system-knowledge.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 30 · 软件工程与数据工程：建立等价的研发机制
 
@@ -456,7 +460,7 @@ Entry Gate → 专业执行 / Execution Boundary → Exit Gate → Handoff
 
 讲解与边界：Compile / Build 是软件工程抽象；复用产品原生能力，不新增编译器、构建引擎、ETL DSL 或固定状态机。
 
-依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)
+依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)
 
 ## 31 · 一次研发任务内部的工程反馈循环
 
@@ -464,9 +468,9 @@ Entry Gate → 专业执行 / Execution Boundary → Exit Gate → Handoff
 
 Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS Build → Review → Commit；失败或 Review 不一致 → Diagnose → 修复复验 / BLOCKED。
 
-讲解与边界：这是数据开发子流程内部的循环，不代替宏观任务协作和独立业务验证。模型、完整 Job、BI 按实际影响范围执行；任何测试失败可立即反馈，运行结果未知先查询状态。
+讲解与边界：业务生命周期决定实际工程范围；数据开发与实施验证可连续或独立启动；本循环是任务内部反馈机制，现场适配也可按需复用。模型、完整 Job、BI 按影响范围测试；失败或 Review 不一致反馈诊断，未知先查询状态，不替代独立业务验证。
 
-依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 32 · ETL 研发：修改 SQL，直接获得 DF 原生反馈
 
@@ -476,7 +480,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：非 SQL Task 使用原生配置；Build 必须对应同一实际被测配置，核实节点、依赖及变量等。导出与转换不是每次编辑的前置条件。现有 DF Skill 提供配置及导出方法，完整循环待实证。
 
-依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[DF 配置 Skill](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/09-agent-assets/skills/6-df-job-auto-config/SKILL.md)、[DF 导出 Skill](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/09-agent-assets/skills/7-df-job-export/SKILL.md)、[配置规范](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/08-knowledge/df/configuration-schema.md)
+依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[DF 配置 Skill](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/09-agent-assets/skills/6-df-job-auto-config/SKILL.md)、[DF 导出 Skill](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/09-agent-assets/skills/7-df-job-export/SKILL.md)、[配置规范](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/08-knowledge/df/configuration-schema.md)
 
 ## 33 · 真实错误反馈驱动专业诊断与修复
 
@@ -492,7 +496,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：不可通过删除业务条件让测试通过，不盲目重复写入或回填；修复只复验实际影响范围。必要 Human 决策和独立验证不省略。
 
-依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/03-roles-and-collaboration.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/03-roles-and-collaboration.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 34 · BI 原生研发：从指标配置到实际展示反馈
 
@@ -502,7 +506,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：测试范围包括实际指标计算、必要分子分母和明细、筛选/统计期间及画布组件。没有 API/MCP 可用时复用获准 GUI；缺少可靠原生结果或导出证据明确 BLOCKED。BI 所需能力尚未全部实证。
 
-依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)、[BI 产品知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/08-knowledge/bi/README.md)
+依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)、[BI 产品知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/08-knowledge/bi/README.md)
 
 ## 35 · 实施验证：从现场真实条件出发
 
@@ -518,7 +522,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：仅核对当前任务实际依赖，不要求完整调查全院所有系统。真实环境与权限通过原生机制确认；检出表是验证产物，不是新的统一生产模型。
 
-依据：[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/06-release-and-implementation-reuse.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/06-release-and-implementation-reuse.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 36 · 反向诊断：找到首个不一致边界
 
@@ -534,7 +538,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：独立预期不能以同源待测 SQL 为唯一真值；保留预期独有和实际独有对象，不能只比交集。患者级数据保留在获准环境，TFS 引用结论与证据。
 
-依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/03-roles-and-collaboration.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/03-roles-and-collaboration.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 37 · 发布版本与实际现场版本分开管理
 
@@ -549,7 +553,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：实际发布遵循既定年度节奏和真实范围；Tag 不代表仓库全部资产已验证或实际部署。新旧口径切换或历史重算需明确业务审批和复验范围。
 
-依据：[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/06-release-and-implementation-reuse.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/11-policy-indicator-lifecycle.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/06-release-and-implementation-reuse.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/11-policy-indicator-lifecycle.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 38 · 最小改动量选型：按真实依赖比较
 
@@ -563,7 +567,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：这是设计推演，不表示第三方 MR 组合已存在或验证。系统版本相同不意味着字段及语义一致；未知保持待核实。源知识缺失时进行 Source Discovery。
 
-依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/05-source-system-knowledge.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/06-release-and-implementation-reuse.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/05-source-system-knowledge.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/06-release-and-implementation-reuse.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 39 · 每一次有效实施，都为下一次积累能力
 
@@ -573,7 +577,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：回流的是经过确认、适用条件明确的通用增量，不是整套医院分支或患者数据；实际现场问题按根因修复。长期可支撑 BI 和其他业务应用。
 
-依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/06-release-and-implementation-reuse.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/06-release-and-implementation-reuse.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 40 · 主案例：育龄期女性癫痫患者妊娠宣教执行率
 
@@ -590,7 +594,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：案例指标代码 RATE_IP_WDO_DIS_PAT_CNT_EP_WCA_PREG。不能把未记录绝经直接等同月经周期正常；不能把单次住院文书自动当作年度咨询证据。静态差异不等于认定最终结果错误。
 
-依据：[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/08-indicator-knowledge-and-analysis.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/11-policy-indicator-lifecycle.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/08-indicator-knowledge-and-analysis.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/11-policy-indicator-lifecycle.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 41 · 案例第一步：确认政策与指标语义
 
@@ -605,7 +609,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：现有政策提取和指标清单是待核实输入，不是假定已审批。演示可打开仓库真实资产，检查标准版本和政策映射；实际修改需走对应业务审批。
 
-依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/08-indicator-knowledge-and-analysis.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/11-policy-indicator-lifecycle.md)
+依据：[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/07-policy-knowledge-and-extraction.md)、[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/08-indicator-knowledge-and-analysis.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/11-policy-indicator-lifecycle.md)
 
 ## 42 · 案例第二步：对比已有实现并选择最小改动
 
@@ -620,7 +624,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：不直接将不同版本 SQL 合并为万能脚本。先由产品裁决语义，源模型和数据开发确认必要适配，再做运行验证。已有 SQL 迁移不等于 SQL 已运行。
 
-依据：[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/08-indicator-knowledge-and-analysis.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/11-policy-indicator-lifecycle.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)
+依据：[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/08-indicator-knowledge-and-analysis.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/11-policy-indicator-lifecycle.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)
 
 ## 43 · 案例研发演示：真实资产上的一次 Edit–Test–Build
 
@@ -637,7 +641,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：真实试点需审批、授权环境、实际工具及数据。没有条件就展示已有资产和明确的阻塞，不编造报错或测试通过。测量单次修改到反馈、Task 总耗时与人工介入耗时。
 
-依据：[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/08-indicator-knowledge-and-analysis.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/11-policy-indicator-lifecycle.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)、[DF 导出 Skill](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/09-agent-assets/skills/7-df-job-export/SKILL.md)
+依据：[08 指标业务知识与解析](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/08-indicator-knowledge-and-analysis.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/11-policy-indicator-lifecycle.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)、[DF 导出 Skill](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/09-agent-assets/skills/7-df-job-export/SKILL.md)
 
 ## 44 · 同样是 40%，明细仍可能错
 
@@ -657,7 +661,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：设计 13 的虚构样本，非真实医院数据。预期和实际均 2/5=40%；明细差异仍需诊断、修复与复验。不能以结果一样替代业务正确性。
 
-依据：[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 45 · 辅助案例：从作业资产到可复用知识
 
@@ -670,7 +674,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：团队现场演示：先打开 01/02 业务知识；再查看 03-sources、05-etl Job/Task；最后展示现场清单、候选选型与示意检出表。不要声称假设组合已上线。
 
-依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/05-source-system-knowledge.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 46 · 复用现有平台，把真实缺口转化为能力需求
 
@@ -685,7 +689,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：上述是目标能力需求，不表示全部可调用。MCP / API 复用原生执行，实际身份与授权由原生平台控制，产品 MCP 源码仍归各产品仓库。
 
-依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 47 · AI-Native 产品的六项能力要求
 
@@ -702,7 +706,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：六项为 Haven 的设计参考，不是外部行业标准或统一成熟度评分；不要求所有只读工具满足全部执行能力。优先通过真实任务识别原生能力缺口，不新增 Gateway 或治理平台。
 
-依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/01-design-principles.md)、[04 面向 Agent 的平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[39 AI-Native 原始讨论与图表](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
+依据：[01 设计原则](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/01-design-principles.md)、[04 面向 Agent 的平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[39 AI-Native 原始讨论与图表](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
 
 ## 48 · 已有技术基础，不从零建设
 
@@ -722,7 +726,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：演示仓库中的真实文档，不宣称 144 个工具逐项调用通过。以实际任务核实 Job/Task 修改、测试、日志、导出和 BI 查询；优先修复阻塞。
 
-依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[DF-96 工具清单](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/08-knowledge/df/mcp/df-96-tool-list.md)、[DF 配置 Skill](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/09-agent-assets/skills/6-df-job-auto-config/SKILL.md)、[DF 导出 Skill](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/09-agent-assets/skills/7-df-job-export/SKILL.md)、[配置规范](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/08-knowledge/df/configuration-schema.md)、[WxP MCP 实测知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/08-knowledge/wxp-mcp/README.md)、[BI 产品知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/08-knowledge/bi/README.md)
+依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[DF-96 工具清单](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/08-knowledge/df/mcp/df-96-tool-list.md)、[DF 配置 Skill](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/09-agent-assets/skills/6-df-job-auto-config/SKILL.md)、[DF 导出 Skill](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/09-agent-assets/skills/7-df-job-export/SKILL.md)、[配置规范](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/08-knowledge/df/configuration-schema.md)、[WxP MCP 实测知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/08-knowledge/wxp-mcp/README.md)、[BI 产品知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/08-knowledge/bi/README.md)
 
 ## 49 · 当前已有设计基线和部分真实资产整理
 
@@ -743,7 +747,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：数字来自现行 README 和设计 09 的迁移记录，不是重新全仓统计，也不是通过验证的数量。最新源模型沉淀按仓库实际记录核实。DF-96 已采集 144 个注册工具、24 个功能域，配置和导出 Skill 有部分实测记录；WxP MCP 有 WiNEX 模型采集记录。完整 DF / BI 研发反馈闭环、图谱对接和效能数据尚待验证。当前仍为 Exploration / Brainstorming。
 
-依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/02-workspace-architecture.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/05-source-system-knowledge.md)、[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/07-policy-knowledge-and-extraction.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/09-etl-assets-and-directory-design.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/10-quality-indicator-directory-design.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/11-policy-indicator-lifecycle.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[02 工作空间架构](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md)、[05 业务源系统知识](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/05-source-system-knowledge.md)、[07 政策知识与解读](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/07-policy-knowledge-and-extraction.md)、[09 ETL 资产设计](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/09-etl-assets-and-directory-design.md)、[10 质量指标目录](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/10-quality-indicator-directory-design.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/11-policy-indicator-lifecycle.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 50 · 价值必须用可比任务的真实证据度量
 
@@ -762,7 +766,7 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：记录任务复杂度、数据可用性、实际人工返工与复验范围；优先利用 TFS 与 Git 现有证据，不建设额外度量平台。AI 交付质量与人工修正成本可随真实试点增量评估。
 
-依据：[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/06-release-and-implementation-reuse.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/06-release-and-implementation-reuse.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 51 · 先完成一个真实闭环，再逐步扩展
 
@@ -776,9 +780,9 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 | 4 · 多现场复用 | 多系统、多版本选型，实际复用及质量对比 |
 | 5 · 规模化推广 | 扩展业务板块，持续积累与渐进自动化 |
 
-讲解与边界：各阶段可以重叠，不是新的强制审批流水线。先明确试点范围和权威责任，再讨论具体投入。
+讲解与边界：五阶段已纳入 02 架构验证与演进路线，可以交叉推进，不是强制流水线。先完成真实业务闭环，再按实际阻塞验证原生能力及多现场复用。
 
-依据：[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/06-release-and-implementation-reuse.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/11-policy-indicator-lifecycle.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[02 架构验证与演进路线](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/02-workspace-architecture.md#八架构验证与演进路线)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[06 发布与实施复用](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/06-release-and-implementation-reuse.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/11-policy-indicator-lifecycle.md)、[12 数据开发流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/12-data-development-workflow.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
 ## 52 · 本次希望形成的共识与支持
 
@@ -793,5 +797,5 @@ Context → Edit → Validate → DF Test → 必要集成及 BI Test → PASS B
 
 讲解与边界：领导版结束时明确支持事项，不预先承诺未实证的效率和人员投入。团队版落实到真实 TFS 任务、责任及可验收产物。
 
-依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/03-roles-and-collaboration.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/04-platform-capabilities.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/11-policy-indicator-lifecycle.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/d920d5dc441ea96c79d137dc09b21a9d8e3740f4/00-docs/design/13-implementation-validation-workflow.md)
+依据：[03 角色与协作](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/03-roles-and-collaboration.md)、[04 平台能力](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/04-platform-capabilities.md)、[11 政策与指标生命周期](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/11-policy-indicator-lifecycle.md)、[13 实施验证流程](https://github.com/lilei921/winning-dps-haven/blob/977f10f081cb47d8a7d4708df881d729c145abd8/00-docs/design/13-implementation-validation-workflow.md)
 
