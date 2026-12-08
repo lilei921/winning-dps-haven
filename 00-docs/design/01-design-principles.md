@@ -19,7 +19,7 @@
 | Evidence First | 知识建设、设计决策、模型核实、研发与 Review | 基于实际证据判断，区分已观察、已核实、推断、假设、未决事项及专业确认结果；发生冲突时保留来源与差异并核实。不凭 LLM 记忆、文件名、多数结果或更新时间替代证据；不能核实的事实不宣称已确认。 |
 | Domain First | 业务资产分类、数据产品和模型设计 | 从真实业务语义和数据事实出发，而非以工具或页面为中心；不要求外部工具及运行时目录按业务领域重排。 |
 | Business Value First | 数据产品、用数场景、能力建设及实施复用 | 从实际用户、业务问题、交付目标与可核实的价值出发；不把知识数量、页面数量或自动化程度等同于业务价值。区分预期价值、实际采用与已验证效果。 |
-| AI-Native / Human & Agent First-class Participants | 产品能力设计、专业研发、Haven 跨平台工程协作 | 从真实专业任务出发，将 Human 与 Agent 作为一等参与者，共享可信知识、专业能力与权限边界；Agent 能获得真实执行反馈并迭代，Human 承担专业责任、关键决策及必要审批。不以无人化程度衡量 AI-Native。总体设计见 [02](02-workspace-architecture.md#二ai-native-总体设计)，产品能力要求见 [04](04-platform-capabilities.md#ai-native-产品能力要求)。 |
+| AI-Native / Human & Agent First-class Participants | 产品能力设计、专业研发、Haven 跨平台工程协作 | 从真实专业任务出发，将 Human 与 Agent 作为一等参与者，共享可信知识、专业能力与权限边界；Agent 能获得真实执行反馈并迭代，Human 承担专业责任、关键决策及必要审批。不以无人化程度衡量 AI-Native。总体设计见 [02](02-workspace-architecture.md#三ai-native-设计)，产品能力要求见 [04](04-platform-capabilities.md#ai-native-产品能力要求)。 |
 | Separation of Concerns | 架构边界、知识归属、工程及运行对象设计 | 具有不同语义、责任、变化周期或权威来源的对象保持逻辑职责分离，通过契约和引用关联。逻辑分离不必然要求物理目录、文件、服务或团队分离。 |
 | KISS / YAGNI | 新增层级、抽象、工具、流程、自动化 | 采用满足当前实际需求的最简单方案，优先复用现有能力。只有真实业务需求、复用收益或工程瓶颈明确时才增加能力；不预建无充分需求的工具、抽象层、平台或编排机制。优先完成最小真实业务闭环，再按验证结果渐进演进（Progressive Delivery）。不以简化为由丢弃必要事实、验证或安全约束。 |
 
