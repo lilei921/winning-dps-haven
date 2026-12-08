@@ -1,5 +1,27 @@
 # 02 工作空间架构
 
+## 从产品级 AI-Native 到体系级 AI-Native
+
+Haven 延续 [01 AI-Native 设计思想](01-design-principles.md#ai-native-设计思想)。传统以 Human 为主要操作者的产品，通过 GUI 提供专业能力；AI-Assisted 模式引入辅助生成或分析，但仍主要由 Human 跨系统操作。AI-Native 模式使 Human 与 Agent 都成为专业能力的使用者，Agent 按任务选择可信上下文及原生工具，取得真实反馈，按根因迭代；Human 保持专业责任、决策和必要审批。三种模式仅为场景分析框架，不是严格行业分类。
+
+```mermaid
+flowchart TD
+ H["Human · 目标 / 责任 / 必要审批"] <--> A["专业执行 · Human / Agent<br/>可信上下文 / Skill / Tool / Feedback"]
+ A <--> G["Haven / Git<br/>体系级 AI-Native · 知识 / 工程资产 / 版本与协作"]
+ A <-->|原生能力 / 真实反馈| D["产品级 AI-Native · DF<br/>工程配置 / 执行 / 测试"]
+ A <-->|原生能力 / 真实反馈| B["产品级 AI-Native · BI<br/>计算 / 原生查询 / 展示"]
+ A <-->|独立知识服务 / 证据| K["产品级 AI-Native · BI 知识图谱<br/>检索 / 血缘 / 影响分析"]
+ A <-->|按需授权调用| W["WxP / DB · 实际模型及数据"]
+ A --> V["真实业务成果 / 独立验证 / 回流"]
+ V --> G
+```
+
+产品级 AI-Native 解决单个产品的专业能力如何被 Agent 有效使用；体系级 AI-Native 解决跨产品的可信上下文、协作责任、研发反馈和工程资产生命周期。两者相互促进，以真实业务任务发现产品能力缺口，再以原生能力支撑实际研发。图示是目标能力关系，不增加架构域、运行时或平台层，也不表示三类产品已经完成 AI-Native 化。
+
+具体产品能力设计与对接边界由 [04](04-platform-capabilities.md) 维护。Haven 的四项核心能力及反馈闭环见下文。
+
+讨论依据：[39 · AI-Native 产品与 Haven 体系转型](../discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)。
+
 ## 整体逻辑架构
 
 > Exploration / Brainstorming：当前设计基线的逻辑架构，不是物理部署拓扑或强制执行流程。专业角色、交接、门禁及验收规则由 [03 角色与协作](03-roles-and-collaboration.md) 维护。

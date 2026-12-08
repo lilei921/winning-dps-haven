@@ -8,6 +8,16 @@ AI-Native Data Engineering Workspace
 
 以 Git 管理共享知识和工程资产，以 TFS 串联需求与任务，以 DF / BI 承担执行与运行。
 
+## AI-Native 建设定位
+
+AI-Native 是以 Human 与 AI Agent 共同参与业务与工程活动为基本前提，重新设计知识组织、产品交互、原生能力、执行机制及反馈闭环。AI 不只是辅助功能；Agent 是在授权范围内使用专业能力、获取反馈并迭代的执行者，Human 仍承担专业责任及必要审批。
+
+产品级 AI-Native：DF、BI 与 BI 知识图谱平台面向 Human 和 Agent 共同提供专业能力，GUI / API / MCP 复用相同原生业务规则、权限和执行机制；知识及执行结果可追溯、可验证。MCP 化、聊天助手与全自动化均不等同于 AI-Native。
+
+体系级 AI-Native：Haven 连接产品级能力、可信上下文、专业协作、研发反馈与资产生命周期，使跨平台数据研发、验证及交付成为完整工作体系。由真实任务驱动产品能力演进，按实证评价研发效率及质量，不重建产品或运行平台。
+
+设计原则见 [01](00-docs/design/01-design-principles.md)，整体关系见 [02](00-docs/design/02-workspace-architecture.md)，产品能力要求见 [04](00-docs/design/04-platform-capabilities.md)。当前为设计与验证目标，不代表产品已经完成转型。
+
 ## 设计文档
 
 - [01 设计原则](00-docs/design/01-design-principles.md)
@@ -35,9 +45,11 @@ AI-Native Data Engineering Workspace
 
 - [38 · Agent 平台能力整合与数据研发工程化](00-docs/discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.md)
 
+- [39 · AI-Native 产品与 Haven 体系转型](00-docs/discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)（HTML 原始讨论及图表）
+
 ## 讨论记录
 
-按讨论形成顺序连续编号，文件名采用 `NN-YYYY-MM-DD-topic.md`；新增讨论使用下一个编号，不按日期重置。
+按讨论形成顺序连续编号，文件名采用 `NN-YYYY-MM-DD-topic.md`；需要完整保留原始图表时，讨论原文可采用同名规则的 `.html`；新增讨论使用下一个编号，不按日期重置。
 
 - [01 · 2026-11-28 Reef 工作空间与资产生命周期头脑风暴](00-docs/discussions/01-2026-11-28-reef-workspace-brainstorm.md)
 
