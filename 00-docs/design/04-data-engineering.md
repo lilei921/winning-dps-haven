@@ -6,7 +6,7 @@
 
 以实际研发反馈缩短迭代周期、提高交付质量并积累可复用资产；遵循 [01 设计原则](01-design-principles.md)，不建设独立编译器、构建引擎或重复平台。具有正式业务依据的工程任务可按实际缺口直接进入。
 
-通用职责、审批、门禁由 [05](05-roles-and-collaboration.md) 维护，原生产品能力由 [03](03-platform-capabilities.md) 维护，业务输入由 [12](12-policy-indicator-lifecycle.md) 维护；正式发布、现场选型、独立业务验证和回流由 [06 实施验证与持续复用](06-implementation-and-reuse.md) 维护。
+通用职责、审批、门禁由 [05](05-roles-and-collaboration.md) 维护，原生产品能力由 [03](03-platform-capabilities.md) 维护，业务输入由 [12](12-policy-indicator-lifecycle.md) 维护；正式发布、现场选型和独立业务验证由 [06 实施可信业务交付](06-implementation-delivery.md) 维护；尚未进入权威资产的研发、诊断及实施候选增量按 [07](07-asset-feedback-and-reuse.md) 独立治理，已正式交付的共享资产不重复回流。
 
 ## 2. 总体研发架构
 
@@ -126,7 +126,7 @@ flowchart TD
  K --> R{"Review · Diff / 配置一致性 / 测试证据"}
  R -->|失败或不一致| D
  R -->|通过| P["Commit & Push / TFS 交付引用"]
- P --> O["按实际交付目标实施验证 / 必要授权发布与回流"]
+ P --> O["按实际交付目标实施验证 / 必要授权发布"]
 ```
 
 | 软件工程抽象 | 数据研发动作与证据 |
@@ -407,7 +407,7 @@ SQL 读取 ODS/HDW 不等于直接依赖某业务系统；须沿已知映射核�
 
 同一兼容族的产品知识在 03-sources 维护一次，具体 Task 只记录其真正依赖的条件。跨系统且能跨 Job 复用的关联、增量方法放 08-knowledge/technical/etl/；当前 SQL 特有逻辑留在 SQL；现场专有配置不进入共享资产。
 
-资产支持以下四个复用粒度，现场选型由 [06](06-implementation-and-reuse.md) 维护；不要求必须有现成完整 SQL：
+资产支持以下四个复用粒度，现场选型由 [06](06-implementation-delivery.md) 维护；不要求必须有现成完整 SQL：
 
 1. 完整 Job 复用：全部实际依赖、契约、配置兼容。不同基线 Task 可在依赖及目标契约兼容时组合，但必须验证完整 Job 的配置、Task 依赖、模型、增量及业务结果；各 Task 单独通过不等于整 Job 通过。
 2. Task / SQL 复用：保留未受影响的逻辑，仅适配变化部分。
@@ -429,7 +429,7 @@ SQL 读取 ODS/HDW 不等于直接依赖某业务系统；须沿已知映射核�
 
 自测按实际受影响范围覆盖源字段及业务含义、类型、有效记录、空值和异常值、重复、关联键及基数、编码、时间边界、增量、删除重算、目标粒度及主键、DF 配置和调度、目标表及下游指标一致性。缺失数据不可静默当作否值或降低业务标准。资产完整性及 Build 依据第 7 节。不以 SQL 语法、DF 成功日志或同源待测逻辑作为业务正确性的唯一证据。
 
-研发交付不等于正式发布或现场验收；独立业务验证及发布按 [06](06-implementation-and-reuse.md) 执行，专业职责和验收边界按 [05](05-roles-and-collaboration.md)。
+研发交付不等于正式发布或现场验收；独立业务验证及发布按 [06](06-implementation-delivery.md) 执行，专业职责和验收边界按 [05](05-roles-and-collaboration.md)。
 
 交接依 [05](05-roles-and-collaboration.md)，通过 TFS 引用已确认输入、交付 Commit、资产路径、适用条件、证据及限制。不新增强制 handoff 文件。发现通用缺陷回到研发，按影响范围复验；未变化的业务审批不重复。
 

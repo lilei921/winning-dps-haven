@@ -113,7 +113,7 @@ Agent 可以直接使用合适的原生工具，不强制每次调用经过 Skil
 
 Contract 指已有专业交付物中的业务契约（定义、范围、粒度、计数单位等）、数据契约（模型、主键、字段及值域等）及必要执行契约（输入输出、依赖、变量及行为）。不另建 Contract Registry 或强制统一 YAML。
 
-专业规则由 [11 源系统知识](11-source-system-knowledge.md)、[08 政策知识](08-policy-knowledge-and-extraction.md)、[09 指标知识](09-indicator-knowledge-and-analysis.md)、[04 数据研发工程化](04-data-engineering.md) 维护；现场选型见 [06](06-implementation-and-reuse.md)。
+专业规则由 [11 源系统知识](11-source-system-knowledge.md)、[08 政策知识](08-policy-knowledge-and-extraction.md)、[09 指标知识](09-indicator-knowledge-and-analysis.md)、[04 数据研发工程化](04-data-engineering.md) 维护；现场选型见 [06](06-implementation-delivery.md)。
 
 ## 五、平台与工具执行
 
@@ -136,11 +136,12 @@ Native First 约束能力选择，Native Preservation 约束信息保真；二�
 | --- | --- | --- |
 | Desired State / Actual State Separation | Git、TFS、DF、BI、数据库及其他知识服务之间的协作 | Haven 维护其负责的知识、设计、工程资产及期望状态；实际运行事实由对应运行系统提供，任务、审批和验收事实由约定的权威系统提供。通过版本及证据关联，不重复维护易变事实，不以 Git 提交、导出快照或设计文档替代部署、运行、审批或已实现能力的证据。 |
 | Immutable Baseline | 已确认业务交付物、标准版本、现场选型及可复现验证 | 使用固定 Commit、正式 Tag 或其他真实不可变版本引用关联审批、交付及验证。正式基线的变化形成新修订，保留历史依据；不以可变分支、文件名或最新版本替代当时所用版本。固定版本不自动等同已审批或已部署。 |
+| Independent Delivery / Asset Ingestion | 实施交付与共享资产治理 | 交付以业务目标、独立验证及实际证据完成；增量按独立流程治理。交付仅提供必要成果及证据，不以回流完成为门禁；发现真实缺陷按专业责任反馈修复及复验。 |
 | Verified Feedback / Incremental Knowledge | 研发成果、源系统调查、实施适配、缺陷修复及经验积累 | 知识既是输入也是产出；经必要核实和专业确认后，将具有复用价值的事实、方法、模型、实现及验证证据按权威归属回流。逐步补全、修正错误、更新适用范围、合并重复实现或标明不再适用。区分候选、已核实知识及现场特有经验，不把单次观察直接泛化为通用规则，不无差别回流现场资产，不强制每次工作新增文档。 |
 
 Definition / Instance / Runtime 分别表达产品结构与规则、具体工程配置、实际部署与执行事实；三者的生命周期不同，通过引用关联。Git 中原生导出是某时点的观察证据，不是持续同步的运行状态。
 
-具体事实归属见 [02](02-workspace-architecture.md)，版本发布、选型、回流及实际协作约定见 [06](06-implementation-and-reuse.md)。不另建版本管理、运行状态 Registry 或重复审批机制。
+具体事实归属见 [02](02-workspace-architecture.md)，版本发布与选型见 [06](06-implementation-delivery.md)，增量治理见 [07](07-asset-feedback-and-reuse.md)。不另建版本管理、运行状态 Registry 或重复审批机制。
 
 ## 七、验证与质量保障
 
@@ -151,7 +152,7 @@ Definition / Instance / Runtime 分别表达产品结构与规则、具体工程
 | Independent Verification / End-to-End Validation | 关键业务结果、跨层加工及现场交付 | 局部正确不能替代端到端正确。基于已确认业务定义、实际部署版本、可比统计范围与数据水位，以及独立于待测逻辑的有效证据核实结果。运行成功、配置一致、重复执行原查询或汇总相等均不足以单独证明业务正确。按风险核对必要的明细、边界及相关依赖，明确验证范围、限制、未决差异和残余风险；缺少证据不得宣称通过。独立性首先是验证方法要求，不强制新增独立部门或固定多人审批。 |
 | Root Cause First | 跨层差异、数据异常、口径错误及运行故障 | 从实际症状与证据定位最早可确认的不一致边界，继续核实根因，由相应责任人修复并对受影响范围复验。不在下游静默补偿以掩盖上游错误；已有直接证据时可跳至相关环节，不机械逐层扫描。 |
 
-验证结论关联实际输入、版本、环境、范围及证据。静态检查、结构校验、专业审批、实际运行与业务验收是不同事实，不能相互替代。实施验证角色及具体验收机制仍按 [05](05-roles-and-collaboration.md)、[06](06-implementation-and-reuse.md) 的实际设计演进；方法依据见 [实施验证与端到端问题定位](../discussions/02-2026-11-28-implementation-validation-and-diagnosis.md)。
+验证结论关联实际输入、版本、环境、范围及证据。静态检查、结构校验、专业审批、实际运行与业务验收是不同事实，不能相互替代。实施验证角色及具体验收机制仍按 [05](05-roles-and-collaboration.md)、[06](06-implementation-delivery.md) 的实际设计演进；方法依据见 [实施验证与端到端问题定位](../discussions/02-2026-11-28-implementation-validation-and-diagnosis.md)。
 
 ## 八、原则之间的取舍
 

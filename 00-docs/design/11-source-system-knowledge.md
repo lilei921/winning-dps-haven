@@ -155,13 +155,13 @@ Demand-Driven Discovery：数据库整体按实际需求探索，不要求全库
 
 核实状态随具体事实及证据表达，不以整表 verified 标志替代各维度。不能凭字段名、版本名或静态 SQL 虚构语义；缺少必要数据或可信证据、关键语义无法确认、数据不满足需求或权限缺失时阻塞相应实现或验收范围，不阻塞独立无关任务。
 
-输出按现有归属保存：源表、单系统语义及取数知识归 03-sources，仓库模型归 04-models，具体源目标映射归 05-etl，通用跨系统方法归 08-knowledge/technical/etl，任务限制归 TFS。新厂商按实际身份和证据创建语义化目录，未知归属保留待核实事实，不强行归入已有兼容族。仅回流获准、可复用知识，不提交患者明细、敏感现场资料或连接凭据。
+现场发现先保留在获准任务上下文，候选共享增量按 [07](07-asset-feedback-and-reuse.md) 独立治理；核实通过的输出按现有归属保存：源表、单系统语义及取数知识归 03-sources，仓库模型归 04-models，具体源目标映射归 05-etl，通用跨系统方法归 08-knowledge/technical/etl，任务限制归 TFS。新厂商按实际身份和证据创建语义化目录，未知归属保留待核实事实，不强行归入已有兼容族。仅回流获准、可复用知识，不提交患者明细、敏感现场资料或连接凭据。
 
-Source Discovery 纳入共享 source-system-analysis 候选能力；Agent 负责语义分析及知识表达，DB/DF 原生工具负责元数据与查询执行，必要时厂商、现场业务或产品人员确认。不另建 Discovery 知识库、统一元数据平台、独立 Agent 或强制成熟度系统。工具需求见 [03](03-platform-capabilities.md)，触发与交付见 [04](04-data-engineering.md)、[06](06-implementation-and-reuse.md)。
+Source Discovery 纳入共享 source-system-analysis 候选能力；Agent 负责语义分析及知识表达，DB/DF 原生工具负责元数据与查询执行，必要时厂商、现场业务或产品人员确认。不另建 Discovery 知识库、统一元数据平台、独立 Agent 或强制成熟度系统。工具需求见 [03](03-platform-capabilities.md)，触发与交付见 [04](04-data-engineering.md)、[06](06-implementation-delivery.md)，共享增量治理见 [07](07-asset-feedback-and-reuse.md)。
 
 ## 现场业务系统清单边界
 
-03-sources 维护可复用的系统分类、产品兼容族、源模型及取数语义；Site System Inventory 维护某现场在明确环境、院区及时间范围内实际部署的系统、厂商、产品、版本、核实证据和差异，逻辑归 10-config/sites/，实际清单在获准私有环境维护。现场清单的字段与使用契约由 [06](06-implementation-and-reuse.md) 维护，模板见 [10-config/sites](../../10-config/sites/README.md)。
+03-sources 维护可复用的系统分类、产品兼容族、源模型及取数语义；Site System Inventory 维护某现场在明确环境、院区及时间范围内实际部署的系统、厂商、产品、版本、核实证据和差异，逻辑归 10-config/sites/，实际清单在获准私有环境维护。现场清单的字段与使用契约由 [06](06-implementation-delivery.md) 维护，模板见 [10-config/sites](../../10-config/sites/README.md)。
 
 清单 system 使用 [医院系统字典](../../03-sources/医院系统字典.md) 的受控系统代码（如 HIS、EMR、MR、LIS、FOLLOW）；目录路径如 medical-records、follow-up 是知识组织标识，不是新的系统代码。字典未覆盖的独立系统需保留实际名称、待映射状态及证据，由产品协作确认分类，不强行归入近似类别或私造正式代码。兼容族及知识引用属于选型线索，不因现场已核实厂商和版本就视为已验证兼容。现场部署差异经核实具有复用价值时回流对应知识，不将现场清单复制到 03-sources。
 
@@ -220,4 +220,4 @@ Source Discovery 纳入共享 source-system-analysis 候选能力；Agent 负责
 
 ## 讨论与关联设计
 
-[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.html) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.html) · [04 数据研发工程化](04-data-engineering.md) · [06 实施验证与持续复用](06-implementation-and-reuse.md)。本方案明确目标目录及维护规则，尚未执行资产迁移或现场数据库兼容性验证。
+[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.html) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.html) · [04 数据研发工程化](04-data-engineering.md) · [06 实施可信业务交付](06-implementation-delivery.md)。本方案明确目标目录及维护规则，尚未执行资产迁移或现场数据库兼容性验证。
