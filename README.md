@@ -33,7 +33,7 @@ AI-Native 是以 Human 与 AI Agent 共同参与业务与工程活动为基本�
 - [11 业务源系统知识库](00-docs/design/11-source-system-knowledge.md)
 - [12 政策变更与指标落地生命周期](00-docs/design/12-policy-indicator-lifecycle.md)
 
-核心能力：知识工程、面向 Agent 的平台能力整合、数据研发工程化、实施验证与持续复用。专业 Agent 按需组合知识图谱、DF、BI、WxP MCP、DB 原生能力，通过 Edit / Validate / Test / Build / Review 获取真实研发反馈；完整能力及闭环仍待实际验证。
+六大建设目标：AI-Native 化、知识资产化、研发工程化、协作专业化、交付可信化、回流持续化。知识资产化由 Haven 定义专业知识体系与能力要求并进行设计验证，BI 知识图谱平台承接知识管理及服务实现；Haven 负责专业研发、协作、可信业务交付和持续增量回流工作流。交付与回流独立执行、独立验收。专业 Agent 按需组合知识图谱、DF、BI、WxP MCP、DB 原生能力，通过 Edit / Validate / Test / Build / Review 获取真实研发反馈；完整能力及闭环仍待实际验证。
 
 核心工程流程：数据开发将已确认业务定义转化为模型、SQL、ETL/BI 工程资产并调试、提交推送；实施验证按现场系统及版本选择最小改动量实现，核实环境、适配调试、生成检出表并独立验证，完成可信业务交付。数据开发与实施验证可连续或独立启动；增量回流独立处理，不作为交付门禁。
 

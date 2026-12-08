@@ -2,7 +2,9 @@
 
 用于领导汇报、团队介绍及交流，不是正式工程规范。权威设计见 [design](../design/)，原始讨论见 [transcripts](../discussions/transcripts/)。
 
-现行专项设计入口：[04 数据研发工程化](../design/04-data-engineering.md)、[06 实施验证与持续复用](../design/06-implementation-and-reuse.md)。汇报材料中的固定 Commit 证据链接保持原样，用于追溯当时的设计基线；现行规则以上述正式设计为准。
+现行专项设计入口：[02 总体架构](../design/02-workspace-architecture.md)、[04 数据研发工程化](../design/04-data-engineering.md)、[06 实施可信业务交付](../design/06-implementation-delivery.md)、[07 可复用知识与工程增量回流](../design/07-asset-feedback-and-reuse.md)。汇报材料中的固定 Commit 证据链接保持原样，用于追溯当时的设计基线；现行规则以上述正式设计为准。
+
+现有汇报母版及 HTML 是下述固定 Commit 的历史汇报视图，尚未按现行六大建设目标（AI-Native 化、知识资产化、研发工程化、协作专业化、交付可信化、回流持续化）重新编排；新汇报以现行 02 为准。
 
 ## Haven 建设方案与实践规划（2026-12-08）
 
