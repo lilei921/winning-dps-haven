@@ -2,7 +2,7 @@
 
 ## 目标
 
-推动 DF、BI 和 BI 知识图谱平台从主要面向 Human 的交互模式演进为面向 Human 与 Agent 的专业能力体系，使两类使用者在 Haven Workspace 通过工程化方式开展工作。遵循 [01 AI-Native 设计思想](01-design-principles.md#ai-native-设计思想)：GUI / API / MCP 共享产品原生业务逻辑、权限、校验、执行与反馈能力，避免形成两套实现。
+推动 DF、BI 和 BI 知识图谱平台从主要面向 Human 的交互模式演进为面向 Human 与 Agent 的专业能力体系，使两类使用者在 Haven Workspace 通过工程化方式开展工作。依据 [02 AI-Native 总体设计](02-workspace-architecture.md#二ai-native-总体设计) 和 [01 设计原则](01-design-principles.md)：GUI / API / MCP 共享产品原生业务逻辑、权限、校验、执行与反馈能力，避免形成两套实现。
 
 ## AI-Native 产品能力要求
 
