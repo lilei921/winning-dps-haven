@@ -18,16 +18,19 @@
 
 上表是分类提取的历史线索，不是已经确认的业务约束或当前缺陷清单。其余原始备注完整保存在 Excel。后续新增、调整专题时依据已确认的政策及专题资产维护 Catalog，保留来源线索；不以协作表替代国家基线、地方覆盖或指标审批，不从源表总量推断现行完整性。
 
-## 六个业务领域
+## 七个业务知识领域与综合应用入口
 
 | 领域 | 职责与业务范围 |
 | --- | --- |
-| [医院评审](hospital-assessment/README.md) | 评审独有定义及五章应用关系；资源配置、运行、医疗服务能力与质量安全 |
+| [资源配置与运行](resource-operation/README.md) | 医院资源、人员、床位及运行指标 |
+| [医疗服务能力与医院质量安全](service-quality-safety/README.md) | 医疗服务能力及质量安全业务定义；复用核心制度、专业及管理知识 |
 | [专科质控](specialty-qc/README.md) | 临床、医技、护理、药事及专项质量控制 |
 | [医疗技术](medical-technology/README.md) | 移植、内镜、ECMO、限制类等技术临床应用质量 |
 | [单病种](single-disease/README.md) | 病种与诊疗路径的过程、质量及结局 |
 | [核心制度](core-systems/README.md) | 医疗质量安全核心制度落实情况监测 |
 | [医院管理](hospital-management/README.md) | 跨专业、跨制度的综合管理质量指标 |
+
+[医院评审](hospital-assessment/README.md) 是跨领域指标应用入口，保存完整评审清单、选用关系及重庆成组交付，不另建基础指标定义。
 
 上述为知识维护边界，不代表医学分类互斥。一个指标可被多个场景选用。同一业务编码仅维护一份权威定义；新增或真实差异需经过业务确认。
 
@@ -37,8 +40,8 @@
 
 | 评审章节 | 知识入口 |
 | --- | --- |
-| 第一章 | [资源配置与运行](hospital-assessment/%E8%B5%84%E6%BA%90%E9%85%8D%E7%BD%AE%E4%B8%8E%E8%BF%90%E8%A1%8C/README.md) |
-| 第二章 | [医疗服务能力与医院质量安全](hospital-assessment/%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E8%83%BD%E5%8A%9B%E4%B8%8E%E5%8C%BB%E9%99%A2%E8%B4%A8%E9%87%8F%E5%AE%89%E5%85%A8/README.md)及相关专题 |
+| 第一章 | [资源配置与运行](resource-operation/README.md) |
+| 第二章 | [医疗服务能力与医院质量安全](service-quality-safety/README.md)及相关专题 |
 | 第三章 | [专科质控](specialty-qc/README.md)、相关[医疗技术](medical-technology/README.md) |
 | 第四章 | [单病种](single-disease/README.md) |
 | 第五章 | [医疗技术](medical-technology/README.md) |

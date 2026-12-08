@@ -31,7 +31,9 @@
 
 - [质量指标](quality-indicators/README.md)
   - [core-systems](quality-indicators/core-systems/)
-  - [hospital-assessment](quality-indicators/hospital-assessment/)
+  - [resource-operation](quality-indicators/resource-operation/)
+  - [service-quality-safety](quality-indicators/service-quality-safety/)
+  - [hospital-assessment（跨领域应用）](quality-indicators/hospital-assessment/)
   - [medical-technology](quality-indicators/medical-technology/)
   - [single-disease](quality-indicators/single-disease/)
   - [specialty-qc](quality-indicators/specialty-qc/)

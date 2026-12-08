@@ -17,11 +17,11 @@
 
 ## 第一章 医院资源配置与运行指标
 
-业务领域：`hospital-assessment`。有协作表行号的记录，原名称与专题名称一致。政策层分节正文见[第一章知识入口](../../01-policies/quality-indicators/national/01-resource-operation/README.md)。
+业务领域：[resource-operation](resource-operation/README.md)。有协作表行号的记录，原名称与专题名称一致。政策层分节正文见[第一章知识入口](../../01-policies/quality-indicators/national/01-resource-operation/README.md)。
 
 | 专题 | 指南条目 / 版本 | 原书页码 | 历史复合指标数 | 协作表行号 |
 | --- | --- | --- | ---: | ---: |
-| 资源配置与运行 | [第一章][g1-01] | 1 | 34 | 2 |
+| [资源配置与运行](resource-operation/README.md) | [第一章][g1-01] | 1 | 34 | 2 |
 
 ### 指南分节
 
@@ -42,7 +42,7 @@
 
 | 专题 | 业务领域 | 指南条目 / 版本 | 原书页码 | 历史复合指标数 | 协作表行号 | 协作表原名称 |
 | --- | --- | --- | --- | ---: | ---: | --- |
-| 医疗服务能力与医院质量安全 | hospital-assessment | [第二章][g2-01] | 17 | 60 | 3 | 医疗服务能力与医院质量安全指标 |
+| [医疗服务能力与医院质量安全](service-quality-safety/README.md) | service-quality-safety | [第二章][g2-01] | 17 | 60 | 3 | 医疗服务能力与医院质量安全指标 |
 | 核心制度 | core-systems | [第二章二（一）医疗质量安全核心制度落实情况][g2-02] | 18 | 35 | 5 | 同专题 |
 | 年度改进目标 | —（应用关系） | [第二章二（二）年度国家医疗质量安全目标改进情况][g2-03] | 31 | 14 | 4 | 同专题 |
 
