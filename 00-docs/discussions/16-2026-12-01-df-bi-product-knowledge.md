@@ -6,4 +6,4 @@ DF、BI 产品技术知识分别归入 `08-knowledge/technical/df/`、`08-knowle
 
 MCP 接入配置模板属于 09-agent-assets/mcp，场景化使用方法属于对应 Skill，产品 MCP Server 实现属于产品研发仓库。已有 Skill 内的知识先引用，后续按职责评审归属。
 
-相关设计：[02 工作空间架构](../design/02-workspace-architecture.md#产品技术知识与领域研发入口)。原始聊天：[16](transcripts/16-2026-12-01-df-bi-product-knowledge.md)。
+相关设计：[02 工作空间架构](../design/02-workspace-architecture.md#产品技术知识与领域研发入口)。原始聊天：[16](transcripts/16-2026-12-01-df-bi-product-knowledge.html)。

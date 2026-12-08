@@ -199,7 +199,7 @@ Human / Agent 从 TFS 确定任务及责任，从 Haven / Git 获取固定知识
 
 任务内部迭代研发的架构关系见下文“研发工程反馈循环”，具体执行由 [12](12-data-development-workflow.md#研发工程反馈循环) 维护。
 
-讨论依据：[38 · Agent 平台能力整合与数据研发工程化](../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.md)。
+讨论依据：[38 · Agent 平台能力整合与数据研发工程化](../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.html)。
 
 ## 四、业务生命周期与工程流程
 

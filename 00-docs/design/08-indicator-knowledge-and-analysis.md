@@ -261,7 +261,7 @@ Human Gate 2 确认版本映射、语义等价性及共享规则影响；旧审�
 
 ## 9. 讨论依据
 
-[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md) · [23 初始目录规划](../discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md) · [24 扁平优先](../discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md) · [25 政策归属](../discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md) · [26 质量指标目录规划](../discussions/transcripts/26-2026-12-03-quality-indicator-directory-design.md)。本方案为当前设计基线，第一轮目录已迁移，不代表全部 CSV、Excel、政策原文已经复核。
+[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.html) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.html) · [23 初始目录规划](../discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.html) · [24 扁平优先](../discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.html) · [25 政策归属](../discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.html) · [26 质量指标目录规划](../discussions/transcripts/26-2026-12-03-quality-indicator-directory-design.html)。本方案为当前设计基线，第一轮目录已迁移，不代表全部 CSV、Excel、政策原文已经复核。
 
 ## 实施记录
 

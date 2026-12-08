@@ -302,7 +302,7 @@ README 不是迁移登记表，也不是重复政策正文或规则的知识副�
 
 ## 10. 讨论依据与实施状态
 
-- [26 · 质量指标目录规划原始问答](../discussions/transcripts/26-2026-12-03-quality-indicator-directory-design.md)
+- [26 · 质量指标目录规划原始问答](../discussions/transcripts/26-2026-12-03-quality-indicator-directory-design.html)
 - [上一轮政策与指标迁移记录](../discussions/assets/2026-12-02-policy-indicator-migration/README.md)
 - [设计 01](01-design-principles.md)、[设计 07](07-policy-knowledge-and-extraction.md)、[设计 08](08-indicator-knowledge-and-analysis.md)
 
@@ -313,4 +313,4 @@ README 不是迁移登记表，也不是重复政策正文或规则的知识副�
 2026-12-06：Catalog 转为 Markdown 表格，保留原协作表 49 条记录，并依据指南补充五章分节、26 个专业的版本与页码、55 个单病种（术种）及第五章 20 项技术/指标条目；补充项未登记历史复合指标数量。未修改政策原件、指标业务定义或审批状态。
 
 
-2026-12-08：依据[36 原始讨论](../discussions/transcripts/36-2026-12-07-policy-indicator-directory-alignment.md)，完成两个领域提升、评审应用入口收敛、Catalog 与医疗技术分类导航，以及癫痫记录和专属标签无损拆分。其余专题、地方及 NCIS 语义治理按实际依赖与审批推进。迁移依据及文件归属见 [本次实施记录](../discussions/assets/2026-12-08-indicator-directory-alignment/README.md)。
+2026-12-08：依据[36 原始讨论](../discussions/transcripts/36-2026-12-07-policy-indicator-directory-alignment.html)，完成两个领域提升、评审应用入口收敛、Catalog 与医疗技术分类导航，以及癫痫记录和专属标签无损拆分。其余专题、地方及 NCIS 语义治理按实际依赖与审批推进。迁移依据及文件归属见 [本次实施记录](../discussions/assets/2026-12-08-indicator-directory-alignment/README.md)。

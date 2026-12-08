@@ -137,4 +137,4 @@ TFS 中可按一个政策变更适配需求关联必要的政策解读、指标�
 
 本次为第 27 次讨论的设计文档落地，未新增实际政策版本、未重写指标或标签业务定义、未创建空映射文件、未完成实际审批、校验脚本验证、Skill 实现或神经系统闭环。以上实操按实际任务推进。
 
-讨论原文：[27 · 政策变更到指标落地的全生命周期设计](../discussions/transcripts/27-2026-12-03-policy-indicator-lifecycle.md)。
+讨论原文：[27 · 政策变更到指标落地的全生命周期设计](../discussions/transcripts/27-2026-12-03-policy-indicator-lifecycle.html)。

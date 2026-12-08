@@ -485,4 +485,4 @@ flowchart TD
 
 优先以真实指标或 ETL 任务核实交接和验证方式，验证必要 DF/BI/MCP 能力及工具层权限，再按需沉淀专业 Agent 和 Skill。TFS 实际状态映射、环境配置具体维护权限、工具强制约束能力、Agent Eval 运行方式及验证深度仍须实证，不视为已实现。本文件是当前设计基线，不代表正式生产发布授权。
 
-讨论原文：[28 · 角色协作、职责边界与 Agent 门禁验收](../discussions/transcripts/28-2026-12-03-roles-collaboration-and-agent-gates.md)；[人机协同与分段自动化](../discussions/10-2026-11-30-human-in-the-loop.md)。
+讨论原文：[28 · 角色协作、职责边界与 Agent 门禁验收](../discussions/transcripts/28-2026-12-03-roles-collaboration-and-agent-gates.html)；[人机协同与分段自动化](../discussions/10-2026-11-30-human-in-the-loop.md)。

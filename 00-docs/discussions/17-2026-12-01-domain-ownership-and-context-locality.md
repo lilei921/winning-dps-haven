@@ -6,4 +6,4 @@
 
 以 05-etl/README.md 和 06-bi/README.md 提供就近研发入口，引用产品知识、业务定义、模型、Skill、环境与实际资产。按当前任务渐进加载必要上下文，不复制知识。Domain Ownership / Context Locality 与 One Rule One Owner、Knowledge-Driven Engineering 一致。
 
-相关设计：[01 设计原则](../design/01-design-principles.md)、[02 工作空间架构](../design/02-workspace-architecture.md#产品技术知识与领域研发入口)。原始聊天：[17](transcripts/17-2026-12-01-domain-ownership-and-context-locality.md)。
+相关设计：[01 设计原则](../design/01-design-principles.md)、[02 工作空间架构](../design/02-workspace-architecture.md#产品技术知识与领域研发入口)。原始聊天：[17](transcripts/17-2026-12-01-domain-ownership-and-context-locality.html)。

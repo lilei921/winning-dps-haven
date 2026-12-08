@@ -325,4 +325,4 @@ Implementation Agent 是候选专业执行者，覆盖系统识别、资产选�
 
 当前状态：流程及检出表设计基线，具体工具能力、真实环境数据和验证效果尚待实证。
 
-讨论原文：[30 · 数据开发与实施验证核心流程](../discussions/transcripts/30-2026-12-03-data-development-and-implementation-validation.md)、[31 · 现场业务系统清单](../discussions/transcripts/31-2026-12-04-site-system-inventory.md)。
+讨论原文：[30 · 数据开发与实施验证核心流程](../discussions/transcripts/30-2026-12-03-data-development-and-implementation-validation.html)、[31 · 现场业务系统清单](../discussions/transcripts/31-2026-12-04-site-system-inventory.html)。

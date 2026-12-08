@@ -220,4 +220,4 @@ Source Discovery 纳入共享 source-system-analysis 候选能力；Agent 负责
 
 ## 讨论与关联设计
 
-[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md) · [09 ETL 工程资产与目录设计](09-etl-assets-and-directory-design.md) · [06 版本发布与现场复用](06-release-and-implementation-reuse.md)。本方案明确目标目录及维护规则，尚未执行资产迁移或现场数据库兼容性验证。
+[21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.html) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.html) · [09 ETL 工程资产与目录设计](09-etl-assets-and-directory-design.md) · [06 版本发布与现场复用](06-release-and-implementation-reuse.md)。本方案明确目标目录及维护规则，尚未执行资产迁移或现场数据库兼容性验证。

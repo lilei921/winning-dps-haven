@@ -22,4 +22,4 @@ P0：以 5X 患者域作业为首例，梳理对象模型、Excel/JSON 配置结
 
 落实时发现 main 已新增 `etl-mapping-flow`、`sql-mapping`、`df-job-auto-config` 等 Skill；后者包含新旧 DF 页面/API 区分和任务调试方法。因此先建立 [工程知识入口](../../08-knowledge/technical/README.md) 并引用现有资产，不立即新建职责重叠的 etl-development Skill，不把历史采集的 API 或操作经验当作所有版本的事实。后续若确有跨场景编排缺口再决定是否新增 Skill。
 
-原始聊天：[15 · ETL 工程知识与 Agent 研发上下文](transcripts/15-2026-12-01-etl-engineering-knowledge.md)。
+原始聊天：[15 · ETL 工程知识与 Agent 研发上下文](transcripts/15-2026-12-01-etl-engineering-knowledge.html)。

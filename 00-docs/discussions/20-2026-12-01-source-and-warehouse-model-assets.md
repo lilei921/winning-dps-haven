@@ -41,4 +41,4 @@ WiNEX 9 表 263 字段；HDW 5 个目标表 234 字段、2 个辅助输入表 56
 
 表字段以 Markdown 表格表达，保存来源、适用范围、快照状态和冲突；未知语义及约束不猜测。提取可采用确定性脚本，不用 LLM 手写字段。不在本次保存设计时批量生成模型或实现脚本。
 
-原始聊天：[20](transcripts/20-2026-12-01-source-and-warehouse-model-assets.md)（界面组件以文字、表格及 Mermaid 表达）。
+原始聊天：[20](transcripts/20-2026-12-01-source-and-warehouse-model-assets.html)（界面组件以文字、表格及 Mermaid 表达）。

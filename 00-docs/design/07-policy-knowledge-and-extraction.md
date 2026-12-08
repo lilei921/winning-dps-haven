@@ -285,7 +285,7 @@ flowchart TD
 
 ## 8. 讨论依据
 
-[23 初始目录规划](../discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.md) · [24 扁平优先](../discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.md) · [25 政策归属与评审章节](../discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.md)。本方案整合设计决策，第一轮目录已迁移，不代表已逐页核查全部 PDF、DOCX。
+[23 初始目录规划](../discussions/transcripts/23-2026-12-02-policy-and-indicator-directory-planning.html) · [24 扁平优先](../discussions/transcripts/24-2026-12-02-flat-first-policy-and-indicator-organization.html) · [25 政策归属与评审章节](../discussions/transcripts/25-2026-12-02-policy-ownership-and-assessment-chapters.html)。本方案整合设计决策，第一轮目录已迁移，不代表已逐页核查全部 PDF、DOCX。
 
 ## 实施记录
 
@@ -301,7 +301,7 @@ flowchart TD
 
 ## 2026-12-04 多来源政策设计更新
 
-2026-12-04 已实施 Baseline + Overlay 目录迁移。按原文件名及 Git Blob 归集国家、地方、NCIS 原件与派生文件，不合并近似文件。核查协作 Excel 暂留板块根目录，性质待确认。尚未逐页核实正式政策、生效版本、差异或业务审批。详见 [迁移记录](../discussions/assets/2026-12-04-policy-baseline-migration/README.md)；讨论原文：[33 国家基线与地方差异](../discussions/transcripts/33-2026-12-04-national-baseline-local-overlay.md)。
+2026-12-04 已实施 Baseline + Overlay 目录迁移。按原文件名及 Git Blob 归集国家、地方、NCIS 原件与派生文件，不合并近似文件。核查协作 Excel 暂留板块根目录，性质待确认。尚未逐页核实正式政策、生效版本、差异或业务审批。详见 [迁移记录](../discussions/assets/2026-12-04-policy-baseline-migration/README.md)；讨论原文：[33 国家基线与地方差异](../discussions/transcripts/33-2026-12-04-national-baseline-local-overlay.html)。
 
 ## 2026-12-06 专题化政策知识设计
 

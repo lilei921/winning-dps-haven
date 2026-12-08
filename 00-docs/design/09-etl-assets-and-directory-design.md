@@ -288,6 +288,6 @@ SQL 读取 ODS/HDW 不等于直接依赖某业务系统；须沿已知映射核�
 
 ## 8. 讨论依据
 
-[12 DF 作业、来源适配与调度目录](../discussions/12-2026-12-01-df-jobs-and-schedules.md) · [19 DF 作业模型化 JSON](../discussions/19-2026-12-01-df-model-oriented-json.md) · [20 源系统与数据仓库模型资产](../discussions/20-2026-12-01-source-and-warehouse-model-assets.md) · [21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.md) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.md)。历史讨论用于追溯，当前规范以正式设计及实际工程知识为准。
+[12 DF 作业、来源适配与调度目录](../discussions/12-2026-12-01-df-jobs-and-schedules.md) · [19 DF 作业模型化 JSON](../discussions/19-2026-12-01-df-model-oriented-json.md) · [20 源系统与数据仓库模型资产](../discussions/20-2026-12-01-source-and-warehouse-model-assets.md) · [21 多源系统适配](../discussions/transcripts/21-2026-12-02-specialty-qc-multi-system-adaptation.html) · [22 语义路径与兼容性](../discussions/transcripts/22-2026-12-02-semantic-path-and-source-compatibility.html)。历史讨论用于追溯，当前规范以正式设计及实际工程知识为准。
 
-[34 · ETL 业务领域优先目录规划](../discussions/transcripts/34-2026-12-04-etl-business-domain-directory.md)。
+[34 · ETL 业务领域优先目录规划](../discussions/transcripts/34-2026-12-04-etl-business-domain-directory.html)。

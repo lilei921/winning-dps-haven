@@ -1,6 +1,6 @@
 # 2026-12-08 质量指标目录协同调整
 
-依据：[讨论 36](../../transcripts/36-2026-12-07-policy-indicator-directory-alignment.md)；基线 `6b0034ea34a6fba96e9f9d1f98a785ef7ba45cb3`。
+依据：[讨论 36](../../transcripts/36-2026-12-07-policy-indicator-directory-alignment.html)；基线 `6b0034ea34a6fba96e9f9d1f98a785ef7ba45cb3`。
 
 | 原目录 | 现目录 |
 | --- | --- |

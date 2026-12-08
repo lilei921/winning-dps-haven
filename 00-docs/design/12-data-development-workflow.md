@@ -172,7 +172,7 @@ Build 的最小成果是必要测试通过、与实际被测配置一致且可�
 
 先基于真实、同类任务在 TFS/现有执行日志记录基线及结果，不新增度量平台或预设效率提升比例。优先观察修改到测试反馈的实际耗时、Task 研发总耗时、人工操作及介入耗时；按真实任务扩展首次测试通过率、错误诊断与修复耗时、Build/交付耗时、BI 端到端验证耗时。区分执行等待、人工投入、返工和阻塞，核对任务范围及复杂度；不以工具调用次数代表价值。实施效能仍按 13 评估。
 
-首个实践沿用神经系统专业真实 Job/Task 或有明确业务依据的最小 SQL 变更：实际读回并应用、测试、取得错误/结果反馈、必要修复、导出与一致性校验；涉及 BI 时验证真实 BI 查询。只在获准 DEV/UAT 环境执行，当前仅为设计，完整循环及效能数据尚待实证。讨论依据：[38](../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.md)。
+首个实践沿用神经系统专业真实 Job/Task 或有明确业务依据的最小 SQL 变更：实际读回并应用、测试、取得错误/结果反馈、必要修复、导出与一致性校验；涉及 BI 时验证真实 BI 查询。只在获准 DEV/UAT 环境执行，当前仅为设计，完整循环及效能数据尚待实证。讨论依据：[38](../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.html)。
 
 ## 5. 门禁、自测及交接
 
@@ -225,4 +225,4 @@ flowchart TD
 
 当前状态：流程设计基线；实际 Agent、Skill、工具权限、MCP 能力及真实数据验证尚需按案例核实。
 
-讨论原文：[30 · 数据开发与实施验证核心流程](../discussions/transcripts/30-2026-12-03-data-development-and-implementation-validation.md)。
+讨论原文：[30 · 数据开发与实施验证核心流程](../discussions/transcripts/30-2026-12-03-data-development-and-implementation-validation.html)。

@@ -73,9 +73,9 @@ flowchart TD
 | DF MCP | [df-96 工具清单](../../08-knowledge/df/mcp/df-96-tool-list.md)：2026-12-01 实际获取 144 个注册工具、24 个功能域；[配置 Skill](../../09-agent-assets/skills/6-df-job-auto-config/SKILL.md) 和 [导出 Skill](../../09-agent-assets/skills/7-df-job-export/SKILL.md) 已有方法、样例及部分实测记录 | 目标环境中实际工具 schema、修改/测试/日志/导出完整往返、权限与配置一致性；不能以工具注册证明可用 |
 | WxP MCP | [WxP 查询知识与采集记录](../../08-knowledge/wxp-mcp/README.md) 涵盖 WiNEX HIS、病案、护理文书、EMR 模型发现 | 具体模型适用性、实际数据库字段与语义，模块枚举缺口 |
 | BI | [BI 产品知识](../../08-knowledge/bi/README.md) 及本设计的目标能力 | 实际配置修改、计算、明细、筛选与画布查询、导出能力及权限 |
-| 知识图谱 | [协同讨论](../discussions/transcripts/29-2026-12-03-reef-knowledge-graph-platform-integration.md) 中对功能资料的分析 | 可独立调用能力、真实 API/MCP、固定版本引用与受控入图 |
+| 知识图谱 | [协同讨论](../discussions/transcripts/29-2026-12-03-reef-knowledge-graph-platform-integration.html) 中对功能资料的分析 | 可独立调用能力、真实 API/MCP、固定版本引用与受控入图 |
 
-优先通过实际任务完成最小闭环，识别阻塞交付的原生工具缺口；不要求全部工具均 MCP 化后才开展研发。讨论依据：[38](../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.md)。
+优先通过实际任务完成最小闭环，识别阻塞交付的原生工具缺口；不要求全部工具均 MCP 化后才开展研发。讨论依据：[38](../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.html)。
 
 ## DF
 

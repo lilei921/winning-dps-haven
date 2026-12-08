@@ -1,8 +1,8 @@
 # Haven 汇报与讲解方案 · 实施版
 
 - 日期：2026-12-08
-- 初始讨论：[37 · Haven 项目汇报与团队讲解方案设计](../../discussions/transcripts/37-2026-12-07-haven-presentation-planning.md)
-- 补充讨论：[38 · Agent 平台能力整合与数据研发工程化](../../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.md)
+- 初始讨论：[37 · Haven 项目汇报与团队讲解方案设计](../../discussions/transcripts/37-2026-12-07-haven-presentation-planning.html)
+- 补充讨论：[38 · Agent 平台能力整合与数据研发工程化](../../discussions/transcripts/38-2026-12-07-agent-platform-integration-and-engineering-loop.html)
 - 开场专题讨论：[39 · AI-Native 产品与 Haven 体系转型](../../discussions/transcripts/39-2026-12-08-ai-native-product-and-workspace.html)
 - 设计基线：[`977f10f081cb47d8a7d4708df881d729c145abd8`](https://github.com/lilei921/winning-dps-haven/commit/977f10f081cb47d8a7d4708df881d729c145abd8)
 
