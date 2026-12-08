@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="source-blob-sha" content="f3538e0a35336bdc4e5231cf89c22ad7d601aa70"><title>27-2026-12-03-policy-indicator-lifecycle</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.archive-note{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding:8px 12px;margin:12px 0 24px}.message.user{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:16px 0 26px}.message.user h2:first-child,.message.assistant h2:first-child{font-size:14px;color:var(--muted);margin:0 0 10px}.message.user p{white-space:pre-wrap}.message.assistant{margin:12px 0 30px}article h3{font-size:17px;margin:24px 0 12px}article h4{font-size:15px}pre{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:auto;line-height:1.5;white-space:pre}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{margin:14px 0;border-left:3px solid var(--border);padding:4px 12px;color:var(--muted)}li{margin:3px 0}a{color:#0d9488;overflow-wrap:anywhere}figure.diagram{max-width:none;overflow:hidden} .svg-scroll{overflow:auto;background:#fff;border-radius:6px;line-height:0;padding:8px;max-width:100%}.svg-scroll svg{display:block;max-width:none;height:auto;margin:auto}details.diagram-source{margin-top:12px;font-size:13px;color:var(--muted)}details.diagram-source pre{font-size:12px}img{max-width:100%}.render-error{color:#b45309} @media print{.svg-scroll{overflow:visible}.svg-scroll svg{max-width:100%;height:auto}.diagram-source{display:none}}</style></head><body><main><header><h1>Haven · 历史对话归档</h1></header><aside class="archive-note">由同名 Markdown 转换；正文、消息顺序及历史链接以源文件为准，Mermaid 图按原定义静态重建，非原始聊天界面像素级复刻。 原始交互及未保存内容无法由转换恢复。 <a href="27-2026-12-03-policy-indicator-lifecycle.md">源 Markdown</a></aside><article><section class="message user"><h2>用户</h2>
+<p>根据前面设计的01  02的架构规划、设计思路、及落地情况。深入分析，如果政策修改后，要经历哪些过程？比如解读，如何存放？指标如何解析？解析后存储？吧这个流程串起来</p>
+</section>
+<section class="message assistant"><h2>助手</h2>
+<h1>Reef：政策变更到指标落地的全生命周期设计</h1>
+<p>我重新读取了 Reef 仓库 <code>main</code> 分支中的设计文档和实际 README，重点参考：</p>
+<ul>
+<li><a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/07-policy-knowledge-and-extraction.md">07 政策知识与解读设计</a></li>
+<li><a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/08-indicator-knowledge-and-analysis.md">08 指标业务知识与解析设计</a></li>
+<li><a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/10-quality-indicator-directory-design.md">10 质量指标目录设计</a></li>
+<li><a href="https://github.com/lilei921/winning-dps-reef/blob/main/01-policies/README.md">01-policies 实际目录导航</a></li>
+<li><a href="https://github.com/lilei921/winning-dps-reef/blob/main/02-indicators/README.md">02-indicators 实际目录导航</a></li>
+</ul>
+<p>目前的架构已经初步解决了<strong>知识存放在哪里、如何归类、如何复用</strong>的问题，但还需要从动态视角解决另一个问题：</p>
+<p><strong>当一份政策发布、修订或者废止时，Reef 内部的知识资产如何随之演进，并最终驱动数据产品研发？</strong></p>
+<p>这不仅是一次政策解析任务，而是一个知识变更与工程实施的完整生命周期。</p>
+<h2>一、从第一性原理出发</h2>
+<p>首先需要区分五类性质不同的知识。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>知识类型</th>
+<th>回答的问题</th>
+<th>权威归属</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策知识</td>
+<td>国家、地方或监管部门要求什么？</td>
+<td><code>01-policies</code></td>
+</tr>
+<tr>
+<td>指标业务知识</td>
+<td>这些要求在业务上如何定义和度量？</td>
+<td><code>02-indicators</code></td>
+</tr>
+<tr>
+<td>数据源知识</td>
+<td>业务系统中有什么数据？如何理解？</td>
+<td><code>03-sources</code></td>
+</tr>
+<tr>
+<td>数据工程知识</td>
+<td>如何组织数据、实现业务计算？</td>
+<td><code>04-models</code>、<code>05-etl</code></td>
+</tr>
+<tr>
+<td>数据应用资产</td>
+<td>如何计算、展示和使用指标？</td>
+<td><code>06-bi</code></td>
+</tr>
+</tbody></table>
+</div><p>这里有一个非常重要的设计原则：</p>
+<p><strong>政策发生变化，不等于指标定义一定发生变化；指标定义发生变化，也不等于所有模型、ETL 和 BI 都需要修改。</strong></p>
+<p>例如：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>政策变化</th>
+<th>实际影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指标名称调整，业务含义不变</td>
+<td>更新政策来源及映射</td>
+</tr>
+<tr>
+<td>年度考核增加已有指标</td>
+<td>更新指标选用关系</td>
+</tr>
+<tr>
+<td>指标目标值从 80% 调整为 90%</td>
+<td>更新考核要求，不一定修改计算口径</td>
+</tr>
+<tr>
+<td>分母纳入范围发生变化</td>
+<td>更新指标业务定义，评估下游影响</td>
+</tr>
+<tr>
+<td>新增临床判定条件</td>
+<td>可能新增 TAG、TERM、DICT 需求</td>
+</tr>
+<tr>
+<td>新增统计对象或业务事件</td>
+<td>可能需要调整模型、ETL、BI</td>
+</tr>
+<tr>
+<td>政策不再要求某项指标</td>
+<td>解除该政策的应用关系，不直接删除指标</td>
+</tr>
+</tbody></table>
+</div><p>因此，不应该采用每次政策更新就全量重新解析、全量重新研发的模式，而应该采用：</p>
+<p><strong>政策版本驱动、业务语义差异识别、已有知识优先复用、增量研发。</strong></p>
+<h2>二、整体业务流程</h2>
+<p>我建议把整个流程划分为三个阶段：<strong>政策知识建设、指标知识建设、数据工程实施</strong>。</p>
+<p>Reef · Policy-driven Development Lifecycle</p>
+<figure class="diagram" data-mermaid="1"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="646" height="1750" viewBox="0 0 646 1750" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="55.8" y="24" width="506.5" height="594" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="309" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">01-policies · 政策知识建设</text><rect x="54.3" y="673" width="527.5" height="495" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="318" y="691" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">02-indicators · 指标知识建设</text><rect x="24" y="1223" width="589.8" height="396" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="318.9" y="1241" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">03–06 · 数据工程实施（按需执行）</text><path data-edge="A --&gt; B" d="M189.3 95.5 L189.3 123 L189.3 150.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="B --&gt; C" d="M189.3 194.5 L189.3 222 L189.3 249.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="C --&gt; D" d="M189.3 293.5 L189.3 321 L189.3 348.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="D --&gt; E" d="M189.3 392.5 L189.3 420 L189.3 447.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="E --&gt; F" d="M189.3 491.5 L189.3 519 L189.3 546.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="G --&gt; H" d="M189.3 744.5 L189.3 772 L189.3 799.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="H --&gt; J" d="M189.3 843.5 L189.3 871 L189.3 898.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="J --&gt; K" d="M189.3 942.5 L189.3 970 L189.3 997.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="K --&gt; L" d="M189.3 1041.5 L189.3 1069 L189.3 1096.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="F --&gt; G" d="M189.3 590.5 L189.3 618 L189.3 645.5 L189.3 673 L189.3 700.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="L --&gt; M" d="M189.3 1140.5 L189.3 1168 L189.3 1195.5 L189.3 1223 L189.3 1250.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="M --&gt; N" d="M189.3 1294.5 L189.3 1322 L189.3 1349.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="N --&gt; O" d="M189.3 1393.5 L189.3 1421 L189.3 1448.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="O --&gt; Q" d="M189.3 1492.5 L189.3 1520 L189.3 1547.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="Q --&gt; R" d="M189.3 1591.5 L189.3 1619 L189.3 1646.5 L189.3 1674" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><rect x="87" y="51.5" width="204.5" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="78.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">新政策发布 / 现有政策修订</text><rect x="131.8" y="150.5" width="115" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="177.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策原件归档</text><rect x="111" y="249.5" width="156.5" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="276.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Markdown 忠实转换</text><rect x="103.8" y="348.5" width="171" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="375.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策指标提取（7 列）</text><rect x="95.5" y="447.5" width="187.5" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="474.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">新旧政策对比与专业解读</text><rect x="78.8" y="546.5" width="221" height="44" rx="7" data-node="F" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/><text x="189.3" y="573.5" text-anchor="middle" font-size="14" font-weight="400" fill="#92400e">Human Gate 1 · 政策解读审批</text><rect x="81" y="700.5" width="216.5" height="44" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="727.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">已有指标检索与语义差异分析</text><rect x="77.3" y="799.5" width="224" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="826.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">复用 / 新增 / 修订 / 解除引用</text><rect x="78" y="898.5" width="222.5" height="44" rx="7" data-node="J" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="925.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标解析（42 列）及标签需求</text><rect x="99" y="997.5" width="180.5" height="44" rx="7" data-node="K" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="1024.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">L0–L5 校验与问题修订</text><rect x="78.8" y="1096.5" width="221" height="44" rx="7" data-node="L" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/><text x="189.3" y="1123.5" text-anchor="middle" font-size="14" font-weight="400" fill="#92400e">Human Gate 2 · 指标口径审批</text><rect x="47" y="1250.5" width="284.5" height="44" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="1277.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">03-sources · 源系统数据可获得性分析</text><rect x="51.5" y="1349.5" width="275.5" height="44" rx="7" data-node="N" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="1376.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">04-models · 已有模型复用 / 模型变更</text><rect x="81.5" y="1448.5" width="215.5" height="44" rx="7" data-node="O" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="1475.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">05-etl · SQL 与 DF 作业开发</text><rect x="83.3" y="1547.5" width="212" height="44" rx="7" data-node="Q" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="1574.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">06-bi · 指标技术口径与画布</text><rect x="50.3" y="1674" width="278" height="44" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="189.3" y="1701" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">端到端验证 → 发布 → 现场实施与回流</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    subgraph P[&quot;01-policies · 政策知识建设&quot;]
+        A[&quot;新政策发布 / 现有政策修订&quot;] --&gt; B[&quot;政策原件归档&quot;] --&gt; C[&quot;Markdown 忠实转换&quot;] --&gt; D[&quot;政策指标提取（7 列）&quot;] --&gt; E[&quot;新旧政策对比与专业解读&quot;] --&gt; F[&quot;Human Gate 1 · 政策解读审批&quot;]
+    end
+    subgraph I[&quot;02-indicators · 指标知识建设&quot;]
+        G[&quot;已有指标检索与语义差异分析&quot;] --&gt; H[&quot;复用 / 新增 / 修订 / 解除引用&quot;] --&gt; J[&quot;指标解析（42 列）及标签需求&quot;] --&gt; K[&quot;L0–L5 校验与问题修订&quot;] --&gt; L[&quot;Human Gate 2 · 指标口径审批&quot;]
+    end
+    subgraph T[&quot;03–06 · 数据工程实施（按需执行）&quot;]
+        M[&quot;03-sources · 源系统数据可获得性分析&quot;]
+        N[&quot;04-models · 已有模型复用 / 模型变更&quot;]
+        O[&quot;05-etl · SQL 与 DF 作业开发&quot;]
+        Q[&quot;06-bi · 指标技术口径与画布&quot;]
+    end
+    F --&gt; G
+    L --&gt; M --&gt; N --&gt; O --&gt; Q --&gt; R[&quot;端到端验证 → 发布 → 现场实施与回流&quot;]
+    classDef gate fill:#fef3c7,stroke:#d97706,color:#92400e
+    class F,L gate</code></pre></details></figure>
+<p>人工审批 · 业务知识 · 工程实施</p>
+<p>Git 管理知识与工程资产版本；TFS 管理任务、审批和实施过程。下游发现问题时反馈对应知识维护者。</p>
+<p>两个 Human Gate 是现阶段必须保留的业务审批节点。其余步骤根据实际变更范围执行，不强制每项政策变更都经过全部研发环节。</p>
+<h2>三、第一阶段：政策知识建设</h2>
+<h3>3.1 政策原件归档</h3>
+<p>假设未来发布了新版《神经系统疾病医疗质量控制指标（2027年版）》。</p>
+<p>注意：以下使用 2027 年版作为假设案例，并不代表该政策已经发布。</p>
+<p>根据现有架构，应直接保存到 <code>01-policies/quality-indicators/specialty-qc/</code>。</p>
+<pre><code class="undefinedtext">01-policies/
+└── quality-indicators/
+    └── specialty-qc/
+        ├── README.md
+        ├── 神经系统疾病医疗质量控制指标（2020 年版）.pdf
+        ├── 神经系统疾病医疗质量控制指标（2020 年版）.csv
+        └── 神经系统疾病医疗质量控制指标（2027年版）.pdf
+</code></pre>
+<p>这里不需要建立 <code>2020/</code>、<code>2027/</code>、<code>latest/</code>、<code>history/</code> 等目录。</p>
+<p>旧版政策仍然具有知识价值，尤其涉及历史数据统计、不同医院适用版本、年度考核及实施版本复用。</p>
+<p>在 README 中记录或引用：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>元数据</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策名称</td>
+<td>正式发文名称</td>
+</tr>
+<tr>
+<td>发布机构</td>
+<td>明确政策来源</td>
+</tr>
+<tr>
+<td>发文编号</td>
+<td>精确识别政策</td>
+</tr>
+<tr>
+<td>发布及生效时间</td>
+<td>区分公布与正式执行</td>
+</tr>
+<tr>
+<td>政策版本</td>
+<td>区分新旧依据</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>国家、地方、机构及业务范围</td>
+</tr>
+<tr>
+<td>替代关系</td>
+<td>是否全部或部分替代旧政策</td>
+</tr>
+<tr>
+<td>来源链接</td>
+<td>支持追溯和核实</td>
+</tr>
+</tbody></table>
+</div><p>特别注意，<strong>新版本发布不一定意味着旧版本立即失效</strong>，必须以正式政策规定为依据。</p>
+<h3>3.2 Markdown 忠实转换</h3>
+<p>原件 PDF、DOCX 是政策事实的权威依据，但不一定适合 Agent 持续读取、检索和分析。</p>
+<p>因此生成同名 Markdown：</p>
+<pre><code class="undefinedtext">神经系统疾病医疗质量控制指标（2027年版）.pdf
+神经系统疾病医疗质量控制指标（2027年版）.md
+</code></pre>
+<p>Markdown 的定位是政策原文的可读化表示，而不是政策总结。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>处理要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正文</td>
+<td>保留原文</td>
+</tr>
+<tr>
+<td>章节</td>
+<td>保留原有结构</td>
+</tr>
+<tr>
+<td>指标编号</td>
+<td>完整保留</td>
+</tr>
+<tr>
+<td>表格</td>
+<td>保留行列关系</td>
+</tr>
+<tr>
+<td>计算公式</td>
+<td>准确转换</td>
+</tr>
+<tr>
+<td>脚注</td>
+<td>不得遗漏</td>
+</tr>
+<tr>
+<td>特殊限定条件</td>
+<td>完整保留</td>
+</tr>
+<tr>
+<td>原文定位</td>
+<td>尽可能保留页码、章节或条款</td>
+</tr>
+</tbody></table>
+</div><p>不能将 LLM 的理解、推断和业务建议混入这份 Markdown。</p>
+<p>这是政策知识的第一层转换：<strong>Document → LLM-readable Document</strong>。</p>
+<h3>3.3 政策指标提取</h3>
+<p>根据仓库现有的 <a href="https://github.com/lilei921/winning-dps-reef/blob/main/01-policies/quality-indicators/policy-pdf-parser-%E6%9C%80%E7%BB%88%E7%89%88.md">policy-pdf-parser-最终版.md</a>，继续生成已有的 7 列政策指标清单。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>标准出处 / 政策来源</td>
+<td>原始政策</td>
+</tr>
+<tr>
+<td>指标名称</td>
+<td>发文指标名称</td>
+</tr>
+<tr>
+<td>定义</td>
+<td>原文定义</td>
+</tr>
+<tr>
+<td>计算公式</td>
+<td>原文或有依据的公式重建</td>
+</tr>
+<tr>
+<td>说明</td>
+<td>原文说明</td>
+</tr>
+<tr>
+<td>意义</td>
+<td>原文意义</td>
+</tr>
+<tr>
+<td>指标类型</td>
+<td>依据规范进行分类</td>
+</tr>
+</tbody></table>
+</div><p>对于比率类复合指标，沿用现有三行结构：</p>
+<p><strong>以现有政策中的癫痫发作频率记录率为例</strong></p>
+<p>复合指标</p>
+<p><strong>癫痫发作频率记录率</strong></p>
+<p>$$\frac{\text{发作频率均得到记录的住院癫痫患者数}}{\text{同期住院癫痫患者总数}}\times100%$$</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>分子行</th>
+<th>分母行</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>各种发作类型的发作频率均得到记录的住院癫痫患者数</td>
+<td>同期住院癫痫患者总数</td>
+</tr>
+</tbody></table>
+</div><p>保存为：</p>
+<pre><code class="undefinedtext">神经系统疾病医疗质量控制指标（2027年版）.csv
+</code></pre>
+<p>这一阶段只是把政策中的指标要求结构化，尚未确定 Reef 的标准指标编码、标签、原子指标和数据模型。</p>
+<p>因此，7 列 CSV 应继续保存在 <code>01-policies</code>，而不是进入 <code>02-indicators</code>。</p>
+<h3>3.4 政策差异分析与专业解读</h3>
+<p>这是我认为现有方案需要重点补充的环节。</p>
+<p>现有设计已经包含独立政策解读，但没有充分明确政策修订时如何识别和传递变化。</p>
+<p>政策解读不仅仅是总结新政策的内容，还应回答以下问题：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>解读维度</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策背景</td>
+<td>为什么调整，管理目标是什么</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>哪些医院、专业、患者适用</td>
+</tr>
+<tr>
+<td>版本关系</td>
+<td>新旧政策如何衔接</td>
+</tr>
+<tr>
+<td>指标增删</td>
+<td>哪些发文指标新增、取消</td>
+</tr>
+<tr>
+<td>定义变化</td>
+<td>统计对象、纳入排除条件是否变化</td>
+</tr>
+<tr>
+<td>公式变化</td>
+<td>分子、分母、计算方法是否变化</td>
+</tr>
+<tr>
+<td>时间变化</td>
+<td>统计周期、事件时间、观察窗口</td>
+</tr>
+<tr>
+<td>采集要求</td>
+<td>数据采集路径、佐证材料、上报要求</td>
+</tr>
+<tr>
+<td>专业歧义</td>
+<td>需要产品或临床专业人员确认的问题</td>
+</tr>
+</tbody></table>
+</div><p>建议将本次政策解读与新旧版本差异分析合并到一个文件：</p>
+<pre><code class="undefinedtext">神经系统疾病医疗质量控制指标（2027年版）-解读.md
+</code></pre>
+<p>不必再独立建立 <code>analysis/</code>、<code>diff/</code>、<code>review/</code> 等目录，也不必默认生成多份相互重叠的报告。</p>
+<p>例如：</p>
+<p><strong>政策变更解读示例</strong></p>
+<p>假设案例，仅用于说明输出结构</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>发文指标</th>
+<th>变化类型</th>
+<th>新旧差异</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>癫痫发作频率记录率</td>
+<td>未变化</td>
+<td>定义、公式保持一致</td>
+</tr>
+<tr>
+<td>抗癫痫药物规范服用率</td>
+<td>修订</td>
+<td>观察时间窗口变化</td>
+</tr>
+<tr>
+<td>癫痫患者随访完成率</td>
+<td>新增</td>
+<td>新增随访事件要求</td>
+</tr>
+<tr>
+<td>某旧版监测指标</td>
+<td>移除</td>
+<td>新版不再要求监测</td>
+</tr>
+</tbody></table>
+</div><p><strong>需要人工确认</strong></p>
+<ul>
+<li>观察窗口的起止时间。</li>
+<li>新增随访事件的业务定义。</li>
+<li>新旧版本的统计衔接方式。</li>
+</ul>
+<p>政策解读侧重于政策要求及变化，不直接创建新的标准指标编码，也不根据当前数据库有哪些字段来决定政策含义。</p>
+<h3>3.5 政策解读审批（Human Gate 1）</h3>
+<p>产品人员审批：</p>
+<ul>
+<li>政策原文转换是否准确。</li>
+<li>7 列结构化提取是否完整。</li>
+<li>新旧政策差异是否准确。</li>
+<li>指南和配套政策的适用关系是否正确。</li>
+<li>有无关键专业语义尚未确定。</li>
+<li>生效时间和历史衔接是否明确。</li>
+</ul>
+<p>审批在 TFS 记录，引用对应 Git Commit 及文件路径。Git 保存实际知识成果，不重复维护 TFS 审批流程状态。</p>
+<h3>3.6 第一阶段最终存储结果</h3>
+<pre><code class="undefinedtext">01-policies/
+└── quality-indicators/
+    └── specialty-qc/
+        ├── README.md
+        │
+        ├── 神经系统疾病医疗质量控制指标（2020 年版）.pdf
+        ├── 神经系统疾病医疗质量控制指标（2020 年版）.csv
+        │
+        ├── 神经系统疾病医疗质量控制指标（2027年版）.pdf
+        ├── 神经系统疾病医疗质量控制指标（2027年版）.md
+        ├── 神经系统疾病医疗质量控制指标（2027年版）.csv
+        └── 神经系统疾病医疗质量控制指标（2027年版）-解读.md
+</code></pre>
+<p><strong>PDF</strong> · 权威政策证据</p>
+<p>原始事实</p>
+<p><strong>Markdown</strong> · Agent 可读原文</p>
+<p>完整政策上下文</p>
+<p><strong>CSV</strong> · 7 列结构化政策指标</p>
+<p>指标解析的标准输入</p>
+<p><strong>解读.md</strong> · 政策理解与版本差异</p>
+<p>增量分析及人工审批依据</p>
+<p>四类资产各自承担独立职责，不重复维护相同知识。其中独立解读文件按实际需要生成，政策修订场景通常值得保留。</p>
+<hr>
+<h2>四、第二阶段：指标知识建设</h2>
+<p>这一阶段不是简单地将 7 列 CSV 转换为 42 列 CSV。</p>
+<p>真正的目标是将<strong>政策要求转换为统一、稳定、可复用、可研发的业务语义</strong>。</p>
+<h3>4.1 加载指标解析上下文</h3>
+<p>Agent 接收到已审批的政策解读成果后，应按任务加载以下知识。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><strong>政策输入</strong></th>
+<th><strong>已有业务知识</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原文 Markdown</td>
+<td>现有指标清单</td>
+</tr>
+<tr>
+<td>7 列政策提取</td>
+<td>已有标签定义</td>
+</tr>
+<tr>
+<td>政策差异解读</td>
+<td>其他政策复用关系</td>
+</tr>
+<tr>
+<td>正式配套指南</td>
+<td>历史业务调研</td>
+</tr>
+<tr>
+<td><strong>standards/</strong></td>
+<td><strong>semantics/</strong></td>
+</tr>
+<tr>
+<td>指标建设规范</td>
+<td>原子指标清单</td>
+</tr>
+<tr>
+<td>指标解析标准</td>
+<td>业务域编码字典</td>
+</tr>
+<tr>
+<td>修饰词建立标准</td>
+<td>修饰词字典</td>
+</tr>
+<tr>
+<td>自动校验规则</td>
+<td>度量单位及分析维度</td>
+</tr>
+</tbody></table>
+</div><p>↓</p>
+<p><strong>Indicator Parser Skill</strong></p>
+<p>专业判断、语义复用、增量解析</p>
+<p>↓</p>
+<p><strong>指标业务定义与增量需求</strong></p>
+<p>这里体现了 Reef 作为共享知识库的价值。</p>
+<p>Agent 不应该每次独立理解政策、重新发明指标编码、重新定义标签，而应该基于已经沉淀的业务知识开展增量工作。</p>
+<h3>4.2 指标语义差异分析</h3>
+<p>政策层已经完成新旧政策对比，为什么指标层还需要进行差异分析？</p>
+<p>因为两者的比较对象不同。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>比较对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策差异分析</td>
+<td>新版政策与旧版政策</td>
+</tr>
+<tr>
+<td>指标差异分析</td>
+<td>新版政策要求与 Reef 现有全部相关业务定义</td>
+</tr>
+</tbody></table>
+</div><p>例如，一个指标在神经系统专业政策中是新增的，但可能已经在单病种指标体系中定义过。</p>
+<p>因此，政策新增指标不一定需要新增 Reef 指标。</p>
+<p>建议形成以下处理决策：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>含义</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>REUSE</code></td>
+<td>已存在完全相同的业务语义</td>
+<td>引用已有指标编码</td>
+</tr>
+<tr>
+<td><code>NEW</code></td>
+<td>不存在相应业务定义</td>
+<td>新增指标解析</td>
+</tr>
+<tr>
+<td><code>MODIFY</code></td>
+<td>现有业务定义需要修订</td>
+<td>按编码规范评估修订及影响范围</td>
+</tr>
+<tr>
+<td><code>UNLINK</code></td>
+<td>新政策不再选用该指标</td>
+<td>解除新版本中的应用关系</td>
+</tr>
+<tr>
+<td><code>PENDING</code></td>
+<td>存在关键业务歧义</td>
+<td>提交产品确认</td>
+</tr>
+</tbody></table>
+</div><p>这些是建议采用的分析分类，不必立即建设一套新的状态机或强制修改现有 42 列 Schema。</p>
+<figure class="diagram" data-mermaid="2"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="646" height="615" viewBox="0 0 646 615" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M322.5 68 L322.5 95.5 L322.5 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="B --&gt; C" d="M219 193.4 L108.8 230.9 L108.8 316.4 L108.8 401.9 L108.8 439.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="B --&gt; D" d="M375.1 193.4 L431.1 230.9 L431.1 268.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="D --&gt; E" d="M372.1 364.4 L326 401.9 L326 439.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="D --&gt; F" d="M490.1 364.4 L536.3 401.9 L536.3 439.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="C --&gt; G" d="M108.8 483.4 L108.8 510.9 L246.8 542.3" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="E --&gt; G" d="M326 483.4 L326 510.9 L326 538.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="F --&gt; G" d="M536.3 483.4 L536.3 510.9 L405.3 541.7" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><rect x="250.5" y="24" width="144" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="322.5" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">新版政策指标要求</text><path d="M322.5 123 L451.9 158.2 L322.5 193.4 L193.1 158.2 Z" data-node="B" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="322.5" y="163.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">是否已有相同业务语义？</text><rect x="24" y="439.4" width="169.5" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="108.8" y="466.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">REUSE：复用已有编码</text><path d="M431.1 268.4 L590.5 316.4 L431.1 364.4 L271.7 316.4 Z" data-node="D" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="431.1" y="310.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">是否存在需修订的现有业务定义</text><text x="431.1" y="331.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">？</text><rect x="223.5" y="439.4" width="205" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="326" y="466.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">MODIFY：修订及兼容性分析</text><rect x="458.5" y="439.4" width="155.5" height="44" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="536.3" y="466.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">NEW：新增业务定义</text><rect x="246.8" y="538.4" width="158.5" height="44" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="326" y="565.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">形成增量成果并校验</text><rect x="95.5" y="306.4" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="108.8" y="320.4" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">是</text><rect x="417.9" y="220.9" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="431.1" y="234.9" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">否</text><rect x="312.8" y="391.9" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="326" y="405.9" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">是</text><rect x="523" y="391.9" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="536.3" y="405.9" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">否</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[&quot;新版政策指标要求&quot;] --&gt; B{&quot;是否已有相同业务语义？&quot;}
+    B --&gt;|是| C[&quot;REUSE：复用已有编码&quot;]
+    B --&gt;|否| D{&quot;是否存在需修订的现有业务定义？&quot;}
+    D --&gt;|是| E[&quot;MODIFY：修订及兼容性分析&quot;]
+    D --&gt;|否| F[&quot;NEW：新增业务定义&quot;]
+    C --&gt; G[&quot;形成增量成果并校验&quot;]
+    E --&gt; G
+    F --&gt; G</code></pre></details></figure>
+<p>语义无法确定时进入 PENDING，由产品裁决；取消选用的指标单独进行 UNLINK 分析。</p>
+<h3>4.3 指标结构化解析</h3>
+<p>对确实需要新增或修订的指标，按照现有《指标解析标准 V1.2.32》进行解析，形成 42 列业务定义。</p>
+<p>这 42 列已经能够承载较完整的指标业务知识，不需要重新设计一套指标 DSL。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>解析类别</th>
+<th>核心内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策原文</td>
+<td>发文名称、定义、公式、说明、意义</td>
+</tr>
+<tr>
+<td>业务分类</td>
+<td>Domain、Scenario、Activity</td>
+</tr>
+<tr>
+<td>度量定义</td>
+<td>度量对象、度量方式、单位</td>
+</tr>
+<tr>
+<td>指标身份</td>
+<td>指标编码、中文名称、原子指标名称</td>
+</tr>
+<tr>
+<td>指标结构</td>
+<td>原子、派生、复合、分子分母编码</td>
+</tr>
+<tr>
+<td>业务口径</td>
+<td>统计时间、业务逻辑、计算方式</td>
+</tr>
+<tr>
+<td>筛选条件</td>
+<td>TAG、TERM、DICT</td>
+</tr>
+<tr>
+<td>数据需求</td>
+<td>主实体、事实粒度、唯一键、来源主题</td>
+</tr>
+<tr>
+<td>分析属性</td>
+<td>分析维度、实时属性</td>
+</tr>
+<tr>
+<td>治理信息</td>
+<td>Gap、备注</td>
+</tr>
+</tbody></table>
+</div><p>这里需要特别关注原子指标、派生指标、复合指标的关系。</p>
+<p>以仓库内实际存在的癫痫发作频率记录率为例：</p>
+<p>原子指标</p>
+<p><strong>出院人次</strong></p>
+<p>↓</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>派生指标 · 分子</th>
+<th>派生指标 · 分母</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>癫痫发作频率记录住院患者出院人次</strong></td>
+<td><strong>住院癫痫患者出院人次</strong></td>
+</tr>
+<tr>
+<td>TERM：癫痫</td>
+<td>TERM：癫痫</td>
+</tr>
+<tr>
+<td>TAG：发作频率记录完整</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p>↓</p>
+<p>复合指标</p>
+<p><strong>癫痫发作频率记录率</strong></p>
+<p>RATE_IP_WDO_DIS_PAT_CNT_EP_FREQ</p>
+<p>$$\frac{\text{分子}}{\text{分母}}\times100%$$</p>
+<p>以上是当前仓库中的解析关系，并不代表该口径已经重新通过人工评审。特别是原文中的“人数”与现有定义中的“出院人次”是否完全等价，仍需要产品结合政策及指南确认。</p>
+<h3>4.4 标签及共享语义需求分析</h3>
+<p>指标解析过程中还可能产生其他知识需求。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>解析发现</th>
+<th>产出</th>
+<th>存放位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新增业务标签</td>
+<td><code>tag-requirements.csv</code></td>
+<td>当前业务专题</td>
+</tr>
+<tr>
+<td>新增修饰词</td>
+<td><code>modifier-requirements.md</code></td>
+<td>当前业务专题</td>
+</tr>
+<tr>
+<td>新增数据字典需求</td>
+<td><code>dictionary-requirements.csv</code></td>
+<td>当前业务专题</td>
+</tr>
+<tr>
+<td>缺失原子指标</td>
+<td><code>atomic-candidates.csv</code></td>
+<td>当前业务专题</td>
+</tr>
+<tr>
+<td>已有共享语义可以复用</td>
+<td>直接引用</td>
+<td><code>semantics/</code></td>
+</tr>
+</tbody></table>
+</div><p>这里有一个很重要的治理问题：</p>
+<p><strong>需求不等于正式知识。</strong></p>
+<p>例如，解析过程中发现需要新增一个原子指标，Agent 应先将其列入候选需求，而不是直接将它写入原子指标清单并视为正式启用。</p>
+<p>正确的过程是：</p>
+<figure class="diagram" data-mermaid="3"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="345" height="615" viewBox="0 0 345 615" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M175.8 68 L175.8 95.5 L175.8 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="B --&gt; C" d="M175.8 167 L175.8 194.5 L175.8 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="C --&gt; D" d="M146.3 266 L96 303.5 L96 341" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="C --&gt; E" d="M205.2 266 L255.5 303.5 L255.5 341" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="D --&gt; F" d="M96 385 L96 412.5 L140.3 440" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="E --&gt; F" d="M255.5 385 L255.5 412.5 L211.2 440" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="F --&gt; G" d="M175.8 484 L175.8 511.5 L175.8 539" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><rect x="89.3" y="24" width="173" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="175.8" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标解析发现语义缺失</text><rect x="118.3" y="123" width="115" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="175.8" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">形成候选需求</text><rect x="118.3" y="222" width="115" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="175.8" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">产品专业评审</text><rect x="24" y="341" width="144" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="96" y="368" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">更新共享语义字典</text><rect x="198" y="341" width="115" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="255.5" y="368" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">调整解析方案</text><rect x="103.8" y="440" width="144" height="44" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="175.8" y="467" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">重新解析相关指标</text><rect x="119.8" y="539" width="112" height="44" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="175.8" y="566" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">执行校验</text><rect x="75.5" y="293.5" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="96" y="307.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">通过</text><rect x="227.8" y="293.5" width="55.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="255.5" y="307.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">不通过</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[指标解析发现语义缺失] --&gt; B[形成候选需求]
+    B --&gt; C[产品专业评审]
+    C --&gt;|通过| D[更新共享语义字典]
+    C --&gt;|不通过| E[调整解析方案]
+    D --&gt; F[重新解析相关指标]
+    E --&gt; F
+    F --&gt; G[执行校验]</code></pre></details></figure>
+<p>共享语义属于全局业务知识，修改一个公共标签或者原子指标，可能影响多个专业，因此还需要检查所有已有引用。</p>
+<h3>4.5 指标校验</h3>
+<p>继续使用仓库现有的 L0–L5 校验体系，不重新建设另一套平行的校验标准。</p>
+<p>主要包括输入覆盖、原文保真、字段合法性、编码合法性、原子指标启用状态、业务语义一致性、复合指标计算关系，以及标签等跨产物一致性。</p>
+<p>其中应增加对本次政策变更的专项核查：</p>
+<ul>
+<li>新版政策的全部发文指标是否都有处理结论。</li>
+<li>被复用的指标是否确实具有相同业务语义。</li>
+<li>被修订的指标是否识别了其他政策及下游引用。</li>
+<li>已经取消选用的指标是否被错误地全局删除。</li>
+<li>新增标签、字典、原子指标需求是否完整。</li>
+</ul>
+<p>结构化校验通过，不代表政策理解和临床业务语义一定正确，因此仍需要人工审批。</p>
+<h3>4.6 指标解析审批（Human Gate 2）</h3>
+<p>由产品人员确认以下内容：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>审批对象</th>
+<th>审批内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指标定义</td>
+<td>统计对象、范围、时间、单位</td>
+</tr>
+<tr>
+<td>指标编码</td>
+<td>新增及复用是否合理</td>
+</tr>
+<tr>
+<td>指标公式</td>
+<td>分子、分母、计算关系</td>
+</tr>
+<tr>
+<td>标签需求</td>
+<td>临床及业务判定条件</td>
+</tr>
+<tr>
+<td>共享语义</td>
+<td>原子、修饰词、字典新增或修订</td>
+</tr>
+<tr>
+<td>数据需求</td>
+<td>业务事件、事实粒度及必要信息</td>
+</tr>
+<tr>
+<td>影响范围</td>
+<td>已有指标及应用场景的影响</td>
+</tr>
+</tbody></table>
+</div><p>有关键语义未决的指标不能作为正式研发依据。其他不受影响且已经确认的指标可以分批进入后续研发，不必等待整个专业全部完成。</p>
+<hr>
+<h2>五、指标解析后如何存放？</h2>
+<p>这是整个设计中最值得深入思考的问题之一。</p>
+<p>我不建议直接仿照政策目录，按政策年份维护多套完整的指标定义。</p>
+<p>政策有版本，但是指标知识应围绕稳定的业务对象持续演进。</p>
+<h3>5.1 继续保持现有业务专题结构</h3>
+<p>当前仓库中的神经系统专业已经具备以下实际文件：</p>
+<pre><code class="undefinedtext">02-indicators/
+└── quality-indicators/
+    └── specialty-qc/
+        └── 神经系统专业/
+            ├── README.md
+            ├── indicators.csv
+            ├── tag-requirements.csv
+            ├── modifier-requirements.md
+            ├── dictionary-requirements.csv
+            ├── validation.md
+            └── 神经系统_调研落地清单_V2.1.xlsx
+</code></pre>
+<p>这个整体结构是合理的，不应该因为新政策发布而重新设计。</p>
+<h3>5.2 不建议按照政策版本复制所有指标资产</h3>
+<p>例如，下面这种结构不适合作为默认方案：</p>
+<pre><code class="undefinedtext">神经系统专业/
+├── 2020/
+│   ├── indicators.csv
+│   └── tag-requirements.csv
+└── 2027/
+    ├── indicators.csv
+    └── tag-requirements.csv
+</code></pre>
+<p>假如新政策中只有少量指标发生变化，大量相同定义就会在两个目录中重复保存。</p>
+<p>这会导致重复维护、共享标签语义漂移、跨政策复用困难，以及 Agent 不容易判断哪一份是权威定义。</p>
+<h3>5.3 将指标定义与政策应用关系分离</h3>
+<p>我建议在逻辑上明确两个对象：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><strong>Indicator Definition</strong></th>
+<th><strong>Policy Mapping</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>稳定业务定义</td>
+<td>政策应用关系</td>
+</tr>
+<tr>
+<td>指标编码</td>
+<td>政策来源</td>
+</tr>
+<tr>
+<td>业务名称</td>
+<td>政策版本</td>
+</tr>
+<tr>
+<td>计算关系</td>
+<td>发文指标编号</td>
+</tr>
+<tr>
+<td>统计时间</td>
+<td>发文指标名称</td>
+</tr>
+<tr>
+<td>筛选条件</td>
+<td>关联指标编码</td>
+</tr>
+<tr>
+<td>标签需求</td>
+<td>适用范围及差异</td>
+</tr>
+</tbody></table>
+</div><p>这是我认为 Reef 后续演进过程中非常关键的设计思想。</p>
+<figure class="diagram" data-mermaid="4"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="397" height="396" viewBox="0 0 397 396" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr4" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; F" d="M165.5 46 L193 46 L258.2 143" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="B --&gt; F" d="M165.5 120 L193 120 L223.9 143" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="C --&gt; F" d="M152.3 194 L193 194 L220.5 194" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="D --&gt; F" d="M152.3 268 L193 268 L223.9 245" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="E --&gt; F" d="M152.3 342 L193 342 L258.2 245" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><rect x="24" y="24" width="141.5" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="94.8" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">国家政策 2020 版</text><rect x="220.5" y="143" width="144" height="102" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="292.5" y="167.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">唯一权威业务定义</text><text x="292.5" y="188.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">标准指标</text><text x="292.5" y="209.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Indicator Code</text><text x="292.5" y="230.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务口径及标签</text><rect x="24" y="98" width="141.5" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="94.8" y="125" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">国家政策 2027 版</text><rect x="37.3" y="172" width="115" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="94.8" y="199" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">三级医院评审</text><rect x="37.3" y="246" width="115" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="94.8" y="273" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">地方质控政策</text><rect x="37.3" y="320" width="115" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="94.8" y="347" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">年度改进目标</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart LR
+    A[&quot;国家政策 2020 版&quot;] --&gt; F[&quot;唯一权威业务定义&lt;br/&gt;标准指标&lt;br/&gt;Indicator Code&lt;br/&gt;业务口径及标签&quot;]
+    B[&quot;国家政策 2027 版&quot;] --&gt; F
+    C[&quot;三级医院评审&quot;] --&gt; F
+    D[&quot;地方质控政策&quot;] --&gt; F
+    E[&quot;年度改进目标&quot;] --&gt; F</code></pre></details></figure>
+<p>多个政策和管理场景可以引用同一个指标。图示表达目标关系，并非实际政策映射结果。</p>
+<p>只要业务语义相同，就尽可能复用同一个权威指标定义。</p>
+<h3>5.4 政策映射如何存放？</h3>
+<p>现阶段可以先复用现有指标清单中的发文来源、专业、发文名称等字段及专题 README。</p>
+<p>当同一专业确实出现多政策、多版本复用时，可以按需增加一个轻量的来源映射文件，例如：</p>
+<pre><code class="undefinedtext">policy-mapping.csv
+</code></pre>
+<p>建议的最小字段如下：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>policy_source</code></td>
+<td>政策来源或文件引用</td>
+</tr>
+<tr>
+<td><code>policy_version</code></td>
+<td>政策版本</td>
+</tr>
+<tr>
+<td><code>source_indicator_id</code></td>
+<td>发文指标编号，如有</td>
+</tr>
+<tr>
+<td><code>source_indicator_name</code></td>
+<td>发文指标名称</td>
+</tr>
+<tr>
+<td><code>indicator_code</code></td>
+<td>Reef 标准指标编码</td>
+</tr>
+<tr>
+<td><code>applicability</code></td>
+<td>实际适用条件及有效范围</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>差异和依据</td>
+</tr>
+</tbody></table>
+</div><p>必要时引用固定 Git 版本，尤其是旧政策所对应的历史指标定义。</p>
+<p>不需要在现阶段建设全局指标 Registry，也不需要把所有已有 CSV 立即改造成完全规范化的数据结构。现有 42 列交付契约和完整历史成果继续保留，待映射关系和可生成性验证后再考虑减少重复内容。</p>
+<h3>5.5 政策更新后的目标目录</h3>
+<pre><code class="undefinedtext">02-indicators/
+└── quality-indicators/
+    └── specialty-qc/
+        └── 神经系统专业/
+            ├── README.md
+            ├── indicators.csv
+            ├── tag-requirements.csv
+            ├── modifier-requirements.md
+            ├── dictionary-requirements.csv
+            ├── validation.md
+            ├── policy-mapping.csv
+            └── 神经系统_调研落地清单_V2.1.xlsx
+</code></pre>
+<p>其中 <code>policy-mapping.csv</code> 是本次提出的候选新增资产，只有实际存在多来源或版本映射需求时才建立。</p>
+<p>其他文件仍然在原位置维护，Git 保存业务定义的修订历史。</p>
+<hr>
+<h2>六、指标的版本管理</h2>
+<p>需要区分四种不同的版本概念。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>示例</th>
+<th>管理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策版本</td>
+<td>2020 年版、2027 年版</td>
+<td>政策文件及来源关系</td>
+</tr>
+<tr>
+<td>解析规范版本</td>
+<td>V1.2.32</td>
+<td><code>standards/</code></td>
+</tr>
+<tr>
+<td>指标业务定义版本</td>
+<td>某次口径修订</td>
+<td>Git Commit</td>
+</tr>
+<tr>
+<td>产品交付版本</td>
+<td>年度标准版、医院实施版</td>
+<td>Git Tag / Branch</td>
+</tr>
+</tbody></table>
+</div><p>这四种版本不应该混在一起。</p>
+<h3>6.1 政策变化但业务定义不变</h3>
+<p>直接复用原指标编码，增加政策来源关系。</p>
+<h3>6.2 原有指标定义存在错误</h3>
+<p>例如原政策要求统计患者人数，但历史解析错误地统计为出院人次。</p>
+<p>这是业务知识纠错。应根据正式规范和产品审批决定是否修订原定义、调整编码以及历史数据是否需要重新计算。</p>
+<h3>6.3 新旧政策业务语义确实不同</h3>
+<p>例如旧版政策要求 30 天内完成随访，新版政策要求 90 天内完成随访。</p>
+<p>如果两个口径都需要持续使用，则应分别维护可区分的业务定义，按现有指标编码规范处理。</p>
+<p>不能让一个指标编码在同一有效范围内隐含两种不同的计算语义。</p>
+<h3>6.4 政策取消某个指标</h3>
+<p>仅代表该政策不再选用该指标，不代表其他医院评审、质量管理或运营场景不再需要它。</p>
+<p>应先分析其他引用，再决定是否停止维护相应指标。</p>
+<p><strong>Git 解决知识版本追溯问题，指标编码解决业务语义身份问题，政策映射解决适用性问题。</strong></p>
+<p>三者不能相互替代。</p>
+<hr>
+<h2>七、第三阶段：从指标解析到数据工程研发</h2>
+<p>指标审批通过后，才形成正式的数据研发输入。</p>
+<p>但是不必每次都从 HDW 开始开发。</p>
+<p>依据已有能力，选择最小研发路径</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 已有 BI 指标</td>
+<td>▰</td>
+<td>仅调整选用关系、阈值或画布</td>
+</tr>
+<tr>
+<td>2. 已有 ADS 数据</td>
+<td>▰▰</td>
+<td>配置或修改 BI 技术口径</td>
+</tr>
+<tr>
+<td>3. 已有 HDW 及标签前置数据</td>
+<td>▰▰▰</td>
+<td>开发 ODR 加工及 BI 指标</td>
+</tr>
+<tr>
+<td>4. 已有 HDW，但缺少标签</td>
+<td>▰▰▰▰</td>
+<td>新增标签前置加工及下游实现</td>
+</tr>
+<tr>
+<td>5. 缺少必要业务数据</td>
+<td>▰▰▰▰▰</td>
+<td>源系统分析、HDW 模型及全链路开发</td>
+</tr>
+</tbody></table>
+</div><p>条形长度仅表示相对涉及范围，不代表实际工作量估算。</p>
+<p>具体工程交付关系如下：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>输入</th>
+<th>输出及归属</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数据源分析</td>
+<td>指标及标签需求</td>
+<td><code>03-sources</code> 业务源系统知识</td>
+</tr>
+<tr>
+<td>模型设计</td>
+<td>业务定义、源系统知识</td>
+<td><code>04-models</code> 模型定义</td>
+</tr>
+<tr>
+<td>ETL 开发</td>
+<td>业务定义、模型</td>
+<td><code>05-etl</code> SQL、DF 作业</td>
+</tr>
+<tr>
+<td>BI 开发</td>
+<td>指标定义、ADS 数据</td>
+<td><code>06-bi</code> 技术口径、画布</td>
+</tr>
+<tr>
+<td>实施验证</td>
+<td>完整数据链路</td>
+<td>实际验证证据及问题回流</td>
+</tr>
+</tbody></table>
+</div><p>例如，新增一个标签前置需求，模型设计人员需要先判断：</p>
+<p>是否已有 HDW 字段支持？是否已有同类标签？是否必须增加标签前置 ODS？是否存在 Winning 5X、WiNEX、第三方业务系统的实现差异？</p>
+<p>只有在确实存在能力缺口时才新增模型或作业。</p>
+<p>这与 Reef 当前的多厂商、多版本适配设计保持一致。</p>
+<h2>八、反向反馈机制</h2>
+<p>完整流程不能只有从政策到 BI 的单向传递，还必须支持问题反向定位。</p>
+<figure class="diagram" data-mermaid="5"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="551" height="615" viewBox="0 0 551 615" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr5" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M305.6 68 L261.4 95.5 L261.4 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="B --&gt; C" d="M234.3 167 L200.5 194.5 L200.5 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="C --&gt; D" d="M180.4 266 L146.1 303.5 L146.1 341" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="D --&gt; E" d="M124.6 385 L97.8 412.5 L97.8 440" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="E --&gt; F" d="M94.2 484 L89.8 511.5 L197.6 539.3" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="F -.-&gt; A" d="M355.9 539 L448.5 511.5 L448.5 462 L448.5 412.5 L448.5 363 L448.5 303.5 L448.5 244 L448.5 194.5 L448.5 145 L448.5 95.5 L388.8 68" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr5)"/><path data-edge="F -.-&gt; B" d="M301.4 539 L325.8 511.5 L325.8 462 L325.8 412.5 L325.8 363 L325.8 303.5 L325.8 244 L325.8 194.5 L290 167" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr5)"/><path data-edge="F -.-&gt; C" d="M270.8 539 L256.9 511.5 L256.9 462 L256.9 412.5 L256.9 363 L256.9 303.5 L221.3 266" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr5)"/><path data-edge="F -.-&gt; D" d="M243 539 L194.5 511.5 L194.5 462 L194.5 412.5 L167.6 385" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr5)"/><path data-edge="F -.-&gt; E" d="M218 539 L138.1 511.5 L115.7 484" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr5)"/><rect x="229" y="24" width="224" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="341" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">01-policies · 政策原文、解读</text><rect x="125.1" y="123" width="272.5" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="261.4" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">02-indicators · 指标及标签业务定义</text><rect x="101.8" y="222" width="197.5" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="200.5" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">03-sources · 源系统知识</text><rect x="60.4" y="341" width="171.5" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="146.1" y="368" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">04-models · 模型定义</text><rect x="24" y="440" width="147.5" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="97.8" y="467" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">05-etl · 数据加工</text><rect x="197.6" y="539" width="168.5" height="44" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="281.9" y="566" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">06-bi · 指标技术口径</text><rect x="377.3" y="293.5" width="142.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="448.5" y="307.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">问题定位与知识回流</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[&quot;01-policies · 政策原文、解读&quot;] --&gt; B[&quot;02-indicators · 指标及标签业务定义&quot;]
+    B --&gt; C[&quot;03-sources · 源系统知识&quot;]
+    C --&gt; D[&quot;04-models · 模型定义&quot;]
+    D --&gt; E[&quot;05-etl · 数据加工&quot;]
+    E --&gt; F[&quot;06-bi · 指标技术口径&quot;]
+    F -. 问题定位与知识回流 .-&gt; A
+    F -.-&gt; B
+    F -.-&gt; C
+    F -.-&gt; D
+    F -.-&gt; E</code></pre></details></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>发现的问题</th>
+<th>应反馈至</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策条款理解错误</td>
+<td><code>01-policies</code></td>
+</tr>
+<tr>
+<td>指标分母定义不正确</td>
+<td><code>02-indicators</code></td>
+</tr>
+<tr>
+<td>标签业务条件不准确</td>
+<td><code>02-indicators</code></td>
+</tr>
+<tr>
+<td>病案系统字段理解错误</td>
+<td><code>03-sources</code></td>
+</tr>
+<tr>
+<td>模型粒度不合理</td>
+<td><code>04-models</code></td>
+</tr>
+<tr>
+<td>SQL 加工逻辑错误</td>
+<td><code>05-etl</code></td>
+</tr>
+<tr>
+<td>BI 聚合方式错误</td>
+<td><code>06-bi</code></td>
+</tr>
+</tbody></table>
+</div><p>不能在下游悄悄修正上游业务定义。</p>
+<p>例如，某个临床标签要求判断月经周期是否正常，但业务系统中缺少相应数据，数据开发人员不能擅自将“没有绝经记录”视为“月经周期正常”。</p>
+<p>应反馈产品人员，由产品确认替代方案或明确数据能力限制，再更新相应知识。</p>
+<hr>
+<h2>九、TFS、Git、Agent、Skill 的协同关系</h2>
+<h3>9.1 各自的职责</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TFS</td>
+<td>需求、任务、责任人、审批、进度和验收</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>政策、业务知识、工程资产及版本</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>专业分析、推理、知识检索和生成</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>场景化工作方法及专业规范入口</td>
+</tr>
+<tr>
+<td>MCP / Tool</td>
+<td>文件转换、数据查询、校验、配置等确定性操作</td>
+</tr>
+<tr>
+<td>DF / BI</td>
+<td>数据加工和指标应用的实际运行</td>
+</tr>
+</tbody></table>
+</div><p>TFS 不保存整套指标定义，Git 不重复维护任务进度。</p>
+<h3>9.2 一个典型的 TFS 需求</h3>
+<p>以假设的新神经系统政策为例：</p>
+<pre><code class="undefinedtext">需求：神经系统疾病医疗质量控制指标新版适配
+
+├── 政策归档、提取与解读
+│   └── Human Gate 1
+│
+├── 指标差异分析及解析
+│   └── Human Gate 2
+│
+├── 数据模型设计（按需）
+├── ETL 开发（按需）
+├── BI 指标与画布开发（按需）
+└── 端到端验证及验收
+</code></pre>
+<p>每个任务关联真实 Git 文件及版本，不要求在 TFS 中重新复制整套知识。</p>
+<h3>9.3 Skill 如何设计</h3>
+<p>现阶段我认为优先建设两个专业 Skill 就足够覆盖 01、02 的核心流程。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>policy-pdf-parser</code></td>
+<td>政策转换、结构化提取、版本对比、解读及校验</td>
+</tr>
+<tr>
+<td><code>indicator-parser</code></td>
+<td>业务语义检索、复用、42 列解析、标签需求及校验</td>
+</tr>
+</tbody></table>
+</div><pre><code class="undefinedtext">09-agent-assets/
+└── skills/
+    ├── policy-pdf-parser/
+    │   └── SKILL.md
+    └── indicator-parser/
+        └── SKILL.md
+</code></pre>
+<p>Skill 不重复维护 7 列拆分规范、42 列解析规则、原子指标字典和标签定义，只引用实际权威知识并描述专业工作方法。</p>
+<p>暂时不需要单独创建 Policy Diff Agent、Indicator Review Agent、Tag Agent、Dictionary Agent 等一系列固定角色。</p>
+<p>一个专业 Agent 可以加载不同 Skill 完成相应工作，保留人工审批即可。</p>
+<hr>
+<h2>十、完整资产流转关系</h2>
+<p><strong>01-policies</strong></p>
+<p>政策证据及专业解读</p>
+<ul>
+<li>政策原件.pdf / .docx</li>
+<li>政策原文.md</li>
+<li>政策提取.csv（7 列）</li>
+<li>政策-解读.md</li>
+</ul>
+<p>↓ 政策审批及固定版本引用</p>
+<p><strong>02-indicators</strong></p>
+<p>稳定的业务语义及数据需求</p>
+<ul>
+<li>indicators.csv（42 列）</li>
+<li>tag-requirements.csv</li>
+<li>dictionary-requirements.csv</li>
+<li>modifier-requirements.md</li>
+<li>policy-mapping.csv（按需）</li>
+<li>validation.md</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>standards/</th>
+<th>semantics/</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>解析方法与规范</td>
+<td>统一共享语义</td>
+</tr>
+</tbody></table>
+</div><p>↓ 指标审批及业务需求交接</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><strong>03-sources</strong></th>
+<th><strong>04-models</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>源系统与厂商适配知识</td>
+<td>HDW / ODR 模型</td>
+</tr>
+<tr>
+<td><strong>05-etl</strong></td>
+<td><strong>06-bi</strong></td>
+</tr>
+<tr>
+<td>SQL / DF 作业</td>
+<td>技术口径 / 画布</td>
+</tr>
+</tbody></table>
+</div><p>↓</p>
+<p><strong>数据验证、发布与实施回流</strong></p>
+<hr>
+<h2>十一、结合当前仓库落地情况的 Review</h2>
+<p>本次读取实际仓库后，我认为现有架构方向基本正确，主要不足已经不是目录结构，而是知识资产之间的流转契约尚未真正建立。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>当前情况</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策原件归档</td>
+<td>已初步落地</td>
+<td>—</td>
+</tr>
+<tr>
+<td>政策 7 列提取</td>
+<td>已有大量成果</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Markdown 转换</td>
+<td>部分落地</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>政策版本差异解读</td>
+<td>设计已有基础，流程需完善</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>指标 42 列解析规范</td>
+<td>已有详细规范</td>
+<td>—</td>
+</tr>
+<tr>
+<td>专题指标及标签成果</td>
+<td>已有大量资产</td>
+<td>—</td>
+</tr>
+<tr>
+<td>指标跨政策复用</td>
+<td>已有部分实践，尚未完整治理</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>政策与指标版本映射</td>
+<td>需要进一步明确</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>共享语义版本一致性</td>
+<td>已有版本引用不一致问题</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>自动校验</td>
+<td>已有规范，脚本完整性待核实</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>两阶段人工审批</td>
+<td>已有设计，实际审批证据待核实</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>两个专业 Skill</td>
+<td>尚未确认实现及验证</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>端到端工程追溯</td>
+<td>部分案例具备资产基础</td>
+<td>P1</td>
+</tr>
+</tbody></table>
+</div><p>尤其是共享语义版本问题不能忽略。目前设计 08 已经记录原子指标清单、指标建设规范、修饰词字典及解析标准之间存在版本引用不一致。</p>
+<p>如果直接开始批量解析新政策，Agent 可能使用不一致的规范组合。因此，应在开展新一轮政策解析前，先确认有效规范及字典版本。</p>
+<h2>十二、建议下一步如何完善 Reef</h2>
+<p>我建议不再大幅调整 01、02 的物理目录，而是补充一个贯穿两个知识层的生命周期设计。</p>
+<h3>12.1 设计文档调整建议</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>文档</th>
+<th>调整内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>11-policy-indicator-lifecycle.md</code></td>
+<td>新增，统一描述政策变更到指标落地的完整流程</td>
+</tr>
+<tr>
+<td><code>07-policy-knowledge-and-extraction.md</code></td>
+<td>明确政策版本管理、差异解读和审批交付契约</td>
+</tr>
+<tr>
+<td><code>08-indicator-knowledge-and-analysis.md</code></td>
+<td>明确增量解析、复用决策、政策映射与语义版本管理</td>
+</tr>
+<tr>
+<td><code>03-roles-and-collaboration.md</code></td>
+<td>补充生命周期入口和阶段交接关系</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>增加生命周期设计导航</td>
+</tr>
+</tbody></table>
+</div><p>设计 07、08 继续分别拥有其领域内的专业知识规则，设计 11 只负责跨领域流程，不重复定义已有规范。</p>
+<h3>12.2 选择一个最小闭环案例</h3>
+<p>建议以神经系统专业作为第一个完整实践案例。</p>
+<p>因为这个专题目前已经具备实际的政策提取、指标定义、标签需求、调研 Excel 和多个标签前置作业。</p>
+<p><strong>最小闭环实施清单</strong></p>
+<p>待实施工作 · 0 / 9</p>
+<ul>
+<li><input disabled="" type="checkbox"> 核实政策原件及适用指南</li>
+<li><input disabled="" type="checkbox"> 补充政策 Markdown 与解读</li>
+<li><input disabled="" type="checkbox"> 核实 7 列政策提取</li>
+<li><input disabled="" type="checkbox"> 确认解析规范及共享字典版本</li>
+<li><input disabled="" type="checkbox"> 验证政策与 42 列指标的对应关系</li>
+<li><input disabled="" type="checkbox"> 核实指标及标签业务定义</li>
+<li><input disabled="" type="checkbox"> 完成人工审批并固定知识版本</li>
+<li><input disabled="" type="checkbox"> 关联已有模型与 ETL 作业</li>
+<li><input disabled="" type="checkbox"> 验证实际数据和 BI 指标结果</li>
+</ul>
+<p>先通过一个真实案例验证知识组织、版本管理、审批及交接是否合理，再逐步推广到其他专业、单病种和医疗技术。</p>
+<h2>十三、最终设计思想</h2>
+<p>Reef 不应该仅仅是一个保存政策、指标和 SQL 的 Git 仓库。</p>
+<p>它应该逐步成为一个能够持续演进的、由政策和业务需求驱动的数据工程知识体系。</p>
+<p>整个体系可以抽象为：</p>
+<figure class="diagram" data-mermaid="6"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="367" height="694" viewBox="0 0 367 694" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr6" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M179.5 68 L179.5 95.5 L179.5 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="B --&gt; C" d="M179.5 167 L179.5 194.5 L179.5 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="C --&gt; D" d="M179.5 266 L179.5 293.5 L179.5 321" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="D --&gt; E" d="M179.5 365 L179.5 392.5 L179.5 420" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="E --&gt; F" d="M179.5 464 L179.5 491.5 L179.5 519" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="F --&gt; G" d="M179.5 563 L179.5 590.5 L179.5 618" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><rect x="78.5" y="24" width="202" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="179.5" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Policy · 政策规定要做什么</text><rect x="39.3" y="123" width="280.5" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="179.5" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Interpretation · 准确理解政策及变化</text><rect x="66.5" y="222" width="226" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="179.5" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Indicator · 定义如何衡量业务</text><rect x="24" y="321" width="311" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="179.5" y="348" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Data Requirement · 确定需要哪些业务数据</text><rect x="79.8" y="420" width="199.5" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="179.5" y="447" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Model · 定义如何组织数据</text><rect x="26.5" y="519" width="306" height="44" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="179.5" y="546" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Implementation · 实现数据加工和指标计算</text><rect x="35.3" y="618" width="288.5" height="44" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="179.5" y="645" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Validation · 验证是否满足原始业务要求</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[&quot;Policy · 政策规定要做什么&quot;] --&gt; B[&quot;Interpretation · 准确理解政策及变化&quot;]
+    B --&gt; C[&quot;Indicator · 定义如何衡量业务&quot;]
+    C --&gt; D[&quot;Data Requirement · 确定需要哪些业务数据&quot;]
+    D --&gt; E[&quot;Model · 定义如何组织数据&quot;]
+    E --&gt; F[&quot;Implementation · 实现数据加工和指标计算&quot;]
+    F --&gt; G[&quot;Validation · 验证是否满足原始业务要求&quot;]</code></pre></details></figure>
+<p>其核心不是全流程自动化，而是：</p>
+<ul>
+<li>知识能够准确传递。</li>
+<li>已有业务知识能够重复利用。</li>
+<li>政策变化能够驱动增量研发。</li>
+<li>每项指标能够追溯到原始政策。</li>
+<li>每项工程实现能够追溯到业务定义。</li>
+<li>实施过程中发现的问题能够反馈并修正知识。</li>
+</ul>
+<p><strong>政策是变化的输入，指标是持续积累的业务知识，模型和 ETL 是业务知识的工程实现，BI 是业务价值的最终呈现。</strong></p>
+<p>这是我认为当前 Reef 最值得建立的主线。</p>
+<p>本次仅完成架构分析，未修改仓库。新增设计 11、按需使用 <code>policy-mapping.csv</code>、增量变更分类，均属于本次提出的候选设计；没有将这些建议视为已经实施或正式审批的规范。</p>
+</section></article></main></body></html>

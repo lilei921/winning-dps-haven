@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="source-blob-sha" content="d475e7a1520ff890dbec91fdbcda46f7e5578c1f"><title>31-2026-12-04-site-system-inventory</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.archive-note{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding:8px 12px;margin:12px 0 24px}.message.user{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:16px 0 26px}.message.user h2:first-child,.message.assistant h2:first-child{font-size:14px;color:var(--muted);margin:0 0 10px}.message.user p{white-space:pre-wrap}.message.assistant{margin:12px 0 30px}article h3{font-size:17px;margin:24px 0 12px}article h4{font-size:15px}pre{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:auto;line-height:1.5;white-space:pre}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{margin:14px 0;border-left:3px solid var(--border);padding:4px 12px;color:var(--muted)}li{margin:3px 0}a{color:#0d9488;overflow-wrap:anywhere}figure.diagram{max-width:none;overflow:hidden} .svg-scroll{overflow:auto;background:#fff;border-radius:6px;line-height:0;padding:8px;max-width:100%}.svg-scroll svg{display:block;max-width:none;height:auto;margin:auto}details.diagram-source{margin-top:12px;font-size:13px;color:var(--muted)}details.diagram-source pre{font-size:12px}img{max-width:100%}.render-error{color:#b45309} @media print{.svg-scroll{overflow:visible}.svg-scroll svg{max-width:100%;height:auto}.diagram-source{display:none}}</style></head><body><main><header><h1>Haven · 历史对话归档</h1></header><aside class="archive-note">由同名 Markdown 转换；正文、消息顺序及历史链接以源文件为准，Mermaid 图按原定义静态重建，非原始聊天界面像素级复刻。 原始交互及未保存内容无法由转换恢复。 <a href="31-2026-12-04-site-system-inventory.md">源 Markdown</a></aside><article><section class="message user"><h2>用户</h2>
+<p>上文有个检出表，现场系统识别 是输入，这个应该也设计为一个表清单，</p>
+</section>
+<section class="message assistant"><h2>助手</h2>
+<p>同意。<strong>现场系统识别不应该仅仅是实施流程中的一个操作步骤，而应该形成一个明确的、可持久化的输入资产：现场业务系统清单（Site System Inventory）。</strong></p>
+<p>如果说检出表是实施验证的核心输出，那么现场业务系统清单就是作业选型的核心输入。</p>
+<h2>一、重新定义实施验证的输入与输出</h2>
+<figure class="diagram" data-mermaid="1"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="877" height="864" viewBox="0 0 877 864" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="83" y="139" width="572.1" height="594" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="369.1" y="157" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">实施验证流程</text><path data-edge="A --&gt; S" d="M115 84 L115 111.5 L115 139 L214.3 166.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="B --&gt; S" d="M293.5 76 L293.5 111.5 L293.5 139 L293.5 166.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="C --&gt; S" d="M549 76 L549 111.5 L549 139 L372.8 173.1" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="S --&gt; E" d="M293.5 210.5 L293.5 238 L332.1 265.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="E --&gt; D" d="M363 309.5 L363 337 L363 364.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="D --&gt; V" d="M363 408.5 L363 436 L363 463.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="V --&gt; Q" d="M363 507.5 L363 535 L363 562.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="Q --&gt; R" d="M363 606.5 L363 634 L363 661.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="F --&gt; E" d="M678.1 205.7 L521.8 238 L420.5 269.6" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="R --&gt; G" d="M307 694.7 L115 733 L115 760.5 L115 788" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="R --&gt; H" d="M356.8 705.5 L349.1 733 L349.1 760.5 L349.1 788" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="R --&gt; I" d="M419 694.9 L605.1 733 L605.1 760.5 L605.1 788" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><rect x="24" y="24" width="182" height="60" rx="7" data-node="A" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/><text x="115" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">现场业务系统清单</text><text x="115" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">Site System Inventory</text><rect x="214.3" y="166.5" width="158.5" height="44" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="293.5" y="193.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">最小改动量作业选型</text><rect x="236" y="32" width="115" height="44" rx="7" data-node="B" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/><text x="293.5" y="59" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">指标业务定义</text><rect x="443" y="32" width="212" height="44" rx="7" data-node="C" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/><text x="549" y="59" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">Reef 已有 Job / Task / SQL</text><rect x="305.5" y="265.5" width="115" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="363" y="292.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">选择环境配置</text><rect x="307" y="364.5" width="112" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="363" y="391.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">适配与调试</text><rect x="307" y="463.5" width="112" height="44" rx="7" data-node="V" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="363" y="490.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">生成检出表</text><rect x="307" y="562.5" width="112" height="44" rx="7" data-node="Q" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="363" y="589.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">数据验证</text><rect x="307" y="661.5" width="112" height="44" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="363" y="688.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">验收与回流</text><rect x="678.1" y="166.5" width="166" height="44" rx="7" data-node="F" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/><text x="761.1" y="193.5" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">Environment Profile</text><rect x="59" y="788" width="112" height="44" rx="7" data-node="G" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/><text x="115" y="815" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">验证结论</text><rect x="284.4" y="788" width="129.5" height="44" rx="7" data-node="H" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/><text x="349.1" y="815" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">可复用工程资产</text><rect x="533.1" y="788" width="144" height="44" rx="7" data-node="I" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/><text x="605.1" y="815" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">现场系统知识补充</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[&quot;现场业务系统清单&lt;br/&gt;Site System Inventory&quot;] --&gt; S
+    B[&quot;指标业务定义&quot;] --&gt; S
+    C[&quot;Reef 已有 Job / Task / SQL&quot;] --&gt; S
+
+    subgraph IMP[&quot;实施验证流程&quot;]
+        S[&quot;最小改动量作业选型&quot;]
+        S --&gt; E[&quot;选择环境配置&quot;]
+        E --&gt; D[&quot;适配与调试&quot;]
+        D --&gt; V[&quot;生成检出表&quot;]
+        V --&gt; Q[&quot;数据验证&quot;]
+        Q --&gt; R[&quot;验收与回流&quot;]
+    end
+
+    F[&quot;Environment Profile&quot;] --&gt; E
+    R --&gt; G[&quot;验证结论&quot;]
+    R --&gt; H[&quot;可复用工程资产&quot;]
+    R --&gt; I[&quot;现场系统知识补充&quot;]
+
+    classDef input fill:#e0f2fe,stroke:#0284c7,color:#075985
+    classDef output fill:#dcfce7,stroke:#16a34a,color:#166534
+    class A,B,C,F input
+    class G,H,I output</code></pre></details></figure>
+<p>这样，实施验证的输入和输出都有明确的资产表达，而不是依赖实施人员的经验或 Agent 的会话上下文。</p>
+<h2>二、现场业务系统清单设计</h2>
+<h3>2.1 清单示例</h3>
+<p>假设某医院具备以下业务系统：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>系统标识</th>
+<th>业务系统</th>
+<th>厂商</th>
+<th>产品</th>
+<th>实际版本</th>
+<th>兼容族</th>
+<th>核实状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>his</code></td>
+<td>HIS</td>
+<td>Winning</td>
+<td>WiNEX</td>
+<td>6.0.1</td>
+<td>winning-60</td>
+<td>已核实</td>
+</tr>
+<tr>
+<td><code>emr</code></td>
+<td>电子病历</td>
+<td>Winning</td>
+<td>WiNEX EMR</td>
+<td>6.0.2</td>
+<td>winning-60</td>
+<td>已核实</td>
+</tr>
+<tr>
+<td><code>medical-records</code></td>
+<td>病案首页</td>
+<td>厂商 A</td>
+<td>产品 A</td>
+<td>3.2.1</td>
+<td>vendor-a-3x</td>
+<td>待核实</td>
+</tr>
+<tr>
+<td><code>lis</code></td>
+<td>检验系统</td>
+<td>Winning</td>
+<td>LIS</td>
+<td>5.2</td>
+<td>winning-5x</td>
+<td>已核实</td>
+</tr>
+<tr>
+<td><code>pacs</code></td>
+<td>影像系统</td>
+<td>厂商 B</td>
+<td>产品 B</td>
+<td>4.0</td>
+<td>未确定</td>
+<td>待核实</td>
+</tr>
+<tr>
+<td><code>nursing</code></td>
+<td>护理系统</td>
+<td>Winning</td>
+<td>护理系统</td>
+<td>6.0</td>
+<td>winning-60</td>
+<td>已核实</td>
+</tr>
+<tr>
+<td><code>follow-up</code></td>
+<td>随访系统</td>
+<td>厂商 C</td>
+<td>产品 C</td>
+<td>2.1</td>
+<td>未确定</td>
+<td>待核实</td>
+</tr>
+<tr>
+<td><code>rehabilitation</code></td>
+<td>康复系统</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>未建设</td>
+</tr>
+</tbody></table>
+</div><p>以上为虚构示例，不代表真实医院或产品兼容性。</p>
+<h3>2.2 字段设计</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>英文标识</th>
+<th>必要性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>系统标识</td>
+<td><code>system</code></td>
+<td>必须</td>
+<td>引用医院系统字典</td>
+</tr>
+<tr>
+<td>厂商</td>
+<td><code>vendor</code></td>
+<td>必须</td>
+<td>实际系统厂商</td>
+</tr>
+<tr>
+<td>产品名称</td>
+<td><code>product</code></td>
+<td>必须</td>
+<td>区分同厂商不同产品</td>
+</tr>
+<tr>
+<td>产品版本</td>
+<td><code>version</code></td>
+<td>必须</td>
+<td>实际部署版本，未知时明确标记</td>
+</tr>
+<tr>
+<td>兼容族</td>
+<td><code>compatibility_family</code></td>
+<td>按需</td>
+<td>关联 Reef 已有源系统知识</td>
+</tr>
+<tr>
+<td>数据库类型</td>
+<td><code>db_type</code></td>
+<td>按需</td>
+<td>Oracle、SQL Server、PostgreSQL 等</td>
+</tr>
+<tr>
+<td>模型版本</td>
+<td><code>model_version</code></td>
+<td>按需</td>
+<td>区别于产品版本</td>
+</tr>
+<tr>
+<td>知识引用</td>
+<td><code>knowledge_ref</code></td>
+<td>按需</td>
+<td>对应 <code>03-sources/</code></td>
+</tr>
+<tr>
+<td>核实状态</td>
+<td><code>verification_status</code></td>
+<td>必须</td>
+<td>区分已核实、待核实、未建设等</td>
+</tr>
+<tr>
+<td>核实依据</td>
+<td><code>evidence</code></td>
+<td>按需</td>
+<td>元数据查询、厂商资料、现场确认</td>
+</tr>
+<tr>
+<td>备注</td>
+<td><code>notes</code></td>
+<td>按需</td>
+<td>补丁、定制、关键差异及限制</td>
+</tr>
+</tbody></table>
+</div><p>还需要在清单层面记录现场标识、核实日期和维护责任人。</p>
+<p>同一类型业务系统存在多个实际实例时，应当允许多行记录，必要时增加 <code>instance_id</code> 和适用院区，不假设一个医院只有一套 HIS 或 EMR。</p>
+<h2>三、与 Environment Profile 的关系</h2>
+<p>我认为这两个资产需要分开设计，因为它们解决的是不同的问题。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><strong>Site System Inventory</strong></th>
+<th><strong>Environment Profile</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>现场业务系统清单</td>
+<td>环境配置</td>
+</tr>
+<tr>
+<td>回答：现场有什么系统？</td>
+<td>回答：如何访问实际环境？</td>
+</tr>
+<tr>
+<td>系统类型</td>
+<td>DEV / UAT / PROD</td>
+</tr>
+<tr>
+<td>厂商、产品</td>
+<td>MCP 资源</td>
+</tr>
+<tr>
+<td>实际版本</td>
+<td>数据源引用</td>
+</tr>
+<tr>
+<td>模型兼容性</td>
+<td>DF / BI 环境</td>
+</tr>
+<tr>
+<td>部署差异</td>
+<td>数据库连接引用</td>
+</tr>
+<tr>
+<td><strong>主要用于作业选型</strong></td>
+<td><strong>主要用于执行与调试</strong></td>
+</tr>
+</tbody></table>
+</div><p>现场业务系统清单是一种业务及部署事实，Environment Profile 是一种运行上下文。</p>
+<p>同一家医院可能有多个 Environment Profile，而多个环境可以引用同一份系统清单；如果测试环境和生产环境的业务系统版本存在差异，则应记录各自实际适用的清单。</p>
+<p>不应该在多个环境配置中重复登记厂商、产品及版本信息。</p>
+<h2>四、目录设计</h2>
+<p>建议就近归入现有的 <code>10-config/</code>，不新增一级目录。</p>
+<pre><code class="undefinedtext">10-config/
+├── env/                 # 实际执行环境配置
+│   ├── dev.yaml
+│   ├── uat.yaml
+│   └── sites/
+└── sites/               # 现场业务系统信息
+    ├── site-a/
+    │   └── systems.md
+    └── site-b/
+        └── systems.md
+</code></pre>
+<p>考虑到当前仓库的公开访问及数据安全边界，上述为逻辑目录设计。真实现场清单应保存在获准的私有环境，公共仓库只保存模板、虚构示例及允许公开的知识引用。</p>
+<h3>为什么不放在 <code>03-sources/</code>？</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>维护的事实</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>03-sources/</code></td>
+<td>某厂商、某产品、某版本具有什么模型和取数特征</td>
+</tr>
+<tr>
+<td><code>10-config/sites/</code></td>
+<td>某医院实际采用了哪些业务系统</td>
+</tr>
+<tr>
+<td><code>10-config/env/</code></td>
+<td>本次执行如何访问对应资源</td>
+</tr>
+<tr>
+<td><code>05-etl/</code></td>
+<td>在什么源系统组合下，采用什么加工实现</td>
+</tr>
+<tr>
+<td><code>08-knowledge/implementations/</code></td>
+<td>过去如何成功实施及验证</td>
+</tr>
+</tbody></table>
+</div><p>这五类内容之间存在关联，但不应混合存储。</p>
+<h2>五、现场系统清单如何驱动作业选型</h2>
+<p>进一步来看，真正需要比较的是两份清单：</p>
+<p>一份是<strong>现场实际系统清单</strong>，另一份是<strong>ETL 作业依赖的系统清单</strong>。</p>
+<figure class="diagram" data-mermaid="2"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="708" height="413" viewBox="0 0 708 413" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; M" d="M157.9 76 L157.9 111.5 L274.1 142.1" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="B --&gt; M" d="M346.1 76 L346.1 111.5 L346.1 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="C --&gt; M" d="M541.6 84 L541.6 111.5 L418.1 142.8" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="M --&gt; D" d="M274.1 174.5 L81.5 210.5 L81.5 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="M --&gt; E" d="M299.4 183 L241 210.5 L241 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="M --&gt; F" d="M386.4 183 L436.8 210.5 L436.8 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="M --&gt; U" d="M418.1 174.1 L618 210.5 L618 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="D --&gt; G" d="M81.5 282 L81.5 309.5 L81.5 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="E --&gt; H" d="M241 282 L241 309.5 L241 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="F --&gt; I" d="M436.8 282 L436.8 309.5 L436.8 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="U --&gt; J" d="M618 282 L618 309.5 L618 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><rect x="85.9" y="32" width="144" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="157.9" y="59" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">现场业务系统清单</text><rect x="274.1" y="139" width="144" height="44" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="346.1" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">兼容性及差异分析</text><rect x="259.9" y="32" width="172.5" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="346.1" y="59" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">ETL 作业依赖系统清单</text><rect x="462.4" y="24" width="158.5" height="60" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="541.6" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">03-sources</text><text x="541.6" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">源系统及兼容性知识</text><rect x="25.5" y="238" width="112" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="81.5" y="265" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">完全匹配</text><rect x="185" y="238" width="112" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="241" y="265" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">部分匹配</text><rect x="380.8" y="238" width="112" height="44" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="436.8" y="265" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">不匹配</text><rect x="562" y="238" width="112" height="44" rx="7" data-node="U" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="618" y="265" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">待核实</text><rect x="24" y="337" width="115" height="44" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="81.5" y="364" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">直接复用候选</text><rect x="169" y="337" width="144" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="241" y="364" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">分析最小适配范围</text><rect x="343" y="337" width="187.5" height="44" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="436.8" y="364" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">寻找其他实现或增量研发</text><rect x="560.5" y="337" width="115" height="44" rx="7" data-node="J" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="618" y="364" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">补充现场证据</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[&quot;现场业务系统清单&quot;] --&gt; M[&quot;兼容性及差异分析&quot;]
+    B[&quot;ETL 作业依赖系统清单&quot;] --&gt; M
+    C[&quot;03-sources&lt;br/&gt;源系统及兼容性知识&quot;] --&gt; M
+    M --&gt; D[&quot;完全匹配&quot;]
+    M --&gt; E[&quot;部分匹配&quot;]
+    M --&gt; F[&quot;不匹配&quot;]
+    M --&gt; U[&quot;待核实&quot;]
+    D --&gt; G[&quot;直接复用候选&quot;]
+    E --&gt; H[&quot;分析最小适配范围&quot;]
+    F --&gt; I[&quot;寻找其他实现或增量研发&quot;]
+    U --&gt; J[&quot;补充现场证据&quot;]</code></pre></details></figure>
+<h3>作业依赖系统清单示例</h3>
+<p>以神经系统专业的三个假设 Task 为例：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>HIS</th>
+<th>EMR</th>
+<th>病案</th>
+<th>随访</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>癫痫标签前置</td>
+<td>依赖</td>
+<td>依赖</td>
+<td>依赖</td>
+<td>依赖</td>
+</tr>
+<tr>
+<td>脑梗死标签前置</td>
+<td>依赖</td>
+<td>依赖</td>
+<td>依赖</td>
+<td>—</td>
+</tr>
+<tr>
+<td>脑出血标签前置</td>
+<td>依赖</td>
+<td>—</td>
+<td>依赖</td>
+<td>—</td>
+</tr>
+</tbody></table>
+</div><p>这里的依赖关系仅为设计示例，实际关系需要从现有 SQL、Job 配置及真实数据链路核实。</p>
+<p>当某医院只有病案系统与公版不同时，Agent 就可以重点分析依赖病案系统的 Task，而不是无差别 Review 所有作业。</p>
+<p>这也意味着，<strong>ETL 作业依赖的业务系统信息应当成为作业的重要知识属性。</strong> 可以从实际 SQL 和配置中提取，再就近维护于 Task README 或 SQL 文件头，不另建全局依赖 Registry。</p>
+<h2>六、进一步完善实施验证的核心产物</h2>
+<p>从整个实施流程来看，可以逐步形成三个主要的表清单。</p>
+<figure class="diagram" data-mermaid="3"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="374" height="451" viewBox="0 0 374 451" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M183 105 L183 132.5 L183 160" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="B --&gt; C" d="M183 262 L183 289.5 L183 317" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><rect x="31.3" y="24" width="303.5" height="81" rx="7" data-node="A" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/><text x="183" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">现场业务系统清单</text><text x="183" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">Site System Inventory</text><text x="183" y="90.5" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">输入：系统、厂商、产品、版本及兼容性。</text><rect x="26" y="160" width="314" height="102" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="183" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">作业选型清单</text><text x="183" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Job Selection List</text><text x="183" y="226.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">中间产物：候选 Job/Task、选定版本、匹配</text><text x="183" y="247.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">情况、差异及适配范围。</text><rect x="24" y="317" width="318" height="102" rx="7" data-node="C" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/><text x="183" y="341.5" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">检出表</text><text x="183" y="362.5" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">Verification Table</text><text x="183" y="383.5" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">输出：实际数据、预期数据、业务明细、差异</text><text x="183" y="404.5" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">及验证依据。</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[&quot;现场业务系统清单&lt;br/&gt;Site System Inventory&lt;br/&gt;输入：系统、厂商、产品、版本及兼容性。&quot;] --&gt; B[&quot;作业选型清单&lt;br/&gt;Job Selection List&lt;br/&gt;中间产物：候选 Job/Task、选定版本、匹配情况、差异及适配范围。&quot;]
+    B --&gt; C[&quot;检出表&lt;br/&gt;Verification Table&lt;br/&gt;输出：实际数据、预期数据、业务明细、差异及验证依据。&quot;]
+    classDef input fill:#e0f2fe,stroke:#0284c7,color:#075985
+    classDef output fill:#dcfce7,stroke:#16a34a,color:#166534
+    class A input
+    class C output</code></pre></details></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>清单</th>
+<th>生命周期</th>
+<th>主要作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>现场业务系统清单</td>
+<td>持续维护，系统升级时更新</td>
+<td>描述现场</td>
+</tr>
+<tr>
+<td>作业选型清单</td>
+<td>每次实施按需生成</td>
+<td>确定本次实施方案</td>
+</tr>
+<tr>
+<td>检出表</td>
+<td>每次验证按需生成</td>
+<td>证明数据正确性</td>
+</tr>
+</tbody></table>
+</div><p>作业选型清单初期可以直接使用 TFS 中的 Markdown 表格，不强制额外创建文件。</p>
+<h2>七、建议的设计调整</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>现有设计</th>
+<th>调整内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>02-workspace-architecture.md</code></td>
+<td>补充现场业务系统清单及目录归属</td>
+</tr>
+<tr>
+<td><code>05-source-system-knowledge.md</code></td>
+<td>明确通用源系统知识与现场实际系统清单的边界</td>
+</tr>
+<tr>
+<td><code>06-release-and-implementation-reuse.md</code></td>
+<td>明确现场系统清单作为选型输入</td>
+</tr>
+<tr>
+<td><code>09-etl-assets-and-directory-design.md</code></td>
+<td>明确 Job / Task 的业务系统依赖信息</td>
+</tr>
+<tr>
+<td><code>13-implementation-validation-workflow.md</code></td>
+<td>增加现场系统清单、作业选型清单及检出表三类资产的详细设计</td>
+</tr>
+<tr>
+<td><code>10-config/</code></td>
+<td>增加非敏感清单模板及使用说明</td>
+</tr>
+</tbody></table>
+</div><p>遵循 KISS、YAGNI 原则，现阶段建议优先使用 Markdown 表格进行登记和维护，不急于引入 YAML Schema、现场资产数据库或自动选型程序。</p>
+<p><strong>核心变化是将实施验证从依赖人工经验的过程，转变为由明确的输入资产驱动、可追溯的工程过程。</strong></p>
+<p>本次已对照 GitHub 最新的 05、13 方案及环境配置设计进行分析，尚未修改仓库。上述清单结构、目录及作业依赖表达方式为本次候选设计。</p>
+</section></article></main></body></html>

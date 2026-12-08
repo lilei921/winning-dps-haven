@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="source-blob-sha" content="3e7d36bba95ae908854a33a71f84a4ac64fd1ea4"><title>29-2026-12-03-reef-knowledge-graph-platform-integration</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.archive-note{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding:8px 12px;margin:12px 0 24px}.message.user{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:16px 0 26px}.message.user h2:first-child,.message.assistant h2:first-child{font-size:14px;color:var(--muted);margin:0 0 10px}.message.user p{white-space:pre-wrap}.message.assistant{margin:12px 0 30px}article h3{font-size:17px;margin:24px 0 12px}article h4{font-size:15px}pre{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:auto;line-height:1.5;white-space:pre}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{margin:14px 0;border-left:3px solid var(--border);padding:4px 12px;color:var(--muted)}li{margin:3px 0}a{color:#0d9488;overflow-wrap:anywhere}figure.diagram{max-width:none;overflow:hidden} .svg-scroll{overflow:auto;background:#fff;border-radius:6px;line-height:0;padding:8px;max-width:100%}.svg-scroll svg{display:block;max-width:none;height:auto;margin:auto}details.diagram-source{margin-top:12px;font-size:13px;color:var(--muted)}details.diagram-source pre{font-size:12px}img{max-width:100%}.render-error{color:#b45309} @media print{.svg-scroll{overflow:visible}.svg-scroll svg{max-width:100%;height:auto}.diagram-source{display:none}}</style></head><body><main><header><h1>Haven · 历史对话归档</h1></header><aside class="archive-note">由同名 Markdown 转换；正文、消息顺序及历史链接以源文件为准，Mermaid 图按原定义静态重建，非原始聊天界面像素级复刻。 原始交互及未保存内容无法由转换恢复。 <a href="29-2026-12-03-reef-knowledge-graph-platform-integration.md">源 Markdown</a></aside><article><section class="message user"><h2>用户</h2>
+<p>08-knowledge\BI 知识图谱平台\BI知识图谱与全自动开发平台_全景功能介绍_V1.0.html
+知识图谱平台的功能已经初具雏形了，先阅读下目前的实现和机制，我们该如何调整？特别说明一点，知识图谱平台的全自动开发流程暂不考虑，他这个机制不好。</p>
+</section>
+<section class="message assistant"><h2>助手</h2>
+<h1>Reef 与 BI 知识图谱平台的协同架构分析</h1>
+<p>我已经读取了仓库中的 <a href="https://github.com/lilei921/winning-dps-reef/tree/main/08-knowledge">《BI知识图谱与全自动开发平台_全景功能介绍_V1.0》</a>，包括 HTML 内嵌的功能目录、角色定义、技术架构、集成机制及功能实现状态，并对照了 Reef 当前的 01 设计原则、02 工作空间架构、03 角色与协作、06 发布与实施复用、11 政策变更与指标落地生命周期。</p>
+<p><strong>我的核心判断是：知识图谱平台与 Reef 并不冲突，反而具有很强的互补性。但是，必须将知识管理能力与研发流程编排能力解耦。</strong></p>
+<p>Reef 不需要再建设一套知识图谱、向量检索、血缘分析、知识可视化平台。同时，也不应该因为知识图谱平台已经实现了一套自动化研发流程，就改变 Reef 的专业角色协作机制。</p>
+<p>建议将两者定位为：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>核心定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Reef</strong></td>
+<td>AI-Native Data Engineering Workspace，面向知识建设、专业研发、实施验证及资产积累</td>
+</tr>
+<tr>
+<td><strong>BI 知识图谱平台</strong></td>
+<td>Knowledge Infrastructure，面向知识治理、资产索引、关联检索、血缘追溯及影响分析</td>
+</tr>
+<tr>
+<td>TFS</td>
+<td>任务、责任、审批及验收管理</td>
+</tr>
+<tr>
+<td>DF</td>
+<td>数据集成、加工及调度执行平台</td>
+</tr>
+<tr>
+<td>BI</td>
+<td>指标计算、测试、画布及应用呈现平台</td>
+</tr>
+<tr>
+<td>DB / OpenMetadata</td>
+<td>实际数据、物理元数据及技术血缘</td>
+</tr>
+</tbody></table>
+</div><p>本次分析明确排除知识图谱平台的 AU-03 全自动开发流程、AUTO_START 自动接棒以及固定的 20 步研发流水线，但不排除复用其中能够独立调用、独立验证的专业能力。</p>
+<hr>
+<h1>一、重新认识知识图谱平台</h1>
+<h2>1. 平台实际已经具备的能力</h2>
+<p>根据 2026 年 12 月 2 日整理的功能说明，平台已形成相当完整的知识基础设施。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>已实现功能页面</th>
+<th>图谱节点类型</th>
+<th>图谱关系类型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30 / 46</td>
+<td>48</td>
+<td>45</td>
+</tr>
+<tr>
+<td>65.2%</td>
+<td>12 层本体结构</td>
+<td>语义及工程资产关联</td>
+</tr>
+<tr>
+<td><strong>知识检索模式</strong></td>
+<td><strong>确定性规则校验器</strong></td>
+<td><strong>知识装载器 Loader</strong></td>
+</tr>
+<tr>
+<td>5 种</td>
+<td>11</td>
+<td>10</td>
+</tr>
+<tr>
+<td>混合、精确、全文、向量、图关系</td>
+<td>生成与校验规则同源</td>
+<td>专业知识与资产入图</td>
+</tr>
+</tbody></table>
+</div><p>这些是功能文档披露的实现情况，不等于本次已经通过真实 API 或部署环境完成独立验收。</p>
+<p>从 Reef 的角度看，最有价值的不是自动研发，而是以下五类能力。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>对应平台模块</th>
+<th>对 Reef 的价值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>知识目录</td>
+<td>CAT-POLICY、CAT-INDICATOR、CAT-MODEL、CAT-ETL 等</td>
+<td>快速查找已有知识和工程资产</td>
+</tr>
+<tr>
+<td>知识检索</td>
+<td>KA-03、KA-04</td>
+<td>混合检索、GraphRAG、证据化问答</td>
+</tr>
+<tr>
+<td>关系分析</td>
+<td>KA-02、KA-06、KA-07</td>
+<td>图谱探索、变更影响分析、表列级血缘</td>
+</tr>
+<tr>
+<td>知识治理</td>
+<td>KG-01、KG-02、KG-04、KG-08</td>
+<td>政策管理、语义复核、规则治理、知识审核</td>
+</tr>
+<tr>
+<td>知识接入</td>
+<td>AU-07、AU-08、AU-09</td>
+<td>知识入链、元数据及血缘接入、成果回流</td>
+</tr>
+</tbody></table>
+</div><p>这部分能力与 Reef 的建设目标高度一致，值得优先对接。</p>
+<h2>2. 知识图谱平台的底层机制值得保留</h2>
+<figure class="diagram" data-mermaid="1"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="1201" height="456" viewBox="0 0 1201 456" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="85" y="139" width="987" height="115" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><rect x="24" y="309" width="1048" height="115" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><path data-edge="P &lt;--&gt; S" d="M1016 84 L1016 111.5 L1016 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr1)" marker-end="url(#arr1)"/><path data-edge="S &lt;--&gt; T" d="M1048 254 L1048 281.5 L1048 309" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr1)" marker-end="url(#arr1)"/><rect x="863.5" y="24" width="305" height="60" rx="7" data-node="P" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1016" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">统一知识门户</text><text x="1016" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识目录 · 检索 · GraphRAG · 血缘 · 治理</text><rect x="108" y="166.5" width="173" height="60" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="194.5" y="191" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">portal-api</text><text x="194.5" y="212" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">应用接口、权限及控制</text><rect x="311" y="166.5" width="162" height="60" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="392" y="191" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">能力网关</text><text x="392" y="212" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">受控 Skill / API 调用</text><rect x="503" y="166.5" width="231" height="60" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="618.5" y="191" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">kg-builder</text><text x="618.5" y="212" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">只读查询、规则校验、语义检索</text><rect x="764" y="166.5" width="158.5" height="60" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="843.3" y="191" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">kg-writer</text><text x="843.3" y="212" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识装载、审核落盘</text><rect x="47" y="336.5" width="231" height="60" rx="7" data-node="N" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="162.5" y="361" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Neo4j</text><text x="162.5" y="382" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务语义图谱、关系、向量索引</text><rect x="308" y="336.5" width="173" height="60" rx="7" data-node="O" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="394.5" y="361" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">OpenMetadata</text><text x="394.5" y="382" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">表列元数据、技术血缘</text><rect x="511" y="336.5" width="211.5" height="60" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="616.8" y="361" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">MinIO</text><text x="616.8" y="382" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">原始文件、SQL、版本化产物</text><rect x="752.5" y="336.5" width="202" height="60" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="853.5" y="361" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">PostgreSQL</text><text x="853.5" y="382" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">权限、凭证、平台控制状态</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  P[&quot;统一知识门户&lt;br/&gt;知识目录 · 检索 · GraphRAG · 血缘 · 治理&quot;]
+  subgraph S[&quot; &quot;]
+    A[&quot;portal-api&lt;br/&gt;应用接口、权限及控制&quot;]
+    B[&quot;能力网关&lt;br/&gt;受控 Skill / API 调用&quot;]
+    C[&quot;kg-builder&lt;br/&gt;只读查询、规则校验、语义检索&quot;]
+    D[&quot;kg-writer&lt;br/&gt;知识装载、审核落盘&quot;]
+  end
+  subgraph T[&quot; &quot;]
+    N[&quot;Neo4j&lt;br/&gt;业务语义图谱、关系、向量索引&quot;]
+    O[&quot;OpenMetadata&lt;br/&gt;表列元数据、技术血缘&quot;]
+    M[&quot;MinIO&lt;br/&gt;原始文件、SQL、版本化产物&quot;]
+    G[&quot;PostgreSQL&lt;br/&gt;权限、凭证、平台控制状态&quot;]
+  end
+  P &lt;--&gt; S
+  S &lt;--&gt; T</code></pre></details></figure>
+<p>根据功能介绍提炼的知识服务架构，已省略 AU-03 研发流程引擎。</p>
+<p>其中有几个设计值得认可：</p>
+<ul>
+<li><strong>双库分工</strong>：Neo4j 负责业务语义关系，OpenMetadata 负责物理元数据与技术血缘。</li>
+<li><strong>读写分离</strong>：知识查询与知识写入具有独立权限边界。</li>
+<li><strong>证据化检索</strong>：查询结果能够追溯到政策原页、SQL 等实际证据。</li>
+<li><strong>规则即知识</strong>：生成规则与确定性校验规则具有统一来源。</li>
+<li><strong>受控入图</strong>：入图前预检、差异确认、审核，避免未经核实的知识直接污染正式知识库。</li>
+</ul>
+<p>这些能力的成熟，意味着 Reef 可以减少相当一部分基础设施建设工作。</p>
+<hr>
+<h1>二、Reef 与知识图谱平台的本质区别</h1>
+<p>这个问题需要从第一性原理出发，而不是从两个系统已经具备哪些功能出发。</p>
+<p>数据工程过程中，实际上存在四种不同性质的工作：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工作性质</th>
+<th>核心问题</th>
+<th>适合的载体</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Knowledge Discovery</td>
+<td>已有哪些知识、资产及依赖关系？</td>
+<td>知识图谱</td>
+</tr>
+<tr>
+<td>Knowledge Engineering</td>
+<td>如何建设、修正、积累知识？</td>
+<td>Reef + Human / Agent</td>
+</tr>
+<tr>
+<td>Data Engineering</td>
+<td>如何设计模型、研发 SQL、配置和调试作业？</td>
+<td>Reef + DF / BI / DB</td>
+</tr>
+<tr>
+<td>Data Validation</td>
+<td>实际运行结果是否符合业务预期？</td>
+<td>Reef + 实际运行环境</td>
+</tr>
+</tbody></table>
+</div><p>知识图谱擅长表达<strong>知识之间的关系</strong>；Git Workspace 擅长管理<strong>知识和工程资产的建设与演进</strong>。</p>
+<p>例如，同一份 ETL SQL：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Reef</th>
+<th>知识图谱平台</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>源代码阅读</td>
+<td>支持</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>SQL 修改与研发</td>
+<td>核心能力</td>
+<td>非核心能力</td>
+</tr>
+<tr>
+<td>Git Diff / Review</td>
+<td>原生支持</td>
+<td>文档未披露等价能力</td>
+</tr>
+<tr>
+<td>多厂商并行实现</td>
+<td>按 Task 集中维护</td>
+<td>需要补充适用关系</td>
+</tr>
+<tr>
+<td>历史版本与分支</td>
+<td>原生支持</td>
+<td>全图时序快照尚在规划</td>
+</tr>
+<tr>
+<td>上下游依赖分析</td>
+<td>依赖已有知识及工具</td>
+<td>核心能力</td>
+</tr>
+<tr>
+<td>字段级血缘</td>
+<td>不自行建设</td>
+<td>核心能力</td>
+</tr>
+<tr>
+<td>实际数据调试</td>
+<td>调用 DF / DB</td>
+<td>不应替代原生调试</td>
+</tr>
+</tbody></table>
+</div><p>因此，Reef 和知识图谱平台不是简单的文件知识库与图数据库之间的竞争关系。</p>
+<p><strong>Reef 更偏向 Knowledge Engineering，知识图谱平台更偏向 Knowledge Discovery、Knowledge Serving 与 Knowledge Governance。</strong></p>
+<hr>
+<h1>三、重新设计 Reef 整体架构</h1>
+<p>建议在当前四域架构的基础上，引入外部知识服务能力，但不改变原有的专业责任体系。</p>
+<figure class="diagram" data-mermaid="2"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="583" height="953" viewBox="0 0 583 953" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="T &lt;--&gt; E" d="M179.5 84 L179.5 111.5 L179.5 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr2)" marker-end="url(#arr2)"/><path data-edge="E &lt;--&gt; R" d="M143.1 241 L123.5 268.5 L123.5 296" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr2)" marker-end="url(#arr2)"/><path data-edge="E &lt;--&gt; K" d="M219.6 241 L241.3 268.5 L241.3 389 L241.3 519.5 L264.6 557" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr2)" marker-end="url(#arr2)"/><path data-edge="R &lt;--&gt; K" d="M212.5 430.4 L403.8 519.5 L380.4 557" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr2)" marker-end="url(#arr2)"/><path data-edge="R &lt;--&gt; D" d="M123.5 482 L123.5 519.5 L123.5 650 L123.5 770.5 L165.9 798" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr2)" marker-end="url(#arr2)"/><path data-edge="K &lt;--&gt; D" d="M322.5 743 L322.5 770.5 L303.4 798" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr2)" marker-end="url(#arr2)"/><rect x="59" y="24" width="241" height="60" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="179.5" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">任务协作域 · TFS</text><text x="179.5" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">需求 · 任务 · 责任 · 审批 · 验收</text><rect x="24" y="139" width="311" height="102" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="179.5" y="163.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">专业执行域 · Human / Agent</text><text x="179.5" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">产品 · 模型设计 · 数据开发</text><text x="179.5" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">工具研发 · 实施验证 · Skill / Tool</text><text x="179.5" y="226.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">专业判断 · 人工审批 · 增量研发 · 实施验证</text><rect x="34.5" y="296" width="178" height="186" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="123.5" y="320.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef / Git</text><text x="123.5" y="341.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">共享资产域</text><text x="123.5" y="362.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策与指标业务知识</text><text x="123.5" y="383.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">源系统与数据模型</text><text x="123.5" y="404.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">ETL / BI 工程资产</text><text x="123.5" y="425.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">实施经验与验证方法</text><text x="123.5" y="446.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Agent / Skill / MCP</text><text x="123.5" y="467.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">版本 · 发布 · 适配回流</text><rect x="222" y="557" width="201" height="186" rx="7" data-node="K" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="322.5" y="581.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识图谱平台</text><text x="322.5" y="602.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">外部知识服务</text><text x="322.5" y="623.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">统一知识目录</text><text x="322.5" y="644.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">混合检索 / GraphRAG</text><text x="322.5" y="665.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识关联与资产发现</text><text x="322.5" y="686.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">变更影响分析</text><text x="322.5" y="707.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">血缘追溯 / OpenMetadata</text><text x="322.5" y="728.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">规则查询与知识治理</text><rect x="125.8" y="798" width="270" height="123" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="260.8" y="822.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">实际运行域 · DEV / UAT / 医院现场</text><text x="260.8" y="843.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DF：作业 / 调度</text><text x="260.8" y="864.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">BI：指标 / 画布</text><text x="260.8" y="885.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DB：数据 / 模型</text><text x="260.8" y="906.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">实际执行 · 检出 · 对账 · 验证 · 诊断</text><rect x="256.3" y="509.5" width="295" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="403.8" y="523.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">版本引用 · 资产查询 · 受控入图 · 知识回流</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  T[&quot;任务协作域 · TFS&lt;br/&gt;需求 · 任务 · 责任 · 审批 · 验收&quot;]
+  E[&quot;专业执行域 · Human / Agent&lt;br/&gt;产品 · 模型设计 · 数据开发&lt;br/&gt;工具研发 · 实施验证 · Skill / Tool&lt;br/&gt;专业判断 · 人工审批 · 增量研发 · 实施验证&quot;]
+  R[&quot;Reef / Git&lt;br/&gt;共享资产域&lt;br/&gt;政策与指标业务知识&lt;br/&gt;源系统与数据模型&lt;br/&gt;ETL / BI 工程资产&lt;br/&gt;实施经验与验证方法&lt;br/&gt;Agent / Skill / MCP&lt;br/&gt;版本 · 发布 · 适配回流&quot;]
+  K[&quot;知识图谱平台&lt;br/&gt;外部知识服务&lt;br/&gt;统一知识目录&lt;br/&gt;混合检索 / GraphRAG&lt;br/&gt;知识关联与资产发现&lt;br/&gt;变更影响分析&lt;br/&gt;血缘追溯 / OpenMetadata&lt;br/&gt;规则查询与知识治理&quot;]
+  D[&quot;实际运行域 · DEV / UAT / 医院现场&lt;br/&gt;DF：作业 / 调度&lt;br/&gt;BI：指标 / 画布&lt;br/&gt;DB：数据 / 模型&lt;br/&gt;实际执行 · 检出 · 对账 · 验证 · 诊断&quot;]
+  T &lt;--&gt; E
+  E &lt;--&gt; R
+  E &lt;--&gt; K
+  R &lt;--&gt;|版本引用 · 资产查询 · 受控入图 · 知识回流| K
+  R &lt;--&gt; D
+  K &lt;--&gt; D</code></pre></details></figure>
+<p>这套架构有几个关键变化：</p>
+<p>第一，知识图谱平台成为 Reef 可调用的公共知识服务，而不是 Reef 的上层研发控制器。</p>
+<p>第二，Human 和 Agent 既可以阅读 Git 中完整的工程上下文，也可以通过知识图谱发现关联资产。</p>
+<p>第三，知识图谱中不存在的知识，Agent 可以继续通过 Git、DF、BI、DB 获取，不应将是否入图作为研发准入条件。</p>
+<p>第四，研发结果首先经过实际环境验证，再形成可复用工程资产，并按需要同步到知识图谱。</p>
+<hr>
+<h1>四、最重要的问题：知识的权威来源</h1>
+<p>这是两者对接过程中最需要解决的问题，甚至比 API、MCP 接入更重要。</p>
+<p>目前知识图谱平台使用：</p>
+<ul>
+<li>MinIO 保存原始文件和工程产物。</li>
+<li>Neo4j 保存业务语义和关系。</li>
+<li>OpenMetadata 保存表、列元数据及技术血缘。</li>
+<li>PostgreSQL 保存平台控制信息。</li>
+</ul>
+<p>而 Reef 使用 Git 保存政策、指标、模型、SQL、配置等资产。</p>
+<p>两边已经出现了一定程度的知识重叠。如果处理不好，就会形成两个独立维护的知识库。</p>
+<h2>1. 按知识性质确定唯一维护入口</h2>
+<p>建议采用以下责任划分：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>资产类型</th>
+<th>建议权威维护位置</th>
+<th>知识图谱平台作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策原文</td>
+<td>正式政策来源及固定归档</td>
+<td>目录、原文预览、条款定位</td>
+</tr>
+<tr>
+<td>政策解读</td>
+<td>Reef <code>01-policies</code></td>
+<td>检索、关联指标</td>
+</tr>
+<tr>
+<td>指标业务定义</td>
+<td>Reef <code>02-indicators</code>，既有图谱资产需迁移核实</td>
+<td>语义检索、编码映射、关系分析</td>
+</tr>
+<tr>
+<td>源系统业务知识</td>
+<td>Reef <code>03-sources</code></td>
+<td>源系统关联、适配检索</td>
+</tr>
+<tr>
+<td>实际表字段元数据</td>
+<td>DB / OpenMetadata</td>
+<td>直接查询及关联</td>
+</tr>
+<tr>
+<td>标准模型设计</td>
+<td>Reef <code>04-models</code></td>
+<td>模型目录、关系检索</td>
+</tr>
+<tr>
+<td>ETL 工程资产</td>
+<td>Reef <code>05-etl</code></td>
+<td>SQL 索引、依赖及血缘</td>
+</tr>
+<tr>
+<td>BI 工程资产</td>
+<td>Reef <code>06-bi</code></td>
+<td>指标实现、画布关联</td>
+</tr>
+<tr>
+<td>实际运行配置</td>
+<td>DF / BI</td>
+<td>按授权查询或采集</td>
+</tr>
+<tr>
+<td>数据应用场景</td>
+<td>Reef <code>07-use-cases</code></td>
+<td>资产发现及方案组合</td>
+</tr>
+<tr>
+<td>技术血缘</td>
+<td>OpenMetadata</td>
+<td>图谱关联及可视化</td>
+</tr>
+<tr>
+<td>实施经验</td>
+<td>Reef 对应资产及 <code>08-knowledge</code></td>
+<td>检索和适用性推荐</td>
+</tr>
+<tr>
+<td>任务及审批事实</td>
+<td>TFS</td>
+<td>必要引用</td>
+</tr>
+<tr>
+<td>实际验证结果</td>
+<td>实际环境及授权证据</td>
+<td>按需索引验证结论</td>
+</tr>
+</tbody></table>
+</div><p>这是一种目标设计，不代表知识图谱平台现有资产已经按照这些归属完成迁移。</p>
+<p>对于平台已经治理成熟的指标编码映射、规则等公共知识，应先确认其维护责任。如果决定由平台负责，则 Reef 只引用或者保留固定版本快照，而不是再维护一份独立规则。</p>
+<h2>2. 不建议建设双向自动同步</h2>
+<p><strong>不推荐：两边独立维护</strong></p>
+<figure class="diagram" data-mermaid="3"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="403" height="116" viewBox="0 0 403 116" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="R &lt;--&gt; K" d="M136 54 L197.5 54 L259 54" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr3)" marker-end="url(#arr3)"/><rect x="24" y="24" width="112" height="60" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="80" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef / Git</text><text x="80" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">在线修改 A</text><rect x="259" y="24" width="112" height="60" rx="7" data-node="K" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="315" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识图谱</text><text x="315" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">在线修改 B</text><rect x="162.5" y="44" width="70" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="197.5" y="58" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">双向同步</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart LR
+  R[&quot;Reef / Git&lt;br/&gt;在线修改 A&quot;] &lt;--&gt;|双向同步| K[&quot;知识图谱&lt;br/&gt;在线修改 B&quot;]</code></pre></details></figure>
+<p>版本冲突 · 内容漂移 · 责任不明确</p>
+<p><strong>推荐：权威资产与知识投影</strong></p>
+<figure class="diagram" data-mermaid="4"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="654" height="159" viewBox="0 0 654 159" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr4" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="R --&gt; K" d="M139 70.3 L200.5 54 L262 54" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="K --&gt; H" d="M374 54 L435.5 54 L497 69.6" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="H --&gt; R" d="M497 101.4 L435.5 117 L318 117 L200.5 117 L139 100.7" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><rect x="24" y="55.5" width="115" height="60" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="81.5" y="80" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef / Git</text><text x="81.5" y="101" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">维护与版本化</text><rect x="262" y="24" width="112" height="60" rx="7" data-node="K" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="318" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识图谱</text><text x="318" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">索引与关联</text><rect x="497" y="63.5" width="125" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="559.5" y="90.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Human / Agent</text><rect x="165.5" y="44" width="70" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="200.5" y="58" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">受控入图</text><rect x="400.5" y="44" width="70" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="435.5" y="58" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">发现问题</text><rect x="283" y="107" width="70" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="318" y="121" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">修正真源</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart LR
+  R[&quot;Reef / Git&lt;br/&gt;维护与版本化&quot;] --&gt;|受控入图| K[&quot;知识图谱&lt;br/&gt;索引与关联&quot;]
+  K --&gt;|发现问题| H[&quot;Human / Agent&quot;]
+  H --&gt;|修正真源| R</code></pre></details></figure>
+<p>对 Reef 所拥有的工程资产，知识图谱中的内容应当是可追溯、可重建的知识投影。</p>
+<p>建议入图资产至少可以追溯：</p>
+<pre><code class="undefinedyaml">source:
+  repository: winning-dps-reef
+  commit: &lt;commit-sha&gt;
+  path: &lt;asset-path&gt;
+</code></pre>
+<p>适用条件、业务标识等优先读取现有资产内容，不为每个文件强制新增一份 YAML。</p>
+<p>对于 OpenMetadata 等外部权威知识，则反向由 Reef 查询、引用或保存必要快照。</p>
+<p>这才符合 <strong>One Rule One Owner</strong> 原则。</p>
+<hr>
+<h1>五、具体功能如何取舍</h1>
+<h2>1. 优先对接的功能</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>KA-03</td>
+<td>统一知识检索</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>KA-06</td>
+<td>影响分析</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>KA-07</td>
+<td>血缘追溯</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>CAT-INDICATOR</td>
+<td>指标检索及编码映射</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>CAT-MODEL</td>
+<td>表及字段元数据</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>CAT-ETL</td>
+<td>已有 SQL 及工程实现检索</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>KG-04 / AU-02</td>
+<td>规则查询及确定性校验</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>KA-04</td>
+<td>GraphRAG 证据化问答</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>KG-01 / KG-02</td>
+<td>政策原文管理及复核</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>AU-07 / KG-08</td>
+<td>专科入图及知识审核</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>AU-08</td>
+<td>OpenMetadata 血缘接入</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>AU-09</td>
+<td>工程成果回流</td>
+<td>P1，需调整入口</td>
+</tr>
+<tr>
+<td>AU-01</td>
+<td>独立 Skill / API 能力</td>
+<td>按需复用</td>
+</tr>
+<tr>
+<td>KA-08</td>
+<td>方案组装器</td>
+<td>P2，目前为原型</td>
+</tr>
+</tbody></table>
+</div><p>这里我特别看重 KA-06 和 KA-07，因为这两项能力仅靠 Markdown、目录结构和 Agent 文件检索，很难高效实现。</p>
+<h2>2. 暂不对接的功能</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模块或机制</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AU-03 自动化任务中心</td>
+<td>与 Reef 专业角色驱动的协作模式存在重叠</td>
+</tr>
+<tr>
+<td>AUTO_START</td>
+<td>不由 TFS 子任务直接触发固定开发流水线</td>
+</tr>
+<tr>
+<td>20 步固定研发流程</td>
+<td>不能充分体现已有资产复用与最小增量研发</td>
+</tr>
+<tr>
+<td>AU-03 绑定的 Gate 1 / 2 / 3</td>
+<td>Reef 已定义独立业务审批及专业验收机制</td>
+</tr>
+<tr>
+<td>自动建表、自动创建作业</td>
+<td>按实际研发需求，由专业角色调用原生工具</td>
+</tr>
+<tr>
+<td>自动打包提交 TFS / Git</td>
+<td>保留 Git 原生研发与版本管理方式</td>
+</tr>
+</tbody></table>
+</div><p>知识图谱平台的 16 个 Skill 不必全部舍弃，也不必整体迁入 Reef。</p>
+<p>例如政策提取、指标规则校验等能力，可以在独立输入、输出和证据契约明确后复用。关键是解除与 AU-03 流程的强绑定。</p>
+<hr>
+<h1>六、结合 Reef 两个核心子流程分析</h1>
+<p>我认为知识图谱平台最大的实际价值，应当体现在数据开发和实施验证这两个流程中。</p>
+<h2>1. 数据开发流程</h2>
+<figure class="diagram" data-mermaid="5"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="1761" height="903" viewBox="0 0 1761 903" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr5" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="64.9" y="24" width="1425.5" height="693" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="777.6" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">Reef 数据开发 · 研发主流程</text><rect x="24" y="772" width="1690" height="99" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="869" y="790" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">知识图谱 · 按需提供上下文</text><path data-edge="R1 --&gt; R2" d="M816.3 95.5 L888 123 L888 150.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="R2 --&gt; R3" d="M934.7 194.5 L993 222 L993 249.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="R3 --&gt; R4" d="M1036.5 293.5 L1090.9 321 L1090.9 348.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="R4 --&gt; R5" d="M1134.4 392.5 L1188.8 420 L1188.8 447.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="R5 --&gt; R6" d="M1230.6 491.5 L1283 519 L1283 546.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="R6 --&gt; R7" d="M1324.9 590.5 L1377.3 618 L1377.3 645.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="R1 &lt;--&gt; K1" d="M662.3 81.2 L140.8 123 L140.8 172.5 L140.8 222 L140.8 271.5 L140.8 321 L140.8 370.5 L140.8 420 L140.8 469.5 L140.8 519 L140.8 568.5 L140.8 618 L140.8 667.5 L140.8 717 L140.8 744.5 L140.8 772 L140.8 799.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr5)" marker-end="url(#arr5)"/><path data-edge="R2 &lt;--&gt; K2" d="M798.5 181.6 L398.8 222 L398.8 271.5 L398.8 321 L398.8 370.5 L398.8 420 L398.8 469.5 L398.8 519 L398.8 568.5 L398.8 618 L398.8 667.5 L398.8 717 L398.8 744.5 L398.8 772 L398.8 799.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr5)" marker-end="url(#arr5)"/><path data-edge="R3 &lt;--&gt; K3" d="M903.5 283 L608.8 321 L608.8 370.5 L608.8 420 L608.8 469.5 L608.8 519 L608.8 568.5 L608.8 618 L608.8 667.5 L608.8 717 L608.8 744.5 L608.8 772 L608.8 799.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr5)" marker-end="url(#arr5)"/><path data-edge="R4 &lt;--&gt; K4" d="M1016.1 383.4 L804.5 420 L804.5 469.5 L804.5 519 L804.5 568.5 L804.5 618 L804.5 667.5 L804.5 717 L804.5 744.5 L804.5 772 L804.5 799.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr5)" marker-end="url(#arr5)"/><path data-edge="R5 &lt;--&gt; K5" d="M1121 487.3 L1000.3 519 L1000.3 568.5 L1000.3 618 L1000.3 667.5 L1000.3 717 L1000.3 744.5 L1000.3 772 L1000.3 799.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr5)" marker-end="url(#arr5)"/><path data-edge="R6 &lt;--&gt; K6" d="M1241.1 590.5 L1188.8 618 L1188.8 667.5 L1188.8 717 L1188.8 744.5 L1188.8 772 L1188.8 799.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr5)" marker-end="url(#arr5)"/><path data-edge="R7 &lt;--&gt; K7" d="M1377.3 689.5 L1377.3 717 L1377.3 744.5 L1377.3 772 L1377.3 799.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr5)" marker-end="url(#arr5)"/><rect x="662.3" y="51.5" width="193.5" height="44" rx="7" data-node="R1" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="759" y="78.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">01 已审批的指标业务定义</text><rect x="798.5" y="150.5" width="179" height="44" rx="7" data-node="R2" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="888" y="177.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">02 分析已有实现与差异</text><rect x="903.5" y="249.5" width="179" height="44" rx="7" data-node="R3" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="993" y="276.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">03 设计或复用数据模型</text><rect x="1016.1" y="348.5" width="149.5" height="44" rx="7" data-node="R4" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1090.9" y="375.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">04 编写及修改 SQL</text><rect x="1121" y="447.5" width="135.5" height="44" rx="7" data-node="R5" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1188.8" y="474.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">05 配置 ETL / BI</text><rect x="1208" y="546.5" width="150" height="44" rx="7" data-node="R6" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1283" y="573.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">06 实际调试与验证</text><rect x="1293.8" y="645.5" width="167" height="44" rx="7" data-node="R7" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1377.3" y="672.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">07 Git Commit / Push</text><rect x="47" y="799.5" width="187.5" height="44" rx="7" data-node="K1" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="140.8" y="826.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标语义及相似指标检索</text><rect x="298" y="799.5" width="201.5" height="44" rx="7" data-node="K2" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="398.8" y="826.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">历史 SQL、模型、已有标签</text><rect x="529.5" y="799.5" width="158.5" height="44" rx="7" data-node="K3" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="608.8" y="826.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">字段定义、模型依赖</text><rect x="718" y="799.5" width="173" height="44" rx="7" data-node="K4" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="804.5" y="826.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">源系统知识、上游血缘</text><rect x="921" y="799.5" width="158.5" height="44" rx="7" data-node="K5" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1000.3" y="826.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">已有作业及技术口径</text><rect x="1109.5" y="799.5" width="158.5" height="44" rx="7" data-node="K6" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1188.8" y="826.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">规则校验、依赖检查</text><rect x="1298" y="799.5" width="158.5" height="44" rx="7" data-node="K7" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1377.3" y="826.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">已验证资产受控入图</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  subgraph R[&quot;Reef 数据开发 · 研发主流程&quot;]
+    R1[&quot;01 已审批的指标业务定义&quot;]
+    R2[&quot;02 分析已有实现与差异&quot;]
+    R3[&quot;03 设计或复用数据模型&quot;]
+    R4[&quot;04 编写及修改 SQL&quot;]
+    R5[&quot;05 配置 ETL / BI&quot;]
+    R6[&quot;06 实际调试与验证&quot;]
+    R7[&quot;07 Git Commit / Push&quot;]
+    R1 --&gt; R2 --&gt; R3 --&gt; R4 --&gt; R5 --&gt; R6 --&gt; R7
+  end
+  subgraph K[&quot;知识图谱 · 按需提供上下文&quot;]
+    K1[&quot;指标语义及相似指标检索&quot;]
+    K2[&quot;历史 SQL、模型、已有标签&quot;]
+    K3[&quot;字段定义、模型依赖&quot;]
+    K4[&quot;源系统知识、上游血缘&quot;]
+    K5[&quot;已有作业及技术口径&quot;]
+    K6[&quot;规则校验、依赖检查&quot;]
+    K7[&quot;已验证资产受控入图&quot;]
+  end
+  R1 &lt;--&gt; K1
+  R2 &lt;--&gt; K2
+  R3 &lt;--&gt; K3
+  R4 &lt;--&gt; K4
+  R5 &lt;--&gt; K5
+  R6 &lt;--&gt; K6
+  R7 &lt;--&gt; K7</code></pre></details></figure>
+<p>研发人员或者 Agent 不再需要从大量文件中盲目查找相关 SQL、模型和指标，而是先通过图谱发现候选资产，然后加载 Reef 中的完整实现。</p>
+<p>重要的是：</p>
+<ul>
+<li>有已有模型就复用，不强制重新建模。</li>
+<li>有已有 SQL 就分析差异，不强制重新生成。</li>
+<li>只有指标评价阈值变化，不必重新建设 ETL。</li>
+<li>图谱提供关联知识，但实际研发决策仍由专业角色负责。</li>
+</ul>
+<p>知识图谱为研发提供上下文，而不决定研发流程。</p>
+<h2>2. 实施验证流程</h2>
+<p>这个场景可能比自动生成 SQL 更适合知识图谱。</p>
+<figure class="diagram" data-mermaid="6"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="718" height="832" viewBox="0 0 718 832" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr6" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M355.9 84 L355.9 111.5 L355.9 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="B --&gt; C" d="M355.9 220 L355.9 247.5 L355.9 275" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="C --&gt; D" d="M355.9 335 L355.9 362.5 L355.9 390" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="D --&gt; E" d="M355.9 450 L355.9 477.5 L355.9 505" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="E --&gt; F" d="M355.9 549 L355.9 576.5 L355.9 604" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="F --&gt; G" d="M265.7 664 L183 691.5 L183 719" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="F --&gt; H" d="M446.1 664 L528.8 691.5 L528.8 729.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><rect x="220.9" y="24" width="270" height="60" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="355.9" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">医院现场实施需求</text><text x="355.9" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标范围 · 厂商 · 产品 · 版本 · 环境</text><rect x="200.4" y="139" width="311" height="81" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="355.9" y="163.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识图谱：检索候选实现</text><text x="355.9" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">已有作业 · 源系统组合 · 模型依赖 · 历史适</text><text x="355.9" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">配</text><rect x="200.6" y="275" width="310.5" height="60" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="355.9" y="299.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef：筛选最小改动量的实现</text><text x="355.9" y="320.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">兼容性检查 · Git Tag / Commit · Task 差异</text><rect x="227.1" y="390" width="257.5" height="60" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="355.9" y="414.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">选择目标环境</text><text x="355.9" y="435.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">10-config/env · DF / BI / DB 连接</text><rect x="269.4" y="505" width="173" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="355.9" y="532" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">适配、配置与实际调试</text><rect x="195.6" y="604" width="320.5" height="60" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="355.9" y="628.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">生成检出表 · 独立验证 · 数据对账</text><text x="355.9" y="649.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务系统 → HDW → ODR → BI（按实际依赖）</text><rect x="24" y="719" width="318" height="81" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="183" y="743.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">FAIL</text><text x="183" y="764.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">结合图谱血缘定位问题，反馈责任角色，修复</text><text x="183" y="785.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">并复验。</text><rect x="372" y="729.5" width="313.5" height="60" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="528.8" y="754" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">PASS</text><text x="528.8" y="775" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Git 交付、TFS 验收、适用条件及知识回流。</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  A[&quot;医院现场实施需求&lt;br/&gt;指标范围 · 厂商 · 产品 · 版本 · 环境&quot;]
+  B[&quot;知识图谱：检索候选实现&lt;br/&gt;已有作业 · 源系统组合 · 模型依赖 · 历史适配&quot;]
+  C[&quot;Reef：筛选最小改动量的实现&lt;br/&gt;兼容性检查 · Git Tag / Commit · Task 差异&quot;]
+  D[&quot;选择目标环境&lt;br/&gt;10-config/env · DF / BI / DB 连接&quot;]
+  E[&quot;适配、配置与实际调试&quot;]
+  F[&quot;生成检出表 · 独立验证 · 数据对账&lt;br/&gt;业务系统 → HDW → ODR → BI（按实际依赖）&quot;]
+  A --&gt; B --&gt; C --&gt; D --&gt; E --&gt; F
+  F --&gt; G[&quot;FAIL&lt;br/&gt;结合图谱血缘定位问题，反馈责任角色，修复并复验。&quot;]
+  F --&gt; H[&quot;PASS&lt;br/&gt;Git 交付、TFS 验收、适用条件及知识回流。&quot;]</code></pre></details></figure>
+<p>尤其是新医院实施时，可以基于知识图谱回答：</p>
+<ul>
+<li>已经有哪些医院或者系统组合实现过这套指标？</li>
+<li>当前医院与已有公版实现有哪些源系统差异？</li>
+<li>某张 HDW 表由哪些作业和源表提供？</li>
+<li>某个字段缺失，会影响哪些指标？</li>
+<li>某个 Task 是否存在其他厂商的兼容实现？</li>
+<li>哪些工程资产能够直接复用，哪些需要适配？</li>
+</ul>
+<p>但是，图谱只能帮助筛选候选，不能直接证明某个现场兼容，更不能证明数据正确。</p>
+<p>最终仍然要通过实际环境中的检出、对账及业务验证完成验收。</p>
+<hr>
+<h1>七、知识图谱平台自身需要补充哪些能力？</h1>
+<p>这是我阅读现有实现后认为最值得深入研究的部分。</p>
+<p>现有平台已经能比较好地表达：</p>
+<pre><code class="undefinedtext">政策 → 指标 → 模型 → ETL → BI 画布
+</code></pre>
+<p>但 Reef 需要解决的问题，不仅是资产之间的依赖关系，还包括<strong>同一个业务目标下，多套技术实现的适用性和复用关系</strong>。</p>
+<h2>1. 从资产血缘扩展到实现适用性</h2>
+<p>以 Reef 的神经系统专业标签前置作业为例：</p>
+<pre><code class="undefinedtext">05-etl/label-prep/specialty-qc/
+└── 神经系统专业/
+    ├── jobs/
+    │   ├── winning-5x/
+    │   └── winning-60/
+    └── neu_qctag_inp_ep_cse/
+        ├── winning-5x.sql
+        ├── winning-60.sql
+        └── ...
+</code></pre>
+<p>知识图谱需要能够区分同一个业务加工任务下的不同实现。</p>
+<figure class="diagram" data-mermaid="7"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="452" height="487" viewBox="0 0 452 487" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr7" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M222 68 L222 95.5 L222 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="B --&gt; C" d="M160.8 177.8 L80 210.5 L80 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="B --&gt; D" d="M222 183 L222 210.5 L222 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="B --&gt; E" d="M283.3 177.8 L364 210.5 L364 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="C --&gt; F" d="M80 298 L80 325.5 L80 353" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="D --&gt; G" d="M222 298 L222 325.5 L222 353" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="E --&gt; H" d="M364 298 L364 325.5 L364 353" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><rect x="164.5" y="24" width="115" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标业务定义</text><rect x="160.8" y="123" width="122.5" height="60" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="147.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">标准加工 Task</text><text x="222" y="168.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">统一目标契约</text><rect x="24" y="238" width="112" height="60" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="80" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Winning 5X</text><text x="80" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">公版实现</text><rect x="166" y="238" width="112" height="60" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Winning 60</text><text x="222" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">公版实现</text><rect x="308" y="238" width="112" height="60" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="364" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">第三方组合</text><text x="364" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">适配实现</text><rect x="24" y="353" width="112" height="102" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="80" y="377.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">系统组合</text><text x="80" y="398.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">表字段依赖</text><text x="80" y="419.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">兼容版本</text><text x="80" y="440.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">验证证据</text><rect x="166" y="353" width="112" height="102" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="377.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">系统组合</text><text x="222" y="398.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">表字段依赖</text><text x="222" y="419.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">兼容版本</text><text x="222" y="440.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">验证证据</text><rect x="308" y="353" width="112" height="102" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="364" y="377.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">系统组合</text><text x="364" y="398.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">表字段依赖</text><text x="364" y="419.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">兼容版本</text><text x="364" y="440.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">验证证据</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  A[&quot;指标业务定义&quot;] --&gt; B[&quot;标准加工 Task&lt;br/&gt;统一目标契约&quot;]
+  B --&gt; C[&quot;Winning 5X&lt;br/&gt;公版实现&quot;]
+  B --&gt; D[&quot;Winning 60&lt;br/&gt;公版实现&quot;]
+  B --&gt; E[&quot;第三方组合&lt;br/&gt;适配实现&quot;]
+  C --&gt; F[&quot;系统组合&lt;br/&gt;表字段依赖&lt;br/&gt;兼容版本&lt;br/&gt;验证证据&quot;]
+  D --&gt; G[&quot;系统组合&lt;br/&gt;表字段依赖&lt;br/&gt;兼容版本&lt;br/&gt;验证证据&quot;]
+  E --&gt; H[&quot;系统组合&lt;br/&gt;表字段依赖&lt;br/&gt;兼容版本&lt;br/&gt;验证证据&quot;]</code></pre></details></figure>
+<p>目标知识关系示意，第三方组合为示例，不代表已存在对应实现。</p>
+<p>需要补充或核实平台本体能否表达以下知识：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>知识对象</th>
+<th>关键内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>业务源系统</td>
+<td>HIS、EMR、病案、手麻等</td>
+</tr>
+<tr>
+<td>厂商及产品</td>
+<td>厂商、产品、兼容族</td>
+</tr>
+<tr>
+<td>系统版本</td>
+<td>实际版本、关键结构差异</td>
+</tr>
+<tr>
+<td>系统组合</td>
+<td>一个作业依赖的多个业务系统组合</td>
+</tr>
+<tr>
+<td>加工 Task</td>
+<td>稳定的加工目标及数据契约</td>
+</tr>
+<tr>
+<td>技术实现</td>
+<td>对应 SQL、Job、适用条件</td>
+</tr>
+<tr>
+<td>验证依据</td>
+<td>验证版本、适用范围、已知限制</td>
+</tr>
+</tbody></table>
+</div><p>不一定需要新增七类图谱节点。应当先检查现有 <code>ontology.yaml</code> 的 48 类节点和 45 类关系是否已经能够承载这些语义。</p>
+<h2>2. 数据链路不能局限于固定四层</h2>
+<p>平台当前重点展示：</p>
+<pre><code class="undefinedtext">ADS → DWS → HDW → ODS
+</code></pre>
+<p>这是其中一种反向追溯路径，但不是 Reef 所有数据产品的实际链路。</p>
+<p>Reef 的实际情况包括：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>数据链路</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HDW 直接集成</td>
+<td>业务系统 → HDW</td>
+</tr>
+<tr>
+<td>湖仓集成</td>
+<td>业务系统 → 数据湖 → HDW</td>
+</tr>
+<tr>
+<td>标签前置源数据同步</td>
+<td>业务系统 → 独立 ODS → HDW 标签表</td>
+</tr>
+<tr>
+<td>标签前置复用</td>
+<td>HDW → HDW 标签表</td>
+</tr>
+<tr>
+<td>ODR 加工</td>
+<td>HDW → DWS / ADS</td>
+</tr>
+<tr>
+<td>非 BI 数据应用</td>
+<td>HDW → 数据服务 → 患者 360</td>
+</tr>
+</tbody></table>
+</div><p>知识图谱应以真实表、字段、作业及依赖关系构建血缘，而不是要求所有资产套入预设的数据层次。</p>
+<h2>3. 不应将专科作为唯一知识边界</h2>
+<p>目前平台大量能力以专业范围、专科入链为入口。这对专科质控非常适合，但 Reef 的范围还包括：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>业务领域</th>
+<th>知识特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>医疗质量指标</td>
+<td>政策、专科、标签及指标</td>
+</tr>
+<tr>
+<td>运营决策</td>
+<td>运营主题、业务对象、分析场景</td>
+</tr>
+<tr>
+<td>公立医院绩效考核</td>
+<td>年度政策、评价口径及考核要求</td>
+</tr>
+<tr>
+<td>公共数据模型</td>
+<td>跨专科、跨产品复用</td>
+</tr>
+<tr>
+<td>非 BI 数据应用</td>
+<td>患者 360、业务数据服务等</td>
+</tr>
+</tbody></table>
+</div><p>应该允许一个公共模型、一个 ETL Task 或一个原子指标被多个业务领域引用，而不是按专业重复入图、重复维护。</p>
+<p>专业更适合作为检索和治理维度，而不是资产的唯一归属边界。</p>
+<h2>4. 增加面向 Git 的独立知识接入能力</h2>
+<p>目前 AU-09 回流主要支持：</p>
+<ul>
+<li>WinKnow 报表附件。</li>
+<li>AU-03 结单有效代次的成果包。</li>
+</ul>
+<p>这意味着它还不能直接证明支持 Reef 的研发成果回流。</p>
+<p>建议为现有入图机制增加独立的 Git 资产来源。</p>
+<figure class="diagram" data-mermaid="8"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="366" height="840" viewBox="0 0 366 840" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr8" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M193.1 68 L193.1 95.5 L193.1 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr8)"/><path data-edge="B --&gt; C" d="M193.1 167 L193.1 194.5 L193.1 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr8)"/><path data-edge="C --&gt; D" d="M193.1 266 L193.1 293.5 L193.1 321" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr8)"/><path data-edge="D --&gt; E" d="M193.1 365 L193.1 392.5 L193.1 420" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr8)"/><path data-edge="E --&gt; F" d="M193.1 464 L193.1 491.5 L193.1 519" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr8)"/><path data-edge="F --&gt; G" d="M156.6 589.4 L117.8 626.9 L117.8 664.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr8)"/><path data-edge="F --&gt; H" d="M229.6 589.4 L268.5 626.9 L268.5 664.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr8)"/><path data-edge="G --&gt; I" d="M117.8 708.4 L117.8 735.9 L117.8 763.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr8)"/><rect x="124.6" y="24" width="137" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="193.1" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef 已确认资产</text><rect x="127.6" y="123" width="131" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="193.1" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">固定 Git Commit</text><rect x="113.9" y="222" width="158.5" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="193.1" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">提取变更范围及资产</text><rect x="85.4" y="321" width="215.5" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="193.1" y="348" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">复用现有 Loader 和映射契约</text><rect x="128.4" y="420" width="129.5" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="193.1" y="447" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">干跑及差异预检</text><path d="M193.1 519 L270.4 554.2 L193.1 589.4 L115.8 554.2 Z" data-node="F" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="193.1" y="559.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">必要审核</text><rect x="61.8" y="664.4" width="112" height="44" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="117.8" y="691.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">正式入图</text><rect x="203.8" y="664.4" width="129.5" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="268.5" y="691.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">反馈资产维护者</text><rect x="24" y="763.4" width="187.5" height="44" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="117.8" y="790.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">记录来源版本及索引状态</text><rect x="97.3" y="616.9" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="117.8" y="630.9" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">通过</text><rect x="240.8" y="616.9" width="55.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="268.5" y="630.9" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">未通过</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[Reef 已确认资产] --&gt; B[固定 Git Commit]
+    B --&gt; C[提取变更范围及资产]
+    C --&gt; D[复用现有 Loader 和映射契约]
+    D --&gt; E[干跑及差异预检]
+    E --&gt; F{必要审核}
+    F --&gt;|通过| G[正式入图]
+    F --&gt;|未通过| H[反馈资产维护者]
+    G --&gt; I[记录来源版本及索引状态]</code></pre></details></figure>
+<p>第一阶段甚至不需要开发 Git 自动监听机制。</p>
+<p>只需要能够从指定 Commit 提取真实资产，使用现有 AU-07、AU-09 或底层 Loader 完成入图验证即可。</p>
+<p>等入图契约稳定、真实回流需求增加后，再考虑增量同步。</p>
+<hr>
+<h1>八、面向 Agent 的知识访问方式</h1>
+<p>知识图谱平台目前已经有受控 API 和 X-API-Key 机制，但功能介绍中没有明确证明外部 Agent 能够调用全部门户查询能力。</p>
+<p>因此，我建议先核实现有 API，不急于建设新的 MCP Server。</p>
+<figure class="diagram" data-mermaid="9"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="490" height="252" viewBox="0 0 490 252" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr9" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A &lt;--&gt; B" d="M143.1 105 L81.5 132.5 L81.5 160" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr9)" marker-end="url(#arr9)"/><path data-edge="A &lt;--&gt; C" d="M233.8 105 L233.8 132.5 L233.8 160" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr9)" marker-end="url(#arr9)"/><path data-edge="A &lt;--&gt; D" d="M328.7 105 L393.3 132.5 L393.3 160" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr9)" marker-end="url(#arr9)"/><rect x="92.8" y="24" width="282" height="81" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="233.8" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">专业 Agent</text><text x="233.8" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Product / Modeler / Data Engineer /</text><text x="233.8" y="90.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Implementation</text><rect x="24" y="160" width="115" height="60" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="81.5" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Git / Files</text><text x="81.5" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">完整工程资产</text><rect x="169" y="160" width="129.5" height="60" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="233.8" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">KG API / MCP</text><text x="233.8" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识发现与关联</text><rect x="328.5" y="160" width="129.5" height="60" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="393.3" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DF / BI / DB</text><text x="393.3" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">实际操作与验证</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  A[&quot;专业 Agent&lt;br/&gt;Product / Modeler / Data Engineer / Implementation&quot;]
+  A &lt;--&gt; B[&quot;Git / Files&lt;br/&gt;完整工程资产&quot;]
+  A &lt;--&gt; C[&quot;KG API / MCP&lt;br/&gt;知识发现与关联&quot;]
+  A &lt;--&gt; D[&quot;DF / BI / DB&lt;br/&gt;实际操作与验证&quot;]</code></pre></details></figure>
+<p>建议优先验证以下接口能力，名称仅为设计示例，不代表平台当前实际 API：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>候选接口</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>knowledge.search</code></td>
+<td>统一检索</td>
+</tr>
+<tr>
+<td><code>asset.get</code></td>
+<td>查询完整知识对象及来源</td>
+</tr>
+<tr>
+<td><code>indicator.search</code></td>
+<td>指标查重及语义检索</td>
+</tr>
+<tr>
+<td><code>lineage.get</code></td>
+<td>查询上下游表列血缘</td>
+</tr>
+<tr>
+<td><code>impact.analyze</code></td>
+<td>变更影响分析</td>
+</tr>
+<tr>
+<td><code>rules.resolve</code></td>
+<td>获取适用规则</td>
+</tr>
+<tr>
+<td><code>rules.validate</code></td>
+<td>执行确定性校验</td>
+</tr>
+</tbody></table>
+</div><p>其中，<code>rules.resolve</code> 已在功能文档中出现，其余是建议核实或开放的能力。</p>
+<p>对 Agent 而言，结构化查询结果通常比另一层 LLM 生成的 GraphRAG 回答更重要。因为 Agent 需要基于真实证据自行完成专业判断，而不是将另一个 LLM 的结论直接作为事实。</p>
+<p>GraphRAG 可以作为辅助，但不应是唯一入口。</p>
+<hr>
+<h1>九、Reef 现有目录是否需要调整？</h1>
+<p><strong>不建议调整一级目录。</strong></p>
+<p>目前 Reef 的目录已经按照业务语义和工程资产性质进行划分，这套结构并不会因为知识图谱平台出现而失去价值。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Reef 目录</th>
+<th>后续调整方向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>01-policies</code></td>
+<td>保留原件、解读及版本依据</td>
+</tr>
+<tr>
+<td><code>02-indicators</code></td>
+<td>保留业务定义、语义及解析成果，关联图谱资产</td>
+</tr>
+<tr>
+<td><code>03-sources</code></td>
+<td>加强厂商、产品、版本及兼容性知识</td>
+</tr>
+<tr>
+<td><code>04-models</code></td>
+<td>保留设计模型；实际元数据优先查询 OpenMetadata</td>
+</tr>
+<tr>
+<td><code>05-etl</code></td>
+<td>继续作为工程研发及复用主体</td>
+</tr>
+<tr>
+<td><code>06-bi</code></td>
+<td>继续保存 BI 技术实现及配置</td>
+</tr>
+<tr>
+<td><code>07-use-cases</code></td>
+<td>为未来方案组装和资产组合提供业务场景知识</td>
+</tr>
+<tr>
+<td><code>08-knowledge</code></td>
+<td>增加知识图谱平台自身的功能、接口及集成知识</td>
+</tr>
+<tr>
+<td><code>09-agent-assets</code></td>
+<td>按实际需求补充知识图谱接入资产</td>
+</tr>
+<tr>
+<td><code>10-config</code></td>
+<td>必要时增加知识图谱服务的非敏感连接引用</td>
+</tr>
+</tbody></table>
+</div><p>建议将目前的 <code>08-knowledge/BI 知识图谱平台/</code> 逐步规范为与 DF、BI 平级的支撑平台知识目录。</p>
+<pre><code class="undefinedtext">08-knowledge/
+├── df/
+├── bi/
+├── knowledge-graph/
+│   ├── README.md
+│   └── BI知识图谱与全自动开发平台_全景功能介绍_V1.0.html
+├── wxp-mcp/
+├── references/
+├── business/
+├── technical/
+├── implementations/
+└── troubleshooting/
+</code></pre>
+<p>后续只有在取得真实接口、本体、入图契约等资料后，再增加对应文件。不提前初始化大量空目录。</p>
+<hr>
+<h1>十、现有设计文档如何调整？</h1>
+<p>不建议为了知识图谱平台重新设计 Reef，而是进行针对性的架构补充。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>设计文档</th>
+<th>调整内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>01-design-principles.md</code></td>
+<td>现有唯一权威归属、知识即代码、Native First 等原则已基本覆盖，无需新增重复原则</td>
+</tr>
+<tr>
+<td><code>02-workspace-architecture.md</code></td>
+<td>补充知识图谱作为外部知识服务的架构关系</td>
+</tr>
+<tr>
+<td><code>03-roles-and-collaboration.md</code></td>
+<td>补充各专业角色如何消费图谱知识，以及知识建设和回流边界</td>
+</tr>
+<tr>
+<td><code>04-platform-capabilities.md</code></td>
+<td>增加知识图谱平台的能力、API 与 MCP 接入规划</td>
+</tr>
+<tr>
+<td><code>05-source-system-knowledge.md</code></td>
+<td>明确源系统业务知识与实际元数据的关系</td>
+</tr>
+<tr>
+<td><code>06-release-and-implementation-reuse.md</code></td>
+<td>增加图谱辅助选型及 Git 版本化资产入图机制</td>
+</tr>
+<tr>
+<td><code>09-etl-assets-and-directory-design.md</code></td>
+<td>补充 Job / Task / Implementation 与图谱资产的映射</td>
+</tr>
+<tr>
+<td><code>11-policy-indicator-lifecycle.md</code></td>
+<td>增加政策及指标变更时的图谱影响分析和知识同步</td>
+</tr>
+</tbody></table>
+</div><p>当务之急是调整 02、04、06 三份设计。其他文档只在相关契约明确后做必要修改，避免大量重复描述。</p>
+<p>如果后续接口、入图机制及权威归属设计复杂到需要独立维护，再考虑增加专门的知识图谱集成方案。</p>
+<hr>
+<h1>十一、建议实施路线</h1>
+<p>遵循 KISS、YAGNI，我认为不应该立即启动大规模知识图谱集成研发。</p>
+<ol>
+<li><p><strong>第一阶段：知识消费</strong></p>
+<p>获取现有 API 及接口契约，验证指标检索、模型查询、SQL 查询、血缘及影响分析。Reef 继续按照现有方式独立研发。</p>
+<p>验收：Agent 能找到真实资产，并追溯到原始证据。</p>
+</li>
+<li><p><strong>第二阶段：真实研发与实施案例</strong></p>
+<p>选择神经系统专业的一个真实指标和对应标签前置作业，分别走通数据开发与实施验证两个子流程。</p>
+<p>验收：图谱确实减少知识查找、重复研发或问题定位成本。</p>
+</li>
+<li><p><strong>第三阶段：知识回流</strong></p>
+<p>选择一个已验证的 Git Commit，通过现有 Loader 和治理机制完成增量入图。</p>
+<p>验收：图谱资产能定位 Git 版本；重复入图不会产生重复知识，变更可追溯。</p>
+</li>
+<li><p><strong>第四阶段：实施复用增强</strong></p>
+<p>根据真实需求补充系统组合、厂商版本、Task 实现及验证证据之间的关系。</p>
+<p>验收：新医院能够筛选出更准确、改动量更小的已有实现。</p>
+</li>
+</ol>
+<p>现阶段不建设新的同步引擎、图数据库、统一研发编排器或者独立实施选型引擎。</p>
+<hr>
+<h1>十二、最终定位</h1>
+<figure class="diagram" data-mermaid="10"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="278" height="545" viewBox="0 0 278 545" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr10" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="T --&gt; R" d="M134.8 84 L134.8 111.5 L134.8 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr10)"/><path data-edge="R &lt;--&gt; K" d="M163.3 241 L178.6 268.5 L178.6 296" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr10)" marker-end="url(#arr10)"/><path data-edge="R --- D" d="M106.2 241 L90.9 268.5 L90.9 347 L90.9 425.5 L111.9 453" fill="none" stroke="#64748b" stroke-width="1.35"/><path data-edge="K --- D" d="M178.6 398 L178.6 425.5 L157.6 453" fill="none" stroke="#64748b" stroke-width="1.35"/><rect x="78.8" y="24" width="112" height="60" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="134.8" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">TFS</text><text x="134.8" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">任务与责任</text><rect x="77.3" y="139" width="115" height="102" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="134.8" y="163.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef</text><text x="134.8" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识建设</text><text x="134.8" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">研发与验证</text><text x="134.8" y="226.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">资产持续演进</text><rect x="113.9" y="296" width="129.5" height="102" rx="7" data-node="K" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="178.6" y="320.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识图谱</text><text x="178.6" y="341.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识发现</text><text x="178.6" y="362.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">关系与血缘</text><text x="178.6" y="383.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识治理与服务</text><rect x="24" y="453" width="221.5" height="60" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="134.8" y="477.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DF / BI / DB / OpenMetadata</text><text x="134.8" y="498.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">实际执行、数据事实及元数据</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  T[&quot;TFS&lt;br/&gt;任务与责任&quot;] --&gt; R[&quot;Reef&lt;br/&gt;知识建设&lt;br/&gt;研发与验证&lt;br/&gt;资产持续演进&quot;]
+  K[&quot;知识图谱&lt;br/&gt;知识发现&lt;br/&gt;关系与血缘&lt;br/&gt;知识治理与服务&quot;]
+  R &lt;--&gt; K
+  R --- D[&quot;DF / BI / DB / OpenMetadata&lt;br/&gt;实际执行、数据事实及元数据&quot;]
+  K --- D</code></pre></details></figure>
+<p>我认为，Reef 后续的发展方向应更加聚焦：</p>
+<p><strong>以 Git 为工程资产基座，以知识图谱为知识服务，以 Human / Agent 为专业执行主体，以 DF、BI、DB 为实际执行及验证环境，以 TFS 为协作入口。</strong></p>
+<p>知识图谱解决知识找不到、关系不清楚、影响面难以识别的问题；Reef 解决知识如何建设、工程如何研发、现场如何实施、结果如何验证以及成果如何持续积累的问题。</p>
+<p>两者形成知识建设与知识消费的闭环，而不是形成两套相互竞争的自动化开发平台。</p>
+<p><strong>本次尚未核实的关键事项：</strong>知识图谱平台完整 API 清单、<code>ontology.yaml</code> 本体定义、入图映射契约、Git 外部资产接入能力，以及实际部署环境的权限与查询能力。这些需要作为下一步技术对接的依据，不能仅凭功能介绍判定全部可用。</p>
+<p>本次仅完成分析与架构建议，尚未修改仓库。</p>
+</section></article></main></body></html>

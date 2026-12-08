@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="source-blob-sha" content="67652c54665e03b5440fe2167fb0b9a125290c4c"><title>33-2026-12-04-national-baseline-local-overlay</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.archive-note{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding:8px 12px;margin:12px 0 24px}.message.user{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:16px 0 26px}.message.user h2:first-child,.message.assistant h2:first-child{font-size:14px;color:var(--muted);margin:0 0 10px}.message.user p{white-space:pre-wrap}.message.assistant{margin:12px 0 30px}article h3{font-size:17px;margin:24px 0 12px}article h4{font-size:15px}pre{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:auto;line-height:1.5;white-space:pre}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{margin:14px 0;border-left:3px solid var(--border);padding:4px 12px;color:var(--muted)}li{margin:3px 0}a{color:#0d9488;overflow-wrap:anywhere}figure.diagram{max-width:none;overflow:hidden} .svg-scroll{overflow:auto;background:#fff;border-radius:6px;line-height:0;padding:8px;max-width:100%}.svg-scroll svg{display:block;max-width:none;height:auto;margin:auto}details.diagram-source{margin-top:12px;font-size:13px;color:var(--muted)}details.diagram-source pre{font-size:12px}img{max-width:100%}.render-error{color:#b45309} @media print{.svg-scroll{overflow:visible}.svg-scroll svg{max-width:100%;height:auto}.diagram-source{display:none}}</style></head><body><main><header><h1>Haven · 历史对话归档</h1></header><aside class="archive-note">由同名 Markdown 转换；正文、消息顺序及历史链接以源文件为准，Mermaid 图按原定义静态重建，非原始聊天界面像素级复刻。 原始交互及未保存内容无法由转换恢复。 <a href="33-2026-12-04-national-baseline-local-overlay.md">源 Markdown</a></aside><article><h1>33 · 国家基线与地方差异</h1>
+
+<section class="message user"><h2>用户</h2>
+<p>1、上文对ncis发文和国家、地方发文的理解是不是有问题？
+2、上述的ABC方案，我都觉的不好，质量指标存在如下的要求：国家发文的指标必须有，地方如果没自定义就用国家，地方有的优先使用地方的，地方可以增加、修改国家标准，但是不允许删减。这样就存在一个指标国家有、地方也有，但是地方做了调整。</p>
+</section>
+<section class="message assistant"><h2>助手</h2>
+<p>你指出的是两个核心问题。上一版方案确实存在认识上的偏差，而且这个偏差会影响政策、指标乃至下游工程资产的整体组织方式。</p>
+<p><strong>国家与地方之间存在政策基线和差异调整关系，而 NCIS 与国家、地方并不属于同一个分类维度。</strong></p>
+<p>如果按照你明确的业务约束——国家指标必须覆盖、地方可以增加和调整但不能删减、地方明确调整的口径优先适用——那么我们要解决的就不再是简单的政策文件分类问题，而是如何组织一套具有基线、差异和适用规则的政策知识体系。</p>
+<h2>一、重新认识国家、地方和 NCIS 的关系</h2>
+<h3>1. NCIS 不是独立的政策层级</h3>
+<p>NCIS（国家医疗质量管理与控制信息网）主要承担医疗质量数据采集、监测、分析等职能。其年度调查表具有独立的填报要求，但 NCIS 本身并不是与国家、地方并列的行政发文主体。</p>
+<p>国家级质控中心负责拟订专业质控指标、标准及质量安全管理要求，同时承担数据收集、分析等职责；省级以下质控中心则负责细化相关要求和组织实施。&lt;Cite refs={[&quot;turn113370search3&quot;,&quot;turn113370search0&quot;]}/&gt;</p>
+<p>因此，应该区分以下三个概念：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策制定主体</td>
+<td>国家卫健委、地方卫健委、相关质控机构</td>
+</tr>
+<tr>
+<td>政策及业务标准</td>
+<td>医院评审标准、专业质控指标、核心制度监测指标等</td>
+</tr>
+<tr>
+<td>数据采集与应用</td>
+<td>NCIS、HQMS、医院评审、院内质量管理等</td>
+</tr>
+</tbody></table>
+</div><p>它们之间的关系应该是：</p>
+<figure class="diagram" data-mermaid="1"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="584" height="413" viewBox="0 0 584 413" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="N --&gt; L" d="M305.4 68 L336.1 95.5 L336.1 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="N --&gt; I" d="M256.1 68 L225.4 95.5 L225.4 145 L225.4 194.5 L251.9 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="L --&gt; I" d="M336.1 167 L336.1 194.5 L309.6 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="I --&gt; A" d="M188.8 282 L104.5 309.5 L104.5 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="I --&gt; B" d="M280.8 282 L280.8 309.5 L280.8 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="I --&gt; C" d="M376.5 282 L464.3 309.5 L464.3 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><rect x="200.3" y="24" width="161" height="44" rx="7" data-node="N" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="280.8" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">国家政策 · 基础标准</text><rect x="248.4" y="123" width="175.5" height="44" rx="7" data-node="L" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="336.1" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">地方政策 · 细化与扩展</text><rect x="120.5" y="222" width="320.5" height="60" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="280.8" y="246.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">医疗质量指标业务知识 · 定义、公式、统计范</text><text x="280.8" y="267.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">围、适用条件</text><rect x="24" y="337" width="161" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="104.5" y="364" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">医院评审 · 评价要求</text><rect x="215" y="337" width="131.5" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="280.8" y="364" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">NCIS · 数据填报</text><rect x="376.5" y="337" width="175.5" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="464.3" y="364" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">院内质控 · 监测与改进</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    N[&quot;国家政策 · 基础标准&quot;] --&gt; L[&quot;地方政策 · 细化与扩展&quot;]
+    N --&gt; I[&quot;医疗质量指标业务知识 · 定义、公式、统计范围、适用条件&quot;]
+    L --&gt; I
+    I --&gt; A[&quot;医院评审 · 评价要求&quot;]
+    I --&gt; B[&quot;NCIS · 数据填报&quot;]
+    I --&gt; C[&quot;院内质控 · 监测与改进&quot;]</code></pre></details></figure>
+<p>各应用可以存在独立的指标选用及补充要求</p>
+<p>NCIS 调查表中可能存在：</p>
+<ul>
+<li>与国家发文完全一致的指标；</li>
+<li>对国家发文进一步细化的采集口径；</li>
+<li>与国家发文计算语义存在差异的指标；</li>
+<li>为完成年度质量调查而新增的统计项目；</li>
+<li>不属于质量指标的基础信息采集项。</li>
+</ul>
+<p>因此，NCIS 调查表仍然是重要的业务知识输入，但其指标不能默认覆盖国家发文指标。</p>
+<p><strong>NCIS 是一个数据采集与应用维度，不是国家与地方之间的政策优先级维度。</strong></p>
+<h3>2. 国家与地方的关系</h3>
+<p>你提出的约束，我认为适合作为 Haven 质量指标产品的设计基线。</p>
+<p>不过需要区分产品完整性与实际评审适用性。例如，江苏省《医院评审办法》明确提出内容只增不减、标准只升不降；而国家《三级医院评审标准（2025年版）》允许各省根据医院类别及实际开展情况确定纳入评审的指标范围，原则上不少于标准指标数量的 60%。&lt;Cite refs={[&quot;turn282742search7&quot;,&quot;turn113370view0&quot;]}/&gt;</p>
+<p>所以在 Haven 中，应该区分：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层面</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品知识库</td>
+<td>国家指标完整覆盖，不因地方差异而删除</td>
+</tr>
+<tr>
+<td>地方指标体系</td>
+<td>在国家基线上进行继承、调整、扩展</td>
+</tr>
+<tr>
+<td>医院实际应用</td>
+<td>根据正式政策、医院类型和业务场景确定适用范围</td>
+</tr>
+<tr>
+<td>国家数据上报</td>
+<td>保留国家规定的计算口径和填报要求</td>
+</tr>
+</tbody></table>
+</div><p>这几个层面的规则不应该混淆。</p>
+<hr>
+<h2>二、重新定义核心设计：Baseline + Overlay</h2>
+<p>上一版 ABC 三种方案的共同问题，是把国家和地方当成了不同的文件集合，没有体现两者之间的业务关系。</p>
+<p>从第一性原理出发，应该将国家指标作为基础知识，将地方要求作为对基础知识的增量调整。</p>
+<p>我建议采用：</p>
+<p><strong>Baseline + Overlay（基线 + 差异覆盖）</strong></p>
+<figure class="diagram" data-mermaid="2"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="781" height="298" viewBox="0 0 781 298" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="N --&gt; Y" d="M274.5 68 L134.8 95.5 L134.8 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="N --&gt; J" d="M386.3 68 L386.3 95.5 L386.3 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="N --&gt; Z" d="M498 68 L637.8 95.5 L637.8 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="Y --&gt; Y1" d="M134.8 167 L134.8 194.5 L134.8 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="J --&gt; J1" d="M386.3 167 L386.3 194.5 L386.3 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="Z --&gt; Z1" d="M637.8 167 L637.8 194.5 L637.8 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><rect x="246.5" y="24" width="279.5" height="44" rx="7" data-node="N" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="386.3" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">National Baseline · 国家指标完整基线</text><rect x="61.5" y="123" width="146.5" height="44" rx="7" data-node="Y" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="134.8" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">云南省 · 增量差异</text><rect x="313" y="123" width="146.5" height="44" rx="7" data-node="J" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="386.3" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">江苏省 · 增量差异</text><rect x="564.5" y="123" width="146.5" height="44" rx="7" data-node="Z" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="637.8" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">浙江省 · 增量差异</text><rect x="24" y="222" width="221.5" height="44" rx="7" data-node="Y1" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="134.8" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">云南省指标体系 · 基线 + 差异</text><rect x="275.5" y="222" width="221.5" height="44" rx="7" data-node="J1" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="386.3" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">江苏省指标体系 · 基线 + 差异</text><rect x="527" y="222" width="221.5" height="44" rx="7" data-node="Z1" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="637.8" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">浙江省指标体系 · 基线 + 差异</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    N[&quot;National Baseline · 国家指标完整基线&quot;]
+    N --&gt; Y[&quot;云南省 · 增量差异&quot;]
+    N --&gt; J[&quot;江苏省 · 增量差异&quot;]
+    N --&gt; Z[&quot;浙江省 · 增量差异&quot;]
+    Y --&gt; Y1[&quot;云南省指标体系 · 基线 + 差异&quot;]
+    J --&gt; J1[&quot;江苏省指标体系 · 基线 + 差异&quot;]
+    Z --&gt; Z1[&quot;浙江省指标体系 · 基线 + 差异&quot;]</code></pre></details></figure>
+<p>各地方独立继承国家基线，不互相继承</p>
+<p>地方政策与国家政策之间只需要三种基本关系。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>关系</th>
+<th>英文</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>继承</td>
+<td>Inherit</td>
+<td>地方未调整，直接使用国家标准</td>
+</tr>
+<tr>
+<td>覆盖</td>
+<td>Override</td>
+<td>地方明确调整，地方场景采用调整后的标准</td>
+</tr>
+<tr>
+<td>扩展</td>
+<td>Extend</td>
+<td>地方新增国家未定义的指标</td>
+</tr>
+</tbody></table>
+</div><p>不提供 Delete 操作作为地方知识维护机制。</p>
+<p>这里的 Override 是地方适用口径覆盖，不是删除或者修改国家原始定义。</p>
+<h2>三、通过一个案例理解</h2>
+<p>假设国家发文存在 A、B、C、D、E 五个指标。</p>
+<p>江苏省调整了 B、D，新增了 F；云南省调整了 C，新增了 G。</p>
+<p>则最终的指标体系如下：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+<th>G</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>国家</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>江苏省</td>
+<td>A</td>
+<td>B′</td>
+<td>C</td>
+<td>D′</td>
+<td>E</td>
+<td>F</td>
+<td>—</td>
+</tr>
+<tr>
+<td>云南省</td>
+<td>A</td>
+<td>B</td>
+<td>C′</td>
+<td>D</td>
+<td>E</td>
+<td>—</td>
+<td>G</td>
+</tr>
+</tbody></table>
+</div><p>国家基线 / 地方调整 / 地方新增</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>国家指标</th>
+<th>江苏指标</th>
+<th>云南指标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5</td>
+<td>6</td>
+<td>6</td>
+</tr>
+</tbody></table>
+</div><p>但是在知识库存储时，不应该保存三套完整的指标定义。</p>
+<p>实际只需要维护：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>知识集合</th>
+<th>实际维护内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>国家</td>
+<td>A、B、C、D、E</td>
+</tr>
+<tr>
+<td>江苏</td>
+<td>B′、D′、F</td>
+</tr>
+<tr>
+<td>云南</td>
+<td>C′、G</td>
+</tr>
+</tbody></table>
+</div><p>江苏的 A、C、E 和云南的 A、B、D、E 都直接引用国家基线。</p>
+<p>这才是真正意义上的知识复用。</p>
+<hr>
+<h2>四、重新思考政策存储目录</h2>
+<p>这里需要特别注意：<strong>政策原件的存储与解读后的知识存储，实际上具有不同的组织逻辑。</strong></p>
+<p>政策原件是一份完整的证据，不能按照 Baseline + Overlay 随意裁剪。</p>
+<p>但政策解读形成的知识，可以按照基线和差异组织。</p>
+<p>我建议采用下面的方案。</p>
+<pre><code class="undefinedtext">01-policies/
+└── quality-indicators/
+    ├── README.md
+    │
+    ├── national/
+    │   ├── README.md
+    │   ├── 三级医院评审标准（2025年版）.pdf
+    │   ├── 三级医院评审标准（2025年版）.md
+    │   ├── 三级医院评审标准（2025年版）-解读.md
+    │   ├── 三级中医医院评审标准（2026年版）.pdf
+    │   ├── 数据指标采集与评价指南.docx
+    │   ├── 数据指标采集与评价指南.md
+    │   ├── 第一章_资源配置与运行数据指标.csv
+    │   ├── 第二章_医疗服务能力与医院质量安全指标.csv
+    │   ├── 医疗质量管理与控制指标汇编（7.0版）.pdf
+    │   ├── 医疗质量管理与控制指标汇编（8.0版）.pdf
+    │   ├── 医疗质量安全核心制度监测指标.pdf
+    │   ├── 2025年国家医疗质量安全改进目标.pdf
+    │   ├── specialty-qc/
+    │   └── medical-technology/
+    │
+    ├── local/
+    │   ├── README.md
+    │   ├── 云南省/
+    │   ├── 山东省/
+    │   ├── 河北省/
+    │   ├── 河南省/
+    │   ├── 重庆市/
+    │   ├── 江苏省/
+    │   └── 浙江省/
+    │
+    └── ncis/
+        ├── README.md
+        └── 2025/
+</code></pre>
+<p>这个结构看起来接近上一版方案 A，但其设计逻辑完全不同。</p>
+<p>上一版方案 A 只是按照发文来源分类，这次是按照<strong>国家基础知识、地方增量知识、独立采集要求</strong>进行组织。</p>
+<p>三个目录的职责并不对等。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>职责</th>
+<th>知识维护方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>national/</code></td>
+<td>国家标准与相关配套依据</td>
+<td>完整基线</td>
+</tr>
+<tr>
+<td><code>local/</code></td>
+<td>地方实施细则和地方政策要求</td>
+<td>完整原件 + 差异解读</td>
+</tr>
+<tr>
+<td><code>ncis/</code></td>
+<td>国家质量调查及数据采集要求</td>
+<td>完整原件 + 采集口径映射</td>
+</tr>
+</tbody></table>
+</div><p><code>national/</code> 中的配套指南、汇编属于参考或辅助解释依据，并不因为放在这个目录就等同于国家正式发文。</p>
+<h2>五、国家政策与地方政策的解读方式应该不同</h2>
+<p>这是整个设计中最重要的调整。</p>
+<h3>5.1 国家政策：完整解读</h3>
+<p>国家政策负责建立基础知识，因此需要完整地进行政策解读。</p>
+<pre><code class="undefinedtext">national/
+└── specialty-qc/
+    ├── 神经系统疾病医疗质量控制指标（2020年版）.pdf
+    ├── 神经系统疾病医疗质量控制指标（2020年版）.md
+    ├── 神经系统疾病医疗质量控制指标（2020年版）.csv
+    └── 神经系统疾病医疗质量控制指标（2020年版）-解读.md
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>资产</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PDF</td>
+<td>完整政策原文</td>
+</tr>
+<tr>
+<td>MD</td>
+<td>完整忠实转换</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>完整指标提取</td>
+</tr>
+<tr>
+<td>解读.md</td>
+<td>完整业务语义解读</td>
+</tr>
+</tbody></table>
+</div><p>国家标准是后续各地方政策比较、指标研发及产品建设的基础。</p>
+<h3>5.2 地方政策：完整原件、完整提取、增量解读</h3>
+<p>以江苏省为例。</p>
+<pre><code class="undefinedtext">local/
+└── 江苏省/
+    ├── README.md
+    ├── 三级医院评审标准（2026版）江苏省实施细则-官方原文.pdf
+    ├── 三级医院评审标准（2026版）江苏省实施细则-官方原文.md
+    ├── 三级医院评审标准（2026版）江苏省实施细则-指标提取.csv
+    ├── 三级医院评审标准（2026版）江苏省实施细则-解读.md
+    └── 三级医院评审标准（2026版）江苏省实施细则-差异.csv
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>资产</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PDF</td>
+<td>完整地方政策原文</td>
+</tr>
+<tr>
+<td>MD</td>
+<td>完整地方政策忠实转换</td>
+</tr>
+<tr>
+<td>指标提取.csv</td>
+<td>地方原文实际出现的全部指标</td>
+</tr>
+<tr>
+<td>解读.md</td>
+<td>整体适用规则、特殊要求及重要差异解读</td>
+</tr>
+<tr>
+<td>差异.csv</td>
+<td>与国家基线之间的指标映射及差异</td>
+</tr>
+</tbody></table>
+</div><p>地方政策中与国家完全一致的内容，不需要再做一遍完整业务解读。</p>
+<p>但仍然需要保留原始文件及忠实提取结果，确保可以独立核查地方要求。</p>
+<h3>5.3 地方政策差异表</h3>
+<p>我现在认为，地方政策的差异表不是一个可有可无的辅助文档，而是地方政策解读的<strong>核心交付物</strong>。</p>
+<p>因为 Agent 后续需要根据这张表进行指标匹配、研发选型和影响分析。</p>
+<p>建议先采用最小字段集合：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>国家指标引用</td>
+<td>对应国家政策、版本及条款</td>
+</tr>
+<tr>
+<td>地方指标引用</td>
+<td>对应地方政策、版本及条款</td>
+</tr>
+<tr>
+<td>指标名称</td>
+<td>指标业务对象</td>
+</tr>
+<tr>
+<td>关系类型</td>
+<td>Inherit / Override / Extend</td>
+</tr>
+<tr>
+<td>差异内容</td>
+<td>地方具体调整了什么</td>
+</tr>
+<tr>
+<td>解读结论</td>
+<td>差异的业务含义</td>
+</tr>
+<tr>
+<td>原文依据</td>
+<td>页码、章节或条款定位</td>
+</tr>
+</tbody></table>
+</div><p>其中关系类型必须经过业务确认；无法建立映射的条款应作为待确认问题处理，不能因为没有匹配上国家指标就自动判定为 Extend。</p>
+<p>不需要修改原有 7 列政策提取规范，两张表的职责不同。</p>
+<hr>
+<h2>六、指标业务知识应该如何规划？</h2>
+<p>我认为政策层可以按照国家和地方区分，但指标层不能在顶层建立两套独立体系。</p>
+<p>原因是指标层的核心任务是研发和复用。</p>
+<p>例如，在现有 <code>02-indicators/quality-indicators/specialty-qc/</code> 下：</p>
+<pre><code class="undefinedtext">specialty-qc/
+└── 神经系统专业/
+    ├── README.md
+    ├── indicators.csv
+    ├── tag-requirements.csv
+    ├── dictionary-requirements.csv
+    │
+    ├── 江苏省/
+    │   ├── indicators.csv
+    │   └── tag-requirements.csv
+    │
+    ├── 云南省/
+    │   └── indicators.csv
+    │
+    └── ncis/
+        └── 2025/
+            ├── indicators.csv
+            └── reuse.csv
+</code></pre>
+<p>这里采用与政策层不同的组织方式。</p>
+<p>根目录的 <code>indicators.csv</code> 维护国家基础业务定义；江苏省、云南省目录只维护实际存在的地方新增或调整后的业务定义。</p>
+<p>NCIS 目录只在存在独立采集语义或确有映射维护需求时创建。</p>
+<p>不创建没有实际差异的地区目录。</p>
+<h3>为什么要这样设计？</h3>
+<p>对于一个负责神经系统专业的 Agent，它只需要进入：</p>
+<p><code>02-indicators/quality-indicators/specialty-qc/神经系统专业/</code></p>
+<p>就能看到国家标准、地方差异、NCIS 采集要求以及相关标签业务定义。</p>
+<p>这样符合此前确定的 Context Locality 和 Semantic Path 原则。</p>
+<p>政策层服务于政策解读，指标层服务于专业研发，两者没有必要采用完全相同的目录结构。</p>
+<hr>
+<h2>七、同一个指标存在不同地方口径，该如何处理？</h2>
+<p>假设国家标准定义了一个指标：</p>
+<p><strong>非计划重返手术室再次手术率。</strong></p>
+<p>以下全部为假设案例，用于验证设计，并非实际发文规定。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>国家标准</th>
+<th>江苏省</th>
+<th>云南省</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指标名称</td>
+<td>非计划重返手术室再次手术率</td>
+<td>相同</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>统计对象</td>
+<td>住院手术患者</td>
+<td>相同</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>观察窗口</td>
+<td>同次住院</td>
+<td>术后30天</td>
+<td>同次住院</td>
+</tr>
+<tr>
+<td>评价目标</td>
+<td>国家目标</td>
+<td>相同</td>
+<td>地方目标</td>
+</tr>
+<tr>
+<td>差异</td>
+<td>—</td>
+<td>计算口径变化</td>
+<td>评价要求变化</td>
+</tr>
+</tbody></table>
+</div><p>这时候实际上存在三层知识：</p>
+<figure class="diagram" data-mermaid="3"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="538" height="351" viewBox="0 0 538 351" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="I --&gt; N" d="M206.8 84 L154 111.5 L154 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="I --&gt; J" d="M340 84 L409.4 111.5 L409.4 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="N --&gt; A" d="M110.8 220 L81.5 247.5 L81.5 275" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="N --&gt; C" d="M197.2 220 L226.5 247.5 L226.5 275" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="J --&gt; B" d="M409.4 220 L409.4 247.5 L409.4 275" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><rect x="143.1" y="24" width="242.5" height="60" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="264.4" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Indicator Family · 指标业务对象</text><text x="264.4" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">非计划重返手术室再次手术率</text><rect x="59" y="139" width="190" height="81" rx="7" data-node="N" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="154" y="163.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">国家计算口径 · 同次住院</text><text x="154" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">国家标准</text><text x="154" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">云南省复用</text><rect x="313.6" y="139" width="191.5" height="81" rx="7" data-node="J" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="409.4" y="163.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">江苏计算口径 · 术后30天</text><text x="409.4" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">江苏地方调整</text><text x="409.4" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">独立业务定义</text><rect x="24" y="275" width="115" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="81.5" y="302" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">国家评价要求</text><rect x="169" y="275" width="115" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.5" y="302" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">云南评价要求</text><rect x="351.9" y="275" width="115" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="409.4" y="302" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">江苏评价要求</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    I[&quot;Indicator Family · 指标业务对象&lt;br/&gt;非计划重返手术室再次手术率&quot;]
+    I --&gt; N[&quot;国家计算口径 · 同次住院&lt;br/&gt;国家标准&lt;br/&gt;云南省复用&quot;]
+    I --&gt; J[&quot;江苏计算口径 · 术后30天&lt;br/&gt;江苏地方调整&lt;br/&gt;独立业务定义&quot;]
+    N --&gt; A[&quot;国家评价要求&quot;]
+    N --&gt; C[&quot;云南评价要求&quot;]
+    J --&gt; B[&quot;江苏评价要求&quot;]</code></pre></details></figure>
+<p>国家与云南共用一个计算口径，江苏存在独立计算口径。</p>
+<p>而评价要求不同，不必增加计算指标。</p>
+<p>因此，<strong>同一个指标业务对象，不一定只有一种计算口径；同一个计算口径，也不一定只有一种评价规则。</strong></p>
+<p>这三个层面需要在业务语义上区分，但现阶段不必为此新建三个独立 Registry 或重构已有 42 列指标规范。</p>
+<p>首先利用现有指标编码、来源映射和差异目录表达这些关系即可。</p>
+<h2>八、地方指标优先使用的具体机制</h2>
+<p>如果产品部署到江苏省的某家医院，应当如何选择指标？</p>
+<p>不能简单地把江苏省的指标和国家指标全部加载进来，造成重复呈现。</p>
+<p>应该有明确的适用口径选择规则。</p>
+<p><strong>指标基线与地方差异合成示例</strong></p>
+<p>切换适用地区，观察最终采用的指标集合。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>国家</th>
+<th>江苏省</th>
+<th>云南省</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>基础指标</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>地方调整</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>最终指标</td>
+<td>5</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>指标 A</td>
+<td>继承国家计算口径 · Inherit</td>
+<td>继承国家计算口径 · Inherit</td>
+<td>继承国家计算口径 · Inherit</td>
+</tr>
+<tr>
+<td>指标 B</td>
+<td>继承国家计算口径 · Inherit</td>
+<td>B′：采用地方计算口径 · Override</td>
+<td>继承国家计算口径 · Inherit</td>
+</tr>
+<tr>
+<td>指标 C</td>
+<td>继承国家计算口径 · Inherit</td>
+<td>继承国家计算口径 · Inherit</td>
+<td>C′：采用地方计算口径 · Override</td>
+</tr>
+<tr>
+<td>指标 D</td>
+<td>继承国家计算口径 · Inherit</td>
+<td>D′：采用地方计算口径 · Override</td>
+<td>继承国家计算口径 · Inherit</td>
+</tr>
+<tr>
+<td>指标 E</td>
+<td>继承国家计算口径 · Inherit</td>
+<td>继承国家计算口径 · Inherit</td>
+<td>继承国家计算口径 · Inherit</td>
+</tr>
+<tr>
+<td>指标 F</td>
+<td>—</td>
+<td>地方新增指标 · Extend</td>
+<td>—</td>
+</tr>
+<tr>
+<td>指标 G</td>
+<td>—</td>
+<td>—</td>
+<td>地方新增指标 · Extend</td>
+</tr>
+</tbody></table>
+</div><p>示例只表达选择机制。实际应用必须绑定经确认的政策版本、指标语义及应用场景。</p>
+<p>从逻辑上讲：</p>
+<pre><code class="undefinedtext">Effective Indicators
+    = National Baseline
+    + Local Override
+    + Local Extension
+</code></pre>
+<p>具体选择规则：</p>
+<pre><code class="undefinedtext">对于每一个国家指标：
+
+    如果地方存在经确认的调整口径：
+        在地方场景使用地方口径
+    否则：
+        使用国家口径
+
+再加入地方新增指标。
+</code></pre>
+<p>但如果同一家江苏医院同时需要完成 NCIS 国家上报和江苏省评审，而两个场景的口径不同，就需要分别使用对应口径。</p>
+<p><strong>地方优先不等于地方口径全局覆盖。</strong></p>
+<p>不建议当前阶段开发独立的 Overlay Engine，先在产品指标清单中完成确定性的映射和选择即可。</p>
+<hr>
+<h2>九、政策调整之后，如何影响下游研发？</h2>
+<p>采用这种设计后，国家政策更新会成为整个地方指标体系的重要上游变化。</p>
+<figure class="diagram" data-mermaid="4"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="672" height="413" viewBox="0 0 672 413" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr4" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="N --&gt; C" d="M324.5 68 L324.5 95.5 L324.5 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="C --&gt; I" d="M252.5 161.8 L111.8 194.5 L111.8 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="C --&gt; O" d="M324.5 167 L324.5 194.5 L324.5 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="C --&gt; E" d="M396.5 161.2 L544.5 194.5 L544.5 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="I --&gt; A" d="M111.8 266 L111.8 293.5 L213.5 321" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="O --&gt; A" d="M324.5 266 L324.5 293.5 L324.5 321" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="E --&gt; A" d="M544.5 266 L544.5 293.5 L439.3 321" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><rect x="252.5" y="24" width="144" height="44" rx="7" data-node="N" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="324.5" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">国家政策版本更新</text><rect x="252.5" y="123" width="144" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="324.5" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">国家指标变化分析</text><rect x="24" y="222" width="175.5" height="44" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="111.8" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">继承指标 · 检查新基线</text><rect x="229.5" y="222" width="190" height="44" rx="7" data-node="O" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="324.5" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">地方调整 · 重新比较差异</text><rect x="449.5" y="222" width="190" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="544.5" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">地方新增 · 核实是否重合</text><rect x="169" y="321" width="311" height="60" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="324.5" y="345.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务确认与下游影响分析 · 指标 / 标签 / 模</text><text x="324.5" y="366.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">型 / ETL / BI</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    N[&quot;国家政策版本更新&quot;] --&gt; C[&quot;国家指标变化分析&quot;]
+    C --&gt; I[&quot;继承指标 · 检查新基线&quot;]
+    C --&gt; O[&quot;地方调整 · 重新比较差异&quot;]
+    C --&gt; E[&quot;地方新增 · 核实是否重合&quot;]
+    I --&gt; A[&quot;业务确认与下游影响分析 · 指标 / 标签 / 模型 / ETL / BI&quot;]
+    O --&gt; A
+    E --&gt; A</code></pre></details></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>变化场景</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>国家新增指标</td>
+<td>纳入新版基线，检查地方是否已经存在相同定义</td>
+</tr>
+<tr>
+<td>国家调整指标</td>
+<td>重新检查直接继承者及地方覆盖口径</td>
+</tr>
+<tr>
+<td>国家调整为原地方口径</td>
+<td>核实是否可以取消重复的地方计算定义</td>
+</tr>
+<tr>
+<td>地方新增指标</td>
+<td>先匹配国家及其他地方已有业务定义</td>
+</tr>
+<tr>
+<td>地方修改指标</td>
+<td>只研发真实业务差异</td>
+</tr>
+<tr>
+<td>NCIS 调查表更新</td>
+<td>检查映射、上报要求及独立采集语义</td>
+</tr>
+<tr>
+<td>地方取消原有自定义</td>
+<td>经确认后恢复继承国家口径</td>
+</tr>
+</tbody></table>
+</div><p>这里还存在一个非常重要的版本约束：国家基线升级后，地方政策不能未经确认自动切换至最新基线。</p>
+<p>地方的每一次解读和差异比较都必须关联实际采用的国家政策版本。</p>
+<p>否则会导致知识库更新后，历史指标的计算口径被隐式改变。</p>
+<hr>
+<h2>十、整体知识架构</h2>
+<p>最终我认为 Haven 的医疗质量指标知识应该形成如下结构。</p>
+<figure class="diagram" data-mermaid="5"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="1183" height="523" viewBox="0 0 1183 523" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr5" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="223.5" y="24" width="802" height="99" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="624.5" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">01-policies · 政策知识</text><rect x="24" y="178" width="1033.5" height="99" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="540.8" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">02-indicators · 统一指标知识</text><path data-edge="P --&gt; B" d="M1001.5 123 L1001.5 150.5 L1001.5 178" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="B --&gt; E" d="M1033.5 277 L1033.5 304.5 L1033.5 332" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="E --&gt; V" d="M1033.5 392 L1033.5 419.5 L1033.5 447" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><rect x="246.5" y="51.5" width="161" height="44" rx="7" data-node="N" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="327" y="78.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">国家基线 · 完整解读</text><rect x="437.5" y="51.5" width="161" height="44" rx="7" data-node="L" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="518" y="78.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">地方政策 · 差异解读</text><rect x="628.5" y="51.5" width="131.5" height="44" rx="7" data-node="Q" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="694.3" y="78.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">NCIS · 采集要求</text><rect x="47" y="205.5" width="112" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="103" y="232.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">基础定义</text><rect x="189" y="205.5" width="112" height="44" rx="7" data-node="O" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="245" y="232.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">差异定义</text><rect x="331" y="205.5" width="112" height="44" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="387" y="232.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">应用映射</text><rect x="473" y="205.5" width="238.5" height="44" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="592.3" y="232.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">共享原子 / 修饰词 / 标签 / 字典</text><rect x="916.8" y="332" width="233.5" height="60" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1033.5" y="356.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">04-models / 05-etl / 06-bi</text><text x="1033.5" y="377.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">统一数据资产 · 按真实差异研发</text><rect x="924" y="447" width="219" height="44" rx="7" data-node="V" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1033.5" y="474" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">现场适用口径选择 · 实施验证</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    subgraph P[&quot;01-policies · 政策知识&quot;]
+      N[&quot;国家基线 · 完整解读&quot;]
+      L[&quot;地方政策 · 差异解读&quot;]
+      Q[&quot;NCIS · 采集要求&quot;]
+    end
+    P --&gt; B
+    subgraph B[&quot;02-indicators · 统一指标知识&quot;]
+      D[&quot;基础定义&quot;]
+      O[&quot;差异定义&quot;]
+      M[&quot;应用映射&quot;]
+      S[&quot;共享原子 / 修饰词 / 标签 / 字典&quot;]
+    end
+    B --&gt; E[&quot;04-models / 05-etl / 06-bi&lt;br/&gt;统一数据资产 · 按真实差异研发&quot;]
+    E --&gt; V[&quot;现场适用口径选择 · 实施验证&quot;]</code></pre></details></figure>
+<h2>十一、总结</h2>
+<p>这次讨论实际上可以提炼出一个新的领域设计原则：</p>
+<p><strong>Baseline + Overlay：完整基线，增量差异，按场景覆盖。</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层面</th>
+<th>核心原则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策原件</td>
+<td>完整保留，不裁剪</td>
+</tr>
+<tr>
+<td>国家政策解读</td>
+<td>完整解读，形成基础知识</td>
+</tr>
+<tr>
+<td>地方政策解读</td>
+<td>继承关系、差异分析、增量知识</td>
+</tr>
+<tr>
+<td>NCIS 解读</td>
+<td>采集语义、填报要求、指标映射</td>
+</tr>
+<tr>
+<td>指标知识</td>
+<td>同一业务对象集中维护不同口径</td>
+</tr>
+<tr>
+<td>工程研发</td>
+<td>只针对真实差异新增实现</td>
+</tr>
+<tr>
+<td>现场应用</td>
+<td>地方适用场景优先采用地方口径</td>
+</tr>
+<tr>
+<td>版本管理</td>
+<td>基线与差异绑定明确版本</td>
+</tr>
+</tbody></table>
+</div><p>我认为这比上一版单纯讨论目录分类更接近 Haven 的本质。</p>
+<p><strong>我们要建设的不是国家版、江苏版、云南版、浙江版等多套质量指标产品，而是一套完整的国家基础产品，以及可以持续积累、比较和复用的地方差异知识。</strong></p>
+<p>本次仍然是设计讨论，未修改仓库。目录命名、差异表字段及 Baseline + Overlay 机制均为本次新增的设计建议；尚未使用真实地方政策逐条验证映射关系，正式落地前建议选择一份地方实施细则完成一次完整的差异解读案例，以验证设计是否满足实际需求。</p>
+<hr>
+<p>归档说明（不属于原问答）：原问答正文保留，交互图表以 Mermaid/Markdown 表格静态转写，不能在 GitHub Markdown 中保留原交互。原聊天引用标记保留，未在本次归档重新核实外部来源。</p>
+</section></article></main></body></html>

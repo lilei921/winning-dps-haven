@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="source-blob-sha" content="649104a3b9bc6539543eab898b1a0988f5d313ba"><title>18-2026-12-01-core-platform-knowledge</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.archive-note{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding:8px 12px;margin:12px 0 24px}.message.user{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:16px 0 26px}.message.user h2:first-child,.message.assistant h2:first-child{font-size:14px;color:var(--muted);margin:0 0 10px}.message.user p{white-space:pre-wrap}.message.assistant{margin:12px 0 30px}article h3{font-size:17px;margin:24px 0 12px}article h4{font-size:15px}pre{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:auto;line-height:1.5;white-space:pre}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{margin:14px 0;border-left:3px solid var(--border);padding:4px 12px;color:var(--muted)}li{margin:3px 0}a{color:#0d9488;overflow-wrap:anywhere}figure.diagram{max-width:none;overflow:hidden} .svg-scroll{overflow:auto;background:#fff;border-radius:6px;line-height:0;padding:8px;max-width:100%}.svg-scroll svg{display:block;max-width:none;height:auto;margin:auto}details.diagram-source{margin-top:12px;font-size:13px;color:var(--muted)}details.diagram-source pre{font-size:12px}img{max-width:100%}.render-error{color:#b45309} @media print{.svg-scroll{overflow:visible}.svg-scroll svg{max-width:100%;height:auto}.diagram-source{display:none}}</style></head><body><main><header><h1>Haven · 历史对话归档</h1></header><aside class="archive-note">由同名 Markdown 转换；正文、消息顺序及历史链接以源文件为准，Mermaid 图按原定义静态重建，非原始聊天界面像素级复刻。 原始交互及未保存内容无法由转换恢复。 <a href="18-2026-12-01-core-platform-knowledge.md">源 Markdown</a></aside><article><h1>原始聊天 18 · DF、BI 核心支撑平台知识目录</h1>
+<p>2026-12-01。保存可见讨论原话，界面图示转换为等价 Mermaid；不包含内部工具调用。原始路径按讨论当时状态保留。</p>
+
+<section class="message user"><h2>用户</h2>
+<p>df 和 bi是很重要的支撑和基础平台，<code>08-knowledge/df/</code>  <code>08-knowledge/bi/</code> ，这样设计目录是不是合理些</p>
+</section>
+<section class="message assistant"><h2>助手</h2>
+<p>我更倾向于你的新方案。<strong>DF、BI 不仅是普通的技术知识分类，而是整个 Reef 数据工程体系的核心支撑平台，值得在 <code>08-knowledge/</code> 下拥有独立的一级子目录。</strong></p>
+<p>之前将 DF、BI 归入 <code>technical/</code>，主要是从知识属性出发；现在从整个 Reef 的架构定位来看，直接按产品组织更合理。</p>
+<h2>一、建议调整后的目录</h2>
+<pre><code class="undefinedtext">08-knowledge/
+├── README.md
+├── df/                         # DF 产品知识
+│   ├── README.md
+│   ├── references/
+│   ├── models/
+│   ├── api/
+│   ├── mcp/
+│   └── configuration-schema.md
+├── bi/                         # BI 产品知识
+│   ├── README.md
+│   ├── references/
+│   ├── models/
+│   ├── api/
+│   └── mcp/
+├── technical/                  # 跨产品通用技术知识
+│   └── etl/
+│       ├── README.md
+│       └── hdw.md
+├── business/
+├── references/
+├── implementations/
+└── troubleshooting/
+</code></pre>
+<h2>二、为什么这样更加合理？</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th><code>technical/df/</code></th>
+<th><code>08-knowledge/df/</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>组织视角</td>
+<td>知识属性</td>
+<td>核心产品领域</td>
+</tr>
+<tr>
+<td>产品定位</td>
+<td>普通技术知识分类</td>
+<td>基础支撑平台</td>
+</tr>
+<tr>
+<td>知识范围</td>
+<td>偏向技术实现</td>
+<td>产品功能、模型、接口、操作及研发知识</td>
+</tr>
+<tr>
+<td>目录层级</td>
+<td>较深</td>
+<td>更简洁</td>
+</tr>
+<tr>
+<td>Agent 检索</td>
+<td>先定位技术领域</td>
+<td>直接定位目标产品</td>
+</tr>
+<tr>
+<td>后续扩展</td>
+<td>一般</td>
+<td>更适合形成完整产品知识库</td>
+</tr>
+</tbody></table>
+</div><p>DF、BI 产品知识未来不一定全部属于技术知识，还可能涉及产品功能、使用规范、产品版本差异、部署机制等内容。因此，<code>technical</code> 作为它们的父目录，反而有一定的语义局限。</p>
+<h2>三、从整体架构理解 DF、BI 的定位</h2>
+<figure class="diagram" data-mermaid="1"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="1192" height="345" viewBox="0 0 1192 345" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="66.5" y="214" width="1089.1" height="99" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="611.1" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">数据工程资产</text><rect x="24" y="24" width="768" height="115" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="408" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">核心支撑平台知识</text><path data-edge="B --&gt; E" d="M944.6 111.5 L888.6 139 L888.6 176.5 L888.6 214 L581 251" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="B --&gt; I" d="M1009.8 111.5 L1013.6 139 L1013.6 176.5 L1013.6 214 L838.5 245.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="D --&gt; E" d="M146 111.5 L146 139 L146 176.5 L146 214 L373 247.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="Q --&gt; I" d="M435 103.5 L435 139 L435 176.5 L435 214 L638.5 247.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><rect x="851.4" y="51.5" width="308.5" height="60" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1005.6" y="76" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务需求与数据知识：政策 / 指标 / 源系统</text><text x="1005.6" y="97" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">/ 数据模型</text><rect x="373" y="241.5" width="208" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="477" y="268.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">05-etl：作业 · 加工 · 调度</text><rect x="638.5" y="241.5" width="200" height="44" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="738.5" y="268.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">06-bi：指标 · 画布 · 页面</text><rect x="47" y="51.5" width="198" height="60" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="146" y="76" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DF：Models · API · MCP /</text><text x="146" y="97" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">08-knowledge/df/</text><rect x="275" y="59.5" width="320" height="44" rx="7" data-node="Q" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="435" y="86.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">BI：Models · API · MCP / 08-knowledge/bi/</text><rect x="111" y="166.5" width="70" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="146" y="180.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">平台支撑</text><rect x="400" y="166.5" width="70" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="435" y="180.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">平台支撑</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    B[&quot;业务需求与数据知识：政策 / 指标 / 源系统 / 数据模型&quot;] --&gt; E
+    B --&gt; I
+    subgraph A[&quot;数据工程资产&quot;]
+        E[&quot;05-etl：作业 · 加工 · 调度&quot;]
+        I[&quot;06-bi：指标 · 画布 · 页面&quot;]
+    end
+    subgraph P[&quot;核心支撑平台知识&quot;]
+        D[&quot;DF：Models · API · MCP / 08-knowledge/df/&quot;]
+        Q[&quot;BI：Models · API · MCP / 08-knowledge/bi/&quot;]
+    end
+    D --&gt;|平台支撑| E
+    Q --&gt;|平台支撑| I</code></pre></details></figure>
+<p>从这个视角来看，DF 和 BI 是数据产品研发的基础设施，而 <code>05-etl</code> 和 <code>06-bi</code> 是依托这些基础设施形成的工程资产。</p>
+<h2>四、<code>technical/</code> 是否还有保留的必要？</h2>
+<p>有必要，但需要收敛其职责，定位为<strong>不依赖具体产品的通用技术知识</strong>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>08-knowledge/df/</code></td>
+<td>DF 产品专有知识</td>
+</tr>
+<tr>
+<td><code>08-knowledge/bi/</code></td>
+<td>BI 产品专有知识</td>
+</tr>
+<tr>
+<td><code>08-knowledge/technical/</code></td>
+<td>通用数据工程方法及技术规范</td>
+</tr>
+<tr>
+<td><code>08-knowledge/business/</code></td>
+<td>跨业务领域的通用业务知识</td>
+</tr>
+<tr>
+<td><code>08-knowledge/references/</code></td>
+<td>跨领域参考资料</td>
+</tr>
+<tr>
+<td><code>08-knowledge/implementations/</code></td>
+<td>可复用的实施案例</td>
+</tr>
+<tr>
+<td><code>08-knowledge/troubleshooting/</code></td>
+<td>可复用的故障诊断经验</td>
+</tr>
+</tbody></table>
+</div><p>例如，增量抽取、数据一致性校验、数据粒度控制等知识，并不专属于 DF 产品，因此仍然适合保存在 <code>technical/</code>。</p>
+<p>而 DF 如何配置增量抽取任务，则属于 <code>df/</code> 下的产品知识。</p>
+<h2>五、建议实施范围</h2>
+<p>按照 KISS、YAGNI 原则，本次只需要：</p>
+<ul>
+<li>将 <code>08-knowledge/technical/df/</code> 移动至 <code>08-knowledge/df/</code>。</li>
+<li>将 <code>08-knowledge/technical/bi/</code> 移动至 <code>08-knowledge/bi/</code>。</li>
+<li>增加 <code>08-knowledge/README.md</code> 作为统一知识导航。</li>
+<li>同步更新设计文档、研发入口及相关文件引用。</li>
+<li>保留历史讨论和原始聊天中的原有路径，不修改历史记录。</li>
+</ul>
+<p>不需要增加 <code>platforms/</code> 等中间目录，也不需要重新组织其他知识资产。</p>
+<p><strong>最终采用产品领域优先、通用知识分类辅助的组织方式。</strong> 这既体现了 DF、BI 在 Reef 中的重要地位，也延续了之前确认的 Domain Ownership / Context Locality 原则。</p>
+<p>本轮尚未修改仓库。</p>
+</section>
+<section class="message user"><h2>用户</h2>
+<p>可以，修改方案并记录讨论过程</p>
+</section></article></main></body></html>

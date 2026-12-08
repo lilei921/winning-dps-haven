@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="source-blob-sha" content="9353aa597b641903d0c5bc0fc50dee7417e6a900"><title>30-2026-12-03-data-development-and-implementation-validation</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.archive-note{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding:8px 12px;margin:12px 0 24px}.message.user{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:16px 0 26px}.message.user h2:first-child,.message.assistant h2:first-child{font-size:14px;color:var(--muted);margin:0 0 10px}.message.user p{white-space:pre-wrap}.message.assistant{margin:12px 0 30px}article h3{font-size:17px;margin:24px 0 12px}article h4{font-size:15px}pre{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:auto;line-height:1.5;white-space:pre}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{margin:14px 0;border-left:3px solid var(--border);padding:4px 12px;color:var(--muted)}li{margin:3px 0}a{color:#0d9488;overflow-wrap:anywhere}figure.diagram{max-width:none;overflow:hidden} .svg-scroll{overflow:auto;background:#fff;border-radius:6px;line-height:0;padding:8px;max-width:100%}.svg-scroll svg{display:block;max-width:none;height:auto;margin:auto}details.diagram-source{margin-top:12px;font-size:13px;color:var(--muted)}details.diagram-source pre{font-size:12px}img{max-width:100%}.render-error{color:#b45309} @media print{.svg-scroll{overflow:visible}.svg-scroll svg{max-width:100%;height:auto}.diagram-source{display:none}}</style></head><body><main><header><h1>Haven · 历史对话归档</h1></header><aside class="archive-note">由同名 Markdown 转换；正文、消息顺序及历史链接以源文件为准，Mermaid 图按原定义静态重建，非原始聊天界面像素级复刻。 原始交互及未保存内容无法由转换恢复。 <a href="30-2026-12-03-data-development-and-implementation-validation.md">源 Markdown</a></aside><article><section class="message user"><h2>用户</h2>
+<p>整个流程中，最主要的两个子流程是 数据开发的开放流程、实施验证的验证流程。
+数据开发需要根据指标解析的内容，然后设计模型、编写sql、配置etl作业、调试，然后提交推送。
+实施验证的流程需要根据业务系统的厂商、版本筛选出最小改动量的作业，然后选择环境配置，接着进行调试，生成一个检出表，来验证数据。</p>
+</section>
+<section class="message assistant"><h2>助手</h2>
+<p>对照仓库当前的 <a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/02-workspace-architecture.md">02 工作空间架构</a>、<a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/03-roles-and-collaboration.md">03 角色与协作</a>、<a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/06-release-and-implementation-reuse.md">06 版本发布与实施复用</a> 和 <a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/09-etl-assets-and-directory-design.md">09 ETL 工程资产设计</a>，目前已经定义了角色、职责、协作关系及通用门禁，但确实缺少两个核心子流程的详细设计。</p>
+<p>从第一性原理出发，Reef 最核心的工程价值应该体现在两个方面：</p>
+<ul>
+<li><strong>数据开发（Data Development）：</strong> 将已确认的业务知识转化为可执行、可验证、可复用的数据工程资产。</li>
+<li><strong>实施验证（Implementation &amp; Validation）：</strong> 将已有数据工程资产转化为满足具体医院业务需求、经过实际数据验证的交付成果，并将经验回流知识库。</li>
+</ul>
+<p>前者解决如何建设，后者解决如何复用、适配以及证明结果正确。</p>
+<h2>一、重新理解 Reef 的核心业务闭环</h2>
+<figure class="diagram" data-mermaid="1"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="944" height="1729" viewBox="0 0 944 1729" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="25.5" y="347.4" width="737.3" height="495" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="394.1" y="365.4" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">核心子流程一 · 数据开发</text><rect x="225.5" y="917.4" width="685.8" height="779.4" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="568.4" y="935.4" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">核心子流程二 · 实施验证</text><path data-edge="P --&gt; I" d="M398.5 68 L398.5 95.5 L398.5 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="I --&gt; H" d="M375.5 167 L346.6 194.5 L346.6 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="H --&gt; D" d="M346.6 292.4 L346.6 319.9 L346.6 347.4 L346.6 374.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="D --&gt; S" d="M281.9 410.6 L113.3 446.4 L113.3 473.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="S --&gt; E" d="M113.3 517.9 L113.3 545.4 L113.3 572.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="E --&gt; T" d="M113.3 616.9 L113.3 644.4 L113.3 671.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="T --&gt; G" d="M113.3 715.9 L113.3 743.4 L113.3 770.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="G --&gt; R" d="M113.3 814.9 L113.3 842.4 L113.3 879.9 L113.3 917.4 L113.3 944.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="A --&gt; B" d="M585.1 988.9 L585.1 1026.4 L455.4 1063.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="B --&gt; C" d="M379.3 1107.9 L379.3 1135.4 L379.3 1162.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="C --&gt; F" d="M379.3 1206.9 L379.3 1234.4 L379.3 1261.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="F --&gt; V" d="M357 1305.9 L329.1 1333.4 L329.1 1360.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="V --&gt; Q" d="M329.1 1404.9 L329.1 1442.4 L329.1 1479.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="Q --&gt; X" d="M314.1 1550.3 L298 1587.8 L556.3 1636.7" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="X --&gt; F" d="M565.5 1625.3 L485.8 1587.8 L485.8 1515.1 L485.8 1442.4 L485.8 1382.9 L485.8 1333.4 L426.6 1305.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="Q --&gt; K" d="M344.2 1550.3 L360.3 1587.8 L399.9 1625.3" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="R --&gt; B" d="M202.5 986.9 L379.3 1026.4 L379.3 1063.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="X --&gt; D" d="M648.7 1625.3 L710.9 1587.8 L710.9 1515.1 L710.9 1442.4 L710.9 1382.9 L710.9 1333.4 L710.9 1283.9 L710.9 1234.4 L710.9 1184.9 L710.9 1135.4 L710.9 1085.9 L710.9 1026.4 L710.9 966.9 L710.9 917.4 L710.9 879.9 L710.9 842.4 L710.9 792.9 L710.9 743.4 L710.9 693.9 L710.9 644.4 L710.9 594.9 L710.9 545.4 L710.9 495.9 L710.9 446.4 L411.4 405.7" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="X --&gt; I" d="M668.3 1630.1 L805.6 1587.8 L805.6 1515.1 L805.6 1442.4 L805.6 1382.9 L805.6 1333.4 L805.6 1283.9 L805.6 1234.4 L805.6 1184.9 L805.6 1135.4 L805.6 1085.9 L805.6 1026.4 L805.6 966.9 L805.6 917.4 L805.6 879.9 L805.6 842.4 L805.6 792.9 L805.6 743.4 L805.6 693.9 L805.6 644.4 L805.6 594.9 L805.6 545.4 L805.6 495.9 L805.6 446.4 L805.6 396.9 L805.6 347.4 L805.6 319.9 L805.6 257.2 L805.6 194.5 L454.5 151.8" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="K --&gt; R" d="M477.1 1625.3 L569.1 1587.8 L569.1 1515.1 L569.1 1442.4 L569.1 1382.9 L569.1 1333.4 L569.1 1283.9 L569.1 1234.4 L569.1 1184.9 L569.1 1135.4 L569.1 1085.9 L569.1 1026.4 L202.5 978.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><rect x="342.5" y="24" width="112" height="44" rx="7" data-node="P" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="398.5" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策解读</text><rect x="342.5" y="123" width="112" height="44" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="398.5" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标解析</text><path d="M346.6 222 L423.9 257.2 L346.6 292.4 L269.4 257.2 Z" data-node="H" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/><text x="346.6" y="262.2" text-anchor="middle" font-size="14" font-weight="400" fill="#92400e">Human 审批</text><rect x="281.9" y="374.9" width="129.5" height="44" rx="7" data-node="D" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/><text x="346.6" y="401.9" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">模型分析与设计</text><rect x="57.3" y="473.9" width="112" height="44" rx="7" data-node="S" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/><text x="113.3" y="500.9" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">SQL 研发</text><rect x="56" y="572.9" width="114.5" height="44" rx="7" data-node="E" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/><text x="113.3" y="599.9" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">ETL 作业配置</text><rect x="48.5" y="671.9" width="129.5" height="44" rx="7" data-node="T" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/><text x="113.3" y="698.9" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">调试与开发自测</text><rect x="52.5" y="770.9" width="121.5" height="44" rx="7" data-node="G" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/><text x="113.3" y="797.9" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">Commit &amp; Push</text><rect x="24" y="944.9" width="178.5" height="44" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="113.3" y="971.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef · 可复用工程资产</text><rect x="491.4" y="944.9" width="187.5" height="44" rx="7" data-node="A" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/><text x="585.1" y="971.9" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">现场业务系统及版本识别</text><rect x="300" y="1063.9" width="158.5" height="44" rx="7" data-node="B" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/><text x="379.3" y="1090.9" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">最小改动量作业选型</text><rect x="321.8" y="1162.9" width="115" height="44" rx="7" data-node="C" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/><text x="379.3" y="1189.9" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">选择环境配置</text><rect x="323.3" y="1261.9" width="112" height="44" rx="7" data-node="F" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/><text x="379.3" y="1288.9" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">适配与调试</text><rect x="273.1" y="1360.9" width="112" height="44" rx="7" data-node="V" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/><text x="329.1" y="1387.9" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">生成检出表</text><path d="M329.1 1479.9 L406.4 1515.1 L329.1 1550.3 L251.8 1515.1 Z" data-node="Q" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/><text x="329.1" y="1520.1" text-anchor="middle" font-size="14" font-weight="400" fill="#92400e">数据验证</text><rect x="556.3" y="1625.3" width="112" height="44" rx="7" data-node="X" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="612.3" y="1652.3" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">定位问题</text><rect x="358.4" y="1625.3" width="129.5" height="44" rx="7" data-node="K" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/><text x="423.1" y="1652.3" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">交付与成果回流</text><rect x="270.3" y="1577.8" width="55.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="298" y="1591.8" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">不通过</text><rect x="436.3" y="1432.4" width="99" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="485.8" y="1446.4" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">现场适配问题</text><rect x="339.8" y="1577.8" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="360.3" y="1591.8" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">通过</text><rect x="661.4" y="1016.4" width="99" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="710.9" y="1030.4" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">通用研发问题</text><rect x="756.1" y="869.9" width="99" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="805.6" y="883.9" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">业务口径问题</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    P[&quot;政策解读&quot;] --&gt; I[&quot;指标解析&quot;]
+    I --&gt; H{&quot;Human 审批&quot;}
+    H --&gt; D
+
+    subgraph DEV[&quot;核心子流程一 · 数据开发&quot;]
+        D[&quot;模型分析与设计&quot;]
+        D --&gt; S[&quot;SQL 研发&quot;]
+        S --&gt; E[&quot;ETL 作业配置&quot;]
+        E --&gt; T[&quot;调试与开发自测&quot;]
+        T --&gt; G[&quot;Commit &amp; Push&quot;]
+    end
+
+    G --&gt; R[&quot;Reef · 可复用工程资产&quot;]
+
+    subgraph IMP[&quot;核心子流程二 · 实施验证&quot;]
+        A[&quot;现场业务系统及版本识别&quot;]
+        A --&gt; B[&quot;最小改动量作业选型&quot;]
+        B --&gt; C[&quot;选择环境配置&quot;]
+        C --&gt; F[&quot;适配与调试&quot;]
+        F --&gt; V[&quot;生成检出表&quot;]
+        V --&gt; Q{&quot;数据验证&quot;}
+        Q --&gt;|不通过| X[&quot;定位问题&quot;]
+        X --&gt;|现场适配问题| F
+        Q --&gt;|通过| K[&quot;交付与成果回流&quot;]
+    end
+
+    R --&gt; B
+    X --&gt;|通用研发问题| D
+    X --&gt;|业务口径问题| I
+    K --&gt; R
+
+    classDef dev fill:#e0f2fe,stroke:#0284c7,color:#075985
+    classDef imp fill:#dcfce7,stroke:#16a34a,color:#166534
+    classDef gate fill:#fef3c7,stroke:#d97706,color:#92400e
+    class D,S,E,T,G dev
+    class A,B,C,F,V,K imp
+    class H,Q gate</code></pre></details></figure>
+<p>两个子流程既可以连续执行，也可以独立启动。</p>
+<p>例如，新医院实施一套已有的专科质控指标，不一定需要重新进入数据开发流程，可以直接从 Reef 选择已有资产，进行适配和实施验证。</p>
+<p>只有发现真实的工程缺口，才重新进入数据开发流程。</p>
+<h2>二、核心子流程一：数据开发（Data Development）</h2>
+<h3>2.1 流程设计</h3>
+<p>数据开发不应该只定义为 SQL 编写，而应该是从指标业务定义到完整工程资产的建设过程。</p>
+<figure class="diagram" data-mermaid="2"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="483" height="1745" viewBox="0 0 483 1745" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M274 68 L274 95.5 L274 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="K -.-&gt; B" d="M385.9 1668.2 L390.4 1640.7 L390.4 1591.2 L390.4 1531.7 L390.4 1459 L390.4 1396.3 L390.4 1346.8 L390.4 1297.3 L390.4 1247.8 L390.4 1188.3 L390.4 1128.8 L390.4 1069.3 L390.4 996.6 L390.4 933.9 L390.4 884.4 L390.4 834.9 L390.4 785.4 L390.4 735.9 L390.4 686.4 L390.4 636.9 L390.4 587.4 L390.4 537.9 L390.4 488.4 L390.4 428.9 L390.4 356.2 L390.4 293.5 L390.4 244 L390.4 194.5 L325.7 167" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr2)"/><path data-edge="B --&gt; C" d="M225.5 167 L164.9 194.5 L164.9 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="C --&gt; D" d="M164.9 266 L164.9 293.5 L164.9 321" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="D --&gt; E" d="M128 391.4 L88.8 428.9 L88.8 466.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="D --&gt; F" d="M201.7 391.4 L241 428.9 L241 466.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="E --&gt; G" d="M88.8 510.4 L88.8 537.9 L131 565.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="F --&gt; G" d="M241 510.4 L241 537.9 L198.7 565.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="G --&gt; H" d="M139.3 609.4 L107.3 636.9 L107.3 664.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="H --&gt; I" d="M107.3 708.4 L107.3 735.9 L107.3 763.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="I --&gt; J" d="M107.3 807.4 L107.3 834.9 L107.3 862.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="J --&gt; L" d="M107.3 906.4 L107.3 933.9 L132.5 961.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="L --&gt; G" d="M213.7 961.4 L251.9 933.9 L251.9 884.4 L251.9 834.9 L251.9 785.4 L251.9 735.9 L251.9 686.4 L251.9 636.9 L203.5 609.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="L --&gt; M" d="M164.9 1031.8 L164.9 1069.3 L164.9 1106.8" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="M --&gt; N" d="M164.9 1150.8 L164.9 1188.3 L164.9 1225.8" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="N --&gt; O" d="M164.9 1269.8 L164.9 1297.3 L164.9 1324.8" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="O --&gt; P" d="M164.9 1368.8 L164.9 1396.3 L190.8 1423.8" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="P --&gt; Q" d="M223.9 1494.2 L223.9 1531.7 L223.9 1569.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="P --&gt; J" d="M277.2 1423.8 L318.9 1396.3 L318.9 1346.8 L318.9 1297.3 L318.9 1247.8 L318.9 1188.3 L318.9 1128.8 L318.9 1069.3 L318.9 996.6 L318.9 933.9 L186.5 902.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="Q --&gt; R" d="M207.8 1613.2 L187.8 1640.7 L187.8 1668.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="Q --&gt; K" d="M272 1613.2 L332.3 1640.7 L360.1 1668.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><rect x="157.5" y="24" width="233" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="274" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">TFS 研发任务 + 已审批指标解析</text><rect x="209.3" y="123" width="129.5" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="274" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">加载研发上下文</text><rect x="313.9" y="1668.2" width="137" height="44" rx="7" data-node="K" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="382.4" y="1695.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef 知识与资产</text><rect x="68.9" y="222" width="192" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="164.9" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">分析已有模型、SQL、ETL</text><path d="M164.9 321 L274.2 356.2 L164.9 391.4 L55.5 356.2 Z" data-node="D" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="164.9" y="361.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">已有模型是否满足？</text><rect x="24" y="466.4" width="129.5" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="88.8" y="493.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">模型设计或扩展</text><rect x="183.5" y="466.4" width="115" height="44" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="241" y="493.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">复用已有模型</text><rect x="100.4" y="565.4" width="129" height="44" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="164.9" y="592.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">SQL 设计与研发</text><rect x="25.8" y="664.4" width="163" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="107.3" y="691.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">配置 ETL Job / Task</text><rect x="27.3" y="763.4" width="160" height="44" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="107.3" y="790.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">选择 DEV / UAT 环境</text><rect x="28" y="862.4" width="158.5" height="44" rx="7" data-node="J" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="107.3" y="889.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">执行调试与开发自测</text><path d="M164.9 961.4 L242.2 996.6 L164.9 1031.8 L87.6 996.6 Z" data-node="L" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="164.9" y="1001.6" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">是否通过？</text><rect x="69.9" y="1106.8" width="190" height="44" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="164.9" y="1133.8" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">BI 技术口径配置（按需）</text><rect x="85.9" y="1225.8" width="158" height="44" rx="7" data-node="N" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="164.9" y="1252.8" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">导出配置及同步 SQL</text><rect x="75.6" y="1324.8" width="178.5" height="44" rx="7" data-node="O" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="164.9" y="1351.8" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Review 变更与验证证据</text><path d="M223.9 1423.8 L301.2 1459 L223.9 1494.2 L146.6 1459 Z" data-node="P" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="223.9" y="1464" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Exit Gate</text><rect x="150.6" y="1569.2" width="146.5" height="44" rx="7" data-node="Q" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="223.9" y="1596.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Git Commit &amp; Push</text><rect x="113.8" y="1668.2" width="148" height="44" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="187.8" y="1695.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">更新 TFS 交付记录</text><rect x="75.5" y="418.9" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="88.8" y="432.9" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">否</text><rect x="227.8" y="418.9" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="241" y="432.9" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">是</text><rect x="238.6" y="775.4" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="251.9" y="789.4" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">否</text><rect x="151.6" y="1059.3" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="164.9" y="1073.3" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">是</text><rect x="203.4" y="1521.7" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="223.9" y="1535.7" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">通过</text><rect x="291.1" y="1178.3" width="55.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="318.9" y="1192.3" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">不通过</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[&quot;TFS 研发任务 + 已审批指标解析&quot;] --&gt; B[&quot;加载研发上下文&quot;]
+    K[&quot;Reef 知识与资产&quot;] -.-&gt; B
+    B --&gt; C[&quot;分析已有模型、SQL、ETL&quot;]
+    C --&gt; D{&quot;已有模型是否满足？&quot;}
+    D --&gt;|否| E[&quot;模型设计或扩展&quot;]
+    D --&gt;|是| F[&quot;复用已有模型&quot;]
+    E --&gt; G[&quot;SQL 设计与研发&quot;]
+    F --&gt; G
+    G --&gt; H[&quot;配置 ETL Job / Task&quot;]
+    H --&gt; I[&quot;选择 DEV / UAT 环境&quot;]
+    I --&gt; J[&quot;执行调试与开发自测&quot;]
+    J --&gt; L{&quot;是否通过？&quot;}
+    L --&gt;|否| G
+    L --&gt;|是| M[&quot;BI 技术口径配置（按需）&quot;]
+    M --&gt; N[&quot;导出配置及同步 SQL&quot;]
+    N --&gt; O[&quot;Review 变更与验证证据&quot;]
+    O --&gt; P{&quot;Exit Gate&quot;}
+    P --&gt;|通过| Q[&quot;Git Commit &amp; Push&quot;]
+    P --&gt;|不通过| J
+    Q --&gt; R[&quot;更新 TFS 交付记录&quot;]
+    Q --&gt; K</code></pre></details></figure>
+<p>以上是典型路径。实际开发时，应在首次访问数据库或 DF 环境前确认环境身份及权限，不要求模型、SQL、ETL、BI 每次都产生变更。</p>
+<h3>2.2 输入与输出</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>内容</th>
+<th>来源或存储位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入</td>
+<td>研发任务、需求范围</td>
+<td>TFS</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>已审批指标业务定义</td>
+<td><code>02-indicators/</code></td>
+</tr>
+<tr>
+<td>输入</td>
+<td>业务系统、厂商、版本、源表知识</td>
+<td><code>03-sources/</code></td>
+</tr>
+<tr>
+<td>输入</td>
+<td>已有数据模型</td>
+<td><code>04-models/</code></td>
+</tr>
+<tr>
+<td>输入</td>
+<td>已有 SQL 和 ETL 作业</td>
+<td><code>05-etl/</code></td>
+</tr>
+<tr>
+<td>输入</td>
+<td>DF、BI 研发知识</td>
+<td><code>08-knowledge/</code></td>
+</tr>
+<tr>
+<td>输入</td>
+<td>研发环境配置</td>
+<td><code>10-config/env/</code></td>
+</tr>
+<tr>
+<td>输出</td>
+<td>新增或修改的数据模型</td>
+<td><code>04-models/</code></td>
+</tr>
+<tr>
+<td>输出</td>
+<td>SQL、ETL Job 配置</td>
+<td><code>05-etl/</code></td>
+</tr>
+<tr>
+<td>输出</td>
+<td>BI 技术口径及配置（按需）</td>
+<td><code>06-bi/</code></td>
+</tr>
+<tr>
+<td>输出</td>
+<td>新发现的业务源系统知识</td>
+<td><code>03-sources/</code></td>
+</tr>
+<tr>
+<td>输出</td>
+<td>Git Commit、测试结果及已知限制</td>
+<td>Git / TFS / 实际运行环境</td>
+</tr>
+</tbody></table>
+</div><h3>2.3 数据开发执行步骤</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>核心工作</th>
+<th>验收要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 需求理解</td>
+<td>阅读指标解析、标签定义、数据需求</td>
+<td>不存在关键业务歧义</td>
+</tr>
+<tr>
+<td>2. 资产检索</td>
+<td>检索已有模型、SQL、作业及历史实现</td>
+<td>优先复用，避免重复建设</td>
+</tr>
+<tr>
+<td>3. 模型设计</td>
+<td>确定粒度、字段、主键、关联关系</td>
+<td>满足业务数据需求</td>
+</tr>
+<tr>
+<td>4. SQL 研发</td>
+<td>数据抽取、转换、关联、标签计算</td>
+<td>符合已确认业务口径</td>
+</tr>
+<tr>
+<td>5. ETL 配置</td>
+<td>配置 Job、Task、变量、依赖、调度</td>
+<td>作业配置正确且完整</td>
+</tr>
+<tr>
+<td>6. 调试</td>
+<td>运行 SQL 和 ETL 作业</td>
+<td>获得实际运行结果</td>
+</tr>
+<tr>
+<td>7. 开发自测</td>
+<td>核对数据质量、边界条件、增量逻辑</td>
+<td>结果满足开发预期</td>
+</tr>
+<tr>
+<td>8. BI 配置</td>
+<td>配置技术口径、计算逻辑、画布（按需）</td>
+<td>与业务定义及模型一致</td>
+</tr>
+<tr>
+<td>9. 资产同步</td>
+<td>导出 Job 配置、同步独立 SQL</td>
+<td>仓库资产与实际配置一致</td>
+</tr>
+<tr>
+<td>10. 提交推送</td>
+<td>Review、Commit、Push</td>
+<td>变更可追溯、可复用</td>
+</tr>
+</tbody></table>
+</div><p>其中，模型设计仍然是一个专业职责，但不一定由独立人员完成。数据开发人员可以兼任模型设计角色，不能因为角色合并而省略模型设计要求。</p>
+<h3>2.4 数据开发的核心门禁</h3>
+<p><strong>Entry Gate · 研发准入</strong></p>
+<p>任务明确、指标口径已确认、必要模型及源系统知识可用，实际操作环境与权限明确。</p>
+<hr>
+<p><strong>Execution Boundary · 执行边界</strong></p>
+<p>不得擅自修改指标口径、虚构源端字段、越权操作生产环境，不得为单一现场差异随意修改标准模型。</p>
+<hr>
+<p><strong>Exit Gate · 研发交付</strong></p>
+<p>SQL 正确、ETL 实际调试通过、必要开发自测完成、配置与脚本一致、资产已提交推送并可追溯。</p>
+<p>数据开发完成，表示工程资产达到研发交付条件，但不代表其已经适用于所有医院，也不代表现场实施验收通过。</p>
+<hr>
+<h2>三、核心子流程二：实施验证（Implementation &amp; Validation）</h2>
+<p>这个流程实际上包含三个核心能力：</p>
+<p><strong>资产选型、现场适配、数据验证。</strong></p>
+<p>它不仅是测试流程，更是 Reef 知识库产生复用价值的主要场景。</p>
+<h3>3.1 完整流程设计</h3>
+<figure class="diagram" data-mermaid="3"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="944" height="2524" viewBox="0 0 944 2524" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="62.1" y="321" width="849.1" height="396" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="486.6" y="339" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">阶段一 · 资产选型</text><rect x="24" y="772" width="512" height="765.8" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="280" y="790" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">阶段二 · 现场适配</text><rect x="102.3" y="1612.8" width="776.9" height="561.4" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="490.7" y="1630.8" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">阶段三 · 数据验证</text><path data-edge="A --&gt; B" d="M495.4 68 L495.4 95.5 L495.4 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="B --&gt; C" d="M495.4 167 L495.4 194.5 L495.4 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="C --&gt; D" d="M495.4 266 L495.4 293.5 L495.4 321 L495.4 348.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="D --&gt; E" d="M413.7 383.4 L180.8 420 L180.8 447.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="E --&gt; F" d="M180.8 491.5 L180.8 519 L180.8 546.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="F --&gt; G" d="M180.8 590.5 L180.8 618 L180.8 645.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="R -.-&gt; D" d="M667.1 2455.3 L895.2 2419.7 L895.2 2370.2 L895.2 2320.7 L895.2 2271.2 L895.2 2211.7 L895.2 2174.2 L895.2 2124.7 L895.2 2065.2 L895.2 1992.5 L895.2 1929.8 L895.2 1880.3 L895.2 1830.8 L895.2 1781.3 L895.2 1721.8 L895.2 1662.3 L895.2 1612.8 L895.2 1575.3 L895.2 1537.8 L895.2 1475.1 L895.2 1412.4 L895.2 1362.9 L895.2 1313.4 L895.2 1263.9 L895.2 1214.4 L895.2 1164.9 L895.2 1105.4 L895.2 1032.7 L895.2 970 L895.2 920.5 L895.2 871 L895.2 821.5 L895.2 772 L895.2 744.5 L895.2 717 L895.2 667.5 L895.2 618 L895.2 568.5 L895.2 519 L895.2 469.5 L895.2 420 L577.2 380.6" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr3)"/><path data-edge="G --&gt; H" d="M180.8 689.5 L180.8 717 L180.8 744.5 L180.8 772 L180.8 799.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="H --&gt; I" d="M180.8 843.5 L180.8 871 L180.8 898.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="I --&gt; J" d="M180.8 942.5 L180.8 970 L244.6 997.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="J --&gt; D" d="M408 997.5 L471.8 970 L471.8 920.5 L471.8 871 L471.8 821.5 L471.8 772 L471.8 744.5 L471.8 717 L471.8 667.5 L471.8 618 L471.8 568.5 L471.8 519 L471.8 469.5 L471.8 420 L484.9 392.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="J --&gt; K" d="M326.3 1067.9 L326.3 1105.4 L326.3 1142.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="K --&gt; L" d="M326.3 1186.9 L326.3 1214.4 L326.3 1241.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="L --&gt; M" d="M261.6 1280.3 L130.9 1313.4 L130.9 1340.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="M --&gt; N" d="M130.9 1384.9 L130.9 1412.4 L172.7 1439.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="N --&gt; L" d="M254.9 1439.9 L277.3 1412.4 L277.3 1362.9 L277.3 1313.4 L304.5 1285.9" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="N --&gt; O" d="M226.3 1510.3 L226.3 1537.8 L226.3 1575.3 L226.3 1612.8 L226.3 1640.3" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="O --&gt; P" d="M226.3 1684.3 L226.3 1721.8 L226.3 1759.3" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="P --&gt; Q" d="M226.3 1803.3 L226.3 1830.8 L226.3 1858.3" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="Q --&gt; S" d="M226.3 1902.3 L226.3 1929.8 L226.3 1957.3" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="S --&gt; T" d="M226.3 2027.7 L226.3 2065.2 L289.3 2102.7" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="T --&gt; L" d="M391.1 2104.4 L516.2 2065.2 L516.2 1992.5 L516.2 1929.8 L516.2 1880.3 L516.2 1830.8 L516.2 1781.3 L516.2 1721.8 L516.2 1662.3 L516.2 1612.8 L516.2 1575.3 L516.2 1537.8 L516.2 1475.1 L516.2 1412.4 L516.2 1362.9 L516.2 1313.4 L391.1 1280.8" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="S --&gt; U" d="M315.6 2008.9 L622.2 2065.2 L622.2 2102.7" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="T --&gt; DEV" d="M261.6 2146.6 L180.3 2174.2 L180.3 2211.7 L180.3 2249.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="T --&gt; PROD" d="M377.9 2146.7 L442.4 2174.2 L442.4 2211.7 L442.4 2249.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="DEV --&gt; R" d="M180.3 2293.2 L180.3 2320.7 L180.3 2370.2 L180.3 2419.7 L488.6 2458.1" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="U --&gt; V" d="M622.2 2146.7 L622.2 2174.2 L622.2 2211.7 L622.2 2249.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="V --&gt; W" d="M622.2 2293.2 L622.2 2320.7 L622.2 2348.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="W --&gt; R" d="M622.2 2392.2 L622.2 2419.7 L597.5 2447.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><rect x="395.7" y="24" width="199.5" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="495.4" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">TFS · 医院实施或验证任务</text><rect x="401.7" y="123" width="187.5" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="495.4" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">识别业务专题及指标范围</text><rect x="372.7" y="222" width="245.5" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="495.4" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">识别业务系统、厂商、产品、版本</text><rect x="413.7" y="348.5" width="163.5" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="495.4" y="375.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">检索已有 Job / Task</text><rect x="87.1" y="447.5" width="187.5" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="180.8" y="474.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">比较源系统及模型兼容性</text><rect x="85.1" y="546.5" width="191.5" height="44" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="180.8" y="573.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">比较 SQL 与作业适配差异</text><rect x="101.6" y="645.5" width="158.5" height="44" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="180.8" y="672.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">选择最小改动量实现</text><rect x="488.6" y="2447.2" width="178.5" height="44" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="577.8" y="2474.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef · 历史实现与知识</text><rect x="81.1" y="799.5" width="199.5" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="180.8" y="826.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">选择 Environment Profile</text><rect x="79.8" y="898.5" width="202" height="44" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="180.8" y="925.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">核实真实环境及源目标模型</text><path d="M326.3 997.5 L415.7 1032.7 L326.3 1067.9 L236.9 1032.7 Z" data-node="J" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="326.3" y="1037.7" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">选型仍然适用？</text><rect x="261.6" y="1142.9" width="129.5" height="44" rx="7" data-node="K" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="326.3" y="1169.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">导入或配置作业</text><rect x="261.6" y="1241.9" width="129.5" height="44" rx="7" data-node="L" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="326.3" y="1268.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">必要的差异适配</text><rect x="64.1" y="1340.9" width="133.5" height="44" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="130.9" y="1367.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">执行 ETL 与调试</text><path d="M226.3 1439.9 L315.6 1475.1 L226.3 1510.3 L136.9 1475.1 Z" data-node="N" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="226.3" y="1480.1" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">运行是否成功？</text><rect x="170.3" y="1640.3" width="112" height="44" rx="7" data-node="O" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.3" y="1667.3" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">生成检出表</text><rect x="154.3" y="1759.3" width="144" height="44" rx="7" data-node="P" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.3" y="1786.3" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">构建独立业务预期</text><rect x="125.3" y="1858.3" width="202" height="44" rx="7" data-node="Q" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.3" y="1885.3" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">源端、加工及指标数据核对</text><path d="M226.3 1957.3 L315.6 1992.5 L226.3 2027.7 L136.9 1992.5 Z" data-node="S" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="226.3" y="1997.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">数据是否正确？</text><rect x="261.6" y="2102.7" width="129.5" height="44" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="326.3" y="2129.7" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">定位差异及根因</text><rect x="564.7" y="2102.7" width="115" height="44" rx="7" data-node="U" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="622.2" y="2129.7" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">形成验证结论</text><rect x="122.8" y="2249.2" width="115" height="44" rx="7" data-node="DEV" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="180.3" y="2276.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">数据开发流程</text><rect x="386.4" y="2249.2" width="112" height="44" rx="7" data-node="PROD" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="442.4" y="2276.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">产品</text><rect x="528.4" y="2249.2" width="187.5" height="44" rx="7" data-node="V" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="622.2" y="2276.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">授权交付及实际部署复验</text><rect x="535.7" y="2348.2" width="173" height="44" rx="7" data-node="W" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="622.2" y="2375.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">可复用资产与知识回流</text><rect x="458.6" y="657.5" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="471.8" y="671.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">否</text><rect x="313.1" y="1095.4" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="326.3" y="1109.4" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">是</text><rect x="264" y="1352.9" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="277.3" y="1366.9" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">否</text><rect x="213" y="1565.3" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="226.3" y="1579.3" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">是</text><rect x="213" y="2055.2" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="226.3" y="2069.2" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">否</text><rect x="459.4" y="1711.8" width="113.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="516.2" y="1725.8" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">现场配置或适配</text><rect x="608.9" y="2055.2" width="26.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="622.2" y="2069.2" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">是</text><rect x="130.8" y="2201.7" width="99" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="180.3" y="2215.7" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">通用工程问题</text><rect x="392.9" y="2201.7" width="99" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="442.4" y="2215.7" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">业务口径问题</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[&quot;TFS · 医院实施或验证任务&quot;] --&gt; B[&quot;识别业务专题及指标范围&quot;]
+    B --&gt; C[&quot;识别业务系统、厂商、产品、版本&quot;]
+
+    subgraph SELECT[&quot;阶段一 · 资产选型&quot;]
+        C --&gt; D[&quot;检索已有 Job / Task&quot;]
+        D --&gt; E[&quot;比较源系统及模型兼容性&quot;]
+        E --&gt; F[&quot;比较 SQL 与作业适配差异&quot;]
+        F --&gt; G[&quot;选择最小改动量实现&quot;]
+    end
+
+    R[&quot;Reef · 历史实现与知识&quot;] -.-&gt; D
+
+    subgraph DEBUG[&quot;阶段二 · 现场适配&quot;]
+        G --&gt; H[&quot;选择 Environment Profile&quot;]
+        H --&gt; I[&quot;核实真实环境及源目标模型&quot;]
+        I --&gt; J{&quot;选型仍然适用？&quot;}
+        J --&gt;|否| D
+        J --&gt;|是| K[&quot;导入或配置作业&quot;]
+        K --&gt; L[&quot;必要的差异适配&quot;]
+        L --&gt; M[&quot;执行 ETL 与调试&quot;]
+        M --&gt; N{&quot;运行是否成功？&quot;}
+        N --&gt;|否| L
+    end
+
+    subgraph VALIDATE[&quot;阶段三 · 数据验证&quot;]
+        N --&gt;|是| O[&quot;生成检出表&quot;]
+        O --&gt; P[&quot;构建独立业务预期&quot;]
+        P --&gt; Q[&quot;源端、加工及指标数据核对&quot;]
+        Q --&gt; S{&quot;数据是否正确？&quot;}
+        S --&gt;|否| T[&quot;定位差异及根因&quot;]
+        T --&gt;|现场配置或适配| L
+        S --&gt;|是| U[&quot;形成验证结论&quot;]
+    end
+
+    T --&gt;|通用工程问题| DEV[&quot;数据开发流程&quot;]
+    T --&gt;|业务口径问题| PROD[&quot;产品&quot;]
+    DEV --&gt; R
+    U --&gt; V[&quot;授权交付及实际部署复验&quot;]
+    V --&gt; W[&quot;可复用资产与知识回流&quot;]
+    W --&gt; R</code></pre></details></figure>
+<h3>3.2 输入与输出</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>内容</th>
+<th>来源或存储位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入</td>
+<td>医院实施任务</td>
+<td>TFS</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>指标业务定义及适用政策</td>
+<td><code>01-policies/</code>、<code>02-indicators/</code></td>
+</tr>
+<tr>
+<td>输入</td>
+<td>医院业务系统、厂商、版本</td>
+<td>现场信息、<code>03-sources/</code></td>
+</tr>
+<tr>
+<td>输入</td>
+<td>已有模型及模型版本</td>
+<td><code>04-models/</code></td>
+</tr>
+<tr>
+<td>输入</td>
+<td>可复用 ETL Job、Task、SQL</td>
+<td><code>05-etl/</code></td>
+</tr>
+<tr>
+<td>输入</td>
+<td>BI 技术口径</td>
+<td><code>06-bi/</code></td>
+</tr>
+<tr>
+<td>输入</td>
+<td>环境配置</td>
+<td><code>10-config/env/</code></td>
+</tr>
+<tr>
+<td>输出</td>
+<td>作业选型结论及基线版本</td>
+<td>TFS</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>适配后的 SQL、ETL 配置</td>
+<td><code>05-etl/</code> 中可复用部分</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>检出表</td>
+<td>获准的实际验证环境</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>验证 SQL、验证方法</td>
+<td>对应资产或 <code>08-knowledge/</code></td>
+</tr>
+<tr>
+<td>输出</td>
+<td>数据差异及验证结论</td>
+<td>TFS / 实际运行环境</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>可复用实施案例</td>
+<td><code>08-knowledge/implementations/</code></td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2>四、实施验证核心能力一：最小改动量选型</h2>
+<p>这是 Reef 区别于普通工程代码仓库的重要能力。</p>
+<p>实施人员不应该每到一个医院就直接使用 Winning 最新公版，然后从头修改所有 SQL，而应该从已经积累的工程资产中寻找最合适的实现。</p>
+<h3>4.1 选型依据</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>匹配维度</th>
+<th>判断内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P0</td>
+<td>指标业务口径</td>
+<td>是否满足当前政策及指标定义</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>目标模型</td>
+<td>表结构、字段含义、数据粒度是否兼容</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>数据可获得性</td>
+<td>必要业务数据是否真实存在</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>业务系统</td>
+<td>HIS、EMR、病案、LIS 等</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>厂商及产品</td>
+<td>Winning、第三方厂商等</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>版本及兼容族</td>
+<td>5X、60、WiNEX 等</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>源端模型</td>
+<td>表、字段、关联键、编码规则</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>历史验证情况</td>
+<td>是否已在相似环境验证</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>SQL 改动成本</td>
+<td>需要修改多少业务逻辑</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>作业适配成本</td>
+<td>节点、依赖、数据源配置等</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>复验成本</td>
+<td>修改后需要重新验证的范围</td>
+</tr>
+</tbody></table>
+</div><p>P0 是硬性约束，不能为了减少工作量而放宽。P1 用于兼容性判断，P2 用于在可行候选方案之间选择。</p>
+<h3>4.2 选型案例</h3>
+<p>假设某医院的业务系统组合如下（仅为设计示例）：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>业务系统</th>
+<th>厂商</th>
+<th>版本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HIS</td>
+<td>Winning</td>
+<td>60</td>
+</tr>
+<tr>
+<td>EMR</td>
+<td>Winning</td>
+<td>60</td>
+</tr>
+<tr>
+<td>病案</td>
+<td>第三方 A</td>
+<td>3.x</td>
+</tr>
+<tr>
+<td>LIS</td>
+<td>Winning</td>
+<td>60</td>
+</tr>
+</tbody></table>
+</div><p>Reef 已积累以下实现：</p>
+<p><strong>方案 A · Winning 5X 公版</strong></p>
+<p>█████████████████░░░ 改动较大</p>
+<p>多个业务系统及取数逻辑存在差异</p>
+<hr>
+<p><strong>方案 B · Winning 60 公版</strong></p>
+<p>█████████░░░░░░░░░░░ 改动中等</p>
+<p>主要需要适配第三方病案系统</p>
+<hr>
+<p><strong>方案 C · Winning 60 + 第三方 A 病案</strong></p>
+<p>██░░░░░░░░░░░░░░░░░░ 改动较小</p>
+<p>优先核实兼容性及历史验证证据</p>
+<p>示意性比较，非实际作业测量结果。</p>
+<p>假如方案 C 满足业务口径、源目标模型及作业兼容性要求，那么它就是优先选择的基线。</p>
+<p>这里还有一个重要的设计原则：</p>
+<p><strong>Job 是交付单元，Task 是研发和复用单元。</strong></p>
+<p>不一定需要选择一整套公版 Job，可以在满足依赖和兼容性的前提下，选择不同基线的 Task 实现，最终组合为完整 Job 并进行整体验证。</p>
+<h3>4.3 Reef 的知识积累效应</h3>
+<figure class="diagram" data-mermaid="4"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="1123" height="221" viewBox="0 0 1123 221" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr4" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M157 113.5 L184.5 113.5 L212 113.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="B --&gt; C" d="M324 113.5 L351.5 113.5 L379 113.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="C --&gt; R" d="M537.5 113.5 L565 113.5 L592.5 113.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="R --&gt; D" d="M675.7 91.5 L732 46 L759.5 46" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="D --&gt; E" d="M871.5 46 L899 46 L926.5 51.6" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="E --&gt; R" d="M926.5 85.4 L899 91 L815.5 91 L732 91 L704.5 98.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="R --&gt; F" d="M704.5 128.6 L732 136 L759.5 136" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="F --&gt; G" d="M871.5 136 L899 136 L944 145.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="G --&gt; R" d="M944 171.8 L899 181 L815.5 181 L732 181 L675.7 135.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><rect x="24" y="91.5" width="133" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="90.5" y="118.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Winning 60 公版</text><rect x="212" y="91.5" width="112" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="268" y="118.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">医院 A 实施</text><rect x="379" y="91.5" width="158.5" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="458.3" y="118.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">新增第三方病案适配</text><rect x="592.5" y="91.5" width="112" height="44" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="648.5" y="118.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef</text><rect x="759.5" y="24" width="112" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="815.5" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">医院 B 实施</text><rect x="926.5" y="46.5" width="164.5" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1008.8" y="73.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">新增第三方 EMR 适配</text><rect x="759.5" y="114" width="112" height="44" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="815.5" y="141" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">医院 C 实施</text><rect x="944" y="128.5" width="129.5" height="60" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="1008.8" y="153" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">复用已有实现</text><text x="1008.8" y="174" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">仅修改少量差异</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart LR
+    A[&quot;Winning 60 公版&quot;] --&gt; B[&quot;医院 A 实施&quot;]
+    B --&gt; C[&quot;新增第三方病案适配&quot;]
+    C --&gt; R[&quot;Reef&quot;]
+    R --&gt; D[&quot;医院 B 实施&quot;]
+    D --&gt; E[&quot;新增第三方 EMR 适配&quot;]
+    E --&gt; R
+    R --&gt; F[&quot;医院 C 实施&quot;]
+    F --&gt; G[&quot;复用已有实现&lt;br/&gt;仅修改少量差异&quot;]
+    G --&gt; R</code></pre></details></figure>
+<p>随着实施次数增加，源系统知识、SQL 实现、验证案例不断丰富。</p>
+<p>Reef 的目标不是不断增加 SQL 数量，而是<strong>持续降低下一次实施的研发成本、适配成本和验证成本。</strong></p>
+<p>初期使用 Markdown、目录语义、SQL 文件头、现有知识和 Agent 检索能力即可，不需要额外建设自动选型引擎。</p>
+<hr>
+<h2>五、实施验证核心能力二：检出表（Verification Table）</h2>
+<p>我认为检出表应当成为实施验证流程中的核心产物之一，而不是简单的调试中间结果。</p>
+<h3>5.1 为什么需要检出表</h3>
+<p>以质量指标为例，假设 BI 展示某个指标：</p>
+<blockquote>
+<p>示例 · 某医疗质量指标</p>
+<p><strong>85.00%</strong></p>
+<p>分子：<strong>170</strong>　分母：<strong>200</strong></p>
+</blockquote>
+<p>即使 SQL 执行成功，BI 正确展示了 85%，也无法直接证明：</p>
+<ul>
+<li>分母的 200 个业务对象是否正确；</li>
+<li>分子的 170 个业务对象是否正确；</li>
+<li>是否存在漏计、重复统计；</li>
+<li>是否存在错误标签、错误诊断、错误关联；</li>
+<li>是否符合政策要求的统计时间、计数单位及排除条件。</li>
+</ul>
+<p>因此，验证必须深入到业务明细层，而不是只比较最终聚合结果。</p>
+<h3>5.2 检出表的逻辑架构</h3>
+<figure class="diagram" data-mermaid="5"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="504" height="793" viewBox="0 0 504 793" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr5" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="P --&gt; E" d="M103.3 266 L103.3 293.5 L131.7 321" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="S --&gt; E" d="M254.3 68 L205.5 95.5 L205.5 145 L205.5 194.5 L205.5 244 L205.5 293.5 L177.1 321" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="S --&gt; A" d="M310.8 68 L332.8 95.5 L332.8 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="A --&gt; B" d="M352 167 L376 194.5 L376 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="B --&gt; C" d="M393.6 266 L415.5 293.5 L415.5 321" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="E --&gt; V" d="M154.4 365 L154.4 392.5 L237.3 422" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="A --&gt; V" d="M311.6 167 L285.3 194.5 L285.3 244 L285.3 293.5 L285.3 343 L285.3 392.5 L289.7 420" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="B --&gt; V" d="M358.4 266 L336.5 293.5 L336.5 343 L336.5 392.5 L312.5 420" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="C --&gt; V" d="M415.5 365 L415.5 392.5 L347.6 420" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="V --&gt; D" d="M293.3 464 L293.3 491.5 L293.3 519" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="D --&gt; R" d="M293.3 563 L293.3 590.5 L293.3 618" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="R --&gt; Q" d="M293.3 662 L293.3 689.5 L293.3 717" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><rect x="24" y="222" width="158.5" height="44" rx="7" data-node="P" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="103.3" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">已确认指标业务定义</text><rect x="96.9" y="321" width="115" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="154.4" y="348" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">独立验证逻辑</text><rect x="228.5" y="24" width="129.5" height="44" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="293.3" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务系统源数据</text><rect x="276.8" y="123" width="112" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="332.8" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">ODS / HDW</text><rect x="312.5" y="222" width="127" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="376" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">标签前置 / ODR</text><rect x="359.5" y="321" width="112" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="415.5" y="348" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">BI 指标结果</text><rect x="237.3" y="420" width="112" height="44" rx="7" data-node="V" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="293.3" y="447" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">检出表</text><rect x="235.8" y="519" width="115" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="293.3" y="546" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务明细核对</text><rect x="227.3" y="618" width="132" height="44" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="293.3" y="645" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">分子 / 分母核对</text><rect x="214" y="717" width="158.5" height="44" rx="7" data-node="Q" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="293.3" y="744" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">差异定位与验证结论</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    P[&quot;已确认指标业务定义&quot;] --&gt; E[&quot;独立验证逻辑&quot;]
+    S[&quot;业务系统源数据&quot;] --&gt; E
+    S --&gt; A[&quot;ODS / HDW&quot;]
+    A --&gt; B[&quot;标签前置 / ODR&quot;]
+    B --&gt; C[&quot;BI 指标结果&quot;]
+
+    E --&gt; V[&quot;检出表&quot;]
+    A --&gt; V
+    B --&gt; V
+    C --&gt; V
+
+    V --&gt; D[&quot;业务明细核对&quot;]
+    D --&gt; R[&quot;分子 / 分母核对&quot;]
+    R --&gt; Q[&quot;差异定位与验证结论&quot;]</code></pre></details></figure>
+<p>检出表需要能够串联业务对象在不同数据加工环节的实际表现，并与独立验证逻辑的预期结果进行比较。</p>
+<h3>5.3 检出表内容示例</h3>
+<p>以住院类比例指标为例，以下是使用虚构就诊标识的示意数据。</p>
+<p><strong>指标检出表</strong></p>
+<p>示例 · 住院人次粒度</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>就诊ID</th>
+<th>预期分母</th>
+<th>实际分母</th>
+<th>预期分子</th>
+<th>实际分子</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V001</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>V002</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>V003</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>分子漏计</td>
+</tr>
+<tr>
+<td>V004</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>分母漏计</td>
+</tr>
+<tr>
+<td>V005</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>分母多计</td>
+</tr>
+<tr>
+<td>V006</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>分子多计</td>
+</tr>
+</tbody></table>
+</div><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>核对对象</th>
+<th>一致</th>
+<th>存在差异</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>6</td>
+<td>2</td>
+<td>4</td>
+</tr>
+</tbody></table>
+</div><p>这里有一个值得注意的现象：示例中预期和实际的分母均为 5，分子均为 2，最终指标都是 40%，但是业务明细存在 4 处差异。</p>
+<p><strong>聚合结果一致，并不代表业务数据正确。</strong></p>
+<h3>5.4 检出表的设计维度</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>内容类别</th>
+<th>典型字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>业务标识</td>
+<td>就诊ID、住院号、业务事件ID</td>
+<td>定位业务对象</td>
+</tr>
+<tr>
+<td>业务基础数据</td>
+<td>性别、年龄、诊断、时间</td>
+<td>验证基础条件</td>
+</tr>
+<tr>
+<td>源端证据</td>
+<td>相关字段、业务记录标识</td>
+<td>追溯原始数据</td>
+</tr>
+<tr>
+<td>加工结果</td>
+<td>HDW、标签前置、ODR 相关字段</td>
+<td>定位加工差异</td>
+</tr>
+<tr>
+<td>预期结果</td>
+<td>是否纳入分母、是否纳入分子</td>
+<td>独立业务验证</td>
+</tr>
+<tr>
+<td>实际结果</td>
+<td>实际分子、实际分母</td>
+<td>核对实现</td>
+</tr>
+<tr>
+<td>差异信息</td>
+<td>漏计、多计、字段异常</td>
+<td>定位错误</td>
+</tr>
+<tr>
+<td>验证结论</td>
+<td>一致、不一致、无法判断</td>
+<td>支持最终验收</td>
+</tr>
+</tbody></table>
+</div><p>不建议现在就设计一张适用于所有指标的万能检出表。</p>
+<p>应当根据指标的实际统计粒度生成检出表。例如患者、住院人次、门诊人次、手术、处方、检验事件等，检出表的粒度都可能不同。</p>
+<h3>5.5 检出表与 Reef 的存储边界</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>资产</th>
+<th>是否进入 Reef</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>检出表生成 SQL</td>
+<td>是，可复用时</td>
+<td>对应指标或工程资产附近</td>
+</tr>
+<tr>
+<td>检出表字段及验证规则</td>
+<td>是，可复用时</td>
+<td>对应资产附近</td>
+</tr>
+<tr>
+<td>通用数据验证方法</td>
+<td>是</td>
+<td><code>08-knowledge/</code></td>
+</tr>
+<tr>
+<td>脱敏验证案例</td>
+<td>是，具备复用价值时</td>
+<td><code>08-knowledge/implementations/</code></td>
+</tr>
+<tr>
+<td>实际患者级检出表</td>
+<td>否</td>
+<td>获准的实际环境</td>
+</tr>
+<tr>
+<td>本次验证结论及证据引用</td>
+<td>TFS 维护</td>
+<td>TFS</td>
+</tr>
+</tbody></table>
+</div><p>这里必须遵循一个原则：<strong>验证逻辑可以沉淀为知识，实际患者数据不能作为普通工程资产提交 Git。</strong></p>
+<hr>
+<h2>六、开发自测与实施验证的区别</h2>
+<p>这两个过程存在交集，但不能相互替代。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>开发自测</th>
+<th>实施验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>核心目标</td>
+<td>证明研发实现达到开发要求</td>
+<td>证明实际数据符合业务要求</td>
+</tr>
+<tr>
+<td>主要对象</td>
+<td>SQL、模型、ETL、BI 配置</td>
+<td>实际业务数据和端到端结果</td>
+</tr>
+<tr>
+<td>执行环境</td>
+<td>DEV、UAT</td>
+<td>DEV、UAT、医院现场</td>
+</tr>
+<tr>
+<td>验证范围</td>
+<td>本次研发及受影响范围</td>
+<td>实际交付及适用业务范围</td>
+</tr>
+<tr>
+<td>验证依据</td>
+<td>设计、技术规范、测试用例</td>
+<td>已确认指标定义及独立业务证据</td>
+</tr>
+<tr>
+<td>核心产物</td>
+<td>开发测试结果</td>
+<td>检出表、差异及验证结论</td>
+</tr>
+<tr>
+<td>结果不通过</td>
+<td>修改研发实现</td>
+<td>诊断后反馈对应责任人</td>
+</tr>
+<tr>
+<td>完成标志</td>
+<td>工程资产具备交付条件</td>
+<td>实际结果满足验收条件</td>
+</tr>
+</tbody></table>
+</div><p>如果数据开发人员自己完成研发，也可以自己承担实施验证职责。</p>
+<p>独立性主要体现在验证依据和验证方法，而不是强制要求两个不同的人或两个不同的 Agent。</p>
+<hr>
+<h2>七、从 AI-Native 角度设计两个 Agent</h2>
+<p>现阶段不需要按照每个操作步骤拆分 Agent。我建议先围绕两个核心流程建设专业 Agent。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><strong>Data Engineer Agent</strong></th>
+<th><strong>Implementation Agent</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数据开发专业执行者</td>
+<td>实施验证专业执行者</td>
+</tr>
+<tr>
+<td>指标理解</td>
+<td>现场系统识别</td>
+</tr>
+<tr>
+<td>工程资产检索与复用</td>
+<td>最小改动量选型</td>
+</tr>
+<tr>
+<td>模型分析与设计</td>
+<td>环境选择</td>
+</tr>
+<tr>
+<td>SQL 研发</td>
+<td>作业适配与调试</td>
+</tr>
+<tr>
+<td>ETL 配置与调试</td>
+<td>检出表生成</td>
+</tr>
+<tr>
+<td>开发自测</td>
+<td>数据验证与差异诊断</td>
+</tr>
+<tr>
+<td>资产同步与提交</td>
+<td>验证结论与知识回流</td>
+</tr>
+</tbody></table>
+</div><h3>7.1 Agent、Skill、Knowledge、MCP 的职责关系</h3>
+<figure class="diagram" data-mermaid="6"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="697" height="627" viewBox="0 0 697 627" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr6" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="T --&gt; A" d="M378 68 L378 95.5 L378 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="A --&gt; S" d="M307 156.9 L81.5 194.5 L81.5 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="A --&gt; K" d="M314.7 167 L235.5 194.5 L235.5 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="A --&gt; M" d="M354.4 167 L325 194.5 L325 252 L325 309.5 L350.3 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="A --&gt; E" d="M401.6 167 L431 194.5 L431 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="E --&gt; M" d="M431 282 L431 309.5 L405.7 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="M --&gt; D" d="M378 397 L378 424.5 L378 452" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="D --&gt; R" d="M378 496 L378 523.5 L449.3 551" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="R --&gt; A" d="M563.9 557.3 L687.8 523.5 L687.8 474 L687.8 424.5 L687.8 367 L687.8 309.5 L687.8 252 L687.8 194.5 L449 156.3" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="A --&gt; V" d="M449 160.8 L600 194.5 L600 230" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="V --&gt; O" d="M600 274 L600 309.5 L600 345" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><rect x="322" y="24" width="112" height="44" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="378" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">TFS Task</text><rect x="307" y="123" width="142" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="378" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Specialist Agent</text><rect x="24" y="222" width="115" height="60" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="81.5" y="246.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Skill</text><text x="81.5" y="267.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">专业工作方法</text><rect x="169" y="222" width="133" height="60" rx="7" data-node="K" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="235.5" y="246.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef Knowledge</text><text x="235.5" y="267.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务及工程事实</text><rect x="322" y="337" width="112" height="60" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="378" y="361.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">MCP / Tool</text><text x="378" y="382.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">确定性执行</text><rect x="348" y="222" width="166" height="60" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="431" y="246.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Environment Profile</text><text x="431" y="267.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">实际运行上下文</text><rect x="306" y="452" width="144" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="378" y="479" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DF / BI / DB / Git</text><rect x="448.9" y="551" width="115" height="44" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="506.4" y="578" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">真实执行结果</text><rect x="544" y="230" width="112" height="44" rx="7" data-node="V" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="600" y="257" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">专业验收</text><rect x="535.3" y="345" width="129.5" height="44" rx="7" data-node="O" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="600" y="372" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">交付资产与证据</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    T[&quot;TFS Task&quot;] --&gt; A[&quot;Specialist Agent&quot;]
+
+    A --&gt; S[&quot;Skill&lt;br/&gt;专业工作方法&quot;]
+    A --&gt; K[&quot;Reef Knowledge&lt;br/&gt;业务及工程事实&quot;]
+    A --&gt; M[&quot;MCP / Tool&lt;br/&gt;确定性执行&quot;]
+    A --&gt; E[&quot;Environment Profile&lt;br/&gt;实际运行上下文&quot;]
+
+    E --&gt; M
+    M --&gt; D[&quot;DF / BI / DB / Git&quot;]
+    D --&gt; R[&quot;真实执行结果&quot;]
+    R --&gt; A
+
+    A --&gt; V[&quot;专业验收&quot;]
+    V --&gt; O[&quot;交付资产与证据&quot;]</code></pre></details></figure>
+<p>不应将每个操作都设计成 Agent，也不应将已有 MCP 能力重新封装成复杂的执行框架。</p>
+<h3>7.2 候选 Skill 规划</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th align="center">Data Engineer</th>
+<th align="center">Implementation Agent</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>indicator-understanding</code></td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td><code>source-system-analysis</code></td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td><code>model-design</code></td>
+<td align="center">✓</td>
+<td align="center">按需</td>
+</tr>
+<tr>
+<td><code>sql-development</code></td>
+<td align="center">✓</td>
+<td align="center">按需</td>
+</tr>
+<tr>
+<td><code>etl-development</code></td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td><code>asset-selection</code></td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td><code>environment-selection</code></td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td><code>data-verification</code></td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td><code>verification-table</code></td>
+<td align="center">按需</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td><code>data-diagnosis</code></td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td><code>asset-feedback</code></td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+</tbody></table>
+</div><p>以上是能力分类，不代表现在需要创建 11 个独立 Skill。应先完成真实案例，再根据实际重复出现的工作方法沉淀 Skill。</p>
+<p>尤其是作业配置、调试、环境选择、数据验证等能力，两个 Agent 应当共享，而不是分别建设一套。</p>
+<hr>
+<h2>八、建议调整设计文档的组织方式</h2>
+<p>现有 03 方案已经包含较多角色协作、通用门禁、TFS 流转及 Agent 验收内容，不建议继续将两个核心子流程的全部细节塞入 03。</p>
+<p>建议单独形成两个核心流程设计方案。</p>
+<p><strong>00-docs/design/</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01-design-principles.md</td>
+<td>设计原则</td>
+</tr>
+<tr>
+<td>02-workspace-architecture.md</td>
+<td>整体架构</td>
+</tr>
+<tr>
+<td>03-roles-and-collaboration.md</td>
+<td>角色及通用协作机制</td>
+</tr>
+<tr>
+<td>06-release-and-implementation-reuse.md</td>
+<td>版本、复用与回流规则</td>
+</tr>
+<tr>
+<td>09-etl-assets-and-directory-design.md</td>
+<td>ETL 资产组织规则</td>
+</tr>
+<tr>
+<td>11-policy-indicator-lifecycle.md</td>
+<td>政策及指标生命周期</td>
+</tr>
+<tr>
+<td><strong>12-data-development-workflow.md</strong></td>
+<td>数据开发工作流程（建议新增）</td>
+</tr>
+<tr>
+<td><strong>13-implementation-validation-workflow.md</strong></td>
+<td>实施验证工作流程</td>
+</tr>
+</tbody></table>
+</div><p>各方案的职责应该保持清晰。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>设计方案</th>
+<th>负责回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>02 整体架构</td>
+<td>整个系统由什么组成</td>
+</tr>
+<tr>
+<td>03 角色协作</td>
+<td>谁负责、如何交接、如何控制边界</td>
+</tr>
+<tr>
+<td>06 发布与复用</td>
+<td>如何进行版本管理、选型及回流</td>
+</tr>
+<tr>
+<td>09 ETL 资产</td>
+<td>工程资产如何组织及维护</td>
+</tr>
+<tr>
+<td>11 政策指标</td>
+<td>如何将政策转化为已确认的业务定义</td>
+</tr>
+<tr>
+<td><strong>12 数据开发</strong></td>
+<td>如何将业务定义转化为工程实现</td>
+</tr>
+<tr>
+<td><strong>13 实施验证</strong></td>
+<td>如何选型、适配、验证及完成实际交付</td>
+</tr>
+</tbody></table>
+</div><p>遵循 One Rule One Owner，12、13 应引用已有专业规则，而不是重复定义它们。</p>
+<h2>九、总体设计定位</h2>
+<figure class="diagram" data-mermaid="7"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="452" height="665" viewBox="0 0 452 665" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr7" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="P --&gt; D" d="M189.9 84 L167.8 111.5 L167.8 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="P --&gt; I" d="M239.4 84 L262.8 111.5 L262.8 190 L262.8 268.5 L265.6 296" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="D --&gt; I" d="M237.3 239.2 L278.8 268.5 L275.9 296" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="D &lt;--&gt; R" d="M167.8 241 L167.8 268.5 L167.8 347 L167.8 425.5 L189.7 453" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr7)" marker-end="url(#arr7)"/><path data-edge="I &lt;--&gt; R" d="M270.8 398 L270.8 425.5 L251 453" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr7)" marker-end="url(#arr7)"/><path data-edge="R -.- T" d="M137.4 534 L80 561.5 L80 589" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4"/><path data-edge="R -.- F" d="M222 534 L222 561.5 L222 589" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4"/><path data-edge="R -.- B" d="M306.6 534 L364 561.5 L364 589" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4"/><rect x="133.5" y="24" width="161" height="60" rx="7" data-node="P" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="214" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务知识建设</text><text x="214" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策解读 · 指标解析</text><rect x="98.3" y="139" width="139" height="102" rx="7" data-node="D" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/><text x="167.8" y="163.5" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">数据开发</text><text x="167.8" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">模型 · SQL · ETL</text><text x="167.8" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">调试 · 自测</text><text x="167.8" y="226.5" text-anchor="middle" font-size="14" font-weight="400" fill="#075985">Commit &amp; Push</text><rect x="196.3" y="296" width="149" height="102" rx="7" data-node="I" fill="#dcfce7" stroke="#31856a" stroke-width="1.2"/><text x="270.8" y="320.5" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">实施验证</text><text x="270.8" y="341.5" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">选型 · 适配 · 调试</text><text x="270.8" y="362.5" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">检出表 · 数据核对</text><text x="270.8" y="383.5" text-anchor="middle" font-size="14" font-weight="400" fill="#166534">验收 · 回流</text><rect x="68.3" y="453" width="307.5" height="81" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="477.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef · 共享知识与工程资产</text><text x="222" y="498.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策 · 指标 · 源系统 · 模型 · ETL · BI</text><text x="222" y="519.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Knowledge · Agent Assets · Environment</text><rect x="24" y="589" width="112" height="44" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="80" y="616" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">TFS / Git</text><rect x="166" y="589" width="112" height="44" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="616" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DF / BI</text><rect x="308" y="589" width="112" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="364" y="616" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DB / MCP</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    P[&quot;业务知识建设&lt;br/&gt;政策解读 · 指标解析&quot;] --&gt; D
+    P --&gt; I
+    D[&quot;数据开发&lt;br/&gt;模型 · SQL · ETL&lt;br/&gt;调试 · 自测&lt;br/&gt;Commit &amp; Push&quot;] --&gt; I[&quot;实施验证&lt;br/&gt;选型 · 适配 · 调试&lt;br/&gt;检出表 · 数据核对&lt;br/&gt;验收 · 回流&quot;]
+    D &lt;--&gt; R[&quot;Reef · 共享知识与工程资产&lt;br/&gt;政策 · 指标 · 源系统 · 模型 · ETL · BI&lt;br/&gt;Knowledge · Agent Assets · Environment&quot;]
+    I &lt;--&gt; R
+    R -.- T[&quot;TFS / Git&quot;]
+    R -.- F[&quot;DF / BI&quot;]
+    R -.- B[&quot;DB / MCP&quot;]
+    classDef dev fill:#e0f2fe,stroke:#0284c7,color:#075985
+    classDef imp fill:#dcfce7,stroke:#31856a,color:#166534
+    class D dev
+    class I imp</code></pre></details></figure>
+<p>业务知识驱动、双核心工程流程、共享资产持续积累、原生平台支撑</p>
+<p>我认为后续 Reef 的建设重点，应该逐步从目录规划和知识整理转向这两个核心流程的真实落地。</p>
+<p>衡量 Reef 建设效果，也可以逐步采用以下指标：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>衡量指标</th>
+<th>目标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已有模型复用率</td>
+<td>减少重复模型建设</td>
+</tr>
+<tr>
+<td>已有 SQL / Task 复用率</td>
+<td>减少重复研发</td>
+</tr>
+<tr>
+<td>单次实施 SQL 改动量</td>
+<td>降低现场适配成本</td>
+</tr>
+<tr>
+<td>数据开发周期</td>
+<td>提升研发效率</td>
+</tr>
+<tr>
+<td>实施验证周期</td>
+<td>提升交付效率</td>
+</tr>
+<tr>
+<td>数据验证首次通过率</td>
+<td>提升工程质量</td>
+</tr>
+<tr>
+<td>现场问题重复发生率</td>
+<td>降低重复排障成本</td>
+</tr>
+</tbody></table>
+</div><p>暂时不需要专门建设指标采集平台，先通过真实任务积累基线。</p>
+<p><strong>本次设计状态：</strong> 已读取 GitHub 当前设计文档，尚未修改仓库。仓库中未检索到明确的检出表设计规范，因此上述检出表结构、生成方法以及 12、13 方案的拆分属于本次设计建议；具体检出表生成能力、DF/BI MCP 支持情况仍需通过真实案例验证。</p>
+</section></article></main></body></html>

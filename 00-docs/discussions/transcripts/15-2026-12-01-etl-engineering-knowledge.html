@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="source-blob-sha" content="f85b7bf7eda8e1113c23c6a3dd3cbebc7e58701e"><title>15-2026-12-01-etl-engineering-knowledge</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.archive-note{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding:8px 12px;margin:12px 0 24px}.message.user{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:16px 0 26px}.message.user h2:first-child,.message.assistant h2:first-child{font-size:14px;color:var(--muted);margin:0 0 10px}.message.user p{white-space:pre-wrap}.message.assistant{margin:12px 0 30px}article h3{font-size:17px;margin:24px 0 12px}article h4{font-size:15px}pre{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:auto;line-height:1.5;white-space:pre}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{margin:14px 0;border-left:3px solid var(--border);padding:4px 12px;color:var(--muted)}li{margin:3px 0}a{color:#0d9488;overflow-wrap:anywhere}figure.diagram{max-width:none;overflow:hidden} .svg-scroll{overflow:auto;background:#fff;border-radius:6px;line-height:0;padding:8px;max-width:100%}.svg-scroll svg{display:block;max-width:none;height:auto;margin:auto}details.diagram-source{margin-top:12px;font-size:13px;color:var(--muted)}details.diagram-source pre{font-size:12px}img{max-width:100%}.render-error{color:#b45309} @media print{.svg-scroll{overflow:visible}.svg-scroll svg{max-width:100%;height:auto}.diagram-source{display:none}}</style></head><body><main><header><h1>Haven · 历史对话归档</h1></header><aside class="archive-note">由同名 Markdown 转换；正文、消息顺序及历史链接以源文件为准，Mermaid 图按原定义静态重建，非原始聊天界面像素级复刻。 原始交互及未保存内容无法由转换恢复。 <a href="15-2026-12-01-etl-engineering-knowledge.md">源 Markdown</a></aside><article><h1>原始聊天 15 · ETL 工程知识与 Agent 研发上下文</h1>
+<p>2026-12-01。保存可见讨论原话；界面图示以等价 Markdown/Mermaid 表达，不含内部工具调用。聊天中的提案和当时状态不替代当前设计。</p>
+
+<section class="message user"><h2>用户</h2>
+<p>对于每类作业的操作、研发规范、数据结构等，是不是也要形成知识，agent 在研发的时候，才不会迷路？</p>
+</section>
+<section class="message assistant"><h2>助手</h2>
+<p>是的，而且我认为这是 Reef 后续实现 AI-Native 数据开发的核心基础之一。</p>
+<p>目前我们主要解决了 <strong>ETL 工程资产如何保存</strong>，但还没有充分解决 <strong>Agent 如何理解、修改、调试和验证这些资产</strong>。</p>
+<p>仅提供一个 1 MB 的 DF 作业 JSON，Agent 虽然能够阅读配置，但不一定知道：</p>
+<ul>
+<li>Job、Task、Node、Mapping 之间是什么关系。</li>
+<li>修改字段映射需要同步调整哪些配置。</li>
+<li>不同类型的 Task 应该如何研发和调试。</li>
+<li>HDW 四个公版作业的适用条件和研发差异。</li>
+<li>如何使用 DF API / MCP 完成操作。</li>
+<li>如何判断抽取结果正确，而不仅仅是任务执行成功。</li>
+</ul>
+<p>因此，Reef 不仅需要沉淀工程资产，还需要沉淀 <strong>工程知识（Engineering Knowledge）和专业研发方法（Skill）</strong>。</p>
+<h2>一、知识、工程资产、Skill 三者的关系</h2>
+<p>刚核对了仓库 <code>main</code> 分支，<code>08-knowledge/technical/</code> 和 <code>09-agent-assets/skills/</code> 目前还没有实际内容。可以利用现有目录建立这套体系，不需要新增一级目录。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>解决的问题</th>
+<th>存放位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工程资产</td>
+<td>实际作业是如何实现的？</td>
+<td><code>05-etl/</code></td>
+</tr>
+<tr>
+<td>工程知识</td>
+<td>作业结构、技术原理、研发规则是什么？</td>
+<td><code>08-knowledge/technical/</code></td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>Agent 应该如何完成一项研发任务？</td>
+<td><code>09-agent-assets/skills/</code></td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Agent 如何调用 DF 的原生能力？</td>
+<td><code>09-agent-assets/mcp/</code></td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>谁负责研发以及专业判断？</td>
+<td><code>09-agent-assets/agents/</code></td>
+</tr>
+</tbody></table>
+</div><figure class="diagram" data-mermaid="1"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="847" height="496" viewBox="0 0 847 496" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; S" d="M446.5 68 L446.5 95.5 L446.5 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="S --&gt; K" d="M345.3 162.4 L158 194.5 L158 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="S --&gt; E" d="M446.5 167 L446.5 194.5 L446.5 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="S --&gt; M" d="M547.8 164.2 L707.8 194.5 L707.8 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="K --&gt; D" d="M158 266 L158 293.5 L347.3 326" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="E --&gt; D" d="M446.5 266 L446.5 293.5 L446.5 321" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="M --&gt; D" d="M707.8 266 L707.8 293.5 L545.8 324.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="D --&gt; H" d="M446.5 365 L446.5 392.5 L446.5 420" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><rect x="289.3" y="24" width="314.5" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="446.5" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Data Engineer Agent：专业判断与数据研发</text><rect x="345.3" y="123" width="202.5" height="44" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="446.5" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Skill：研发方法与执行指导</text><rect x="24" y="222" width="268" height="44" rx="7" data-node="K" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="158" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">工程知识：理解规则 / 08-knowledge</text><rect x="322" y="222" width="249" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="446.5" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">工程资产：获取实际实现 / 05-etl</text><rect x="601" y="222" width="213.5" height="44" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="707.8" y="249" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">MCP：调用产品能力 / DF API</text><rect x="347.3" y="321" width="198.5" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="446.5" y="348" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DF 原生研发 · 调试 · 验证</text><rect x="349.3" y="420" width="194.5" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="446.5" y="447" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Human Review → Git 回流</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[Data Engineer Agent：专业判断与数据研发] --&gt; S[Skill：研发方法与执行指导]
+    S --&gt; K[工程知识：理解规则 / 08-knowledge]
+    S --&gt; E[工程资产：获取实际实现 / 05-etl]
+    S --&gt; M[MCP：调用产品能力 / DF API]
+    K --&gt; D[DF 原生研发 · 调试 · 验证]
+    E --&gt; D
+    M --&gt; D
+    D --&gt; H[Human Review → Git 回流]</code></pre></details></figure>
+<p>Knowledge 提供专业知识，Skill 指导如何使用这些知识，MCP 提供确定性操作能力。三者不应该相互替代。</p>
+<h2>二、工程知识应该分为三个层次</h2>
+<p>不建议简单地按照 5X、WINEX 等作业类别分别编写一整套研发手册，因为其中大量 DF 通用知识会重复。</p>
+<h3>第一层：DF 产品通用知识</h3>
+<p>解决 Agent 对 DF 产品本身的理解问题。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>知识</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>作业模型</td>
+<td>Job、Task、Node、Step、Mapping 的定义及关系</td>
+</tr>
+<tr>
+<td>配置数据结构</td>
+<td>Excel 工作表、JSON 结构、字段语义、关联关系</td>
+</tr>
+<tr>
+<td>任务类型</td>
+<td>SQL、DataX、Shell、数据集成等实际支持的任务类型</td>
+</tr>
+<tr>
+<td>操作规范</td>
+<td>作业创建、复制、修改、导入、导出</td>
+</tr>
+<tr>
+<td>调试规范</td>
+<td>任务执行、日志查询、失败定位、重跑</td>
+</tr>
+<tr>
+<td>调度机制</td>
+<td>任务依赖、变量、执行顺序</td>
+</tr>
+<tr>
+<td>环境机制</td>
+<td>数据源、集群、环境变量、连接绑定</td>
+</tr>
+</tbody></table>
+</div><p>这些知识由工具研发人员和数据开发人员共同维护，原则上与具体医院、业务指标及 HDW 公版无关。</p>
+<h3>第二层：不同 ETL 类型的研发知识</h3>
+<p>解决 Agent 在特定业务场景下如何进行数据研发的问题。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ETL 类型</th>
+<th>重点知识</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HDW 数据集成</td>
+<td>源目标映射、数据抽取、增量同步、主键、数据类型转换</td>
+</tr>
+<tr>
+<td>标签前置 ODS</td>
+<td>源数据同步、数据完整性、来源系统适配</td>
+</tr>
+<tr>
+<td>专科质控标签前置</td>
+<td>标签定义、业务规则转换、SQL 加工、统计粒度</td>
+</tr>
+<tr>
+<td>ODR DWS</td>
+<td>数据关联、主题加工、聚合及粒度控制</td>
+</tr>
+<tr>
+<td>ODR ADS</td>
+<td>指标加工、统计维度、口径一致性</td>
+</tr>
+<tr>
+<td>Schedules</td>
+<td>跨作业依赖、运行周期、数据就绪条件</td>
+</tr>
+</tbody></table>
+</div><p>例如，HDW 数据集成的验证重点是源目标数据一致性，而 ADS 的验证重点是指标统计口径的准确性。两者不能使用完全相同的研发验证方法。</p>
+<h3>第三层：具体作业知识</h3>
+<p>解决 Agent 对某个真实作业的理解问题。</p>
+<p>例如：</p>
+<pre><code class="undefinedtext">05-etl/hdw/5x/5X-患者域/
+├── README.md
+├── 5X-患者域.json
+└── 5X-患者域_20261201095301.xlsx
+</code></pre>
+<p><code>README.md</code> 可以记录：</p>
+<ul>
+<li>作业用途及适用范围。</li>
+<li>实际依赖的业务源系统及版本。</li>
+<li>关键抽取逻辑和特殊业务规则。</li>
+<li>与其他公版作业的关键差异。</li>
+<li>修改时需要注意的事项。</li>
+<li>已知问题、验证条件及相关知识引用。</li>
+</ul>
+<p><strong>不重复描述 JSON 中已经明确存在的字段映射和任务配置。</strong> 只补充无法从配置本身直接获得的知识。</p>
+<h2>三、建议的知识目录</h2>
+<p>基于现有 Reef 目录，我建议采用以下结构：</p>
+<pre><code class="undefinedtext">08-knowledge/
+├── references/
+├── business/
+├── technical/
+│   ├── df/
+│   │   ├── README.md
+│   │   ├── job-model.md
+│   │   ├── configuration-schema.md
+│   │   ├── task-types.md
+│   │   ├── development.md
+│   │   ├── debugging.md
+│   │   └── scheduling.md
+│   │
+│   └── etl/
+│       ├── README.md
+│       ├── hdw.md
+│       ├── label-prep-ods.md
+│       ├── specialty-qc.md
+│       ├── dws.md
+│       └── ads.md
+│
+├── implementations/
+└── troubleshooting/
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>technical/df/</code></td>
+<td>DF 产品原理、结构和操作知识</td>
+</tr>
+<tr>
+<td><code>technical/etl/</code></td>
+<td>不同 ETL 场景的专业研发规范</td>
+</tr>
+<tr>
+<td><code>implementations/</code></td>
+<td>已验证的现场实施经验</td>
+</tr>
+<tr>
+<td><code>troubleshooting/</code></td>
+<td>实际问题、根因及解决方法</td>
+</tr>
+<tr>
+<td><code>05-etl/&lt;job&gt;/README.md</code></td>
+<td>具体作业的特殊知识</td>
+</tr>
+</tbody></table>
+</div><p>暂时不必一次性创建所有文档，随实际知识获取逐步建立。</p>
+<h2>四、Skill 应该如何设计？</h2>
+<p>现阶段不建议为每种作业分别创建一个 Skill。</p>
+<p>可以先建立一个 <code>etl-development</code> Skill，根据实际研发任务按需加载不同知识。</p>
+<pre><code class="undefinedtext">09-agent-assets/
+└── skills/
+    └── etl-development/
+        └── SKILL.md
+</code></pre>
+<p>该 Skill 主要指导 Agent 如何完成 ETL 研发，而不是内置全部 DF 产品知识。</p>
+<p>例如，Agent 接到需求：修改 5X 患者域中某个数据表的抽取逻辑。</p>
+<ol>
+<li><strong>识别研发场景</strong>：确定 HDW 数据集成、5X 公版及实际 Job。</li>
+<li><strong>加载专业知识</strong>：读取 technical/etl/hdw.md。</li>
+<li><strong>理解现有作业</strong>：读取作业 JSON、相关源系统知识及 HDW 模型。</li>
+<li><strong>按需加载 DF 知识</strong>：根据任务类型读取配置结构和操作规范。</li>
+<li><strong>制定变更方案</strong>：分析字段映射、抽取条件及影响范围，进行必要的 Human Review。</li>
+<li><strong>原生开发与调试</strong>：通过 DF GUI 或 API / MCP 完成修改、执行及诊断。</li>
+<li><strong>验证与回流</strong>：核对实际数据，导出配置，经评审后提交 Git。</li>
+</ol>
+<p>这里体现的是 <strong>Progressive Disclosure（渐进式上下文加载）</strong>。</p>
+<p>Agent 不需要在开始研发前阅读整个 DF 知识库，只需要根据当前作业类型和实际任务加载必要知识，避免上下文膨胀和无效探索。</p>
+<h2>五、知识从哪里来？</h2>
+<p>这部分非常重要。工程知识不能由 Agent 根据通用 ETL 经验自行编造。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>沉淀的知识</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DF 产品设计文档</td>
+<td>产品能力、对象定义、配置语义</td>
+</tr>
+<tr>
+<td>DF 源代码</td>
+<td>实际数据结构、API、执行机制</td>
+</tr>
+<tr>
+<td>DF 原始导出文件</td>
+<td>配置实例、字段关系</td>
+</tr>
+<tr>
+<td>数据开发人员经验</td>
+<td>研发规范、业务约束、常见错误</td>
+</tr>
+<tr>
+<td>已验证的公版作业</td>
+<td>实际实现及可复用模式</td>
+</tr>
+<tr>
+<td>现场问题排查</td>
+<td>故障现象、根因、修复方法</td>
+</tr>
+<tr>
+<td>实际调试结果</td>
+<td>产品行为及验证证据</td>
+</tr>
+</tbody></table>
+</div><p>尤其是 DF 作业 JSON 的数据结构，建议结合 DF 产品源代码、原始 Excel 和实际导入导出行为进行梳理。</p>
+<p>这样形成的 <code>configuration-schema.md</code> 才能成为 Agent 可靠的研发知识，而不是对 JSON 字段的猜测。</p>
+<h2>六、建议实施顺序</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>建设内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P0</td>
+<td>DF Job、Task、Node 对象模型</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>DF Excel / JSON 配置数据结构</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>HDW 数据集成研发规范</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>DF 作业开发与调试规范</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>专科质控标签前置研发规范</td>
+</tr>
+<tr>
+<td>P1</td>
+<td><code>etl-development</code> Skill</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>四个 HDW 公版的差异及适用知识</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>ODR DWS、ADS 研发规范</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>基于真实研发案例沉淀故障排查知识</td>
+</tr>
+</tbody></table>
+</div><h2>七、建议增加一条设计原则</h2>
+<p><strong>Knowledge-Driven Engineering（知识驱动研发）</strong></p>
+<p>Agent 基于已核实的产品知识、业务知识、工程规范和实际配置开展研发。专业知识具有唯一维护位置，Skill 按研发场景引用并指导使用；通过实际研发、验证和现场实践持续完善知识，不依赖 LLM 自身记忆推断产品行为。</p>
+<p>这实际上能够让 Reef 从一个共享工程资产仓库，逐步发展为一个具有专业研发能力的 AI-Native Data Engineering Workspace。</p>
+<p>本轮先确定知识体系的组织方案，尚未修改仓库。具体 DF 对象关系、配置字段语义及操作规范仍需结合 DF 产品实际实现核实。建议优先拿现有的 <strong>5X 患者域作业作为第一个知识建设案例</strong>，而不是先编写一套庞大的通用知识库。</p>
+</section>
+<section class="message user"><h2>用户</h2>
+<p>修改仓库吧，把上次和本次的讨论原始聊天，也记录下来</p>
+</section></article></main></body></html>

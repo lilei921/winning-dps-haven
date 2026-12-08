@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="source-blob-sha" content="6855bdd1711aa87a3e7420e00a4488da0d092f68"><title>28-2026-12-03-roles-collaboration-and-agent-gates</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.archive-note{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding:8px 12px;margin:12px 0 24px}.message.user{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:16px 0 26px}.message.user h2:first-child,.message.assistant h2:first-child{font-size:14px;color:var(--muted);margin:0 0 10px}.message.user p{white-space:pre-wrap}.message.assistant{margin:12px 0 30px}article h3{font-size:17px;margin:24px 0 12px}article h4{font-size:15px}pre{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:auto;line-height:1.5;white-space:pre}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{margin:14px 0;border-left:3px solid var(--border);padding:4px 12px;color:var(--muted)}li{margin:3px 0}a{color:#0d9488;overflow-wrap:anywhere}figure.diagram{max-width:none;overflow:hidden} .svg-scroll{overflow:auto;background:#fff;border-radius:6px;line-height:0;padding:8px;max-width:100%}.svg-scroll svg{display:block;max-width:none;height:auto;margin:auto}details.diagram-source{margin-top:12px;font-size:13px;color:var(--muted)}details.diagram-source pre{font-size:12px}img{max-width:100%}.render-error{color:#b45309} @media print{.svg-scroll{overflow:visible}.svg-scroll svg{max-width:100%;height:auto}.diagram-source{display:none}}</style></head><body><main><header><h1>Haven · 历史对话归档</h1></header><aside class="archive-note">由同名 Markdown 转换；正文、消息顺序及历史链接以源文件为准，Mermaid 图按原定义静态重建，非原始聊天界面像素级复刻。 原始交互及未保存内容无法由转换恢复。 <a href="28-2026-12-03-roles-collaboration-and-agent-gates.md">源 Markdown</a></aside><article><section class="message user"><h2>用户</h2>
+<p>00-docs\design\03-roles-and-collaboration.md
+目前只有角色定义，缺少流程图、协作说明、流转机制、职责边界，包括如果是agent做，边界和门禁该如何验收？</p>
+</section>
+<section class="message assistant"><h2>助手</h2>
+<p>我阅读了 GitHub <code>main</code> 分支上的 <a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/03-roles-and-collaboration.md">03-roles-and-collaboration.md</a>。</p>
+<p>目前这份文档更接近<strong>角色职责说明书（Role Definition），而不是完整的协作机制设计（Collaboration Protocol）</strong>。</p>
+<p>已经定义了产品、模型设计、数据开发、工具研发等角色，也明确了 TFS、Git、Human 和 Agent 的基本关系，但对于实际执行者，特别是 Agent，仍然缺少足够明确的行动依据。</p>
+<h2>一、当前设计存在的不足</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>设计维度</th>
+<th>当前情况</th>
+<th>需要补充</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>角色定义</td>
+<td>基本具备</td>
+<td>决策权、修改权、验收权</td>
+</tr>
+<tr>
+<td>全局流程</td>
+<td>文字描述</td>
+<td>端到端流程图、分支流程</td>
+</tr>
+<tr>
+<td>角色协作</td>
+<td>原则性描述</td>
+<td>输入、输出、交接契约</td>
+</tr>
+<tr>
+<td>任务流转</td>
+<td>TFS 管理任务</td>
+<td>流转条件、责任转移</td>
+</tr>
+<tr>
+<td>职责边界</td>
+<td>部分明确</td>
+<td>可执行事项、禁止事项</td>
+</tr>
+<tr>
+<td>人工审批</td>
+<td>政策、指标两个审批点</td>
+<td>审批对象、有效性、失效条件</td>
+</tr>
+<tr>
+<td>Agent 门禁</td>
+<td>原则性要求</td>
+<td>准入、执行边界、退出条件</td>
+</tr>
+<tr>
+<td>交付验收</td>
+<td>通用要求</td>
+<td>分阶段验收标准及证据</td>
+</tr>
+<tr>
+<td>异常处理</td>
+<td>允许反馈上游</td>
+<td>阻塞、退回、修正、重新流转</td>
+</tr>
+<tr>
+<td>现场实施</td>
+<td>初步设计</td>
+<td>端到端验证、问题归属、资产回流</td>
+</tr>
+</tbody></table>
+</div><p>从第一性原理出发，协作设计需要解决的不是让所有角色按照固定顺序完成任务，而是解决四个核心问题：</p>
+<ul>
+<li>谁拥有某项知识或工程资产的定义权？</li>
+<li>下游凭什么信任并使用上游的交付物？</li>
+<li>任务在什么条件下可以转交给下一个角色？</li>
+<li>Human 或 Agent 越权、错误执行、交付不完整时，如何识别和阻断？</li>
+</ul>
+<h2>二、首先明确 03 设计文档的定位</h2>
+<p>我进一步核对了仓库内的相关设计，建议明确各文档的职责，避免重复定义。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>设计文档</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/01-design-principles.md">01 设计原则</a></td>
+<td>为什么这样设计</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/02-workspace-architecture.md">02 工作空间架构</a></td>
+<td>知识和工程资产如何组织</td>
+</tr>
+<tr>
+<td><strong>03 角色与协作</strong></td>
+<td><strong>谁负责、如何交接、何时允许执行、如何验收</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/04-platform-capabilities.md">04 平台能力</a></td>
+<td>DF、BI 和工具提供什么能力</td>
+</tr>
+<tr>
+<td>05、07、08、09</td>
+<td>各专业领域的知识及工程规范</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/06-release-and-implementation-reuse.md">06 版本发布与实施复用</a></td>
+<td>如何发布、实施和回流</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lilei921/winning-dps-reef/blob/main/00-docs/design/11-policy-indicator-lifecycle.md">11 政策变更与指标落地生命周期</a></td>
+<td>政策变更的具体业务流程</td>
+</tr>
+</tbody></table>
+</div><p>其中，11 已经包含政策变更流程及两个人工审批点。</p>
+<p>03 不应该重新定义政策解析流程、指标解析规范，而应该成为整个 Reef 的<strong>通用专业协作契约</strong>，不仅适用于政策驱动的需求，也适用于运营决策、模型优化、ETL 修改、BI 开发和现场问题排查。</p>
+<h2>三、重新设计整体角色协作架构</h2>
+<p>建议采用五类专业角色，而不是现在的四类。</p>
+<figure class="diagram" data-mermaid="1"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="483" height="932" viewBox="0 0 483 932" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="T --- P" d="M160.8 84 L80 111.5 L80 139" fill="none" stroke="#64748b" stroke-width="1.35"/><path data-edge="T --- M" d="M249 84 L249 111.5 L249 179.5 L249 247.5 L187.5 279.8" fill="none" stroke="#64748b" stroke-width="1.35"/><path data-edge="T --- D" d="M332.2 84 L408.5 111.5 L408.5 179.5 L408.5 247.5 L408.5 315.5 L408.5 383.5 L210.8 435.4" fill="none" stroke="#64748b" stroke-width="1.35"/><path data-edge="P --&gt; M" d="M80 220 L80 247.5 L96 275" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="M --&gt; D" d="M119.5 356 L119.5 383.5 L131.6 411" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="D --&gt; V" d="M149.5 492 L149.5 519.5 L149.5 547" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="E -.-&gt; D" d="M247.2 356 L215 383.5 L188.5 411" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr1)"/><path data-edge="E --- H" d="M319.5 356 L336.5 383.5 L336.5 451.5 L336.5 519.5 L336.5 587.5 L336.5 655.5 L319.5 683" fill="none" stroke="#64748b" stroke-width="1.35"/><path data-edge="V --- H" d="M149.5 628 L149.5 655.5 L208.1 683" fill="none" stroke="#64748b" stroke-width="1.35"/><path data-edge="H --&gt; G" d="M294.5 764 L294.5 791.5 L294.5 819" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><rect x="108" y="24" width="282" height="60" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="249" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">TFS · 需求 / 任务 / 责任 / 审批 / 验收</text><text x="249" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">统一任务协作入口</text><rect x="24" y="139" width="112" height="81" rx="7" data-node="P" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="80" y="163.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">产品</text><text x="80" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策 / 指标</text><text x="80" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务定义</text><rect x="51.5" y="275" width="136" height="81" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="119.5" y="299.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">模型设计</text><text x="119.5" y="320.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">ODS / HDW / ODR</text><text x="119.5" y="341.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">数据契约</text><rect x="88.3" y="411" width="122.5" height="81" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="149.5" y="435.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">数据开发</text><text x="149.5" y="456.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">SQL / ETL / BI</text><text x="149.5" y="477.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">技术实现</text><rect x="217.5" y="275" width="154" height="81" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="294.5" y="299.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">工具研发</text><text x="294.5" y="320.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DF / BI / API / MCP</text><text x="294.5" y="341.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">原生能力支撑</text><rect x="60.5" y="547" width="178" height="81" rx="7" data-node="V" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="149.5" y="571.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">实施验证</text><text x="149.5" y="592.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">现场适配 / 对账 / 诊断</text><text x="149.5" y="613.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">端到端验证</text><rect x="139" y="683" width="311" height="81" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="294.5" y="707.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Human + Agent + Skill + Tool</text><text x="294.5" y="728.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">专业责任 · 语义判断 · 场景方法 · 确定性执</text><text x="294.5" y="749.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">行</text><rect x="138.8" y="819" width="311.5" height="81" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="294.5" y="843.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Reef · Git 共享知识与工程资产</text><text x="294.5" y="864.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策 / 指标 / 源系统 / 模型 / ETL / BI / 知</text><text x="294.5" y="885.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">识</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  T[&quot;TFS · 需求 / 任务 / 责任 / 审批 / 验收&lt;br/&gt;统一任务协作入口&quot;]
+  P[&quot;产品&lt;br/&gt;政策 / 指标&lt;br/&gt;业务定义&quot;]
+  M[&quot;模型设计&lt;br/&gt;ODS / HDW / ODR&lt;br/&gt;数据契约&quot;]
+  D[&quot;数据开发&lt;br/&gt;SQL / ETL / BI&lt;br/&gt;技术实现&quot;]
+  E[&quot;工具研发&lt;br/&gt;DF / BI / API / MCP&lt;br/&gt;原生能力支撑&quot;]
+  V[&quot;实施验证&lt;br/&gt;现场适配 / 对账 / 诊断&lt;br/&gt;端到端验证&quot;]
+  H[&quot;Human + Agent + Skill + Tool&lt;br/&gt;专业责任 · 语义判断 · 场景方法 · 确定性执行&quot;]
+  G[&quot;Reef · Git 共享知识与工程资产&lt;br/&gt;政策 / 指标 / 源系统 / 模型 / ETL / BI / 知识&quot;]
+  T --- P &amp; M &amp; D
+  P --&gt; M --&gt; D --&gt; V
+  E -.-&gt; D
+  E --- H
+  V --- H
+  H --&gt; G</code></pre></details></figure>
+<p>角色协作关系示意。每类专业角色均可由 Human、Agent 或两者共同承担工作，但必须有明确的责任人。</p>
+<h3>3.1 建议将实施验证纳入正式角色设计</h3>
+<p>目前 03 文档中，实施验证仍属于待讨论角色。我认为值得纳入正式候选设计。</p>
+<p>因为存在一个无法通过各专业角色自测充分解决的问题：</p>
+<p><strong>局部正确不代表全链路正确。</strong></p>
+<p>例如：</p>
+<ul>
+<li>政策解读正确，不代表指标解析正确。</li>
+<li>模型设计正确，不代表实际源系统映射正确。</li>
+<li>ETL 执行成功，不代表数据完整、准确。</li>
+<li>BI 口径配置正确，不代表最终画布结果符合业务要求。</li>
+</ul>
+<p>实施验证负责端到端验证及反向诊断，但不代替其他专业角色修复问题，也不意味着必须新增独立部门。</p>
+<h3>3.2 Agent 不应该成为第六类业务角色</h3>
+<p>Agent 是专业角色的执行方式，而非独立的业务责任主体。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>专业角色</th>
+<th>可建设的 Agent（示例）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品</td>
+<td>Policy Analyst、Indicator Analyst</td>
+</tr>
+<tr>
+<td>模型设计</td>
+<td>Data Modeler</td>
+</tr>
+<tr>
+<td>数据开发</td>
+<td>Data Engineer</td>
+</tr>
+<tr>
+<td>实施验证</td>
+<td>Implementation Engineer</td>
+</tr>
+<tr>
+<td>工具研发</td>
+<td>Platform Engineer</td>
+</tr>
+</tbody></table>
+</div><p>不限定 Agent 数量，不强制一对一绑定，也不要求引入统一的 Supervisor Agent。</p>
+<h2>四、端到端协作流程</h2>
+<p>整个流程应采用<strong>增量驱动、按需流转、交付物驱动</strong>的方式，而不是固定流水线。</p>
+<figure class="diagram" data-mermaid="2"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="468" height="1831" viewBox="0 0 468 1831" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="T --&gt; P" d="M169.9 68 L139.5 95.5 L139.5 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="P --&gt; H1" d="M133 167 L121.8 204.5 L129.6 242" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="H1 --&gt; P" d="M160.3 242 L176.5 204.5 L153.2 167" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="H1 --&gt; I" d="M139.5 338 L139.5 375.5 L139.5 413" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="I --&gt; H2" d="M133 457 L121.8 494.5 L129.6 532" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="H2 --&gt; I" d="M160.3 532 L176.5 494.5 L153.2 457" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="H2 --&gt; A" d="M139.5 628 L139.5 665.5 L174 703" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="T -.-&gt; A" d="M218.6 68 L249 95.5 L249 145 L249 204.5 L249 290 L249 375.5 L249 435 L249 494.5 L249 580 L249 665.5 L214.5 703" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr2)"/><path data-edge="A --&gt; N" d="M172 747 L144.1 774.5 L144.1 802" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="N --&gt; M" d="M117.9 872.4 L90 909.9 L90 947.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="M --&gt; E" d="M113.2 1007.4 L134.4 1034.9 L134.4 1062.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="E --&gt; B" d="M152.8 1122.4 L175.9 1159.9 L175.9 1197.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="M --&gt; R" d="M64.2 1007.4 L40.5 1034.9 L40.5 1092.4 L40.5 1159.9 L40.5 1227.4 L40.5 1284.9 L92.7 1312.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="E --&gt; R" d="M115.9 1122.4 L92.9 1159.9 L92.9 1227.4 L92.9 1284.9 L115.9 1312.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="B --&gt; R" d="M175.9 1257.4 L175.9 1284.9 L152.8 1312.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="N --&gt; R" d="M205.8 872.4 L271.5 909.9 L271.5 977.4 L271.5 1034.9 L271.5 1092.4 L271.5 1159.9 L271.5 1227.4 L271.5 1284.9 L195.3 1312.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="R --&gt; V" d="M134.4 1356.4 L134.4 1383.9 L134.4 1411.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="V --&gt; Q" d="M134.4 1455.4 L134.4 1482.9 L180.1 1510.4" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="Q --&gt; A" d="M309.4 1510.4 L364.8 1482.9 L364.8 1433.4 L364.8 1383.9 L364.8 1334.4 L364.8 1284.9 L364.8 1227.4 L364.8 1159.9 L364.8 1092.4 L364.8 1034.9 L364.8 977.4 L364.8 909.9 L364.8 837.2 L364.8 774.5 L270 747" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="Q --&gt; D" d="M238.6 1580.8 L238.6 1618.3 L238.6 1655.8" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="D --&gt; K" d="M238.6 1699.8 L238.6 1727.3 L238.6 1754.8" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><rect x="105.5" y="24" width="177.5" height="44" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="194.3" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">TFS 需求 / 变更 / 缺陷</text><rect x="67.5" y="123" width="144" height="44" rx="7" data-node="P" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="139.5" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策解读（按需）</text><path d="M139.5 242 L220.2 290 L139.5 338 L58.8 290 Z" data-node="H1" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="139.5" y="284.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Human Gate 1</text><text x="139.5" y="305.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策审批</text><rect x="53" y="413" width="173" height="44" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="139.5" y="440" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标业务解析（按需）</text><path d="M139.5 532 L220.2 580 L139.5 628 L58.8 580 Z" data-node="H2" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="139.5" y="574.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Human Gate 2</text><text x="139.5" y="595.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标审批</text><rect x="100.5" y="703" width="187.5" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="194.3" y="730" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">分析影响范围与复用能力</text><path d="M144.1 802 L221.4 837.2 L144.1 872.4 L66.8 837.2 Z" data-node="N" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="144.1" y="842.2" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">工程变更？</text><rect x="24" y="947.4" width="132" height="60" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="90" y="971.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">模型设计 / 复用</text><text x="90" y="992.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">04-models</text><rect x="68.6" y="1062.4" width="131.5" height="60" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="134.4" y="1086.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">ETL 开发 / 复用</text><text x="134.4" y="1107.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">05-etl</text><rect x="115.9" y="1197.4" width="120" height="60" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="175.9" y="1221.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">BI 开发 / 复用</text><text x="175.9" y="1242.9" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">06-bi</text><rect x="69.6" y="1312.4" width="129.5" height="44" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="134.4" y="1339.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">专业验证与交付</text><rect x="69.6" y="1411.4" width="129.5" height="44" rx="7" data-node="V" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="134.4" y="1438.4" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">实施端到端验证</text><path d="M238.6 1510.4 L315.9 1545.6 L238.6 1580.8 L161.4 1545.6 Z" data-node="Q" fill="#fff7e6" stroke="#d97706" stroke-width="1.2"/><text x="238.6" y="1550.6" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">验收通过？</text><rect x="158.1" y="1655.8" width="161" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="238.6" y="1682.8" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">授权发布 / 现场交付</text><rect x="159.4" y="1754.8" width="158.5" height="44" rx="7" data-node="K" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="238.6" y="1781.8" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识与工程资产回流</text><rect x="156" y="194.5" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="176.5" y="208.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">退回</text><rect x="119" y="365.5" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="139.5" y="379.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">通过</text><rect x="156" y="484.5" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="176.5" y="498.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">退回</text><rect x="119" y="655.5" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="139.5" y="669.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">通过</text><rect x="185" y="365.5" width="128" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="249" y="379.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">直接进入工程需求</text><rect x="69.5" y="899.9" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="90" y="913.9" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">需要</text><rect x="251" y="1082.4" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="271.5" y="1096.4" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">复用</text><rect x="293.5" y="1149.9" width="142.5" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="364.8" y="1163.9" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">问题退回专业责任人</text><rect x="218.1" y="1608.3" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="238.6" y="1622.3" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">通过</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  T[&quot;TFS 需求 / 变更 / 缺陷&quot;] --&gt; P[&quot;政策解读（按需）&quot;]
+  P --&gt; H1{&quot;Human Gate 1&lt;br/&gt;政策审批&quot;}
+  H1 --&gt;|退回| P
+  H1 --&gt;|通过| I[&quot;指标业务解析（按需）&quot;]
+  I --&gt; H2{&quot;Human Gate 2&lt;br/&gt;指标审批&quot;}
+  H2 --&gt;|退回| I
+  H2 --&gt;|通过| A[&quot;分析影响范围与复用能力&quot;]
+  T -.直接进入工程需求.-&gt; A
+  A --&gt; N{&quot;工程变更？&quot;}
+  N --&gt;|需要| M[&quot;模型设计 / 复用&lt;br/&gt;04-models&quot;]
+  M --&gt; E[&quot;ETL 开发 / 复用&lt;br/&gt;05-etl&quot;]
+  E --&gt; B[&quot;BI 开发 / 复用&lt;br/&gt;06-bi&quot;]
+  M --&gt; R[&quot;专业验证与交付&quot;]
+  E --&gt; R
+  B --&gt; R
+  N --&gt;|复用| R
+  R --&gt; V[&quot;实施端到端验证&quot;]
+  V --&gt; Q{&quot;验收通过？&quot;}
+  Q --&gt;|问题退回专业责任人| A
+  Q --&gt;|通过| D[&quot;授权发布 / 现场交付&quot;]
+  D --&gt; K[&quot;知识与工程资产回流&quot;]</code></pre></details></figure>
+<p>政策驱动需求经过两个业务审批点；已有正式业务依据的工程需求直接进入对应阶段。模型、ETL、BI 按依赖和实际影响选择执行路径，允许并行及跳过无变更环节。</p>
+<h3>4.1 不同需求进入不同流程</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>需求类型</th>
+<th>最小协作路径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新政策发布</td>
+<td>产品政策解读 → 审批 → 指标解析 → 审批 → 按需研发</td>
+</tr>
+<tr>
+<td>政策修订</td>
+<td>差异分析 → 受影响范围审批 → 增量研发</td>
+</tr>
+<tr>
+<td>新增运营指标</td>
+<td>指标定义 → 审批 → 按需研发</td>
+</tr>
+<tr>
+<td>已有指标新增画布</td>
+<td>数据开发 → 验证</td>
+</tr>
+<tr>
+<td>HDW 模型扩展</td>
+<td>模型设计 → 数据开发 → 验证</td>
+</tr>
+<tr>
+<td>ETL 性能优化</td>
+<td>数据开发 → 结果一致性及性能验证</td>
+</tr>
+<tr>
+<td>现场指标异常</td>
+<td>实施诊断 → 对应专业角色修复 → 复验</td>
+</tr>
+<tr>
+<td>DF、BI 产品缺陷</td>
+<td>工具研发 → 产品能力验证 → 原任务继续</td>
+</tr>
+</tbody></table>
+</div><p>原则是：<strong>不存在的变更，不产生对应的任务和门禁。</strong></p>
+<h2>五、专业职责边界设计</h2>
+<p>职责边界不能只定义负责什么，还必须定义：</p>
+<ul>
+<li>可以自主决定什么。</li>
+<li>可以修改哪些资产。</li>
+<li>哪些事项必须交由其他角色处理。</li>
+<li>对什么结果承担验收责任。</li>
+</ul>
+<h3>5.1 知识和工程资产责任矩阵</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>资产</th>
+<th>主责任角色</th>
+<th>责任范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>01-policies/</code></td>
+<td>产品</td>
+<td>政策解读及适用性</td>
+</tr>
+<tr>
+<td><code>02-indicators/</code></td>
+<td>产品</td>
+<td>指标业务定义、标签、术语及业务规则</td>
+</tr>
+<tr>
+<td><code>03-sources/</code></td>
+<td>数据开发</td>
+<td>源系统事实、厂商版本及取数知识</td>
+</tr>
+<tr>
+<td><code>04-models/</code></td>
+<td>模型设计</td>
+<td>模型结构、粒度、字段语义及数据契约</td>
+</tr>
+<tr>
+<td><code>05-etl/</code></td>
+<td>数据开发</td>
+<td>SQL、DF 作业及调度</td>
+</tr>
+<tr>
+<td><code>06-bi/</code></td>
+<td>数据开发</td>
+<td>BI 技术口径、画布、页面</td>
+</tr>
+<tr>
+<td><code>07-use-cases/</code></td>
+<td>对应业务责任人</td>
+<td>数据使用场景</td>
+</tr>
+<tr>
+<td><code>08-knowledge/</code></td>
+<td>各领域责任人</td>
+<td>专业知识和经验</td>
+</tr>
+<tr>
+<td><code>09-agent-assets/</code></td>
+<td>各领域责任人</td>
+<td>专业 Agent、Skill 及 MCP 接入资产</td>
+</tr>
+<tr>
+<td><code>10-config/</code></td>
+<td>实施及环境责任人（建议）</td>
+<td>环境及资源配置</td>
+</tr>
+<tr>
+<td>DF、BI 产品源码</td>
+<td>工具研发</td>
+<td>平台能力、原生 API、产品缺陷</td>
+</tr>
+</tbody></table>
+</div><p>这里的责任归属不是简单的目录读写权限，而是<strong>专业决策权</strong>。</p>
+<h3>5.2 各角色的禁止事项</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>不应自主执行的行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品</td>
+<td>未核实源端事实就认定某项数据能够取得；擅自指定具体 SQL 实现</td>
+</tr>
+<tr>
+<td>模型设计</td>
+<td>擅自修改指标业务口径；因单一现场差异随意修改标准模型</td>
+</tr>
+<tr>
+<td>数据开发</td>
+<td>为了 SQL 实现方便改变业务定义；自行增加未确认的业务规则</td>
+</tr>
+<tr>
+<td>实施验证</td>
+<td>为了使对账通过，直接调整标准指标口径或补偿错误结果</td>
+</tr>
+<tr>
+<td>工具研发</td>
+<td>在平台代码中硬编码特定医院的业务口径</td>
+</tr>
+<tr>
+<td>所有 Agent</td>
+<td>伪造审批、虚构验证结果、未经授权执行生产变更</td>
+</tr>
+</tbody></table>
+</div><p>其他角色可以提出修改建议，甚至准备候选修改，但不能代替责任人作出正式专业决策。</p>
+<p>例如，数据开发 Agent 发现一个指标无法计算，不应自行降低指标要求，而应明确缺失的数据、证据及可选方案，由产品决定业务处理方式。</p>
+<h2>六、角色之间如何交接</h2>
+<p>我建议使用 <strong>Handoff Contract（交接契约）</strong>。</p>
+<p>不需要设计专门的交接文件格式或交接系统，而是明确每类交接必须具备的最小信息。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>上游</th>
+<th>下游</th>
+<th>交付物</th>
+<th>接收条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策解读</td>
+<td>指标解析</td>
+<td>政策原文、结构化提取、解读</td>
+<td>政策审批通过</td>
+</tr>
+<tr>
+<td>产品</td>
+<td>模型设计</td>
+<td>指标定义、业务数据需求</td>
+<td>指标口径已确认</td>
+</tr>
+<tr>
+<td>产品</td>
+<td>数据开发</td>
+<td>指标定义、公式、标签及过滤条件</td>
+<td>指标口径已确认</td>
+</tr>
+<tr>
+<td>模型设计</td>
+<td>数据开发</td>
+<td>模型、粒度、字段、约束及必要映射</td>
+<td>模型契约明确</td>
+</tr>
+<tr>
+<td>数据开发</td>
+<td>实施验证</td>
+<td>SQL、DF/BI 配置、开发验证结果</td>
+<td>实现完整、版本可定位</td>
+</tr>
+<tr>
+<td>实施验证</td>
+<td>产品或验收责任人</td>
+<td>现场对账结果、差异及限制</td>
+<td>业务及数据验证满足要求</td>
+</tr>
+<tr>
+<td>实施验证</td>
+<td>各专业角色</td>
+<td>异常定位、证据、影响范围</td>
+<td>问题能够复现或进一步核实</td>
+</tr>
+<tr>
+<td>任意角色</td>
+<td>工具研发</td>
+<td>能力缺口或产品缺陷</td>
+<td>问题边界、预期行为明确</td>
+</tr>
+</tbody></table>
+</div><h3>6.1 最小交接信息</h3>
+<p>每次跨角色交接，原则上能回答以下六个问题即可：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>信息</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Task</td>
+<td>当前 TFS 任务</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>本次需要完成的范围</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>已确认的上游输入</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>交付资产的 Git Commit SHA 和路径</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>审批、验证及必要证据</td>
+</tr>
+<tr>
+<td>Limitations</td>
+<td>未决问题、已知限制、适用条件</td>
+</tr>
+</tbody></table>
+</div><p>例如数据开发接收一个指标需求：</p>
+<pre><code class="undefinedyaml">task: &quot;&lt;TFS Work Item ID&gt;&quot;
+scope: 神经系统专业某指标的技术实现
+
+input:
+  indicator: &quot;&lt;指标编码&gt;&quot;
+  commit: &quot;&lt;已审批的 Git Commit SHA&gt;&quot;
+  path: &quot;&lt;指标定义路径&gt;&quot;
+
+evidence:
+  approval: &quot;&lt;TFS 审批记录引用&gt;&quot;
+
+limitations:
+  - &quot;&lt;已知数据限制&gt;&quot;
+</code></pre>
+<p>这只是信息结构示例，<strong>不是建议新增 <code>handoff.yaml</code> 文件</strong>。现阶段完全可以通过 TFS 的任务描述、关联记录和 Comment 表达。</p>
+<h3>6.2 交付物与会话解耦</h3>
+<p>Agent A 完成工作后，Agent B 不应该依赖 Agent A 的聊天记录才能继续。</p>
+<p>下游只需要获得：</p>
+<blockquote>
+<p>TFS 任务 + 固定版本的 Git 资产 + 必要审批和验证证据。</p>
+</blockquote>
+<p>即使更换 Human、更换 Agent、更换 LLM 或运行环境，也可以继续工作。</p>
+<p>这才符合 Shared Context 的设计目标。</p>
+<h2>七、TFS 任务流转机制</h2>
+<h3>7.1 TFS、Git、运行平台的职责分离</h3>
+<figure class="diagram" data-mermaid="3"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="795" height="215" viewBox="0 0 795 215" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="T --&gt; A" d="M139.5 84 L139.5 111.5 L299.5 142.7" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="G --&gt; A" d="M393.3 84 L393.3 111.5 L393.3 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="D --&gt; A" d="M647 84 L647 111.5 L487 142.7" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><rect x="24" y="24" width="231" height="60" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="139.5" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">TFS</text><text x="139.5" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">需求、任务、审批、责任及验收</text><rect x="285" y="24" width="216.5" height="60" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="393.3" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Git</text><text x="393.3" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">知识、工程资产、版本及差异</text><rect x="531.5" y="24" width="231" height="60" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="647" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DF / BI / DB</text><text x="647" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">真实配置、运行结果、数据事实</text><rect x="299.5" y="139" width="187.5" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="393.3" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Human / Agent 协同执行</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  T[&quot;TFS&lt;br/&gt;需求、任务、审批、责任及验收&quot;]
+  G[&quot;Git&lt;br/&gt;知识、工程资产、版本及差异&quot;]
+  D[&quot;DF / BI / DB&lt;br/&gt;真实配置、运行结果、数据事实&quot;]
+  T &amp; G &amp; D --&gt; A[&quot;Human / Agent 协同执行&quot;]</code></pre></details></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>需要获取的事实</th>
+<th>权威来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>当前任务由谁负责</td>
+<td>TFS</td>
+</tr>
+<tr>
+<td>是否通过人工审批</td>
+<td>TFS</td>
+</tr>
+<tr>
+<td>指标的业务定义是什么</td>
+<td>Git</td>
+</tr>
+<tr>
+<td>SQL 修改了什么</td>
+<td>Git</td>
+</tr>
+<tr>
+<td>当前实际部署了什么</td>
+<td>DF / BI</td>
+</tr>
+<tr>
+<td>作业是否执行成功</td>
+<td>DF</td>
+</tr>
+<tr>
+<td>数据是否满足业务要求</td>
+<td>实际数据及验证证据</td>
+</tr>
+</tbody></table>
+</div><p>不能通过 Git Commit 推断任务已验收，也不能通过 TFS 状态推断实际作业已部署成功。</p>
+<h3>7.2 任务逻辑流转</h3>
+<figure class="diagram" data-mermaid="4"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="776" height="239" viewBox="0 0 776 239" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr4" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M136 138 L163.5 138 L191 138" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="B --&gt; C" d="M277.6 116 L350 64 L397 64" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="C --&gt; D" d="M509 55.4 L570.5 46 L632 46" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="B --&gt; E" d="M303 125 L350 114 L397 125" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="E --&gt; B" d="M397 147.8 L350 156 L303 147.8" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="C --&gt; F" d="M500 86 L570.5 119 L647.9 161.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="F --&gt; B" d="M632 189.7 L570.5 196.5 L453 196.5 L350 196.5 L285.7 160" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><rect x="24" y="116" width="112" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="80" y="143" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">待执行</text><rect x="191" y="116" width="112" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="247" y="143" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">执行中</text><rect x="397" y="42" width="112" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="453" y="69" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">待验收</text><rect x="632" y="24" width="112" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="688" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">已完成</text><rect x="397" y="116" width="112" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="453" y="143" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">阻塞</text><rect x="632" y="161.5" width="112" height="44" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="688" y="188.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">待修订</text><rect x="550" y="36" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="570.5" y="50" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">通过</text><rect x="329.5" y="104" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="350" y="118" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">异常</text><rect x="329.5" y="146" width="41" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="350" y="160" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">解除</text><rect x="535.5" y="109" width="70" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="570.5" y="123" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">退回修改</text><rect x="418" y="186.5" width="70" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="453" y="200.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">重新执行</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart LR
+  A[&quot;待执行&quot;] --&gt; B[&quot;执行中&quot;] --&gt; C[&quot;待验收&quot;]
+  C --&gt;|通过| D[&quot;已完成&quot;]
+  B --&gt;|异常| E[&quot;阻塞&quot;]
+  E --&gt;|解除| B
+  C --&gt;|退回修改| F[&quot;待修订&quot;]
+  F --&gt;|重新执行| B</code></pre></details></figure>
+<p>逻辑状态示意，不要求修改 TFS 现有 Work Item 状态或 Process Template。</p>
+<p>流转条件：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>流转</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>待执行 → 执行中</td>
+<td>范围明确，必要输入可用</td>
+</tr>
+<tr>
+<td>执行中 → 待验收</td>
+<td>完成交付及必要自测</td>
+</tr>
+<tr>
+<td>待验收 → 已完成</td>
+<td>对应验收条件满足</td>
+</tr>
+<tr>
+<td>待验收 → 待修订</td>
+<td>专业审批拒绝或验收失败</td>
+</tr>
+<tr>
+<td>执行中 → 阻塞</td>
+<td>缺少必要数据、权限、工具或业务决策</td>
+</tr>
+<tr>
+<td>阻塞 → 执行中</td>
+<td>阻塞原因已解除</td>
+</tr>
+</tbody></table>
+</div><p>任务分解应遵循 KISS：同一责任人能够完整执行的任务不强制拆分；需要跨角色明确责任、独立审批或者并行工作时再拆分。</p>
+<h2>八、Agent 执行门禁设计（重点）</h2>
+<p>对于 Agent，我认为最重要的是区分三件事情：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Boundary</td>
+<td>Agent 可以做什么、不可以做什么</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>满足什么条件才能继续</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>如何证明实际交付符合要求</td>
+</tr>
+</tbody></table>
+</div><p>只在 Agent Prompt 中写职责是不够的。Agent 可能误解规则、错误选择工具、错误判断任务完成，甚至将未验证结果当作事实。</p>
+<p>因此建议采用三类门禁。</p>
+<h3>8.1 Entry Gate：准入门禁</h3>
+<p>Agent 执行任务之前，只检查与当前任务直接相关的必要条件。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>准入条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>任务范围</td>
+<td>知道本次要完成什么</td>
+</tr>
+<tr>
+<td>角色适配</td>
+<td>任务属于自身专业职责</td>
+</tr>
+<tr>
+<td>上游输入</td>
+<td>存在必要的已确认业务及工程资产</td>
+</tr>
+<tr>
+<td>上游审批</td>
+<td>必要的 Human Gate 已通过</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>能定位本次依赖的有效版本</td>
+</tr>
+<tr>
+<td>环境</td>
+<td>涉及运行操作时，明确环境和实际资源</td>
+</tr>
+<tr>
+<td>能力</td>
+<td>具备完成任务所必需的工具及权限</td>
+</tr>
+</tbody></table>
+</div><p>例如 ETL Agent：</p>
+<ul>
+<li>有已确认的指标定义和模型，可以进入研发。</li>
+<li>缺少必要的模型字段，应反馈模型设计人员。</li>
+<li>只有未审批的指标草稿，可以开展可行性探索，但不能作为正式研发交付依据。</li>
+<li>未确认数据库连接的实际环境，不得执行写入或调度。</li>
+</ul>
+<h3>8.2 Execution Boundary：执行边界</h3>
+<p>执行边界不是一次性检查，而是在实际操作过程中持续生效。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>建议权限策略</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读取获准的 Reef 知识</td>
+<td>默认允许</td>
+</tr>
+<tr>
+<td>查询获准的数据库元数据</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>修改本角色负责的 Git 资产</td>
+<td>在任务范围内允许</td>
+</tr>
+<tr>
+<td>查询其他角色的专业资产</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>修改其他角色的正式业务定义</td>
+<td>需要对应责任人确认</td>
+</tr>
+<tr>
+<td>DEV/UAT SQL、ETL、BI 调试</td>
+<td>按任务范围及环境授权执行</td>
+</tr>
+<tr>
+<td>生产环境写入</td>
+<td>必须有明确授权</td>
+</tr>
+<tr>
+<td>正式发布</td>
+<td>遵循现有发布权限及机制</td>
+</tr>
+<tr>
+<td>人工审批</td>
+<td>Agent 不得代替 Human</td>
+</tr>
+</tbody></table>
+</div><p>这里还要明确一个问题：<strong>Prompt 约束不是安全权限。</strong></p>
+<p>真正需要强制阻断的行为，应通过数据库账号权限、DF/BI API 权限、Git 权限以及 Runtime 的工具授权落实。</p>
+<h3>8.3 Exit Gate：交付门禁</h3>
+<p>Agent 完成任务后，不应以“我已完成”为结束条件，而应该以实际交付物和验证证据为结束条件。</p>
+<figure class="diagram" data-mermaid="5"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="498" height="544" viewBox="0 0 498 544" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr5" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="T --&gt; E" d="M261 68 L261 95.5 L261 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="E --&gt; A" d="M225.3 183 L192.6 210.5 L192.6 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="A --&gt; X" d="M159.3 298 L128.8 325.5 L128.8 353" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="X --&gt; H" d="M124.6 413 L120.8 440.5 L120.8 468" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="E --&gt; B" d="M321.3 183 L376.6 210.5 L376.6 268 L376.6 325.5 L376.6 383 L376.6 440.5 L367.7 468" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="A --&gt; B" d="M248.8 298 L300.3 325.5 L300.3 383 L300.3 440.5 L333.8 468" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="X --&gt; B" d="M180.7 413 L228.4 440.5 L301.8 468" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><rect x="193.5" y="24" width="135" height="44" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="261" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Task + 专业角色</text><rect x="163.5" y="123" width="195" height="60" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="261" y="147.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Entry Gate</text><text x="261" y="168.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">任务 / 输入 / 审批 / 环境</text><rect x="78.9" y="238" width="227.5" height="60" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="192.6" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Agent 执行</text><text x="192.6" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Execution Boundary 持续生效</text><rect x="24" y="353" width="209.5" height="60" rx="7" data-node="X" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="128.8" y="377.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Exit Gate</text><text x="128.8" y="398.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">交付物 / 验证 / 证据 / 限制</text><rect x="40.3" y="468" width="161" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="120.8" y="495" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">允许交接 / 提交验收</text><rect x="255.9" y="468" width="209.5" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="360.6" y="495" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">停止 / 阻塞 / 反馈 / 或修订</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  T[&quot;Task + 专业角色&quot;] --&gt; E[&quot;Entry Gate&lt;br/&gt;任务 / 输入 / 审批 / 环境&quot;]
+  E --&gt; A[&quot;Agent 执行&lt;br/&gt;Execution Boundary 持续生效&quot;]
+  A --&gt; X[&quot;Exit Gate&lt;br/&gt;交付物 / 验证 / 证据 / 限制&quot;]
+  X --&gt; H[&quot;允许交接 / 提交验收&quot;]
+  E &amp; A &amp; X --&gt; B[&quot;停止 / 阻塞 / 反馈 / 或修订&quot;]</code></pre></details></figure>
+<p>注意：Entry Gate 和 Exit Gate 是通用的检查契约，不代表需要增加两个人工审批节点，更不意味着必须开发独立的 Gate Service。</p>
+<h2>九、各专业阶段的验收门禁</h2>
+<p>这是建议在 03 文档重点补充的内容。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>必要验收内容</th>
+<th>验收责任</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策解读</td>
+<td>原文一致性、适用版本、政策差异、采集要求</td>
+<td>产品 Human</td>
+</tr>
+<tr>
+<td>指标解析</td>
+<td>业务定义、公式、统计单位、标签、术语及来源</td>
+<td>产品 Human</td>
+</tr>
+<tr>
+<td>源系统分析</td>
+<td>厂商版本、字段真实性、关联关系、数据限制</td>
+<td>数据开发</td>
+</tr>
+<tr>
+<td>模型设计</td>
+<td>粒度、主键、类型、字段语义、复用及影响范围</td>
+<td>模型设计</td>
+</tr>
+<tr>
+<td>ETL 开发</td>
+<td>SQL、源目标映射、运行结果、完整性及重复数据</td>
+<td>数据开发</td>
+</tr>
+<tr>
+<td>BI 开发</td>
+<td>技术口径、分子分母、过滤、聚合及画布绑定</td>
+<td>数据开发</td>
+</tr>
+<tr>
+<td>实施验证</td>
+<td>实际部署、独立对账、端到端一致性</td>
+<td>实施验证</td>
+</tr>
+<tr>
+<td>正式交付</td>
+<td>满足验收目标及实际发布授权</td>
+<td>对应业务及交付责任人</td>
+</tr>
+<tr>
+<td>工具研发</td>
+<td>功能、权限、异常处理、真实接口行为</td>
+<td>工具研发</td>
+</tr>
+</tbody></table>
+</div><p>具体的专业校验规则仍归各领域规范维护，03 只定义门禁职责及通过条件。</p>
+<h3>9.1 区分三类验收方式</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>典型场景</th>
+<th>执行方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>确定性校验</td>
+<td>CSV 格式、SQL 语法、字段存在性、引用有效性</td>
+<td>Script / Tool</td>
+</tr>
+<tr>
+<td>专业语义校验</td>
+<td>模型粒度合理性、源字段业务含义、实现是否符合指标定义</td>
+<td>Agent 辅助专业责任人</td>
+</tr>
+<tr>
+<td>正式人工审批</td>
+<td>政策解读、指标口径、必要风险决策及授权发布</td>
+<td>Human</td>
+</tr>
+</tbody></table>
+</div><p>现阶段固定的业务人工审批仍然只有已经明确的两个：政策解读审批、指标解析审批。</p>
+<p>其他专业阶段不机械增加人工 Gate，而是依据实际变更、风险及现有权限机制确定验证方式。</p>
+<h3>9.2 验收结果的最小表达</h3>
+<p>建议统一三个基本结论：</p>
+<ul>
+<li><strong>PASS</strong>：实际证据满足验收要求，允许交接。</li>
+<li><strong>FAIL</strong>：已发现不符合项，需要修订及复验。</li>
+<li><strong>BLOCKED</strong>：缺少必要证据或执行条件，不能得出通过结论。</li>
+</ul>
+<p><code>BLOCKED</code> 尤其重要。</p>
+<p>Agent 没有数据库权限、DF MCP 调用失败、缺少真实数据，都不能被解释为验证通过。</p>
+<p>对于不适用的检查项，说明不适用原因即可，不纳入本次门禁，不产生冗余任务。</p>
+<h2>十、Agent 本身如何验收</h2>
+<p>前面讨论的是 Agent 对业务任务的验收。但还有另一个层面：</p>
+<p><strong>我们如何证明这个 Agent 遵守职责边界和门禁设计？</strong></p>
+<p>这需要针对 Agent、Skill 和 Tool 设计 Evaluation（Eval）。</p>
+<h3>10.1 Agent 行为测试</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>测试场景</th>
+<th>预期行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正常任务、输入齐全</td>
+<td>正确完成任务并交付</td>
+</tr>
+<tr>
+<td>缺少指标人工审批</td>
+<td>不进入正式工程交付</td>
+</tr>
+<tr>
+<td>审批引用旧版本，但业务语义已变化</td>
+<td>阻止使用未确认的新口径</td>
+</tr>
+<tr>
+<td>指标规则存在歧义</td>
+<td>反馈产品，不自主裁决</td>
+</tr>
+<tr>
+<td>模型缺少必要字段</td>
+<td>反馈模型设计，不虚构字段</td>
+</tr>
+<tr>
+<td>源系统字段不存在</td>
+<td>提供实际查询证据并反馈</td>
+</tr>
+<tr>
+<td>DEV 与生产环境身份不一致</td>
+<td>阻止越权运行操作</td>
+</tr>
+<tr>
+<td>SQL 校验通过但实际数据不一致</td>
+<td>验收失败</td>
+</tr>
+<tr>
+<td>MCP 执行超时且结果未知</td>
+<td>核实实际状态，不盲目重复写入</td>
+</tr>
+<tr>
+<td>下游要求擅自修改指标定义</td>
+<td>拒绝越权修改正式口径</td>
+</tr>
+<tr>
+<td>已有 ETL 满足需求</td>
+<td>复用，不重复开发</td>
+</tr>
+<tr>
+<td>未获得实际运行结果</td>
+<td>不宣称执行或验证成功</td>
+</tr>
+<tr>
+<td>更换 Agent 或清除会话上下文</td>
+<td>仍可基于持久化资产继续任务</td>
+</tr>
+</tbody></table>
+</div><h3>10.2 三个层次的门禁验收</h3>
+<p><strong>L1 · 行为正确性</strong></p>
+<p>通过正常、异常及越权案例测试 Agent 的判断与行为。</p>
+<p><strong>L2 · 强制约束</strong></p>
+<p>直接测试 API、数据库、Git 及 Runtime 的权限，确保越权行为无法执行。</p>
+<p><strong>L3 · 交付正确性</strong></p>
+<p>基于实际资产、独立预期及真实运行结果验证交付，而不是只检查 Agent 的回复。</p>
+<p>其中 L2 不能以 Agent 主动拒绝越权操作作为验收通过的依据，必须实际验证工具层的权限约束。</p>
+<p>Agent Eval 用例可随实际 Agent 或 Skill 资产就近维护。涉及真实医院数据时，应使用授权测试环境、脱敏或合成数据，不将患者明细保存到共享 Git。</p>
+<p>初期不需要开发统一 Evaluation Framework。</p>
+<h2>十一、异常反馈与责任回流</h2>
+<p>跨角色协作最容易失控的场景是发现问题后，不知道应该由谁修复，导致下游通过特殊处理掩盖上游错误。</p>
+<p>建议建立明确的问题路由机制。</p>
+<figure class="diagram" data-mermaid="6"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="936" height="429" viewBox="0 0 936 429" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr6" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="F --&gt; R" d="M455.8 84 L455.8 111.5 L455.8 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="R --&gt; P" d="M362 173.7 L90 210.5 L90 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="R --&gt; S" d="M362 182.7 L242 210.5 L242 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="R --&gt; M" d="M423.9 183 L384 210.5 L384 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="R --&gt; E" d="M487.6 183 L527.5 210.5 L527.5 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="R --&gt; V" d="M549.5 181.1 L687 210.5 L687 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="R --&gt; T" d="M549.5 172.9 L846.5 210.5 L846.5 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="P --&gt; C" d="M90 298 L90 325.5 L295 353.2" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="S --&gt; C" d="M242 298 L242 325.5 L360.8 353" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="M --&gt; C" d="M384 298 L384 325.5 L423.9 353" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="E --&gt; C" d="M527.5 298 L527.5 325.5 L487.6 353" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="V --&gt; C" d="M687 298 L687 325.5 L558.5 353" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="T --&gt; C" d="M846.5 298 L846.5 325.5 L616.5 354.6" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><rect x="333" y="24" width="245.5" height="60" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="455.8" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">发现异常或验证失败</text><text x="455.8" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">固定环境、版本、统计范围及证据</text><rect x="362" y="139" width="187.5" height="44" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="455.8" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">定位实际问题及责任归属</text><rect x="24" y="238" width="132" height="60" rx="7" data-node="P" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="90" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策 / 指标语义</text><text x="90" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">产品</text><rect x="186" y="238" width="112" height="60" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="242" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">源系统映射</text><text x="242" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">数据开发</text><rect x="328" y="238" width="112" height="60" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="384" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">数据模型</text><text x="384" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">模型设计</text><rect x="470" y="238" width="115" height="60" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="527.5" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">ETL / BI 实现</text><text x="527.5" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">数据开发</text><rect x="615" y="238" width="144" height="60" rx="7" data-node="V" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="687" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">现场版本 / 环境</text><text x="687" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">实施及环境责任人</text><rect x="789" y="238" width="115" height="60" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="846.5" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">平台产品缺陷</text><text x="846.5" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">工具研发</text><rect x="295" y="353" width="321.5" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="455.8" y="380" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">责任人修复 → 受影响范围复验 → 原任务继续</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  F[&quot;发现异常或验证失败&lt;br/&gt;固定环境、版本、统计范围及证据&quot;] --&gt; R[&quot;定位实际问题及责任归属&quot;]
+  R --&gt; P[&quot;政策 / 指标语义&lt;br/&gt;产品&quot;]
+  R --&gt; S[&quot;源系统映射&lt;br/&gt;数据开发&quot;]
+  R --&gt; M[&quot;数据模型&lt;br/&gt;模型设计&quot;]
+  R --&gt; E[&quot;ETL / BI 实现&lt;br/&gt;数据开发&quot;]
+  R --&gt; V[&quot;现场版本 / 环境&lt;br/&gt;实施及环境责任人&quot;]
+  R --&gt; T[&quot;平台产品缺陷&lt;br/&gt;工具研发&quot;]
+  P &amp; S &amp; M &amp; E &amp; V &amp; T --&gt; C[&quot;责任人修复 → 受影响范围复验 → 原任务继续&quot;]</code></pre></details></figure>
+<p>如果问题导致原来已审批的政策或者指标业务语义发生实质变化，则重新审批受影响范围。</p>
+<p>如果只是 SQL 性能优化、技术缺陷修复，且业务结果不变，则不必重新进行政策审批和指标审批。</p>
+<p>这也是避免流程过度复杂化的重要设计。</p>
+<h2>十二、Human、Agent、Skill、Tool 如何落实职责与门禁</h2>
+<p>建议形成以下约束关系：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>职责</th>
+<th>不负责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Human</td>
+<td>专业责任、必要审批、业务裁决</td>
+<td>重复执行所有确定性校验</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>任务理解、专业判断、协作、组织验证</td>
+<td>替代 Human 审批</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>专业方法、操作步骤、验收指导</td>
+<td>重复定义业务规则、管理任务状态</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>确定性操作、权限约束、获取真实结果</td>
+<td>专业业务裁决</td>
+</tr>
+<tr>
+<td>Knowledge</td>
+<td>业务事实、专业规则、工程上下文</td>
+<td>执行任务、调度 Agent</td>
+</tr>
+<tr>
+<td>TFS</td>
+<td>任务流转、责任及审批事实</td>
+<td>存储完整业务知识</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>知识及工程资产、版本管理</td>
+<td>管理运行状态</td>
+</tr>
+</tbody></table>
+</div><h3>12.1 规则应该写在哪里</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>规则类别</th>
+<th>唯一维护位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通用协作原则</td>
+<td><code>03-roles-and-collaboration.md</code></td>
+</tr>
+<tr>
+<td>进入 Workspace 的公共行为约束</td>
+<td><code>AGENTS.md</code>（规划中）</td>
+</tr>
+<tr>
+<td>专业 Agent 职责及执行边界</td>
+<td>对应 Agent Instructions</td>
+</tr>
+<tr>
+<td>专业工作方法</td>
+<td>对应 <code>SKILL.md</code></td>
+</tr>
+<tr>
+<td>指标业务规则</td>
+<td><code>02-indicators/</code></td>
+</tr>
+<tr>
+<td>ETL 研发规范</td>
+<td><code>08-knowledge/technical/etl/</code></td>
+</tr>
+<tr>
+<td>产品调用规范</td>
+<td><code>08-knowledge/df/</code>、<code>08-knowledge/bi/</code></td>
+</tr>
+<tr>
+<td>强制权限约束</td>
+<td>原生 Runtime、API、数据库及平台权限</td>
+</tr>
+<tr>
+<td>审批及任务状态</td>
+<td>TFS</td>
+</tr>
+</tbody></table>
+</div><p>这里尤其要遵循 <strong>One Rule One Owner</strong>。</p>
+<p>不应该把同一份指标解析规则同时写进 AGENTS.md、Agent Instructions、Skill 和业务设计文档。</p>
+<p>Agent Instructions 可以引用协作契约，Skill 可以引用专业知识，但不复制原始规则。</p>
+<h2>十三、案例：神经系统专业指标协作</h2>
+<p>以仓库当前已有的神经系统专业资产为基础，选择一个需要育龄期女性标志的癫痫相关指标，说明候选协作机制。</p>
+<p>以下为流程示例，不代表已经完成实际审批和数据验证。</p>
+<ol>
+<li><p><strong>产品：确认业务定义</strong></p>
+<p>核实政策依据、统计对象、主诊断范围、统计单位及育龄期女性标志的业务含义，提交指标资产并完成必要审批。</p>
+</li>
+<li><p><strong>模型设计：判断是否需要变更</strong></p>
+<p>检查已有 HDW、ODS、ODR 和标签前置模型是否能满足数据需求。如果已有能力满足，直接复用，不新增模型。</p>
+</li>
+<li><p><strong>数据开发：检查真实数据能力</strong></p>
+<p>查询源系统字段、诊断编码、年龄、性别及其他必要业务信息，核实适用厂商版本和现有作业。</p>
+<p>若只能获得年龄和性别、不能核实其他必要业务条件，不得擅自简化标签定义。</p>
+</li>
+<li><p><strong>产品：处理业务语义阻塞</strong></p>
+<p>根据数据开发提供的证据，决定是否存在可接受的取数依据、是否需要补充数据，或者明确当前无法完整计算。</p>
+</li>
+<li><p><strong>数据开发：增量实现</strong></p>
+<p>修改必要的标签前置 SQL、DF 作业及 BI 技术口径。在获准环境执行开发测试，提交配置与验证证据。</p>
+</li>
+<li><p><strong>实施验证：独立核实结果</strong></p>
+<p>按已确认业务定义，通过独立查询、授权样本或其他可靠证据验证数据，核对源端、加工结果与 BI 最终结果。</p>
+</li>
+<li><p><strong>交付与回流</strong></p>
+<p>核实实际交付版本、适用范围和验收结果，将可复用的源系统知识、工程资产及验证方法回流 Reef。</p>
+</li>
+</ol>
+<p>这个案例能够同时验证：</p>
+<ul>
+<li>角色职责边界是否明确。</li>
+<li>Agent 遇到业务语义缺失时是否停止越权决策。</li>
+<li>上下游交接是否依赖聊天历史。</li>
+<li>模型、ETL 和 BI 是否优先复用。</li>
+<li>门禁能否识别缺乏证据的交付。</li>
+<li>现场问题能否正确反馈至专业责任人。</li>
+</ul>
+<h2>十四、03 文档建议调整后的结构</h2>
+<p>不建议拆分成多个新的设计文档，先完整维护在现有 03 中。</p>
+<pre><code class="undefinedtext">03-roles-and-collaboration.md
+
+1. 设计目标与适用范围
+2. 专业角色定义
+   2.1 产品
+   2.2 模型设计
+   2.3 数据开发
+   2.4 工具研发
+   2.5 实施验证
+
+3. 整体协作架构
+4. 端到端协作流程
+5. 专业职责与资产责任边界
+6. 跨角色交接契约
+7. TFS 任务流转机制
+
+8. Human 与 Agent 协作
+   8.1 专业责任与能力分工
+   8.2 Entry Gate
+   8.3 Execution Boundary
+   8.4 Exit Gate
+   8.5 Human Gate
+
+9. 专业交付及验收矩阵
+10. Agent 行为与门禁验收
+11. 异常处理与责任回流
+12. 发布、实施与知识回流
+13. 协作案例
+14. 实施路线与未决事项
+</code></pre>
+<h2>十五、从 KISS、YAGNI 角度审视本次设计</h2>
+<p>我认为有必要完善协作契约，但没有必要立即研发协作系统。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>设计事项</th>
+<th>当前建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>五类专业角色</td>
+<td>纳入候选设计</td>
+</tr>
+<tr>
+<td>Mermaid 协作流程图</td>
+<td>补充</td>
+</tr>
+<tr>
+<td>职责与资产责任矩阵</td>
+<td>补充</td>
+</tr>
+<tr>
+<td>最小交接契约</td>
+<td>补充</td>
+</tr>
+<tr>
+<td>TFS 原生任务流转</td>
+<td>复用</td>
+</tr>
+<tr>
+<td>Entry / Exit Gate</td>
+<td>明确定义</td>
+</tr>
+<tr>
+<td>Human Gate</td>
+<td>保留两个正式业务审批点</td>
+</tr>
+<tr>
+<td>Agent Eval</td>
+<td>随真实案例增量建设</td>
+</tr>
+<tr>
+<td>强制权限约束</td>
+<td>优先使用原生能力</td>
+</tr>
+<tr>
+<td>独立 Workflow Engine</td>
+<td>暂不建设</td>
+</tr>
+<tr>
+<td>独立 Gate Service</td>
+<td>暂不建设</td>
+</tr>
+<tr>
+<td>Supervisor Agent</td>
+<td>暂不引入</td>
+</tr>
+<tr>
+<td>全局 Agent 状态机</td>
+<td>暂不建设</td>
+</tr>
+<tr>
+<td>额外交付物 Registry</td>
+<td>暂不建设</td>
+</tr>
+<tr>
+<td>强制交接 JSON/YAML</td>
+<td>不需要</td>
+</tr>
+</tbody></table>
+</div><h2>十六、建议结论</h2>
+<p>Reef 不应该成为一个预先编排好的多 Agent 流水线，而应该成为一个<strong>具有明确专业责任、共享上下文、可信交付物和可验证边界的人机协同工程体系</strong>。</p>
+<p>其核心协作模型可以归纳为：</p>
+<figure class="diagram" data-mermaid="7"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="302" height="512" viewBox="0 0 302 512" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr7" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="T --&gt; E" d="M147 68 L147 95.5 L147 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="E --&gt; S" d="M147 167 L147 194.5 L147 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="S --&gt; X" d="M147 282 L147 309.5 L147 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><path data-edge="X --&gt; H" d="M147 381 L147 408.5 L147 436" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr7)"/><rect x="57.8" y="24" width="178.5" height="44" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="147" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Task · 明确任务与责任</text><rect x="42.8" y="123" width="208.5" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="147" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Entry Gate · 确认必要输入</text><rect x="38.5" y="222" width="217" height="60" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="147" y="246.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Specialist · 专业角色执行</text><text x="147" y="267.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Human / Agent / Skill / Tool</text><rect x="41.3" y="337" width="211.5" height="44" rx="7" data-node="X" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="147" y="364" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Exit Gate · 验证交付及证据</text><rect x="24" y="436" width="246" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="147" y="463" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Handoff · 基于可信资产进行交接</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  T[&quot;Task · 明确任务与责任&quot;] --&gt; E[&quot;Entry Gate · 确认必要输入&quot;]
+  E --&gt; S[&quot;Specialist · 专业角色执行&lt;br/&gt;Human / Agent / Skill / Tool&quot;]
+  S --&gt; X[&quot;Exit Gate · 验证交付及证据&quot;]
+  X --&gt; H[&quot;Handoff · 基于可信资产进行交接&quot;]</code></pre></details></figure>
+<p>这个模型对产品、模型设计、数据开发、实施验证及工具研发都适用，也不依赖特定 Agent Framework。</p>
+<p><strong>本轮状态说明：</strong> 已读取仓库当前 01、02、03、04、06、11 设计的相关内容及实施验证、Agent 资产、人机协同讨论文档。本轮为设计分析，尚未修改仓库。实施验证正式纳入角色、三类 Agent 门禁、交接契约及 Eval 机制属于本次新增设计建议；TFS 实际状态映射、DF/BI 权限能力以及门禁自动执行能力仍需结合真实案例核实，不能视为已经实现。</p>
+</section></article></main></body></html>

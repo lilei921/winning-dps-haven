@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="source-blob-sha" content="d83dcf7e08694c3e0f143b7bd32cf11ee854d83a"><title>36-2026-12-07-policy-indicator-directory-alignment</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.archive-note{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding:8px 12px;margin:12px 0 24px}.message.user{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:16px 0 26px}.message.user h2:first-child,.message.assistant h2:first-child{font-size:14px;color:var(--muted);margin:0 0 10px}.message.user p{white-space:pre-wrap}.message.assistant{margin:12px 0 30px}article h3{font-size:17px;margin:24px 0 12px}article h4{font-size:15px}pre{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:auto;line-height:1.5;white-space:pre}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{margin:14px 0;border-left:3px solid var(--border);padding:4px 12px;color:var(--muted)}li{margin:3px 0}a{color:#0d9488;overflow-wrap:anywhere}figure.diagram{max-width:none;overflow:hidden} .svg-scroll{overflow:auto;background:#fff;border-radius:6px;line-height:0;padding:8px;max-width:100%}.svg-scroll svg{display:block;max-width:none;height:auto;margin:auto}details.diagram-source{margin-top:12px;font-size:13px;color:var(--muted)}details.diagram-source pre{font-size:12px}img{max-width:100%}.render-error{color:#b45309} @media print{.svg-scroll{overflow:visible}.svg-scroll svg{max-width:100%;height:auto}.diagram-source{display:none}}</style></head><body><main><header><h1>Haven · 历史对话归档</h1></header><aside class="archive-note">由同名 Markdown 转换；正文、消息顺序及历史链接以源文件为准，Mermaid 图按原定义静态重建，非原始聊天界面像素级复刻。 原始交互及未保存内容无法由转换恢复。 <a href="36-2026-12-07-policy-indicator-directory-alignment.md">源 Markdown</a></aside><article><h1>36 · 质量指标政策与指标目录协同设计分析</h1>
+
+<section class="message user"><h2>用户</h2>
+<p>针对 01-policies\quality-indicators 结构、目录的设计调整，02-indicators\quality-indicators目录是否需要调整？深入分析</p>
+</section>
+<section class="message assistant"><h2>助手</h2>
+<h1>01-policies 与 02-indicators 目录协同设计分析</h1>
+<p>我重新阅读了 Haven 仓库 <code>main</code> 分支的现行设计及实际业务资产，主要依据：</p>
+<ul>
+<li><a href="https://github.com/lilei921/winning-dps-haven/blob/main/00-docs/design/07-policy-knowledge-and-extraction.md">07-policy-knowledge-and-extraction.md</a></li>
+<li><a href="https://github.com/lilei921/winning-dps-haven/blob/main/00-docs/design/08-indicator-knowledge-and-analysis.md">08-indicator-knowledge-and-analysis.md</a></li>
+<li><a href="https://github.com/lilei921/winning-dps-haven/blob/main/00-docs/design/10-quality-indicator-directory-design.md">10-quality-indicator-directory-design.md</a></li>
+<li><a href="https://github.com/lilei921/winning-dps-haven/tree/main/01-policies/quality-indicators">01-policies/quality-indicators</a></li>
+<li><a href="https://github.com/lilei921/winning-dps-haven/tree/main/02-indicators/quality-indicators">02-indicators/quality-indicators</a></li>
+<li><a href="https://github.com/lilei921/winning-dps-haven/blob/main/02-indicators/quality-indicators/catalog.md">质量指标 Catalog</a></li>
+</ul>
+<p><strong>结论：02-indicators/quality-indicators 有必要调整，而且不应仅仅是同步目录名称，而应该重新审视业务分类、知识粒度、政策与指标的映射关系，以及后续增量研发的组织方式。</strong></p>
+<p>但是，01 和 02 不应该完全同构。应该做到业务语义一致、专题粒度协同、知识职责独立。</p>
+<hr>
+<h2>一、当前两个目录的结构对比</h2>
+<h3>1. 01-policies 当前结构</h3>
+<p>经过最近几轮设计和实施，政策层已经形成比较清晰的知识体系。</p>
+<pre><code class="undefinedtext">01-policies/quality-indicators/
+├── README.md
+├── national/
+│   ├── README.md
+│   ├── 综合政策及配套指南
+│   ├── 01-resource-operation/
+│   ├── 02-service-quality-safety/
+│   ├── 03-specialty-qc/
+│   │   ├── 01-临床检验专业/
+│   │   ├── ...
+│   │   ├── 05-神经系统专业/
+│   │   │   ├── 癫痫与惊厥性癫痫持续状态/
+│   │   │   └── ...
+│   │   └── 27-核医学专业/
+│   ├── 04-single-disease/
+│   └── 05-medical-technology/
+│       ├── 01-国家限制类医疗技术/
+│       ├── 02-人体器官捐献、获取与移植技术/
+│       └── 03-其他重点医疗技术/
+├── local/
+└── ncis/
+</code></pre>
+<p>这个结构实际上包含四个维度：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>表达方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策来源</td>
+<td>national、local、ncis</td>
+</tr>
+<tr>
+<td>业务领域</td>
+<td>五章业务分类</td>
+</tr>
+<tr>
+<td>业务专题</td>
+<td>专业、病种、医疗技术</td>
+</tr>
+<tr>
+<td>政策版本</td>
+<td>文件名称、版本关系及固定来源引用</td>
+</tr>
+</tbody></table>
+</div><p>政策层的组织思路已经从简单的文件归集，演进为：</p>
+<p><strong>原件完整化 → 知识专题化 → 解读指标化 → 研发增量化。</strong></p>
+<p>这是本次需要重新审视 02 目录的重要原因。</p>
+<h3>2. 02-indicators 当前结构</h3>
+<pre><code class="undefinedtext">02-indicators/quality-indicators/
+├── README.md
+├── catalog.md
+├── hospital-assessment/
+│   ├── 资源配置与运行/
+│   ├── 医疗服务能力与医院质量安全/
+│   ├── chongqing/
+│   └── 三级医院评审（2025年版）指标清单.csv
+├── specialty-qc/
+├── medical-technology/
+├── single-disease/
+├── core-systems/
+├── hospital-management/
+└── 年度改进目标_调研落地清单_V2.1.xlsx
+</code></pre>
+<p>当前 02 目录采用六个业务领域进行组织。</p>
+<p>从现行设计看，之前已经解决了不少问题，例如国家、地方、NCIS 不再形成完全独立的顶层指标体系，单一来源成果已经扁平化，相同业务语义优先复用。</p>
+<p>这些设计是正确的，应继续保留。</p>
+<p>但随着 01 政策知识体系逐步完善，02 原来的分类方式及知识粒度开始暴露出新的问题。</p>
+<hr>
+<h2>二、当前 02 目录存在的主要问题</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>重要性</th>
+<th>是否建议调整</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>hospital-assessment 混合业务定义和应用关系</td>
+<td>高</td>
+<td>是</td>
+</tr>
+<tr>
+<td>第一、二章缺少独立业务领域</td>
+<td>高</td>
+<td>是</td>
+</tr>
+<tr>
+<td>政策专题与指标专题粒度不一致</td>
+<td>高</td>
+<td>是</td>
+</tr>
+<tr>
+<td>政策条款与指标编码的映射尚不充分</td>
+<td>高</td>
+<td>是</td>
+</tr>
+<tr>
+<td>医疗技术缺少统一的分类导航</td>
+<td>中高</td>
+<td>是</td>
+</tr>
+<tr>
+<td>地方、NCIS 多来源成果尚未完成语义治理</td>
+<td>中高</td>
+<td>渐进调整</td>
+</tr>
+<tr>
+<td>Catalog 与实际指标资产的关联不足</td>
+<td>中高</td>
+<td>是</td>
+</tr>
+<tr>
+<td>01 与 02 的目录编号不一致</td>
+<td>低</td>
+<td>不需要强制一致</td>
+</tr>
+</tbody></table>
+</div><h3>2.1 hospital-assessment 的定位存在问题</h3>
+<p>这是我认为当前顶层目录最值得调整的地方。</p>
+<p><code>hospital-assessment</code> 实际包含两类性质不同的知识：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>知识类型</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指标业务定义</td>
+<td>床位、人员、CMI、死亡率、医疗服务能力</td>
+</tr>
+<tr>
+<td>指标应用关系</td>
+<td>三级医院评审需要使用哪些指标、使用哪个版本</td>
+</tr>
+</tbody></table>
+</div><p>这两类知识的生命周期不同。</p>
+<p>例如，一个住院患者死亡率指标，可以同时用于医院评审、日常医疗质量管理、地方质量监测以及其他数据产品。</p>
+<p>它不应该因为最初是为了医院评审建设，就长期从属于 <code>hospital-assessment</code>。</p>
+<figure class="diagram" data-mermaid="1"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="594" height="413" viewBox="0 0 594 413" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M221 73.4 L80 111.5 L80 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="A --&gt; C" d="M256 84 L222 111.5 L222 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="A --&gt; D" d="M330 84 L364 111.5 L364 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="A --&gt; E" d="M365 73.4 L506 111.5 L506 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="B --&gt; F" d="M80 183 L80 210.5 L198.3 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="C --&gt; F" d="M222 183 L222 210.5 L261.4 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="D --&gt; F" d="M364 183 L364 210.5 L324.6 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="E --&gt; F" d="M506 183 L506 210.5 L387.7 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="F --&gt; G" d="M293 282 L293 309.5 L293 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><rect x="221" y="24" width="144" height="60" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="293" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">统一业务指标定义</text><text x="293" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">住院患者死亡率</text><rect x="24" y="139" width="112" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="80" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">医院评审</text><rect x="166" y="139" width="112" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">日常质控</text><rect x="308" y="139" width="112" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="364" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">地方监测</text><rect x="450" y="139" width="112" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="506" y="166" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">NCIS</text><rect x="177.5" y="238" width="231" height="44" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="293" y="265" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">各应用选择实际适用的业务定义</text><rect x="181.5" y="337" width="223" height="44" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="293" y="364" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">复用模型、ETL 和 BI 指标能力</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[&quot;统一业务指标定义&lt;br/&gt;住院患者死亡率&quot;]
+    A --&gt; B[&quot;医院评审&quot;]
+    A --&gt; C[&quot;日常质控&quot;]
+    A --&gt; D[&quot;地方监测&quot;]
+    A --&gt; E[&quot;NCIS&quot;]
+    B &amp; C &amp; D &amp; E --&gt; F[&quot;各应用选择实际适用的业务定义&quot;]
+    F --&gt; G[&quot;复用模型、ETL 和 BI 指标能力&quot;]</code></pre></details></figure>
+<p><em>业务定义与指标应用解耦示意；不同应用存在真实口径差异时，应选择不同定义。</em></p>
+<p>因此，<code>hospital-assessment</code> 应该保留，但其职责应该收敛为医院评审的指标应用关系和跨领域交付资产，而不是基础业务定义的主要归属。</p>
+<h3>2.2 第一、二章应该成为独立业务领域</h3>
+<p>01 已经存在：</p>
+<pre><code class="undefinedtext">01-resource-operation/
+02-service-quality-safety/
+</code></pre>
+<p>而 02 的相应知识仍然位于：</p>
+<pre><code class="undefinedtext">hospital-assessment/资源配置与运行/
+hospital-assessment/医疗服务能力与医院质量安全/
+</code></pre>
+<p>实际上，资源配置、医疗服务能力、医疗质量安全，本身就是具有独立业务意义的领域，而不是只能服务于医院评审。</p>
+<p>建议将这两个目录提升至质量指标顶层：</p>
+<pre><code class="undefinedtext">resource-operation/
+service-quality-safety/
+</code></pre>
+<p>这样做不是为了与政策目录对齐，而是因为它们本身具有独立的业务价值和复用价值。</p>
+<h3>2.3 政策专题与指标专题粒度不一致</h3>
+<p>这是本次调整中最有实际研发价值的问题。</p>
+<p>以神经系统专业为例，当前政策层已经建立了癫痫专题，而指标层仍然按照整个神经系统专业保存一套指标清单、标签需求、字典需求及校验报告。</p>
+<p>根据仓库现有的历史校验报告：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th align="right">复合指标</th>
+<th align="right">派生指标</th>
+<th align="right">独立指标编码</th>
+<th align="right">标签需求</th>
+<th align="right">修饰词需求</th>
+<th align="right">字典需求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">88</td>
+<td align="right">176</td>
+<td align="right">205</td>
+<td align="right">102</td>
+<td align="right">107</td>
+<td align="right">101</td>
+</tr>
+</tbody></table>
+</div><p><strong>神经系统专业复合指标分布</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>子专题</th>
+<th align="right">复合指标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>脑梗死</td>
+<td align="right">31 项</td>
+</tr>
+<tr>
+<td>癫痫与惊厥性癫痫持续状态</td>
+<td align="right">20 项</td>
+</tr>
+<tr>
+<td>颈动脉支架置入术</td>
+<td align="right">19 项</td>
+</tr>
+<tr>
+<td>帕金森病</td>
+<td align="right">11 项</td>
+</tr>
+<tr>
+<td>脑血管造影术</td>
+<td align="right">7 项</td>
+</tr>
+</tbody></table>
+</div><p><em>来源：仓库神经系统专业 README 及历史校验报告，非本次重新解析结果。</em></p>
+<p>假设未来国家仅调整癫痫相关指标。</p>
+<p>当前组织方式下，Agent 可能需要读取整个神经系统专业的指标清单及各类需求文件，再从中识别受影响的指标和标签。</p>
+<p>这会带来上下文冗余、修改范围扩大、审批边界不清晰、并行研发冲突以及无关指标被误修改等问题。</p>
+<p>而且实际的 05-etl 已经按这五个业务专题分别组织标签前置加工。</p>
+<p>也就是说：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>神经系统专业当前粒度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01-policies</td>
+<td>专业级，癫痫已细化至子专题</td>
+</tr>
+<tr>
+<td>02-indicators</td>
+<td>专业级</td>
+</tr>
+<tr>
+<td>05-etl</td>
+<td>病种、技术专题级</td>
+</tr>
+</tbody></table>
+</div><p><strong>02 实际上已经成为知识粒度不连续的环节。</strong></p>
+<p>因此，现行设计 10 中“神经系统专业先保留专业级 CSV，按需拆分”的条件已经部分具备。建议将神经系统专业作为指标专题化的第一个验证案例。</p>
+<hr>
+<h2>三、从第一性原理重新确定 01 和 02 的职责</h2>
+<p>01 和 02 的区别，不仅是原始文件与加工文件的区别，而是两种不同的知识。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>01-policies</th>
+<th>02-indicators</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>核心定位</td>
+<td>政策知识</td>
+<td>指标业务知识</td>
+</tr>
+<tr>
+<td>核心问题</td>
+<td>政策要求是什么</td>
+<td>指标具体如何定义</td>
+</tr>
+<tr>
+<td>组织依据</td>
+<td>政策来源、业务专题</td>
+<td>稳定业务对象</td>
+</tr>
+<tr>
+<td>基本单元</td>
+<td>政策条款、原文指标</td>
+<td>指标及其计算依赖</td>
+</tr>
+<tr>
+<td>版本依据</td>
+<td>正式政策版本</td>
+<td>业务定义版本</td>
+</tr>
+<tr>
+<td>国家、地方差异</td>
+<td>保留真实政策差异</td>
+<td>复用定义或维护实际口径差异</td>
+</tr>
+<tr>
+<td>主要产物</td>
+<td>原件、提取、解读</td>
+<td>指标、标签、字典需求</td>
+</tr>
+<tr>
+<td>审批</td>
+<td>Human Gate 1</td>
+<td>Human Gate 2</td>
+</tr>
+<tr>
+<td>下游</td>
+<td>指标解析</td>
+<td>模型、ETL、BI</td>
+</tr>
+</tbody></table>
+</div><h3>整体知识流转关系</h3>
+<figure class="diagram" data-mermaid="2"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="714" height="1200" viewBox="0 0 714 1200" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="95" y="24" width="587" height="198" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="388.5" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">01-policies · 政策知识层</text><rect x="24" y="376" width="656.8" height="297" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="352.4" y="394" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">02-indicators · 指标业务知识层</text><path data-edge="A --&gt; D" d="M174 95.5 L174 123 L252.9 150.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="B --&gt; D" d="M316 95.5 L316 123 L316 150.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="C --&gt; D" d="M530.5 95.5 L530.5 123 L411.3 150.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="D --&gt; G1" d="M316 194.5 L316 222 L316 249.5 L316 277" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="E --&gt; F1" d="M238.3 447.5 L141.3 475 L141.3 502.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="E --&gt; F2" d="M301.4 447.5 L283.3 475 L283.3 502.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="E --&gt; F3" d="M379.2 447.5 L458.3 475 L458.3 502.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="F1 --&gt; H" d="M141.3 546.5 L141.3 574 L202.6 601.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="F2 --&gt; H" d="M283.3 546.5 L283.3 574 L265.8 601.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="F3 --&gt; H" d="M458.3 546.5 L458.3 574 L343.5 601.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="G1 --&gt; E" d="M316 321 L316 348.5 L316 376 L316 403.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="H --&gt; G2" d="M251.8 645.5 L251.8 673 L251.8 700.5 L251.8 728" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="G2 --&gt; S" d="M251.8 772 L251.8 799.5 L251.8 827" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="S --&gt; M" d="M251.8 871 L251.8 898.5 L251.8 926" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="M --&gt; T" d="M251.8 970 L251.8 997.5 L251.8 1025" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="T --&gt; BI" d="M251.8 1069 L251.8 1096.5 L251.8 1124" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><rect x="118" y="51.5" width="112" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="174" y="78.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">国家政策</text><rect x="198" y="150.5" width="236" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="316" y="177.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">专题提取 · 条款解读 · 政策差异</text><rect x="260" y="51.5" width="112" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="316" y="78.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">地方政策</text><rect x="474.5" y="51.5" width="112" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="530.5" y="78.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">NCIS</text><rect x="220" y="277" width="192" height="44" rx="7" data-node="G1" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="316" y="304" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Human Gate 1 · 政策确认</text><rect x="219.8" y="403.5" width="192.5" height="44" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="316" y="430.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务领域 / 专业 / 子专题</text><rect x="85.3" y="502.5" width="112" height="44" rx="7" data-node="F1" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="141.3" y="529.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标定义</text><rect x="227.3" y="502.5" width="112" height="44" rx="7" data-node="F2" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="283.3" y="529.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">标签需求</text><rect x="402.3" y="502.5" width="112" height="44" rx="7" data-node="F3" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="458.3" y="529.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">字典需求</text><rect x="119.3" y="601.5" width="265" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="251.8" y="628.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务定义复用 · 来源映射 · 口径差异</text><rect x="155.8" y="728" width="192" height="44" rx="7" data-node="G2" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="251.8" y="755" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Human Gate 2 · 指标确认</text><rect x="153" y="827" width="197.5" height="44" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="251.8" y="854" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">03-sources · 源系统知识</text><rect x="166" y="926" width="171.5" height="44" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="251.8" y="953" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">04-models · 数据模型</text><rect x="178" y="1025" width="147.5" height="44" rx="7" data-node="T" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="251.8" y="1052" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">05-etl · 加工作业</text><rect x="160.3" y="1124" width="183" height="44" rx="7" data-node="BI" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="251.8" y="1151" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">06-bi · 技术口径与应用</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    subgraph P[&quot;01-policies · 政策知识层&quot;]
+        A[&quot;国家政策&quot;] --&gt; D[&quot;专题提取 · 条款解读 · 政策差异&quot;]
+        B[&quot;地方政策&quot;] --&gt; D
+        C[&quot;NCIS&quot;] --&gt; D
+    end
+    D --&gt; G1[&quot;Human Gate 1 · 政策确认&quot;]
+    subgraph I[&quot;02-indicators · 指标业务知识层&quot;]
+        E[&quot;业务领域 / 专业 / 子专题&quot;]
+        E --&gt; F1[&quot;指标定义&quot;]
+        E --&gt; F2[&quot;标签需求&quot;]
+        E --&gt; F3[&quot;字典需求&quot;]
+        F1 &amp; F2 &amp; F3 --&gt; H[&quot;业务定义复用 · 来源映射 · 口径差异&quot;]
+    end
+    G1 --&gt; E
+    H --&gt; G2[&quot;Human Gate 2 · 指标确认&quot;]
+    G2 --&gt; S[&quot;03-sources · 源系统知识&quot;]
+    S --&gt; M[&quot;04-models · 数据模型&quot;]
+    M --&gt; T[&quot;05-etl · 加工作业&quot;]
+    T --&gt; BI[&quot;06-bi · 技术口径与应用&quot;]</code></pre></details></figure>
+<p>这里应该确立一个重要原则：</p>
+<p><strong>政策知识的组织粒度应能够支撑指标解析；指标知识的组织粒度应能够支撑独立研发、审批和复用。</strong></p>
+<p>二者应当协同，但不强制物理路径一一对应。</p>
+<hr>
+<h2>四、02 目录的三种调整方案</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>方案 A：保持现状</th>
+<th>方案 B：完全复制五章结构</th>
+<th>方案 C：业务语义对齐</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>调整成本</td>
+<td>低</td>
+<td>高</td>
+<td>中</td>
+</tr>
+<tr>
+<td>政策与指标关联</td>
+<td>一般</td>
+<td>强</td>
+<td>强</td>
+</tr>
+<tr>
+<td>知识复用</td>
+<td>较好</td>
+<td>容易受政策分类影响</td>
+<td>好</td>
+</tr>
+<tr>
+<td>独立研发能力</td>
+<td>一般</td>
+<td>较好</td>
+<td>好</td>
+</tr>
+<tr>
+<td>政策变更适应性</td>
+<td>较好</td>
+<td>较弱</td>
+<td>好</td>
+</tr>
+<tr>
+<td>地方、NCIS 支持</td>
+<td>较好</td>
+<td>容易重复</td>
+<td>好</td>
+</tr>
+<tr>
+<td>Agent 检索效率</td>
+<td>一般</td>
+<td>较好</td>
+<td>好</td>
+</tr>
+<tr>
+<td>综合评价</td>
+<td>不够完善</td>
+<td>过度同构</td>
+<td><strong>推荐</strong></td>
+</tr>
+</tbody></table>
+</div><p>方案 B 最大的问题是将政策的组织结构变成指标的永久归属结构。</p>
+<p>例如某项医疗技术从国家限制类目录移出，其政策管理分类发生变化，但既有医疗技术指标的历史业务定义和其他适用场景不一定同时消失。</p>
+<p>方案 C 则吸收 01 最新的业务分类成果，同时保留指标知识自身的独立性。</p>
+<hr>
+<h2>五、推荐的 02-indicators 目标目录结构</h2>
+<pre><code class="undefinedtext">02-indicators/
+├── README.md
+├── standards/
+├── semantics/
+│
+└── quality-indicators/
+    ├── README.md
+    ├── catalog.md
+    │
+    ├── resource-operation/
+    │   ├── README.md
+    │   └── ...
+    │
+    ├── service-quality-safety/
+    │   ├── README.md
+    │   └── ...
+    │
+    ├── specialty-qc/
+    │   ├── README.md
+    │   ├── 临床检验专业/
+    │   ├── 病理专业/
+    │   ├── 神经系统专业/
+    │   └── ...
+    │
+    ├── single-disease/
+    │   ├── README.md
+    │   └── ...
+    │
+    ├── medical-technology/
+    │   ├── README.md
+    │   └── ...
+    │
+    ├── core-systems/
+    │   ├── README.md
+    │   └── ...
+    │
+    ├── hospital-management/
+    │   ├── README.md
+    │   └── ...
+    │
+    ├── hospital-assessment/
+    │   ├── README.md
+    │   ├── 三级医院评审（2025年版）指标清单.csv
+    │   └── chongqing/
+    │
+    └── 年度改进目标_调研落地清单_V2.1.xlsx
+</code></pre>
+<p>整体形成 <strong>七个业务知识领域 + 一个现有综合应用入口</strong>。</p>
+<p>其中前五个业务领域与政策层的五章主题形成直接的语义关联，核心制度和医院管理保留独立的业务维护边界，医院评审承担跨领域的指标应用关系。</p>
+<h3>5.1 01 与 02 的目录映射关系</h3>
+<figure class="diagram" data-mermaid="3"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="706" height="715" viewBox="0 0 706 715" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="24" y="24" width="346.5" height="592" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="197.3" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">01-policies</text><rect x="425.5" y="24" width="248.5" height="592" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="549.8" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">02-indicators</text><path data-edge="P1 --&gt; I1" d="M293.5 69 L370.5 69 L398 69 L425.5 69 L465.5 69" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="P2 --&gt; I2" d="M248.8 195 L370.5 143 L398 143 L425.5 143 L453 143" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="P3 --&gt; I3" d="M267.8 365 L370.5 365 L398 365 L425.5 365 L491.3 365" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="P4 --&gt; I4" d="M274 439 L370.5 439 L398 439 L425.5 439 L485 439" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="P5 --&gt; I5" d="M290 513 L370.5 513 L398 513 L425.5 513 L469 513" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="P2 -.-&gt; I6" d="M306 217 L370.5 217 L398 217 L425.5 217 L487.8 217" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr3)"/><path data-edge="P2 -.-&gt; I7" d="M248.8 239 L370.5 291 L398 291 L425.5 291 L463.3 291" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr3)"/><rect x="101" y="47" width="192.5" height="44" rx="7" data-node="P1" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="197.3" y="74" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">01-resource-operation</text><rect x="88.5" y="195" width="217.5" height="44" rx="7" data-node="P2" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="197.3" y="222" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">02-service-quality-safety</text><rect x="126.8" y="343" width="141" height="44" rx="7" data-node="P3" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="197.3" y="370" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">03-specialty-qc</text><rect x="120.5" y="417" width="153.5" height="44" rx="7" data-node="P4" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="197.3" y="444" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">04-single-disease</text><rect x="104.5" y="491" width="185.5" height="44" rx="7" data-node="P5" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="197.3" y="518" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">05-medical-technology</text><rect x="465.5" y="47" width="168.5" height="44" rx="7" data-node="I1" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="549.8" y="74" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">resource-operation</text><rect x="453" y="121" width="193.5" height="44" rx="7" data-node="I2" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="549.8" y="148" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">service-quality-safety</text><rect x="491.3" y="343" width="117" height="44" rx="7" data-node="I3" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="549.8" y="370" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">specialty-qc</text><rect x="485" y="417" width="129.5" height="44" rx="7" data-node="I4" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="549.8" y="444" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">single-disease</text><rect x="469" y="491" width="161.5" height="44" rx="7" data-node="I5" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="549.8" y="518" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">medical-technology</text><rect x="487.8" y="195" width="124" height="44" rx="7" data-node="I6" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="549.8" y="222" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">core-systems</text><rect x="463.3" y="269" width="173" height="44" rx="7" data-node="I7" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="549.8" y="296" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">hospital-management</text><rect x="51.5" y="639" width="291.5" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="197.3" y="666" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">hospital-assessment · 跨领域指标应用</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart LR
+    subgraph P[&quot;01-policies&quot;]
+        P1[&quot;01-resource-operation&quot;]
+        P2[&quot;02-service-quality-safety&quot;]
+        P3[&quot;03-specialty-qc&quot;]
+        P4[&quot;04-single-disease&quot;]
+        P5[&quot;05-medical-technology&quot;]
+    end
+    subgraph I[&quot;02-indicators&quot;]
+        I1[&quot;resource-operation&quot;]
+        I2[&quot;service-quality-safety&quot;]
+        I3[&quot;specialty-qc&quot;]
+        I4[&quot;single-disease&quot;]
+        I5[&quot;medical-technology&quot;]
+        I6[&quot;core-systems&quot;]
+        I7[&quot;hospital-management&quot;]
+    end
+    P1 --&gt; I1
+    P2 --&gt; I2
+    P3 --&gt; I3
+    P4 --&gt; I4
+    P5 --&gt; I5
+    P2 -.-&gt; I6
+    P2 -.-&gt; I7
+    A[&quot;hospital-assessment · 跨领域指标应用&quot;]</code></pre></details></figure>
+<p><em>实线为主要业务映射，虚线为相关业务关系，不表示全部指标必须按图归属。</em></p>
+<h3>5.2 为什么不直接保留五个业务领域？</h3>
+<p>将 <code>core-systems</code> 和 <code>hospital-management</code> 全部放入 <code>service-quality-safety</code> 也是一种可行设计。</p>
+<p>但目前这两个领域已有实际独立指标成果，而且具有跨专业、跨业务的复用需求。</p>
+<p>例如核心制度不仅服务于第二章，还可能与护理、麻醉、手术、急诊等专业质控指标产生关联。</p>
+<p>天津医院管理专业也已经存在独立成果，历史报告记录了 12 个复合指标，其中 3 个复用国家版、9 个新增。</p>
+<p>因此，现阶段没有充分理由为了目录形式上的统一而合并这两个领域。</p>
+<h3>5.3 为什么 02 不保留章节编号？</h3>
+<p>01 的章节编号有明确意义：记录指定政策及指南的原始顺序。</p>
+<p>02 的目录则代表稳定业务对象。</p>
+<p>如果未来医院评审指南调整神经系统专业的排列顺序，02 中的神经系统指标、标签、模型和 ETL 不应该因此迁移。</p>
+<p>因此建议：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>是否保留政策章节编号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01-policies</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>02-indicators</td>
+<td>在 Catalog 和来源映射中保留</td>
+</tr>
+<tr>
+<td>03-sources</td>
+<td>不保留</td>
+</tr>
+<tr>
+<td>04-models</td>
+<td>不保留</td>
+</tr>
+<tr>
+<td>05-etl</td>
+<td>不保留</td>
+</tr>
+<tr>
+<td>06-bi</td>
+<td>按实际应用展示需求决定</td>
+</tr>
+</tbody></table>
+</div><p><strong>目录本身就是知识，但不是所有知识都应该编码进目录。</strong></p>
+<hr>
+<h2>六、专业内部的知识粒度需要调整</h2>
+<h3>6.1 以神经系统专业为例</h3>
+<p>建议目标结构如下：</p>
+<pre><code class="undefinedtext">02-indicators/quality-indicators/
+└── specialty-qc/
+    └── 神经系统专业/
+        ├── README.md
+        │
+        ├── 癫痫与惊厥性癫痫持续状态/
+        │   ├── README.md
+        │   ├── indicators.csv
+        │   ├── tag-requirements.csv
+        │   ├── dictionary-requirements.csv
+        │   ├── modifier-requirements.md
+        │   └── validation.md
+        │
+        ├── 脑梗死/
+        ├── 帕金森病/
+        ├── 颈动脉支架置入术/
+        ├── 脑血管造影术/
+        │
+        └── 神经系统_调研落地清单_V2.1.xlsx
+</code></pre>
+<p>以上是目标结构，不代表现在应该一次性建立所有目录或文件。</p>
+<p>共享业务定义、标签和字典需求可以继续保留在专业根目录，或者引用 <code>02-indicators/semantics</code> 中已有的权威定义。</p>
+<p>原有专业级完整交付在验证拆分完整性和可生成性之前，也应该继续保留。</p>
+<h3>6.2 哪些专业适合继续拆分？</h3>
+<p>不建议所有专业都按照统一模板进行物理拆分。</p>
+<p>应该判断实际业务边界。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>判断条件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>独立业务对象</td>
+<td>不同病种、手术或诊疗活动</td>
+</tr>
+<tr>
+<td>独立政策调整</td>
+<td>某个专题可能单独修订</td>
+</tr>
+<tr>
+<td>独立指标依赖</td>
+<td>具有相对独立的计算和标签体系</td>
+</tr>
+<tr>
+<td>独立研发任务</td>
+<td>可以单独开展模型和 ETL 研发</td>
+</tr>
+<tr>
+<td>独立审批范围</td>
+<td>可以单独完成产品确认</td>
+</tr>
+<tr>
+<td>独立实施价值</td>
+<td>可以作为独立能力进行现场复用</td>
+</tr>
+</tbody></table>
+</div><p>神经系统专业已经具备多项条件。</p>
+<p>对于只有少量指标、业务依赖高度一致的专业，则继续保持扁平结构。</p>
+<h3>6.3 是否需要一指标一文件？</h3>
+<p>不建议。</p>
+<p>需要区分四种粒度：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>粒度</th>
+<th>推荐设计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最小业务定义单元</td>
+<td>指标</td>
+</tr>
+<tr>
+<td>最小变更分析单元</td>
+<td>指标及受影响依赖</td>
+</tr>
+<tr>
+<td>知识存储单元</td>
+<td>业务专题</td>
+</tr>
+<tr>
+<td>研发交付单元</td>
+<td>按实际模型、作业和指标依赖决定</td>
+</tr>
+</tbody></table>
+</div><p>一指标一文件会产生大量碎片化文件，并增加复合指标、分子分母、共享原子指标及标签的关联维护成本。</p>
+<p>保持专题级 <code>indicators.csv</code>，通过指标编码定位具体业务定义，更符合当前已有的解析规范及 KISS 原则。</p>
+<hr>
+<h2>七、医疗技术目录该不该同步调整？</h2>
+<p>01 的第五章已经形成三类明确的政策导航：</p>
+<pre><code class="undefinedtext">05-medical-technology/
+├── 01-国家限制类医疗技术/
+├── 02-人体器官捐献、获取与移植技术/
+└── 03-其他重点医疗技术/
+</code></pre>
+<p>而当前 02 的医疗技术目录，主要将具体医疗技术平级保存。</p>
+<p>例如：</p>
+<pre><code class="undefinedtext">medical-technology/
+├── 人工智能辅助治疗技术/
+├── 体外膜肺氧合技术/
+├── 心脏移植技术/
+├── 肝脏移植技术/
+├── 肾脏移植技术/
+├── 肿瘤消融治疗技术/
+└── ...
+</code></pre>
+<p>我的建议是：<strong>同步分类导航，但暂不完全同步物理结构。</strong></p>
+<p>原因在于国家限制类技术是一种政策管理属性，不是医疗技术的永久业务身份。</p>
+<p>如果某一项技术被移出国家限制类目录，并不意味着其历史指标业务定义一定失去价值。</p>
+<p>因此：</p>
+<ul>
+<li>具体医疗技术保持稳定的业务目录。</li>
+<li>README 和 Catalog 按照当前国家政策分类提供阅读入口。</li>
+<li>政策分类、适用版本、废止关系以 01 为权威来源。</li>
+<li>器官移植等具有稳定共同业务规则的技术组，未来可根据实际复用关系考虑增加共同上级目录。</li>
+</ul>
+<p>这样既能够利用 01 已形成的分类知识，又不会让 02 的目录依赖容易发生变化的政策监管分类。</p>
+<hr>
+<h2>八、国家、地方和 NCIS 的关系如何在新结构中表达？</h2>
+<p>这一部分现有设计基本正确，不建议推翻。</p>
+<p>需要进一步明确的是：</p>
+<p><strong>01 按政策来源组织，02 按指标业务对象组织。</strong></p>
+<figure class="diagram" data-mermaid="4"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="461" height="413" viewBox="0 0 461 413" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr4" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; D" d="M84.5 68 L84.5 95.5 L169 125" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="B --&gt; D" d="M226.5 68 L226.5 95.5 L226.5 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="C --&gt; D" d="M368.5 68 L368.5 95.5 L284 125" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="D --&gt; E" d="M169 164.6 L81.5 194.5 L81.5 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="D --&gt; F" d="M226.5 167 L226.5 194.5 L226.5 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="D --&gt; G" d="M284 164.6 L371.5 194.5 L371.5 222" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="E --&gt; H" d="M81.5 282 L81.5 309.5 L162.1 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="F --&gt; H" d="M226.5 282 L226.5 309.5 L226.5 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><path data-edge="G --&gt; H" d="M371.5 282 L371.5 309.5 L290.9 337" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr4)"/><rect x="28.5" y="24" width="112" height="44" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="84.5" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">国家基线</text><rect x="169" y="123" width="115" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.5" y="150" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务语义比较</text><rect x="170.5" y="24" width="112" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.5" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">地方政策</text><rect x="312.5" y="24" width="112" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="368.5" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">NCIS 采集</text><rect x="24" y="222" width="115" height="60" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="81.5" y="246.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">口径相同</text><text x="81.5" y="267.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">复用已有定义</text><rect x="169" y="222" width="115" height="60" rx="7" data-node="F" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.5" y="246.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">口径调整</text><text x="226.5" y="267.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">独立差异定义</text><rect x="314" y="222" width="115" height="60" rx="7" data-node="G" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="371.5" y="246.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">新增指标</text><text x="371.5" y="267.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">扩展业务定义</text><rect x="74.8" y="337" width="303.5" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.5" y="364" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">保留各自来源、版本、适用范围和选用关系</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[&quot;国家基线&quot;] --&gt; D[&quot;业务语义比较&quot;]
+    B[&quot;地方政策&quot;] --&gt; D
+    C[&quot;NCIS 采集&quot;] --&gt; D
+    D --&gt; E[&quot;口径相同&lt;br/&gt;复用已有定义&quot;]
+    D --&gt; F[&quot;口径调整&lt;br/&gt;独立差异定义&quot;]
+    D --&gt; G[&quot;新增指标&lt;br/&gt;扩展业务定义&quot;]
+    E &amp; F &amp; G --&gt; H[&quot;保留各自来源、版本、适用范围和选用关系&quot;]</code></pre></details></figure>
+<p>例如未来癫痫专题存在国家、天津、广东和 NCIS 四种来源，目标结构可以是：</p>
+<pre><code class="undefinedtext">癫痫与惊厥性癫痫持续状态/
+├── README.md
+├── indicators.csv
+├── tag-requirements.csv
+├── dictionary-requirements.csv
+├── policy-mapping.csv
+├── validation.md
+└── tianjin/
+    ├── indicators.csv
+    └── ...
+</code></pre>
+<p>这里的 <code>tianjin/</code> 仅在真实差异较多、需要独立维护成组成果时才建立。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>天津与国家完全相同</td>
+<td>引用国家已有业务定义</td>
+</tr>
+<tr>
+<td>广东与天津调整后的口径相同</td>
+<td>复用天津已有的差异定义</td>
+</tr>
+<tr>
+<td>NCIS 仅上报编码不同</td>
+<td>保存应用映射</td>
+</tr>
+<tr>
+<td>地方仅调整评价阈值</td>
+<td>保存评价关系，不新增计算定义</td>
+</tr>
+<tr>
+<td>地方调整分子、分母</td>
+<td>维护独立业务定义</td>
+</tr>
+<tr>
+<td>地方新增指标</td>
+<td>增加业务定义</td>
+</tr>
+<tr>
+<td>地方未列出国家某指标</td>
+<td>继承国家基线</td>
+</tr>
+<tr>
+<td>政策统计口径未变，仅厂商不同</td>
+<td>由源系统、模型和 ETL 层适配</td>
+</tr>
+</tbody></table>
+</div><p>不建议重新在 02 顶层建立 <code>national/</code>、<code>local/</code>、<code>ncis/</code>。</p>
+<p>也不建议默认每一个专业都建立相应的来源目录。</p>
+<hr>
+<h2>九、需要进一步完善政策到指标的映射关系</h2>
+<p>这可能比物理目录调整本身更加重要。</p>
+<p>当前 <code>catalog.md</code> 是专题级目录，已经具有较好的全局导航价值，但它还不能完全解决指标级追溯问题。</p>
+<p>建议形成三个层次的知识导航。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>载体</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全局专题级</td>
+<td>catalog.md</td>
+<td>整个质量指标体系有哪些业务专题</td>
+</tr>
+<tr>
+<td>专题级</td>
+<td>README.md</td>
+<td>专题有哪些政策、指标及下游资产</td>
+</tr>
+<tr>
+<td>指标级</td>
+<td>现有来源字段或 policy-mapping.csv</td>
+<td>每个政策条款对应哪些业务指标编码</td>
+</tr>
+</tbody></table>
+</div><p>不需要额外建立全局 Registry 或复杂的元数据管理平台。</p>
+<p>在已有指标来源字段能够充分表达关系时，直接使用已有字段；不足以表达多来源、多版本复用时，再增加专题级映射文件。</p>
+<h3>9.1 一个真实的现有案例</h3>
+<p>仓库已经存在：</p>
+<p><a href="https://github.com/lilei921/winning-dps-haven/blob/main/02-indicators/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/%E7%99%AB%E7%97%AB%E6%94%BF%E7%AD%96%E5%BD%B1%E5%93%8D%E5%88%86%E6%9E%90.md">癫痫政策影响分析.md</a></p>
+<p>该文件已经建立了 20 项政策条款与复合指标、分子、分母编码的对应关系。</p>
+<p>其中 <code>NEU-EPI-06</code> 已经进行了标签和两套 SQL 的静态影响追溯。</p>
+<p>这说明 Haven 已经具有建立细粒度影响分析链的基础。</p>
+<p><strong>NEU-EPI-06 · 现有静态追溯案例</strong></p>
+<figure class="diagram" data-mermaid="5"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="365" height="451" viewBox="0 0 365 451" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr5" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="A --&gt; B" d="M178.3 84 L178.3 111.5 L178.3 139" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><path data-edge="B --&gt; C" d="M178.3 283 L178.3 310.5 L178.3 338" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr5)"/><rect x="74" y="24" width="208.5" height="60" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="178.3" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">01-policies</text><text x="178.3" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">癫痫政策解读 · NEU-EPI-06</text><rect x="24" y="139" width="308.5" height="144" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="178.3" y="163.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">02-indicators</text><text x="178.3" y="184.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">复合指标：</text><text x="178.3" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">RATE_IP_WDO_DIS_PAT_CNT_EP_WCA_PREG</text><text x="178.3" y="226.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">分子：IP_WDO_DIS_PAT_CNT_EP_WCA_PREG</text><text x="178.3" y="247.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">分母：IP_WDO_DIS_PAT_CNT_EP_WCA</text><text x="178.3" y="268.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">关联标签业务需求及实际判定条件</text><rect x="68" y="338" width="220.5" height="81" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="178.3" y="362.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">05-etl · 癫痫标签前置</text><text x="178.3" y="383.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">neu_qctag_inp_ep_cse</text><text x="178.3" y="404.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">现有两套 SQL 的静态影响分析</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    A[&quot;01-policies&lt;br/&gt;癫痫政策解读 · NEU-EPI-06&quot;]
+    A --&gt; B[&quot;02-indicators&lt;br/&gt;复合指标：RATE_IP_WDO_DIS_PAT_CNT_EP_WCA_PREG&lt;br/&gt;分子：IP_WDO_DIS_PAT_CNT_EP_WCA_PREG&lt;br/&gt;分母：IP_WDO_DIS_PAT_CNT_EP_WCA&lt;br/&gt;关联标签业务需求及实际判定条件&quot;]
+    B --&gt; C[&quot;05-etl · 癫痫标签前置&lt;br/&gt;neu_qctag_inp_ep_cse&lt;br/&gt;现有两套 SQL 的静态影响分析&quot;]</code></pre></details></figure>
+<p><strong>待业务确认</strong>：尚未完成原件核验、审批和真实数据验证</p>
+<p>如果未来 <code>NEU-EPI-06</code> 的政策定义发生调整，Agent 应该能够沿着上述关系精确识别影响范围，而不是重新解析整个神经系统专业。</p>
+<p>同时，还需要反向识别该分子、分母或者标签是否被其他指标、其他应用复用，防止局部调整破坏共享语义。</p>
+<hr>
+<h2>十、进一步完善 catalog.md</h2>
+<p>当前 Catalog 已经按照五章结构组织，并覆盖历史协作表中的 49 条记录、55 个病种（术种）及第五章相关医疗技术。</p>
+<p>这份资产非常有价值，应该继续保留。</p>
+<p>但随着 01 政策目录的完善，建议 Catalog 进一步承担跨层业务索引的职责。</p>
+<h3>建议的逻辑结构</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>业务专题</th>
+<th>政策知识入口</th>
+<th>指标知识入口</th>
+<th align="right">历史复合指标数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>资源配置与运行</td>
+<td>01-resource-operation</td>
+<td>resource-operation</td>
+<td align="right">34</td>
+</tr>
+<tr>
+<td>医疗服务能力与医院质量安全</td>
+<td>02-service-quality-safety</td>
+<td>service-quality-safety</td>
+<td align="right">60</td>
+</tr>
+<tr>
+<td>核心制度</td>
+<td>第二章相关政策</td>
+<td>core-systems</td>
+<td align="right">35</td>
+</tr>
+<tr>
+<td>神经系统专业</td>
+<td>05-神经系统专业</td>
+<td>神经系统专业</td>
+<td align="right">88</td>
+</tr>
+<tr>
+<td>癫痫专题</td>
+<td>癫痫政策专题</td>
+<td>癫痫指标专题（目标）</td>
+<td align="right">20</td>
+</tr>
+<tr>
+<td>脑梗死</td>
+<td>对应政策来源</td>
+<td>脑梗死指标专题（目标）</td>
+<td align="right">31</td>
+</tr>
+</tbody></table>
+</div><p>上表仅为目标索引示意。子专题数量属于上级专业指标数量的组成部分，不能重复累加。</p>
+<p>Catalog 的主要价值不是统计已经完成了多少工作，而是帮助 Human 和 Agent：</p>
+<ul>
+<li>找到政策依据。</li>
+<li>找到实际存在的指标知识。</li>
+<li>识别尚未形成指标资产的业务专题。</li>
+<li>发现已有知识的复用入口。</li>
+<li>确定需要进一步核实的来源和版本。</li>
+</ul>
+<p>不应该在 Catalog 中重复维护人员、研发进度、审批任务、SQL 运行结果等动态信息。</p>
+<hr>
+<h2>十一、调整后各层目录的协同性</h2>
+<p>以神经系统专业的癫痫专题为例，目标关系如下。</p>
+<figure class="diagram" data-mermaid="6"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="665" height="681" viewBox="0 0 665 681" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr6" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="P --&gt; I" d="M323 126 L323 153.5 L323 181" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="I --&gt; S" d="M227.9 262 L163.3 289.5 L163.3 317" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="I --&gt; M" d="M418.1 262 L482.8 289.5 L482.8 317" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="S --&gt; E" d="M163.3 377 L163.3 404.5 L219.2 432" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="M --&gt; E" d="M482.8 377 L482.8 404.5 L426.8 432" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><path data-edge="E --&gt; B" d="M323 534 L323 561.5 L323 589" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr6)"/><rect x="166" y="24" width="314" height="102" rx="7" data-node="P" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="323" y="48.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">01-policies</text><text x="323" y="69.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">national / 03-specialty-qc / 05-神经系统</text><text x="323" y="90.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">专业 / 癫痫专题</text><text x="323" y="111.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策原文、条款提取、政策解读</text><rect x="171.3" y="181" width="303.5" height="81" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="323" y="205.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">02-indicators · 本次调整重点</text><text x="323" y="226.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">specialty-qc / 神经系统专业 / 癫痫专题</text><text x="323" y="247.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标定义、标签需求、来源映射、业务校验</text><rect x="24" y="317" width="278.5" height="60" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="163.3" y="341.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">03-sources</text><text x="163.3" y="362.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">HIS / EMR / LIS 等业务系统及厂商模型</text><rect x="332.5" y="317" width="300.5" height="60" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="482.8" y="341.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">04-models</text><text x="482.8" y="362.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">源端模型、HDW、标签模型及相关数据契约</text><rect x="168" y="432" width="310" height="102" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="323" y="456.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">05-etl</text><text x="323" y="477.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">quality-indicators / specialty-qc / 神经</text><text x="323" y="498.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">系统专业 / neu_qctag_inp_ep_cse</text><text x="323" y="519.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">不同业务系统适配与标签加工实现</text><rect x="171.3" y="589" width="303.5" height="60" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="323" y="613.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">06-bi</text><text x="323" y="634.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标技术口径、评价规则、画布及应用关系</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+    P[&quot;01-policies&lt;br/&gt;national / 03-specialty-qc / 05-神经系统专业 / 癫痫专题&lt;br/&gt;政策原文、条款提取、政策解读&quot;]
+    P --&gt; I[&quot;02-indicators · 本次调整重点&lt;br/&gt;specialty-qc / 神经系统专业 / 癫痫专题&lt;br/&gt;指标定义、标签需求、来源映射、业务校验&quot;]
+    I --&gt; S[&quot;03-sources&lt;br/&gt;HIS / EMR / LIS 等业务系统及厂商模型&quot;]
+    I --&gt; M[&quot;04-models&lt;br/&gt;源端模型、HDW、标签模型及相关数据契约&quot;]
+    S &amp; M --&gt; E[&quot;05-etl&lt;br/&gt;quality-indicators / specialty-qc / 神经系统专业 / neu_qctag_inp_ep_cse&lt;br/&gt;不同业务系统适配与标签加工实现&quot;]
+    E --&gt; B[&quot;06-bi&lt;br/&gt;指标技术口径、评价规则、画布及应用关系&quot;]</code></pre></details></figure>
+<p>这里 01、02、05 可以在业务专题层面形成自然的协同性。</p>
+<p>但是 03 和 04 仍然按照实际系统和数据模型组织，因为同一套模型可能被多个业务专题复用。</p>
+<p>不能为了全链路目录统一，而破坏各层资产自身的专业归属。</p>
+<hr>
+<h2>十二、政策变更后，调整后的结构如何发挥作用？</h2>
+<p>假设未来国家发布新版神经系统疾病医疗质量控制指标，只修改癫痫专题中的部分指标。</p>
+<ol>
+<li><p><strong>政策登记</strong></p>
+<p>01-policies</p>
+<p>保存新版政策原件，明确与既有政策的版本及适用关系。</p>
+</li>
+<li><p><strong>专题级政策差异分析</strong></p>
+<p>定位癫痫专题，识别新增、调整、废止或评价要求变化的条款。</p>
+</li>
+<li><p><strong>Human Gate 1</strong></p>
+<p>人工确认实际政策语义及差异。</p>
+</li>
+<li><p><strong>指标影响分析</strong></p>
+<p>02-indicators</p>
+<p>通过政策条款定位复合指标、分子分母、共享指标和标签需求。</p>
+</li>
+<li><p><strong>增量指标解析</strong></p>
+<p>优先复用既有业务定义，只修改实际发生变化的业务语义。</p>
+</li>
+<li><p><strong>Human Gate 2</strong></p>
+<p>人工确认新的指标定义、标签判定及数据需求。</p>
+</li>
+<li><p><strong>增量研发</strong></p>
+<p>03-sources / 04-models / 05-etl / 06-bi</p>
+<p>按实际影响修改源系统适配、模型、SQL 或 BI 口径。</p>
+</li>
+<li><p><strong>验证及知识回流</strong></p>
+<p>验证新口径及共享依赖，形成可复用的新版本知识。</p>
+</li>
+</ol>
+<p>这个流程中，脑梗死、帕金森病等其他专题无需因癫痫政策调整而被整体重新解析；但如果存在共享依赖，则应纳入实际影响范围。</p>
+<p>这才是真正实现以知识驱动的增量研发。</p>
+<hr>
+<h2>十三、建议实施步骤</h2>
+<p>现阶段仍处于设计和验证阶段，不需要为尚未形成的兼容承诺保留不合理结构，但必须保护实际已有的业务资产和历史依据。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>内容</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>修订设计 08、10，明确业务定义与应用关系分离</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>将资源配置与运行、医疗服务能力与医院质量安全提升为顶层领域</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>收敛 hospital-assessment 的职责</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>更新 README、Catalog 及政策到指标的导航关系</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>选择神经系统专业的癫痫专题，验证指标知识拆分</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>完善指标级政策映射、共享依赖和影响分析</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>完善医疗技术分类导航</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>根据真实案例渐进推广其他专业和病种</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>逐步治理地方、NCIS、医院成果之间的语义复用</td>
+<td>P2</td>
+</tr>
+</tbody></table>
+</div><p>第一轮调整不应该同时进行大规模指标口径修改、CSV 格式转换、编码变更或历史交付清理。</p>
+<p>神经系统案例拆分时，尤其需要验证拆分前后的指标记录、独立编码、公式依赖、标签需求、跨专题共享定义和原始交付是否完整。</p>
+<h3>涉及的主要设计文档</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>文档</th>
+<th>调整内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01-design-principles.md</td>
+<td>补充跨层专题粒度协同原则（可归入现有粒度设计原则）</td>
+</tr>
+<tr>
+<td>02-workspace-architecture.md</td>
+<td>更新 02 目录结构和层级职责</td>
+</tr>
+<tr>
+<td>07-policy-knowledge-and-extraction.md</td>
+<td>完善政策专题到指标专题的交接关系</td>
+</tr>
+<tr>
+<td>08-indicator-knowledge-and-analysis.md</td>
+<td>更新业务领域、专题粒度和政策映射</td>
+</tr>
+<tr>
+<td>10-quality-indicator-directory-design.md</td>
+<td>重点重构目录设计</td>
+</tr>
+<tr>
+<td>12-data-development-workflow.md</td>
+<td>完善专题级增量解析与影响分析</td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2>十四、最终设计原则</h2>
+<p>我认为经过最近几轮 01 政策体系设计，可以进一步明确 Haven 知识组织的六项原则。</p>
+<p><strong>政策来源化</strong></p>
+<p>按真实政策来源、业务结构、版本及适用关系保存政策知识。</p>
+<p><strong>知识专题化</strong></p>
+<p>以相对独立的业务专题作为 Human 和 Agent 的知识维护与检索入口。</p>
+<p><strong>指标语义化</strong></p>
+<p>以业务对象、统计语义及稳定编码识别指标，不以政策来源或目录编号定义指标身份。</p>
+<p><strong>应用映射化</strong></p>
+<p>医院评审、地方政策、NCIS 等按实际适用关系复用指标业务定义。</p>
+<p><strong>研发增量化</strong></p>
+<p>从政策条款的实际变化出发，沿真实依赖识别和修改受影响资产。</p>
+<p><strong>验证独立化</strong></p>
+<p>政策确认、指标审批、工程校验、实际数据验证分别表达，不以任一环节替代其他环节。</p>
+<h2>十五、总结</h2>
+<p>本次我建议重点进行四项调整：</p>
+<ol>
+<li><strong>顶层业务领域重构</strong>：将资源配置与运行、医疗服务能力与医院质量安全提升为独立领域，收敛 hospital-assessment 职责。</li>
+<li><strong>专题粒度重构</strong>：以神经系统专业为案例，验证 01、02、05 在业务专题层面的协同。</li>
+<li><strong>知识映射完善</strong>：形成 Catalog、专题 README、指标级来源映射三个层次的知识导航。</li>
+<li><strong>增量研发机制完善</strong>：从政策变化精确定位指标、标签、模型、ETL 和 BI 的影响范围。</li>
+</ol>
+<p>不建议简单复制 01 的国家、地方、NCIS 目录结构，也不建议复制所有政策章节编号。</p>
+<p><strong>01 是以政策为中心的知识体系，02 是以业务指标为中心的知识体系。两者通过稳定业务专题和细粒度来源映射形成关联。</strong></p>
+<p>这比物理目录完全一致更重要，也更符合 Haven 未来作为 AI-Native 数据研发工作空间的定位。</p>
+<p>本次已读取仓库现行设计、相关 README、Catalog 和癫痫影响分析案例，但尚未逐项扫描全部指标 CSV、验证全部跨专题依赖，也未修改仓库或提交 Commit。保留核心制度、医院管理两个独立领域，以及不复制医疗技术监管分类，是本次提出的设计建议，尚未作为正式方案实施。</p>
+</section></article></main></body></html>

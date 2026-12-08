@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="source-blob-sha" content="e0abf448116e1bb3208ed1e0a042f58e973cee4a"><title>17-2026-12-01-domain-ownership-and-context-locality</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.archive-note{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding:8px 12px;margin:12px 0 24px}.message.user{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:16px 0 26px}.message.user h2:first-child,.message.assistant h2:first-child{font-size:14px;color:var(--muted);margin:0 0 10px}.message.user p{white-space:pre-wrap}.message.assistant{margin:12px 0 30px}article h3{font-size:17px;margin:24px 0 12px}article h4{font-size:15px}pre{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:auto;line-height:1.5;white-space:pre}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{margin:14px 0;border-left:3px solid var(--border);padding:4px 12px;color:var(--muted)}li{margin:3px 0}a{color:#0d9488;overflow-wrap:anywhere}figure.diagram{max-width:none;overflow:hidden} .svg-scroll{overflow:auto;background:#fff;border-radius:6px;line-height:0;padding:8px;max-width:100%}.svg-scroll svg{display:block;max-width:none;height:auto;margin:auto}details.diagram-source{margin-top:12px;font-size:13px;color:var(--muted)}details.diagram-source pre{font-size:12px}img{max-width:100%}.render-error{color:#b45309} @media print{.svg-scroll{overflow:visible}.svg-scroll svg{max-width:100%;height:auto}.diagram-source{display:none}}</style></head><body><main><header><h1>Haven · 历史对话归档</h1></header><aside class="archive-note">由同名 Markdown 转换；正文、消息顺序及历史链接以源文件为准，Mermaid 图按原定义静态重建，非原始聊天界面像素级复刻。 原始交互及未保存内容无法由转换恢复。 <a href="17-2026-12-01-domain-ownership-and-context-locality.md">源 Markdown</a></aside><article><h1>原始聊天 17 · 领域归属与上下文就近发现</h1>
+<p>2026-12-01。保存可见讨论原话，界面图示转换为等价 Markdown/Mermaid；不包含内部工具调用。聊天中的提案与当时状态不替代当前设计。</p>
+
+<section class="message user"><h2>用户</h2>
+<p>上述方案没有问题，我有个想法，不知道对不对，比如 05-etf 的作业，其实保存的表就是df的或者bi的，是不是存在  05-etf 更近呢？但是我也感觉那边是作业，不是元数据。我很纠结</p>
+</section>
+<section class="message assistant"><h2>助手</h2>
+<p>你的纠结实际上涉及两个不同的目录组织原则：<strong>按技术产品组织，还是按工程资产的业务职责组织。</strong></p>
+<p>从第一性原理出发，我建议维持原方案：DF、BI 产品自身的元数据模型放在 <code>08-knowledge/technical/</code>，实际作业和指标配置分别放在 <code>05-etl/</code>、<code>06-bi/</code>。</p>
+<p>但需要建立清晰的引用关系，让 Agent 在研发时能够就近找到相关产品知识。</p>
+<h2>一、从数据的性质判断归属</h2>
+<p>以 DF 作业为例，有三个不同层次的内容。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>内容</th>
+<th>归属</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Definition（定义）</td>
+<td>DF 作业表结构、字段含义、Task 与 Node 的关联规则</td>
+<td><code>08-knowledge/technical/df/</code></td>
+</tr>
+<tr>
+<td>Instance（实例）</td>
+<td>5X 患者域的具体作业、任务、映射及节点配置</td>
+<td><code>05-etl/hdw/5x/</code></td>
+</tr>
+<tr>
+<td>Runtime（运行）</td>
+<td>实际部署作业、执行状态、执行日志</td>
+<td>DF 运行环境</td>
+</tr>
+</tbody></table>
+</div><p>可以将其类比为软件研发中的 Class、Object 和 Runtime。</p>
+<ul>
+<li>DF 产品元数据模型相当于 Class，定义作业的数据结构和行为。</li>
+<li>Reef 中的具体作业配置相当于 Object 的可序列化表达。</li>
+<li>DF 中正在执行的作业相当于 Runtime。</li>
+</ul>
+<p>三者高度关联，但具有不同的维护职责和生命周期。</p>
+<h2>二、为什么不放在 <code>05-etl</code>？</h2>
+<p>假设采用下面的结构：</p>
+<pre><code class="undefinedtext">05-etl/
+├── df-metadata/
+├── df-api/
+├── df-mcp/
+├── hdw/
+├── label-prep/
+├── odr/
+└── schedules/
+</code></pre>
+<p>短期看起来比较集中，但长期存在几个问题。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>职责混杂</td>
+<td>ETL 业务实现与 DF 产品技术知识混在一起</td>
+</tr>
+<tr>
+<td>生命周期不同</td>
+<td>DF 产品升级与 HDW 作业变更不一定同步</td>
+</tr>
+<tr>
+<td>知识复用受限</td>
+<td>DF 产品知识也可能用于诊断、实施验证和其他数据应用</td>
+</tr>
+<tr>
+<td>技术耦合</td>
+<td>ETL 是工程领域，DF 是承担该领域工作的工具产品</td>
+</tr>
+<tr>
+<td>维护职责不同</td>
+<td>产品元数据主要由工具研发核实，ETL 作业主要由数据开发维护</td>
+</tr>
+</tbody></table>
+</div><p>同样，BI 产品内部指标表、画布表的结构，与某个质量指标的具体计算口径也不是同一类资产。</p>
+<h2>三、推荐架构：产品知识与工程实例分离</h2>
+<figure class="diagram" data-mermaid="1"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="940" height="389" viewBox="0 0 940 389" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="24" y="24" width="884" height="99" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="466" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">08-knowledge/technical</text><path data-edge="E -.-&gt; D" d="M194 198 L194 160.5 L194 123 L194 95.5" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr1)"/><path data-edge="I -.-&gt; B" d="M516.3 198 L516.3 160.5 L516.3 123 L516.3 95.5" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr1)"/><path data-edge="R --- E" d="M283.5 313 L194 285.5 L194 258" fill="none" stroke="#64748b" stroke-width="1.35"/><path data-edge="R --- I" d="M426.7 313 L516.3 285.5 L516.3 258" fill="none" stroke="#64748b" stroke-width="1.35"/><rect x="47" y="51.5" width="294" height="44" rx="7" data-node="D" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="194" y="78.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DF 产品知识：Models · API · MCP · 规范</text><rect x="371" y="51.5" width="290.5" height="44" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="516.3" y="78.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">BI 产品知识：Models · API · MCP · 规范</text><rect x="56" y="198" width="276" height="60" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="194" y="222.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">05-etl：ETL 工程资产 / Job · Task ·</text><text x="194" y="243.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Mapping / HDW · ODS · ODR</text><rect x="368.8" y="198" width="295" height="60" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="516.3" y="222.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">06-bi：BI 工程资产 / Metric · Canvas ·</text><text x="516.3" y="243.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">Page / 运营决策 · 质量 · 绩效</text><rect x="272.6" y="313" width="165" height="44" rx="7" data-node="R" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="355.1" y="340" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DF / BI 实际运行环境</text><rect x="159" y="150.5" width="70" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="194" y="164.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">引用知识</text><rect x="481.3" y="150.5" width="70" height="20" rx="3" fill="#ffffff" opacity=".95"/><text x="516.3" y="164.5" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">引用知识</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart BT
+    subgraph K[&quot;08-knowledge/technical&quot;]
+        D[&quot;DF 产品知识：Models · API · MCP · 规范&quot;]
+        B[&quot;BI 产品知识：Models · API · MCP · 规范&quot;]
+    end
+    E[&quot;05-etl：ETL 工程资产 / Job · Task · Mapping / HDW · ODS · ODR&quot;] -.引用知识.-&gt; D
+    I[&quot;06-bi：BI 工程资产 / Metric · Canvas · Page / 运营决策 · 质量 · 绩效&quot;] -.引用知识.-&gt; B
+    R[&quot;DF / BI 实际运行环境&quot;] --- E
+    R --- I</code></pre></details></figure>
+<p><strong>产品知识描述结构和规则，工程资产描述具体实现。</strong></p>
+<h2>四、但你的“就近存放”思路有价值</h2>
+<p>Agent 在研发 ETL 时，确实不应该到处寻找 DF 相关知识。</p>
+<p>解决这个问题不一定要移动目录，可以在 <code>05-etl/README.md</code> 中建立领域级知识导航。</p>
+<pre><code class="undefinedtext">05-etl/
+├── README.md                    # ETL 研发入口
+├── hdw/
+├── label-prep/
+├── odr/
+└── schedules/
+
+06-bi/
+├── README.md                    # BI 研发入口
+├── operations/
+├── quality-indicators/
+└── performance-assessment/
+</code></pre>
+<p>例如，<code>05-etl/README.md</code> 提供以下导航：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>研发所需上下文</th>
+<th>知识入口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DF 产品对象及内部模型</td>
+<td><code>08-knowledge/technical/df/models/</code></td>
+</tr>
+<tr>
+<td>DF 作业配置结构</td>
+<td><code>08-knowledge/technical/df/configuration-schema.md</code></td>
+</tr>
+<tr>
+<td>DF API、MCP</td>
+<td><code>08-knowledge/technical/df/</code></td>
+</tr>
+<tr>
+<td>ETL 研发规范</td>
+<td><code>08-knowledge/technical/etl/</code></td>
+</tr>
+<tr>
+<td>业务源系统模型</td>
+<td><code>03-sources/</code></td>
+</tr>
+<tr>
+<td>HDW、ODR 模型</td>
+<td><code>04-models/</code></td>
+</tr>
+<tr>
+<td>ETL 研发 Skill</td>
+<td><code>09-agent-assets/skills/</code></td>
+</tr>
+</tbody></table>
+</div><p>这样既满足了知识的专业归属，又满足了 Agent 的就近发现需求。</p>
+<h2>五、进一步提炼一个设计原则</h2>
+<p><strong>Domain Ownership + Context Locality（领域归属与上下文就近发现）</strong></p>
+<ul>
+<li>知识按照所属领域确定唯一维护位置。</li>
+<li>在工程资产入口提供相关知识的引用。</li>
+<li>Agent 从当前任务出发，按需加载相关上下文。</li>
+<li>不为了读取方便而复制知识或混淆目录职责。</li>
+</ul>
+<p>这与现有的 One Rule One Owner、Progressive Disclosure 原则是一致的。</p>
+<h2>六、最终建议</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>03-sources/</code></td>
+<td>医院业务系统知识与元数据</td>
+</tr>
+<tr>
+<td><code>04-models/</code></td>
+<td>数据仓库业务模型</td>
+</tr>
+<tr>
+<td><code>05-etl/</code></td>
+<td>ETL 具体工程实现</td>
+</tr>
+<tr>
+<td><code>06-bi/</code></td>
+<td>BI 具体工程实现</td>
+</tr>
+<tr>
+<td><code>08-knowledge/technical/df/</code></td>
+<td>DF 产品技术知识与元数据</td>
+</tr>
+<tr>
+<td><code>08-knowledge/technical/bi/</code></td>
+<td>BI 产品技术知识与元数据</td>
+</tr>
+<tr>
+<td><code>09-agent-assets/</code></td>
+<td>专业研发方法与工具接入</td>
+</tr>
+</tbody></table>
+</div><p>我建议保留之前的目录方案，同时增加 <code>05-etl/README.md</code> 和 <code>06-bi/README.md</code> 作为领域研发入口。</p>
+<p><strong>知识存放位置与知识读取入口，不必是同一个位置。</strong></p>
+<p>这个区分可以解决你目前的纠结，而且适用于整个 Reef 工程，而不仅是 DF 和 BI。本轮仅讨论设计，尚未修改仓库。</p>
+</section>
+<section class="message user"><h2>用户</h2>
+<p>修改仓库吧，把上次和本次的讨论原始聊天，也记录下来。</p>
+</section></article></main></body></html>

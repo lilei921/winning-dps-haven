@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="source-blob-sha" content="84df82d8b0da9ceeccb86c1c6a5338431f92e41a"><title>34-2026-12-04-etl-business-domain-directory</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.archive-note{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding:8px 12px;margin:12px 0 24px}.message.user{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:16px 0 26px}.message.user h2:first-child,.message.assistant h2:first-child{font-size:14px;color:var(--muted);margin:0 0 10px}.message.user p{white-space:pre-wrap}.message.assistant{margin:12px 0 30px}article h3{font-size:17px;margin:24px 0 12px}article h4{font-size:15px}pre{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:auto;line-height:1.5;white-space:pre}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{margin:14px 0;border-left:3px solid var(--border);padding:4px 12px;color:var(--muted)}li{margin:3px 0}a{color:#0d9488;overflow-wrap:anywhere}figure.diagram{max-width:none;overflow:hidden} .svg-scroll{overflow:auto;background:#fff;border-radius:6px;line-height:0;padding:8px;max-width:100%}.svg-scroll svg{display:block;max-width:none;height:auto;margin:auto}details.diagram-source{margin-top:12px;font-size:13px;color:var(--muted)}details.diagram-source pre{font-size:12px}img{max-width:100%}.render-error{color:#b45309} @media print{.svg-scroll{overflow:visible}.svg-scroll svg{max-width:100%;height:auto}.diagram-source{display:none}}</style></head><body><main><header><h1>Haven · 历史对话归档</h1></header><aside class="archive-note">由同名 Markdown 转换；正文、消息顺序及历史链接以源文件为准，Mermaid 图按原定义静态重建，非原始聊天界面像素级复刻。 原始交互及未保存内容无法由转换恢复。 <a href="34-2026-12-04-etl-business-domain-directory.md">源 Markdown</a></aside><article><h1>34 · ETL 业务领域优先目录规划</h1>
+
+<section class="message user"><h2>用户</h2>
+<p>随着方案设计的推进，我感觉 05-etl\label-prep 这个目录的规划有些问题了。
+标签前置服务的还是质量指标，思考下05-etl的目录该如何调整？</p>
+</section>
+<section class="message assistant"><h2>助手</h2>
+<h1>05-etl 目录重新规划</h1>
+<p>我认同你的判断。随着 Haven 的政策、指标、模型、数据开发及实施验证流程逐步明确，<code>05-etl/label-prep</code> 暴露出来的并不只是目录命名问题，而是<strong>业务归属、数据加工层次与工程实现方式混在了同一个分类维度中</strong>。</p>
+<p>这次应该重新审视整个 <code>05-etl</code>，而不是简单地给 <code>label-prep</code> 改名。</p>
+<h2>一、现有目录存在的问题</h2>
+<p>根据仓库当前的 <code>05-etl/README.md</code>，目前的一级分类为：</p>
+<pre><code class="undefinedtext">05-etl/
+├── hdw/
+├── label-prep/
+├── odr/
+└── schedules/
+</code></pre>
+<p>这四个目录实际上使用了不同的分类依据。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>分类依据</th>
+<th>实际含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hdw</code></td>
+<td>数据仓库层次</td>
+<td>基础数据集成</td>
+</tr>
+<tr>
+<td><code>label-prep</code></td>
+<td>技术加工方式</td>
+<td>标签计算所需的数据准备</td>
+</tr>
+<tr>
+<td><code>odr</code></td>
+<td>数据仓库层次</td>
+<td>面向业务需求的数据加工</td>
+</tr>
+<tr>
+<td><code>schedules</code></td>
+<td>工程对象类型</td>
+<td>作业调度与依赖编排</td>
+</tr>
+</tbody></table>
+</div><p>其中，<code>label-prep</code> 的问题最明显。</p>
+<p>标签前置不是一个独立业务领域，而是满足质量指标计算需求的一种技术实现方式。如果未来某个质量指标不再需要标签前置，而是直接通过 HDW、DWS 或 ADS 实现，难道它对应的工程资产就要迁移到另一个业务入口？</p>
+<p>显然不应该。</p>
+<p><strong>业务目标相对稳定，技术实现方式则会随着模型、数据源和平台能力的演进而变化。目录应该优先表达相对稳定的业务目标。</strong></p>
+<h2>二、从第一性原理重新确定 ETL 的分类依据</h2>
+<p>ETL 的本质是将源数据加工为满足某种数据消费需求的数据资产。</p>
+<p>从加工目的来看，可以分为两大类：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>目的</th>
+<th>特征</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>基础数据加工</td>
+<td>建设可复用的医院数据资产</td>
+<td>不依赖某个具体指标或业务产品</td>
+</tr>
+<tr>
+<td>业务数据加工</td>
+<td>满足特定业务领域的数据需求</td>
+<td>受业务定义、政策及指标变化驱动</td>
+</tr>
+</tbody></table>
+</div><p>例如：</p>
+<ul>
+<li>患者信息、就诊信息、医嘱信息集成至 HDW，属于基础数据加工。</li>
+<li>专科质控标签前置、指标专用 ADS，属于质量指标业务加工。</li>
+<li>医院运营分析专用汇总表，属于运营决策业务加工。</li>
+<li>公立医院绩效考核专用数据加工，属于绩效考核业务加工。</li>
+<li>被多个业务板块共同使用的 DWS、DIM 加工，属于共享数据加工。</li>
+</ul>
+<p><strong>判断 ETL 作业归属的核心依据，应该是它为什么存在，而不仅仅是它将数据写到了哪里。</strong></p>
+<h2>三、重新设计整体数据加工架构</h2>
+<figure class="diagram" data-mermaid="1"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="1077" height="554" viewBox="0 0 1077 554" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><rect x="24" y="123" width="443.5" height="299.5" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="245.8" y="141" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">基础及共享数据加工</text><rect x="483.5" y="123" width="381.5" height="115" rx="9" fill="#f1f5f9" fill-opacity=".72" stroke="#94a3b8" stroke-dasharray="5 3"/><text x="674.3" y="141" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">质量指标专用取数</text><path data-edge="H --&gt; O" d="M151.5 202.5 L151.5 238 L151.5 265.5 L151.5 322" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="S --&gt; H" d="M273.6 66.7 L151.5 95.5 L151.5 123 L151.5 158.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="S --&gt; OD" d="M449.1 66.7 L571.3 95.5 L571.3 123 L571.3 150.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="F --&gt; A" d="M467.5 305.2 L564.1 329.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="F --&gt; Q" d="M467.5 285.2 L782.8 334.8" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="F --&gt; B" d="M467.5 277.5 L929.3 336.6" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="P -.-&gt; Q" d="M841 238 L841 265.5 L841 293" fill="none" stroke="#64748b" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr1)"/><path data-edge="A --&gt; C" d="M621.6 384.5 L621.6 422.5 L621.6 450 L743.5 477.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="Q --&gt; C" d="M841 395 L841 422.5 L841 450 L841 477.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><path data-edge="B --&gt; C" d="M986.8 384.5 L986.8 422.5 L986.8 450 L905.8 477.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr1)"/><rect x="273.6" y="24" width="175.5" height="44" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="361.4" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">医院业务系统 / 数据湖</text><rect x="93.3" y="158.5" width="116.5" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="151.5" y="185.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">HDW 基础集成</text><rect x="47" y="322" width="209" height="44" rx="7" data-node="O" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="151.5" y="349" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">共享 ODR · DWS / ADS / DIM</text><rect x="506.5" y="150.5" width="129.5" height="60" rx="7" data-node="OD" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="571.3" y="175" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">标签前置 ODS</text><text x="571.3" y="196" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">按实际需求同步</text><rect x="564.1" y="303.5" width="115" height="81" rx="7" data-node="A" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="621.6" y="328" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">运营决策</text><text x="621.6" y="349" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务专用加工</text><text x="621.6" y="370" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DWS / ADS</text><rect x="782.8" y="293" width="116.5" height="102" rx="7" data-node="Q" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="841" y="317.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">质量指标</text><text x="841" y="338.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">标签前置加工</text><text x="841" y="359.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务专用 DWS</text><text x="841" y="380.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务专用 ADS</text><rect x="929.3" y="303.5" width="115" height="81" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="986.8" y="328" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">绩效考核</text><text x="986.8" y="349" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">业务专用加工</text><text x="986.8" y="370" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">DWS / ADS</text><rect x="691.5" y="477.5" width="299" height="44" rx="7" data-node="C" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="841" y="504.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">BI 指标 / 画布 / 其他业务应用 / 数据服务</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  S[&quot;医院业务系统 / 数据湖&quot;]
+  subgraph F[&quot;基础及共享数据加工&quot;]
+    H[&quot;HDW 基础集成&quot;]
+    O[&quot;共享 ODR · DWS / ADS / DIM&quot;]
+    H --&gt; O
+  end
+  subgraph P[&quot;质量指标专用取数&quot;]
+    OD[&quot;标签前置 ODS&lt;br/&gt;按实际需求同步&quot;]
+  end
+  S --&gt; H
+  S --&gt; OD
+  F --&gt; A[&quot;运营决策&lt;br/&gt;业务专用加工&lt;br/&gt;DWS / ADS&quot;]
+  F --&gt; Q[&quot;质量指标&lt;br/&gt;标签前置加工&lt;br/&gt;业务专用 DWS&lt;br/&gt;业务专用 ADS&quot;]
+  F --&gt; B[&quot;绩效考核&lt;br/&gt;业务专用加工&lt;br/&gt;DWS / ADS&quot;]
+  P -.-&gt; Q
+  A --&gt; C[&quot;BI 指标 / 画布 / 其他业务应用 / 数据服务&quot;]
+  Q --&gt; C
+  B --&gt; C</code></pre></details></figure>
+<p>按加工目的划分职责，实际数据依赖决定执行顺序，并非固定串行链路。</p>
+<p>这里需要明确三个独立维度。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>表达内容</th>
+<th>管理位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Business Domain</td>
+<td>服务于什么业务</td>
+<td><code>05-etl</code> 业务目录</td>
+</tr>
+<tr>
+<td>Data Layer</td>
+<td>数据存储在哪个模型层</td>
+<td><code>04-models</code></td>
+</tr>
+<tr>
+<td>Job / Task</td>
+<td>如何实现数据加工</td>
+<td><code>05-etl</code> 内部工程资产</td>
+</tr>
+</tbody></table>
+</div><p>三个维度相互关联，但不应该强制采用相同的物理目录结构。</p>
+<h2>四、推荐的 05-etl 整体目录方案</h2>
+<p>建议采用 <strong>基础数据加工 + 业务领域优先（Business Domain First）</strong> 的混合组织方式。</p>
+<pre><code class="undefinedtext">05-etl/
+├── README.md               # ETL 总体研发导航
+├── hdw/                    # 基础数据集成
+│   ├── 5x/
+│   ├── 5x-winex/
+│   ├── winex/
+│   ├── upload/
+│   └── non-standard/
+├── odr/                    # 通用及跨业务共享加工
+│   ├── dws/
+│   └── ads/
+├── quality-indicators/     # 质量指标业务专用加工
+│   ├── README.md
+│   ├── ods/                # 质量指标共用源数据准备
+│   ├── hospital-assessment/ # 医院评审
+│   ├── specialty-qc/       # 专科质控
+│   ├── medical-technology/ # 医疗技术
+│   ├── single-disease/     # 单病种
+│   ├── core-systems/       # 核心制度
+│   └── hospital-management/ # 医院管理
+├── operations/             # 运营决策专用加工
+├── performance-assessment/ # 绩效考核专用加工
+└── schedules/              # 独立或跨领域调度
+</code></pre>
+<p>上述是目标逻辑结构，不要求一次性建立全部目录。没有真实工程资产的业务领域，暂不初始化空目录。</p>
+<h3>为什么保留 hdw 和 odr？</h3>
+<p>HDW 基础数据集成是整个 Haven 的公共数据基础，不应该因为某个业务板块使用它，就将其划入该业务板块。</p>
+<p>ODR 则需要重新明确边界：</p>
+<p><strong>根目录下的 <code>odr/</code> 只管理通用加工及跨业务领域共享的 ODR 作业，不再无差别收纳所有写入 ODR 的作业。</strong></p>
+<p>例如：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>加工内容</th>
+<th>建议归属</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通用住院就诊宽表</td>
+<td><code>05-etl/odr/dws/</code></td>
+</tr>
+<tr>
+<td>通用患者信息集成</td>
+<td><code>05-etl/hdw/</code></td>
+</tr>
+<tr>
+<td>神经系统质控专用 ADS</td>
+<td><code>05-etl/quality-indicators/specialty-qc/神经系统专业/</code></td>
+</tr>
+<tr>
+<td>医院运营成本分析专用 ADS</td>
+<td><code>05-etl/operations/</code></td>
+</tr>
+<tr>
+<td>国考指标专用 ADS</td>
+<td><code>05-etl/performance-assessment/</code></td>
+</tr>
+</tbody></table>
+</div><p>暂时不增加 <code>shared/</code> 统一包装 HDW 和 ODR，避免没有实际收益的目录层次及迁移成本。</p>
+<h2>五、quality-indicators 内部目录如何设计？</h2>
+<p>我认为不应该简单地将 <code>label-prep</code> 整体移动进去，形成：</p>
+<pre><code class="undefinedtext">quality-indicators/
+└── label-prep/
+    ├── ods/
+    └── specialty-qc/
+</code></pre>
+<p>这种方式虽然解决了一级目录归属问题，但质量指标内部仍然是技术实现优先。</p>
+<p>更合理的方式是与 <code>02-indicators/quality-indicators</code> 的业务分类保持一致。</p>
+<h3>5.1 专科质控采用业务专题优先</h3>
+<p>以目前已有的神经系统专业为例：</p>
+<pre><code class="undefinedtext">05-etl/
+└── quality-indicators/
+    └── specialty-qc/
+        ├── README.md
+        ├── 神经系统专业/
+        │   ├── README.md
+        │   ├── jobs/
+        │   │   ├── winning-5x/
+        │   │   └── winning-60/
+        │   ├── neu_qctag_inp_cag/
+        │   ├── neu_qctag_inp_cas/
+        │   ├── neu_qctag_inp_ci/
+        │   ├── neu_qctag_inp_ep_cse/
+        │   └── neu_qctag_inp_pd/
+        ├── 门诊管理专业/
+        ├── 门诊专项/
+        └── 住院专项/
+</code></pre>
+<p>保留此前已经确定的 Task 优先方案。</p>
+<p>目前仓库中已经整理了：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th align="right">业务专题</th>
+<th align="right">DF Job</th>
+<th align="right">Task 目录</th>
+<th align="right">SQL 实现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">4</td>
+<td align="right">6</td>
+<td align="right">21</td>
+<td align="right">29</td>
+</tr>
+</tbody></table>
+</div><p>这些资产内部的结构不需要重新设计，仅调整上级业务归属路径。</p>
+<h3>5.2 如果未来增加 DWS、ADS 怎么办？</h3>
+<p>当一个专题实际出现多种成组的加工资产时，再按需要增加加工类型目录。</p>
+<p>例如未来神经系统专业的工程资产比较丰富：</p>
+<pre><code class="undefinedtext">quality-indicators/
+└── specialty-qc/
+    └── 神经系统专业/
+        ├── README.md
+        ├── label-prep/
+        │   ├── jobs/
+        │   ├── neu_qctag_inp_cag/
+        │   └── neu_qctag_inp_ep_cse/
+        ├── dws/
+        └── ads/
+</code></pre>
+<p>这里 <code>label-prep</code> 依然是一个有价值的技术名称，只是不再适合作为全局一级分类。</p>
+<p>目录优先级变成：</p>
+<pre><code class="undefinedtext">业务板块
+  → 业务领域
+    → 业务专题
+      → 加工类型（按需）
+        → Task / Job / SQL
+</code></pre>
+<p>这样既保证知识的集中性，也避免提前创建大量没有实际内容的目录，符合 Flat First 和 YAGNI 原则。</p>
+<h2>六、标签前置 ODS 应该放在哪里？</h2>
+<p>这是本次调整中比较特殊的一类资产。</p>
+<p>当前标签前置 ODS 的主要作用是，将 HDW 未能提供但质量指标计算所需的业务数据同步到独立 schema，供标签前置作业使用。</p>
+<p>它具有两个特征：</p>
+<ul>
+<li>属于质量指标专用的数据准备能力。</li>
+<li>可能被多个专业、多个标签前置作业共同使用。</li>
+</ul>
+<p>因此，建议放在：</p>
+<pre><code class="undefinedtext">05-etl/quality-indicators/ods/
+</code></pre>
+<p>而不是分散到各个专科质控目录。</p>
+<figure class="diagram" data-mermaid="2"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="458" height="429" viewBox="0 0 458 429" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="S --&gt; O" d="M226.5 68 L226.5 95.5 L226.5 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="O --&gt; N" d="M150.8 183 L81.5 210.5 L81.5 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="O --&gt; M" d="M226.5 183 L226.5 210.5 L226.5 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="O --&gt; X" d="M301.4 183 L370 210.5 L370 238" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="N --&gt; H" d="M81.5 298 L81.5 325.5 L162.1 353" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="M --&gt; H" d="M226.5 298 L226.5 325.5 L226.5 353" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><path data-edge="X --&gt; H" d="M370 298 L370 325.5 L290.3 353" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr2)"/><rect x="131.8" y="24" width="189.5" height="44" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.5" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">HIS / EMR / LIS / 病案等</text><rect x="123.5" y="123" width="206" height="60" rx="7" data-node="O" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.5" y="147.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">质量指标共用 ODS 同步作业</text><text x="226.5" y="168.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">quality-indicators/ods/</text><rect x="24" y="238" width="115" height="60" rx="7" data-node="N" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="81.5" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">神经系统专业</text><text x="81.5" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">标签计算</text><rect x="169" y="238" width="115" height="60" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.5" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">门诊管理专业</text><text x="226.5" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">标签计算</text><rect x="314" y="238" width="112" height="60" rx="7" data-node="X" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="370" y="262.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">其他专业</text><text x="370" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">标签计算</text><rect x="110.3" y="353" width="232.5" height="44" rx="7" data-node="H" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="226.5" y="380" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">HDW 标签前置表及实际下游加工</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  S[&quot;HIS / EMR / LIS / 病案等&quot;] --&gt; O[&quot;质量指标共用 ODS 同步作业&lt;br/&gt;quality-indicators/ods/&quot;]
+  O --&gt; N[&quot;神经系统专业&lt;br/&gt;标签计算&quot;]
+  O --&gt; M[&quot;门诊管理专业&lt;br/&gt;标签计算&quot;]
+  O --&gt; X[&quot;其他专业&lt;br/&gt;标签计算&quot;]
+  N --&gt; H[&quot;HDW 标签前置表及实际下游加工&quot;]
+  M --&gt; H
+  X --&gt; H</code></pre></details></figure>
+<p>质量指标内部共享数据准备能力</p>
+<p>如果后续发现某个 ODS 作业已经成为跨业务板块的通用同步能力，再根据实际情况调整为公共 ODS 加工资产。</p>
+<p>不要因为未来可能被复用，就提前将其抽象为全局公共能力。</p>
+<h2>七、04-models 是否也需要同步调整？</h2>
+<p><strong>暂时不需要。</strong></p>
+<p><code>04-models</code> 与 <code>05-etl</code> 的管理对象不同。</p>
+<pre><code class="undefinedtext">04-models/
+├── ods_win60/
+├── hdw/
+└── odr/
+    ├── dws/
+    ├── ads/
+    └── dim/
+</code></pre>
+<p>模型目录表达的是数据模型归属、Schema、表结构和数据契约。</p>
+<p>ETL 目录表达的是数据加工目的、业务归属和具体实现。</p>
+<p>例如，神经系统专业的标签前置作业虽然移动到了 <code>quality-indicators</code> 下，但它写入的 HDW 标签前置表仍然属于 HDW 模型。</p>
+<p>没有必要为了 ETL 目录的一致性，将模型再拆分或复制一份。</p>
+<h2>八、调整后 Haven 的业务知识链路</h2>
+<p>这是本次目录调整更大的价值所在。</p>
+<p>此前，一个 Agent 接到神经系统专业的质量指标研发任务，需要在不同技术分类下寻找资产。调整以后，从政策到最终 BI 实现，可以沿着一致的业务语义进行检索。</p>
+<figure class="diagram" data-mermaid="3"><div class="svg-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="根据 Mermaid 原始定义重建的流程图" width="604" height="743" viewBox="0 0 604 743" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,Arial,sans-serif"><defs><marker id="arr3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 3.5L0 7Z" fill="#64748b"/></marker></defs><path data-edge="Q --&gt; P" d="M222 68 L222 95.5 L222 123" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="P --&gt; I" d="M222 204 L222 231.5 L222 259" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="I --&gt; E" d="M222 340 L222 367.5 L222 395" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="E &lt;--&gt; S" d="M137.4 476 L80 503.5 L80 541.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr3)" marker-end="url(#arr3)"/><path data-edge="E &lt;--&gt; M" d="M222 476 L222 503.5 L222 541.5" fill="none" stroke="#64748b" stroke-width="1.35" marker-start="url(#arr3)" marker-end="url(#arr3)"/><path data-edge="E --&gt; B" d="M351.8 476 L440 503.5 L440 531" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><path data-edge="B --&gt; V" d="M440 612 L440 639.5 L440 667" fill="none" stroke="#64748b" stroke-width="1.35" marker-end="url(#arr3)"/><rect x="127" y="24" width="190" height="44" rx="7" data-node="Q" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="51" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">质量指标 · 神经系统专业</text><rect x="90" y="123" width="264" height="81" rx="7" data-node="P" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="147.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">01-policies</text><text x="222" y="168.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">政策依据与解读</text><text x="222" y="189.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">quality-indicators / specialty-qc</text><rect x="90" y="259" width="264" height="81" rx="7" data-node="I" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="283.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">02-indicators</text><text x="222" y="304.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">指标定义与标签需求</text><text x="222" y="325.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">quality-indicators / specialty-qc</text><rect x="90" y="395" width="264" height="81" rx="7" data-node="E" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="419.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">05-etl</text><text x="222" y="440.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">数据加工实现</text><text x="222" y="461.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">quality-indicators / specialty-qc</text><rect x="24" y="541.5" width="112" height="60" rx="7" data-node="S" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="80" y="566" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">03-sources</text><text x="80" y="587" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">源系统知识</text><rect x="166" y="541.5" width="112" height="60" rx="7" data-node="M" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="222" y="566" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">04-models</text><text x="222" y="587" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">模型契约</text><rect x="308" y="531" width="264" height="81" rx="7" data-node="B" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="440" y="555.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">06-bi</text><text x="440" y="576.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">技术口径与画布</text><text x="440" y="597.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">quality-indicators / specialty-qc</text><rect x="360.8" y="667" width="158.5" height="44" rx="7" data-node="V" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="440" y="694" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">实施验证与知识回流</text></svg></div><details class="diagram-source"><summary>Mermaid 原始定义</summary><pre><code>flowchart TD
+  Q[&quot;质量指标 · 神经系统专业&quot;] --&gt; P[&quot;01-policies&lt;br/&gt;政策依据与解读&lt;br/&gt;quality-indicators / specialty-qc&quot;]
+  P --&gt; I[&quot;02-indicators&lt;br/&gt;指标定义与标签需求&lt;br/&gt;quality-indicators / specialty-qc&quot;]
+  I --&gt; E[&quot;05-etl&lt;br/&gt;数据加工实现&lt;br/&gt;quality-indicators / specialty-qc&quot;]
+  E &lt;--&gt; S[&quot;03-sources&lt;br/&gt;源系统知识&quot;]
+  E &lt;--&gt; M[&quot;04-models&lt;br/&gt;模型契约&quot;]
+  E --&gt; B[&quot;06-bi&lt;br/&gt;技术口径与画布&lt;br/&gt;quality-indicators / specialty-qc&quot;]
+  B --&gt; V[&quot;实施验证与知识回流&quot;]</code></pre></details></figure>
+<p>不同专业资产仍然独立维护，但业务语义形成了贯穿各阶段的共同索引。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>资产目录</th>
+<th>优先组织维度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>01-policies</code></td>
+<td>业务领域、政策来源及版本</td>
+</tr>
+<tr>
+<td><code>02-indicators</code></td>
+<td>业务领域、业务对象</td>
+</tr>
+<tr>
+<td><code>03-sources</code></td>
+<td>业务系统、厂商及兼容族</td>
+</tr>
+<tr>
+<td><code>04-models</code></td>
+<td>数据模型归属</td>
+</tr>
+<tr>
+<td><code>05-etl</code></td>
+<td>加工目的、业务领域及工程实现</td>
+</tr>
+<tr>
+<td><code>06-bi</code></td>
+<td>业务领域、指标及应用</td>
+</tr>
+</tbody></table>
+</div><p><strong>一致的是业务语义，而不是强制所有目录拥有相同结构。</strong></p>
+<p>这对于 Human 和 Agent 的上下文检索、政策变更影响分析、现场实施选型以及工程资产复用都有直接价值。</p>
+<h2>九、国家和地方指标差异如何处理？</h2>
+<p>结合现行国家基线与地方 Overlay 设计，ETL 层也不应该提前按照国家、省份拆分全套作业。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>地方差异</th>
+<th>ETL 处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完全沿用国家指标</td>
+<td>直接复用已有 ETL</td>
+</tr>
+<tr>
+<td>仅调整评价阈值</td>
+<td>通常不需要修改 ETL</td>
+</tr>
+<tr>
+<td>仅调整 BI 统计范围</td>
+<td>在实际能够满足需求的下游配置中处理</td>
+</tr>
+<tr>
+<td>新增标签需求</td>
+<td>增加对应 Task 或扩展加工逻辑</td>
+</tr>
+<tr>
+<td>标签计算语义发生变化</td>
+<td>按真实业务差异维护并行实现</td>
+</tr>
+<tr>
+<td>业务系统厂商不同</td>
+<td>沿用 Task 优先的多系统适配机制</td>
+</tr>
+</tbody></table>
+</div><p>不能因为某地发布了新的政策，就复制整个专科质控的 ETL 目录。</p>
+<p>政策差异、业务口径差异和技术实现差异应该分别管理。</p>
+<h2>十、迁移范围及设计文档调整</h2>
+<h3>目录迁移</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>当前路径</th>
+<th>调整后路径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>05-etl/label-prep/ods/</code></td>
+<td><code>05-etl/quality-indicators/ods/</code></td>
+</tr>
+<tr>
+<td><code>05-etl/label-prep/specialty-qc/</code></td>
+<td><code>05-etl/quality-indicators/specialty-qc/</code></td>
+</tr>
+<tr>
+<td><code>05-etl/hdw/</code></td>
+<td>保持不变</td>
+</tr>
+<tr>
+<td><code>05-etl/odr/</code></td>
+<td>保留，收敛为通用及共享加工</td>
+</tr>
+<tr>
+<td><code>05-etl/schedules/</code></td>
+<td>保留，管理独立及跨领域调度</td>
+</tr>
+</tbody></table>
+</div><p>已有 ODR 作业应在确认其真实业务用途后再决定是否迁移，不能仅凭目标表名称判断。</p>
+<h3>设计文档</h3>
+<p>本次方案涉及以下现行设计：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>文档</th>
+<th>调整内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/lilei921/winning-dps-haven/blob/main/00-docs/design/01-design-principles.md">01-design-principles.md</a></td>
+<td>现有 Business First、Domain Ownership 原则已经覆盖，无需新增原则</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lilei921/winning-dps-haven/blob/main/00-docs/design/02-workspace-architecture.md">02-workspace-architecture.md</a></td>
+<td>更新整体目录及数据加工架构</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lilei921/winning-dps-haven/blob/main/00-docs/design/09-etl-assets-and-directory-design.md">09-etl-assets-and-directory-design.md</a></td>
+<td>作为本次目录规划的权威设计文档</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lilei921/winning-dps-haven/blob/main/00-docs/design/12-data-development-workflow.md">12-data-development-workflow.md</a></td>
+<td>核实引用及业务研发检索入口</td>
+</tr>
+<tr>
+<td><code>13-implementation-validation-workflow.md</code></td>
+<td>核实现场选型、验证案例及引用路径</td>
+</tr>
+<tr>
+<td>各级 README、Skill</td>
+<td>同步实际资产路径和导航</td>
+</tr>
+</tbody></table>
+</div><p>迁移过程只调整目录和必要引用，不修改 SQL 业务逻辑、原生 Job ID、Task ID、Excel 原件及 JSON 配置内容。</p>
+<h2>十一、最终建议</h2>
+<p>本次调整应当确立以下架构：</p>
+<pre><code class="undefinedtext">05-etl/
+├── hdw/                     # 基础数据集成
+├── odr/                     # 通用及共享加工
+├── quality-indicators/      # 质量指标专用加工
+├── operations/              # 运营决策专用加工
+├── performance-assessment/  # 绩效考核专用加工
+└── schedules/               # 独立及跨领域调度
+</code></pre>
+<p>核心原则可以归纳为：</p>
+<ul>
+<li><strong>基础数据按照数据体系组织。</strong></li>
+<li><strong>业务专用加工按照业务领域组织。</strong></li>
+<li><strong>共享加工资产只维护一份。</strong></li>
+<li><strong>技术加工类型根据实际需要在业务专题内部细分。</strong></li>
+<li><strong>继续保留 Job 归档、Task 优先、多系统适配的现有设计。</strong></li>
+</ul>
+<p>这样不仅解决了 <code>label-prep</code> 的归属问题，也为未来运营决策、绩效考核及更多业务加工资产的积累预留了清晰的组织方式，而不需要引入新的管理机制。</p>
+<p>本次已直接读取 GitHub 当前的架构、ETL 专项设计及相关 README。尚未逐一核实 ODS 批次、ODR 作业和 HDW 历史版本包的实际业务依赖，因此这些资产的进一步归类需要以真实配置为依据。当前仅完成方案分析，尚未修改仓库或提交 Commit。</p>
+</section></article></main></body></html>
