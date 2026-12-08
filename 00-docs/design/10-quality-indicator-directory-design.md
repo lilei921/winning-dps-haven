@@ -107,13 +107,18 @@
 一个专业、病种或技术具有一套主要解析成果时，直接存放在业务对象目录。README 记录实际来源、版本及适用范围；不默认增加 national/、年份、ncis/、red-house/、tianjin/ 等来源层级，也不建立 indicators/、requirements/、validation/ 等文件类型目录。
 
 ```text
-specialty-qc/神经系统专业/
+specialty-qc/神经系统专业/   # 已有子专题的实际案例，单一成果仍平级
 ├── README.md
-├── indicators.csv
-├── tag-requirements.csv
+├── indicators.csv               # 其余四个子专题
+├── tag-requirements.csv         # 其他及共享标签
 ├── modifier-requirements.md
 ├── dictionary-requirements.csv
-├── validation.md
+├── validation.md                # 历史专业校验
+├── 癫痫与惊厥性癫痫持续状态/
+│   ├── README.md
+│   ├── indicators.csv
+│   ├── tag-requirements.csv
+│   └── validation.md
 └── 神经系统_调研落地清单_V2.1.xlsx
 ```
 
