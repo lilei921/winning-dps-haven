@@ -12,3 +12,6 @@
 [指标级静态影响分析](../../../../../../02-indicators/quality-indicators/specialty-qc/神经系统专业/%E7%99%AB%E7%97%AB%E6%94%BF%E7%AD%96%E5%BD%B1%E5%93%8D%E5%88%86%E6%9E%90.md) 已建立20项编码关联及 NEU-EPI-06 的标签、目标表和两套SQL证据链；未完成原件或现场验证。
 
 现有 [指标知识](../../../../../../02-indicators/quality-indicators/specialty-qc/神经系统专业/README.md) 与 [标签前置](../../../../../../05-etl/quality-indicators/specialty-qc/神经系统专业/neu_qctag_inp_ep_cse/) 是后续追溯入口，未完成实际模型、SQL、数据验证。完整 CSV 保留为历史快照；通过原件核验后才将专题 CSV 作为正式日常维护入口，不双写。
+
+
+指标知识入口：[癫痫指标专题](../../../../../../02-indicators/quality-indicators/specialty-qc/神经系统专业/癫痫与惊厥性癫痫持续状态/README.md)；静态拆分不代表政策或指标审批通过。

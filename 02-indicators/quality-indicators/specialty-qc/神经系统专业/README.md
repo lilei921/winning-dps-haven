@@ -4,7 +4,9 @@
 
 检索范围：癫痫与惊厥性癫痫持续状态、脑梗死、帕金森病、颈动脉支架置入术、脑血管造影术。实际纳入对象、统计时间、计数单位、公式及标签规则以适用政策和指标清单为准，不以导航概述替代业务定义。
 
-指标入口：[indicators.csv](indicators.csv)。
+指标入口：[其余四个子专题指标清单](indicators.csv)（204 条记录）、[癫痫专题](癫痫与惊厥性癫痫持续状态/README.md)（60 条记录）。原专业级完整 264 条记录及 102 项标签见[固定指标快照](https://github.com/lilei921/winning-dps-haven/blob/6b0034ea34a6fba96e9f9d1f98a785ef7ba45cb3/02-indicators/quality-indicators/specialty-qc/神经系统专业/indicators.csv)、[固定标签快照](https://github.com/lilei921/winning-dps-haven/blob/6b0034ea34a6fba96e9f9d1f98a785ef7ba45cb3/02-indicators/quality-indicators/specialty-qc/神经系统专业/tag-requirements.csv)；不作为第二套日常维护入口。
+
+专业根目录继续维护其他四个专题及共享标签、字典与修饰词候选。癫痫 22 项专属标签移至子专题，跨专题的“术后并发症标志”仍由本目录维护；字典和修饰词候选不物理拆分。历史校验、调研 Excel 保持原样。
 
 历史校验依据：[validation.md](validation.md)。校验报告不是重新审批的证据。
 
@@ -12,7 +14,7 @@
 
 | 子专题 | 复合指标 | 派生指标 | 已有标签前置加工入口 |
 | --- | ---: | ---: | --- |
-| 癫痫与惊厥性癫痫持续状态 | 20 | 40 | [neu_qctag_inp_ep_cse](../../../../05-etl/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_ep_cse/) |
+| [癫痫与惊厥性癫痫持续状态](癫痫与惊厥性癫痫持续状态/README.md) | 20 | 40 | [neu_qctag_inp_ep_cse](../../../../05-etl/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_ep_cse/) |
 | 脑梗死 | 31 | 62 | [neu_qctag_inp_ci](../../../../05-etl/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_ci/) |
 | 帕金森病 | 11 | 22 | [neu_qctag_inp_pd](../../../../05-etl/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_pd/) |
 | 颈动脉支架置入术 | 19 | 38 | [neu_qctag_inp_cas](../../../../05-etl/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_cas/) |
@@ -35,9 +37,9 @@
 | 来源 | 当前文件 | 原文件名（版本线索） |
 | --- | --- | --- |
 | 原国家基线（归档） | [dictionary-requirements.csv](dictionary-requirements.csv) | 需要新建的数据字典清单_V1.2.csv |
-| 原国家基线（归档） | [indicators.csv](indicators.csv) | 指标清单_V1.2.csv |
+| 原国家基线（归档） | [indicators.csv](indicators.csv)（其他四个专题）及[癫痫指标](癫痫与惊厥性癫痫持续状态/indicators.csv) | 指标清单_V1.2.csv |
 | 原国家基线（归档） | [modifier-requirements.md](modifier-requirements.md) | 修饰词新建需求清单_V1.2.md |
-| 原国家基线（归档） | [tag-requirements.csv](tag-requirements.csv) | 标签需求清单_V1.2.csv |
+| 原国家基线（归档） | [tag-requirements.csv](tag-requirements.csv)（其他及共享）及[癫痫专属标签](癫痫与惊厥性癫痫持续状态/tag-requirements.csv) | 标签需求清单_V1.2.csv |
 | 原国家基线（归档） | [validation.md](validation.md) | 校验报告_V1.2.md |
 | 指标标签解析落地 | [神经系统_调研落地清单_V2.1.xlsx](%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx) | 神经系统_调研落地清单_V2.1.xlsx |
 
