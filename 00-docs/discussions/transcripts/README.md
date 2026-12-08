@@ -42,5 +42,6 @@
 | 37 | Haven 汇报方案 | [MD](archive/37-2026-12-07-haven-presentation-planning.md) | [HTML](37-2026-12-07-haven-presentation-planning.html) | 8 | 32 |
 | 38 | Agent 平台整合与研发工程化 | [MD](archive/38-2026-12-07-agent-platform-integration-and-engineering-loop.md) | [HTML](38-2026-12-07-agent-platform-integration-and-engineering-loop.html) | 7 | 12 |
 | 39 | AI-Native 产品与工作空间 | — | [HTML](39-2026-12-08-ai-native-product-and-workspace.html)（既有原件） | — | — |
+| 40 | 五大还是六大建设目标 | — | [HTML](40-2026-12-08-five-or-six-construction-goals.html)（原问答 HTML 归档） | 2 | 3 |
 
-以上统计仅针对本次转换的 24 份 Markdown，不包含既有 39 号 HTML。
+以上统计仅针对本次转换的 24 份 Markdown，不包含既有 39 号及新增 40 号 HTML。
