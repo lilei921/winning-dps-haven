@@ -416,7 +416,7 @@ winning-dps-haven/
 
 01-policies 保存政策原件、忠实 Markdown、7 列结构化提取、专业解读及必要差异对照；按 quality-indicators、operations、performance-assessment 三个业务板块组织。质量指标目录为 national/（完整国家基线及配套依据）、local/<省市>/（完整地方政策与差异）、ncis/<调查年度>/（采集与填报要求，非独立行政发文层级）。原件及派生文件就近保存，国家评审总标准和指南不拆原件，五章引用由 README 导航。地方在已确认国家基线上继承、覆盖、扩展，不删减国家基线；按实际场景和政策版本选择，不全局覆盖国家口径。现有政策资产已按该结构迁移，具体文件及待核实状态以政策 README 为准。详见 [07 政策知识与解读设计](07-policy-knowledge-and-extraction.md)。
 
-02-indicators 维护 standards（专业方法和约束）、semantics（共享受控业务语义）、quality-indicators（质量指标）、operations（运营决策）等实际业务资产。公立医院绩效考核等有实际资产再建立。按专业、病种、技术等业务对象归集指标、标签需求、字典及修饰词需求、调研和校验。国家基础定义直接保存；地方仅维护已确认的新增或实质差异，优先复用其他来源的等价定义；成组差异按需建立来源子目录。NCIS 选用及独立采集语义按实际应用映射，不能覆盖国家或地方评审口径。政策适用范围与技术实现适用范围分别管理。详见 [08 指标业务知识与解析设计](08-indicator-knowledge-and-analysis.md)。
+02-indicators 维护 standards（专业方法和约束）、semantics（共享受控业务语义）、quality-indicators（质量指标）、operations（运营决策）等实际业务资产。公立医院绩效考核等有实际资产再建立。按资源配置与运行、医疗服务能力与质量安全、专业、病种、技术、核心制度及医院管理七个业务领域归集指标、标签需求、字典及修饰词需求、调研和校验；医院评审为跨领域应用入口。专题粒度与政策及研发任务协同，不复制政策编号；详见 [10](10-quality-indicator-directory-design.md)。国家基础定义直接保存；地方仅维护已确认的新增或实质差异，优先复用其他来源的等价定义；成组差异按需建立来源子目录。NCIS 选用及独立采集语义按实际应用映射，不能覆盖国家或地方评审口径。政策适用范围与技术实现适用范围分别管理。详见 [08 指标业务知识与解析设计](08-indicator-knowledge-and-analysis.md)。
 
 现阶段政策解读与指标解析分别经 Human 审批；技术数据可获得性不能改变政策语义。政策规定的数据来源、采集路径和佐证要求留在政策知识；指标明确所需业务数据与口径；实际厂商模型和取数方法由 03-sources、04-models、05-etl 维护。
 
@@ -438,7 +438,7 @@ DIM 为维度表类别，不定义为独立加工层。目录体现模型归属�
 
 ### ETL 作业资产
 
-`05-etl/` 按加工目的组织：hdw/ 管理基础数据集成，odr/ 管理通用及跨业务板块共享加工，quality-indicators/、operations/、performance-assessment/ 管理各业务专用加工，schedules/ 管理独立或跨领域调度。质量指标内部按六个稳定业务领域及专题组织，共用标签前置 ODS 归 quality-indicators/ods/，标签前置、DWS、ADS 等加工类型仅在专题实际需要时细分。04-models 保持模型归属不变，跨领域共享加工唯一维护并引用；不为尚无资产的目录预建结构。现有质量指标资产已完成目录迁移；实际入口见 [05-etl README](../../05-etl/README.md)。DF 实际 Job 是原生配置归档与交付单元，Task 是 SQL 研发及复用单元。不以目标表拆分多表 DF 作业；同一 Task 的并行 SQL 可集中维护。原始导出文件保留时间戳；结构化配置 JSON 使用稳定名称。SQL 型任务可按需独立保存 SQL，同一执行逻辑只有一个日常维护入口。
+`05-etl/` 按加工目的组织：hdw/ 管理基础数据集成，odr/ 管理通用及跨业务板块共享加工，quality-indicators/、operations/、performance-assessment/ 管理各业务专用加工，schedules/ 管理独立或跨领域调度。质量指标内部按实际稳定业务领域及专题组织，共用标签前置 ODS 归 quality-indicators/ods/，标签前置、DWS、ADS 等加工类型仅在专题实际需要时细分。04-models 保持模型归属不变，跨领域共享加工唯一维护并引用；不为尚无资产的目录预建结构。现有质量指标资产已完成目录迁移；实际入口见 [05-etl README](../../05-etl/README.md)。DF 实际 Job 是原生配置归档与交付单元，Task 是 SQL 研发及复用单元。不以目标表拆分多表 DF 作业；同一 Task 的并行 SQL 可集中维护。原始导出文件保留时间戳；结构化配置 JSON 使用稳定名称。SQL 型任务可按需独立保存 SQL，同一执行逻辑只有一个日常维护入口。
 
 Human 优先在 DF GUI 修改和调试，Agent 优先使用 DF 原生 API / MCP；验证通过后导出、比较、Review 并回流 Haven。JSON 用于结构化阅读、比较和版本管理，不要求每次修改先编辑 JSON，也不假定 DF 支持 JSON 导入。具体目录、配置与 SQL 一致性、适用条件、迁移及回流设计见 [09 ETL 工程资产与目录设计](09-etl-assets-and-directory-design.md)，平台能力见 [04](04-platform-capabilities.md)。
 

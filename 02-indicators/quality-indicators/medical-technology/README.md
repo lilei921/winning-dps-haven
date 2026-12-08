@@ -6,6 +6,17 @@
 
 [医疗技术政策入口](../../../01-policies/quality-indicators/national/05-medical-technology/README.md) · [医院评审](../hospital-assessment/README.md) · [质量指标总览](../README.md)
 
+## 政策分类导航
+
+按指定评审指南版本阅读，具体监管分类及版本关系以 [01 政策第五章](../../../01-policies/quality-indicators/national/05-medical-technology/README.md) 为权威；不因技术被移出限制类目录迁移或废弃指标定义。
+
+| 分类 | 指南及实际政策入口 | 指标知识入口 |
+| --- | --- | --- |
+| 国家限制类医疗技术 | [政策第一节](../../../01-policies/quality-indicators/national/05-medical-technology/01-国家限制类医疗技术/README.md) | [Catalog 12 项](../catalog.md#国家限制类医疗技术指南-12-项)，具体技术见下表 |
+| 人体器官捐献、获取与移植技术 | [政策第二节](../../../01-policies/quality-indicators/national/05-medical-technology/02-人体器官捐献、获取与移植技术/README.md) | [Catalog 7 项](../catalog.md#人体器官捐献获取与移植技术指南-7-项)，捐献获取及各移植专题 |
+| 其他重点医疗技术 | [政策第三节](../../../01-policies/quality-indicators/national/05-medical-technology/03-其他重点医疗技术/README.md) | [Catalog 1 项](../catalog.md#其他重点医疗技术指南-1-项)；按实际专题引用 |
+| 指南外或已移出技术 | [政策第五章导航](../../../01-policies/quality-indicators/national/05-medical-technology/README.md) | 保留历史定义及适用来源，不推断当前监管分类 |
+
 ## 技术索引
 
 | 技术 | 仓库已有相关政策版本（待核实适用性） | 指标来源 |

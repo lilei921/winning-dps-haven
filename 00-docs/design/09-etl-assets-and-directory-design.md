@@ -25,7 +25,9 @@
 ├── quality-indicators/
 │   ├── README.md
 │   ├── ods/
-│   ├── hospital-assessment/
+│   ├── resource-operation/    # 按实际资产建立
+│   ├── service-quality-safety/ # 按实际资产建立
+│   ├── hospital-assessment/   # 仅评审专用加工（如确有需要）
 │   ├── specialty-qc/
 │   ├── medical-technology/
 │   ├── single-disease/
@@ -73,7 +75,7 @@ flowchart TD
 
 ### 2.2 质量指标业务域
 
-quality-indicators 的业务分类与 02-indicators/quality-indicators 的六个业务领域保持语义一致。共用标签前置 ODS 放在 quality-indicators/ods/，由各专题引用，不在每个专业重复同步；如果经核实变为跨板块通用同步再调整公共归属。标签前置是加工类型，不再是全局一级目录，也不强制在质量指标下建立统一 label-prep/ 包装层。
+quality-indicators 的业务分类与 02-indicators/quality-indicators 的七个业务知识领域保持语义协同；医院评审是跨领域应用入口。ETL 按实际加工契约组织，不强制镜像指标目录或预建空目录。共用标签前置 ODS 放在 quality-indicators/ods/，由各专题引用，不在每个专业重复同步；如果经核实变为跨板块通用同步再调整公共归属。标签前置是加工类型，不再是全局一级目录，也不强制在质量指标下建立统一 label-prep/ 包装层。
 
 专题仅有一种实际加工资产时直接维护 Job、Task；出现多种成组加工资产且有组织收益时，再在专题内按 label-prep/、dws/、ads/ 等实际加工类型细分。业务板块 → 业务领域 → 业务专题 → 加工类型（按需）→ Task / Job / SQL。保留第 3 节 Task 优先方案及 Job 原生边界。未出现真实资产的领域或加工类型不预建空目录。
 
