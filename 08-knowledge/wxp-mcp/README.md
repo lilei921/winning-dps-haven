@@ -36,3 +36,5 @@
 同日读取 WiNEX电子病历 模块，包含 38 个画布，逐画布表数量之和为 654，跨画布按表名不区分大小写去重后为 643。统计口径和画布明细见 [电子病历清单](winex-emr-canvas-table-count.md)。
 
 wxp-mcp 没有"模块 → 画布列表"的枚举接口，上述病案管理、护理文书和电子病历模块的画布通过 ego-browser 读取模型设计器目录树并逐画布解析实体节点得到，方法见 [tool-reference.md](tool-reference.md) §14。
+
+2026-12-07 递归采集 WiNEX病区护士站：22 个画布，逐画布表数之和 395，跨画布按表名去重 391。详见 [病区护士站清单](winex-ward-canvas-table-count.md)及[表名数据](winex-ward-canvas-tables.json)。
