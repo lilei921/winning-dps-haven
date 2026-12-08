@@ -4,7 +4,7 @@
 
 Haven 是具有明确专业责任、共享上下文、可信交付物和可验证边界的人机协同数据工程工作空间。本设计定义通用协作契约：谁负责、如何交接、何时允许执行、如何验收。适用于政策驱动、运营决策、模型优化、ETL / BI 开发、现场实施及问题排查，不要求每个任务经过全部角色。
 
-遵循 [01 设计原则](01-design-principles.md)、[02 工作空间架构](02-workspace-architecture.md)。政策变更的具体生命周期由 [11](11-policy-indicator-lifecycle.md) 维护；专业知识、格式和校验标准由 [05](05-source-system-knowledge.md)、[07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md)、[09](09-etl-assets-and-directory-design.md)、[10](10-quality-indicator-directory-design.md) 等领域设计维护；平台能力见 [04](04-platform-capabilities.md)，发布与现场复用见 [06](06-release-and-implementation-reuse.md)。不在本设计重复维护专业规则。
+遵循 [01 设计原则](01-design-principles.md)、[02 工作空间架构](02-workspace-architecture.md)。政策变更的具体生命周期由 [11](11-policy-indicator-lifecycle.md) 维护；专业知识、格式和校验标准由 [05](05-source-system-knowledge.md)、[07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md)、[09](09-data-engineering.md)、[10](10-quality-indicator-directory-design.md) 等领域设计维护；平台能力见 [04](04-platform-capabilities.md)，发布与现场复用见 [06](06-implementation-and-reuse.md)。不在本设计重复维护专业规则。
 
 ## 2. 专业角色定义
 
@@ -34,7 +34,7 @@ Haven 是具有明确专业责任、共享上下文、可信交付物和可验�
 
 实施验证是每次交付所需的专业职责，验证范围随实际变更和风险确定；不等于每次都需要新增独立人员、独立 Agent、独立 TFS Task 或人工 Gate。研发人员可同时承担研发和实施验证，但必须明确区分开发自测与针对交付目标的验证，保证验证方法及证据独立于被验证的实现；必要时由其他专业人员或院方核实。不能取得必要证据时标明未验证或阻塞，不得自行豁免。
 
-实施可按授权维护现场专有配置，不擅自修改标准业务口径、模型或工程实现。产品仍拥有业务口径，模型和数据开发仍负责各自资产，工具研发负责产品缺陷。验证方法及诊断思路见[实施验证与端到端问题定位](../discussions/02-2026-11-28-implementation-validation-and-diagnosis.md)；发布及实施见 [06](06-release-and-implementation-reuse.md)。
+实施可按授权维护现场专有配置，不擅自修改标准业务口径、模型或工程实现。产品仍拥有业务口径，模型和数据开发仍负责各自资产，工具研发负责产品缺陷。验证方法及诊断思路见[实施验证与端到端问题定位](../discussions/02-2026-11-28-implementation-validation-and-diagnosis.md)；发布及实施见 [06](06-implementation-and-reuse.md)。
 
 ## 3. 整体角色协作架构
 
@@ -140,8 +140,8 @@ flowchart TD
 
 | 子流程 | 主要责任 | 输入与交付边界 | 详细执行 |
 | --- | --- | --- | --- |
-| 数据开发 | 数据开发，模型设计按需协作或兼任 | 已确认业务依据 → 模型、SQL、ETL/BI 实现、实际调试自测及远程 Commit | [12](12-data-development-workflow.md) |
-| 实施验证 | 实施验证，可由数据开发兼任 | 业务定义、已有工程资产、实际环境 → 最小改动量选型、适配调试、检出表、独立验证、交付复验与回流 | [13](13-implementation-validation-workflow.md) |
+| 数据开发 | 数据开发，模型设计按需协作或兼任 | 已确认业务依据 → 模型、SQL、ETL/BI 实现、实际调试自测及远程 Commit | [09](09-data-engineering.md) |
+| 实施验证 | 实施验证，可由数据开发兼任 | 业务定义、已有工程资产、实际环境 → 最小改动量选型、适配调试、检出表、独立验证、交付复验与回流 | [06](06-implementation-and-reuse.md) |
 
 已有实现可直接进入实施验证，发现真实工程缺口才进入数据开发。研发交付不是现场验收；实际交付须取得与目标相符的独立验证证据。两个流程沿用本文件协作、权限、审批及门禁契约，不强制新增岗位、Agent、Task 或审批节点。
 
@@ -432,7 +432,7 @@ flowchart TD
 
 ## 12. 发布、现场实施与知识回流
 
-实施验证人员（可由数据开发兼任）基于实际实施条件选型，优先复用满足要求且改动最小的版本，核实适配差异和实际交付结果；每次现场落地后完成可复用资产回流。产品确认业务口径，模型人员确认模型变更，数据开发负责工程实现，工具研发提供导入导出及验证能力。标准发版及现场交付版本关联 Git 和 TFS，实际配置及运行状态由 DF、BI 确认；具体方法见 [06](06-release-and-implementation-reuse.md)。
+实施验证人员（可由数据开发兼任）基于实际实施条件选型，优先复用满足要求且改动最小的版本，核实适配差异和实际交付结果；每次现场落地后完成可复用资产回流。产品确认业务口径，模型人员确认模型变更，数据开发负责工程实现，工具研发提供导入导出及验证能力。标准发版及现场交付版本关联 Git 和 TFS，实际配置及运行状态由 DF、BI 确认；具体方法见 [06](06-implementation-and-reuse.md)。
 
 ## 13. 协作案例：神经系统专业指标
 

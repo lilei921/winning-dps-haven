@@ -80,7 +80,7 @@ flowchart TD
 
 业务定义、工程工作流程与任务内部研发循环是不同粒度的活动。政策驱动任务按实际影响完成政策解读和指标解析的必要人工审批；已有正式依据的工程任务直接进入实际变更范围。政策变化不一定导致指标变化，指标变化也不一定导致工程变更。数据开发与实施验证可以直接复用、按缺口迭代，不强制所有任务经过所有角色或阶段。
 
-政策与指标生命周期详见 [11](11-policy-indicator-lifecycle.md)，研发详见 [12](12-data-development-workflow.md)，实施验证详见 [13](13-implementation-validation-workflow.md)。
+政策与指标生命周期详见 [11](11-policy-indicator-lifecycle.md)，研发详见 [09](09-data-engineering.md)，实施验证详见 [06](06-implementation-and-reuse.md)。
 
 ## 三、AI-Native 设计
 
@@ -195,7 +195,7 @@ DF、BI、WxP 专有知识分别归 `08-knowledge/df/`、`08-knowledge/bi/`、`0
 | ODR | 临床数据仓库；DWS / ADS 按实际依赖使用 HDW，DIM 为维度表类别而非独立加工层 |
 | 数据消费 | HDW / ODR 支撑 BI；HDW 可经开放数据服务支撑患者 360 等实际用数 |
 
-目录表达模型归属，不预设物理加工顺序。标准模型不按作业或来源适配类别重复维护，作业内模型结构为配置快照，提取后须核实。模型资产约定见 [05](05-source-system-knowledge.md#表级模型资产)，加工及目录契约见 [09](09-etl-assets-and-directory-design.md)。
+目录表达模型归属，不预设物理加工顺序。标准模型不按作业或来源适配类别重复维护，作业内模型结构为配置快照，提取后须核实。模型资产约定见 [05](05-source-system-knowledge.md#表级模型资产)，加工及目录契约见 [09](09-data-engineering.md)。
 
 ## 五、研发工程化设计
 
@@ -205,7 +205,7 @@ DF、BI、WxP 专有知识分别归 `08-knowledge/df/`、`08-knowledge/bi/`、`0
 
 Source Discovery 在数据开发与实施验证中共用：缺少源模型时，从获准实际 Data Source 发现、查询、核实并沉淀至 03-sources；Source Model 是可选知识输入及增量输出，不要求现场接入前已有完整源模型。目标模型缺口反馈模型设计，关键语义缺口反馈产品，平台缺口反馈工具研发。
 
-DF Job 为原生配置归档与交付单元，Task 为 SQL 研发及复用单元；相同目标的并行 SQL 按真实业务逻辑集中管理。SQL 型 Task 的独立 SQL 为日常文本维护入口，原生 Excel / JSON 为配置快照；实际修改、测试及回流以 DF 原生能力和一致性证据为准，不假定 JSON 可原生导入。完整规则见 [09](09-etl-assets-and-directory-design.md)。
+DF Job 为原生配置归档与交付单元，Task 为 SQL 研发及复用单元；相同目标的并行 SQL 按真实业务逻辑集中管理。SQL 型 Task 的独立 SQL 为日常文本维护入口，原生 Excel / JSON 为配置快照；实际修改、测试及回流以 DF 原生能力和一致性证据为准，不假定 JSON 可原生导入。完整规则见 [09](09-data-engineering.md)。
 
 ### 研发工程反馈循环
 
@@ -243,7 +243,7 @@ flowchart TD
 | Review | 核对 Diff、脚本配置一致性、完整性及测试证据 |
 | Commit / Push | 固定远程资产版本，TFS 关联交付与证据 |
 
-Compile 是校验的工程抽象，Build 是版本化产物形成，不另建编译器或构建平台。SQL 语法通过、作业运行成功与业务计算正确不是同一结论。实际反馈驱动诊断、修复及受影响范围复验；缺少必要证据不得宣称通过。详见 [12 数据开发工作流程](12-data-development-workflow.md#研发工程反馈循环)。
+Compile 是校验的工程抽象，Build 是版本化产物形成，不另建编译器或构建平台。SQL 语法通过、作业运行成功与业务计算正确不是同一结论。实际反馈驱动诊断、修复及受影响范围复验；缺少必要证据不得宣称通过。详见 [09 数据研发工程化](09-data-engineering.md#7-研发工程反馈循环)。
 
 ## 六、协作专业化设计
 
@@ -304,7 +304,7 @@ flowchart TD
 
 统一业务定义允许多种技术实现。先确认政策及语义适用性，再根据真实系统组合、模型、取数、目标契约及运行条件，选取满足要求且适配与验证成本最低的已有实现；不默认采用最新版本，也不按医院复制整套资产。
 
-政策版本、指标定义版本、工程实现版本及现场配置分别管理，按真实依赖组合。Git Tag 固定标准发布基线，Commit 固定实际引用；发布范围、证据及适用条件明确记录。Git 快照不代表其中所有资产已发布或实际部署成功。发布按实际产品安排，现场适配及验证后回流可复用增量。详见 [06 版本发布与实施复用](06-release-and-implementation-reuse.md)。
+政策版本、指标定义版本、工程实现版本及现场配置分别管理，按真实依赖组合。Git Tag 固定标准发布基线，Commit 固定实际引用；发布范围、证据及适用条件明确记录。Git 快照不代表其中所有资产已发布或实际部署成功。发布按实际产品安排，现场适配及验证后回流可复用增量。详见 [06 实施验证与持续复用](06-implementation-and-reuse.md)。
 
 ### 现场上下文与独立验证
 
@@ -312,7 +312,7 @@ Site System Inventory 记录现场业务系统、厂商、产品、版本及数�
 
 现场清单、作业选型清单及检出表贯穿选型、适配及独立业务核对。以已确认口径、独立预期、实际运行结果和真实数据验证，定位差异后反馈对应专业责任人，修复并复验；授权交付后核实实际部署结果。缺少独立证据或必要授权时不能宣称 PASS。
 
-可复用源模型、实现差异、验证方法、脱敏经验回流唯一维护位置；实际患者级数据、检出明细及运行状态留在获准环境。实施验证人员可由研发兼任，但独立预期及证据要求不降低。详见 [13 实施验证工作流程](13-implementation-validation-workflow.md)。
+可复用源模型、实现差异、验证方法、脱敏经验回流唯一维护位置；实际患者级数据、检出明细及运行状态留在获准环境。实施验证人员可由研发兼任，但独立预期及证据要求不降低。详见 [06 实施验证与持续复用](06-implementation-and-reuse.md)。
 
 ## 八、架构边界与治理
 
@@ -381,13 +381,11 @@ Site System Inventory 记录现场业务系统、厂商、产品、版本及数�
 | [03 角色与协作](03-roles-and-collaboration.md) | 专业职责、门禁、交接、验收、Agent Eval |
 | [04 面向 Agent 的平台能力](04-platform-capabilities.md) | 原生能力、产品级 AI-Native 与整合 |
 | [05 业务源系统知识](05-source-system-knowledge.md) | 源模型、兼容性、Source Discovery |
-| [06 版本发布与实施复用](06-release-and-implementation-reuse.md) | 版本、选型、适配与回流 |
+| [06 实施验证与持续复用](06-implementation-and-reuse.md) | 版本、选型、适配、独立验证、交付与回流 |
 | [07 政策知识与解读](07-policy-knowledge-and-extraction.md) | 政策资产与解读 |
 | [08 指标业务知识与解析](08-indicator-knowledge-and-analysis.md) | 指标语义及专业规则 |
-| [09 ETL 工程资产](09-etl-assets-and-directory-design.md) | Job / Task、SQL、配置及目录契约 |
+| [09 数据研发工程化](09-data-engineering.md) | 工程资产、研发流程、原生测试、Build 与交付 |
 | [10 质量指标目录](10-quality-indicator-directory-design.md) | 质量指标领域、专题与导航 |
 | [11 政策变更与指标落地](11-policy-indicator-lifecycle.md) | 业务生命周期及增量决策 |
-| [12 数据开发工作流程](12-data-development-workflow.md) | 数据研发、测试及 Build |
-| [13 实施验证工作流程](13-implementation-validation-workflow.md) | 现场验证、诊断及业务验收 |
 
 汇报入口：[Haven 建设方案与实践规划](../presentations/README.md)。

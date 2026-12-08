@@ -2,6 +2,8 @@
 
 用于领导汇报、团队介绍及交流，不是正式工程规范。权威设计见 [design](../design/)，原始讨论见 [transcripts](../discussions/transcripts/)。
 
+现行专项设计入口：[09 数据研发工程化](../design/09-data-engineering.md)、[06 实施验证与持续复用](../design/06-implementation-and-reuse.md)。汇报材料中的固定 Commit 证据链接保持原样，用于追溯当时的设计基线；现行规则以上述正式设计为准。
+
 ## Haven 建设方案与实践规划（2026-12-08）
 
 | 文件 | 用途 |

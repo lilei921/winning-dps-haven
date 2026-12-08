@@ -53,7 +53,7 @@ Evidence First 约束判断依据，First Principles 约束推导方法，Tracea
 
 Stable Identity（稳定身份）：已有业务编码、真实工程对象 ID 或明确业务键用于识别资产，路径用于发现资产；目录迁移不应无故改变资产身份或丢失引用。尚无独立标识需求时可使用明确路径及版本引用，不预建全局 ID 系统。
 
-不将所有标签、关系、厂商和小版本机械编码进路径。多维关系通过文件内容、README、相对链接及固定版本表达，与 Flat First、One Rule One Owner、Context Locality 和 KISS / YAGNI 配合使用。例如 `03-sources/emr/winning-60/` 提示系统与兼容族，不证明所有小版本已验证兼容。具体目录见 [05](05-source-system-knowledge.md)、[07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md)、[09](09-etl-assets-and-directory-design.md)。
+不将所有标签、关系、厂商和小版本机械编码进路径。多维关系通过文件内容、README、相对链接及固定版本表达，与 Flat First、One Rule One Owner、Context Locality 和 KISS / YAGNI 配合使用。例如 `03-sources/emr/winning-60/` 提示系统与兼容族，不证明所有小版本已验证兼容。具体目录见 [05](05-source-system-knowledge.md)、[07](07-policy-knowledge-and-extraction.md)、[08](08-indicator-knowledge-and-analysis.md)、[09](09-data-engineering.md)。
 
 ### 其他知识组织原则
 
@@ -110,7 +110,7 @@ Agent 可以直接使用合适的原生工具，不强制每次调用经过 Skil
 
 Contract 指已有专业交付物中的业务契约（定义、范围、粒度、计数单位等）、数据契约（模型、主键、字段及值域等）及必要执行契约（输入输出、依赖、变量及行为）。不另建 Contract Registry 或强制统一 YAML。
 
-专业规则由 [05 源系统知识](05-source-system-knowledge.md)、[07 政策知识](07-policy-knowledge-and-extraction.md)、[08 指标知识](08-indicator-knowledge-and-analysis.md)、[09 ETL 工程资产](09-etl-assets-and-directory-design.md) 维护；现场选型见 [06](06-release-and-implementation-reuse.md)。
+专业规则由 [05 源系统知识](05-source-system-knowledge.md)、[07 政策知识](07-policy-knowledge-and-extraction.md)、[08 指标知识](08-indicator-knowledge-and-analysis.md)、[09 数据研发工程化](09-data-engineering.md) 维护；现场选型见 [06](06-implementation-and-reuse.md)。
 
 ## 五、平台与工具执行
 
@@ -137,7 +137,7 @@ Native First 约束能力选择，Native Preservation 约束信息保真；二�
 
 Definition / Instance / Runtime 分别表达产品结构与规则、具体工程配置、实际部署与执行事实；三者的生命周期不同，通过引用关联。Git 中原生导出是某时点的观察证据，不是持续同步的运行状态。
 
-具体事实归属见 [02](02-workspace-architecture.md)，版本发布、选型、回流及实际协作约定见 [06](06-release-and-implementation-reuse.md)。不另建版本管理、运行状态 Registry 或重复审批机制。
+具体事实归属见 [02](02-workspace-architecture.md)，版本发布、选型、回流及实际协作约定见 [06](06-implementation-and-reuse.md)。不另建版本管理、运行状态 Registry 或重复审批机制。
 
 ## 七、验证与质量保障
 
@@ -148,7 +148,7 @@ Definition / Instance / Runtime 分别表达产品结构与规则、具体工程
 | Independent Verification / End-to-End Validation | 关键业务结果、跨层加工及现场交付 | 局部正确不能替代端到端正确。基于已确认业务定义、实际部署版本、可比统计范围与数据水位，以及独立于待测逻辑的有效证据核实结果。运行成功、配置一致、重复执行原查询或汇总相等均不足以单独证明业务正确。按风险核对必要的明细、边界及相关依赖，明确验证范围、限制、未决差异和残余风险；缺少证据不得宣称通过。独立性首先是验证方法要求，不强制新增独立部门或固定多人审批。 |
 | Root Cause First | 跨层差异、数据异常、口径错误及运行故障 | 从实际症状与证据定位最早可确认的不一致边界，继续核实根因，由相应责任人修复并对受影响范围复验。不在下游静默补偿以掩盖上游错误；已有直接证据时可跳至相关环节，不机械逐层扫描。 |
 
-验证结论关联实际输入、版本、环境、范围及证据。静态检查、结构校验、专业审批、实际运行与业务验收是不同事实，不能相互替代。实施验证角色及具体验收机制仍按 [03](03-roles-and-collaboration.md)、[06](06-release-and-implementation-reuse.md) 的实际设计演进；方法依据见 [实施验证与端到端问题定位](../discussions/02-2026-11-28-implementation-validation-and-diagnosis.md)。
+验证结论关联实际输入、版本、环境、范围及证据。静态检查、结构校验、专业审批、实际运行与业务验收是不同事实，不能相互替代。实施验证角色及具体验收机制仍按 [03](03-roles-and-collaboration.md)、[06](06-implementation-and-reuse.md) 的实际设计演进；方法依据见 [实施验证与端到端问题定位](../discussions/02-2026-11-28-implementation-validation-and-diagnosis.md)。
 
 ## 八、原则之间的取舍
 

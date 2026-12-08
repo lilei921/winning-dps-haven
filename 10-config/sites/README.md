@@ -13,7 +13,7 @@
 
 ## Site System Inventory
 
-使用 [systems.template.md](systems.template.md)；已有可靠清单可直接引用。维护实际系统、厂商、产品、版本、实例、范围、数据提供方式及核实依据，使用 [医院系统字典](../../03-sources/医院系统字典.md) 的正式系统代码。数据提供方式可描述原始业务库、第三方中间库或接口等，不重复维护实际数据源 ID 和连接参数。完整契约、维护责任和选型使用见 [13](../../00-docs/design/13-implementation-validation-workflow.md#31-现场业务系统清单site-system-inventory)。
+使用 [systems.template.md](systems.template.md)；已有可靠清单可直接引用。维护实际系统、厂商、产品、版本、实例、范围、数据提供方式及核实依据，使用 [医院系统字典](../../03-sources/医院系统字典.md) 的正式系统代码。数据提供方式可描述原始业务库、第三方中间库或接口等，不重复维护实际数据源 ID 和连接参数。完整契约、维护责任和选型使用见 [06](../../00-docs/design/06-implementation-and-reuse.md#42-现场业务系统清单site-system-inventory)。
 
 ## Environment Profile
 

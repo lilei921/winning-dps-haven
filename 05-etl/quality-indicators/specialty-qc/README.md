@@ -1,6 +1,6 @@
 # 专科质控标签前置作业
 
-按业务专题组织，原生 Job 配置完整归档；同一 Task 的多套适配 SQL 集中维护。详见 [09 ETL 工程资产与目录设计](../../../00-docs/design/09-etl-assets-and-directory-design.md)。
+按业务专题组织，原生 Job 配置完整归档；同一 Task 的多套适配 SQL 集中维护。详见 [09 数据研发工程化](../../../00-docs/design/09-data-engineering.md)。
 
 | 业务专题 | 当前资产入口 | Job 数 | Task 目录 | SQL 实现 |
 | --- | --- | ---: | ---: | ---: |

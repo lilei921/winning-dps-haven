@@ -25,14 +25,12 @@ AI-Native 是以 Human 与 AI Agent 共同参与业务与工程活动为基本�
 - [03 角色与协作](00-docs/design/03-roles-and-collaboration.md)
 - [04 面向 Agent 的平台能力](00-docs/design/04-platform-capabilities.md)
 - [05 业务源系统知识库](00-docs/design/05-source-system-knowledge.md)
-- [06 版本发布、现场回流与实施复用](00-docs/design/06-release-and-implementation-reuse.md)
+- [06 实施验证与持续复用](00-docs/design/06-implementation-and-reuse.md)
 - [07 政策知识与解读设计](00-docs/design/07-policy-knowledge-and-extraction.md)
 - [08 指标业务知识与解析设计](00-docs/design/08-indicator-knowledge-and-analysis.md)
-- [09 ETL 工程资产与目录设计](00-docs/design/09-etl-assets-and-directory-design.md)
+- [09 数据研发工程化](00-docs/design/09-data-engineering.md)
 - [10 质量指标目录设计](00-docs/design/10-quality-indicator-directory-design.md)
 - [11 政策变更与指标落地生命周期](00-docs/design/11-policy-indicator-lifecycle.md)
-- [12 数据开发工作流程](00-docs/design/12-data-development-workflow.md)
-- [13 实施验证工作流程](00-docs/design/13-implementation-validation-workflow.md)
 
 核心能力：知识工程、面向 Agent 的平台能力整合、数据研发工程化、实施验证与持续复用。专业 Agent 按需组合知识图谱、DF、BI、WxP MCP、DB 原生能力，通过 Edit / Validate / Test / Build / Review 获取真实研发反馈；完整能力及闭环仍待实际验证。
 
@@ -97,7 +95,7 @@ AI-Native 是以 Human 与 AI Agent 共同参与业务与工程活动为基本�
 
 研发入口：[政策](01-policies/README.md)、[指标](02-indicators/README.md)、[源系统](03-sources/README.md)、[ETL](05-etl/README.md)、[BI](06-bi/README.md)、[工程知识](08-knowledge/README.md)。
 
-初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。现有基础目录中仍有 `.gitkeep` 占位；后续按实际资产采用平级文件与目录混合组织，不预建空专题、版本及其他细分目录。01、02 目标结构见 07、08，质量指标专题目录与知识导航详见 [10](00-docs/design/10-quality-indicator-directory-design.md)；03-sources 详见 [05](00-docs/design/05-source-system-knowledge.md)，05-etl 详见 [09](00-docs/design/09-etl-assets-and-directory-design.md)。05-etl 专科质控现有四个专题、六套 Job 已完成 Task 优先目录迁移，见 [专科质控入口](05-etl/quality-indicators/specialty-qc/README.md)；其他目标结构按实际资产逐步整理。目录初始化不代表整体设计定稿或已有真实业务资产。
+初始目录结构见 [02 工作空间架构](00-docs/design/02-workspace-architecture.md#目录规划)。现有基础目录中仍有 `.gitkeep` 占位；后续按实际资产采用平级文件与目录混合组织，不预建空专题、版本及其他细分目录。01、02 目标结构见 07、08，质量指标专题目录与知识导航详见 [10](00-docs/design/10-quality-indicator-directory-design.md)；03-sources 详见 [05](00-docs/design/05-source-system-knowledge.md)，05-etl 详见 [09](00-docs/design/09-data-engineering.md)。05-etl 专科质控现有四个专题、六套 Job 已完成 Task 优先目录迁移，见 [专科质控入口](05-etl/quality-indicators/specialty-qc/README.md)；其他目标结构按实际资产逐步整理。目录初始化不代表整体设计定稿或已有真实业务资产。
 
 现场与环境上下文入口：[10-config](10-config/README.md)。通用环境归 env，现场系统清单及专属 Environment Profile 就近组织于 [sites](10-config/sites/README.md)；真实现场上下文在获准私有环境维护。已有 Source Model 是可选输入，数据开发与实施验证共享 [Source Discovery](00-docs/design/05-source-system-knowledge.md#源系统探索source-discovery)，按需从获准数据源积累源模型知识。
 

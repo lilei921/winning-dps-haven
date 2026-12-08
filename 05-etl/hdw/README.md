@@ -2,7 +2,7 @@
 
 本目录管理医院业务系统及数据湖向 HDW 集成的实际 ETL 作业。以统一的 HDW 模型为目标，针对不同源系统组合、数据提供方式和执行环境维护可复用的 DF Job / Task、映射、SQL 及原生配置快照，为 ODR、BI 和其他数据应用提供基础数据。
 
-上级入口：[ETL 研发入口](../README.md)；目录及资产契约：[09 ETL 工程资产与目录设计](../../00-docs/design/09-etl-assets-and-directory-design.md)。
+上级入口：[ETL 研发入口](../README.md)；目录及资产契约：[09 数据研发工程化](../../00-docs/design/09-data-engineering.md)。
 
 ## 1. 数据链路与职责边界
 
@@ -78,7 +78,7 @@ Human 优先通过 DF GUI，Agent 优先使用已核实的 DF API / MCP，在获
 
 重点核实受影响的源目标字段及映射、数据类型、主键与粒度、编码及值域转换、关联基数、增量水位、重复与删除处理、必要上下游数据结果。按实际加工逻辑和变更风险选择测试范围，不以配置保存成功或单个 Task 成功代替必要的完整 Job 验证。
 
-必要测试通过后导出同一已测试配置，保留原始 Excel，转换 JSON 并同步实际变更的 SQL、依赖及模型引用；Review 后提交 Git。具体操作和证据要求以 [12 数据开发工作流程](../../00-docs/design/12-data-development-workflow.md) 及 [09 资产契约](../../00-docs/design/09-etl-assets-and-directory-design.md) 为准。缺少环境、权限或运行证据时记录实际限制，不宣称测试、部署或发布通过。
+必要测试通过后导出同一已测试配置，保留原始 Excel，转换 JSON 并同步实际变更的 SQL、依赖及模型引用；Review 后提交 Git。具体操作和证据要求以 [09 数据研发工程化](../../00-docs/design/09-data-engineering.md) 为准。缺少环境、权限或运行证据时记录实际限制，不宣称测试、部署或发布通过。
 
 ## 5. 现场选型与复用
 
@@ -86,7 +86,7 @@ Human 优先通过 DF GUI，Agent 优先使用已核实的 DF API / MCP，在获
 
 源模型缺失时，从获准数据源按需进行 Source Discovery，补充实际表字段及语义知识后再确认选型。可按实际依赖复用 Job 或 Task，组合后须验证必要的完整 Job 及上下游结果。
 
-现场适配与验证完成后，将通用修复和有复用价值的增量回流对应资产，保留确需并行维护的实现及适用条件，不按每家医院复制整套公版。现场选型、独立验证、发布及回流遵循 [06 版本发布与实施复用](../../00-docs/design/06-release-and-implementation-reuse.md) 和 [13 实施验证工作流程](../../00-docs/design/13-implementation-validation-workflow.md)。
+现场适配与验证完成后，将通用修复和有复用价值的增量回流对应资产，保留确需并行维护的实现及适用条件，不按每家医院复制整套公版。现场选型、独立验证、发布及回流遵循 [06 实施验证与持续复用](../../00-docs/design/06-implementation-and-reuse.md)。
 
 ## 6. 按任务获取研发上下文
 
