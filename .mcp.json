@@ -4,7 +4,7 @@
       "type": "http",
       "url": "http://172.17.1.96:8888/dataintegration/mcp",
       "headers": {
-        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2NjA5MjgyOTY2LCJleHAiOjE3OTY2OTU2ODJ9._2QVzdFbOX2V_CM2pjWqF2S7XpV92aOSRBxV3rkNAgL9Y1E4zx8eOW5SDtrhvmBwyRRqaU8zC2EDvheRPOVUYw",
+        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2NzI0OTMyMzAwLCJleHAiOjE3OTY4MTEzMzJ9.7eKI7KPgna8M9JLmzgX_mBPAT9jbYDbcLwlg2uEDCmb4krj4OpChKUQfXxuY3z4UoQQNNpSxbO-9evovl1j3rQ",
         "Accept-system-org": "1"
       }
     },
@@ -12,7 +12,7 @@
       "type": "http",
       "url": "http://172.17.0.150/dataintegration/mcp",
       "headers": {
-        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2NjA4NTQxODU0LCJleHAiOjE3OTY2OTQ5NDF9.iEsDxsXXADgP9C41hoWl9dCMzqlJXxqTzqnHLYQbbkTyznOerq93XTwHgB7P0OqV_vB2TGf2fXunpT-wPjremQ",
+        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2Njk2NjIzMzg1LCJleHAiOjE3OTY3ODMwMjN9.2MFLa-d5AELzKgqE-nRnk9SLUlxqifKF15NhmeI1z0qa8hs_Rb4MZA3b9E1MzUTxmVrRgN7f9hyRVXu8CjQ7Pg",
         "Accept-system-org": "531834332663808"
       }
     }
