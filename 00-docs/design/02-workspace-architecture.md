@@ -18,11 +18,11 @@ Haven 是面向数据产品全生命周期的 AI-Native Data Engineering Workspa
 
 | 建设目标 | 对应架构机制 |
 | --- | --- |
+| AI-Native 化 | 产品级原生能力与体系级专业工作方式相互促进 |
 | 知识资产化 | 可信业务知识、工程资产、语义化路径、版本及渐进积累 |
 | 研发工程化 | 原生工具真实反馈，Edit / Validate / Test / Build / Review |
 | 协作专业化 | Human / Agent / Skill / Tool，必要 Human Gate 与证据交接 |
 | 实施复用化 | 固定版本、最小改动量选型、独立验证与回流 |
-| AI-Native 化 | 产品级原生能力与体系级专业工作方式相互促进 |
 
 ### 建设范围与边界
 
