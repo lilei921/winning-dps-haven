@@ -1,0 +1,20 @@
+{
+  "default_connection": "hdw",
+  "connections": {
+    "hdw": {
+      "description": "HDW PostgreSQL validation database. Copy this file to postgresql_connections.json and maintain values onsite.",
+      "host": "172.16.252.238",
+      "port": 6888,
+      "database": "HOSPITAL_HDW",
+      "user": "dbadmin",
+      "password": "wn@123",
+      "schemas": [
+        "ods_*",
+        "ods_wn_sm",
+        "public"
+      ],
+      "connect_timeout": 10,
+      "statement_timeout_seconds": 60
+    }
+  }
+}

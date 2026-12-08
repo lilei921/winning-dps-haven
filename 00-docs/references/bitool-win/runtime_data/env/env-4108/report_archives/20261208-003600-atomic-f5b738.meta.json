@@ -1,0 +1,21 @@
+{
+  "id": "20261208-003600-atomic-f5b738",
+  "archived_at": "2026-12-08T00:36:00",
+  "env_key": "env-4108",
+  "env_name": "wzzxyy-测试环境",
+  "system": "quality",
+  "scope": "atomic",
+  "start": "2026-01-01",
+  "end": "2026-12-08",
+  "row_count": 1455,
+  "canvas_count": 48,
+  "summary": {
+    "total": 1455,
+    "has_data": 928,
+    "zero": 527,
+    "rate": 63.8,
+    "nonzero": 481,
+    "nonzero_rate": 33.1,
+    "errors": 4
+  }
+}

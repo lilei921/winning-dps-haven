@@ -1,0 +1,15 @@
+{
+  "source_file": "C:\\Users\\Administrator\\Desktop\\ODR_DWS_ADS表清单.xlsx",
+  "profession_count": 43,
+  "profession_ads_dws_row_count": 338,
+  "ads_dws_dependency_row_count": 314,
+  "ads_task_count": 192,
+  "dws_task_count": 182,
+  "files": {
+    "rows_jsonl": "odr_dws_ads_catalog.rows.jsonl",
+    "profession_index": "odr_dws_ads_catalog.profession_index.json",
+    "ads_dependency_index": "odr_dws_ads_catalog.ads_dependency_index.json",
+    "task_index": "odr_dws_ads_catalog.task_index.json",
+    "readme": "README.md"
+  }
+}

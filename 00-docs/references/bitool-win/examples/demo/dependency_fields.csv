@@ -1,0 +1,3 @@
+指标代码,层级,依赖表,依赖字段
+HSI03000001_1,ADS,demo_ads_table,molecule_value
+HSI03000002_1,ADS,demo_ads_table,denominator_value

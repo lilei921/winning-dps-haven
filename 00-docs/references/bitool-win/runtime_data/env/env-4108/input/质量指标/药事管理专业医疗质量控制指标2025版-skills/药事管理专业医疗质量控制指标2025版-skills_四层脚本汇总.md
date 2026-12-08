@@ -1,0 +1,10037 @@
+# 药事管理专业医疗质量控制指标2025版-skills 四层脚本汇总
+
+- 画布名称：药事管理专业医疗质量控制指标2025版-skills
+- screen_id：499128663499689985
+- 画布 ID：499128663499689995
+- 可生成口径数量（原子/派生）：52
+- 四层全部生成指标数量：43
+- 生成时间：2026-12-08 00:00:21
+
+## HSI03033827_1 注册医师人数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033827_1 (注册医师人数)
+-- 表名：ads_phm_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT concat(employee_id)) molecule_value from ads_phm_hrc_d a WHERE time_key between @kssj and @jssj AND registered_doctor_flag in (1) AND on_duty_flag in (1) AND primary_practice_flag in (1);
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033827_1 (注册医师人数)
+-- 表名：DWS_PHM_HRC_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT concat(DWS_PHM_HRC_D.EMPLOYEE_ID)) DWS_VALUE
+FROM ODR60.DWS_PHM_HRC_D DWS_PHM_HRC_D
+WHERE DWS_PHM_HRC_D.IS_DEL = 0
+  AND DWS_PHM_HRC_D.REGISTERED_DOCTOR_FLAG in (1)
+  AND DWS_PHM_HRC_D.ON_DUTY_FLAG in (1)
+  AND DWS_PHM_HRC_D.PRIMARY_PRACTICE_FLAG in (1)
+  AND DWS_PHM_HRC_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033827_1 (注册医师人数)
+-- 数据来源：从 DWS 表 DWS_PHM_HRC_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT concat(PHARM_QCTAG_HRC.EMPLOYEE_ID)) HDW_VALUE
+FROM PHARM_QCTAG_HRC PHARM_QCTAG_HRC
+  WHERE PHARM_QCTAG_HRC.IS_DEL = 0
+  AND CASE WHEN PHARM_QCTAG_HRC.REG_DOC_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_HRC.REG_DOC_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND CASE WHEN PHARM_QCTAG_HRC.ON_DUTY_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_HRC.ON_DUTY_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND CASE WHEN PHARM_QCTAG_HRC.PRI_PRAC_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_HRC.PRI_PRAC_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND TO_TIMESTAMP(PHARM_QCTAG_HRC.STAT_DATE_AT, 'YYYYMMDD') BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033827_1 (注册医师人数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_HRC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_HRC_MAIN AS (
+SELECT DISTINCT
+e.employee_id AS KEY_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.employee_info e
+LEFT JOIN public.basedata_organization org
+ON CAST(e.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+e.is_del = 0
+
+UNION
+SELECT DISTINCT
+e.employee_id AS KEY_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.employee_info e
+INNER JOIN ods_win60.organization_x_employee xemp
+ON xemp.employee_id = e.employee_id
+AND xemp.hospital_soid = e.hospital_soid
+AND xemp.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(e.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+e.is_del = 0
+
+),
+TMP_PHARM_QCTAG_HRC_01_BASE AS (
+SELECT
+    e.employee_id AS EMPLOYEE_ID,
+    CAST(e.employment_type_code AS VARCHAR) AS EMPLOYMENT_TYPE_CODE,
+    CAST(e.employee_status AS VARCHAR) AS EMPLOYEE_STATUS,
+    CAST(e.employment_status AS VARCHAR) AS EMPLOYMENT_STATUS
+FROM TMP_PHARM_QCTAG_HRC_MAIN m
+INNER JOIN ods_win60.employee_info e
+ON e.employee_id = m.KEY_ID
+AND e.is_del = 0
+),
+TMP_PHARM_QCTAG_HRC_99_FINAL AS (
+SELECT
+    TO_CHAR(CURRENT_DATE - 1,
+     'YYYYMMDD') AS STAT_DATE_AT,
+    CAST(b.EMPLOYEE_ID AS VARCHAR) AS EMPLOYEE_ID,
+    CASE 
+WHEN b.EMPLOYMENT_TYPE_CODE IN ('253530',
+     '253531',
+     '253532',
+     '253533',
+     '253534',
+     '253545',
+     '399786181') 
+THEN '98175' 
+ELSE '98176' 
+END AS REG_DOC_FLAG,
+    CASE 
+WHEN b.EMPLOYEE_STATUS = '98360' 
+AND b.EMPLOYMENT_STATUS = '152437' 
+THEN '98175' 
+ELSE '98176' 
+END AS ON_DUTY_FLAG,
+    '98175' AS PRI_PRAC_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_HRC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.STAT_DATE_AT AS STAT_DATE_AT,
+    f.EMPLOYEE_ID AS EMPLOYEE_ID,
+    f.REG_DOC_FLAG AS REG_DOC_FLAG,
+    f.ON_DUTY_FLAG AS ON_DUTY_FLAG,
+    f.PRI_PRAC_FLAG AS PRI_PRAC_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_HRC_99_FINAL f
+)
+SELECT COUNT(DISTINCT concat(TARGET_ROWS.EMPLOYEE_ID)) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND CASE WHEN TARGET_ROWS.REG_DOC_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.REG_DOC_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND CASE WHEN TARGET_ROWS.ON_DUTY_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.ON_DUTY_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND CASE WHEN TARGET_ROWS.PRI_PRAC_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.PRI_PRAC_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND TO_TIMESTAMP(TARGET_ROWS.STAT_DATE_AT, 'YYYYMMDD') BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033828_1 药师人数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033828_1 (药师人数)
+-- 表名：ads_phm_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT employee_id) molecule_value from ads_phm_hrc_d a WHERE time_key between @kssj and @jssj AND pharmacist_flag in (1) AND on_duty_flag in (1);
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033828_1 (药师人数)
+-- 表名：DWS_PHM_HRC_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_PHM_HRC_D.EMPLOYEE_ID) DWS_VALUE
+FROM ODR60.DWS_PHM_HRC_D DWS_PHM_HRC_D
+WHERE DWS_PHM_HRC_D.IS_DEL = 0
+  AND DWS_PHM_HRC_D.PHARMACIST_FLAG in (1)
+  AND DWS_PHM_HRC_D.ON_DUTY_FLAG in (1)
+  AND DWS_PHM_HRC_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033828_1 (药师人数)
+-- 数据来源：从 DWS 表 DWS_PHM_HRC_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT PHARM_QCTAG_HRC.EMPLOYEE_ID) HDW_VALUE
+FROM PHARM_QCTAG_HRC PHARM_QCTAG_HRC
+  WHERE PHARM_QCTAG_HRC.IS_DEL = 0
+  AND CASE WHEN PHARM_QCTAG_HRC.PHARM_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_HRC.PHARM_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND CASE WHEN PHARM_QCTAG_HRC.ON_DUTY_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_HRC.ON_DUTY_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND TO_TIMESTAMP(PHARM_QCTAG_HRC.STAT_DATE_AT, 'YYYYMMDD') BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033828_1 (药师人数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_HRC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_HRC_MAIN AS (
+SELECT DISTINCT
+e.employee_id AS KEY_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.employee_info e
+LEFT JOIN public.basedata_organization org
+ON CAST(e.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+e.is_del = 0
+
+UNION
+SELECT DISTINCT
+e.employee_id AS KEY_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.employee_info e
+INNER JOIN ods_win60.organization_x_employee xemp
+ON xemp.employee_id = e.employee_id
+AND xemp.hospital_soid = e.hospital_soid
+AND xemp.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(e.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+e.is_del = 0
+
+),
+TMP_PHARM_QCTAG_HRC_01_BASE AS (
+SELECT
+    e.employee_id AS EMPLOYEE_ID,
+    CAST(e.employment_type_code AS VARCHAR) AS EMPLOYMENT_TYPE_CODE,
+    CAST(e.employee_status AS VARCHAR) AS EMPLOYEE_STATUS,
+    CAST(e.employment_status AS VARCHAR) AS EMPLOYMENT_STATUS
+FROM TMP_PHARM_QCTAG_HRC_MAIN m
+INNER JOIN ods_win60.employee_info e
+ON e.employee_id = m.KEY_ID
+AND e.is_del = 0
+),
+TMP_PHARM_QCTAG_HRC_99_FINAL AS (
+SELECT
+    TO_CHAR(CURRENT_DATE - 1,
+     'YYYYMMDD') AS STAT_DATE_AT,
+    CAST(b.EMPLOYEE_ID AS VARCHAR) AS EMPLOYEE_ID,
+    CASE 
+WHEN b.EMPLOYMENT_TYPE_CODE = '399695524' 
+THEN '98175' 
+ELSE '98176' 
+END AS PHARM_FLAG,
+    CASE 
+WHEN b.EMPLOYEE_STATUS = '98360' 
+AND b.EMPLOYMENT_STATUS = '152437' 
+THEN '98175' 
+ELSE '98176' 
+END AS ON_DUTY_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_HRC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.STAT_DATE_AT AS STAT_DATE_AT,
+    f.EMPLOYEE_ID AS EMPLOYEE_ID,
+    f.PHARM_FLAG AS PHARM_FLAG,
+    f.ON_DUTY_FLAG AS ON_DUTY_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_HRC_99_FINAL f
+)
+SELECT COUNT(DISTINCT TARGET_ROWS.EMPLOYEE_ID) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND CASE WHEN TARGET_ROWS.PHARM_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.PHARM_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND CASE WHEN TARGET_ROWS.ON_DUTY_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.ON_DUTY_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND TO_TIMESTAMP(TARGET_ROWS.STAT_DATE_AT, 'YYYYMMDD') BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033829_1 临床药师人数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033829_1 (临床药师人数)
+-- 表名：ads_phm_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT concat(employee_id)) molecule_value from ads_phm_hrc_d a WHERE time_key between @kssj and @jssj AND clinical_pharmacist_flag in (1) AND on_duty_flag in (1);
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033829_1 (临床药师人数)
+-- 表名：DWS_PHM_HRC_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT concat(DWS_PHM_HRC_D.EMPLOYEE_ID)) DWS_VALUE
+FROM ODR60.DWS_PHM_HRC_D DWS_PHM_HRC_D
+WHERE DWS_PHM_HRC_D.IS_DEL = 0
+  AND DWS_PHM_HRC_D.CLINICAL_PHARMACIST_FLAG in (1)
+  AND DWS_PHM_HRC_D.ON_DUTY_FLAG in (1)
+  AND DWS_PHM_HRC_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033829_1 (临床药师人数)
+-- 数据来源：从 DWS 表 DWS_PHM_HRC_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT concat(PHARM_QCTAG_HRC.EMPLOYEE_ID)) HDW_VALUE
+FROM PHARM_QCTAG_HRC PHARM_QCTAG_HRC
+  WHERE PHARM_QCTAG_HRC.IS_DEL = 0
+  AND CASE WHEN PHARM_QCTAG_HRC.CLI_PHARM_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_HRC.CLI_PHARM_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND CASE WHEN PHARM_QCTAG_HRC.ON_DUTY_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_HRC.ON_DUTY_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND TO_TIMESTAMP(PHARM_QCTAG_HRC.STAT_DATE_AT, 'YYYYMMDD') BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033829_1 (临床药师人数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_HRC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_HRC_MAIN AS (
+SELECT DISTINCT
+e.employee_id AS KEY_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.employee_info e
+LEFT JOIN public.basedata_organization org
+ON CAST(e.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+e.is_del = 0
+
+UNION
+SELECT DISTINCT
+e.employee_id AS KEY_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.employee_info e
+INNER JOIN ods_win60.organization_x_employee xemp
+ON xemp.employee_id = e.employee_id
+AND xemp.hospital_soid = e.hospital_soid
+AND xemp.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(e.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+e.is_del = 0
+
+),
+TMP_PHARM_QCTAG_HRC_02_ORG AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(o.org_type_code AS VARCHAR) AS ORG_TYPE_CODE
+FROM TMP_PHARM_QCTAG_HRC_MAIN m
+INNER JOIN ods_win60.organization_x_employee xemp
+ON xemp.employee_id = m.KEY_ID
+AND xemp.is_del = 0
+INNER JOIN ods_win60.organization o
+ON o.org_id = xemp.org_id
+AND o.is_del = 0
+ORDER BY
+m.KEY_ID,
+o.org_id
+),
+TMP_PHARM_QCTAG_HRC_01_BASE AS (
+SELECT
+    e.employee_id AS EMPLOYEE_ID,
+    CAST(e.employment_type_code AS VARCHAR) AS EMPLOYMENT_TYPE_CODE,
+    CAST(e.employee_status AS VARCHAR) AS EMPLOYEE_STATUS,
+    CAST(e.employment_status AS VARCHAR) AS EMPLOYMENT_STATUS,
+    o.ORG_TYPE_CODE AS ORG_TYPE_CODE
+FROM TMP_PHARM_QCTAG_HRC_MAIN m
+INNER JOIN ods_win60.employee_info e
+ON e.employee_id = m.KEY_ID
+AND e.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_HRC_02_ORG o
+ON o.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_HRC_99_FINAL AS (
+SELECT
+    TO_CHAR(CURRENT_DATE - 1,
+     'YYYYMMDD') AS STAT_DATE_AT,
+    CAST(b.EMPLOYEE_ID AS VARCHAR) AS EMPLOYEE_ID,
+    CASE 
+WHEN b.EMPLOYMENT_TYPE_CODE = '399695524' 
+AND b.ORG_TYPE_CODE = '230267' 
+THEN '98175' 
+ELSE '98176' 
+END AS CLI_PHARM_FLAG,
+    CASE 
+WHEN b.EMPLOYEE_STATUS = '98360' 
+AND b.EMPLOYMENT_STATUS = '152437' 
+THEN '98175' 
+ELSE '98176' 
+END AS ON_DUTY_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_HRC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.STAT_DATE_AT AS STAT_DATE_AT,
+    f.EMPLOYEE_ID AS EMPLOYEE_ID,
+    f.CLI_PHARM_FLAG AS CLI_PHARM_FLAG,
+    f.ON_DUTY_FLAG AS ON_DUTY_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_HRC_99_FINAL f
+)
+SELECT COUNT(DISTINCT concat(TARGET_ROWS.EMPLOYEE_ID)) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND CASE WHEN TARGET_ROWS.CLI_PHARM_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.CLI_PHARM_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND CASE WHEN TARGET_ROWS.ON_DUTY_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.ON_DUTY_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND TO_TIMESTAMP(TARGET_ROWS.STAT_DATE_AT, 'YYYYMMDD') BETWEEN @kssj AND @jssj;
+```
+
+## HSI03032595_1 实际开放床位数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=未生成，ODS=未生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032595_1 (实际开放床位数)
+-- 表名：ads_inp_bed_service_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT concat(bed_service_id)) molecule_value from ads_inp_bed_service_d a WHERE time_key between @kssj and @jssj AND open_bed_flag in (1);
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03032595_1 (实际开放床位数)
+-- 表名：DWS_INP_BED_SERVICE_NEW_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT concat(DWS_INP_BED_SERVICE_NEW_D.BED_SERVICE_ID)) DWS_VALUE
+FROM DWS_INP_BED_SERVICE_NEW_D DWS_INP_BED_SERVICE_NEW_D
+WHERE DWS_INP_BED_SERVICE_NEW_D.IS_DEL = 0
+  AND DWS_INP_BED_SERVICE_NEW_D.OPEN_BED_FLAG in (1)
+  AND DWS_INP_BED_SERVICE_NEW_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;
+```
+
+### 未生成说明
+
+HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL
+
+## HSI03033830_1 门诊处方审核数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033830_1 (门诊处方审核数)
+-- 表名：ads_phm_opx_aud_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(op_aud_rx_cnt) molecule_value from ads_phm_opx_aud_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033830_1 (门诊处方审核数)
+-- 表名：DWS_PHM_OPX_AUD_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_OPX_AUD_D.OP_RX_FLAG = 1 AND DWS_PHM_OPX_AUD_D.PRE_CHARGE_AUDIT_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_OPX_AUD_D DWS_PHM_OPX_AUD_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_OPX_AUD_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_OPX_AUD_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_OPX_AUD_D.IS_DEL = 0
+  AND DWS_PHM_OPX_AUD_D.AUDIT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033830_1 (门诊处方审核数)
+-- 数据来源：从 DWS 表 DWS_PHM_OPX_AUD_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_AUD.OP_RX_FLAG = '98175' AND PHARM_QCTAG_OUTP_AUD.PRE_CHARGE_AUDIT_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_AUD PHARM_QCTAG_OUTP_AUD
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_AUD.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_AUD.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_AUD.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_AUD.AUDIT_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033830_1 (门诊处方审核数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_AUD 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_AUD_MAIN AS (
+SELECT DISTINCT
+p.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_clientprescriptionop p
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+
+UNION
+SELECT DISTINCT
+p.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_clientprescriptionop p
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+
+),
+TMP_PHARM_QCTAG_OUTP_AUD_02_RX AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(a.admintype AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    p.date AS RECIPE_DATE,
+    CASE 
+WHEN MAX(
+CASE 
+WHEN COALESCE(p.audittimes,
+     0) > 0 
+OR COALESCE(CAST(p.auditstatus AS VARCHAR),
+     '') <> '' 
+OR COALESCE(p.onlinepharmacistname,
+     '') <> '' 
+THEN 1 
+ELSE 0 
+END) OVER (PARTITION BY m.KEY_ID) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS PRE_CHARGE_AUDIT_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_AUD_MAIN m
+INNER JOIN ods_ys.hos_clientprescriptionop p
+ON p.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+ORDER BY
+m.KEY_ID,
+p.date DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_AUD_01_BASE AS (
+SELECT
+    r.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    r.RECIPE_DATE AS RECIPE_DATE,
+    r.PRE_CHARGE_AUDIT_FLAG AS PRE_CHARGE_AUDIT_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_AUD_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_AUD_02_RX r
+ON r.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_AUD_99_FINAL AS (
+SELECT
+    b.RECIPE_DATE AS AUDIT_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '') <> '200' 
+THEN '98175' 
+ELSE '98176' 
+END AS OP_RX_FLAG,
+    b.PRE_CHARGE_AUDIT_FLAG AS PRE_CHARGE_AUDIT_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_AUD_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.AUDIT_AT AS AUDIT_AT,
+    f.OP_RX_FLAG AS OP_RX_FLAG,
+    f.PRE_CHARGE_AUDIT_FLAG AS PRE_CHARGE_AUDIT_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_AUD_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.OP_RX_FLAG = '98175' AND TARGET_ROWS.PRE_CHARGE_AUDIT_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.AUDIT_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033831_1 门诊处方单张数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033831_1 (门诊处方单张数)
+-- 表名：ads_phm_opx_aud_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(op_rx_cnt) molecule_value from ads_phm_opx_aud_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033831_1 (门诊处方单张数)
+-- 表名：DWS_PHM_OPX_AUD_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_OPX_AUD_D.OP_RX_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_OPX_AUD_D DWS_PHM_OPX_AUD_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_OPX_AUD_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_OPX_AUD_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_OPX_AUD_D.IS_DEL = 0
+  AND DWS_PHM_OPX_AUD_D.AUDIT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033831_1 (门诊处方单张数)
+-- 数据来源：从 DWS 表 DWS_PHM_OPX_AUD_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_AUD.OP_RX_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_AUD PHARM_QCTAG_OUTP_AUD
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_AUD.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_AUD.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_AUD.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_AUD.AUDIT_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033831_1 (门诊处方单张数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_AUD 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_AUD_MAIN AS (
+SELECT DISTINCT
+p.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_clientprescriptionop p
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+
+UNION
+SELECT DISTINCT
+p.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_clientprescriptionop p
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+
+),
+TMP_PHARM_QCTAG_OUTP_AUD_02_RX AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(a.admintype AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    p.date AS RECIPE_DATE
+FROM TMP_PHARM_QCTAG_OUTP_AUD_MAIN m
+INNER JOIN ods_ys.hos_clientprescriptionop p
+ON p.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+ORDER BY
+m.KEY_ID,
+p.date DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_AUD_01_BASE AS (
+SELECT
+    r.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    r.RECIPE_DATE AS RECIPE_DATE
+FROM TMP_PHARM_QCTAG_OUTP_AUD_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_AUD_02_RX r
+ON r.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_AUD_99_FINAL AS (
+SELECT
+    b.RECIPE_DATE AS AUDIT_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '') <> '200' 
+THEN '98175' 
+ELSE '98176' 
+END AS OP_RX_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_AUD_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.AUDIT_AT AS AUDIT_AT,
+    f.OP_RX_FLAG AS OP_RX_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_AUD_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.OP_RX_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.AUDIT_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033832_1 急诊处方审核数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033832_1 (急诊处方审核数)
+-- 表名：ads_phm_opx_aud_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(emg_aud_rx_cnt) molecule_value from ads_phm_opx_aud_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033832_1 (急诊处方审核数)
+-- 表名：DWS_PHM_OPX_AUD_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_OPX_AUD_D.EMG_RX_FLAG = 1 AND DWS_PHM_OPX_AUD_D.PRE_CHARGE_AUDIT_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_OPX_AUD_D DWS_PHM_OPX_AUD_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_OPX_AUD_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_OPX_AUD_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_OPX_AUD_D.IS_DEL = 0
+  AND DWS_PHM_OPX_AUD_D.AUDIT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033832_1 (急诊处方审核数)
+-- 数据来源：从 DWS 表 DWS_PHM_OPX_AUD_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_AUD.EMG_RX_FLAG = '98175' AND PHARM_QCTAG_OUTP_AUD.PRE_CHARGE_AUDIT_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_AUD PHARM_QCTAG_OUTP_AUD
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_AUD.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_AUD.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_AUD.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_AUD.AUDIT_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033832_1 (急诊处方审核数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_AUD 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_AUD_MAIN AS (
+SELECT DISTINCT
+p.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_clientprescriptionop p
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+
+UNION
+SELECT DISTINCT
+p.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_clientprescriptionop p
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+
+),
+TMP_PHARM_QCTAG_OUTP_AUD_02_RX AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(a.admintype AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    p.date AS RECIPE_DATE,
+    CASE 
+WHEN MAX(
+CASE 
+WHEN COALESCE(p.audittimes,
+     0) > 0 
+OR COALESCE(CAST(p.auditstatus AS VARCHAR),
+     '') <> '' 
+OR COALESCE(p.onlinepharmacistname,
+     '') <> '' 
+THEN 1 
+ELSE 0 
+END) OVER (PARTITION BY m.KEY_ID) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS PRE_CHARGE_AUDIT_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_AUD_MAIN m
+INNER JOIN ods_ys.hos_clientprescriptionop p
+ON p.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+ORDER BY
+m.KEY_ID,
+p.date DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_AUD_01_BASE AS (
+SELECT
+    r.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    r.RECIPE_DATE AS RECIPE_DATE,
+    r.PRE_CHARGE_AUDIT_FLAG AS PRE_CHARGE_AUDIT_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_AUD_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_AUD_02_RX r
+ON r.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_AUD_99_FINAL AS (
+SELECT
+    b.RECIPE_DATE AS AUDIT_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '') = '200' 
+THEN '98175' 
+ELSE '98176' 
+END AS EMG_RX_FLAG,
+    b.PRE_CHARGE_AUDIT_FLAG AS PRE_CHARGE_AUDIT_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_AUD_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.AUDIT_AT AS AUDIT_AT,
+    f.EMG_RX_FLAG AS EMG_RX_FLAG,
+    f.PRE_CHARGE_AUDIT_FLAG AS PRE_CHARGE_AUDIT_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_AUD_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.EMG_RX_FLAG = '98175' AND TARGET_ROWS.PRE_CHARGE_AUDIT_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.AUDIT_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033833_1 急诊药品处方单数
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033833_1 (急诊药品处方单数)
+-- 表名：ads_phm_opx_aud_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(emg_rx_cnt) molecule_value from ads_phm_opx_aud_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033833_1 (急诊药品处方单数)
+-- 表名：DWS_PHM_OPX_AUD_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_OPX_AUD_D.EMG_RX_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_OPX_AUD_D DWS_PHM_OPX_AUD_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_OPX_AUD_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_OPX_AUD_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_OPX_AUD_D.IS_DEL = 0
+  AND DWS_PHM_OPX_AUD_D.AUDIT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033833_1 (急诊药品处方单数)
+-- 数据来源：从 DWS 表 DWS_PHM_OPX_AUD_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_AUD.EMG_RX_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_AUD PHARM_QCTAG_OUTP_AUD
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_AUD.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_AUD.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_AUD.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_AUD.AUDIT_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033833_1 (急诊药品处方单数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_AUD 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_AUD_MAIN AS (
+SELECT DISTINCT
+p.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_clientprescriptionop p
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+
+UNION
+SELECT DISTINCT
+p.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_clientprescriptionop p
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+
+),
+TMP_PHARM_QCTAG_OUTP_AUD_02_RX AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(a.admintype AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    p.date AS RECIPE_DATE
+FROM TMP_PHARM_QCTAG_OUTP_AUD_MAIN m
+INNER JOIN ods_ys.hos_clientprescriptionop p
+ON p.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_clientadmissionop a
+ON a.id = p.adminid
+WHERE
+COALESCE(p.deleted,
+     0) = 0
+AND p.isnew = 1
+ORDER BY
+m.KEY_ID,
+p.date DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_AUD_01_BASE AS (
+SELECT
+    r.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    r.RECIPE_DATE AS RECIPE_DATE
+FROM TMP_PHARM_QCTAG_OUTP_AUD_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_AUD_02_RX r
+ON r.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_AUD_99_FINAL AS (
+SELECT
+    b.RECIPE_DATE AS AUDIT_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '') = '200' 
+THEN '98175' 
+ELSE '98176' 
+END AS EMG_RX_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_AUD_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.AUDIT_AT AS AUDIT_AT,
+    f.EMG_RX_FLAG AS EMG_RX_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_AUD_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.EMG_RX_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.AUDIT_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033834_1 出院患者审核用药医嘱条目数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033834_1 (出院患者审核用药医嘱条目数)
+-- 表名：ads_phm_ipx_aud_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(aud_drug_order_item_cnt) molecule_value from ads_phm_ipx_aud_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033834_1 (出院患者审核用药医嘱条目数)
+-- 表名：DWS_PHM_IPX_AUD_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_IPX_AUD_D.PRE_CHARGE_AUDIT_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_IPX_AUD_D DWS_PHM_IPX_AUD_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_PHM_IPX_AUD_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_PHM_IPX_AUD_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_IPX_AUD_D.IS_DEL = 0
+  AND DWS_PHM_IPX_AUD_D.AUDIT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033834_1 (出院患者审核用药医嘱条目数)
+-- 数据来源：从 DWS 表 DWS_PHM_IPX_AUD_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_AUD.PRE_CHARGE_AUDIT_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD
+  WHERE PHARM_QCTAG_INP_AUD.IS_DEL = 0
+  AND PHARM_QCTAG_INP_AUD.AUDIT_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033834_1 (出院患者审核用药医嘱条目数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_AUD 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_AUD_MAIN AS (
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.encounter_id = ie.encounter_id
+AND cli.hospital_soid = ie.hospital_soid
+AND cli.is_del = 0
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.cli_order_id = cli.cli_order_id
+AND oi.hospital_soid = cli.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inp_cli_order_item oi
+INNER JOIN ods_ys.hos_clientdrugip dip
+ON dip.name = oi.cs_name
+INNER JOIN ods_ys.hos_clientprescriptionip hpi
+ON hpi.adminid = dip.adminid
+AND hpi.presno = dip.presno
+INNER JOIN ods_ys.hos_clientadmissionip hai
+ON hai.id = hpi.adminid
+WHERE
+COALESCE(dip.deleted,
+     0) = 0
+AND COALESCE(hpi.deleted,
+     0) = 0
+AND COALESCE(hai.deleted,
+     0) = 0
+AND hpi.isnew = 1
+),
+TMP_PHARM_QCTAG_INP_AUD_02_ITEM AS (
+SELECT DISTINCT ON (m.CLI_ORDER_ITEM_ID)
+    m.CLI_ORDER_ITEM_ID AS KEY_ID,
+    hpi.date AS AUDIT_AT,
+    CASE 
+WHEN MAX(
+CASE 
+WHEN hai.id IS NOT NULL 
+THEN 1 
+ELSE 0 
+END)
+OVER (PARTITION BY m.CLI_ORDER_ITEM_ID) = 1
+THEN '98175' 
+ELSE '98176' 
+END AS AUDITED_FLAG
+FROM TMP_PHARM_QCTAG_INP_AUD_MAIN m
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.cli_order_item_id = m.CLI_ORDER_ITEM_ID
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = oi.encounter_id
+AND ie.hospital_soid = oi.hospital_soid
+AND ie.is_del = 0
+LEFT JOIN ods_ys.hos_clientdrugip dip
+ON dip.name = oi.cs_name
+LEFT JOIN ods_ys.hos_clientprescriptionip hpi
+ON hpi.adminid = dip.adminid
+AND hpi.presno = dip.presno
+LEFT JOIN ods_ys.hos_clientadmissionip hai
+ON hai.id = hpi.adminid
+AND hai.inhosno = ie.imrn
+WHERE
+oi.goods_id IS NOT NULL
+AND COALESCE(dip.deleted,
+     0) = 0
+AND COALESCE(hpi.deleted,
+     0) = 0
+AND COALESCE(hai.deleted,
+     0) = 0
+AND hpi.isnew = 1
+ORDER BY
+m.CLI_ORDER_ITEM_ID,
+hpi.date DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_INP_AUD_01_BASE AS (
+SELECT
+    v.AUDIT_AT AS AUDIT_AT,
+    v.AUDITED_FLAG AS AUDITED_FLAG
+FROM TMP_PHARM_QCTAG_INP_AUD_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_INP_AUD_02_ITEM v
+ON v.KEY_ID = m.CLI_ORDER_ITEM_ID
+),
+TMP_PHARM_QCTAG_INP_AUD_99_FINAL AS (
+SELECT
+    b.AUDIT_AT AS AUDIT_AT,
+    b.AUDITED_FLAG AS PRE_CHARGE_AUDIT_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_AUD_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.AUDIT_AT AS AUDIT_AT,
+    f.PRE_CHARGE_AUDIT_FLAG AS PRE_CHARGE_AUDIT_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_AUD_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.PRE_CHARGE_AUDIT_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.AUDIT_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033835_1 出院患者用药医嘱条目数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033835_1 (出院患者用药医嘱条目数)
+-- 表名：ads_phm_ipx_aud_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(drug_order_item_cnt) molecule_value from ads_phm_ipx_aud_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033835_1 (出院患者用药医嘱条目数)
+-- 表名：DWS_PHM_IPX_AUD_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(COALESCE(DWS_METRIC_ROW.DWS_METRIC_VALUE, 0)) DWS_VALUE
+FROM (
+SELECT COUNT(DWS_PHM_IPX_AUD_D.CLI_ORDER_ITEM_ID) DWS_METRIC_VALUE
+FROM ODR60.DWS_PHM_IPX_AUD_D DWS_PHM_IPX_AUD_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_PHM_IPX_AUD_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_PHM_IPX_AUD_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_IPX_AUD_D.IS_DEL = 0
+  AND DWS_PHM_IPX_AUD_D.AUDIT_AT BETWEEN @kssj AND @jssj
+GROUP BY
+    DWS_PHM_IPX_AUD_D.HOSPITAL_KEY,
+    WNBI_DATE(DWS_PHM_IPX_AUD_D.AUDIT_AT),
+    DWS_INP_ENCOUNTER_D.CURRENT_DEPT_KEY,
+    DWS_PHM_IPX_AUD_D.HOSPITAL_SOID,
+    DWS_PHM_IPX_AUD_D.SYS_SOID,
+    DWS_INP_ENCOUNTER_D.ENCOUNTER_TYPE_KEY,
+    DWS_INP_ENCOUNTER_D.GENDER_KEY,
+    DWS_INP_ENCOUNTER_D.ADDR_PROVINCE_KEY,
+    DWS_INP_ENCOUNTER_D.ADDR_CITY_KEY,
+    DWS_INP_ENCOUNTER_D.ADDR_COUNTY_KEY,
+    DWS_INP_ENCOUNTER_D.MEDINSUR_CATEGORY_KEY,
+    COALESCE(DWS_INP_ENCOUNTER_D.CURRENT_MEDICAL_GROUP_KEY, 0),
+    DWS_INP_ENCOUNTER_D.CURRENT_ATTEND_DOCTOR_KEY,
+    COALESCE(DWS_INP_ENCOUNTER_D.CURRENT_WARD_KEY, 0),
+    COALESCE(DWS_INP_ENCOUNTER_D.DISCHARGE_OUTCOME_KEY, 0),
+    DWS_INP_ENCOUNTER_D.DISCHARGE_DIAG_KEY,
+    DWS_PHM_IPX_AUD_D.AUDIT_DOCTOR_KEY) DWS_METRIC_ROW;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033835_1 (出院患者用药医嘱条目数)
+-- 数据来源：从 DWS 表 DWS_PHM_IPX_AUD_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(COALESCE(HDW_METRIC_ROW.HDW_METRIC_VALUE, 0)) HDW_VALUE
+FROM (
+SELECT COUNT(SRC.CLI_ORDER_ITEM_ID) HDW_METRIC_VALUE
+FROM (
+SELECT
+    TMP.SYS_SOID AS SYS_SOID,
+    PHARM_QCTAG_INP_AUD.HOSPITAL_SOID AS HOSPITAL_SOID,
+    CAST(PHARM_QCTAG_INP_AUD.IS_DEL AS NUMERIC(4,0)) AS IS_DEL,
+    PHARM_QCTAG_INP_AUD.CLI_ORDER_ITEM_ID AS CLI_ORDER_ITEM_ID,
+    PHARM_QCTAG_INP_AUD.AUDIT_AT AS AUDIT_AT
+FROM (
+SELECT
+    PHARM_QCTAG_INP_AUD.CLI_ORDER_ITEM_ID,
+    PHARM_QCTAG_INP_AUD.ENCOUNTER_ID,
+    PHARM_QCTAG_INP_AUD.PERSON_ID,
+    PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID,
+    PHARM_QCTAG_INP_AUD.SYS_SOID
+FROM PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD
+WHERE PHARM_QCTAG_INP_AUD.CLI_ORDER_ITEM_ID IS NOT NULL AND PHARM_QCTAG_INP_AUD.ENCOUNTER_ID IS NOT NULL
+) TMP
+INNER JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD
+    ON TMP.CLI_ORDER_ITEM_ID = PHARM_QCTAG_INP_AUD.CLI_ORDER_ITEM_ID
+    AND CAST(TMP.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(TMP.SYS_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.SYS_SOID AS varchar)
+) SRC
+  WHERE SRC.IS_DEL = 0
+  AND SRC.AUDIT_AT BETWEEN @kssj AND @jssj
+GROUP BY CAST(SRC.AUDIT_AT AS date), SRC.HOSPITAL_SOID, SRC.SYS_SOID
+) HDW_METRIC_ROW
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033835_1 (出院患者用药医嘱条目数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_AUD 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_AUD_MAIN AS (
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.encounter_id = ie.encounter_id
+AND cli.hospital_soid = ie.hospital_soid
+AND cli.is_del = 0
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.cli_order_id = cli.cli_order_id
+AND oi.hospital_soid = cli.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inp_cli_order_item oi
+INNER JOIN ods_ys.hos_clientdrugip dip
+ON dip.name = oi.cs_name
+INNER JOIN ods_ys.hos_clientprescriptionip hpi
+ON hpi.adminid = dip.adminid
+AND hpi.presno = dip.presno
+INNER JOIN ods_ys.hos_clientadmissionip hai
+ON hai.id = hpi.adminid
+WHERE
+COALESCE(dip.deleted,
+     0) = 0
+AND COALESCE(hpi.deleted,
+     0) = 0
+AND COALESCE(hai.deleted,
+     0) = 0
+AND hpi.isnew = 1
+),
+TMP_PHARM_QCTAG_INP_AUD_02_ITEM AS (
+SELECT DISTINCT ON (m.CLI_ORDER_ITEM_ID)
+m.CLI_ORDER_ITEM_ID AS KEY_ID,
+CAST(oi.cli_order_id AS VARCHAR) AS CLI_ORDER_ID,
+oi.encounter_id AS ENCOUNTER_ID,
+CAST(ie.encounter_type_code AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+CAST(ie.person_id AS VARCHAR) AS PERSON_ID,
+ie.full_name AS FULL_NAME,
+ie.birth_date AS BIRTH_DATE,
+CAST(ie.gender_code AS VARCHAR) AS GENDER_CODE,
+cli.prescribed_at AS PRESCRIBED_AT,
+cli.prescribing_doctor_no AS DOCTOR_CODE,
+cli.prescribing_doctor_name AS DOCTOR_NAME,
+CAST(cli.prescribing_dept_id AS VARCHAR) AS DEPT_CODE,
+dept.org_name AS DEPT_NAME,
+oi.cs_id AS DRUG_CODE,
+oi.cs_no AS DRUG_NO,
+oi.cs_name AS DRUG_NAME,
+CAST(oi.cs_type_code AS VARCHAR) AS CS_TYPE_CODE,
+CASE 
+WHEN MAX(
+CASE 
+WHEN COALESCE(oi.order_item_content,
+     '') ~ '(输液|静脉)' 
+THEN 1 
+ELSE 0 
+END)
+OVER (PARTITION BY m.CLI_ORDER_ITEM_ID) = 1
+THEN '98175' 
+ELSE '98176' 
+END AS INFUSION_FLAG,
+CAST(oi.antibactrl_level_code AS VARCHAR) AS AB_LEVEL_CODE,
+oi.prevent_at AS ABX_PROPHY_AT,
+CAST(cli.cli_order_status AS VARCHAR) AS ORDER_STATUS,
+COALESCE(NULLIF(hpi.onlinepharmacistname,
+     ''),
+     hpi.pharname) AS PHARMACIST,
+hpi.date AS AUDIT_AT,
+CASE 
+WHEN MAX(
+CASE 
+WHEN hai.id IS NOT NULL 
+THEN 1 
+ELSE 0 
+END)
+OVER (PARTITION BY m.CLI_ORDER_ITEM_ID) = 1
+THEN '98175' 
+ELSE '98176' 
+END AS AUDITED_FLAG,
+GREATEST(oi.lake_modified_at,
+     cli.lake_modified_at) AS LAKE_MODIFIED_AT
+FROM TMP_PHARM_QCTAG_INP_AUD_MAIN m
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.cli_order_item_id = m.CLI_ORDER_ITEM_ID
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = oi.encounter_id
+AND ie.hospital_soid = oi.hospital_soid
+AND ie.is_del = 0
+LEFT JOIN ods_win60.organization dept
+ON dept.org_id = cli.prescribing_dept_id
+AND dept.hospital_soid = oi.hospital_soid
+AND dept.is_del = 0
+LEFT JOIN ods_ys.hos_clientdrugip dip
+ON dip.name = oi.cs_name
+LEFT JOIN ods_ys.hos_clientprescriptionip hpi
+ON hpi.adminid = dip.adminid
+AND hpi.presno = dip.presno
+LEFT JOIN ods_ys.hos_clientadmissionip hai
+ON hai.id = hpi.adminid
+AND hai.inhosno = ie.imrn
+WHERE
+oi.goods_id IS NOT NULL
+AND COALESCE(dip.deleted,
+     0) = 0
+AND COALESCE(hpi.deleted,
+     0) = 0
+AND COALESCE(hai.deleted,
+     0) = 0
+AND hpi.isnew = 1
+ORDER BY
+m.CLI_ORDER_ITEM_ID,
+hpi.date DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_INP_AUD_01_BASE AS (
+SELECT
+m.CLI_ORDER_ITEM_ID AS CLI_ORDER_ITEM_ID,
+v.CLI_ORDER_ID AS CLI_ORDER_ID,
+v.ENCOUNTER_ID AS ENCOUNTER_ID,
+v.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+v.PERSON_ID AS PERSON_ID,
+v.FULL_NAME AS FULL_NAME,
+v.BIRTH_DATE AS BIRTH_DATE,
+v.GENDER_CODE AS GENDER_CODE,
+v.PRESCRIBED_AT AS PRESCRIBED_AT,
+v.DOCTOR_CODE AS DOCTOR_CODE,
+v.DOCTOR_NAME AS DOCTOR_NAME,
+v.DEPT_CODE AS DEPT_CODE,
+v.DEPT_NAME AS DEPT_NAME,
+v.DRUG_CODE AS DRUG_CODE,
+v.DRUG_NO AS DRUG_NO,
+v.DRUG_NAME AS DRUG_NAME,
+v.CS_TYPE_CODE AS CS_TYPE_CODE,
+v.INFUSION_FLAG AS INFUSION_FLAG,
+v.AB_LEVEL_CODE AS AB_LEVEL_CODE,
+v.ABX_PROPHY_AT AS ABX_PROPHY_AT,
+v.ORDER_STATUS AS ORDER_STATUS,
+v.PHARMACIST AS PHARMACIST,
+v.AUDIT_AT AS AUDIT_AT,
+v.AUDITED_FLAG AS AUDITED_FLAG,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+v.LAKE_MODIFIED_AT AS LAKE_MODIFIED_AT
+FROM TMP_PHARM_QCTAG_INP_AUD_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_INP_AUD_02_ITEM v
+ON v.KEY_ID = m.CLI_ORDER_ITEM_ID
+),
+TMP_PHARM_QCTAG_INP_AUD_99_FINAL AS (
+SELECT
+CAST(b.CLI_ORDER_ITEM_ID AS VARCHAR) AS CLI_ORDER_ITEM_ID,
+b.CLI_ORDER_ID AS CLI_ORDER_ID,
+CAST(b.ENCOUNTER_ID AS VARCHAR) AS ENCOUNTER_ID,
+b.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+et_vs.value_no AS ENCOUNTER_TYPE_NO,
+et_vs.value_desc AS ENCOUNTER_TYPE_NAME,
+b.PERSON_ID AS PERSON_ID,
+b.FULL_NAME AS FULL_NAME,
+b.BIRTH_DATE AS BIRTH_DATE,
+b.GENDER_CODE AS GENDER_CODE,
+gd_vs.value_no AS GENDER_NO,
+gd_vs.value_desc AS GENDER_NAME,
+b.PRESCRIBED_AT AS PRESCRIBED_AT,
+b.DOCTOR_CODE AS RECIPE_DOC_BY,
+b.DOCTOR_CODE AS RECIPE_DOC_BY_NO,
+b.DOCTOR_NAME AS RECIPE_DOC_BY_NAME,
+b.DEPT_CODE AS RECIPE_DEPT_ID,
+b.DEPT_CODE AS RECIPE_DEPT_NO,
+b.DEPT_NAME AS RECIPE_DEPT_NAME,
+b.PHARMACIST AS AUDIT_BY,
+b.PHARMACIST AS AUDIT_BY_NO,
+b.PHARMACIST AS AUDIT_BY_NAME,
+b.AUDIT_AT AS AUDIT_AT,
+b.PRESCRIBED_AT AS STAT_DATE,
+b.CS_TYPE_CODE AS MED_TYPE_CODE,
+b.CS_TYPE_CODE AS MED_TYPE_NO,
+COALESCE(mt_vs.value_desc,
+     b.CS_TYPE_CODE) AS MED_TYPE_NAME,
+b.DRUG_CODE AS MEDICINE_ID,
+b.DRUG_NO AS MEDICINE_PRIMARY_NO,
+b.DRUG_NAME AS MEDICINE_NAME,
+b.AUDITED_FLAG AS PRE_CHARGE_AUDIT_FLAG,
+CASE 
+WHEN b.ABX_PROPHY_AT IS NOT NULL 
+AND COALESCE(b.AB_LEVEL_CODE,
+     '') <> '263885' 
+THEN '98175' 
+ELSE '98176' 
+END AS ABX_PROPHY_FLAG,
+CASE 
+WHEN b.ABX_PROPHY_AT IS NOT NULL 
+AND b.PRESCRIBED_AT IS NOT NULL 
+THEN ROUND((EXTRACT(EPOCH 
+FROM (b.PRESCRIBED_AT - b.ABX_PROPHY_AT)) / 3600.0)::numeric,
+     2) 
+ELSE CAST(0 AS numeric(9,
+     2)) 
+END AS ABX_PROPHY_HOURS,
+b.INFUSION_FLAG AS INFUSION_FLAG,
+b.ORDER_STATUS AS CURRENT_STATUS,
+b.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+b.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM TMP_PHARM_QCTAG_INP_AUD_01_BASE b
+LEFT JOIN public.value_set et_vs
+ON CAST(b.ENCOUNTER_TYPE_CODE AS VARCHAR) = et_vs.value_id
+LEFT JOIN public.value_set gd_vs
+ON CAST(b.GENDER_CODE AS VARCHAR) = gd_vs.value_id
+LEFT JOIN public.value_set mt_vs
+ON CAST(b.CS_TYPE_CODE AS VARCHAR) = mt_vs.value_id
+)
+SELECT COUNT(TMP_PHARM_QCTAG_INP_AUD_99_FINAL.CLI_ORDER_ITEM_ID) ODS_VALUE
+FROM TMP_PHARM_QCTAG_INP_AUD_99_FINAL TMP_PHARM_QCTAG_INP_AUD_99_FINAL
+  WHERE CAST(TMP_PHARM_QCTAG_INP_AUD_99_FINAL.IS_DEL AS NUMERIC(4,0)) = 0
+  AND TMP_PHARM_QCTAG_INP_AUD_99_FINAL.AUDIT_AT BETWEEN @kssj AND @jssj
+  AND TMP_PHARM_QCTAG_INP_AUD_99_FINAL.CLI_ORDER_ITEM_ID IS NOT NULL
+  AND TMP_PHARM_QCTAG_INP_AUD_99_FINAL.ENCOUNTER_ID IS NOT NULL;
+```
+
+## HSI03033836_1 门诊处方点评数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033836_1 (门诊处方点评数)
+-- 表名：ads_phm_pdm_rev_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(op_rev_rx_cnt) molecule_value from ads_phm_pdm_rev_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033836_1 (门诊处方点评数)
+-- 表名：DWS_PHM_PDM_REV_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_PDM_REV_D.OP_RX_FLAG = 1 AND DWS_PHM_PDM_REV_D.REVIEWED_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_PDM_REV_D DWS_PHM_PDM_REV_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_PDM_REV_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_PDM_REV_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_PDM_REV_D.IS_DEL = 0
+  AND DWS_PHM_PDM_REV_D.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033836_1 (门诊处方点评数)
+-- 数据来源：从 DWS 表 DWS_PHM_PDM_REV_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_REVW.OP_RX_FLAG = '98175' AND PHARM_QCTAG_OUTP_REVW.REVIEWED_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_REVW PHARM_QCTAG_OUTP_REVW
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_REVW.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_REVW.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_REVW.REVIEW_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033836_1 (门诊处方点评数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_REVW_MAIN AS (
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+),
+TMP_PHARM_QCTAG_OUTP_REVW_02_REV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(d.jzflag AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    r.dplasttime AS REVIEW_AT,
+    CASE 
+WHEN MAX(
+CASE 
+WHEN r.presno IS NOT NULL 
+THEN 1 
+ELSE 0 
+END) OVER (PARTITION BY m.KEY_ID) = 1
+THEN '98175' 
+ELSE '98176' 
+END AS REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN ods_ys.hos_dpcontentdetail_op d
+ON d.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID,
+r.dplasttime DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_REVW_01_BASE AS (
+SELECT
+    v.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    v.REVIEW_AT AS REVIEW_AT,
+    v.REVIEWED_FLAG AS REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_REVW_02_REV v
+ON v.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL AS (
+SELECT
+    b.REVIEW_AT AS REVIEW_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '0') <> '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS OP_RX_FLAG,
+    b.REVIEWED_FLAG AS REVIEWED_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REVIEW_AT AS REVIEW_AT,
+    f.OP_RX_FLAG AS OP_RX_FLAG,
+    f.REVIEWED_FLAG AS REVIEWED_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.OP_RX_FLAG = '98175' AND TARGET_ROWS.REVIEWED_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033837_1 门诊发药处方张数
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033837_1 (门诊发药处方张数)
+-- 表名：ads_phm_pdm_rev_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(op_disp_rx_cnt) molecule_value from ads_phm_pdm_rev_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033837_1 (门诊发药处方张数)
+-- 表名：DWS_PHM_PDM_REV_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_PDM_REV_D.OP_RX_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_PDM_REV_D DWS_PHM_PDM_REV_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_PDM_REV_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_PDM_REV_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_PDM_REV_D.IS_DEL = 0
+  AND DWS_PHM_PDM_REV_D.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033837_1 (门诊发药处方张数)
+-- 数据来源：从 DWS 表 DWS_PHM_PDM_REV_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_REVW.OP_RX_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_REVW PHARM_QCTAG_OUTP_REVW
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_REVW.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_REVW.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_REVW.REVIEW_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033837_1 (门诊发药处方张数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_REVW_MAIN AS (
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+),
+TMP_PHARM_QCTAG_OUTP_REVW_02_REV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(d.jzflag AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    r.dplasttime AS REVIEW_AT
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN ods_ys.hos_dpcontentdetail_op d
+ON d.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID,
+r.dplasttime DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_REVW_01_BASE AS (
+SELECT
+    v.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    v.REVIEW_AT AS REVIEW_AT
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_REVW_02_REV v
+ON v.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL AS (
+SELECT
+    b.REVIEW_AT AS REVIEW_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '0') <> '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS OP_RX_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REVIEW_AT AS REVIEW_AT,
+    f.OP_RX_FLAG AS OP_RX_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.OP_RX_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033838_1 急诊处方点评数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033838_1 (急诊处方点评数)
+-- 表名：ads_phm_pdm_rev_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(emg_rev_rx_cnt) molecule_value from ads_phm_pdm_rev_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033838_1 (急诊处方点评数)
+-- 表名：DWS_PHM_PDM_REV_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_PDM_REV_D.EMG_RX_FLAG = 1 AND DWS_PHM_PDM_REV_D.REVIEWED_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_PDM_REV_D DWS_PHM_PDM_REV_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_PDM_REV_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_PDM_REV_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_PDM_REV_D.IS_DEL = 0
+  AND DWS_PHM_PDM_REV_D.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033838_1 (急诊处方点评数)
+-- 数据来源：从 DWS 表 DWS_PHM_PDM_REV_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_REVW.EMG_RX_FLAG = '98175' AND PHARM_QCTAG_OUTP_REVW.REVIEWED_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_REVW PHARM_QCTAG_OUTP_REVW
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_REVW.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_REVW.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_REVW.REVIEW_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033838_1 (急诊处方点评数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_REVW_MAIN AS (
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+),
+TMP_PHARM_QCTAG_OUTP_REVW_02_REV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(d.jzflag AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    r.dplasttime AS REVIEW_AT,
+    CASE 
+WHEN MAX(
+CASE 
+WHEN r.presno IS NOT NULL 
+THEN 1 
+ELSE 0 
+END) OVER (PARTITION BY m.KEY_ID) = 1
+THEN '98175' 
+ELSE '98176' 
+END AS REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN ods_ys.hos_dpcontentdetail_op d
+ON d.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID,
+r.dplasttime DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_REVW_01_BASE AS (
+SELECT
+    v.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    v.REVIEW_AT AS REVIEW_AT,
+    v.REVIEWED_FLAG AS REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_REVW_02_REV v
+ON v.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL AS (
+SELECT
+    b.REVIEW_AT AS REVIEW_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '0') = '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS EMG_RX_FLAG,
+    b.REVIEWED_FLAG AS REVIEWED_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REVIEW_AT AS REVIEW_AT,
+    f.EMG_RX_FLAG AS EMG_RX_FLAG,
+    f.REVIEWED_FLAG AS REVIEWED_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.EMG_RX_FLAG = '98175' AND TARGET_ROWS.REVIEWED_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033839_1 急诊发药处方张数
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033839_1 (急诊发药处方张数)
+-- 表名：ads_phm_pdm_rev_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(emg_disp_rx_cnt) molecule_value from ads_phm_pdm_rev_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033839_1 (急诊发药处方张数)
+-- 表名：DWS_PHM_PDM_REV_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_PDM_REV_D.EMG_RX_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_PDM_REV_D DWS_PHM_PDM_REV_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_PDM_REV_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_PDM_REV_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_PDM_REV_D.IS_DEL = 0
+  AND DWS_PHM_PDM_REV_D.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033839_1 (急诊发药处方张数)
+-- 数据来源：从 DWS 表 DWS_PHM_PDM_REV_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_REVW.EMG_RX_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_REVW PHARM_QCTAG_OUTP_REVW
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_REVW.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_REVW.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_REVW.REVIEW_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033839_1 (急诊发药处方张数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_REVW_MAIN AS (
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+),
+TMP_PHARM_QCTAG_OUTP_REVW_02_REV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(d.jzflag AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    r.dplasttime AS REVIEW_AT
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN ods_ys.hos_dpcontentdetail_op d
+ON d.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID,
+r.dplasttime DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_REVW_01_BASE AS (
+SELECT
+    v.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    v.REVIEW_AT AS REVIEW_AT
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_REVW_02_REV v
+ON v.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL AS (
+SELECT
+    b.REVIEW_AT AS REVIEW_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '0') = '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS EMG_RX_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REVIEW_AT AS REVIEW_AT,
+    f.EMG_RX_FLAG AS EMG_RX_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.EMG_RX_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033840_1 医嘱点评出院人次
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033840_1 (医嘱点评出院人次)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(order_review_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033840_1 (医嘱点评出院人次)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.REVIEWED_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033840_1 (医嘱点评出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_REVW.REVIEWED_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033840_1 (医嘱点评出院人次)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_02_REV AS (
+SELECT
+    m.ENCOUNTER_ID AS KEY_ID,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN st.blresult IS NOT NULL 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN ods_ys.hos_dpcontentdetail_ip d
+ON d.admno = ie.imrn
+LEFT JOIN ods_ys.hos_dpstat st
+ON st.admno = d.admno
+AND st.drugcode = d.drugcode
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+GROUP BY
+m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    r.REVIEWED_FLAG AS REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_INP_REVW_02_REV r
+ON r.KEY_ID = m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.REVIEWED_FLAG AS REVIEWED_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.REVIEWED_FLAG AS REVIEWED_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.REVIEWED_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03031618_1 出院人次
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=未生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03031618_1 (出院人次)
+-- 表名：ads_inp_discharge_cnt
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(discharge_qty) molecule_value from ads_inp_discharge_cnt a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03031618_1 (出院人次)
+-- 表名：DWS_INP_ENCOUNTER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_INP_ENCOUNTER_D.ENCOUNTER_ID) DWS_VALUE
+FROM ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+WHERE DWS_INP_ENCOUNTER_D.IS_DEL = 0
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03031618_1 (出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_ENCOUNTER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT INP_ENCOUNTER.ENCOUNTER_ID) HDW_VALUE
+FROM INP_ENCOUNTER INP_ENCOUNTER
+LEFT JOIN LATERAL LATERAL (
+    SELECT INP_RECORD.*
+    FROM INP_RECORD INP_RECORD
+    WHERE INP_RECORD.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+      AND INP_RECORD.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+      AND INP_ENCOUNTER.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+      AND CAST(INP_RECORD.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+    ORDER BY INP_RECORD.LOCAL_TABLE_CREATED_AT DESC NULLS LAST,
+             INP_RECORD.HOSP_SCOPE_SOID DESC,
+             INP_RECORD.MODIFIED_AT DESC NULLS LAST
+    LIMIT 1
+) REC ON TRUE
+LEFT JOIN (
+SELECT
+        NIS_QCTAG_PAT_REC.ENCOUNTER_ID,
+        NIS_QCTAG_PAT_REC.PERSON_ID,
+        NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+        NIS_QCTAG_PAT_REC.SYS_SOID,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98176' THEN 0 ELSE NULL END) AS AGE_MONTH_LE6_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_AT_ADMISSION_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_MAINTAINED_FLAG
+    FROM NIS_QCTAG_PAT_REC NIS_QCTAG_PAT_REC
+    WHERE NIS_QCTAG_PAT_REC.IS_DEL = 0
+    GROUP BY NIS_QCTAG_PAT_REC.ENCOUNTER_ID, NIS_QCTAG_PAT_REC.PERSON_ID, NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID, NIS_QCTAG_PAT_REC.SYS_SOID
+) N ON N.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND N.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(N.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(N.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+LEFT JOIN (
+SELECT
+        INP_QCTAG_ENCOUNTER.ENCOUNTER_ID,
+        INP_QCTAG_ENCOUNTER.PERSON_ID,
+        INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID,
+        INP_QCTAG_ENCOUNTER.SYS_SOID,
+        MAX(INP_QCTAG_ENCOUNTER.ICU_FLAG) AS ICU_FLAG
+    FROM INP_QCTAG_ENCOUNTER INP_QCTAG_ENCOUNTER
+    WHERE INP_QCTAG_ENCOUNTER.IS_DEL = 0
+    GROUP BY INP_QCTAG_ENCOUNTER.ENCOUNTER_ID, INP_QCTAG_ENCOUNTER.PERSON_ID, INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID, INP_QCTAG_ENCOUNTER.SYS_SOID
+) Q ON Q.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND Q.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(Q.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(Q.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+  WHERE INP_ENCOUNTER.IS_DEL = 0
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj
+```
+
+### 未生成说明
+
+ODS: ODS 生成失败：HDW 表 INP_ENCOUNTER 缺少 source_sql，且 DataFactory SQL 中未找到对应子作业；实时获取失败：DF 作业清单未按子作业名找到 INP_ENCOUNTER 的父作业，请先刷新 source_sql/datafactory_job_relations.json，无法生成 ODS SQL
+
+## HSI03033841_1 重点监控药品出院点评人次
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033841_1 (重点监控药品出院点评人次)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(key_drug_review_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033841_1 (重点监控药品出院点评人次)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.KEY_DRUG_REVIEWED_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033841_1 (重点监控药品出院点评人次)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_REVW.KEY_DRUG_REVW_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033841_1 (重点监控药品出院点评人次)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_02_REV AS (
+SELECT
+    m.ENCOUNTER_ID AS KEY_ID,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN dm.name LIKE '%重点监控药品%' 
+AND st.blresult IS NOT NULL 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS KEY_DRUG_REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN ods_ys.hos_dpcontentdetail_ip d
+ON d.admno = ie.imrn
+LEFT JOIN ods_ys.hos_dpstat st
+ON st.admno = d.admno
+AND st.drugcode = d.drugcode
+LEFT JOIN ods_ys.hos_rndrugattr ra
+ON ra.drugcode = d.drugcode
+LEFT JOIN ods_ys.hos_drugattrmain dm
+ON dm.id = ra.drugattrid
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+GROUP BY
+m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    r.KEY_DRUG_REVIEWED_FLAG AS KEY_DRUG_REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_INP_REVW_02_REV r
+ON r.KEY_ID = m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.KEY_DRUG_REVIEWED_FLAG AS KEY_DRUG_REVW_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.KEY_DRUG_REVW_FLAG AS KEY_DRUG_REVW_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.KEY_DRUG_REVW_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033842_1 重点监控药品出院人次
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033842_1 (重点监控药品出院人次)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(key_drug_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033842_1 (重点监控药品出院人次)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.KEY_DRUG_MONITOR_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033842_1 (重点监控药品出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_REVW.KEY_DRUG_MON_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033842_1 (重点监控药品出院人次)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_02_REV AS (
+SELECT
+    m.ENCOUNTER_ID AS KEY_ID,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN dm.name LIKE '%重点监控药品%' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS KEY_DRUG_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN ods_ys.hos_dpcontentdetail_ip d
+ON d.admno = ie.imrn
+LEFT JOIN ods_ys.hos_dpstat st
+ON st.admno = d.admno
+AND st.drugcode = d.drugcode
+LEFT JOIN ods_ys.hos_rndrugattr ra
+ON ra.drugcode = d.drugcode
+LEFT JOIN ods_ys.hos_drugattrmain dm
+ON dm.id = ra.drugattrid
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+GROUP BY
+m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    r.KEY_DRUG_FLAG AS KEY_DRUG_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_INP_REVW_02_REV r
+ON r.KEY_ID = m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.KEY_DRUG_FLAG AS KEY_DRUG_MON_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.KEY_DRUG_MON_FLAG AS KEY_DRUG_MON_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.KEY_DRUG_MON_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033843_1 门诊合理处方点评数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033843_1 (门诊合理处方点评数)
+-- 表名：ads_phm_pdm_rev_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(op_rev_ok_rx_cnt) molecule_value from ads_phm_pdm_rev_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033843_1 (门诊合理处方点评数)
+-- 表名：DWS_PHM_PDM_REV_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_PDM_REV_D.OP_RX_FLAG = 1 AND DWS_PHM_PDM_REV_D.REVIEWED_FLAG = 1 AND DWS_PHM_PDM_REV_D.REASONABLE_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_PDM_REV_D DWS_PHM_PDM_REV_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_PDM_REV_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_PDM_REV_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_PDM_REV_D.IS_DEL = 0
+  AND DWS_PHM_PDM_REV_D.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033843_1 (门诊合理处方点评数)
+-- 数据来源：从 DWS 表 DWS_PHM_PDM_REV_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_REVW.OP_RX_FLAG = '98175' AND PHARM_QCTAG_OUTP_REVW.REVIEWED_FLAG = '98175' AND PHARM_QCTAG_OUTP_REVW.REASONABLE_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_REVW PHARM_QCTAG_OUTP_REVW
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_REVW.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_REVW.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_REVW.REVIEW_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033843_1 (门诊合理处方点评数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_REVW_MAIN AS (
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+),
+TMP_PHARM_QCTAG_OUTP_REVW_02_REV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(d.jzflag AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    r.dplasttime AS REVIEW_AT,
+    CASE 
+WHEN MAX(
+CASE 
+WHEN r.presno IS NOT NULL 
+THEN 1 
+ELSE 0 
+END) OVER (PARTITION BY m.KEY_ID) = 1
+THEN '98175' 
+ELSE '98176' 
+END AS REVIEWED_FLAG,
+    CASE 
+WHEN MAX(
+CASE 
+WHEN COALESCE(NULLIF(r.manualdpresult,
+     ''),
+     r.autodpresult) = '合理' 
+THEN 1 
+ELSE 0 
+END)
+OVER (PARTITION BY m.KEY_ID) = 1
+THEN '98175' 
+ELSE '98176' 
+END AS REASONABLE_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN ods_ys.hos_dpcontentdetail_op d
+ON d.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID,
+r.dplasttime DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_REVW_01_BASE AS (
+SELECT
+    v.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    v.REVIEW_AT AS REVIEW_AT,
+    v.REVIEWED_FLAG AS REVIEWED_FLAG,
+    v.REASONABLE_FLAG AS REASONABLE_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_REVW_02_REV v
+ON v.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL AS (
+SELECT
+    b.REVIEW_AT AS REVIEW_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '0') <> '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS OP_RX_FLAG,
+    b.REVIEWED_FLAG AS REVIEWED_FLAG,
+    b.REASONABLE_FLAG AS REASONABLE_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REVIEW_AT AS REVIEW_AT,
+    f.OP_RX_FLAG AS OP_RX_FLAG,
+    f.REVIEWED_FLAG AS REVIEWED_FLAG,
+    f.REASONABLE_FLAG AS REASONABLE_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.OP_RX_FLAG = '98175' AND TARGET_ROWS.REVIEWED_FLAG = '98175' AND TARGET_ROWS.REASONABLE_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033836_1 门诊处方点评数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033836_1 (门诊处方点评数)
+-- 表名：ads_phm_pdm_rev_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(op_rev_rx_cnt) molecule_value from ads_phm_pdm_rev_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033836_1 (门诊处方点评数)
+-- 表名：DWS_PHM_PDM_REV_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_PDM_REV_D.OP_RX_FLAG = 1 AND DWS_PHM_PDM_REV_D.REVIEWED_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_PDM_REV_D DWS_PHM_PDM_REV_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_PDM_REV_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_PDM_REV_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_PDM_REV_D.IS_DEL = 0
+  AND DWS_PHM_PDM_REV_D.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033836_1 (门诊处方点评数)
+-- 数据来源：从 DWS 表 DWS_PHM_PDM_REV_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_REVW.OP_RX_FLAG = '98175' AND PHARM_QCTAG_OUTP_REVW.REVIEWED_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_REVW PHARM_QCTAG_OUTP_REVW
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_REVW.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_REVW.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_REVW.REVIEW_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033836_1 (门诊处方点评数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_REVW_MAIN AS (
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+),
+TMP_PHARM_QCTAG_OUTP_REVW_02_REV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(d.jzflag AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    r.dplasttime AS REVIEW_AT,
+    CASE 
+WHEN MAX(
+CASE 
+WHEN r.presno IS NOT NULL 
+THEN 1 
+ELSE 0 
+END) OVER (PARTITION BY m.KEY_ID) = 1
+THEN '98175' 
+ELSE '98176' 
+END AS REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN ods_ys.hos_dpcontentdetail_op d
+ON d.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID,
+r.dplasttime DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_REVW_01_BASE AS (
+SELECT
+    v.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    v.REVIEW_AT AS REVIEW_AT,
+    v.REVIEWED_FLAG AS REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_REVW_02_REV v
+ON v.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL AS (
+SELECT
+    b.REVIEW_AT AS REVIEW_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '0') <> '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS OP_RX_FLAG,
+    b.REVIEWED_FLAG AS REVIEWED_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REVIEW_AT AS REVIEW_AT,
+    f.OP_RX_FLAG AS OP_RX_FLAG,
+    f.REVIEWED_FLAG AS REVIEWED_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.OP_RX_FLAG = '98175' AND TARGET_ROWS.REVIEWED_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033844_1 急诊合理处方点评数
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033844_1 (急诊合理处方点评数)
+-- 表名：ads_phm_pdm_rev_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(emg_rev_ok_rx_cnt) molecule_value from ads_phm_pdm_rev_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033844_1 (急诊合理处方点评数)
+-- 表名：DWS_PHM_PDM_REV_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_PDM_REV_D.EMG_RX_FLAG = 1 AND DWS_PHM_PDM_REV_D.REVIEWED_FLAG = 1 AND DWS_PHM_PDM_REV_D.REASONABLE_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_PDM_REV_D DWS_PHM_PDM_REV_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_PDM_REV_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_PDM_REV_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_PDM_REV_D.IS_DEL = 0
+  AND DWS_PHM_PDM_REV_D.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033844_1 (急诊合理处方点评数)
+-- 数据来源：从 DWS 表 DWS_PHM_PDM_REV_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_REVW.EMG_RX_FLAG = '98175' AND PHARM_QCTAG_OUTP_REVW.REVIEWED_FLAG = '98175' AND PHARM_QCTAG_OUTP_REVW.REASONABLE_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_REVW PHARM_QCTAG_OUTP_REVW
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_REVW.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_REVW.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_REVW.REVIEW_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033844_1 (急诊合理处方点评数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_REVW_MAIN AS (
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+),
+TMP_PHARM_QCTAG_OUTP_REVW_02_REV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(d.jzflag AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    r.dplasttime AS REVIEW_AT,
+    CASE 
+WHEN MAX(
+CASE 
+WHEN r.presno IS NOT NULL 
+THEN 1 
+ELSE 0 
+END) OVER (PARTITION BY m.KEY_ID) = 1
+THEN '98175' 
+ELSE '98176' 
+END AS REVIEWED_FLAG,
+    CASE 
+WHEN MAX(
+CASE 
+WHEN COALESCE(NULLIF(r.manualdpresult,
+     ''),
+     r.autodpresult) = '合理' 
+THEN 1 
+ELSE 0 
+END)
+OVER (PARTITION BY m.KEY_ID) = 1
+THEN '98175' 
+ELSE '98176' 
+END AS REASONABLE_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN ods_ys.hos_dpcontentdetail_op d
+ON d.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID,
+r.dplasttime DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_REVW_01_BASE AS (
+SELECT
+    v.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    v.REVIEW_AT AS REVIEW_AT,
+    v.REVIEWED_FLAG AS REVIEWED_FLAG,
+    v.REASONABLE_FLAG AS REASONABLE_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_REVW_02_REV v
+ON v.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL AS (
+SELECT
+    b.REVIEW_AT AS REVIEW_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '0') = '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS EMG_RX_FLAG,
+    b.REVIEWED_FLAG AS REVIEWED_FLAG,
+    b.REASONABLE_FLAG AS REASONABLE_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REVIEW_AT AS REVIEW_AT,
+    f.EMG_RX_FLAG AS EMG_RX_FLAG,
+    f.REVIEWED_FLAG AS REVIEWED_FLAG,
+    f.REASONABLE_FLAG AS REASONABLE_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.EMG_RX_FLAG = '98175' AND TARGET_ROWS.REVIEWED_FLAG = '98175' AND TARGET_ROWS.REASONABLE_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033838_1 急诊处方点评数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033838_1 (急诊处方点评数)
+-- 表名：ads_phm_pdm_rev_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(emg_rev_rx_cnt) molecule_value from ads_phm_pdm_rev_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033838_1 (急诊处方点评数)
+-- 表名：DWS_PHM_PDM_REV_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_PHM_PDM_REV_D.EMG_RX_FLAG = 1 AND DWS_PHM_PDM_REV_D.REVIEWED_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_PHM_PDM_REV_D DWS_PHM_PDM_REV_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_PDM_REV_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_PDM_REV_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_PHM_PDM_REV_D.IS_DEL = 0
+  AND DWS_PHM_PDM_REV_D.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033838_1 (急诊处方点评数)
+-- 数据来源：从 DWS 表 DWS_PHM_PDM_REV_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_OUTP_REVW.EMG_RX_FLAG = '98175' AND PHARM_QCTAG_OUTP_REVW.REVIEWED_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_OUTP_REVW PHARM_QCTAG_OUTP_REVW
+LEFT JOIN OUTP_ENCOUNTER OUTP_ENCOUNTER
+    ON PHARM_QCTAG_OUTP_REVW.ENCOUNTER_ID = OUTP_ENCOUNTER.ENCOUNTER_ID
+    AND PHARM_QCTAG_OUTP_REVW.HOSP_SCOPE_SOID IN (OUTP_ENCOUNTER.HOSPITAL_SOID, OUTP_ENCOUNTER.HOSP_SCOPE_SOID)
+  WHERE PHARM_QCTAG_OUTP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_OUTP_REVW.REVIEW_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033838_1 (急诊处方点评数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_OUTP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_OUTP_REVW_MAIN AS (
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+d.presno AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_ys.hos_dpcontentdetail_op d
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+
+),
+TMP_PHARM_QCTAG_OUTP_REVW_02_REV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(d.jzflag AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+    r.dplasttime AS REVIEW_AT,
+    CASE 
+WHEN MAX(
+CASE 
+WHEN r.presno IS NOT NULL 
+THEN 1 
+ELSE 0 
+END) OVER (PARTITION BY m.KEY_ID) = 1
+THEN '98175' 
+ELSE '98176' 
+END AS REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN ods_ys.hos_dpcontentdetail_op d
+ON d.presno = m.KEY_ID
+INNER JOIN ods_ys.hos_dpresultdetail r
+ON r.presno = d.presno
+AND r.admno = d.admno
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID,
+r.dplasttime DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_OUTP_REVW_01_BASE AS (
+SELECT
+    v.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+    v.REVIEW_AT AS REVIEW_AT,
+    v.REVIEWED_FLAG AS REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_OUTP_REVW_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_OUTP_REVW_02_REV v
+ON v.KEY_ID = m.KEY_ID
+),
+TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL AS (
+SELECT
+    b.REVIEW_AT AS REVIEW_AT,
+    CASE 
+WHEN COALESCE(b.ENCOUNTER_TYPE_CODE,
+     '0') = '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS EMG_RX_FLAG,
+    b.REVIEWED_FLAG AS REVIEWED_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REVIEW_AT AS REVIEW_AT,
+    f.EMG_RX_FLAG AS EMG_RX_FLAG,
+    f.REVIEWED_FLAG AS REVIEWED_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_OUTP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.EMG_RX_FLAG = '98175' AND TARGET_ROWS.REVIEWED_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REVIEW_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033846_1 重点监控药品合理点评出院人次
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033846_1 (重点监控药品合理点评出院人次)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(key_drug_reasonable_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033846_1 (重点监控药品合理点评出院人次)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.KEY_DRUG_REASONABLE_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033846_1 (重点监控药品合理点评出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_REVW.KEY_DRUG_RSBL_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033846_1 (重点监控药品合理点评出院人次)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_02_REV AS (
+SELECT
+    m.ENCOUNTER_ID AS KEY_ID,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN dm.name LIKE '%重点监控药品%'
+AND CAST(st.blresult AS VARCHAR) = '1' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS KEY_DRUG_RSBL_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN ods_ys.hos_dpcontentdetail_ip d
+ON d.admno = ie.imrn
+LEFT JOIN ods_ys.hos_dpstat st
+ON st.admno = d.admno
+AND st.drugcode = d.drugcode
+LEFT JOIN ods_ys.hos_rndrugattr ra
+ON ra.drugcode = d.drugcode
+LEFT JOIN ods_ys.hos_drugattrmain dm
+ON dm.id = ra.drugattrid
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+GROUP BY
+m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    r.KEY_DRUG_RSBL_FLAG AS KEY_DRUG_RSBL_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_INP_REVW_02_REV r
+ON r.KEY_ID = m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.KEY_DRUG_RSBL_FLAG AS KEY_DRUG_RSBL_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.KEY_DRUG_RSBL_FLAG AS KEY_DRUG_RSBL_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.KEY_DRUG_RSBL_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033841_1 重点监控药品出院点评人次
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033841_1 (重点监控药品出院点评人次)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(key_drug_review_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033841_1 (重点监控药品出院点评人次)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.KEY_DRUG_REVIEWED_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033841_1 (重点监控药品出院点评人次)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_REVW.KEY_DRUG_REVW_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033841_1 (重点监控药品出院点评人次)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_02_REV AS (
+SELECT
+    m.ENCOUNTER_ID AS KEY_ID,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN dm.name LIKE '%重点监控药品%' 
+AND st.blresult IS NOT NULL 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS KEY_DRUG_REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN ods_ys.hos_dpcontentdetail_ip d
+ON d.admno = ie.imrn
+LEFT JOIN ods_ys.hos_dpstat st
+ON st.admno = d.admno
+AND st.drugcode = d.drugcode
+LEFT JOIN ods_ys.hos_rndrugattr ra
+ON ra.drugcode = d.drugcode
+LEFT JOIN ods_ys.hos_drugattrmain dm
+ON dm.id = ra.drugattrid
+WHERE
+COALESCE(d.lake_del_flag,
+     0) = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+GROUP BY
+m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    r.KEY_DRUG_REVIEWED_FLAG AS KEY_DRUG_REVIEWED_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_INP_REVW_02_REV r
+ON r.KEY_ID = m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.KEY_DRUG_REVIEWED_FLAG AS KEY_DRUG_REVW_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.KEY_DRUG_REVW_FLAG AS KEY_DRUG_REVW_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.KEY_DRUG_REVW_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033847_1 实施药学监护住院患者人次数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033847_1 (实施药学监护住院患者人次数)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(phm_care_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033847_1 (实施药学监护住院患者人次数)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.PHM_CARE_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033847_1 (实施药学监护住院患者人次数)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_REVW.PHARM_CARE_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033847_1 (实施药学监护住院患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_02_CARE AS (
+SELECT
+    m.ENCOUNTER_ID AS KEY_ID,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN emr.inp_emr_set_title ~ '药学' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS PHARM_CARE_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+LEFT JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = m.ENCOUNTER_ID
+AND emr.is_del = 0
+GROUP BY
+m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    c.PHARM_CARE_FLAG AS PHARM_CARE_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_INP_REVW_02_CARE c
+ON c.KEY_ID = m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.PHARM_CARE_FLAG AS PHARM_CARE_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.PHARM_CARE_FLAG AS PHARM_CARE_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.PHARM_CARE_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03031618_1 出院人次
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=未生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03031618_1 (出院人次)
+-- 表名：ads_inp_discharge_cnt
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(discharge_qty) molecule_value from ads_inp_discharge_cnt a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03031618_1 (出院人次)
+-- 表名：DWS_INP_ENCOUNTER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_INP_ENCOUNTER_D.ENCOUNTER_ID) DWS_VALUE
+FROM ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+WHERE DWS_INP_ENCOUNTER_D.IS_DEL = 0
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03031618_1 (出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_ENCOUNTER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT INP_ENCOUNTER.ENCOUNTER_ID) HDW_VALUE
+FROM INP_ENCOUNTER INP_ENCOUNTER
+LEFT JOIN LATERAL LATERAL (
+    SELECT INP_RECORD.*
+    FROM INP_RECORD INP_RECORD
+    WHERE INP_RECORD.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+      AND INP_RECORD.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+      AND INP_ENCOUNTER.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+      AND CAST(INP_RECORD.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+    ORDER BY INP_RECORD.LOCAL_TABLE_CREATED_AT DESC NULLS LAST,
+             INP_RECORD.HOSP_SCOPE_SOID DESC,
+             INP_RECORD.MODIFIED_AT DESC NULLS LAST
+    LIMIT 1
+) REC ON TRUE
+LEFT JOIN (
+SELECT
+        NIS_QCTAG_PAT_REC.ENCOUNTER_ID,
+        NIS_QCTAG_PAT_REC.PERSON_ID,
+        NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+        NIS_QCTAG_PAT_REC.SYS_SOID,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98176' THEN 0 ELSE NULL END) AS AGE_MONTH_LE6_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_AT_ADMISSION_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_MAINTAINED_FLAG
+    FROM NIS_QCTAG_PAT_REC NIS_QCTAG_PAT_REC
+    WHERE NIS_QCTAG_PAT_REC.IS_DEL = 0
+    GROUP BY NIS_QCTAG_PAT_REC.ENCOUNTER_ID, NIS_QCTAG_PAT_REC.PERSON_ID, NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID, NIS_QCTAG_PAT_REC.SYS_SOID
+) N ON N.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND N.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(N.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(N.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+LEFT JOIN (
+SELECT
+        INP_QCTAG_ENCOUNTER.ENCOUNTER_ID,
+        INP_QCTAG_ENCOUNTER.PERSON_ID,
+        INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID,
+        INP_QCTAG_ENCOUNTER.SYS_SOID,
+        MAX(INP_QCTAG_ENCOUNTER.ICU_FLAG) AS ICU_FLAG
+    FROM INP_QCTAG_ENCOUNTER INP_QCTAG_ENCOUNTER
+    WHERE INP_QCTAG_ENCOUNTER.IS_DEL = 0
+    GROUP BY INP_QCTAG_ENCOUNTER.ENCOUNTER_ID, INP_QCTAG_ENCOUNTER.PERSON_ID, INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID, INP_QCTAG_ENCOUNTER.SYS_SOID
+) Q ON Q.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND Q.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(Q.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(Q.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+  WHERE INP_ENCOUNTER.IS_DEL = 0
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj
+```
+
+### 未生成说明
+
+ODS: ODS 生成失败：HDW 表 INP_ENCOUNTER 缺少 source_sql，且 DataFactory SQL 中未找到对应子作业；实时获取失败：DF 作业清单未按子作业名找到 INP_ENCOUNTER 的父作业，请先刷新 source_sql/datafactory_job_relations.json，无法生成 ODS SQL
+
+## HSI03033848_1 使用静脉输液住院患者人次数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033848_1 (使用静脉输液住院患者人次数)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ivf_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033848_1 (使用静脉输液住院患者人次数)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.IVF_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033848_1 (使用静脉输液住院患者人次数)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_REVW.IVF_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033848_1 (使用静脉输液住院患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_02_DRG AS (
+SELECT
+    m.ENCOUNTER_ID AS KEY_ID,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN COALESCE(CAST(route.dosage_route_type_code AS VARCHAR),
+     '') IN ('253637',
+     '253638')
+OR COALESCE(oi.order_item_content,
+     '') ~ '(输液|静脉)'
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS IVF_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+LEFT JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = m.ENCOUNTER_ID
+AND oi.is_del = 0
+AND oi.goods_id IS NOT NULL
+LEFT JOIN ods_win60.medication_dosage_route route
+ON route.medication_dosage_route_id = oi.dosage_route_code
+AND route.hospital_soid = oi.hospital_soid
+AND route.is_del = 0
+GROUP BY
+m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    g.IVF_FLAG AS IVF_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_INP_REVW_02_DRG g
+ON g.KEY_ID = m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.IVF_FLAG AS IVF_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.IVF_FLAG AS IVF_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.IVF_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03031618_1 出院人次
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=未生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03031618_1 (出院人次)
+-- 表名：ads_inp_discharge_cnt
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(discharge_qty) molecule_value from ads_inp_discharge_cnt a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03031618_1 (出院人次)
+-- 表名：DWS_INP_ENCOUNTER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_INP_ENCOUNTER_D.ENCOUNTER_ID) DWS_VALUE
+FROM ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+WHERE DWS_INP_ENCOUNTER_D.IS_DEL = 0
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03031618_1 (出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_ENCOUNTER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT INP_ENCOUNTER.ENCOUNTER_ID) HDW_VALUE
+FROM INP_ENCOUNTER INP_ENCOUNTER
+LEFT JOIN LATERAL LATERAL (
+    SELECT INP_RECORD.*
+    FROM INP_RECORD INP_RECORD
+    WHERE INP_RECORD.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+      AND INP_RECORD.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+      AND INP_ENCOUNTER.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+      AND CAST(INP_RECORD.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+    ORDER BY INP_RECORD.LOCAL_TABLE_CREATED_AT DESC NULLS LAST,
+             INP_RECORD.HOSP_SCOPE_SOID DESC,
+             INP_RECORD.MODIFIED_AT DESC NULLS LAST
+    LIMIT 1
+) REC ON TRUE
+LEFT JOIN (
+SELECT
+        NIS_QCTAG_PAT_REC.ENCOUNTER_ID,
+        NIS_QCTAG_PAT_REC.PERSON_ID,
+        NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+        NIS_QCTAG_PAT_REC.SYS_SOID,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98176' THEN 0 ELSE NULL END) AS AGE_MONTH_LE6_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_AT_ADMISSION_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_MAINTAINED_FLAG
+    FROM NIS_QCTAG_PAT_REC NIS_QCTAG_PAT_REC
+    WHERE NIS_QCTAG_PAT_REC.IS_DEL = 0
+    GROUP BY NIS_QCTAG_PAT_REC.ENCOUNTER_ID, NIS_QCTAG_PAT_REC.PERSON_ID, NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID, NIS_QCTAG_PAT_REC.SYS_SOID
+) N ON N.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND N.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(N.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(N.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+LEFT JOIN (
+SELECT
+        INP_QCTAG_ENCOUNTER.ENCOUNTER_ID,
+        INP_QCTAG_ENCOUNTER.PERSON_ID,
+        INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID,
+        INP_QCTAG_ENCOUNTER.SYS_SOID,
+        MAX(INP_QCTAG_ENCOUNTER.ICU_FLAG) AS ICU_FLAG
+    FROM INP_QCTAG_ENCOUNTER INP_QCTAG_ENCOUNTER
+    WHERE INP_QCTAG_ENCOUNTER.IS_DEL = 0
+    GROUP BY INP_QCTAG_ENCOUNTER.ENCOUNTER_ID, INP_QCTAG_ENCOUNTER.PERSON_ID, INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID, INP_QCTAG_ENCOUNTER.SYS_SOID
+) Q ON Q.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND Q.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(Q.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(Q.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+  WHERE INP_ENCOUNTER.IS_DEL = 0
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj
+```
+
+### 未生成说明
+
+ODS: ODS 生成失败：HDW 表 INP_ENCOUNTER 缺少 source_sql，且 DataFactory SQL 中未找到对应子作业；实时获取失败：DF 作业清单未按子作业名找到 INP_ENCOUNTER 的父作业，请先刷新 source_sql/datafactory_job_relations.json，无法生成 ODS SQL
+
+## HSI03033849_1 住院患者使用静脉输液床日数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033849_1 (住院患者使用静脉输液床日数)
+-- 表名：ads_inp_mon_bed_day_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ivf_flag) molecule_value from ads_inp_mon_bed_day_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033849_1 (住院患者使用静脉输液床日数)
+-- 表名：DWS_INP_MON_BED_DAY_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(DWS_INP_MON_BED_DAY_D.IVF_FLAG) DWS_VALUE
+FROM ODR60.DWS_INP_MON_BED_DAY_D DWS_INP_MON_BED_DAY_D
+WHERE DWS_INP_MON_BED_DAY_D.IS_DEL = 0
+  AND DWS_INP_MON_BED_DAY_D.INPATIENT_DATE BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033849_1 (住院患者使用静脉输液床日数)
+-- 数据来源：从 DWS 表 DWS_INP_MON_BED_DAY_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(CASE WHEN PHARM_QCTAG_PAT_REC.IVF_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_PAT_REC.IVF_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM PHARM_QCTAG_PAT_REC PHARM_QCTAG_PAT_REC
+  WHERE PHARM_QCTAG_PAT_REC.IS_DEL = 0
+  AND PHARM_QCTAG_PAT_REC.REC_DATE BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033849_1 (住院患者使用静脉输液床日数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_PAT_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_PAT_REC_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+CROSS 
+JOIN LATERAL generate_series(
+CAST(COALESCE(ie.admitted_to_ward_at,
+     ie.admitted_at) AS DATE),
+CAST(COALESCE(ie.discharged_from_hospital_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpat_bed_trace bt
+ON bt.encounter_id = ie.encounter_id
+AND bt.hospital_soid = ie.hospital_soid
+AND bt.is_del = 0
+CROSS 
+JOIN LATERAL generate_series(
+CAST(bt.start_at AS DATE),
+CAST(COALESCE(bt.end_at,
+     ie.discharged_from_hospital_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(oi.created_at AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND oi.goods_id IS NOT NULL
+
+),
+TMP_PHARM_QCTAG_PAT_REC_02_DRUG AS (
+SELECT
+    m.KEY_ID AS KEY_ID,
+    m.CENSUS_DATE AS CENSUS_DATE,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN COALESCE(oi.order_item_content,
+     '') ~ '(输液|静脉)' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS IVF_FLAG
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = m.KEY_ID
+AND oi.is_del = 0
+AND oi.goods_id IS NOT NULL
+AND oi.created_at >= m.CENSUS_DATE
+AND oi.created_at < m.CENSUS_DATE + INTERVAL '1 day'
+GROUP BY
+m.KEY_ID,
+m.CENSUS_DATE
+),
+TMP_PHARM_QCTAG_PAT_REC_01_BASE AS (
+SELECT
+    m.CENSUS_DATE AS CENSUS_DATE,
+    COALESCE(g.IVF_FLAG,
+     '98176') AS IVF_FLAG
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.KEY_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_PAT_REC_02_DRUG g
+ON g.KEY_ID = m.KEY_ID
+AND g.CENSUS_DATE = m.CENSUS_DATE
+),
+TMP_PHARM_QCTAG_PAT_REC_99_FINAL AS (
+SELECT
+    CAST(b.CENSUS_DATE AS timestamp) AS REC_DATE,
+    b.IVF_FLAG AS IVF_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_PAT_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REC_DATE AS REC_DATE,
+    f.IVF_FLAG AS IVF_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_PAT_REC_99_FINAL f
+)
+SELECT sum(CASE WHEN TARGET_ROWS.IVF_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.IVF_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REC_DATE BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033850_1 实际占用总床日数
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 表名：ads_inp_mon_bed_day_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(count_qty) molecule_value from ads_inp_mon_bed_day_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 表名：DWS_INP_MON_BED_DAY_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(CAST(1 AS NUMERIC)) DWS_VALUE
+FROM ODR60.DWS_INP_MON_BED_DAY_D DWS_INP_MON_BED_DAY_D
+WHERE DWS_INP_MON_BED_DAY_D.IS_DEL = 0
+  AND DWS_INP_MON_BED_DAY_D.INPATIENT_DATE BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 数据来源：从 DWS 表 DWS_INP_MON_BED_DAY_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(CAST(1 AS NUMERIC)) HDW_VALUE
+FROM (
+SELECT
+    TMP.HOSP_SCOPE_SOID,
+    TMP.SYS_SOID,
+    PHARM_QCTAG_PAT_REC.HOSPITAL_SOID AS HOSPITAL_NO,
+    PHARM_QCTAG_PAT_REC.HOSPITAL_SOID AS HOSPITAL_SOID,
+    COALESCE(PHARM_QCTAG_PAT_REC.LOCAL_MODIFIED_AT, PHARM_QCTAG_PAT_REC.LOCAL_CREATED_AT) AS SOURCE_ETL_TIME,
+    CAST('PHARM_QCTAG_PAT_REC' AS VARCHAR(64)) AS SYS_DATA_SOURCE,
+    CAST(PHARM_QCTAG_PAT_REC.IS_DEL AS NUMERIC(4,0)) AS IS_DEL,
+    PHARM_QCTAG_PAT_REC.CREATED_AT,
+    PHARM_QCTAG_PAT_REC.MODIFIED_AT,
+    NOW() AS ETL_TIME,
+    TMP.ENCOUNTER_ID,
+    TMP.INPATIENT_DATE,
+    TMP.PERSON_ID,
+    PHARM_QCTAG_PAT_REC.DEPT_ID,
+    PHARM_QCTAG_PAT_REC.DEPT_NO AS DEPT_NO,
+    PHARM_QCTAG_PAT_REC.DEPT_NAME,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_ID AS DOCTOR_ID,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_NO AS DOCTOR_NO,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_NAME AS DOCTOR_NAME,
+    PHARM_QCTAG_PAT_REC.BED_ID,
+    PHARM_QCTAG_PAT_REC.BED_NO,
+    CASE WHEN PHARM_QCTAG_PAT_REC.IVF_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_PAT_REC.IVF_FLAG = '98176' THEN 0 ELSE NULL END AS IVF_FLAG,
+    PHARM_QCTAG_PAT_REC.IVF_VOLUME_ML
+FROM (
+SELECT
+    PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID,
+    PHARM_QCTAG_PAT_REC.ENCOUNTER_ID,
+    CAST(PHARM_QCTAG_PAT_REC.REC_DATE AS DATE) AS INPATIENT_DATE,
+    PHARM_QCTAG_PAT_REC.PERSON_ID,
+    PHARM_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+    PHARM_QCTAG_PAT_REC.SYS_SOID
+FROM PHARM_QCTAG_PAT_REC PHARM_QCTAG_PAT_REC
+WHERE PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID IS NOT NULL AND PHARM_QCTAG_PAT_REC.ENCOUNTER_ID IS NOT NULL AND PHARM_QCTAG_PAT_REC.REC_DATE IS NOT NULL
+) TMP
+INNER JOIN PHARM_QCTAG_PAT_REC PHARM_QCTAG_PAT_REC
+    ON TMP.PHARM_PAT_REC_ID = PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID
+    AND CAST(TMP.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_PAT_REC.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(TMP.SYS_SOID AS varchar) = CAST(PHARM_QCTAG_PAT_REC.SYS_SOID AS varchar)
+  WHERE PHARM_QCTAG_PAT_REC.REC_DATE BETWEEN @kssj AND @jssj
+) SRC
+  WHERE SRC.IS_DEL = 0
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_PAT_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_PAT_REC_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+CROSS 
+JOIN LATERAL generate_series(
+CAST(COALESCE(ie.admitted_to_ward_at,
+     ie.admitted_at) AS DATE),
+CAST(COALESCE(ie.discharged_from_hospital_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpat_bed_trace bt
+ON bt.encounter_id = ie.encounter_id
+AND bt.hospital_soid = ie.hospital_soid
+AND bt.is_del = 0
+CROSS 
+JOIN LATERAL generate_series(
+CAST(bt.start_at AS DATE),
+CAST(COALESCE(bt.end_at,
+     ie.discharged_from_hospital_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(oi.created_at AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND oi.goods_id IS NOT NULL
+
+),
+TMP_PHARM_QCTAG_PAT_REC_02_BT AS (
+SELECT DISTINCT ON (m.KEY_ID,
+     m.CENSUS_DATE)
+m.KEY_ID AS KEY_ID,
+m.CENSUS_DATE AS CENSUS_DATE,
+CAST(bt.ward_id AS VARCHAR) AS WARD_ID,
+wd.org_name AS WARD_NAME,
+CAST(bt.dept_id AS VARCHAR) AS DEPT_ID,
+dp.org_name AS DEPT_NAME,
+CAST(bt.bed_service_id AS VARCHAR) AS BED_ID
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inpat_bed_trace bt
+ON bt.encounter_id = m.KEY_ID
+AND bt.is_del = 0
+LEFT JOIN ods_win60.organization wd
+ON wd.org_id = bt.ward_id
+AND wd.is_del = 0
+LEFT JOIN ods_win60.organization dp
+ON dp.org_id = bt.dept_id
+AND dp.is_del = 0
+WHERE
+COALESCE(bt.lake_del_flag,
+     0) = 0
+AND CAST(bt.start_at AS DATE) <= m.CENSUS_DATE
+AND m.CENSUS_DATE <= CAST(COALESCE(bt.end_at,
+     CURRENT_TIMESTAMP) AS DATE)
+ORDER BY
+m.KEY_ID,
+m.CENSUS_DATE,
+bt.start_at DESC
+),
+TMP_PHARM_QCTAG_PAT_REC_02_DRUG AS (
+SELECT
+m.KEY_ID AS KEY_ID,
+m.CENSUS_DATE AS CENSUS_DATE,
+ROUND(SUM(
+CASE 
+WHEN COALESCE(md.ddd_value,
+     0) > 0
+THEN oi.dose * oi.prescribed_qty / md.ddd_value
+ELSE 0 
+END),
+     4) AS DDD_COUNT,
+MAX(CAST(md.ddd_unit_code AS VARCHAR)) AS DDD_UNIT_CODE,
+CASE 
+WHEN SUM(
+CASE 
+WHEN COALESCE(oi.order_item_content,
+     '') ~ '(输液|静脉)' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS IVF_FLAG
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = m.KEY_ID
+AND oi.is_del = 0
+AND oi.goods_id IS NOT NULL
+AND oi.created_at >= m.CENSUS_DATE
+AND oi.created_at < m.CENSUS_DATE + INTERVAL '1 day'
+LEFT JOIN ods_win60.medicine med
+ON med.cs_id = oi.cs_id
+AND med.hospital_soid = oi.hospital_soid
+AND med.is_del = 0
+LEFT JOIN ods_win60.medicine_detail md
+ON md.medicine_id = med.medicine_id
+AND md.hospital_soid = oi.hospital_soid
+AND md.is_del = 0
+GROUP BY
+m.KEY_ID,
+m.CENSUS_DATE
+),
+TMP_PHARM_QCTAG_PAT_REC_01_BASE AS (
+SELECT
+CAST(CAST(m.KEY_ID AS VARCHAR) || '_' || TO_CHAR(m.CENSUS_DATE,
+     'YYYYMMDD') AS VARCHAR(64)) AS PHARM_PAT_REC_ID,
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(ie.person_id AS VARCHAR) AS PERSON_ID,
+CAST(ie.encounter_type_code AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+ie.full_name AS FULL_NAME,
+ie.birth_date AS BIRTH_DATE,
+CAST(ie.gender_code AS VARCHAR) AS GENDER_CODE,
+m.CENSUS_DATE AS CENSUS_DATE,
+b.WARD_ID AS WARD_ID,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_NAME AS DEPT_NAME,
+b.BED_ID AS BED_ID,
+CAST(ie.bed_no AS VARCHAR) AS BED_NO,
+CAST(c.employee_id AS VARCHAR) AS ATTENDING_DOC_ID,
+doc.employee_name AS ATTENDING_DOC_NAME,
+CASE 
+WHEN ie.mother_encounter_id IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS NEWBORN_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.admitted_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS ADMITTED_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.admitted_to_ward_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS ADMITTED_TO_WARD_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.discharged_from_hospital_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS DISCHARGE_FLAG,
+COALESCE(g.IVF_FLAG,
+     '98176') AS IVF_FLAG,
+COALESCE(g.DDD_COUNT,
+     CAST(0 AS numeric(16,
+     4))) AS DDD_COUNT,
+g.DDD_UNIT_CODE AS DDD_UNIT_CODE,
+CAST(ie.inpatient_status AS VARCHAR) AS INPATIENT_STATUS,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+ie.lake_modified_at AS LAKE_MODIFIED_AT
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.KEY_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_PAT_REC_02_BT b
+ON b.KEY_ID = m.KEY_ID
+AND b.CENSUS_DATE = m.CENSUS_DATE
+LEFT JOIN TMP_PHARM_QCTAG_PAT_REC_02_DRUG g
+ON g.KEY_ID = m.KEY_ID
+AND g.CENSUS_DATE = m.CENSUS_DATE
+LEFT JOIN ods_win60.INPATIENT_PARTICIPANT c
+ON ie.encounter_id=c.encounter_id
+AND ie.hospital_soid = c.hospital_soid
+and c.inpat_participant_type_code='1000096'
+LEFT JOIN ods_win60.employee_info doc
+ON doc.employee_id = c.employee_id
+AND doc.hospital_soid = c.hospital_soid
+AND doc.is_del = 0
+),
+TMP_PHARM_QCTAG_PAT_REC_99_FINAL AS (
+SELECT
+b.PHARM_PAT_REC_ID AS PHARM_PAT_REC_ID,
+CAST(b.CENSUS_DATE AS timestamp) AS REC_DATE,
+b.PERSON_ID AS PERSON_ID,
+b.NEWBORN_FLAG AS NEWBORN_FLAG,
+CAST(b.ENCOUNTER_ID AS VARCHAR) AS ENCOUNTER_ID,
+b.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+et_vs.value_no AS ENCOUNTER_TYPE_NO,
+et_vs.value_desc AS ENCOUNTER_TYPE_NAME,
+CAST(b.CENSUS_DATE AS timestamp) AS CENSUS_DATE,
+b.ADMITTED_FLAG AS ADMITTED_FLAG,
+b.ADMITTED_TO_WARD_FLAG AS ADMITTED_TO_WARD_FLAG,
+b.DISCHARGE_FLAG AS DISCHARGE_FLAG,
+b.WARD_ID AS WARD_ID,
+b.WARD_ID AS WARD_NO,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_ID AS DEPT_NO,
+b.DEPT_NAME AS DEPT_NAME,
+b.ATTENDING_DOC_ID AS ATTENDING_DOC_BY_ID,
+b.ATTENDING_DOC_ID AS ATTENDING_DOC_BY_NO,
+b.ATTENDING_DOC_NAME AS ATTENDING_DOC_BY_NAME,
+b.BED_ID AS BED_ID,
+b.BED_NO AS BED_NO,
+b.IVF_FLAG AS IVF_FLAG,
+CAST(0 AS numeric(9,
+     2)) AS IVF_VOLUME_ML,
+CAST(0 AS numeric(16,
+     4)) AS DDD_VALUE,
+b.DDD_UNIT_CODE AS DDD_UNIT_CODE,
+b.DDD_UNIT_CODE AS DDD_UNIT_NO,
+COALESCE(dd_vs.value_desc,
+     b.DDD_UNIT_CODE) AS DDD_UNIT_DESC,
+b.DDD_COUNT AS DDD_COUNT,
+b.INPATIENT_STATUS AS CURRENT_STATUS,
+b.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+b.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM TMP_PHARM_QCTAG_PAT_REC_01_BASE b
+LEFT JOIN public.value_set et_vs
+ON CAST(b.ENCOUNTER_TYPE_CODE AS VARCHAR) = et_vs.value_id
+LEFT JOIN public.value_set gd_vs
+ON CAST(b.GENDER_CODE AS VARCHAR) = gd_vs.value_id
+LEFT JOIN public.value_set dd_vs
+ON CAST(b.DDD_UNIT_CODE AS VARCHAR) = dd_vs.value_id
+)
+SELECT sum(CAST(1 AS NUMERIC)) ODS_VALUE
+FROM TMP_PHARM_QCTAG_PAT_REC_99_FINAL TMP_PHARM_QCTAG_PAT_REC_99_FINAL
+  WHERE CAST(TMP_PHARM_QCTAG_PAT_REC_99_FINAL.IS_DEL AS NUMERIC(4,0)) = 0
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.REC_DATE BETWEEN @kssj AND @jssj
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.PHARM_PAT_REC_ID IS NOT NULL
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.ENCOUNTER_ID IS NOT NULL
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.REC_DATE IS NOT NULL;
+```
+
+## HSI03033851_1 住院静脉输液总体积
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=未生成，ODS=未生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033851_1 (住院静脉输液总体积)
+-- 表名：ads_phm_ipx_use_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ivf_volume_ml_enc_sum) molecule_value from ads_phm_ipx_use_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033851_1 (住院静脉输液总体积)
+-- 表名：DWS_PHM_IPX_USE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(COALESCE(DWS_METRIC_ROW.DWS_METRIC_VALUE, 0)) DWS_VALUE
+FROM (
+SELECT COALESCE(SUM(CASE WHEN COALESCE(DWS_PHM_IPX_USE_D.IVF_FLAG, 0) = 1 THEN DWS_PHM_IPX_USE_D.VOLUME_ML ELSE 0 END), 0)::NUMERIC(19,4) DWS_METRIC_VALUE
+FROM ODR60.DWS_PHM_IPX_USE_D DWS_PHM_IPX_USE_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_PHM_IPX_USE_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_IPX_USE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_PHM_IPX_USE_D.ENCOUNTER_TYPE_CODE = '145235'
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_IPX_USE_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_IPX_USE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_PHM_IPX_USE_D.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+JOIN TMP.TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME
+    ON 1 = 1
+WHERE DWS_PHM_IPX_USE_D.IS_DEL = 0
+  AND WNBI_DATE(DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_HOSPITAL_AT) BETWEEN @kssj AND @jssj
+GROUP BY
+    DWS_PHM_IPX_USE_D.HOSPITAL_KEY,
+    DWS_PHM_IPX_USE_D.HOSPITAL_SOID,
+    DWS_PHM_IPX_USE_D.SYS_SOID,
+    DWS_PHM_IPX_USE_D.ENCOUNTER_ID,
+    TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME.TIME_KEY
+HAVING WNBI_DATE(COALESCE(MAX(DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_HOSPITAL_AT), MAX(DWS_PHM_IPX_USE_D.DISPENSE_AT))) = TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME.TIME_KEY) DWS_METRIC_ROW;
+```
+
+### 未生成说明
+
+HDW: HDW 生成失败：无法从 DWS_PHM_IPX_USE_D source_sql 唯一确定 HDW 来源 SELECT/FROM/JOIN，禁止猜测生成; ODS: 生成函数未返回 ODS SQL
+
+## HSI03033850_1 实际占用总床日数
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 表名：ads_inp_mon_bed_day_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(count_qty) molecule_value from ads_inp_mon_bed_day_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 表名：DWS_INP_MON_BED_DAY_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(CAST(1 AS NUMERIC)) DWS_VALUE
+FROM ODR60.DWS_INP_MON_BED_DAY_D DWS_INP_MON_BED_DAY_D
+WHERE DWS_INP_MON_BED_DAY_D.IS_DEL = 0
+  AND DWS_INP_MON_BED_DAY_D.INPATIENT_DATE BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 数据来源：从 DWS 表 DWS_INP_MON_BED_DAY_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(CAST(1 AS NUMERIC)) HDW_VALUE
+FROM (
+SELECT
+    TMP.HOSP_SCOPE_SOID,
+    TMP.SYS_SOID,
+    PHARM_QCTAG_PAT_REC.HOSPITAL_SOID AS HOSPITAL_NO,
+    PHARM_QCTAG_PAT_REC.HOSPITAL_SOID AS HOSPITAL_SOID,
+    COALESCE(PHARM_QCTAG_PAT_REC.LOCAL_MODIFIED_AT, PHARM_QCTAG_PAT_REC.LOCAL_CREATED_AT) AS SOURCE_ETL_TIME,
+    CAST('PHARM_QCTAG_PAT_REC' AS VARCHAR(64)) AS SYS_DATA_SOURCE,
+    CAST(PHARM_QCTAG_PAT_REC.IS_DEL AS NUMERIC(4,0)) AS IS_DEL,
+    PHARM_QCTAG_PAT_REC.CREATED_AT,
+    PHARM_QCTAG_PAT_REC.MODIFIED_AT,
+    NOW() AS ETL_TIME,
+    TMP.ENCOUNTER_ID,
+    TMP.INPATIENT_DATE,
+    TMP.PERSON_ID,
+    PHARM_QCTAG_PAT_REC.DEPT_ID,
+    PHARM_QCTAG_PAT_REC.DEPT_NO AS DEPT_NO,
+    PHARM_QCTAG_PAT_REC.DEPT_NAME,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_ID AS DOCTOR_ID,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_NO AS DOCTOR_NO,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_NAME AS DOCTOR_NAME,
+    PHARM_QCTAG_PAT_REC.BED_ID,
+    PHARM_QCTAG_PAT_REC.BED_NO,
+    CASE WHEN PHARM_QCTAG_PAT_REC.IVF_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_PAT_REC.IVF_FLAG = '98176' THEN 0 ELSE NULL END AS IVF_FLAG,
+    PHARM_QCTAG_PAT_REC.IVF_VOLUME_ML
+FROM (
+SELECT
+    PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID,
+    PHARM_QCTAG_PAT_REC.ENCOUNTER_ID,
+    CAST(PHARM_QCTAG_PAT_REC.REC_DATE AS DATE) AS INPATIENT_DATE,
+    PHARM_QCTAG_PAT_REC.PERSON_ID,
+    PHARM_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+    PHARM_QCTAG_PAT_REC.SYS_SOID
+FROM PHARM_QCTAG_PAT_REC PHARM_QCTAG_PAT_REC
+WHERE PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID IS NOT NULL AND PHARM_QCTAG_PAT_REC.ENCOUNTER_ID IS NOT NULL AND PHARM_QCTAG_PAT_REC.REC_DATE IS NOT NULL
+) TMP
+INNER JOIN PHARM_QCTAG_PAT_REC PHARM_QCTAG_PAT_REC
+    ON TMP.PHARM_PAT_REC_ID = PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID
+    AND CAST(TMP.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_PAT_REC.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(TMP.SYS_SOID AS varchar) = CAST(PHARM_QCTAG_PAT_REC.SYS_SOID AS varchar)
+  WHERE PHARM_QCTAG_PAT_REC.REC_DATE BETWEEN @kssj AND @jssj
+) SRC
+  WHERE SRC.IS_DEL = 0
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_PAT_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_PAT_REC_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+CROSS 
+JOIN LATERAL generate_series(
+CAST(COALESCE(ie.admitted_to_ward_at,
+     ie.admitted_at) AS DATE),
+CAST(COALESCE(ie.discharged_from_hospital_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpat_bed_trace bt
+ON bt.encounter_id = ie.encounter_id
+AND bt.hospital_soid = ie.hospital_soid
+AND bt.is_del = 0
+CROSS 
+JOIN LATERAL generate_series(
+CAST(bt.start_at AS DATE),
+CAST(COALESCE(bt.end_at,
+     ie.discharged_from_hospital_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(oi.created_at AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND oi.goods_id IS NOT NULL
+
+),
+TMP_PHARM_QCTAG_PAT_REC_02_BT AS (
+SELECT DISTINCT ON (m.KEY_ID,
+     m.CENSUS_DATE)
+m.KEY_ID AS KEY_ID,
+m.CENSUS_DATE AS CENSUS_DATE,
+CAST(bt.ward_id AS VARCHAR) AS WARD_ID,
+wd.org_name AS WARD_NAME,
+CAST(bt.dept_id AS VARCHAR) AS DEPT_ID,
+dp.org_name AS DEPT_NAME,
+CAST(bt.bed_service_id AS VARCHAR) AS BED_ID
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inpat_bed_trace bt
+ON bt.encounter_id = m.KEY_ID
+AND bt.is_del = 0
+LEFT JOIN ods_win60.organization wd
+ON wd.org_id = bt.ward_id
+AND wd.is_del = 0
+LEFT JOIN ods_win60.organization dp
+ON dp.org_id = bt.dept_id
+AND dp.is_del = 0
+WHERE
+COALESCE(bt.lake_del_flag,
+     0) = 0
+AND CAST(bt.start_at AS DATE) <= m.CENSUS_DATE
+AND m.CENSUS_DATE <= CAST(COALESCE(bt.end_at,
+     CURRENT_TIMESTAMP) AS DATE)
+ORDER BY
+m.KEY_ID,
+m.CENSUS_DATE,
+bt.start_at DESC
+),
+TMP_PHARM_QCTAG_PAT_REC_02_DRUG AS (
+SELECT
+m.KEY_ID AS KEY_ID,
+m.CENSUS_DATE AS CENSUS_DATE,
+ROUND(SUM(
+CASE 
+WHEN COALESCE(md.ddd_value,
+     0) > 0
+THEN oi.dose * oi.prescribed_qty / md.ddd_value
+ELSE 0 
+END),
+     4) AS DDD_COUNT,
+MAX(CAST(md.ddd_unit_code AS VARCHAR)) AS DDD_UNIT_CODE,
+CASE 
+WHEN SUM(
+CASE 
+WHEN COALESCE(oi.order_item_content,
+     '') ~ '(输液|静脉)' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS IVF_FLAG
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = m.KEY_ID
+AND oi.is_del = 0
+AND oi.goods_id IS NOT NULL
+AND oi.created_at >= m.CENSUS_DATE
+AND oi.created_at < m.CENSUS_DATE + INTERVAL '1 day'
+LEFT JOIN ods_win60.medicine med
+ON med.cs_id = oi.cs_id
+AND med.hospital_soid = oi.hospital_soid
+AND med.is_del = 0
+LEFT JOIN ods_win60.medicine_detail md
+ON md.medicine_id = med.medicine_id
+AND md.hospital_soid = oi.hospital_soid
+AND md.is_del = 0
+GROUP BY
+m.KEY_ID,
+m.CENSUS_DATE
+),
+TMP_PHARM_QCTAG_PAT_REC_01_BASE AS (
+SELECT
+CAST(CAST(m.KEY_ID AS VARCHAR) || '_' || TO_CHAR(m.CENSUS_DATE,
+     'YYYYMMDD') AS VARCHAR(64)) AS PHARM_PAT_REC_ID,
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(ie.person_id AS VARCHAR) AS PERSON_ID,
+CAST(ie.encounter_type_code AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+ie.full_name AS FULL_NAME,
+ie.birth_date AS BIRTH_DATE,
+CAST(ie.gender_code AS VARCHAR) AS GENDER_CODE,
+m.CENSUS_DATE AS CENSUS_DATE,
+b.WARD_ID AS WARD_ID,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_NAME AS DEPT_NAME,
+b.BED_ID AS BED_ID,
+CAST(ie.bed_no AS VARCHAR) AS BED_NO,
+CAST(c.employee_id AS VARCHAR) AS ATTENDING_DOC_ID,
+doc.employee_name AS ATTENDING_DOC_NAME,
+CASE 
+WHEN ie.mother_encounter_id IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS NEWBORN_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.admitted_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS ADMITTED_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.admitted_to_ward_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS ADMITTED_TO_WARD_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.discharged_from_hospital_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS DISCHARGE_FLAG,
+COALESCE(g.IVF_FLAG,
+     '98176') AS IVF_FLAG,
+COALESCE(g.DDD_COUNT,
+     CAST(0 AS numeric(16,
+     4))) AS DDD_COUNT,
+g.DDD_UNIT_CODE AS DDD_UNIT_CODE,
+CAST(ie.inpatient_status AS VARCHAR) AS INPATIENT_STATUS,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+ie.lake_modified_at AS LAKE_MODIFIED_AT
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.KEY_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_PAT_REC_02_BT b
+ON b.KEY_ID = m.KEY_ID
+AND b.CENSUS_DATE = m.CENSUS_DATE
+LEFT JOIN TMP_PHARM_QCTAG_PAT_REC_02_DRUG g
+ON g.KEY_ID = m.KEY_ID
+AND g.CENSUS_DATE = m.CENSUS_DATE
+LEFT JOIN ods_win60.INPATIENT_PARTICIPANT c
+ON ie.encounter_id=c.encounter_id
+AND ie.hospital_soid = c.hospital_soid
+and c.inpat_participant_type_code='1000096'
+LEFT JOIN ods_win60.employee_info doc
+ON doc.employee_id = c.employee_id
+AND doc.hospital_soid = c.hospital_soid
+AND doc.is_del = 0
+),
+TMP_PHARM_QCTAG_PAT_REC_99_FINAL AS (
+SELECT
+b.PHARM_PAT_REC_ID AS PHARM_PAT_REC_ID,
+CAST(b.CENSUS_DATE AS timestamp) AS REC_DATE,
+b.PERSON_ID AS PERSON_ID,
+b.NEWBORN_FLAG AS NEWBORN_FLAG,
+CAST(b.ENCOUNTER_ID AS VARCHAR) AS ENCOUNTER_ID,
+b.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+et_vs.value_no AS ENCOUNTER_TYPE_NO,
+et_vs.value_desc AS ENCOUNTER_TYPE_NAME,
+CAST(b.CENSUS_DATE AS timestamp) AS CENSUS_DATE,
+b.ADMITTED_FLAG AS ADMITTED_FLAG,
+b.ADMITTED_TO_WARD_FLAG AS ADMITTED_TO_WARD_FLAG,
+b.DISCHARGE_FLAG AS DISCHARGE_FLAG,
+b.WARD_ID AS WARD_ID,
+b.WARD_ID AS WARD_NO,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_ID AS DEPT_NO,
+b.DEPT_NAME AS DEPT_NAME,
+b.ATTENDING_DOC_ID AS ATTENDING_DOC_BY_ID,
+b.ATTENDING_DOC_ID AS ATTENDING_DOC_BY_NO,
+b.ATTENDING_DOC_NAME AS ATTENDING_DOC_BY_NAME,
+b.BED_ID AS BED_ID,
+b.BED_NO AS BED_NO,
+b.IVF_FLAG AS IVF_FLAG,
+CAST(0 AS numeric(9,
+     2)) AS IVF_VOLUME_ML,
+CAST(0 AS numeric(16,
+     4)) AS DDD_VALUE,
+b.DDD_UNIT_CODE AS DDD_UNIT_CODE,
+b.DDD_UNIT_CODE AS DDD_UNIT_NO,
+COALESCE(dd_vs.value_desc,
+     b.DDD_UNIT_CODE) AS DDD_UNIT_DESC,
+b.DDD_COUNT AS DDD_COUNT,
+b.INPATIENT_STATUS AS CURRENT_STATUS,
+b.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+b.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM TMP_PHARM_QCTAG_PAT_REC_01_BASE b
+LEFT JOIN public.value_set et_vs
+ON CAST(b.ENCOUNTER_TYPE_CODE AS VARCHAR) = et_vs.value_id
+LEFT JOIN public.value_set gd_vs
+ON CAST(b.GENDER_CODE AS VARCHAR) = gd_vs.value_id
+LEFT JOIN public.value_set dd_vs
+ON CAST(b.DDD_UNIT_CODE AS VARCHAR) = dd_vs.value_id
+)
+SELECT sum(CAST(1 AS NUMERIC)) ODS_VALUE
+FROM TMP_PHARM_QCTAG_PAT_REC_99_FINAL TMP_PHARM_QCTAG_PAT_REC_99_FINAL
+  WHERE CAST(TMP_PHARM_QCTAG_PAT_REC_99_FINAL.IS_DEL AS NUMERIC(4,0)) = 0
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.REC_DATE BETWEEN @kssj AND @jssj
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.PHARM_PAT_REC_ID IS NOT NULL
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.ENCOUNTER_ID IS NOT NULL
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.REC_DATE IS NOT NULL;
+```
+
+## HSI03033852_1 Ⅰ类切口静脉输液预防用抗菌药≤24h患者人次数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033852_1 (Ⅰ类切口静脉输液预防用抗菌药≤24h患者人次数)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(c1_iv_ab_prev_le24h_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033852_1 (Ⅰ类切口静脉输液预防用抗菌药≤24h患者人次数)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.C1_INCISION_FLAG = 1 AND DWS_INP_PHM_D.IV_AB_PREV_LE24H_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033852_1 (Ⅰ类切口静脉输液预防用抗菌药≤24h患者人次数)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_EXEC_QCTAG_RPT.INCIS_C1_SURG_FLAG = '98175' AND (PHARM_QCTAG_INP_AUD.ABX_PROPHY_FLAG = '98175' AND PHARM_QCTAG_INP_AUD.ABX_PROPHY_HOURS < 24.0) THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033852_1 (Ⅰ类切口静脉输液预防用抗菌药≤24h患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.encounter_id AS ENCOUNTER_ID,
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    CAST(b.ENCOUNTER_ID AS VARCHAR) AS ENCOUNTER_ID,
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TMP_OPER_EXEC_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+CAST(A.REGOPTID AS varchar) AS oper_exec_qctag_rpt_id,
+CAST('WN_ACIS' AS varchar) AS sys_soid,
+CAST(COALESCE(org.id,
+     CAST(A.BEID AS varchar)) AS varchar) AS hosp_scope_soid,
+CAST(A.REGOPTID AS varchar) AS regoptid
+FROM ods_wn_sm.TH_BUSI_OPERATION_INFO A
+LEFT JOIN ods_wn_sm.TH_BASIC_SYS_ENTY H
+ON A.BEID = H.BEID
+LEFT JOIN public.basedata_organization org
+ON H.BEID = org.CODE
+AND org.is_del = '0'
+),
+TMP_OPER_EXEC_QCTAG_RPT_01_BASE AS (
+SELECT
+    A.REGOPTID AS OPER_EXEC_QCTAG_RPT_ID,
+    A.HID AS ENCOUNTER_ID,
+    CASE 
+WHEN COALESCE(A.CUTLEVEL::text,
+     '') = '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS INCIS_C1_SURG_FLAG,
+    CAST(COALESCE(org.id,
+     CAST(A.BEID AS varchar)) AS varchar) AS HOSP_SCOPE_SOID,
+    'WN_ACIS' AS SYS_SOID
+FROM
+TMP_OPER_EXEC_QCTAG_RPT_MAIN m
+INNER JOIN ods_wn_sm.TH_BUSI_OPERATION_INFO A
+ON A.REGOPTID = m.regoptid
+left join ods_wn_sm.TH_BASIC_SYS_ENTY H on A.BEID = H.BEID
+LEFT JOIN public.basedata_organization org
+ON H.CODE = org.code
+AND org.is_del = '0'
+),
+TMP_OPER_EXEC_QCTAG_RPT_99_FINAL AS (
+SELECT DISTINCT ON (b.OPER_EXEC_QCTAG_RPT_ID,
+     b.SYS_SOID,
+     b.HOSP_SCOPE_SOID)
+    b.ENCOUNTER_ID AS ENCOUNTER_ID,
+    b.INCIS_C1_SURG_FLAG AS INCIS_C1_SURG_FLAG,
+    b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_OPER_EXEC_QCTAG_RPT_01_BASE b
+ORDER BY
+b.OPER_EXEC_QCTAG_RPT_ID,
+     b.SYS_SOID,
+     b.HOSP_SCOPE_SOID
+),
+TMP_PHARM_QCTAG_INP_AUD_MAIN AS (
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.encounter_id = ie.encounter_id
+AND cli.hospital_soid = ie.hospital_soid
+AND cli.is_del = 0
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.cli_order_id = cli.cli_order_id
+AND oi.hospital_soid = cli.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inp_cli_order_item oi
+INNER JOIN ods_ys.hos_clientdrugip dip
+ON dip.name = oi.cs_name
+INNER JOIN ods_ys.hos_clientprescriptionip hpi
+ON hpi.adminid = dip.adminid
+AND hpi.presno = dip.presno
+INNER JOIN ods_ys.hos_clientadmissionip hai
+ON hai.id = hpi.adminid
+WHERE
+COALESCE(dip.deleted,
+     0) = 0
+AND COALESCE(hpi.deleted,
+     0) = 0
+AND COALESCE(hai.deleted,
+     0) = 0
+AND hpi.isnew = 1
+),
+TMP_PHARM_QCTAG_INP_AUD_02_ITEM AS (
+SELECT DISTINCT ON (m.CLI_ORDER_ITEM_ID)
+    m.CLI_ORDER_ITEM_ID AS KEY_ID,
+    oi.encounter_id AS ENCOUNTER_ID,
+    cli.prescribed_at AS PRESCRIBED_AT,
+    CAST(oi.antibactrl_level_code AS VARCHAR) AS AB_LEVEL_CODE,
+    oi.prevent_at AS ABX_PROPHY_AT
+FROM TMP_PHARM_QCTAG_INP_AUD_MAIN m
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.cli_order_item_id = m.CLI_ORDER_ITEM_ID
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = oi.encounter_id
+AND ie.hospital_soid = oi.hospital_soid
+AND ie.is_del = 0
+LEFT JOIN ods_ys.hos_clientdrugip dip
+ON dip.name = oi.cs_name
+LEFT JOIN ods_ys.hos_clientprescriptionip hpi
+ON hpi.adminid = dip.adminid
+AND hpi.presno = dip.presno
+LEFT JOIN ods_ys.hos_clientadmissionip hai
+ON hai.id = hpi.adminid
+AND hai.inhosno = ie.imrn
+WHERE
+oi.goods_id IS NOT NULL
+AND COALESCE(dip.deleted,
+     0) = 0
+AND COALESCE(hpi.deleted,
+     0) = 0
+AND COALESCE(hai.deleted,
+     0) = 0
+AND hpi.isnew = 1
+ORDER BY
+m.CLI_ORDER_ITEM_ID,
+hpi.date DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_INP_AUD_01_BASE AS (
+SELECT
+    v.ENCOUNTER_ID AS ENCOUNTER_ID,
+    v.PRESCRIBED_AT AS PRESCRIBED_AT,
+    v.AB_LEVEL_CODE AS AB_LEVEL_CODE,
+    v.ABX_PROPHY_AT AS ABX_PROPHY_AT,
+    m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_PHARM_QCTAG_INP_AUD_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_INP_AUD_02_ITEM v
+ON v.KEY_ID = m.CLI_ORDER_ITEM_ID
+),
+TMP_PHARM_QCTAG_INP_AUD_99_FINAL AS (
+SELECT
+    CAST(b.ENCOUNTER_ID AS VARCHAR) AS ENCOUNTER_ID,
+    CASE 
+WHEN b.ABX_PROPHY_AT IS NOT NULL 
+AND COALESCE(b.AB_LEVEL_CODE,
+     '') <> '263885' 
+THEN '98175' 
+ELSE '98176' 
+END AS ABX_PROPHY_FLAG,
+    CASE 
+WHEN b.ABX_PROPHY_AT IS NOT NULL 
+AND b.PRESCRIBED_AT IS NOT NULL 
+THEN ROUND((EXTRACT(EPOCH 
+FROM (b.PRESCRIBED_AT - b.ABX_PROPHY_AT)) / 3600.0)::numeric,
+     2) 
+ELSE CAST(0 AS numeric(9,
+     2)) 
+END AS ABX_PROPHY_HOURS,
+    b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_PHARM_QCTAG_INP_AUD_01_BASE b
+),
+PHARM_QCTAG_INP_REVW_ODS_SRC AS (
+SELECT
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+),
+OPER_EXEC_QCTAG_RPT_ODS_SRC AS (
+SELECT
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.INCIS_C1_SURG_FLAG AS INCIS_C1_SURG_FLAG,
+    f.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_OPER_EXEC_QCTAG_RPT_99_FINAL f
+),
+PHARM_QCTAG_INP_AUD_ODS_SRC AS (
+SELECT
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.ABX_PROPHY_FLAG AS ABX_PROPHY_FLAG,
+    f.ABX_PROPHY_HOURS AS ABX_PROPHY_HOURS,
+    f.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_PHARM_QCTAG_INP_AUD_99_FINAL f
+)
+SELECT SUM(CASE WHEN OPER_EXEC_QCTAG_RPT_ODS_SRC.INCIS_C1_SURG_FLAG = '98175' AND (PHARM_QCTAG_INP_AUD_ODS_SRC.ABX_PROPHY_FLAG = '98175' AND PHARM_QCTAG_INP_AUD_ODS_SRC.ABX_PROPHY_HOURS < 24.0) THEN 1 ELSE 0 END) ODS_VALUE
+FROM PHARM_QCTAG_INP_REVW_ODS_SRC PHARM_QCTAG_INP_REVW_ODS_SRC
+LEFT JOIN OPER_EXEC_QCTAG_RPT_ODS_SRC OPER_EXEC_QCTAG_RPT_ODS_SRC
+  ON CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.ENCOUNTER_ID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT_ODS_SRC.ENCOUNTER_ID AS varchar)
+ AND CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT_ODS_SRC.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD_ODS_SRC PHARM_QCTAG_INP_AUD_ODS_SRC
+  ON CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.ENCOUNTER_ID AS varchar) = CAST(PHARM_QCTAG_INP_AUD_ODS_SRC.ENCOUNTER_ID AS varchar)
+ AND CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD_ODS_SRC.HOSP_SCOPE_SOID AS varchar)
+WHERE PHARM_QCTAG_INP_REVW_ODS_SRC.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW_ODS_SRC.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033853_1 Ⅰ类切口手术患者人次数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033853_1 (Ⅰ类切口手术患者人次数)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(c1_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033853_1 (Ⅰ类切口手术患者人次数)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.C1_INCISION_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033853_1 (Ⅰ类切口手术患者人次数)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_EXEC_QCTAG_RPT.INCIS_C1_SURG_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033853_1 (Ⅰ类切口手术患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.encounter_id AS ENCOUNTER_ID,
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    CAST(b.ENCOUNTER_ID AS VARCHAR) AS ENCOUNTER_ID,
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TMP_OPER_EXEC_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+CAST(A.REGOPTID AS varchar) AS oper_exec_qctag_rpt_id,
+CAST('WN_ACIS' AS varchar) AS sys_soid,
+CAST(COALESCE(org.id,
+     CAST(A.BEID AS varchar)) AS varchar) AS hosp_scope_soid,
+CAST(A.REGOPTID AS varchar) AS regoptid
+FROM ods_wn_sm.TH_BUSI_OPERATION_INFO A
+LEFT JOIN ods_wn_sm.TH_BASIC_SYS_ENTY H
+ON A.BEID = H.BEID
+LEFT JOIN public.basedata_organization org
+ON H.BEID = org.CODE
+AND org.is_del = '0'
+),
+TMP_OPER_EXEC_QCTAG_RPT_01_BASE AS (
+SELECT
+    A.REGOPTID AS OPER_EXEC_QCTAG_RPT_ID,
+    A.HID AS ENCOUNTER_ID,
+    CASE 
+WHEN COALESCE(A.CUTLEVEL::text,
+     '') = '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS INCIS_C1_SURG_FLAG,
+    CAST(COALESCE(org.id,
+     CAST(A.BEID AS varchar)) AS varchar) AS HOSP_SCOPE_SOID,
+    'WN_ACIS' AS SYS_SOID
+FROM
+TMP_OPER_EXEC_QCTAG_RPT_MAIN m
+INNER JOIN ods_wn_sm.TH_BUSI_OPERATION_INFO A
+ON A.REGOPTID = m.regoptid
+left join ods_wn_sm.TH_BASIC_SYS_ENTY H on A.BEID = H.BEID
+LEFT JOIN public.basedata_organization org
+ON H.CODE = org.code
+AND org.is_del = '0'
+),
+TMP_OPER_EXEC_QCTAG_RPT_99_FINAL AS (
+SELECT DISTINCT ON (b.OPER_EXEC_QCTAG_RPT_ID,
+     b.SYS_SOID,
+     b.HOSP_SCOPE_SOID)
+    b.ENCOUNTER_ID AS ENCOUNTER_ID,
+    b.INCIS_C1_SURG_FLAG AS INCIS_C1_SURG_FLAG,
+    b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_OPER_EXEC_QCTAG_RPT_01_BASE b
+ORDER BY
+b.OPER_EXEC_QCTAG_RPT_ID,
+     b.SYS_SOID,
+     b.HOSP_SCOPE_SOID
+),
+PHARM_QCTAG_INP_REVW_ODS_SRC AS (
+SELECT
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+),
+OPER_EXEC_QCTAG_RPT_ODS_SRC AS (
+SELECT
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.INCIS_C1_SURG_FLAG AS INCIS_C1_SURG_FLAG,
+    f.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_OPER_EXEC_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN OPER_EXEC_QCTAG_RPT_ODS_SRC.INCIS_C1_SURG_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM PHARM_QCTAG_INP_REVW_ODS_SRC PHARM_QCTAG_INP_REVW_ODS_SRC
+LEFT JOIN OPER_EXEC_QCTAG_RPT_ODS_SRC OPER_EXEC_QCTAG_RPT_ODS_SRC
+  ON CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.ENCOUNTER_ID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT_ODS_SRC.ENCOUNTER_ID AS varchar)
+ AND CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT_ODS_SRC.HOSP_SCOPE_SOID AS varchar)
+WHERE PHARM_QCTAG_INP_REVW_ODS_SRC.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW_ODS_SRC.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033854_1 Ⅱ类切口静脉输液预防用抗菌药≤24h患者人次数
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033854_1 (Ⅱ类切口静脉输液预防用抗菌药≤24h患者人次数)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(c2_iv_ab_prev_le24h_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033854_1 (Ⅱ类切口静脉输液预防用抗菌药≤24h患者人次数)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.C2_INCISION_FLAG = 1 AND DWS_INP_PHM_D.IV_AB_PREV_LE24H_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033854_1 (Ⅱ类切口静脉输液预防用抗菌药≤24h患者人次数)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_EXEC_QCTAG_RPT.INCIS_C2_SURG_FLAG = '98175' AND (PHARM_QCTAG_INP_AUD.ABX_PROPHY_FLAG = '98175' AND PHARM_QCTAG_INP_AUD.ABX_PROPHY_HOURS < 24.0) THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033854_1 (Ⅱ类切口静脉输液预防用抗菌药≤24h患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.encounter_id AS ENCOUNTER_ID,
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    CAST(b.ENCOUNTER_ID AS VARCHAR) AS ENCOUNTER_ID,
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TMP_OPER_EXEC_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+CAST(A.REGOPTID AS varchar) AS oper_exec_qctag_rpt_id,
+CAST('WN_ACIS' AS varchar) AS sys_soid,
+CAST(COALESCE(org.id,
+     CAST(A.BEID AS varchar)) AS varchar) AS hosp_scope_soid,
+CAST(A.REGOPTID AS varchar) AS regoptid
+FROM ods_wn_sm.TH_BUSI_OPERATION_INFO A
+LEFT JOIN ods_wn_sm.TH_BASIC_SYS_ENTY H
+ON A.BEID = H.BEID
+LEFT JOIN public.basedata_organization org
+ON H.BEID = org.CODE
+AND org.is_del = '0'
+),
+TMP_OPER_EXEC_QCTAG_RPT_01_BASE AS (
+SELECT
+    A.REGOPTID AS OPER_EXEC_QCTAG_RPT_ID,
+    A.HID AS ENCOUNTER_ID,
+    CASE 
+WHEN COALESCE(A.CUTLEVEL::text,
+     '') = '2' 
+THEN '98175' 
+ELSE '98176' 
+END AS INCIS_C2_SURG_FLAG,
+    CAST(COALESCE(org.id,
+     CAST(A.BEID AS varchar)) AS varchar) AS HOSP_SCOPE_SOID,
+    'WN_ACIS' AS SYS_SOID
+FROM
+TMP_OPER_EXEC_QCTAG_RPT_MAIN m
+INNER JOIN ods_wn_sm.TH_BUSI_OPERATION_INFO A
+ON A.REGOPTID = m.regoptid
+left join ods_wn_sm.TH_BASIC_SYS_ENTY H on A.BEID = H.BEID
+LEFT JOIN public.basedata_organization org
+ON H.CODE = org.code
+AND org.is_del = '0'
+),
+TMP_OPER_EXEC_QCTAG_RPT_99_FINAL AS (
+SELECT DISTINCT ON (b.OPER_EXEC_QCTAG_RPT_ID,
+     b.SYS_SOID,
+     b.HOSP_SCOPE_SOID)
+    b.ENCOUNTER_ID AS ENCOUNTER_ID,
+    b.INCIS_C2_SURG_FLAG AS INCIS_C2_SURG_FLAG,
+    b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_OPER_EXEC_QCTAG_RPT_01_BASE b
+ORDER BY
+b.OPER_EXEC_QCTAG_RPT_ID,
+     b.SYS_SOID,
+     b.HOSP_SCOPE_SOID
+),
+TMP_PHARM_QCTAG_INP_AUD_MAIN AS (
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.encounter_id = ie.encounter_id
+AND cli.hospital_soid = ie.hospital_soid
+AND cli.is_del = 0
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.cli_order_id = cli.cli_order_id
+AND oi.hospital_soid = cli.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+oi.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inp_cli_order_item oi
+INNER JOIN ods_ys.hos_clientdrugip dip
+ON dip.name = oi.cs_name
+INNER JOIN ods_ys.hos_clientprescriptionip hpi
+ON hpi.adminid = dip.adminid
+AND hpi.presno = dip.presno
+INNER JOIN ods_ys.hos_clientadmissionip hai
+ON hai.id = hpi.adminid
+WHERE
+COALESCE(dip.deleted,
+     0) = 0
+AND COALESCE(hpi.deleted,
+     0) = 0
+AND COALESCE(hai.deleted,
+     0) = 0
+AND hpi.isnew = 1
+),
+TMP_PHARM_QCTAG_INP_AUD_02_ITEM AS (
+SELECT DISTINCT ON (m.CLI_ORDER_ITEM_ID)
+    m.CLI_ORDER_ITEM_ID AS KEY_ID,
+    oi.encounter_id AS ENCOUNTER_ID,
+    cli.prescribed_at AS PRESCRIBED_AT,
+    CAST(oi.antibactrl_level_code AS VARCHAR) AS AB_LEVEL_CODE,
+    oi.prevent_at AS ABX_PROPHY_AT
+FROM TMP_PHARM_QCTAG_INP_AUD_MAIN m
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.cli_order_item_id = m.CLI_ORDER_ITEM_ID
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = oi.encounter_id
+AND ie.hospital_soid = oi.hospital_soid
+AND ie.is_del = 0
+LEFT JOIN ods_ys.hos_clientdrugip dip
+ON dip.name = oi.cs_name
+LEFT JOIN ods_ys.hos_clientprescriptionip hpi
+ON hpi.adminid = dip.adminid
+AND hpi.presno = dip.presno
+LEFT JOIN ods_ys.hos_clientadmissionip hai
+ON hai.id = hpi.adminid
+AND hai.inhosno = ie.imrn
+WHERE
+oi.goods_id IS NOT NULL
+AND COALESCE(dip.deleted,
+     0) = 0
+AND COALESCE(hpi.deleted,
+     0) = 0
+AND COALESCE(hai.deleted,
+     0) = 0
+AND hpi.isnew = 1
+ORDER BY
+m.CLI_ORDER_ITEM_ID,
+hpi.date DESC NULLS LAST
+),
+TMP_PHARM_QCTAG_INP_AUD_01_BASE AS (
+SELECT
+    v.ENCOUNTER_ID AS ENCOUNTER_ID,
+    v.PRESCRIBED_AT AS PRESCRIBED_AT,
+    v.AB_LEVEL_CODE AS AB_LEVEL_CODE,
+    v.ABX_PROPHY_AT AS ABX_PROPHY_AT,
+    m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_PHARM_QCTAG_INP_AUD_MAIN m
+INNER JOIN TMP_PHARM_QCTAG_INP_AUD_02_ITEM v
+ON v.KEY_ID = m.CLI_ORDER_ITEM_ID
+),
+TMP_PHARM_QCTAG_INP_AUD_99_FINAL AS (
+SELECT
+    CAST(b.ENCOUNTER_ID AS VARCHAR) AS ENCOUNTER_ID,
+    CASE 
+WHEN b.ABX_PROPHY_AT IS NOT NULL 
+AND COALESCE(b.AB_LEVEL_CODE,
+     '') <> '263885' 
+THEN '98175' 
+ELSE '98176' 
+END AS ABX_PROPHY_FLAG,
+    CASE 
+WHEN b.ABX_PROPHY_AT IS NOT NULL 
+AND b.PRESCRIBED_AT IS NOT NULL 
+THEN ROUND((EXTRACT(EPOCH 
+FROM (b.PRESCRIBED_AT - b.ABX_PROPHY_AT)) / 3600.0)::numeric,
+     2) 
+ELSE CAST(0 AS numeric(9,
+     2)) 
+END AS ABX_PROPHY_HOURS,
+    b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_PHARM_QCTAG_INP_AUD_01_BASE b
+),
+PHARM_QCTAG_INP_REVW_ODS_SRC AS (
+SELECT
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+),
+OPER_EXEC_QCTAG_RPT_ODS_SRC AS (
+SELECT
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.INCIS_C2_SURG_FLAG AS INCIS_C2_SURG_FLAG,
+    f.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_OPER_EXEC_QCTAG_RPT_99_FINAL f
+),
+PHARM_QCTAG_INP_AUD_ODS_SRC AS (
+SELECT
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.ABX_PROPHY_FLAG AS ABX_PROPHY_FLAG,
+    f.ABX_PROPHY_HOURS AS ABX_PROPHY_HOURS,
+    f.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_PHARM_QCTAG_INP_AUD_99_FINAL f
+)
+SELECT SUM(CASE WHEN OPER_EXEC_QCTAG_RPT_ODS_SRC.INCIS_C2_SURG_FLAG = '98175' AND (PHARM_QCTAG_INP_AUD_ODS_SRC.ABX_PROPHY_FLAG = '98175' AND PHARM_QCTAG_INP_AUD_ODS_SRC.ABX_PROPHY_HOURS < 24.0) THEN 1 ELSE 0 END) ODS_VALUE
+FROM PHARM_QCTAG_INP_REVW_ODS_SRC PHARM_QCTAG_INP_REVW_ODS_SRC
+LEFT JOIN OPER_EXEC_QCTAG_RPT_ODS_SRC OPER_EXEC_QCTAG_RPT_ODS_SRC
+  ON CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.ENCOUNTER_ID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT_ODS_SRC.ENCOUNTER_ID AS varchar)
+ AND CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT_ODS_SRC.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD_ODS_SRC PHARM_QCTAG_INP_AUD_ODS_SRC
+  ON CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.ENCOUNTER_ID AS varchar) = CAST(PHARM_QCTAG_INP_AUD_ODS_SRC.ENCOUNTER_ID AS varchar)
+ AND CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD_ODS_SRC.HOSP_SCOPE_SOID AS varchar)
+WHERE PHARM_QCTAG_INP_REVW_ODS_SRC.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW_ODS_SRC.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033855_1 Ⅱ类切口手术患者人次数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033855_1 (Ⅱ类切口手术患者人次数)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(c2_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033855_1 (Ⅱ类切口手术患者人次数)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.C2_INCISION_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033855_1 (Ⅱ类切口手术患者人次数)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_EXEC_QCTAG_RPT.INCIS_C2_SURG_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033855_1 (Ⅱ类切口手术患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.encounter_id AS ENCOUNTER_ID,
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    CAST(b.ENCOUNTER_ID AS VARCHAR) AS ENCOUNTER_ID,
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TMP_OPER_EXEC_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+CAST(A.REGOPTID AS varchar) AS oper_exec_qctag_rpt_id,
+CAST('WN_ACIS' AS varchar) AS sys_soid,
+CAST(COALESCE(org.id,
+     CAST(A.BEID AS varchar)) AS varchar) AS hosp_scope_soid,
+CAST(A.REGOPTID AS varchar) AS regoptid
+FROM ods_wn_sm.TH_BUSI_OPERATION_INFO A
+LEFT JOIN ods_wn_sm.TH_BASIC_SYS_ENTY H
+ON A.BEID = H.BEID
+LEFT JOIN public.basedata_organization org
+ON H.BEID = org.CODE
+AND org.is_del = '0'
+),
+TMP_OPER_EXEC_QCTAG_RPT_01_BASE AS (
+SELECT
+    A.REGOPTID AS OPER_EXEC_QCTAG_RPT_ID,
+    A.HID AS ENCOUNTER_ID,
+    CASE 
+WHEN COALESCE(A.CUTLEVEL::text,
+     '') = '2' 
+THEN '98175' 
+ELSE '98176' 
+END AS INCIS_C2_SURG_FLAG,
+    CAST(COALESCE(org.id,
+     CAST(A.BEID AS varchar)) AS varchar) AS HOSP_SCOPE_SOID,
+    'WN_ACIS' AS SYS_SOID
+FROM
+TMP_OPER_EXEC_QCTAG_RPT_MAIN m
+INNER JOIN ods_wn_sm.TH_BUSI_OPERATION_INFO A
+ON A.REGOPTID = m.regoptid
+left join ods_wn_sm.TH_BASIC_SYS_ENTY H on A.BEID = H.BEID
+LEFT JOIN public.basedata_organization org
+ON H.CODE = org.code
+AND org.is_del = '0'
+),
+TMP_OPER_EXEC_QCTAG_RPT_99_FINAL AS (
+SELECT DISTINCT ON (b.OPER_EXEC_QCTAG_RPT_ID,
+     b.SYS_SOID,
+     b.HOSP_SCOPE_SOID)
+    b.ENCOUNTER_ID AS ENCOUNTER_ID,
+    b.INCIS_C2_SURG_FLAG AS INCIS_C2_SURG_FLAG,
+    b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_OPER_EXEC_QCTAG_RPT_01_BASE b
+ORDER BY
+b.OPER_EXEC_QCTAG_RPT_ID,
+     b.SYS_SOID,
+     b.HOSP_SCOPE_SOID
+),
+PHARM_QCTAG_INP_REVW_ODS_SRC AS (
+SELECT
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+),
+OPER_EXEC_QCTAG_RPT_ODS_SRC AS (
+SELECT
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.INCIS_C2_SURG_FLAG AS INCIS_C2_SURG_FLAG,
+    f.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID
+FROM TMP_OPER_EXEC_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN OPER_EXEC_QCTAG_RPT_ODS_SRC.INCIS_C2_SURG_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM PHARM_QCTAG_INP_REVW_ODS_SRC PHARM_QCTAG_INP_REVW_ODS_SRC
+LEFT JOIN OPER_EXEC_QCTAG_RPT_ODS_SRC OPER_EXEC_QCTAG_RPT_ODS_SRC
+  ON CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.ENCOUNTER_ID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT_ODS_SRC.ENCOUNTER_ID AS varchar)
+ AND CAST(PHARM_QCTAG_INP_REVW_ODS_SRC.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT_ODS_SRC.HOSP_SCOPE_SOID AS varchar)
+WHERE PHARM_QCTAG_INP_REVW_ODS_SRC.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW_ODS_SRC.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033856_1 住院静脉用药品种总数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033856_1 (住院静脉用药品种总数)
+-- 表名：ads_phm_ipx_use_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT concat(iv_drug_medicine_dcnc_enc_cnt)) molecule_value from ads_phm_ipx_use_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033856_1 (住院静脉用药品种总数)
+-- 表名：DWS_PHM_IPX_USE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT concat((COUNT(DISTINCT CASE WHEN COALESCE(DWS_PHM_IPX_USE_D.IV_ROUTE_FLAG, 0) = 1 THEN DWS_PHM_IPX_USE_D.MEDICINE_ID END)::NUMERIC(19,0)))) DWS_VALUE
+FROM ODR60.DWS_PHM_IPX_USE_D DWS_PHM_IPX_USE_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_PHM_IPX_USE_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_IPX_USE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_PHM_IPX_USE_D.ENCOUNTER_TYPE_CODE = '145235'
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_IPX_USE_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_IPX_USE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_PHM_IPX_USE_D.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+JOIN TMP.TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME
+    ON 1 = 1
+WHERE DWS_PHM_IPX_USE_D.IS_DEL = 0
+  AND WNBI_DATE(DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_HOSPITAL_AT) BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033856_1 (住院静脉用药品种总数)
+-- 数据来源：从 DWS 表 DWS_PHM_IPX_USE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT concat((COUNT(DISTINCT CASE WHEN COALESCE(CASE WHEN PHARM_QCTAG_INP_DRUG.IV_ROUTE_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_INP_DRUG.IV_ROUTE_FLAG = '98176' THEN 0 ELSE NULL END, 0) = 1 THEN PHARM_QCTAG_INP_DRUG.MEDICINE_ID END)::NUMERIC(19,0)))) HDW_VALUE
+FROM PHARM_QCTAG_INP_DRUG PHARM_QCTAG_INP_DRUG
+LEFT JOIN INP_ENCOUNTER INP_ENCOUNTER
+    ON PHARM_QCTAG_INP_DRUG.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_DRUG.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_DRUG.IS_DEL = 0
+  AND EXISTS ( SELECT 1 FROM ( SELECT A.ENCOUNTER_ID, A.PERSON_ID, A.HOSP_SCOPE_SOID, A.SYS_SOID FROM INP_ENCOUNTER A GROUP BY A.ENCOUNTER_ID, A.PERSON_ID, A.HOSP_SCOPE_SOID, A.SYS_SOID UNION SELECT INP_RECORD.ENCOUNTER_ID, INP_RECORD.PERSON_ID, INP_RECORD.HOSP_SCOPE_SOID, INP_RECORD.SYS_SOID FROM INP_RECORD INP_RECORD WHERE INP_RECORD.ENCOUNTER_ID IS NOT NULL GROUP BY INP_RECORD.ENCOUNTER_ID, INP_RECORD.PERSON_ID, INP_RECORD.HOSP_SCOPE_SOID, INP_RECORD.SYS_SOID UNION SELECT INP_DISCHARGE.ENCOUNTER_ID, INP_DISCHARGE.PERSON_ID, INP_DISCHARGE.HOSP_SCOPE_SOID, INP_DISCHARGE.SYS_SOID FROM INP_DISCHARGE INP_DISCHARGE WHERE INP_DISCHARGE.ENCOUNTER_ID IS NOT NULL GROUP BY INP_DISCHARGE.ENCOUNTER_ID, INP_DISCHARGE.PERSON_ID, INP_DISCHARGE.HOSP_SCOPE_SOID, INP_DISCHARGE.SYS_SOID UNION SELECT INP_REGISTER.ENCOUNTER_ID, INP_REGISTER.PERSON_ID, INP_REGISTER.HOSP_SCOPE_SOID, INP_REGISTER.SYS_SOID FROM INP_REGISTER INP_REGISTER WHERE INP_REGISTER.ENCOUNTER_ID IS NOT NULL GROUP BY INP_REGISTER.ENCOUNTER_ID, INP_REGISTER.PERSON_ID, INP_REGISTER.HOSP_SCOPE_SOID, INP_REGISTER.SYS_SOID UNION SELECT NIS_QCTAG_PAT_REC.ENCOUNTER_ID, NIS_QCTAG_PAT_REC.PERSON_ID, NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID, NIS_QCTAG_PAT_REC.SYS_SOID FROM NIS_QCTAG_PAT_REC NIS_QCTAG_PAT_REC WHERE NIS_QCTAG_PAT_REC.ENCOUNTER_ID IS NOT NULL GROUP BY NIS_QCTAG_PAT_REC.ENCOUNTER_ID, NIS_QCTAG_PAT_REC.PERSON_ID, NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID, NIS_QCTAG_PAT_REC.SYS_SOID ) TMP INNER JOIN INP_ENCOUNTER E ON TMP.ENCOUNTER_ID = E.ENCOUNTER_ID AND TMP.PERSON_ID = E.PERSON_ID AND CAST(TMP.HOSP_SCOPE_SOID AS varchar) = CAST(E.HOSP_SCOPE_SOID AS varchar) AND CAST(TMP.SYS_SOID AS varchar) = CAST(E.SYS_SOID AS varchar) WHERE PHARM_QCTAG_INP_DRUG.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID AND CAST(PHARM_QCTAG_INP_DRUG.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar) AND PHARM_QCTAG_INP_DRUG.ENCOUNTER_TYPE_CODE = '145235' AND INP_ENCOUNTER.IS_DEL = 0 AND WNBI_DATE(INP_ENCOUNTER.DISCHARGED_FROM_HOSPITAL_AT) BETWEEN @kssj AND @jssj )
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033856_1 (住院静脉用药品种总数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_DRUG 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT concat(COUNT(DISTINCT CASE WHEN COALESCE(CASE WHEN (CASE 
+WHEN EXISTS (
+SELECT 1) = '98175' THEN 1 WHEN (CASE 
+WHEN EXISTS (
+SELECT 1) = '98176' THEN 0 ELSE NULL END, 0) = 1 THEN INP_CLI_ORDER_ITEM.CS_ID END)::NUMERIC(19,0))) ODS_VALUE
+FROM (
+SELECT DISTINCT
+INP_CLI_ORDER_ITEM.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(BASEDATA_ORGANIZATION.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(BASEDATA_ORGANIZATION.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(BASEDATA_ORGANIZATION.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(BASEDATA_ORGANIZATION.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ODS_WIN60.INPATIENT_ENCOUNTER INPATIENT_ENCOUNTER
+INNER JOIN ODS_WIN60.INP_CLI_ORDER_ITEM INP_CLI_ORDER_ITEM
+ON INP_CLI_ORDER_ITEM.encounter_id = INPATIENT_ENCOUNTER.encounter_id
+AND CAST(INP_CLI_ORDER_ITEM.hospital_soid AS varchar) = CAST(INPATIENT_ENCOUNTER.hospital_soid AS varchar)
+AND INP_CLI_ORDER_ITEM.is_del = 0
+LEFT JOIN PUBLIC.BASEDATA_ORGANIZATION BASEDATA_ORGANIZATION
+ON CAST(INPATIENT_ENCOUNTER.hospital_soid AS VARCHAR) = BASEDATA_ORGANIZATION.code
+AND BASEDATA_ORGANIZATION.is_del = '0'
+WHERE
+INPATIENT_ENCOUNTER.is_del = 0
+
+UNION
+SELECT DISTINCT
+INP_CLI_ORDER_ITEM.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(BASEDATA_ORGANIZATION.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(BASEDATA_ORGANIZATION.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(BASEDATA_ORGANIZATION.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(BASEDATA_ORGANIZATION.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ODS_WIN60.INPATIENT_ENCOUNTER INPATIENT_ENCOUNTER
+INNER JOIN ODS_WIN60.INP_CLI_ORDER_ITEM INP_CLI_ORDER_ITEM
+ON INP_CLI_ORDER_ITEM.encounter_id = INPATIENT_ENCOUNTER.encounter_id
+AND CAST(INP_CLI_ORDER_ITEM.hospital_soid AS varchar) = CAST(INPATIENT_ENCOUNTER.hospital_soid AS varchar)
+AND INP_CLI_ORDER_ITEM.is_del = 0
+LEFT JOIN PUBLIC.BASEDATA_ORGANIZATION BASEDATA_ORGANIZATION
+ON CAST(INPATIENT_ENCOUNTER.hospital_soid AS VARCHAR) = BASEDATA_ORGANIZATION.code
+AND BASEDATA_ORGANIZATION.is_del = '0'
+WHERE
+INPATIENT_ENCOUNTER.is_del = 0
+
+UNION
+SELECT DISTINCT
+INP_CLI_ORDER_ITEM.cli_order_item_id AS CLI_ORDER_ITEM_ID,
+CAST(BASEDATA_ORGANIZATION.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(BASEDATA_ORGANIZATION.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(BASEDATA_ORGANIZATION.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(BASEDATA_ORGANIZATION.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ODS_WIN60.INPATIENT_ENCOUNTER INPATIENT_ENCOUNTER
+INNER JOIN ODS_WIN60.INP_CLI_ORDER INP_CLI_ORDER
+ON INP_CLI_ORDER.encounter_id = INPATIENT_ENCOUNTER.encounter_id
+AND CAST(INP_CLI_ORDER.hospital_soid AS varchar) = CAST(INPATIENT_ENCOUNTER.hospital_soid AS varchar)
+AND INP_CLI_ORDER.is_del = 0
+INNER JOIN ODS_WIN60.INP_CLI_ORDER_ITEM INP_CLI_ORDER_ITEM
+ON INP_CLI_ORDER_ITEM.cli_order_id = INP_CLI_ORDER.cli_order_id
+AND CAST(INP_CLI_ORDER_ITEM.hospital_soid AS varchar) = CAST(INP_CLI_ORDER.hospital_soid AS varchar)
+AND INP_CLI_ORDER_ITEM.is_del = 0
+LEFT JOIN PUBLIC.BASEDATA_ORGANIZATION BASEDATA_ORGANIZATION
+ON CAST(INPATIENT_ENCOUNTER.hospital_soid AS VARCHAR) = BASEDATA_ORGANIZATION.code
+AND BASEDATA_ORGANIZATION.is_del = '0'
+WHERE
+INPATIENT_ENCOUNTER.is_del = 0
+
+) M
+INNER JOIN ODS_WIN60.INP_CLI_ORDER_ITEM INP_CLI_ORDER_ITEM
+ON INP_CLI_ORDER_ITEM.cli_order_item_id = m.CLI_ORDER_ITEM_ID
+AND INP_CLI_ORDER_ITEM.is_del = 0
+INNER JOIN ODS_WIN60.INP_CLI_ORDER INP_CLI_ORDER
+ON INP_CLI_ORDER.cli_order_id = INP_CLI_ORDER_ITEM.cli_order_id
+AND CAST(INP_CLI_ORDER.hospital_soid AS varchar) = CAST(INP_CLI_ORDER_ITEM.hospital_soid AS varchar)
+AND INP_CLI_ORDER.is_del = 0
+INNER JOIN ODS_WIN60.INPATIENT_ENCOUNTER INPATIENT_ENCOUNTER
+ON INPATIENT_ENCOUNTER.encounter_id = INP_CLI_ORDER_ITEM.encounter_id
+AND CAST(INPATIENT_ENCOUNTER.hospital_soid AS varchar) = CAST(INP_CLI_ORDER_ITEM.hospital_soid AS varchar)
+AND INPATIENT_ENCOUNTER.is_del = 0
+WHERE
+INP_CLI_ORDER_ITEM.goods_id IS NOT NULL
+AND COALESCE(CAST(INP_CLI_ORDER_ITEM.dosage_route_code AS VARCHAR),
+     '') <> '98440'
+  WHERE 0 = 0;
+```
+
+## HSI03033848_1 使用静脉输液住院患者人次数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033848_1 (使用静脉输液住院患者人次数)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ivf_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033848_1 (使用静脉输液住院患者人次数)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.IVF_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033848_1 (使用静脉输液住院患者人次数)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_REVW.IVF_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033848_1 (使用静脉输液住院患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_02_DRG AS (
+SELECT
+    m.ENCOUNTER_ID AS KEY_ID,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN COALESCE(CAST(route.dosage_route_type_code AS VARCHAR),
+     '') IN ('253637',
+     '253638')
+OR COALESCE(oi.order_item_content,
+     '') ~ '(输液|静脉)'
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS IVF_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+LEFT JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = m.ENCOUNTER_ID
+AND oi.is_del = 0
+AND oi.goods_id IS NOT NULL
+LEFT JOIN ods_win60.medication_dosage_route route
+ON route.medication_dosage_route_id = oi.dosage_route_code
+AND route.hospital_soid = oi.hospital_soid
+AND route.is_del = 0
+GROUP BY
+m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    g.IVF_FLAG AS IVF_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_INP_REVW_02_DRG g
+ON g.KEY_ID = m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.IVF_FLAG AS IVF_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.IVF_FLAG AS IVF_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.IVF_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033857_1 使用静脉输液泵住院患者人次数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033857_1 (使用静脉输液泵住院患者人次数)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ivpump_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033857_1 (使用静脉输液泵住院患者人次数)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.IVPUMP_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033857_1 (使用静脉输液泵住院患者人次数)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_REVW.IVPUMP_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033857_1 (使用静脉输液泵住院患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_02_DRG AS (
+SELECT
+    m.ENCOUNTER_ID AS KEY_ID,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN COALESCE(cli.drip_rate,
+     0) > 0 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS IVPUMP_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+LEFT JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = m.ENCOUNTER_ID
+AND oi.is_del = 0
+AND oi.goods_id IS NOT NULL
+LEFT JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+GROUP BY
+m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    g.IVPUMP_FLAG AS IVPUMP_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_INP_REVW_02_DRG g
+ON g.KEY_ID = m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.IVPUMP_FLAG AS IVPUMP_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.IVPUMP_FLAG AS IVPUMP_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.IVPUMP_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03031618_1 出院人次
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=未生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03031618_1 (出院人次)
+-- 表名：ads_inp_discharge_cnt
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(discharge_qty) molecule_value from ads_inp_discharge_cnt a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03031618_1 (出院人次)
+-- 表名：DWS_INP_ENCOUNTER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_INP_ENCOUNTER_D.ENCOUNTER_ID) DWS_VALUE
+FROM ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+WHERE DWS_INP_ENCOUNTER_D.IS_DEL = 0
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03031618_1 (出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_ENCOUNTER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT INP_ENCOUNTER.ENCOUNTER_ID) HDW_VALUE
+FROM INP_ENCOUNTER INP_ENCOUNTER
+LEFT JOIN LATERAL LATERAL (
+    SELECT INP_RECORD.*
+    FROM INP_RECORD INP_RECORD
+    WHERE INP_RECORD.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+      AND INP_RECORD.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+      AND INP_ENCOUNTER.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+      AND CAST(INP_RECORD.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+    ORDER BY INP_RECORD.LOCAL_TABLE_CREATED_AT DESC NULLS LAST,
+             INP_RECORD.HOSP_SCOPE_SOID DESC,
+             INP_RECORD.MODIFIED_AT DESC NULLS LAST
+    LIMIT 1
+) REC ON TRUE
+LEFT JOIN (
+SELECT
+        NIS_QCTAG_PAT_REC.ENCOUNTER_ID,
+        NIS_QCTAG_PAT_REC.PERSON_ID,
+        NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+        NIS_QCTAG_PAT_REC.SYS_SOID,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98176' THEN 0 ELSE NULL END) AS AGE_MONTH_LE6_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_AT_ADMISSION_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_MAINTAINED_FLAG
+    FROM NIS_QCTAG_PAT_REC NIS_QCTAG_PAT_REC
+    WHERE NIS_QCTAG_PAT_REC.IS_DEL = 0
+    GROUP BY NIS_QCTAG_PAT_REC.ENCOUNTER_ID, NIS_QCTAG_PAT_REC.PERSON_ID, NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID, NIS_QCTAG_PAT_REC.SYS_SOID
+) N ON N.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND N.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(N.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(N.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+LEFT JOIN (
+SELECT
+        INP_QCTAG_ENCOUNTER.ENCOUNTER_ID,
+        INP_QCTAG_ENCOUNTER.PERSON_ID,
+        INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID,
+        INP_QCTAG_ENCOUNTER.SYS_SOID,
+        MAX(INP_QCTAG_ENCOUNTER.ICU_FLAG) AS ICU_FLAG
+    FROM INP_QCTAG_ENCOUNTER INP_QCTAG_ENCOUNTER
+    WHERE INP_QCTAG_ENCOUNTER.IS_DEL = 0
+    GROUP BY INP_QCTAG_ENCOUNTER.ENCOUNTER_ID, INP_QCTAG_ENCOUNTER.PERSON_ID, INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID, INP_QCTAG_ENCOUNTER.SYS_SOID
+) Q ON Q.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND Q.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(Q.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(Q.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+  WHERE INP_ENCOUNTER.IS_DEL = 0
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj
+```
+
+### 未生成说明
+
+ODS: ODS 生成失败：HDW 表 INP_ENCOUNTER 缺少 source_sql，且 DataFactory SQL 中未找到对应子作业；实时获取失败：DF 作业清单未按子作业名找到 INP_ENCOUNTER 的父作业，请先刷新 source_sql/datafactory_job_relations.json，无法生成 ODS SQL
+
+## HSI03033858_1 使用抗菌药物住院患者人次数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033858_1 (使用抗菌药物住院患者人次数)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ab_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033858_1 (使用抗菌药物住院患者人次数)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.AB_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033858_1 (使用抗菌药物住院患者人次数)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_REVW.AB_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033858_1 (使用抗菌药物住院患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_02_DRG AS (
+SELECT
+    m.ENCOUNTER_ID AS KEY_ID,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN COALESCE(CAST(oi.antibactrl_level_code AS VARCHAR),
+     '') <> '263885'
+AND COALESCE(CAST(oi.antibactrl_level_code AS VARCHAR),
+     '') <> ''
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS AB_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+LEFT JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = m.ENCOUNTER_ID
+AND oi.is_del = 0
+AND oi.goods_id IS NOT NULL
+GROUP BY
+m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    g.AB_FLAG AS AB_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_INP_REVW_02_DRG g
+ON g.KEY_ID = m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.AB_FLAG AS AB_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.AB_FLAG AS AB_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.AB_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03031618_1 出院人次
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=未生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03031618_1 (出院人次)
+-- 表名：ads_inp_discharge_cnt
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(discharge_qty) molecule_value from ads_inp_discharge_cnt a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03031618_1 (出院人次)
+-- 表名：DWS_INP_ENCOUNTER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_INP_ENCOUNTER_D.ENCOUNTER_ID) DWS_VALUE
+FROM ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+WHERE DWS_INP_ENCOUNTER_D.IS_DEL = 0
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03031618_1 (出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_ENCOUNTER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT INP_ENCOUNTER.ENCOUNTER_ID) HDW_VALUE
+FROM INP_ENCOUNTER INP_ENCOUNTER
+LEFT JOIN LATERAL LATERAL (
+    SELECT INP_RECORD.*
+    FROM INP_RECORD INP_RECORD
+    WHERE INP_RECORD.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+      AND INP_RECORD.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+      AND INP_ENCOUNTER.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+      AND CAST(INP_RECORD.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+    ORDER BY INP_RECORD.LOCAL_TABLE_CREATED_AT DESC NULLS LAST,
+             INP_RECORD.HOSP_SCOPE_SOID DESC,
+             INP_RECORD.MODIFIED_AT DESC NULLS LAST
+    LIMIT 1
+) REC ON TRUE
+LEFT JOIN (
+SELECT
+        NIS_QCTAG_PAT_REC.ENCOUNTER_ID,
+        NIS_QCTAG_PAT_REC.PERSON_ID,
+        NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+        NIS_QCTAG_PAT_REC.SYS_SOID,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98176' THEN 0 ELSE NULL END) AS AGE_MONTH_LE6_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_AT_ADMISSION_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_MAINTAINED_FLAG
+    FROM NIS_QCTAG_PAT_REC NIS_QCTAG_PAT_REC
+    WHERE NIS_QCTAG_PAT_REC.IS_DEL = 0
+    GROUP BY NIS_QCTAG_PAT_REC.ENCOUNTER_ID, NIS_QCTAG_PAT_REC.PERSON_ID, NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID, NIS_QCTAG_PAT_REC.SYS_SOID
+) N ON N.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND N.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(N.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(N.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+LEFT JOIN (
+SELECT
+        INP_QCTAG_ENCOUNTER.ENCOUNTER_ID,
+        INP_QCTAG_ENCOUNTER.PERSON_ID,
+        INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID,
+        INP_QCTAG_ENCOUNTER.SYS_SOID,
+        MAX(INP_QCTAG_ENCOUNTER.ICU_FLAG) AS ICU_FLAG
+    FROM INP_QCTAG_ENCOUNTER INP_QCTAG_ENCOUNTER
+    WHERE INP_QCTAG_ENCOUNTER.IS_DEL = 0
+    GROUP BY INP_QCTAG_ENCOUNTER.ENCOUNTER_ID, INP_QCTAG_ENCOUNTER.PERSON_ID, INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID, INP_QCTAG_ENCOUNTER.SYS_SOID
+) Q ON Q.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND Q.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(Q.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(Q.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+  WHERE INP_ENCOUNTER.IS_DEL = 0
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj
+```
+
+### 未生成说明
+
+ODS: ODS 生成失败：HDW 表 INP_ENCOUNTER 缺少 source_sql，且 DataFactory SQL 中未找到对应子作业；实时获取失败：DF 作业清单未按子作业名找到 INP_ENCOUNTER 的父作业，请先刷新 source_sql/datafactory_job_relations.json，无法生成 ODS SQL
+
+## HSI03033859_1 住院抗菌药物累计DDD数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=未生成，ODS=未生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033859_1 (住院抗菌药物累计DDD数)
+-- 表名：ads_phm_ipx_use_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(inp_ab_ddd_enc_sum) molecule_value from ads_phm_ipx_use_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033859_1 (住院抗菌药物累计DDD数)
+-- 表名：DWS_PHM_IPX_USE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(COALESCE(DWS_METRIC_ROW.DWS_METRIC_VALUE, 0)) DWS_VALUE
+FROM (
+SELECT COALESCE(SUM(CASE WHEN COALESCE(DWS_PHM_IPX_USE_D.AB_FLAG, 0) = 1 THEN DWS_PHM_IPX_USE_D.DDD_COUNT ELSE 0 END), 0)::NUMERIC(19,4) DWS_METRIC_VALUE
+FROM ODR60.DWS_PHM_IPX_USE_D DWS_PHM_IPX_USE_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_PHM_IPX_USE_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_IPX_USE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_PHM_IPX_USE_D.ENCOUNTER_TYPE_CODE = '145235'
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_IPX_USE_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_IPX_USE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_PHM_IPX_USE_D.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+JOIN TMP.TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME
+    ON 1 = 1
+WHERE DWS_PHM_IPX_USE_D.IS_DEL = 0
+  AND WNBI_DATE(DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_HOSPITAL_AT) BETWEEN @kssj AND @jssj
+GROUP BY
+    DWS_PHM_IPX_USE_D.HOSPITAL_KEY,
+    DWS_PHM_IPX_USE_D.HOSPITAL_SOID,
+    DWS_PHM_IPX_USE_D.SYS_SOID,
+    DWS_PHM_IPX_USE_D.ENCOUNTER_ID,
+    TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME.TIME_KEY
+HAVING WNBI_DATE(COALESCE(MAX(DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_HOSPITAL_AT), MAX(DWS_PHM_IPX_USE_D.DISPENSE_AT))) = TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME.TIME_KEY) DWS_METRIC_ROW;
+```
+
+### 未生成说明
+
+HDW: HDW 生成失败：无法从 DWS_PHM_IPX_USE_D source_sql 唯一确定 HDW 来源 SELECT/FROM/JOIN，禁止猜测生成; ODS: 生成函数未返回 ODS SQL
+
+## HSI03033850_1 实际占用总床日数
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 表名：ads_inp_mon_bed_day_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(count_qty) molecule_value from ads_inp_mon_bed_day_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 表名：DWS_INP_MON_BED_DAY_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(CAST(1 AS NUMERIC)) DWS_VALUE
+FROM ODR60.DWS_INP_MON_BED_DAY_D DWS_INP_MON_BED_DAY_D
+WHERE DWS_INP_MON_BED_DAY_D.IS_DEL = 0
+  AND DWS_INP_MON_BED_DAY_D.INPATIENT_DATE BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 数据来源：从 DWS 表 DWS_INP_MON_BED_DAY_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(CAST(1 AS NUMERIC)) HDW_VALUE
+FROM (
+SELECT
+    TMP.HOSP_SCOPE_SOID,
+    TMP.SYS_SOID,
+    PHARM_QCTAG_PAT_REC.HOSPITAL_SOID AS HOSPITAL_NO,
+    PHARM_QCTAG_PAT_REC.HOSPITAL_SOID AS HOSPITAL_SOID,
+    COALESCE(PHARM_QCTAG_PAT_REC.LOCAL_MODIFIED_AT, PHARM_QCTAG_PAT_REC.LOCAL_CREATED_AT) AS SOURCE_ETL_TIME,
+    CAST('PHARM_QCTAG_PAT_REC' AS VARCHAR(64)) AS SYS_DATA_SOURCE,
+    CAST(PHARM_QCTAG_PAT_REC.IS_DEL AS NUMERIC(4,0)) AS IS_DEL,
+    PHARM_QCTAG_PAT_REC.CREATED_AT,
+    PHARM_QCTAG_PAT_REC.MODIFIED_AT,
+    NOW() AS ETL_TIME,
+    TMP.ENCOUNTER_ID,
+    TMP.INPATIENT_DATE,
+    TMP.PERSON_ID,
+    PHARM_QCTAG_PAT_REC.DEPT_ID,
+    PHARM_QCTAG_PAT_REC.DEPT_NO AS DEPT_NO,
+    PHARM_QCTAG_PAT_REC.DEPT_NAME,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_ID AS DOCTOR_ID,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_NO AS DOCTOR_NO,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_NAME AS DOCTOR_NAME,
+    PHARM_QCTAG_PAT_REC.BED_ID,
+    PHARM_QCTAG_PAT_REC.BED_NO,
+    CASE WHEN PHARM_QCTAG_PAT_REC.IVF_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_PAT_REC.IVF_FLAG = '98176' THEN 0 ELSE NULL END AS IVF_FLAG,
+    PHARM_QCTAG_PAT_REC.IVF_VOLUME_ML
+FROM (
+SELECT
+    PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID,
+    PHARM_QCTAG_PAT_REC.ENCOUNTER_ID,
+    CAST(PHARM_QCTAG_PAT_REC.REC_DATE AS DATE) AS INPATIENT_DATE,
+    PHARM_QCTAG_PAT_REC.PERSON_ID,
+    PHARM_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+    PHARM_QCTAG_PAT_REC.SYS_SOID
+FROM PHARM_QCTAG_PAT_REC PHARM_QCTAG_PAT_REC
+WHERE PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID IS NOT NULL AND PHARM_QCTAG_PAT_REC.ENCOUNTER_ID IS NOT NULL AND PHARM_QCTAG_PAT_REC.REC_DATE IS NOT NULL
+) TMP
+INNER JOIN PHARM_QCTAG_PAT_REC PHARM_QCTAG_PAT_REC
+    ON TMP.PHARM_PAT_REC_ID = PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID
+    AND CAST(TMP.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_PAT_REC.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(TMP.SYS_SOID AS varchar) = CAST(PHARM_QCTAG_PAT_REC.SYS_SOID AS varchar)
+  WHERE PHARM_QCTAG_PAT_REC.REC_DATE BETWEEN @kssj AND @jssj
+) SRC
+  WHERE SRC.IS_DEL = 0
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_PAT_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_PAT_REC_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+CROSS 
+JOIN LATERAL generate_series(
+CAST(COALESCE(ie.admitted_to_ward_at,
+     ie.admitted_at) AS DATE),
+CAST(COALESCE(ie.discharged_from_hospital_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpat_bed_trace bt
+ON bt.encounter_id = ie.encounter_id
+AND bt.hospital_soid = ie.hospital_soid
+AND bt.is_del = 0
+CROSS 
+JOIN LATERAL generate_series(
+CAST(bt.start_at AS DATE),
+CAST(COALESCE(bt.end_at,
+     ie.discharged_from_hospital_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(oi.created_at AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND oi.goods_id IS NOT NULL
+
+),
+TMP_PHARM_QCTAG_PAT_REC_02_BT AS (
+SELECT DISTINCT ON (m.KEY_ID,
+     m.CENSUS_DATE)
+m.KEY_ID AS KEY_ID,
+m.CENSUS_DATE AS CENSUS_DATE,
+CAST(bt.ward_id AS VARCHAR) AS WARD_ID,
+wd.org_name AS WARD_NAME,
+CAST(bt.dept_id AS VARCHAR) AS DEPT_ID,
+dp.org_name AS DEPT_NAME,
+CAST(bt.bed_service_id AS VARCHAR) AS BED_ID
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inpat_bed_trace bt
+ON bt.encounter_id = m.KEY_ID
+AND bt.is_del = 0
+LEFT JOIN ods_win60.organization wd
+ON wd.org_id = bt.ward_id
+AND wd.is_del = 0
+LEFT JOIN ods_win60.organization dp
+ON dp.org_id = bt.dept_id
+AND dp.is_del = 0
+WHERE
+COALESCE(bt.lake_del_flag,
+     0) = 0
+AND CAST(bt.start_at AS DATE) <= m.CENSUS_DATE
+AND m.CENSUS_DATE <= CAST(COALESCE(bt.end_at,
+     CURRENT_TIMESTAMP) AS DATE)
+ORDER BY
+m.KEY_ID,
+m.CENSUS_DATE,
+bt.start_at DESC
+),
+TMP_PHARM_QCTAG_PAT_REC_02_DRUG AS (
+SELECT
+m.KEY_ID AS KEY_ID,
+m.CENSUS_DATE AS CENSUS_DATE,
+ROUND(SUM(
+CASE 
+WHEN COALESCE(md.ddd_value,
+     0) > 0
+THEN oi.dose * oi.prescribed_qty / md.ddd_value
+ELSE 0 
+END),
+     4) AS DDD_COUNT,
+MAX(CAST(md.ddd_unit_code AS VARCHAR)) AS DDD_UNIT_CODE,
+CASE 
+WHEN SUM(
+CASE 
+WHEN COALESCE(oi.order_item_content,
+     '') ~ '(输液|静脉)' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS IVF_FLAG
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = m.KEY_ID
+AND oi.is_del = 0
+AND oi.goods_id IS NOT NULL
+AND oi.created_at >= m.CENSUS_DATE
+AND oi.created_at < m.CENSUS_DATE + INTERVAL '1 day'
+LEFT JOIN ods_win60.medicine med
+ON med.cs_id = oi.cs_id
+AND med.hospital_soid = oi.hospital_soid
+AND med.is_del = 0
+LEFT JOIN ods_win60.medicine_detail md
+ON md.medicine_id = med.medicine_id
+AND md.hospital_soid = oi.hospital_soid
+AND md.is_del = 0
+GROUP BY
+m.KEY_ID,
+m.CENSUS_DATE
+),
+TMP_PHARM_QCTAG_PAT_REC_01_BASE AS (
+SELECT
+CAST(CAST(m.KEY_ID AS VARCHAR) || '_' || TO_CHAR(m.CENSUS_DATE,
+     'YYYYMMDD') AS VARCHAR(64)) AS PHARM_PAT_REC_ID,
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(ie.person_id AS VARCHAR) AS PERSON_ID,
+CAST(ie.encounter_type_code AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+ie.full_name AS FULL_NAME,
+ie.birth_date AS BIRTH_DATE,
+CAST(ie.gender_code AS VARCHAR) AS GENDER_CODE,
+m.CENSUS_DATE AS CENSUS_DATE,
+b.WARD_ID AS WARD_ID,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_NAME AS DEPT_NAME,
+b.BED_ID AS BED_ID,
+CAST(ie.bed_no AS VARCHAR) AS BED_NO,
+CAST(c.employee_id AS VARCHAR) AS ATTENDING_DOC_ID,
+doc.employee_name AS ATTENDING_DOC_NAME,
+CASE 
+WHEN ie.mother_encounter_id IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS NEWBORN_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.admitted_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS ADMITTED_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.admitted_to_ward_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS ADMITTED_TO_WARD_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.discharged_from_hospital_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS DISCHARGE_FLAG,
+COALESCE(g.IVF_FLAG,
+     '98176') AS IVF_FLAG,
+COALESCE(g.DDD_COUNT,
+     CAST(0 AS numeric(16,
+     4))) AS DDD_COUNT,
+g.DDD_UNIT_CODE AS DDD_UNIT_CODE,
+CAST(ie.inpatient_status AS VARCHAR) AS INPATIENT_STATUS,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+ie.lake_modified_at AS LAKE_MODIFIED_AT
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.KEY_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_PAT_REC_02_BT b
+ON b.KEY_ID = m.KEY_ID
+AND b.CENSUS_DATE = m.CENSUS_DATE
+LEFT JOIN TMP_PHARM_QCTAG_PAT_REC_02_DRUG g
+ON g.KEY_ID = m.KEY_ID
+AND g.CENSUS_DATE = m.CENSUS_DATE
+LEFT JOIN ods_win60.INPATIENT_PARTICIPANT c
+ON ie.encounter_id=c.encounter_id
+AND ie.hospital_soid = c.hospital_soid
+and c.inpat_participant_type_code='1000096'
+LEFT JOIN ods_win60.employee_info doc
+ON doc.employee_id = c.employee_id
+AND doc.hospital_soid = c.hospital_soid
+AND doc.is_del = 0
+),
+TMP_PHARM_QCTAG_PAT_REC_99_FINAL AS (
+SELECT
+b.PHARM_PAT_REC_ID AS PHARM_PAT_REC_ID,
+CAST(b.CENSUS_DATE AS timestamp) AS REC_DATE,
+b.PERSON_ID AS PERSON_ID,
+b.NEWBORN_FLAG AS NEWBORN_FLAG,
+CAST(b.ENCOUNTER_ID AS VARCHAR) AS ENCOUNTER_ID,
+b.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+et_vs.value_no AS ENCOUNTER_TYPE_NO,
+et_vs.value_desc AS ENCOUNTER_TYPE_NAME,
+CAST(b.CENSUS_DATE AS timestamp) AS CENSUS_DATE,
+b.ADMITTED_FLAG AS ADMITTED_FLAG,
+b.ADMITTED_TO_WARD_FLAG AS ADMITTED_TO_WARD_FLAG,
+b.DISCHARGE_FLAG AS DISCHARGE_FLAG,
+b.WARD_ID AS WARD_ID,
+b.WARD_ID AS WARD_NO,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_ID AS DEPT_NO,
+b.DEPT_NAME AS DEPT_NAME,
+b.ATTENDING_DOC_ID AS ATTENDING_DOC_BY_ID,
+b.ATTENDING_DOC_ID AS ATTENDING_DOC_BY_NO,
+b.ATTENDING_DOC_NAME AS ATTENDING_DOC_BY_NAME,
+b.BED_ID AS BED_ID,
+b.BED_NO AS BED_NO,
+b.IVF_FLAG AS IVF_FLAG,
+CAST(0 AS numeric(9,
+     2)) AS IVF_VOLUME_ML,
+CAST(0 AS numeric(16,
+     4)) AS DDD_VALUE,
+b.DDD_UNIT_CODE AS DDD_UNIT_CODE,
+b.DDD_UNIT_CODE AS DDD_UNIT_NO,
+COALESCE(dd_vs.value_desc,
+     b.DDD_UNIT_CODE) AS DDD_UNIT_DESC,
+b.DDD_COUNT AS DDD_COUNT,
+b.INPATIENT_STATUS AS CURRENT_STATUS,
+b.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+b.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM TMP_PHARM_QCTAG_PAT_REC_01_BASE b
+LEFT JOIN public.value_set et_vs
+ON CAST(b.ENCOUNTER_TYPE_CODE AS VARCHAR) = et_vs.value_id
+LEFT JOIN public.value_set gd_vs
+ON CAST(b.GENDER_CODE AS VARCHAR) = gd_vs.value_id
+LEFT JOIN public.value_set dd_vs
+ON CAST(b.DDD_UNIT_CODE AS VARCHAR) = dd_vs.value_id
+)
+SELECT sum(CAST(1 AS NUMERIC)) ODS_VALUE
+FROM TMP_PHARM_QCTAG_PAT_REC_99_FINAL TMP_PHARM_QCTAG_PAT_REC_99_FINAL
+  WHERE CAST(TMP_PHARM_QCTAG_PAT_REC_99_FINAL.IS_DEL AS NUMERIC(4,0)) = 0
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.REC_DATE BETWEEN @kssj AND @jssj
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.PHARM_PAT_REC_ID IS NOT NULL
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.ENCOUNTER_ID IS NOT NULL
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.REC_DATE IS NOT NULL;
+```
+
+## HSI03033860_1 住院特殊使用级抗菌药物累计DDD数
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=未生成，ODS=未生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033860_1 (住院特殊使用级抗菌药物累计DDD数)
+-- 表名：ads_phm_ipx_use_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(inp_ab_sp_ddd_enc_sum) molecule_value from ads_phm_ipx_use_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033860_1 (住院特殊使用级抗菌药物累计DDD数)
+-- 表名：DWS_PHM_IPX_USE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(COALESCE(DWS_METRIC_ROW.DWS_METRIC_VALUE, 0)) DWS_VALUE
+FROM (
+SELECT COALESCE(SUM(CASE WHEN COALESCE(DWS_PHM_IPX_USE_D.AB_SPECIAL_FLAG, 0) = 1 THEN DWS_PHM_IPX_USE_D.DDD_COUNT ELSE 0 END), 0)::NUMERIC(19,4) DWS_METRIC_VALUE
+FROM ODR60.DWS_PHM_IPX_USE_D DWS_PHM_IPX_USE_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_PHM_IPX_USE_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_IPX_USE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_PHM_IPX_USE_D.ENCOUNTER_TYPE_CODE = '145235'
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_PHM_IPX_USE_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_PHM_IPX_USE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_PHM_IPX_USE_D.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+JOIN TMP.TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME
+    ON 1 = 1
+WHERE DWS_PHM_IPX_USE_D.IS_DEL = 0
+  AND WNBI_DATE(DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_HOSPITAL_AT) BETWEEN @kssj AND @jssj
+GROUP BY
+    DWS_PHM_IPX_USE_D.HOSPITAL_KEY,
+    DWS_PHM_IPX_USE_D.HOSPITAL_SOID,
+    DWS_PHM_IPX_USE_D.SYS_SOID,
+    DWS_PHM_IPX_USE_D.ENCOUNTER_ID,
+    TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME.TIME_KEY
+HAVING WNBI_DATE(COALESCE(MAX(DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_HOSPITAL_AT), MAX(DWS_PHM_IPX_USE_D.DISPENSE_AT))) = TMP_ADS_PHM_IPX_USE_D_INCREMENTTIME.TIME_KEY) DWS_METRIC_ROW;
+```
+
+### 未生成说明
+
+HDW: HDW 生成失败：无法从 DWS_PHM_IPX_USE_D source_sql 唯一确定 HDW 来源 SELECT/FROM/JOIN，禁止猜测生成; ODS: 生成函数未返回 ODS SQL
+
+## HSI03033850_1 实际占用总床日数
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 表名：ads_inp_mon_bed_day_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(count_qty) molecule_value from ads_inp_mon_bed_day_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 表名：DWS_INP_MON_BED_DAY_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(CAST(1 AS NUMERIC)) DWS_VALUE
+FROM ODR60.DWS_INP_MON_BED_DAY_D DWS_INP_MON_BED_DAY_D
+WHERE DWS_INP_MON_BED_DAY_D.IS_DEL = 0
+  AND DWS_INP_MON_BED_DAY_D.INPATIENT_DATE BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 数据来源：从 DWS 表 DWS_INP_MON_BED_DAY_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(CAST(1 AS NUMERIC)) HDW_VALUE
+FROM (
+SELECT
+    TMP.HOSP_SCOPE_SOID,
+    TMP.SYS_SOID,
+    PHARM_QCTAG_PAT_REC.HOSPITAL_SOID AS HOSPITAL_NO,
+    PHARM_QCTAG_PAT_REC.HOSPITAL_SOID AS HOSPITAL_SOID,
+    COALESCE(PHARM_QCTAG_PAT_REC.LOCAL_MODIFIED_AT, PHARM_QCTAG_PAT_REC.LOCAL_CREATED_AT) AS SOURCE_ETL_TIME,
+    CAST('PHARM_QCTAG_PAT_REC' AS VARCHAR(64)) AS SYS_DATA_SOURCE,
+    CAST(PHARM_QCTAG_PAT_REC.IS_DEL AS NUMERIC(4,0)) AS IS_DEL,
+    PHARM_QCTAG_PAT_REC.CREATED_AT,
+    PHARM_QCTAG_PAT_REC.MODIFIED_AT,
+    NOW() AS ETL_TIME,
+    TMP.ENCOUNTER_ID,
+    TMP.INPATIENT_DATE,
+    TMP.PERSON_ID,
+    PHARM_QCTAG_PAT_REC.DEPT_ID,
+    PHARM_QCTAG_PAT_REC.DEPT_NO AS DEPT_NO,
+    PHARM_QCTAG_PAT_REC.DEPT_NAME,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_ID AS DOCTOR_ID,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_NO AS DOCTOR_NO,
+    PHARM_QCTAG_PAT_REC.ATTENDING_DOC_BY_NAME AS DOCTOR_NAME,
+    PHARM_QCTAG_PAT_REC.BED_ID,
+    PHARM_QCTAG_PAT_REC.BED_NO,
+    CASE WHEN PHARM_QCTAG_PAT_REC.IVF_FLAG = '98175' THEN 1 WHEN PHARM_QCTAG_PAT_REC.IVF_FLAG = '98176' THEN 0 ELSE NULL END AS IVF_FLAG,
+    PHARM_QCTAG_PAT_REC.IVF_VOLUME_ML
+FROM (
+SELECT
+    PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID,
+    PHARM_QCTAG_PAT_REC.ENCOUNTER_ID,
+    CAST(PHARM_QCTAG_PAT_REC.REC_DATE AS DATE) AS INPATIENT_DATE,
+    PHARM_QCTAG_PAT_REC.PERSON_ID,
+    PHARM_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+    PHARM_QCTAG_PAT_REC.SYS_SOID
+FROM PHARM_QCTAG_PAT_REC PHARM_QCTAG_PAT_REC
+WHERE PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID IS NOT NULL AND PHARM_QCTAG_PAT_REC.ENCOUNTER_ID IS NOT NULL AND PHARM_QCTAG_PAT_REC.REC_DATE IS NOT NULL
+) TMP
+INNER JOIN PHARM_QCTAG_PAT_REC PHARM_QCTAG_PAT_REC
+    ON TMP.PHARM_PAT_REC_ID = PHARM_QCTAG_PAT_REC.PHARM_PAT_REC_ID
+    AND CAST(TMP.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_PAT_REC.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(TMP.SYS_SOID AS varchar) = CAST(PHARM_QCTAG_PAT_REC.SYS_SOID AS varchar)
+  WHERE PHARM_QCTAG_PAT_REC.REC_DATE BETWEEN @kssj AND @jssj
+) SRC
+  WHERE SRC.IS_DEL = 0
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033850_1 (实际占用总床日数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_PAT_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_PAT_REC_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+CROSS 
+JOIN LATERAL generate_series(
+CAST(COALESCE(ie.admitted_to_ward_at,
+     ie.admitted_at) AS DATE),
+CAST(COALESCE(ie.discharged_from_hospital_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpat_bed_trace bt
+ON bt.encounter_id = ie.encounter_id
+AND bt.hospital_soid = ie.hospital_soid
+AND bt.is_del = 0
+CROSS 
+JOIN LATERAL generate_series(
+CAST(bt.start_at AS DATE),
+CAST(COALESCE(bt.end_at,
+     ie.discharged_from_hospital_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS KEY_ID,
+CAST(oi.created_at AS DATE) AS CENSUS_DATE,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND oi.goods_id IS NOT NULL
+
+),
+TMP_PHARM_QCTAG_PAT_REC_02_BT AS (
+SELECT DISTINCT ON (m.KEY_ID,
+     m.CENSUS_DATE)
+m.KEY_ID AS KEY_ID,
+m.CENSUS_DATE AS CENSUS_DATE,
+CAST(bt.ward_id AS VARCHAR) AS WARD_ID,
+wd.org_name AS WARD_NAME,
+CAST(bt.dept_id AS VARCHAR) AS DEPT_ID,
+dp.org_name AS DEPT_NAME,
+CAST(bt.bed_service_id AS VARCHAR) AS BED_ID
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inpat_bed_trace bt
+ON bt.encounter_id = m.KEY_ID
+AND bt.is_del = 0
+LEFT JOIN ods_win60.organization wd
+ON wd.org_id = bt.ward_id
+AND wd.is_del = 0
+LEFT JOIN ods_win60.organization dp
+ON dp.org_id = bt.dept_id
+AND dp.is_del = 0
+WHERE
+COALESCE(bt.lake_del_flag,
+     0) = 0
+AND CAST(bt.start_at AS DATE) <= m.CENSUS_DATE
+AND m.CENSUS_DATE <= CAST(COALESCE(bt.end_at,
+     CURRENT_TIMESTAMP) AS DATE)
+ORDER BY
+m.KEY_ID,
+m.CENSUS_DATE,
+bt.start_at DESC
+),
+TMP_PHARM_QCTAG_PAT_REC_02_DRUG AS (
+SELECT
+m.KEY_ID AS KEY_ID,
+m.CENSUS_DATE AS CENSUS_DATE,
+ROUND(SUM(
+CASE 
+WHEN COALESCE(md.ddd_value,
+     0) > 0
+THEN oi.dose * oi.prescribed_qty / md.ddd_value
+ELSE 0 
+END),
+     4) AS DDD_COUNT,
+MAX(CAST(md.ddd_unit_code AS VARCHAR)) AS DDD_UNIT_CODE,
+CASE 
+WHEN SUM(
+CASE 
+WHEN COALESCE(oi.order_item_content,
+     '') ~ '(输液|静脉)' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS IVF_FLAG
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = m.KEY_ID
+AND oi.is_del = 0
+AND oi.goods_id IS NOT NULL
+AND oi.created_at >= m.CENSUS_DATE
+AND oi.created_at < m.CENSUS_DATE + INTERVAL '1 day'
+LEFT JOIN ods_win60.medicine med
+ON med.cs_id = oi.cs_id
+AND med.hospital_soid = oi.hospital_soid
+AND med.is_del = 0
+LEFT JOIN ods_win60.medicine_detail md
+ON md.medicine_id = med.medicine_id
+AND md.hospital_soid = oi.hospital_soid
+AND md.is_del = 0
+GROUP BY
+m.KEY_ID,
+m.CENSUS_DATE
+),
+TMP_PHARM_QCTAG_PAT_REC_01_BASE AS (
+SELECT
+CAST(CAST(m.KEY_ID AS VARCHAR) || '_' || TO_CHAR(m.CENSUS_DATE,
+     'YYYYMMDD') AS VARCHAR(64)) AS PHARM_PAT_REC_ID,
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(ie.person_id AS VARCHAR) AS PERSON_ID,
+CAST(ie.encounter_type_code AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+ie.full_name AS FULL_NAME,
+ie.birth_date AS BIRTH_DATE,
+CAST(ie.gender_code AS VARCHAR) AS GENDER_CODE,
+m.CENSUS_DATE AS CENSUS_DATE,
+b.WARD_ID AS WARD_ID,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_NAME AS DEPT_NAME,
+b.BED_ID AS BED_ID,
+CAST(ie.bed_no AS VARCHAR) AS BED_NO,
+CAST(c.employee_id AS VARCHAR) AS ATTENDING_DOC_ID,
+doc.employee_name AS ATTENDING_DOC_NAME,
+CASE 
+WHEN ie.mother_encounter_id IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS NEWBORN_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.admitted_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS ADMITTED_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.admitted_to_ward_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS ADMITTED_TO_WARD_FLAG,
+CASE 
+WHEN m.CENSUS_DATE = CAST(ie.discharged_from_hospital_at AS DATE) 
+THEN '98175' 
+ELSE '98176' 
+END AS DISCHARGE_FLAG,
+COALESCE(g.IVF_FLAG,
+     '98176') AS IVF_FLAG,
+COALESCE(g.DDD_COUNT,
+     CAST(0 AS numeric(16,
+     4))) AS DDD_COUNT,
+g.DDD_UNIT_CODE AS DDD_UNIT_CODE,
+CAST(ie.inpatient_status AS VARCHAR) AS INPATIENT_STATUS,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+ie.lake_modified_at AS LAKE_MODIFIED_AT
+FROM TMP_PHARM_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.KEY_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_PAT_REC_02_BT b
+ON b.KEY_ID = m.KEY_ID
+AND b.CENSUS_DATE = m.CENSUS_DATE
+LEFT JOIN TMP_PHARM_QCTAG_PAT_REC_02_DRUG g
+ON g.KEY_ID = m.KEY_ID
+AND g.CENSUS_DATE = m.CENSUS_DATE
+LEFT JOIN ods_win60.INPATIENT_PARTICIPANT c
+ON ie.encounter_id=c.encounter_id
+AND ie.hospital_soid = c.hospital_soid
+and c.inpat_participant_type_code='1000096'
+LEFT JOIN ods_win60.employee_info doc
+ON doc.employee_id = c.employee_id
+AND doc.hospital_soid = c.hospital_soid
+AND doc.is_del = 0
+),
+TMP_PHARM_QCTAG_PAT_REC_99_FINAL AS (
+SELECT
+b.PHARM_PAT_REC_ID AS PHARM_PAT_REC_ID,
+CAST(b.CENSUS_DATE AS timestamp) AS REC_DATE,
+b.PERSON_ID AS PERSON_ID,
+b.NEWBORN_FLAG AS NEWBORN_FLAG,
+CAST(b.ENCOUNTER_ID AS VARCHAR) AS ENCOUNTER_ID,
+b.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+et_vs.value_no AS ENCOUNTER_TYPE_NO,
+et_vs.value_desc AS ENCOUNTER_TYPE_NAME,
+CAST(b.CENSUS_DATE AS timestamp) AS CENSUS_DATE,
+b.ADMITTED_FLAG AS ADMITTED_FLAG,
+b.ADMITTED_TO_WARD_FLAG AS ADMITTED_TO_WARD_FLAG,
+b.DISCHARGE_FLAG AS DISCHARGE_FLAG,
+b.WARD_ID AS WARD_ID,
+b.WARD_ID AS WARD_NO,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_ID AS DEPT_NO,
+b.DEPT_NAME AS DEPT_NAME,
+b.ATTENDING_DOC_ID AS ATTENDING_DOC_BY_ID,
+b.ATTENDING_DOC_ID AS ATTENDING_DOC_BY_NO,
+b.ATTENDING_DOC_NAME AS ATTENDING_DOC_BY_NAME,
+b.BED_ID AS BED_ID,
+b.BED_NO AS BED_NO,
+b.IVF_FLAG AS IVF_FLAG,
+CAST(0 AS numeric(9,
+     2)) AS IVF_VOLUME_ML,
+CAST(0 AS numeric(16,
+     4)) AS DDD_VALUE,
+b.DDD_UNIT_CODE AS DDD_UNIT_CODE,
+b.DDD_UNIT_CODE AS DDD_UNIT_NO,
+COALESCE(dd_vs.value_desc,
+     b.DDD_UNIT_CODE) AS DDD_UNIT_DESC,
+b.DDD_COUNT AS DDD_COUNT,
+b.INPATIENT_STATUS AS CURRENT_STATUS,
+b.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+b.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM TMP_PHARM_QCTAG_PAT_REC_01_BASE b
+LEFT JOIN public.value_set et_vs
+ON CAST(b.ENCOUNTER_TYPE_CODE AS VARCHAR) = et_vs.value_id
+LEFT JOIN public.value_set gd_vs
+ON CAST(b.GENDER_CODE AS VARCHAR) = gd_vs.value_id
+LEFT JOIN public.value_set dd_vs
+ON CAST(b.DDD_UNIT_CODE AS VARCHAR) = dd_vs.value_id
+)
+SELECT sum(CAST(1 AS NUMERIC)) ODS_VALUE
+FROM TMP_PHARM_QCTAG_PAT_REC_99_FINAL TMP_PHARM_QCTAG_PAT_REC_99_FINAL
+  WHERE CAST(TMP_PHARM_QCTAG_PAT_REC_99_FINAL.IS_DEL AS NUMERIC(4,0)) = 0
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.REC_DATE BETWEEN @kssj AND @jssj
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.PHARM_PAT_REC_ID IS NOT NULL
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.ENCOUNTER_ID IS NOT NULL
+  AND TMP_PHARM_QCTAG_PAT_REC_99_FINAL.REC_DATE IS NOT NULL;
+```
+
+## HSI03033861_1 严重或新的药品不良反应上报例数
+
+- 是否补录类：否
+- 指标类型：原子指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033861_1 (严重或新的药品不良反应上报例数)
+-- 表名：ads_ae_main_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(serious_or_new_adr_case_cnt) molecule_value from ads_ae_main_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033861_1 (严重或新的药品不良反应上报例数)
+-- 表名：DWS_AE_MAIN_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN COALESCE(DWS_AE_MAIN_D.SERIOUS_OR_NEW_ADR_FLAG, 0) = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_AE_MAIN_D DWS_AE_MAIN_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_AE_MAIN_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_AE_MAIN_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_AE_MAIN_D.IS_DEL = 0
+  AND COALESCE(DWS_AE_MAIN_D.REJECT_FLAG, 0) = 0
+  AND DWS_AE_MAIN_D.EVENT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033861_1 (严重或新的药品不良反应上报例数)
+-- 数据来源：从 DWS 表 DWS_AE_MAIN_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN COALESCE(CASE
+                    WHEN OUTP_QCTAG_AE_RPT.MAE_SER_ADR_FLAG = '98175' THEN 1
+                    WHEN OUTP_QCTAG_AE_RPT.MAE_SER_ADR_FLAG = '98176' THEN 0
+                    ELSE NULL
+          END, 0) = 1 THEN 1 ELSE 0 END) HDW_VALUE
+FROM OUTP_QCTAG_AE_RPT OUTP_QCTAG_AE_RPT
+WHERE OUTP_QCTAG_AE_RPT.OUTP_AE_RPT_ID IS NOT NULL
+  AND OUTP_QCTAG_AE_RPT.IS_DEL = 0
+  AND COALESCE(NULL, 0) = 0
+  AND OUTP_QCTAG_AE_RPT.EVENT_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033861_1 (严重或新的药品不良反应上报例数)
+-- 数据来源：从旧 DataFactory 子作业 OUTP_QCTAG_AE_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN COALESCE(CASE
+                    WHEN (AERS_EVENTITEM.NAME LIKE '%严重%ADR%' OR AERS_EVENTITEM.NAME LIKE '%新的%ADR%') THEN 1
+                    WHEN CASE
+WHEN AERS_EVENTITEM.NAME LIKE '%严重%ADR%'
+OR AERS_EVENTITEM.NAME LIKE '%新的%ADR%' 
+THEN '98175'
+ELSE '98176'
+END = '98176' THEN 0
+                    ELSE NULL
+          END, 0) = 1 THEN 1 ELSE 0 END) ODS_VALUE
+FROM (
+SELECT
+DISTINCT AERS_EVENT.ID AS OUTP_AE_RPT_ID
+FROM ODS_BLSJ.AERS_EVENT AERS_EVENT
+LEFT JOIN ODS_BLSJ.AERS_EVENTITEM AERS_EVENTITEM ON AERS_EVENTITEM.ID = AERS_EVENT.SJEJLX
+WHERE
+AERS_EVENT.BRJZXS :: text = '0'
+) MAIN
+INNER JOIN ODS_BLSJ.AERS_EVENT AERS_EVENT ON main.OUTP_AE_RPT_ID = AERS_EVENT.ID
+LEFT JOIN ODS_BLSJ.AERS_EVENTITEM AERS_EVENTITEM ON AERS_EVENTITEM.ID = AERS_EVENT.SJEJLX
+WHERE
+AERS_EVENT.BRJZXS :: text = '0'
+  AND AERS_EVENT.ID IS NOT NULL
+  AND 0 = 0
+  AND COALESCE(NULL, 0) = 0
+  AND (NULLIF(AERS_EVENT.FSRQ, '') :: timestamp) BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033862_1 药品不良反应上报例数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033862_1 (药品不良反应上报例数)
+-- 表名：ads_ae_main_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(mae_case_cnt) molecule_value from ads_ae_main_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033862_1 (药品不良反应上报例数)
+-- 表名：DWS_AE_MAIN_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN COALESCE(DWS_AE_MAIN_D.MAE_FLAG, 0) = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_AE_MAIN_D DWS_AE_MAIN_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_AE_MAIN_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_AE_MAIN_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_AE_MAIN_D.IS_DEL = 0
+  AND COALESCE(DWS_AE_MAIN_D.REJECT_FLAG, 0) = 0
+  AND DWS_AE_MAIN_D.EVENT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033862_1 (药品不良反应上报例数)
+-- 数据来源：从 DWS 表 DWS_AE_MAIN_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN COALESCE(CASE
+                    WHEN OUTP_QCTAG_AE_RPT.MAE_FLAG = '98175' THEN 1
+                    WHEN OUTP_QCTAG_AE_RPT.MAE_FLAG = '98176' THEN 0
+                    ELSE NULL
+          END, 0) = 1 THEN 1 ELSE 0 END) HDW_VALUE
+FROM OUTP_QCTAG_AE_RPT OUTP_QCTAG_AE_RPT
+WHERE OUTP_QCTAG_AE_RPT.OUTP_AE_RPT_ID IS NOT NULL
+  AND OUTP_QCTAG_AE_RPT.IS_DEL = 0
+  AND COALESCE(NULL, 0) = 0
+  AND OUTP_QCTAG_AE_RPT.EVENT_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033862_1 (药品不良反应上报例数)
+-- 数据来源：从旧 DataFactory 子作业 OUTP_QCTAG_AE_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN COALESCE(CASE
+                    WHEN AERS_EVENTITEM.NAME LIKE '%药品不良反应%' THEN 1
+                    WHEN CASE
+WHEN AERS_EVENTITEM.NAME LIKE '%药品不良反应%' 
+THEN '98175'
+ELSE '98176'
+END = '98176' THEN 0
+                    ELSE NULL
+          END, 0) = 1 THEN 1 ELSE 0 END) ODS_VALUE
+FROM (
+SELECT
+DISTINCT AERS_EVENT.ID AS OUTP_AE_RPT_ID
+FROM ODS_BLSJ.AERS_EVENT AERS_EVENT
+LEFT JOIN ODS_BLSJ.AERS_EVENTITEM AERS_EVENTITEM ON AERS_EVENTITEM.ID = AERS_EVENT.SJEJLX
+WHERE
+AERS_EVENT.BRJZXS :: text = '0'
+) MAIN
+INNER JOIN ODS_BLSJ.AERS_EVENT AERS_EVENT ON main.OUTP_AE_RPT_ID = AERS_EVENT.ID
+LEFT JOIN ODS_BLSJ.AERS_EVENTITEM AERS_EVENTITEM ON AERS_EVENTITEM.ID = AERS_EVENT.SJEJLX
+WHERE
+AERS_EVENT.BRJZXS :: text = '0'
+  AND AERS_EVENT.ID IS NOT NULL
+  AND 0 = 0
+  AND COALESCE(NULL, 0) = 0
+  AND (NULLIF(AERS_EVENT.FSRQ, '') :: timestamp) BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033863_1 用药错误报告例数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033863_1 (用药错误报告例数)
+-- 表名：ads_ae_main_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(med_error_ci_case_cnt) molecule_value from ads_ae_main_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033863_1 (用药错误报告例数)
+-- 表名：DWS_AE_MAIN_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN COALESCE(DWS_AE_MAIN_D.MED_ERROR_CI_FLAG, 0) = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_AE_MAIN_D DWS_AE_MAIN_D
+INNER JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_AE_MAIN_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_AE_MAIN_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_AE_MAIN_D.IS_DEL = 0
+  AND COALESCE(DWS_AE_MAIN_D.REJECT_FLAG, 0) = 0
+  AND DWS_AE_MAIN_D.EVENT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033863_1 (用药错误报告例数)
+-- 数据来源：从 DWS 表 DWS_AE_MAIN_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN COALESCE(CASE
+                    WHEN OUTP_QCTAG_AE_RPT.MED_ERROR_CI_FLAG = '98175' THEN 1
+                    WHEN OUTP_QCTAG_AE_RPT.MED_ERROR_CI_FLAG = '98176' THEN 0
+                    ELSE NULL
+          END, 0) = 1 THEN 1 ELSE 0 END) HDW_VALUE
+FROM OUTP_QCTAG_AE_RPT OUTP_QCTAG_AE_RPT
+WHERE OUTP_QCTAG_AE_RPT.OUTP_AE_RPT_ID IS NOT NULL
+  AND OUTP_QCTAG_AE_RPT.IS_DEL = 0
+  AND COALESCE(NULL, 0) = 0
+  AND OUTP_QCTAG_AE_RPT.EVENT_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033863_1 (用药错误报告例数)
+-- 数据来源：从旧 DataFactory 子作业 OUTP_QCTAG_AE_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN COALESCE(CASE
+                    WHEN (AERS_EVENTITEM.NAME LIKE '%用药错误%' AND ( AERS_EVENTITEM.NAME LIKE '%C级%' OR AERS_EVENTITEM.NAME LIKE '%D级%' )) THEN 1
+                    WHEN CASE
+WHEN AERS_EVENTITEM.NAME LIKE '%用药错误%'
+AND (
+AERS_EVENTITEM.NAME LIKE '%C级%'
+OR AERS_EVENTITEM.NAME LIKE '%D级%'
+) 
+THEN '98175'
+ELSE '98176'
+END = '98176' THEN 0
+                    ELSE NULL
+          END, 0) = 1 THEN 1 ELSE 0 END) ODS_VALUE
+FROM (
+SELECT
+DISTINCT AERS_EVENT.ID AS OUTP_AE_RPT_ID
+FROM ODS_BLSJ.AERS_EVENT AERS_EVENT
+LEFT JOIN ODS_BLSJ.AERS_EVENTITEM AERS_EVENTITEM ON AERS_EVENTITEM.ID = AERS_EVENT.SJEJLX
+WHERE
+AERS_EVENT.BRJZXS :: text = '0'
+) MAIN
+INNER JOIN ODS_BLSJ.AERS_EVENT AERS_EVENT ON main.OUTP_AE_RPT_ID = AERS_EVENT.ID
+LEFT JOIN ODS_BLSJ.AERS_EVENTITEM AERS_EVENTITEM ON AERS_EVENTITEM.ID = AERS_EVENT.SJEJLX
+WHERE
+AERS_EVENT.BRJZXS :: text = '0'
+  AND AERS_EVENT.ID IS NOT NULL
+  AND 0 = 0
+  AND COALESCE(NULL, 0) = 0
+  AND (NULLIF(AERS_EVENT.FSRQ, '') :: timestamp) BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033864_1 门诊用药患者人次数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033864_1 (门诊用药患者人次数)
+-- 表名：ads_outp_visit_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(op_drug_pat_vis_cnt) molecule_value from ads_outp_visit_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033864_1 (门诊用药患者人次数)
+-- 表名：DWS_OUTP_VISIT_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OUTP_VISIT_D.ENCOUNTER_TYPE_CODE = '138138'
+                  AND COALESCE(DWS_OUTP_VISIT_D.DRUG_USE_FLAG, 0) = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OUTP_VISIT_D DWS_OUTP_VISIT_D
+LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_OUTP_VISIT_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_OUTP_VISIT_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_OUTP_VISIT_D.IS_DEL = 0
+  AND DWS_OUTP_VISIT_D.VISIT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033864_1 (门诊用药患者人次数)
+-- 数据来源：从 DWS 表 DWS_OUTP_VISIT_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OUTP_QCTAG_ENC.ENCOUNTER_TYPE_CODE = '138138'
+                  AND COALESCE(CASE
+        WHEN OUTP_QCTAG_ENC.OUTP_MED_FLAG = '98175' THEN 1
+        WHEN OUTP_QCTAG_ENC.OUTP_MED_FLAG = '98176' THEN 0
+        ELSE NULL
+    END, 0) = 1 THEN 1 ELSE 0 END) HDW_VALUE
+FROM OUTP_QCTAG_ENC OUTP_QCTAG_ENC
+WHERE OUTP_QCTAG_ENC.ENCOUNTER_ID IS NOT NULL
+  AND OUTP_QCTAG_ENC.IS_DEL = 0
+  AND OUTP_QCTAG_ENC.VISIT_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033864_1 (门诊用药患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 OUTP_QCTAG_ENC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_X_ENC_MED AS (
+SELECT DISTINCT
+    encounter_id AS ENCOUNTER_ID,
+    hospital_soid AS HOSPITAL_SOID
+FROM
+ods_win60.clinical_order
+WHERE
+COALESCE(lake_del_flag,
+     0) = 0
+AND cli_order_type_code IN (256194,
+     256195,
+     256196)
+),
+TMP_OUTP_QCTAG_ENC_MAIN AS (
+SELECT
+    oe.encounter_id AS ENCOUNTER_ID_SRC,
+    oe.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.outpatient_encounter oe
+WHERE
+oe.encounter_id IS NOT NULL
+
+UNION
+SELECT
+r.encounter_id AS ENCOUNTER_ID_SRC,
+r.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.register r
+WHERE
+r.encounter_id IS NOT NULL
+
+UNION
+SELECT
+a.encounter_id AS ENCOUNTER_ID_SRC,
+a.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.appointment a
+WHERE
+a.encounter_id IS NOT NULL
+
+UNION
+SELECT
+de.encounter_id AS ENCOUNTER_ID_SRC,
+de.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.diagnosis_principal dp
+INNER JOIN
+ods_win60.diagnosis_encounter de
+ON
+dp.diagnosis_encounter_id = de.diagnosis_encounter_id
+WHERE
+de.encounter_id IS NOT NULL
+
+UNION
+SELECT
+co.encounter_id AS ENCOUNTER_ID_SRC,
+co.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.clinical_order co
+WHERE
+co.encounter_id IS NOT NULL
+
+UNION
+SELECT
+eq.encounter_id AS ENCOUNTER_ID_SRC,
+eq.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.emr_qc_bill eq
+WHERE
+eq.encounter_id IS NOT NULL
+
+),
+TMP_OUTP_QCTAG_ENC_01_BASE AS (
+SELECT
+    CAST(oe.encounter_id AS VARCHAR(64)) AS ENCOUNTER_ID,
+    CAST(COALESCE(oe.encounter_type_code,
+     138138) AS VARCHAR(64)) AS ENCOUNTER_TYPE_CODE,
+    COALESCE(oe.visited_at,
+     oe.first_visited_at,
+     oe.scheduled_at) AS VISIT_AT,
+    CASE 
+WHEN med.encounter_id IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS OUTP_MED_FLAG,
+    CAST(COALESCE(oe.lake_del_flag,
+     oe.is_del,
+     0) AS SMALLINT) AS IS_DEL
+FROM
+TMP_OUTP_QCTAG_ENC_MAIN m
+INNER JOIN
+ods_win60.outpatient_encounter oe
+ON
+m.ENCOUNTER_ID_SRC = oe.encounter_id
+AND m.HOSPITAL_SOID_SRC = oe.hospital_soid
+LEFT JOIN
+TMP_X_ENC_MED med
+ON
+oe.encounter_id = med.ENCOUNTER_ID
+AND oe.hospital_soid = med.HOSPITAL_SOID
+),
+TMP_OUTP_QCTAG_ENC_99_FINAL AS (
+SELECT
+    b.encounter_id AS ENCOUNTER_ID,
+    b.encounter_type_code AS ENCOUNTER_TYPE_CODE,
+    b.visit_at AS VISIT_AT,
+    b.outp_med_flag AS OUTP_MED_FLAG,
+    b.is_del AS IS_DEL
+FROM
+TMP_OUTP_QCTAG_ENC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.encounter_id AS ENCOUNTER_ID,
+    f.encounter_type_code AS ENCOUNTER_TYPE_CODE,
+    f.visit_at AS VISIT_AT,
+    f.outp_med_flag AS OUTP_MED_FLAG,
+    f.is_del AS IS_DEL
+FROM
+TMP_OUTP_QCTAG_ENC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.ENCOUNTER_TYPE_CODE = '138138'
+                  AND COALESCE(CASE
+        WHEN TARGET_ROWS.OUTP_MED_FLAG = '98175' THEN 1
+        WHEN TARGET_ROWS.OUTP_MED_FLAG = '98176' THEN 0
+        ELSE NULL
+    END, 0) = 1 THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.ENCOUNTER_ID IS NOT NULL
+  AND TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.VISIT_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033865_1 急诊用药患者人次数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033865_1 (急诊用药患者人次数)
+-- 表名：ads_outp_visit_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(emg_drug_pat_vis_cnt) molecule_value from ads_outp_visit_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033865_1 (急诊用药患者人次数)
+-- 表名：DWS_OUTP_VISIT_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OUTP_VISIT_D.ENCOUNTER_TYPE_CODE = '138139'
+                  AND COALESCE(DWS_OUTP_VISIT_D.DRUG_USE_FLAG, 0) = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OUTP_VISIT_D DWS_OUTP_VISIT_D
+LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+    ON DWS_OUTP_VISIT_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_OUTP_VISIT_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_OUTP_VISIT_D.IS_DEL = 0
+  AND DWS_OUTP_VISIT_D.VISIT_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033865_1 (急诊用药患者人次数)
+-- 数据来源：从 DWS 表 DWS_OUTP_VISIT_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OUTP_QCTAG_ENC.ENCOUNTER_TYPE_CODE = '138139'
+                  AND COALESCE(CASE
+        WHEN OUTP_QCTAG_ENC.OUTP_MED_FLAG = '98175' THEN 1
+        WHEN OUTP_QCTAG_ENC.OUTP_MED_FLAG = '98176' THEN 0
+        ELSE NULL
+    END, 0) = 1 THEN 1 ELSE 0 END) HDW_VALUE
+FROM OUTP_QCTAG_ENC OUTP_QCTAG_ENC
+WHERE OUTP_QCTAG_ENC.ENCOUNTER_ID IS NOT NULL
+  AND OUTP_QCTAG_ENC.IS_DEL = 0
+  AND OUTP_QCTAG_ENC.VISIT_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033865_1 (急诊用药患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 OUTP_QCTAG_ENC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_X_ENC_MED AS (
+SELECT DISTINCT
+    encounter_id AS ENCOUNTER_ID,
+    hospital_soid AS HOSPITAL_SOID
+FROM
+ods_win60.clinical_order
+WHERE
+COALESCE(lake_del_flag,
+     0) = 0
+AND cli_order_type_code IN (256194,
+     256195,
+     256196)
+),
+TMP_OUTP_QCTAG_ENC_MAIN AS (
+SELECT
+    oe.encounter_id AS ENCOUNTER_ID_SRC,
+    oe.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.outpatient_encounter oe
+WHERE
+oe.encounter_id IS NOT NULL
+
+UNION
+SELECT
+r.encounter_id AS ENCOUNTER_ID_SRC,
+r.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.register r
+WHERE
+r.encounter_id IS NOT NULL
+
+UNION
+SELECT
+a.encounter_id AS ENCOUNTER_ID_SRC,
+a.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.appointment a
+WHERE
+a.encounter_id IS NOT NULL
+
+UNION
+SELECT
+de.encounter_id AS ENCOUNTER_ID_SRC,
+de.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.diagnosis_principal dp
+INNER JOIN
+ods_win60.diagnosis_encounter de
+ON
+dp.diagnosis_encounter_id = de.diagnosis_encounter_id
+WHERE
+de.encounter_id IS NOT NULL
+
+UNION
+SELECT
+co.encounter_id AS ENCOUNTER_ID_SRC,
+co.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.clinical_order co
+WHERE
+co.encounter_id IS NOT NULL
+
+UNION
+SELECT
+eq.encounter_id AS ENCOUNTER_ID_SRC,
+eq.hospital_soid AS HOSPITAL_SOID_SRC
+FROM
+ods_win60.emr_qc_bill eq
+WHERE
+eq.encounter_id IS NOT NULL
+
+),
+TMP_OUTP_QCTAG_ENC_01_BASE AS (
+SELECT
+    CAST(oe.encounter_id AS VARCHAR(64)) AS ENCOUNTER_ID,
+    CAST(COALESCE(oe.encounter_type_code,
+     138138) AS VARCHAR(64)) AS ENCOUNTER_TYPE_CODE,
+    COALESCE(oe.visited_at,
+     oe.first_visited_at,
+     oe.scheduled_at) AS VISIT_AT,
+    CASE 
+WHEN med.encounter_id IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS OUTP_MED_FLAG,
+    CAST(COALESCE(oe.lake_del_flag,
+     oe.is_del,
+     0) AS SMALLINT) AS IS_DEL
+FROM
+TMP_OUTP_QCTAG_ENC_MAIN m
+INNER JOIN
+ods_win60.outpatient_encounter oe
+ON
+m.ENCOUNTER_ID_SRC = oe.encounter_id
+AND m.HOSPITAL_SOID_SRC = oe.hospital_soid
+LEFT JOIN
+TMP_X_ENC_MED med
+ON
+oe.encounter_id = med.ENCOUNTER_ID
+AND oe.hospital_soid = med.HOSPITAL_SOID
+),
+TMP_OUTP_QCTAG_ENC_99_FINAL AS (
+SELECT
+    b.encounter_id AS ENCOUNTER_ID,
+    b.encounter_type_code AS ENCOUNTER_TYPE_CODE,
+    b.visit_at AS VISIT_AT,
+    b.outp_med_flag AS OUTP_MED_FLAG,
+    b.is_del AS IS_DEL
+FROM
+TMP_OUTP_QCTAG_ENC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.encounter_id AS ENCOUNTER_ID,
+    f.encounter_type_code AS ENCOUNTER_TYPE_CODE,
+    f.visit_at AS VISIT_AT,
+    f.outp_med_flag AS OUTP_MED_FLAG,
+    f.is_del AS IS_DEL
+FROM
+TMP_OUTP_QCTAG_ENC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.ENCOUNTER_TYPE_CODE = '138139'
+                  AND COALESCE(CASE
+        WHEN TARGET_ROWS.OUTP_MED_FLAG = '98175' THEN 1
+        WHEN TARGET_ROWS.OUTP_MED_FLAG = '98176' THEN 0
+        ELSE NULL
+    END, 0) = 1 THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.ENCOUNTER_ID IS NOT NULL
+  AND TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.VISIT_AT BETWEEN @kssj AND @jssj;
+```
+
+## HSI03033866_1 住院用药患者人次数
+
+- 是否补录类：否
+- 指标类型：派生指标
+- fact_table：
+- fact_measure：
+- 状态：ADS=已生成，DWS=已生成，HDW=已生成，ODS=已生成
+
+### ADS 层计算脚本
+
+```sql
+-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033866_1 (住院用药患者人次数)
+-- 表名：ads_inp_phm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(drug_use_pat_cnt) molecule_value from ads_inp_phm_d a WHERE time_key between @kssj and @jssj;
+```
+
+### DWS 层计算脚本
+
+```sql
+-- 指标：HSI03033866_1 (住院用药患者人次数)
+-- 表名：DWS_INP_PHM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_PHM_D.DRUG_USE_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_PHM_D DWS_INP_PHM_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_PHM_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_INP_PHM_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_PHM_D.IS_DEL = 0
+  AND DWS_INP_PHM_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```
+
+### HDW 层计算脚本
+
+```sql
+-- 指标：HSI03033866_1 (住院用药患者人次数)
+-- 数据来源：从 DWS 表 DWS_INP_PHM_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN PHARM_QCTAG_INP_REVW.DRUG_USE_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM PHARM_QCTAG_INP_REVW PHARM_QCTAG_INP_REVW
+LEFT JOIN OPER_EXEC_QCTAG_RPT OPER_EXEC_QCTAG_RPT ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = OPER_EXEC_QCTAG_RPT.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(OPER_EXEC_QCTAG_RPT.HOSP_SCOPE_SOID AS varchar)
+LEFT JOIN PHARM_QCTAG_INP_AUD PHARM_QCTAG_INP_AUD ON PHARM_QCTAG_INP_REVW.ENCOUNTER_ID = PHARM_QCTAG_INP_AUD.ENCOUNTER_ID
+    AND CAST(PHARM_QCTAG_INP_REVW.HOSP_SCOPE_SOID AS varchar) = CAST(PHARM_QCTAG_INP_AUD.HOSP_SCOPE_SOID AS varchar)
+  WHERE PHARM_QCTAG_INP_REVW.IS_DEL = 0
+  AND PHARM_QCTAG_INP_REVW.DISCHARGE_AT BETWEEN @kssj AND @jssj
+```
+
+### ODS 层计算脚本
+
+```sql
+-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03033866_1 (住院用药患者人次数)
+-- 数据来源：从旧 DataFactory 子作业 PHARM_QCTAG_INP_REVW 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_PHARM_QCTAG_INP_REVW_MAIN AS (
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpcontentdetail_ip d
+ON CAST(d.admno AS VARCHAR) = CAST(ie.ENCOUNTER_ID AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(d.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_ys.hos_dpstat st
+ON CAST(st.admno AS VARCHAR)  = CAST(ie.encounter_id AS VARCHAR)
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+AND COALESCE(st.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = ie.encounter_id
+AND oi.hospital_soid = ie.hospital_soid
+AND oi.is_del = 0
+INNER JOIN ods_win60.inp_cli_order cli
+ON cli.cli_order_id = oi.cli_order_id
+AND cli.hospital_soid = oi.hospital_soid
+AND cli.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+UNION
+SELECT DISTINCT
+ie.encounter_id AS ENCOUNTER_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_emr_set emr
+ON emr.encounter_id = ie.encounter_id
+AND emr.hospital_soid = ie.hospital_soid
+AND emr.is_del = 0
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+ie.is_del = 0
+
+),
+TMP_PHARM_QCTAG_INP_REVW_02_DRG AS (
+SELECT
+    m.ENCOUNTER_ID AS KEY_ID,
+    CASE 
+WHEN SUM(
+CASE 
+WHEN oi.cli_order_item_id IS NOT NULL 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS DRUG_USE_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+LEFT JOIN ods_win60.inp_cli_order_item oi
+ON oi.encounter_id = m.ENCOUNTER_ID
+AND oi.is_del = 0
+AND oi.goods_id IS NOT NULL
+GROUP BY
+m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_01_BASE AS (
+SELECT
+    ie.discharged_from_hospital_at AS DISCHARGE_AT,
+    g.DRUG_USE_FLAG AS DRUG_USE_FLAG
+FROM TMP_PHARM_QCTAG_INP_REVW_MAIN m
+INNER JOIN ods_win60.inpatient_encounter ie
+ON ie.encounter_id = m.ENCOUNTER_ID
+AND ie.is_del = 0
+LEFT JOIN TMP_PHARM_QCTAG_INP_REVW_02_DRG g
+ON g.KEY_ID = m.ENCOUNTER_ID
+),
+TMP_PHARM_QCTAG_INP_REVW_99_FINAL AS (
+SELECT
+    b.DISCHARGE_AT AS DISCHARGE_AT,
+    b.DRUG_USE_FLAG AS DRUG_USE_FLAG,
+    0 AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.DISCHARGE_AT AS DISCHARGE_AT,
+    f.DRUG_USE_FLAG AS DRUG_USE_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_PHARM_QCTAG_INP_REVW_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.DRUG_USE_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.DISCHARGE_AT BETWEEN @kssj AND @jssj;
+```

@@ -1,0 +1,50 @@
+{
+  "ed_visit": [
+    1
+  ],
+  "ext_prior_trt": [
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73
+  ],
+  "lab_result": [
+    25,
+    26,
+    27
+  ],
+  "mr_first_page": [
+    1
+  ],
+  "phm_order": [
+    3
+  ],
+  "sur_operation": [
+    1
+  ],
+  "tag_evt_biliary_comp": [
+    25,
+    26,
+    27
+  ],
+  "tag_evt_vasc_comp": [
+    35,
+    36,
+    37
+  ],
+  "tx_organ_ischemia": [
+    8,
+    10,
+    11,
+    12,
+    13,
+    14
+  ]
+}

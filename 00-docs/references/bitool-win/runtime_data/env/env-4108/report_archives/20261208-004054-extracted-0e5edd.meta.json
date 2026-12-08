@@ -1,0 +1,21 @@
+{
+  "id": "20261208-004054-extracted-0e5edd",
+  "archived_at": "2026-12-08T00:40:54",
+  "env_key": "env-4108",
+  "env_name": "wzzxyy-测试环境",
+  "system": "quality",
+  "scope": "extracted",
+  "start": "2026-01-01",
+  "end": "2026-12-08",
+  "row_count": 864,
+  "canvas_count": 34,
+  "summary": {
+    "total": 864,
+    "has_data": 731,
+    "zero": 133,
+    "rate": 84.6,
+    "nonzero": 341,
+    "nonzero_rate": 39.5,
+    "errors": 2
+  }
+}

@@ -1,0 +1,50 @@
+﻿画布名称,画布ID,screen_id,关联画布配置指标代码,关联画布配置指标名称,原子指标代码,原子指标名称,是否补录类,指标类型,事实表,度量值,ADS状态,ADS脚本信息,DWS状态,DWS脚本信息,HDW状态,HDW脚本信息,ODS状态,ODS脚本信息,错误信息,脚本文件
+科研指标5（2025年版）-skills,500060398682179595,500060398682179585,HSI03034323_1,卫生技术人员数,HSI03034323_1,卫生技术人员数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03034323_1 (卫生技术人员数)
+-- 表名：ads_hrp_empl_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT concat(empl_id)) molecule_value from ads_hrp_empl_d a WHERE time_key between @kssj and @jssj AND hygienic_personnel_flag in (1);
+",已生成,"-- 指标：HSI03034323_1 (卫生技术人员数)
+-- 表名：DWS_HRP_EMPL_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT concat(DWS_HRP_EMPL_D.EMPL_ID)) DWS_VALUE
+FROM DWS_HRP_EMPL_D DWS_HRP_EMPL_D
+WHERE DWS_HRP_EMPL_D.IS_DEL = 0
+  AND DWS_HRP_EMPL_D.HYGIENIC_PERSONNEL_FLAG in (1)
+  AND DWS_HRP_EMPL_D.TIME_KEY BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: HDW 生成失败：dws层时间字段TIME_KEY给的是CURRENT_DATE-1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0020/sg/batch/sql/HSI03034323_1_four_end_sql.md
+科研指标5（2025年版）-skills,500060398682179595,500060398682179585,HSI03034412_1,每百名卫生技术人员科研成果转化金额,HSI03034368_1,科技成果转化金额,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03034368_1 (科技成果转化金额)
+-- 表名：ads_edu_tech_transfer_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(tech_conv_amt) molecule_value from ads_edu_tech_transfer_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03034368_1 (科技成果转化金额)
+-- 表名：DWS_EDU_TECH_TRANSFER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_EDU_TECH_TRANSFER_D.TECH_CONV_FLAG = 1 THEN COALESCE(DWS_EDU_TECH_TRANSFER_D.TRANSFER_AMOUNT, 0) ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_EDU_TECH_TRANSFER_D DWS_EDU_TECH_TRANSFER_D
+  WHERE DWS_EDU_TECH_TRANSFER_D.CONTRACT_DATE BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03034368_1 (科技成果转化金额)
+-- 数据来源：从 DWS 表 DWS_EDU_TECH_TRANSFER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN SSR_QCTAG_PROJ_TRANS.TECH_CONV_FLAG = '98175' THEN COALESCE(SSR_QCTAG_PROJ_TRANS.TRANS_AMOUNT, 0) ELSE 0 END) HDW_VALUE
+FROM SSR_QCTAG_PROJ_TRANS SSR_QCTAG_PROJ_TRANS
+  WHERE SSR_QCTAG_PROJ_TRANS.CONTRACT_DATE BETWEEN @kssj AND @jssj",中间库、不生成,,ODS: 中间库、不生成,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261205-110022-2a2a0af7/sg/page/sql/HSI03034368_1_four_end_sql.md
+科研指标5（2025年版）-skills,500060398682179595,500060398682179585,HSI03034412_1,每百名卫生技术人员科研成果转化金额,HSI03034323_1,卫生技术人员数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03034323_1 (卫生技术人员数)
+-- 表名：ads_hrp_empl_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT concat(empl_id)) molecule_value from ads_hrp_empl_d a WHERE time_key between @kssj and @jssj AND hygienic_personnel_flag in (1);
+",已生成,"-- 指标：HSI03034323_1 (卫生技术人员数)
+-- 表名：DWS_HRP_EMPL_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT concat(DWS_HRP_EMPL_D.EMPL_ID)) DWS_VALUE
+FROM DWS_HRP_EMPL_D DWS_HRP_EMPL_D
+WHERE DWS_HRP_EMPL_D.IS_DEL = 0
+  AND DWS_HRP_EMPL_D.HYGIENIC_PERSONNEL_FLAG in (1)
+  AND DWS_HRP_EMPL_D.TIME_KEY BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: HDW 生成失败：dws层时间字段TIME_KEY给的是CURRENT_DATE-1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0020/sg/batch/sql/HSI03034323_1_four_end_sql.md

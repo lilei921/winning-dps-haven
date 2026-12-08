@@ -1,0 +1,747 @@
+{
+  "病案管理": {
+    "profession": "病案管理",
+    "ads_tables": [
+      "ads_mahp_mra_hrc_d",
+      "ads_mahp_mra_d"
+    ],
+    "dws_tables": [
+      "dws_mahp_mra_hrc_d",
+      "dws_mahp_mra_d"
+    ]
+  },
+  "病理专业": {
+    "profession": "病理专业",
+    "ads_tables": [
+      "ads_medtech_pis_specimen_d",
+      "ads_medtech_pis_slide_d",
+      "ads_medtech_pis_report_d",
+      "ads_medtech_pis_hrc_d"
+    ],
+    "dws_tables": [
+      "dws_medtech_pis_specimen_d",
+      "dws_medtech_pis_slide_d",
+      "dws_medtech_pis_report_d",
+      "dws_medtech_pis_hrc_d"
+    ]
+  },
+  "产科专业": {
+    "profession": "产科专业",
+    "ads_tables": [
+      "ads_inp_obs_neo_d",
+      "ads_inp_obs_maternal_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_inp_obs_neo_d",
+      "dws_inp_obs_maternal_d"
+    ]
+  },
+  "超声专业": {
+    "profession": "超声专业",
+    "ads_tables": [
+      "ads_medtech_ris_inst_d",
+      "ads_medtech_ris_hrc_uss_d",
+      "ads_medtech_ris_cdu_report_d"
+    ],
+    "dws_tables": [
+      "dws_medtech_ris_inst_d",
+      "dws_medtech_ris_hrc_uss_d",
+      "dws_med_stock_out_d",
+      "dws_medtech_lab_ieqc_d",
+      "dws_medtech_ris_report_cdu_d"
+    ]
+  },
+  "放射": {
+    "profession": "放射",
+    "ads_tables": [
+      "ads_medtech_ris_ri_report_d",
+      "ads_medtech_ris_ri_exam_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_medtech_ris_ri_report_d",
+      "dws_outp_encounter_d",
+      "dws_medtech_ris_ri_exam_d"
+    ]
+  },
+  "放射性粒子植入治疗技术": {
+    "profession": "放射性粒子植入治疗技术",
+    "ads_tables": [
+      "ads_thr_rad_trt_d",
+      "ads_inp_bseed_fup_sch_d",
+      "ads_inp_bseed_fup_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_thr_rad_trt_d",
+      "dws_inp_bseed_fup_sch_d",
+      "dws_inp_bseed_fup_d"
+    ]
+  },
+  "肺脏移植技术": {
+    "profession": "肺脏移植技术",
+    "ads_tables": [
+      "ads_qc_lutx_rpt_d",
+      "ads_inp_lutx_fup_sch_d",
+      "ads_inp_lutx_fup_d",
+      "ads_inp_lutx_dis_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_qc_lutx_rpt_d",
+      "dws_inp_lutx_fup_sch_d",
+      "dws_inp_lutx_fup_d",
+      "dws_inp_lutx_dis_d"
+    ]
+  },
+  "肝脏移植技术": {
+    "profession": "肝脏移植技术",
+    "ads_tables": [
+      "ads_qc_ltx_rpt_d",
+      "ads_inp_ltx_fup_sch_d",
+      "ads_inp_ltx_fup_d",
+      "ads_inp_ltx_dis_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_qc_ltx_rpt_d",
+      "dws_inp_ltx_fup_sch_d",
+      "dws_inp_ltx_fup_d",
+      "dws_inp_ltx_dis_d"
+    ]
+  },
+  "感染性疾病": {
+    "profession": "感染性疾病",
+    "ads_tables": [
+      "ads_outp_inf_d",
+      "ads_inp_inf_d",
+      "ads_inf_hrc_d"
+    ],
+    "dws_tables": [
+      "dws_outp_encounter_d",
+      "dws_outp_inf_d",
+      "dws_inp_encounter_d",
+      "dws_inp_inf_d",
+      "dws_inf_hrc_d"
+    ]
+  },
+  "公共": {
+    "profession": "公共",
+    "ads_tables": [
+      "ads_inp_discharge_cnt",
+      "ads_inp_bed_service_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_inp_bed_service_d",
+      "dws_inp_bed_service_new_d"
+    ]
+  },
+  "核医学": {
+    "profession": "核医学",
+    "ads_tables": [
+      "ads_medtech_nm_report_d",
+      "ads_medtech_nm_qc_d",
+      "ads_medtech_nm_item_d",
+      "ads_medtech_nm_inp_d",
+      "ads_medtech_nm_exam_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_medtech_nm_report_d",
+      "dws_outp_encounter_d",
+      "dws_medtech_nm_item_d",
+      "dws_medtech_nm_inp_d",
+      "dws_medtech_nm_exam_d"
+    ]
+  },
+  "呼吸内科专业": {
+    "profession": "呼吸内科专业",
+    "ads_tables": [
+      "ads_inp_res_d"
+    ],
+    "dws_tables": [
+      "dws_inp_res_d"
+    ]
+  },
+  "护理专业": {
+    "profession": "护理专业",
+    "ads_tables": [
+      "ads_nur_shift_d",
+      "ads_nur_pat_sts_d",
+      "ads_nur_inp_order_d",
+      "ads_nur_hrc_turnover_d",
+      "ads_nur_hrc_d",
+      "ads_nur_hai_d",
+      "ads_nur_ae_d"
+    ],
+    "dws_tables": [
+      "dws_nur_shift_d",
+      "dws_nur_pat_sts_d",
+      "dws_nur_inp_order_d",
+      "dws_nur_hrc_turnover_d",
+      "dws_nur_hrc_d",
+      "dws_nur_hai_d",
+      "dws_nur_ae_d"
+    ]
+  },
+  "急诊医学": {
+    "profession": "急诊医学",
+    "ads_tables": [
+      "ads_et_encounter_d",
+      "ads_et_hrc_d",
+      "ads_et_proc_d",
+      "ads_et_resus_d",
+      "ads_et_sepsis_d",
+      "ads_et_trauma_d",
+      "ads_et_triage_d"
+    ],
+    "dws_tables": [
+      "dws_et_encounter_d",
+      "dws_et_hrc_d",
+      "dws_et_proc_d",
+      "dws_et_resus_d",
+      "dws_et_sepsis_d",
+      "dws_et_trauma_d",
+      "dws_et_triage_d"
+    ]
+  },
+  "健康体检与管理专业": {
+    "profession": "健康体检与管理专业",
+    "ads_tables": [
+      "ads_pe_encounter_d",
+      "ads_pe_hrc_d",
+      "ads_pe_miis_d",
+      "ads_pe_report_d"
+    ],
+    "dws_tables": [
+      "dws_pe_encounter_d",
+      "dws_pe_hrc_d",
+      "dws_pe_miis_d",
+      "dws_pe_report_d"
+    ]
+  },
+  "康复医学科": {
+    "profession": "康复医学科",
+    "ads_tables": [
+      "ads_inp_reh_d",
+      "ads_reh_hrc_staff_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_inp_reh_d",
+      "dws_reh_hrc_staff_d"
+    ]
+  },
+  "临床检验": {
+    "profession": "临床检验",
+    "ads_tables": [
+      "ads_medtech_lis_qc_item_d",
+      "ads_medtech_lis_qc_report_d",
+      "ads_medtech_lis_qc_sample_d"
+    ],
+    "dws_tables": [
+      "dws_medtech_lis_item_d",
+      "dws_medtech_lis_qc_report_d",
+      "dws_medtech_lis_qc_sample_d"
+    ]
+  },
+  "临床营养": {
+    "profession": "临床营养",
+    "ads_tables": [
+      "ads_ae_main_d",
+      "ads_inp_ntr_discharge_d",
+      "ads_inp_ntr_treatment_d",
+      "ads_ntr_hrc_d",
+      "ads_outp_visit_d"
+    ],
+    "dws_tables": [
+      "dws_ae_main_d",
+      "dws_inp_ntr_discharge_d",
+      "dws_inp_ntr_treatment_d",
+      "dws_ntr_hrc_d",
+      "dws_outp_visit_d"
+    ]
+  },
+  "临床用血": {
+    "profession": "临床用血",
+    "ads_tables": [
+      "ads_bld_disch_pat_anal_d",
+      "ads_bld_dispense_busi_d",
+      "ads_bld_hrc_d",
+      "ads_bld_item_d",
+      "ads_bld_sample_d",
+      "ads_bld_transfusion_d",
+      "ads_bld_transfusion_req_d"
+    ],
+    "dws_tables": [
+      "dws_bld_transfusion_d",
+      "dws_inp_encounter_d",
+      "dws_bld_dispense_d",
+      "dws_bld_hrc_d",
+      "dws_bld_item_d",
+      "dws_bld_sample_d",
+      "dws_bld_transfusion_req_d"
+    ]
+  },
+  "麻醉专业": {
+    "profession": "麻醉专业",
+    "ads_tables": [
+      "ads_oper_anes_hrc_d",
+      "ads_oper_anes_labor_d",
+      "ads_oper_anes_proc_d",
+      "ads_oper_exec_proc_d",
+      "ads_oper_plst_surg_d"
+    ],
+    "dws_tables": [
+      "dws_oper_anes_hrc_d",
+      "dws_inp_encounter_d",
+      "dws_oper_anes_labor_d",
+      "dws_oper_anes_proc_d",
+      "dws_oper_exec_proc_d",
+      "dws_oper_plst_d",
+      "dws_outp_encounter_d"
+    ]
+  },
+  "门诊管理": {
+    "profession": "门诊管理",
+    "ads_tables": [
+      "ads_ae_main_d",
+      "ads_crv_report_d",
+      "ads_medtech_lis_qc_sample_d",
+      "ads_outp_schedule_attend_d",
+      "ads_outp_surgery_d",
+      "ads_outp_visit_d",
+      "ads_treat_chemo_d"
+    ],
+    "dws_tables": [
+      "dws_ae_main_d",
+      "dws_crv_report_d",
+      "dws_medtech_lis_qc_sample_d",
+      "dws_outp_schedule_attend_d",
+      "dws_outp_surgery_d",
+      "dws_outp_visit_d",
+      "dws_treat_chemo_d"
+    ]
+  },
+  "脑损伤评价": {
+    "profession": "脑损伤评价",
+    "ads_tables": [
+      "ads_inp_bdi_d"
+    ],
+    "dws_tables": [
+      "dws_inp_bdi_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "人工智能辅助治疗技术": {
+    "profession": "人工智能辅助治疗技术",
+    "ads_tables": [
+      "ads_inp_airt_dis_d",
+      "ads_oper_airt_proc_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_inp_record_d",
+      "dws_oper_exec_proc_d"
+    ]
+  },
+  "人体器官捐献获取与移植技术": {
+    "profession": "人体器官捐献获取与移植技术",
+    "ads_tables": [
+      "ads_oper_opo_txpl_d",
+      "ads_pub_opo_don_d",
+      "ads_pub_opo_org_d",
+      "ads_pub_opo_ref_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_oper_exec_proc_d",
+      "dws_pub_opo_don_d",
+      "dws_pub_opo_org_d",
+      "dws_pub_opo_ref_d"
+    ]
+  },
+  "神经系统专业": {
+    "profession": "神经系统专业",
+    "ads_tables": [
+      "ads_inp_neu_cas_d",
+      "ads_inp_neu_ci_d",
+      "ads_inp_neu_dsa_d",
+      "ads_inp_neu_ep_cse_d",
+      "ads_inp_neu_pd_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_inp_neu_cas_d",
+      "dws_inp_neu_ci_d",
+      "dws_inp_neu_dsa_d",
+      "dws_inp_neu_ep_cse_d",
+      "dws_inp_neu_pd_d"
+    ]
+  },
+  "肾病专业": {
+    "profession": "肾病专业",
+    "ads_tables": [
+      "ads_inp_ren_iga_dis_d",
+      "ads_inp_ren_iga_fup_d",
+      "ads_thr_hdt_mon_d",
+      "ads_thr_hdt_new_d",
+      "ads_thr_hdt_trt_d",
+      "ads_thr_pdt_cycle_d",
+      "ads_thr_pdt_mon_d",
+      "ads_thr_pdt_trt_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_inp_ren_dis_d",
+      "dws_inp_ren_fup_d",
+      "dws_thr_hdt_mon_d",
+      "dws_thr_hdt_trt_d",
+      "dws_thr_pdt_cycle_d",
+      "dws_thr_pdt_mon_d",
+      "dws_thr_pdt_trt_d"
+    ]
+  },
+  "肾脏移植手术": {
+    "profession": "肾脏移植手术",
+    "ads_tables": [
+      "ads_inp_ktx_dis_d",
+      "ads_inp_ktx_fup_d",
+      "ads_inp_ktx_fup_sch_d",
+      "ads_qc_ktx_fup_rpt_d",
+      "ads_qc_ktx_rpt_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_inp_ktx_dis_d",
+      "dws_inp_ktx_fup_d",
+      "dws_inp_ktx_fup_sch_d",
+      "dws_qc_ktx_fup_rpt_d",
+      "dws_qc_ktx_rpt_d"
+    ]
+  },
+  "疼痛专业": {
+    "profession": "疼痛专业",
+    "ads_tables": [
+      "ads_inp_pai_d",
+      "ads_inp_pai_vst_d",
+      "ads_pai_hrc_d"
+    ],
+    "dws_tables": [
+      "dws_inp_pai_d",
+      "dws_inp_pai_vst_d",
+      "dws_hrc_pai_d"
+    ]
+  },
+  "体外膜肺氧合技术": {
+    "profession": "体外膜肺氧合技术",
+    "ads_tables": [
+      "ads_inp_ecm_fup_d",
+      "ads_inp_ecm_fup_sch_d",
+      "ads_thr_ecm_eqp_d",
+      "ads_thr_ecm_trt_d"
+    ],
+    "dws_tables": [
+      "dws_inp_ecm_fup_d",
+      "dws_inp_encounter_d",
+      "dws_thr_ecm_trt_d",
+      "dws_inp_ecm_fup_sch_d",
+      "dws_thr_ecm_eqp_d"
+    ]
+  },
+  "消化内镜": {
+    "profession": "消化内镜",
+    "ads_tables": [
+      "ads_medtech_end_exam_d",
+      "ads_medtech_end_hrc_d",
+      "ads_medtech_end_treat_d"
+    ],
+    "dws_tables": [
+      "dws_medtech_end_exam_d",
+      "dws_medtech_end_hrc_d",
+      "dws_medtech_end_treat_d"
+    ]
+  },
+  "心血管专业": {
+    "profession": "心血管专业",
+    "ads_tables": [
+      "ads_inp_car_af_d",
+      "ads_inp_car_avs_d",
+      "ads_inp_car_cabg_d",
+      "ads_inp_car_chd_d",
+      "ads_inp_car_cnt_d",
+      "ads_inp_car_evar_d",
+      "ads_inp_car_hf_d",
+      "ads_inp_car_htn_d",
+      "ads_inp_car_mvs_d",
+      "ads_inp_car_pci_d",
+      "ads_inp_car_stemi_d"
+    ],
+    "dws_tables": [
+      "dws_inp_car_af_d",
+      "dws_inp_encounter_d",
+      "dws_inp_car_avs_d",
+      "dws_inp_car_cabg_d",
+      "dws_inp_car_chd_d",
+      "dws_inp_car_cnt_d",
+      "dws_inp_car_evar_d",
+      "dws_inp_car_hf_d",
+      "dws_inp_car_htn_d",
+      "dws_inp_car_mvs_d",
+      "dws_inp_car_pci_d",
+      "dws_inp_car_stemi_d"
+    ]
+  },
+  "心脏移植手术": {
+    "profession": "心脏移植手术",
+    "ads_tables": [
+      "ads_inp_htx_dis_d",
+      "ads_inp_htx_fup_d",
+      "ads_inp_htx_fup_sch_d",
+      "ads_qc_htx_fup_rpt_d",
+      "ads_qc_htx_rpt_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_inp_htx_dis_d",
+      "dws_inp_htx_fup_d",
+      "dws_inp_htx_fup_sch_d",
+      "dws_qc_htx_fup_rpt_d",
+      "dws_qc_htx_rpt_d"
+    ]
+  },
+  "药事管理": {
+    "profession": "药事管理",
+    "ads_tables": [
+      "ads_ae_main_d",
+      "ads_inp_mon_bed_day_d",
+      "ads_inp_phm_d",
+      "ads_outp_visit_d",
+      "ads_phm_hrc_d",
+      "ads_phm_ipx_aud_d",
+      "ads_phm_ipx_use_d",
+      "ads_phm_opx_aud_d",
+      "ads_phm_pdm_rev_d"
+    ],
+    "dws_tables": [
+      "dws_ae_main_d",
+      "dws_inp_mon_bed_day_d",
+      "dws_inp_phm_d",
+      "dws_outp_visit_d",
+      "dws_phm_hrc_d",
+      "dws_phm_ipx_aud_d",
+      "dws_phm_ipx_use_d",
+      "dws_phm_opx_aud_d",
+      "dws_outp_encounter_d",
+      "dws_phm_pdm_rev_d"
+    ]
+  },
+  "医技检查": {
+    "profession": "医技检查",
+    "ads_tables": [
+      "ads_medtech_ris_req_d"
+    ],
+    "dws_tables": [
+      "dws_medtech_ris_req_d"
+    ]
+  },
+  "医疗服务能力与医院质量安全专业": {
+    "profession": "医疗服务能力与医院质量安全专业",
+    "ads_tables": [
+      "ads_ae_main_d",
+      "ads_drgs_busi_ana_d",
+      "ads_drgs_dict_type_d",
+      "ads_et_ais_d",
+      "ads_icu_pat_d",
+      "ads_inp_comp_dx_d",
+      "ads_inp_discharge_qc_d",
+      "ads_inp_dx_type_detail_d",
+      "ads_inp_onc_d",
+      "ads_inp_phm_d",
+      "ads_medtech_recog_rec_d",
+      "ads_mr_record_d",
+      "ads_thr_hdt_trt_d"
+    ],
+    "dws_tables": [
+      "dws_ae_main_d",
+      "dws_drgs_main_d",
+      "dws_drgs_main_type_d",
+      "dws_mahp_main_d",
+      "dws_et_ais_d",
+      "dws_et_encounter_d",
+      "dws_icu_adm_d",
+      "dws_icu_pat_d",
+      "dws_inp_encounter_d",
+      "dws_inp_dx_d",
+      "dws_inp_record_d",
+      "dws_inp_dx_type_d",
+      "dws_inp_onc_d",
+      "dws_inp_phm_d",
+      "dws_medtech_recog_rec_d",
+      "dws_mr_manage_d",
+      "dws_thr_hdt_trt_d"
+    ]
+  },
+  "医疗质量安全核心制度专业": {
+    "profession": "医疗质量安全核心制度专业",
+    "ads_tables": [
+      "ads_bld_transfusion_d",
+      "ads_crv_report_d",
+      "ads_crv_report_detail_d",
+      "ads_et_resus_d",
+      "ads_inp_admission_d",
+      "ads_inp_consultation_d",
+      "ads_inp_death_d",
+      "ads_inp_discharge_qc_d",
+      "ads_inp_order_d",
+      "ads_mr_record_d",
+      "ads_mr_surgery_d",
+      "ads_mr_transfusion_d",
+      "ads_surg_type_d"
+    ],
+    "dws_tables": [
+      "dws_bld_transfusion_d",
+      "dws_crv_report_d",
+      "dws_et_resus_d",
+      "dws_inp_encounter_d",
+      "dws_inp_record_d",
+      "dws_inp_consultation_d",
+      "dws_inp_clin_order_d",
+      "dws_mr_manage_d",
+      "dws_oper_surg_type_d"
+    ]
+  },
+  "异基因造血干细胞移植技术": {
+    "profession": "异基因造血干细胞移植技术",
+    "ads_tables": [
+      "ads_inp_ahsct_dis_d",
+      "ads_inp_ahsct_fup_d"
+    ],
+    "dws_tables": [
+      "dws_inp_ahsct_dis_d",
+      "dws_inp_encounter_d",
+      "dws_inp_ahsct_fup_d"
+    ]
+  },
+  "院感专业": {
+    "profession": "院感专业",
+    "ads_tables": [
+      "ads_hai_bed_d",
+      "ads_hai_dis_d",
+      "ads_hai_hh_d",
+      "ads_hai_hrc_d",
+      "ads_hai_ics_d",
+      "ads_hai_oper_d",
+      "ads_treat_dial_d"
+    ],
+    "dws_tables": [
+      "dws_hai_bed_d",
+      "dws_hai_dis_d",
+      "dws_hai_hh_d",
+      "dws_hai_hrc_d",
+      "dws_hai_ics_d",
+      "dws_hai_oper_d",
+      "dws_treat_dial_d"
+    ]
+  },
+  "整形美容": {
+    "profession": "整形美容",
+    "ads_tables": [
+      "ads_oper_plst_surg_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_oper_plst_d",
+      "dws_outp_encounter_d"
+    ]
+  },
+  "肿瘤消融治疗技术": {
+    "profession": "肿瘤消融治疗技术",
+    "ads_tables": [
+      "ads_inp_ablt_dis_d",
+      "ads_inp_ablt_fup_d",
+      "ads_inp_ablt_fup_sch_d",
+      "ads_thr_ablt_trt_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_thr_ablt_trt_d",
+      "dws_inp_ablt_fup_d",
+      "dws_inp_ablt_fup_sch_d"
+    ]
+  },
+  "肿瘤专业": {
+    "profession": "肿瘤专业",
+    "ads_tables": [
+      "ads_inp_onc_bc_d",
+      "ads_inp_onc_cc_d",
+      "ads_inp_onc_crc_d",
+      "ads_inp_onc_ec_d",
+      "ads_inp_onc_gc_d",
+      "ads_inp_onc_hcc_d",
+      "ads_inp_onc_lc_d",
+      "ads_inp_onc_pc_d",
+      "ads_inp_onc_rc_d",
+      "ads_inp_onc_tc_d"
+    ],
+    "dws_tables": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_bc_d",
+      "dws_inp_onc_cc_d",
+      "dws_inp_onc_crc_d",
+      "dws_inp_onc_ec_d",
+      "dws_inp_onc_gc_d",
+      "dws_inp_onc_hcc_d",
+      "dws_inp_onc_lc_d",
+      "dws_inp_onc_pc_d",
+      "dws_inp_onc_rc_d",
+      "dws_inp_onc_tc_d"
+    ]
+  },
+  "重症医学": {
+    "profession": "重症医学",
+    "ads_tables": [
+      "ads_icu_adm_d",
+      "ads_icu_cath_inf_d",
+      "ads_icu_cath_use_d",
+      "ads_icu_hrc_d",
+      "ads_icu_pat_d",
+      "ads_icu_trans_d",
+      "ads_icu_vap_d",
+      "ads_icu_vent_d",
+      "ads_icu_vent_use_d"
+    ],
+    "dws_tables": [
+      "dws_icu_adm_d",
+      "dws_inp_encounter_d",
+      "dws_icu_cath_d",
+      "dws_icu_hrc_d",
+      "dws_icu_pat_d",
+      "dws_icu_trans_d",
+      "dws_icu_vent_d"
+    ]
+  },
+  "资源配置与运行": {
+    "profession": "资源配置与运行",
+    "ads_tables": [
+      "ads_cost_accounting_d",
+      "ads_drgs_busi_ana_d",
+      "ads_edu_tech_transfer_d",
+      "ads_hrp_empl_d",
+      "ads_oper_surg_room_d",
+      "ads_org_campus_d"
+    ],
+    "dws_tables": [
+      "dws_cost_accounting_d",
+      "dws_drgs_main_d",
+      "dws_drgs_main_type_d",
+      "dws_mahp_main_d",
+      "dws_edu_tech_transfer_d",
+      "dws_hrp_empl_d",
+      "dws_oper_surg_room_d",
+      "dws_org_campus_d"
+    ]
+  }
+}

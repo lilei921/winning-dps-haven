@@ -1,0 +1,22 @@
+{
+  "source_file": "C:\\Users\\Administrator\\Desktop\\ods_table_manifest.md",
+  "generated_at": "2026-06-13T16:41:49",
+  "schema_count": 6,
+  "table_count": 265,
+  "schemas": {
+    "ods_blsj": 15,
+    "ods_nms": 5,
+    "ods_win60": 171,
+    "ods_wn_icu": 21,
+    "ods_wn_lis": 28,
+    "ods_wn_sm": 25
+  },
+  "duplicate_table_names": {},
+  "files": {
+    "tables_jsonl": "ods_table_manifest.tables.jsonl",
+    "schema_index": "ods_table_manifest.schema_index.json",
+    "table_to_schema_index": "ods_table_manifest.table_to_schema_index.json",
+    "metadata": "metadata.json",
+    "readme": "README.md"
+  }
+}

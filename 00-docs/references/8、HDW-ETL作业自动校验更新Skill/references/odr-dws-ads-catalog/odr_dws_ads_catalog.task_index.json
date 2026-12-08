@@ -1,0 +1,4066 @@
+{
+  "ads_mahp_mra_hrc_d": {
+    "task_name": "ads_mahp_mra_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "病案管理"
+    ],
+    "depends_on_dws": [
+      "dws_mahp_mra_hrc_d"
+    ]
+  },
+  "dws_mahp_mra_hrc_d": {
+    "task_name": "dws_mahp_mra_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "病案管理"
+    ],
+    "used_by_ads": [
+      "ads_mahp_mra_hrc_d"
+    ]
+  },
+  "ads_mahp_mra_d": {
+    "task_name": "ads_mahp_mra_d",
+    "task_type": "ads",
+    "professions": [
+      "病案管理"
+    ],
+    "depends_on_dws": [
+      "dws_mahp_mra_d"
+    ]
+  },
+  "dws_mahp_mra_d": {
+    "task_name": "dws_mahp_mra_d",
+    "task_type": "dws",
+    "professions": [
+      "病案管理"
+    ],
+    "used_by_ads": [
+      "ads_mahp_mra_d"
+    ]
+  },
+  "ads_medtech_pis_specimen_d": {
+    "task_name": "ads_medtech_pis_specimen_d",
+    "task_type": "ads",
+    "professions": [
+      "病理专业"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_pis_specimen_d"
+    ]
+  },
+  "dws_medtech_pis_specimen_d": {
+    "task_name": "dws_medtech_pis_specimen_d",
+    "task_type": "dws",
+    "professions": [
+      "病理专业"
+    ],
+    "used_by_ads": [
+      "ads_medtech_pis_specimen_d"
+    ]
+  },
+  "ads_medtech_pis_slide_d": {
+    "task_name": "ads_medtech_pis_slide_d",
+    "task_type": "ads",
+    "professions": [
+      "病理专业"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_pis_slide_d"
+    ]
+  },
+  "dws_medtech_pis_slide_d": {
+    "task_name": "dws_medtech_pis_slide_d",
+    "task_type": "dws",
+    "professions": [
+      "病理专业"
+    ],
+    "used_by_ads": [
+      "ads_medtech_pis_slide_d"
+    ]
+  },
+  "ads_medtech_pis_report_d": {
+    "task_name": "ads_medtech_pis_report_d",
+    "task_type": "ads",
+    "professions": [
+      "病理专业"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_pis_report_d"
+    ]
+  },
+  "dws_medtech_pis_report_d": {
+    "task_name": "dws_medtech_pis_report_d",
+    "task_type": "dws",
+    "professions": [
+      "病理专业"
+    ],
+    "used_by_ads": [
+      "ads_medtech_pis_report_d"
+    ]
+  },
+  "ads_medtech_pis_hrc_d": {
+    "task_name": "ads_medtech_pis_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "病理专业"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_pis_hrc_d"
+    ]
+  },
+  "dws_medtech_pis_hrc_d": {
+    "task_name": "dws_medtech_pis_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "病理专业"
+    ],
+    "used_by_ads": [
+      "ads_medtech_pis_hrc_d"
+    ]
+  },
+  "ads_inp_obs_neo_d": {
+    "task_name": "ads_inp_obs_neo_d",
+    "task_type": "ads",
+    "professions": [
+      "产科专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_obs_neo_d"
+    ]
+  },
+  "dws_inp_encounter_d": {
+    "task_name": "dws_inp_encounter_d",
+    "task_type": "dws",
+    "professions": [
+      "产科专业",
+      "放射",
+      "放射性粒子植入治疗技术",
+      "肺脏移植技术",
+      "肝脏移植技术",
+      "感染性疾病",
+      "公共",
+      "核医学",
+      "康复医学科",
+      "临床用血",
+      "麻醉专业",
+      "脑损伤评价",
+      "人工智能辅助治疗技术",
+      "人体器官捐献获取与移植技术",
+      "神经系统专业",
+      "肾病专业",
+      "肾脏移植手术",
+      "体外膜肺氧合技术",
+      "心血管专业",
+      "心脏移植手术",
+      "医疗服务能力与医院质量安全专业",
+      "医疗质量安全核心制度专业",
+      "异基因造血干细胞移植技术",
+      "整形美容",
+      "肿瘤消融治疗技术",
+      "肿瘤专业",
+      "重症医学"
+    ],
+    "used_by_ads": [
+      "ads_inp_obs_neo_d",
+      "ads_inp_obs_maternal_d",
+      "ads_medtech_ris_ri_report_d",
+      "ads_medtech_ris_ri_exam_d",
+      "ads_thr_rad_trt_d",
+      "ads_inp_bseed_fup_sch_d",
+      "ads_inp_bseed_fup_d",
+      "ads_qc_lutx_rpt_d",
+      "ads_inp_lutx_fup_sch_d",
+      "ads_inp_lutx_fup_d",
+      "ads_inp_lutx_dis_d",
+      "ads_qc_ltx_rpt_d",
+      "ads_inp_ltx_fup_sch_d",
+      "ads_inp_ltx_fup_d",
+      "ads_inp_ltx_dis_d",
+      "ads_inp_inf_d",
+      "ads_inp_discharge_cnt",
+      "ads_medtech_nm_report_d",
+      "ads_medtech_nm_qc_d",
+      "ads_medtech_nm_exam_d",
+      "ads_inp_reh_d",
+      "ads_bld_disch_pat_anal_d",
+      "ads_oper_anes_labor_d",
+      "ads_oper_anes_proc_d",
+      "ads_oper_exec_proc_d",
+      "ads_oper_plst_surg_d",
+      "ads_inp_bdi_d",
+      "ads_inp_airt_dis_d",
+      "ads_oper_airt_proc_d",
+      "ads_oper_opo_txpl_d",
+      "ads_pub_opo_don_d",
+      "ads_pub_opo_org_d",
+      "ads_pub_opo_ref_d",
+      "ads_inp_neu_cas_d",
+      "ads_inp_neu_ci_d",
+      "ads_inp_neu_dsa_d",
+      "ads_inp_neu_ep_cse_d",
+      "ads_inp_neu_pd_d",
+      "ads_inp_ren_iga_dis_d",
+      "ads_inp_ren_iga_fup_d",
+      "ads_inp_ktx_dis_d",
+      "ads_inp_ktx_fup_d",
+      "ads_inp_ktx_fup_sch_d",
+      "ads_qc_ktx_fup_rpt_d",
+      "ads_qc_ktx_rpt_d",
+      "ads_inp_ecm_fup_d",
+      "ads_inp_ecm_fup_sch_d",
+      "ads_thr_ecm_eqp_d",
+      "ads_thr_ecm_trt_d",
+      "ads_inp_car_af_d",
+      "ads_inp_car_avs_d",
+      "ads_inp_car_cabg_d",
+      "ads_inp_car_chd_d",
+      "ads_inp_car_cnt_d",
+      "ads_inp_car_evar_d",
+      "ads_inp_car_hf_d",
+      "ads_inp_car_htn_d",
+      "ads_inp_car_mvs_d",
+      "ads_inp_car_pci_d",
+      "ads_inp_car_stemi_d",
+      "ads_inp_htx_dis_d",
+      "ads_inp_htx_fup_d",
+      "ads_inp_htx_fup_sch_d",
+      "ads_qc_htx_fup_rpt_d",
+      "ads_qc_htx_rpt_d",
+      "ads_icu_pat_d",
+      "ads_inp_comp_dx_d",
+      "ads_inp_discharge_qc_d",
+      "ads_inp_onc_d",
+      "ads_medtech_recog_rec_d",
+      "ads_mr_record_d",
+      "ads_inp_admission_d",
+      "ads_inp_consultation_d",
+      "ads_inp_death_d",
+      "ads_inp_order_d",
+      "ads_mr_surgery_d",
+      "ads_mr_transfusion_d",
+      "ads_inp_ahsct_dis_d",
+      "ads_inp_ahsct_fup_d",
+      "ads_inp_ablt_dis_d",
+      "ads_inp_ablt_fup_d",
+      "ads_inp_ablt_fup_sch_d",
+      "ads_thr_ablt_trt_d",
+      "ads_inp_onc_bc_d",
+      "ads_inp_onc_cc_d",
+      "ads_inp_onc_crc_d",
+      "ads_inp_onc_ec_d",
+      "ads_inp_onc_gc_d",
+      "ads_inp_onc_hcc_d",
+      "ads_inp_onc_lc_d",
+      "ads_inp_onc_pc_d",
+      "ads_inp_onc_rc_d",
+      "ads_inp_onc_tc_d",
+      "ads_icu_adm_d",
+      "ads_icu_cath_inf_d",
+      "ads_icu_cath_use_d",
+      "ads_icu_trans_d",
+      "ads_icu_vap_d",
+      "ads_icu_vent_d",
+      "ads_icu_vent_use_d"
+    ]
+  },
+  "dws_inp_obs_neo_d": {
+    "task_name": "dws_inp_obs_neo_d",
+    "task_type": "dws",
+    "professions": [
+      "产科专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_obs_neo_d"
+    ]
+  },
+  "ads_inp_obs_maternal_d": {
+    "task_name": "ads_inp_obs_maternal_d",
+    "task_type": "ads",
+    "professions": [
+      "产科专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_obs_maternal_d"
+    ]
+  },
+  "dws_inp_obs_maternal_d": {
+    "task_name": "dws_inp_obs_maternal_d",
+    "task_type": "dws",
+    "professions": [
+      "产科专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_obs_maternal_d"
+    ]
+  },
+  "ads_medtech_ris_inst_d": {
+    "task_name": "ads_medtech_ris_inst_d",
+    "task_type": "ads",
+    "professions": [
+      "超声专业"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_ris_inst_d"
+    ]
+  },
+  "dws_medtech_ris_inst_d": {
+    "task_name": "dws_medtech_ris_inst_d",
+    "task_type": "dws",
+    "professions": [
+      "超声专业"
+    ],
+    "used_by_ads": [
+      "ads_medtech_ris_inst_d"
+    ]
+  },
+  "ads_medtech_ris_hrc_uss_d": {
+    "task_name": "ads_medtech_ris_hrc_uss_d",
+    "task_type": "ads",
+    "professions": [
+      "超声专业"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_ris_hrc_uss_d"
+    ]
+  },
+  "dws_medtech_ris_hrc_uss_d": {
+    "task_name": "dws_medtech_ris_hrc_uss_d",
+    "task_type": "dws",
+    "professions": [
+      "超声专业"
+    ],
+    "used_by_ads": [
+      "ads_medtech_ris_hrc_uss_d"
+    ]
+  },
+  "ads_medtech_ris_cdu_report_d": {
+    "task_name": "ads_medtech_ris_cdu_report_d",
+    "task_type": "ads",
+    "professions": [
+      "超声专业"
+    ],
+    "depends_on_dws": [
+      "dws_med_stock_out_d",
+      "dws_medtech_lab_ieqc_d",
+      "dws_medtech_ris_report_cdu_d"
+    ]
+  },
+  "dws_med_stock_out_d": {
+    "task_name": "dws_med_stock_out_d",
+    "task_type": "dws",
+    "professions": [
+      "超声专业"
+    ],
+    "used_by_ads": [
+      "ads_medtech_ris_cdu_report_d"
+    ]
+  },
+  "dws_medtech_lab_ieqc_d": {
+    "task_name": "dws_medtech_lab_ieqc_d",
+    "task_type": "dws",
+    "professions": [
+      "超声专业"
+    ],
+    "used_by_ads": [
+      "ads_medtech_ris_cdu_report_d"
+    ]
+  },
+  "dws_medtech_ris_report_cdu_d": {
+    "task_name": "dws_medtech_ris_report_cdu_d",
+    "task_type": "dws",
+    "professions": [
+      "超声专业"
+    ],
+    "used_by_ads": [
+      "ads_medtech_ris_cdu_report_d"
+    ]
+  },
+  "ads_medtech_ris_ri_report_d": {
+    "task_name": "ads_medtech_ris_ri_report_d",
+    "task_type": "ads",
+    "professions": [
+      "放射"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_medtech_ris_ri_report_d",
+      "dws_outp_encounter_d"
+    ]
+  },
+  "dws_medtech_ris_ri_report_d": {
+    "task_name": "dws_medtech_ris_ri_report_d",
+    "task_type": "dws",
+    "professions": [
+      "放射"
+    ],
+    "used_by_ads": [
+      "ads_medtech_ris_ri_report_d"
+    ]
+  },
+  "dws_outp_encounter_d": {
+    "task_name": "dws_outp_encounter_d",
+    "task_type": "dws",
+    "professions": [
+      "放射",
+      "感染性疾病",
+      "核医学",
+      "麻醉专业",
+      "药事管理",
+      "整形美容"
+    ],
+    "used_by_ads": [
+      "ads_medtech_ris_ri_report_d",
+      "ads_medtech_ris_ri_exam_d",
+      "ads_outp_inf_d",
+      "ads_medtech_nm_report_d",
+      "ads_medtech_nm_qc_d",
+      "ads_medtech_nm_exam_d",
+      "ads_oper_plst_surg_d",
+      "ads_phm_pdm_rev_d"
+    ]
+  },
+  "ads_medtech_ris_ri_exam_d": {
+    "task_name": "ads_medtech_ris_ri_exam_d",
+    "task_type": "ads",
+    "professions": [
+      "放射"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_medtech_ris_ri_exam_d",
+      "dws_outp_encounter_d"
+    ]
+  },
+  "dws_medtech_ris_ri_exam_d": {
+    "task_name": "dws_medtech_ris_ri_exam_d",
+    "task_type": "dws",
+    "professions": [
+      "放射"
+    ],
+    "used_by_ads": [
+      "ads_medtech_ris_ri_exam_d"
+    ]
+  },
+  "ads_thr_rad_trt_d": {
+    "task_name": "ads_thr_rad_trt_d",
+    "task_type": "ads",
+    "professions": [
+      "放射性粒子植入治疗技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_thr_rad_trt_d"
+    ]
+  },
+  "dws_thr_rad_trt_d": {
+    "task_name": "dws_thr_rad_trt_d",
+    "task_type": "dws",
+    "professions": [
+      "放射性粒子植入治疗技术"
+    ],
+    "used_by_ads": [
+      "ads_thr_rad_trt_d",
+      "ads_inp_bseed_fup_sch_d",
+      "ads_inp_bseed_fup_d"
+    ]
+  },
+  "ads_inp_bseed_fup_sch_d": {
+    "task_name": "ads_inp_bseed_fup_sch_d",
+    "task_type": "ads",
+    "professions": [
+      "放射性粒子植入治疗技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_bseed_fup_sch_d",
+      "dws_inp_encounter_d",
+      "dws_thr_rad_trt_d"
+    ]
+  },
+  "dws_inp_bseed_fup_sch_d": {
+    "task_name": "dws_inp_bseed_fup_sch_d",
+    "task_type": "dws",
+    "professions": [
+      "放射性粒子植入治疗技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_bseed_fup_sch_d"
+    ]
+  },
+  "ads_inp_bseed_fup_d": {
+    "task_name": "ads_inp_bseed_fup_d",
+    "task_type": "ads",
+    "professions": [
+      "放射性粒子植入治疗技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_bseed_fup_d",
+      "dws_inp_encounter_d",
+      "dws_thr_rad_trt_d"
+    ]
+  },
+  "dws_inp_bseed_fup_d": {
+    "task_name": "dws_inp_bseed_fup_d",
+    "task_type": "dws",
+    "professions": [
+      "放射性粒子植入治疗技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_bseed_fup_d"
+    ]
+  },
+  "ads_qc_lutx_rpt_d": {
+    "task_name": "ads_qc_lutx_rpt_d",
+    "task_type": "ads",
+    "professions": [
+      "肺脏移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_qc_lutx_rpt_d"
+    ]
+  },
+  "dws_qc_lutx_rpt_d": {
+    "task_name": "dws_qc_lutx_rpt_d",
+    "task_type": "dws",
+    "professions": [
+      "肺脏移植技术"
+    ],
+    "used_by_ads": [
+      "ads_qc_lutx_rpt_d"
+    ]
+  },
+  "ads_inp_lutx_fup_sch_d": {
+    "task_name": "ads_inp_lutx_fup_sch_d",
+    "task_type": "ads",
+    "professions": [
+      "肺脏移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_lutx_fup_sch_d"
+    ]
+  },
+  "dws_inp_lutx_fup_sch_d": {
+    "task_name": "dws_inp_lutx_fup_sch_d",
+    "task_type": "dws",
+    "professions": [
+      "肺脏移植技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_lutx_fup_sch_d"
+    ]
+  },
+  "ads_inp_lutx_fup_d": {
+    "task_name": "ads_inp_lutx_fup_d",
+    "task_type": "ads",
+    "professions": [
+      "肺脏移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_lutx_fup_d"
+    ]
+  },
+  "dws_inp_lutx_fup_d": {
+    "task_name": "dws_inp_lutx_fup_d",
+    "task_type": "dws",
+    "professions": [
+      "肺脏移植技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_lutx_fup_d"
+    ]
+  },
+  "ads_inp_lutx_dis_d": {
+    "task_name": "ads_inp_lutx_dis_d",
+    "task_type": "ads",
+    "professions": [
+      "肺脏移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_lutx_dis_d"
+    ]
+  },
+  "dws_inp_lutx_dis_d": {
+    "task_name": "dws_inp_lutx_dis_d",
+    "task_type": "dws",
+    "professions": [
+      "肺脏移植技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_lutx_dis_d"
+    ]
+  },
+  "ads_qc_ltx_rpt_d": {
+    "task_name": "ads_qc_ltx_rpt_d",
+    "task_type": "ads",
+    "professions": [
+      "肝脏移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_qc_ltx_rpt_d"
+    ]
+  },
+  "dws_qc_ltx_rpt_d": {
+    "task_name": "dws_qc_ltx_rpt_d",
+    "task_type": "dws",
+    "professions": [
+      "肝脏移植技术"
+    ],
+    "used_by_ads": [
+      "ads_qc_ltx_rpt_d"
+    ]
+  },
+  "ads_inp_ltx_fup_sch_d": {
+    "task_name": "ads_inp_ltx_fup_sch_d",
+    "task_type": "ads",
+    "professions": [
+      "肝脏移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_ltx_fup_sch_d"
+    ]
+  },
+  "dws_inp_ltx_fup_sch_d": {
+    "task_name": "dws_inp_ltx_fup_sch_d",
+    "task_type": "dws",
+    "professions": [
+      "肝脏移植技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ltx_fup_sch_d"
+    ]
+  },
+  "ads_inp_ltx_fup_d": {
+    "task_name": "ads_inp_ltx_fup_d",
+    "task_type": "ads",
+    "professions": [
+      "肝脏移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_ltx_fup_d"
+    ]
+  },
+  "dws_inp_ltx_fup_d": {
+    "task_name": "dws_inp_ltx_fup_d",
+    "task_type": "dws",
+    "professions": [
+      "肝脏移植技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ltx_fup_d"
+    ]
+  },
+  "ads_inp_ltx_dis_d": {
+    "task_name": "ads_inp_ltx_dis_d",
+    "task_type": "ads",
+    "professions": [
+      "肝脏移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_ltx_dis_d"
+    ]
+  },
+  "dws_inp_ltx_dis_d": {
+    "task_name": "dws_inp_ltx_dis_d",
+    "task_type": "dws",
+    "professions": [
+      "肝脏移植技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ltx_dis_d"
+    ]
+  },
+  "ads_outp_inf_d": {
+    "task_name": "ads_outp_inf_d",
+    "task_type": "ads",
+    "professions": [
+      "感染性疾病"
+    ],
+    "depends_on_dws": [
+      "dws_outp_encounter_d",
+      "dws_outp_inf_d"
+    ]
+  },
+  "dws_outp_inf_d": {
+    "task_name": "dws_outp_inf_d",
+    "task_type": "dws",
+    "professions": [
+      "感染性疾病"
+    ],
+    "used_by_ads": [
+      "ads_outp_inf_d"
+    ]
+  },
+  "ads_inp_inf_d": {
+    "task_name": "ads_inp_inf_d",
+    "task_type": "ads",
+    "professions": [
+      "感染性疾病"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_inf_d"
+    ]
+  },
+  "dws_inp_inf_d": {
+    "task_name": "dws_inp_inf_d",
+    "task_type": "dws",
+    "professions": [
+      "感染性疾病"
+    ],
+    "used_by_ads": [
+      "ads_inp_inf_d"
+    ]
+  },
+  "ads_inf_hrc_d": {
+    "task_name": "ads_inf_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "感染性疾病"
+    ],
+    "depends_on_dws": [
+      "dws_inf_hrc_d"
+    ]
+  },
+  "dws_inf_hrc_d": {
+    "task_name": "dws_inf_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "感染性疾病"
+    ],
+    "used_by_ads": [
+      "ads_inf_hrc_d"
+    ]
+  },
+  "ads_inp_discharge_cnt": {
+    "task_name": "ads_inp_discharge_cnt",
+    "task_type": "ads",
+    "professions": [
+      "公共"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d"
+    ]
+  },
+  "ads_inp_bed_service_d": {
+    "task_name": "ads_inp_bed_service_d",
+    "task_type": "ads",
+    "professions": [
+      "公共"
+    ],
+    "depends_on_dws": [
+      "dws_inp_bed_service_d",
+      "dws_inp_bed_service_new_d"
+    ]
+  },
+  "dws_inp_bed_service_d": {
+    "task_name": "dws_inp_bed_service_d",
+    "task_type": "dws",
+    "professions": [
+      "公共"
+    ],
+    "used_by_ads": [
+      "ads_inp_bed_service_d"
+    ]
+  },
+  "dws_inp_bed_service_new_d": {
+    "task_name": "dws_inp_bed_service_new_d",
+    "task_type": "dws",
+    "professions": [
+      "公共"
+    ],
+    "used_by_ads": [
+      "ads_inp_bed_service_d"
+    ]
+  },
+  "ads_medtech_nm_report_d": {
+    "task_name": "ads_medtech_nm_report_d",
+    "task_type": "ads",
+    "professions": [
+      "核医学"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_medtech_nm_report_d",
+      "dws_outp_encounter_d"
+    ]
+  },
+  "dws_medtech_nm_report_d": {
+    "task_name": "dws_medtech_nm_report_d",
+    "task_type": "dws",
+    "professions": [
+      "核医学"
+    ],
+    "used_by_ads": [
+      "ads_medtech_nm_report_d",
+      "ads_medtech_nm_qc_d"
+    ]
+  },
+  "ads_medtech_nm_qc_d": {
+    "task_name": "ads_medtech_nm_qc_d",
+    "task_type": "ads",
+    "professions": [
+      "核医学"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_medtech_nm_report_d",
+      "dws_outp_encounter_d"
+    ]
+  },
+  "ads_medtech_nm_item_d": {
+    "task_name": "ads_medtech_nm_item_d",
+    "task_type": "ads",
+    "professions": [
+      "核医学"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_nm_item_d"
+    ]
+  },
+  "dws_medtech_nm_item_d": {
+    "task_name": "dws_medtech_nm_item_d",
+    "task_type": "dws",
+    "professions": [
+      "核医学"
+    ],
+    "used_by_ads": [
+      "ads_medtech_nm_item_d"
+    ]
+  },
+  "ads_medtech_nm_inp_d": {
+    "task_name": "ads_medtech_nm_inp_d",
+    "task_type": "ads",
+    "professions": [
+      "核医学"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_nm_inp_d"
+    ]
+  },
+  "dws_medtech_nm_inp_d": {
+    "task_name": "dws_medtech_nm_inp_d",
+    "task_type": "dws",
+    "professions": [
+      "核医学"
+    ],
+    "used_by_ads": [
+      "ads_medtech_nm_inp_d"
+    ]
+  },
+  "ads_medtech_nm_exam_d": {
+    "task_name": "ads_medtech_nm_exam_d",
+    "task_type": "ads",
+    "professions": [
+      "核医学"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_medtech_nm_exam_d",
+      "dws_outp_encounter_d"
+    ]
+  },
+  "dws_medtech_nm_exam_d": {
+    "task_name": "dws_medtech_nm_exam_d",
+    "task_type": "dws",
+    "professions": [
+      "核医学"
+    ],
+    "used_by_ads": [
+      "ads_medtech_nm_exam_d"
+    ]
+  },
+  "ads_inp_res_d": {
+    "task_name": "ads_inp_res_d",
+    "task_type": "ads",
+    "professions": [
+      "呼吸内科专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_res_d"
+    ]
+  },
+  "dws_inp_res_d": {
+    "task_name": "dws_inp_res_d",
+    "task_type": "dws",
+    "professions": [
+      "呼吸内科专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_res_d"
+    ]
+  },
+  "ads_nur_shift_d": {
+    "task_name": "ads_nur_shift_d",
+    "task_type": "ads",
+    "professions": [
+      "护理专业"
+    ],
+    "depends_on_dws": [
+      "dws_nur_shift_d"
+    ]
+  },
+  "dws_nur_shift_d": {
+    "task_name": "dws_nur_shift_d",
+    "task_type": "dws",
+    "professions": [
+      "护理专业"
+    ],
+    "used_by_ads": [
+      "ads_nur_shift_d"
+    ]
+  },
+  "ads_nur_pat_sts_d": {
+    "task_name": "ads_nur_pat_sts_d",
+    "task_type": "ads",
+    "professions": [
+      "护理专业"
+    ],
+    "depends_on_dws": [
+      "dws_nur_pat_sts_d"
+    ]
+  },
+  "dws_nur_pat_sts_d": {
+    "task_name": "dws_nur_pat_sts_d",
+    "task_type": "dws",
+    "professions": [
+      "护理专业"
+    ],
+    "used_by_ads": [
+      "ads_nur_pat_sts_d"
+    ]
+  },
+  "ads_nur_inp_order_d": {
+    "task_name": "ads_nur_inp_order_d",
+    "task_type": "ads",
+    "professions": [
+      "护理专业"
+    ],
+    "depends_on_dws": [
+      "dws_nur_inp_order_d"
+    ]
+  },
+  "dws_nur_inp_order_d": {
+    "task_name": "dws_nur_inp_order_d",
+    "task_type": "dws",
+    "professions": [
+      "护理专业"
+    ],
+    "used_by_ads": [
+      "ads_nur_inp_order_d"
+    ]
+  },
+  "ads_nur_hrc_turnover_d": {
+    "task_name": "ads_nur_hrc_turnover_d",
+    "task_type": "ads",
+    "professions": [
+      "护理专业"
+    ],
+    "depends_on_dws": [
+      "dws_nur_hrc_turnover_d"
+    ]
+  },
+  "dws_nur_hrc_turnover_d": {
+    "task_name": "dws_nur_hrc_turnover_d",
+    "task_type": "dws",
+    "professions": [
+      "护理专业"
+    ],
+    "used_by_ads": [
+      "ads_nur_hrc_turnover_d"
+    ]
+  },
+  "ads_nur_hrc_d": {
+    "task_name": "ads_nur_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "护理专业"
+    ],
+    "depends_on_dws": [
+      "dws_nur_hrc_d"
+    ]
+  },
+  "dws_nur_hrc_d": {
+    "task_name": "dws_nur_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "护理专业"
+    ],
+    "used_by_ads": [
+      "ads_nur_hrc_d"
+    ]
+  },
+  "ads_nur_hai_d": {
+    "task_name": "ads_nur_hai_d",
+    "task_type": "ads",
+    "professions": [
+      "护理专业"
+    ],
+    "depends_on_dws": [
+      "dws_nur_hai_d"
+    ]
+  },
+  "dws_nur_hai_d": {
+    "task_name": "dws_nur_hai_d",
+    "task_type": "dws",
+    "professions": [
+      "护理专业"
+    ],
+    "used_by_ads": [
+      "ads_nur_hai_d"
+    ]
+  },
+  "ads_nur_ae_d": {
+    "task_name": "ads_nur_ae_d",
+    "task_type": "ads",
+    "professions": [
+      "护理专业"
+    ],
+    "depends_on_dws": [
+      "dws_nur_ae_d"
+    ]
+  },
+  "dws_nur_ae_d": {
+    "task_name": "dws_nur_ae_d",
+    "task_type": "dws",
+    "professions": [
+      "护理专业"
+    ],
+    "used_by_ads": [
+      "ads_nur_ae_d"
+    ]
+  },
+  "ads_et_encounter_d": {
+    "task_name": "ads_et_encounter_d",
+    "task_type": "ads",
+    "professions": [
+      "急诊医学"
+    ],
+    "depends_on_dws": [
+      "dws_et_encounter_d"
+    ]
+  },
+  "dws_et_encounter_d": {
+    "task_name": "dws_et_encounter_d",
+    "task_type": "dws",
+    "professions": [
+      "急诊医学",
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "used_by_ads": [
+      "ads_et_encounter_d",
+      "ads_et_ais_d"
+    ]
+  },
+  "ads_et_hrc_d": {
+    "task_name": "ads_et_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "急诊医学"
+    ],
+    "depends_on_dws": [
+      "dws_et_hrc_d"
+    ]
+  },
+  "dws_et_hrc_d": {
+    "task_name": "dws_et_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "急诊医学"
+    ],
+    "used_by_ads": [
+      "ads_et_hrc_d"
+    ]
+  },
+  "ads_et_proc_d": {
+    "task_name": "ads_et_proc_d",
+    "task_type": "ads",
+    "professions": [
+      "急诊医学"
+    ],
+    "depends_on_dws": [
+      "dws_et_proc_d"
+    ]
+  },
+  "dws_et_proc_d": {
+    "task_name": "dws_et_proc_d",
+    "task_type": "dws",
+    "professions": [
+      "急诊医学"
+    ],
+    "used_by_ads": [
+      "ads_et_proc_d"
+    ]
+  },
+  "ads_et_resus_d": {
+    "task_name": "ads_et_resus_d",
+    "task_type": "ads",
+    "professions": [
+      "急诊医学",
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_et_resus_d"
+    ]
+  },
+  "dws_et_resus_d": {
+    "task_name": "dws_et_resus_d",
+    "task_type": "dws",
+    "professions": [
+      "急诊医学",
+      "医疗质量安全核心制度专业"
+    ],
+    "used_by_ads": [
+      "ads_et_resus_d"
+    ]
+  },
+  "ads_et_sepsis_d": {
+    "task_name": "ads_et_sepsis_d",
+    "task_type": "ads",
+    "professions": [
+      "急诊医学"
+    ],
+    "depends_on_dws": [
+      "dws_et_sepsis_d"
+    ]
+  },
+  "dws_et_sepsis_d": {
+    "task_name": "dws_et_sepsis_d",
+    "task_type": "dws",
+    "professions": [
+      "急诊医学"
+    ],
+    "used_by_ads": [
+      "ads_et_sepsis_d"
+    ]
+  },
+  "ads_et_trauma_d": {
+    "task_name": "ads_et_trauma_d",
+    "task_type": "ads",
+    "professions": [
+      "急诊医学"
+    ],
+    "depends_on_dws": [
+      "dws_et_trauma_d"
+    ]
+  },
+  "dws_et_trauma_d": {
+    "task_name": "dws_et_trauma_d",
+    "task_type": "dws",
+    "professions": [
+      "急诊医学"
+    ],
+    "used_by_ads": [
+      "ads_et_trauma_d"
+    ]
+  },
+  "ads_et_triage_d": {
+    "task_name": "ads_et_triage_d",
+    "task_type": "ads",
+    "professions": [
+      "急诊医学"
+    ],
+    "depends_on_dws": [
+      "dws_et_triage_d"
+    ]
+  },
+  "dws_et_triage_d": {
+    "task_name": "dws_et_triage_d",
+    "task_type": "dws",
+    "professions": [
+      "急诊医学"
+    ],
+    "used_by_ads": [
+      "ads_et_triage_d"
+    ]
+  },
+  "ads_pe_encounter_d": {
+    "task_name": "ads_pe_encounter_d",
+    "task_type": "ads",
+    "professions": [
+      "健康体检与管理专业"
+    ],
+    "depends_on_dws": [
+      "dws_pe_encounter_d"
+    ]
+  },
+  "dws_pe_encounter_d": {
+    "task_name": "dws_pe_encounter_d",
+    "task_type": "dws",
+    "professions": [
+      "健康体检与管理专业"
+    ],
+    "used_by_ads": [
+      "ads_pe_encounter_d"
+    ]
+  },
+  "ads_pe_hrc_d": {
+    "task_name": "ads_pe_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "健康体检与管理专业"
+    ],
+    "depends_on_dws": [
+      "dws_pe_hrc_d"
+    ]
+  },
+  "dws_pe_hrc_d": {
+    "task_name": "dws_pe_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "健康体检与管理专业"
+    ],
+    "used_by_ads": [
+      "ads_pe_hrc_d"
+    ]
+  },
+  "ads_pe_miis_d": {
+    "task_name": "ads_pe_miis_d",
+    "task_type": "ads",
+    "professions": [
+      "健康体检与管理专业"
+    ],
+    "depends_on_dws": [
+      "dws_pe_miis_d"
+    ]
+  },
+  "dws_pe_miis_d": {
+    "task_name": "dws_pe_miis_d",
+    "task_type": "dws",
+    "professions": [
+      "健康体检与管理专业"
+    ],
+    "used_by_ads": [
+      "ads_pe_miis_d"
+    ]
+  },
+  "ads_pe_report_d": {
+    "task_name": "ads_pe_report_d",
+    "task_type": "ads",
+    "professions": [
+      "健康体检与管理专业"
+    ],
+    "depends_on_dws": [
+      "dws_pe_report_d"
+    ]
+  },
+  "dws_pe_report_d": {
+    "task_name": "dws_pe_report_d",
+    "task_type": "dws",
+    "professions": [
+      "健康体检与管理专业"
+    ],
+    "used_by_ads": [
+      "ads_pe_report_d"
+    ]
+  },
+  "ads_inp_reh_d": {
+    "task_name": "ads_inp_reh_d",
+    "task_type": "ads",
+    "professions": [
+      "康复医学科"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_reh_d"
+    ]
+  },
+  "dws_inp_reh_d": {
+    "task_name": "dws_inp_reh_d",
+    "task_type": "dws",
+    "professions": [
+      "康复医学科"
+    ],
+    "used_by_ads": [
+      "ads_inp_reh_d"
+    ]
+  },
+  "ads_reh_hrc_staff_d": {
+    "task_name": "ads_reh_hrc_staff_d",
+    "task_type": "ads",
+    "professions": [
+      "康复医学科"
+    ],
+    "depends_on_dws": [
+      "dws_reh_hrc_staff_d"
+    ]
+  },
+  "dws_reh_hrc_staff_d": {
+    "task_name": "dws_reh_hrc_staff_d",
+    "task_type": "dws",
+    "professions": [
+      "康复医学科"
+    ],
+    "used_by_ads": [
+      "ads_reh_hrc_staff_d"
+    ]
+  },
+  "ads_medtech_lis_qc_item_d": {
+    "task_name": "ads_medtech_lis_qc_item_d",
+    "task_type": "ads",
+    "professions": [
+      "临床检验"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_lis_item_d"
+    ]
+  },
+  "dws_medtech_lis_item_d": {
+    "task_name": "dws_medtech_lis_item_d",
+    "task_type": "dws",
+    "professions": [
+      "临床检验"
+    ],
+    "used_by_ads": [
+      "ads_medtech_lis_qc_item_d"
+    ]
+  },
+  "ads_medtech_lis_qc_report_d": {
+    "task_name": "ads_medtech_lis_qc_report_d",
+    "task_type": "ads",
+    "professions": [
+      "临床检验"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_lis_qc_report_d"
+    ]
+  },
+  "dws_medtech_lis_qc_report_d": {
+    "task_name": "dws_medtech_lis_qc_report_d",
+    "task_type": "dws",
+    "professions": [
+      "临床检验"
+    ],
+    "used_by_ads": [
+      "ads_medtech_lis_qc_report_d"
+    ]
+  },
+  "ads_medtech_lis_qc_sample_d": {
+    "task_name": "ads_medtech_lis_qc_sample_d",
+    "task_type": "ads",
+    "professions": [
+      "临床检验",
+      "门诊管理"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_lis_qc_sample_d"
+    ]
+  },
+  "dws_medtech_lis_qc_sample_d": {
+    "task_name": "dws_medtech_lis_qc_sample_d",
+    "task_type": "dws",
+    "professions": [
+      "临床检验",
+      "门诊管理"
+    ],
+    "used_by_ads": [
+      "ads_medtech_lis_qc_sample_d"
+    ]
+  },
+  "ads_ae_main_d": {
+    "task_name": "ads_ae_main_d",
+    "task_type": "ads",
+    "professions": [
+      "临床营养",
+      "门诊管理",
+      "药事管理",
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "depends_on_dws": [
+      "dws_ae_main_d"
+    ]
+  },
+  "dws_ae_main_d": {
+    "task_name": "dws_ae_main_d",
+    "task_type": "dws",
+    "professions": [
+      "临床营养",
+      "门诊管理",
+      "药事管理",
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "used_by_ads": [
+      "ads_ae_main_d"
+    ]
+  },
+  "ads_inp_ntr_discharge_d": {
+    "task_name": "ads_inp_ntr_discharge_d",
+    "task_type": "ads",
+    "professions": [
+      "临床营养"
+    ],
+    "depends_on_dws": [
+      "dws_inp_ntr_discharge_d"
+    ]
+  },
+  "dws_inp_ntr_discharge_d": {
+    "task_name": "dws_inp_ntr_discharge_d",
+    "task_type": "dws",
+    "professions": [
+      "临床营养"
+    ],
+    "used_by_ads": [
+      "ads_inp_ntr_discharge_d"
+    ]
+  },
+  "ads_inp_ntr_treatment_d": {
+    "task_name": "ads_inp_ntr_treatment_d",
+    "task_type": "ads",
+    "professions": [
+      "临床营养"
+    ],
+    "depends_on_dws": [
+      "dws_inp_ntr_treatment_d"
+    ]
+  },
+  "dws_inp_ntr_treatment_d": {
+    "task_name": "dws_inp_ntr_treatment_d",
+    "task_type": "dws",
+    "professions": [
+      "临床营养"
+    ],
+    "used_by_ads": [
+      "ads_inp_ntr_treatment_d"
+    ]
+  },
+  "ads_ntr_hrc_d": {
+    "task_name": "ads_ntr_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "临床营养"
+    ],
+    "depends_on_dws": [
+      "dws_ntr_hrc_d"
+    ]
+  },
+  "dws_ntr_hrc_d": {
+    "task_name": "dws_ntr_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "临床营养"
+    ],
+    "used_by_ads": [
+      "ads_ntr_hrc_d"
+    ]
+  },
+  "ads_outp_visit_d": {
+    "task_name": "ads_outp_visit_d",
+    "task_type": "ads",
+    "professions": [
+      "临床营养",
+      "门诊管理",
+      "药事管理"
+    ],
+    "depends_on_dws": [
+      "dws_outp_visit_d"
+    ]
+  },
+  "dws_outp_visit_d": {
+    "task_name": "dws_outp_visit_d",
+    "task_type": "dws",
+    "professions": [
+      "临床营养",
+      "门诊管理",
+      "药事管理"
+    ],
+    "used_by_ads": [
+      "ads_outp_visit_d"
+    ]
+  },
+  "ads_bld_disch_pat_anal_d": {
+    "task_name": "ads_bld_disch_pat_anal_d",
+    "task_type": "ads",
+    "professions": [
+      "临床用血"
+    ],
+    "depends_on_dws": [
+      "dws_bld_transfusion_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_bld_transfusion_d": {
+    "task_name": "dws_bld_transfusion_d",
+    "task_type": "dws",
+    "professions": [
+      "临床用血",
+      "医疗质量安全核心制度专业"
+    ],
+    "used_by_ads": [
+      "ads_bld_disch_pat_anal_d",
+      "ads_bld_transfusion_d",
+      "ads_mr_transfusion_d"
+    ]
+  },
+  "ads_bld_dispense_busi_d": {
+    "task_name": "ads_bld_dispense_busi_d",
+    "task_type": "ads",
+    "professions": [
+      "临床用血"
+    ],
+    "depends_on_dws": [
+      "dws_bld_dispense_d"
+    ]
+  },
+  "dws_bld_dispense_d": {
+    "task_name": "dws_bld_dispense_d",
+    "task_type": "dws",
+    "professions": [
+      "临床用血"
+    ],
+    "used_by_ads": [
+      "ads_bld_dispense_busi_d"
+    ]
+  },
+  "ads_bld_hrc_d": {
+    "task_name": "ads_bld_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "临床用血"
+    ],
+    "depends_on_dws": [
+      "dws_bld_hrc_d"
+    ]
+  },
+  "dws_bld_hrc_d": {
+    "task_name": "dws_bld_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "临床用血"
+    ],
+    "used_by_ads": [
+      "ads_bld_hrc_d"
+    ]
+  },
+  "ads_bld_item_d": {
+    "task_name": "ads_bld_item_d",
+    "task_type": "ads",
+    "professions": [
+      "临床用血"
+    ],
+    "depends_on_dws": [
+      "dws_bld_item_d"
+    ]
+  },
+  "dws_bld_item_d": {
+    "task_name": "dws_bld_item_d",
+    "task_type": "dws",
+    "professions": [
+      "临床用血"
+    ],
+    "used_by_ads": [
+      "ads_bld_item_d"
+    ]
+  },
+  "ads_bld_sample_d": {
+    "task_name": "ads_bld_sample_d",
+    "task_type": "ads",
+    "professions": [
+      "临床用血"
+    ],
+    "depends_on_dws": [
+      "dws_bld_sample_d"
+    ]
+  },
+  "dws_bld_sample_d": {
+    "task_name": "dws_bld_sample_d",
+    "task_type": "dws",
+    "professions": [
+      "临床用血"
+    ],
+    "used_by_ads": [
+      "ads_bld_sample_d"
+    ]
+  },
+  "ads_bld_transfusion_d": {
+    "task_name": "ads_bld_transfusion_d",
+    "task_type": "ads",
+    "professions": [
+      "临床用血",
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_bld_transfusion_d"
+    ]
+  },
+  "ads_bld_transfusion_req_d": {
+    "task_name": "ads_bld_transfusion_req_d",
+    "task_type": "ads",
+    "professions": [
+      "临床用血"
+    ],
+    "depends_on_dws": [
+      "dws_bld_transfusion_req_d"
+    ]
+  },
+  "dws_bld_transfusion_req_d": {
+    "task_name": "dws_bld_transfusion_req_d",
+    "task_type": "dws",
+    "professions": [
+      "临床用血"
+    ],
+    "used_by_ads": [
+      "ads_bld_transfusion_req_d"
+    ]
+  },
+  "ads_oper_anes_hrc_d": {
+    "task_name": "ads_oper_anes_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "麻醉专业"
+    ],
+    "depends_on_dws": [
+      "dws_oper_anes_hrc_d"
+    ]
+  },
+  "dws_oper_anes_hrc_d": {
+    "task_name": "dws_oper_anes_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "麻醉专业"
+    ],
+    "used_by_ads": [
+      "ads_oper_anes_hrc_d"
+    ]
+  },
+  "ads_oper_anes_labor_d": {
+    "task_name": "ads_oper_anes_labor_d",
+    "task_type": "ads",
+    "professions": [
+      "麻醉专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_oper_anes_labor_d"
+    ]
+  },
+  "dws_oper_anes_labor_d": {
+    "task_name": "dws_oper_anes_labor_d",
+    "task_type": "dws",
+    "professions": [
+      "麻醉专业"
+    ],
+    "used_by_ads": [
+      "ads_oper_anes_labor_d"
+    ]
+  },
+  "ads_oper_anes_proc_d": {
+    "task_name": "ads_oper_anes_proc_d",
+    "task_type": "ads",
+    "professions": [
+      "麻醉专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_oper_anes_proc_d"
+    ]
+  },
+  "dws_oper_anes_proc_d": {
+    "task_name": "dws_oper_anes_proc_d",
+    "task_type": "dws",
+    "professions": [
+      "麻醉专业"
+    ],
+    "used_by_ads": [
+      "ads_oper_anes_proc_d"
+    ]
+  },
+  "ads_oper_exec_proc_d": {
+    "task_name": "ads_oper_exec_proc_d",
+    "task_type": "ads",
+    "professions": [
+      "麻醉专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_oper_exec_proc_d"
+    ]
+  },
+  "dws_oper_exec_proc_d": {
+    "task_name": "dws_oper_exec_proc_d",
+    "task_type": "dws",
+    "professions": [
+      "麻醉专业",
+      "人工智能辅助治疗技术",
+      "人体器官捐献获取与移植技术"
+    ],
+    "used_by_ads": [
+      "ads_oper_exec_proc_d",
+      "ads_oper_airt_proc_d",
+      "ads_oper_opo_txpl_d"
+    ]
+  },
+  "ads_oper_plst_surg_d": {
+    "task_name": "ads_oper_plst_surg_d",
+    "task_type": "ads",
+    "professions": [
+      "麻醉专业",
+      "整形美容"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_oper_plst_d",
+      "dws_outp_encounter_d"
+    ]
+  },
+  "dws_oper_plst_d": {
+    "task_name": "dws_oper_plst_d",
+    "task_type": "dws",
+    "professions": [
+      "麻醉专业",
+      "整形美容"
+    ],
+    "used_by_ads": [
+      "ads_oper_plst_surg_d"
+    ]
+  },
+  "ads_crv_report_d": {
+    "task_name": "ads_crv_report_d",
+    "task_type": "ads",
+    "professions": [
+      "门诊管理",
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_crv_report_d"
+    ]
+  },
+  "dws_crv_report_d": {
+    "task_name": "dws_crv_report_d",
+    "task_type": "dws",
+    "professions": [
+      "门诊管理",
+      "医疗质量安全核心制度专业"
+    ],
+    "used_by_ads": [
+      "ads_crv_report_d",
+      "ads_crv_report_detail_d"
+    ]
+  },
+  "ads_outp_schedule_attend_d": {
+    "task_name": "ads_outp_schedule_attend_d",
+    "task_type": "ads",
+    "professions": [
+      "门诊管理"
+    ],
+    "depends_on_dws": [
+      "dws_outp_schedule_attend_d"
+    ]
+  },
+  "dws_outp_schedule_attend_d": {
+    "task_name": "dws_outp_schedule_attend_d",
+    "task_type": "dws",
+    "professions": [
+      "门诊管理"
+    ],
+    "used_by_ads": [
+      "ads_outp_schedule_attend_d"
+    ]
+  },
+  "ads_outp_surgery_d": {
+    "task_name": "ads_outp_surgery_d",
+    "task_type": "ads",
+    "professions": [
+      "门诊管理"
+    ],
+    "depends_on_dws": [
+      "dws_outp_surgery_d"
+    ]
+  },
+  "dws_outp_surgery_d": {
+    "task_name": "dws_outp_surgery_d",
+    "task_type": "dws",
+    "professions": [
+      "门诊管理"
+    ],
+    "used_by_ads": [
+      "ads_outp_surgery_d"
+    ]
+  },
+  "ads_treat_chemo_d": {
+    "task_name": "ads_treat_chemo_d",
+    "task_type": "ads",
+    "professions": [
+      "门诊管理"
+    ],
+    "depends_on_dws": [
+      "dws_treat_chemo_d"
+    ]
+  },
+  "dws_treat_chemo_d": {
+    "task_name": "dws_treat_chemo_d",
+    "task_type": "dws",
+    "professions": [
+      "门诊管理"
+    ],
+    "used_by_ads": [
+      "ads_treat_chemo_d"
+    ]
+  },
+  "ads_inp_bdi_d": {
+    "task_name": "ads_inp_bdi_d",
+    "task_type": "ads",
+    "professions": [
+      "脑损伤评价"
+    ],
+    "depends_on_dws": [
+      "dws_inp_bdi_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_bdi_d": {
+    "task_name": "dws_inp_bdi_d",
+    "task_type": "dws",
+    "professions": [
+      "脑损伤评价"
+    ],
+    "used_by_ads": [
+      "ads_inp_bdi_d"
+    ]
+  },
+  "ads_inp_airt_dis_d": {
+    "task_name": "ads_inp_airt_dis_d",
+    "task_type": "ads",
+    "professions": [
+      "人工智能辅助治疗技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_record_d"
+    ]
+  },
+  "dws_inp_record_d": {
+    "task_name": "dws_inp_record_d",
+    "task_type": "dws",
+    "professions": [
+      "人工智能辅助治疗技术",
+      "医疗服务能力与医院质量安全专业",
+      "医疗质量安全核心制度专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_airt_dis_d",
+      "ads_inp_discharge_qc_d",
+      "ads_inp_admission_d",
+      "ads_inp_death_d"
+    ]
+  },
+  "ads_oper_airt_proc_d": {
+    "task_name": "ads_oper_airt_proc_d",
+    "task_type": "ads",
+    "professions": [
+      "人工智能辅助治疗技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_oper_exec_proc_d"
+    ]
+  },
+  "ads_oper_opo_txpl_d": {
+    "task_name": "ads_oper_opo_txpl_d",
+    "task_type": "ads",
+    "professions": [
+      "人体器官捐献获取与移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_oper_exec_proc_d"
+    ]
+  },
+  "ads_pub_opo_don_d": {
+    "task_name": "ads_pub_opo_don_d",
+    "task_type": "ads",
+    "professions": [
+      "人体器官捐献获取与移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_pub_opo_don_d"
+    ]
+  },
+  "dws_pub_opo_don_d": {
+    "task_name": "dws_pub_opo_don_d",
+    "task_type": "dws",
+    "professions": [
+      "人体器官捐献获取与移植技术"
+    ],
+    "used_by_ads": [
+      "ads_pub_opo_don_d"
+    ]
+  },
+  "ads_pub_opo_org_d": {
+    "task_name": "ads_pub_opo_org_d",
+    "task_type": "ads",
+    "professions": [
+      "人体器官捐献获取与移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_pub_opo_org_d"
+    ]
+  },
+  "dws_pub_opo_org_d": {
+    "task_name": "dws_pub_opo_org_d",
+    "task_type": "dws",
+    "professions": [
+      "人体器官捐献获取与移植技术"
+    ],
+    "used_by_ads": [
+      "ads_pub_opo_org_d"
+    ]
+  },
+  "ads_pub_opo_ref_d": {
+    "task_name": "ads_pub_opo_ref_d",
+    "task_type": "ads",
+    "professions": [
+      "人体器官捐献获取与移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_pub_opo_ref_d"
+    ]
+  },
+  "dws_pub_opo_ref_d": {
+    "task_name": "dws_pub_opo_ref_d",
+    "task_type": "dws",
+    "professions": [
+      "人体器官捐献获取与移植技术"
+    ],
+    "used_by_ads": [
+      "ads_pub_opo_ref_d"
+    ]
+  },
+  "ads_inp_neu_cas_d": {
+    "task_name": "ads_inp_neu_cas_d",
+    "task_type": "ads",
+    "professions": [
+      "神经系统专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_neu_cas_d"
+    ]
+  },
+  "dws_inp_neu_cas_d": {
+    "task_name": "dws_inp_neu_cas_d",
+    "task_type": "dws",
+    "professions": [
+      "神经系统专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_neu_cas_d"
+    ]
+  },
+  "ads_inp_neu_ci_d": {
+    "task_name": "ads_inp_neu_ci_d",
+    "task_type": "ads",
+    "professions": [
+      "神经系统专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_neu_ci_d"
+    ]
+  },
+  "dws_inp_neu_ci_d": {
+    "task_name": "dws_inp_neu_ci_d",
+    "task_type": "dws",
+    "professions": [
+      "神经系统专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_neu_ci_d"
+    ]
+  },
+  "ads_inp_neu_dsa_d": {
+    "task_name": "ads_inp_neu_dsa_d",
+    "task_type": "ads",
+    "professions": [
+      "神经系统专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_neu_dsa_d"
+    ]
+  },
+  "dws_inp_neu_dsa_d": {
+    "task_name": "dws_inp_neu_dsa_d",
+    "task_type": "dws",
+    "professions": [
+      "神经系统专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_neu_dsa_d"
+    ]
+  },
+  "ads_inp_neu_ep_cse_d": {
+    "task_name": "ads_inp_neu_ep_cse_d",
+    "task_type": "ads",
+    "professions": [
+      "神经系统专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_neu_ep_cse_d"
+    ]
+  },
+  "dws_inp_neu_ep_cse_d": {
+    "task_name": "dws_inp_neu_ep_cse_d",
+    "task_type": "dws",
+    "professions": [
+      "神经系统专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_neu_ep_cse_d"
+    ]
+  },
+  "ads_inp_neu_pd_d": {
+    "task_name": "ads_inp_neu_pd_d",
+    "task_type": "ads",
+    "professions": [
+      "神经系统专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_neu_pd_d"
+    ]
+  },
+  "dws_inp_neu_pd_d": {
+    "task_name": "dws_inp_neu_pd_d",
+    "task_type": "dws",
+    "professions": [
+      "神经系统专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_neu_pd_d"
+    ]
+  },
+  "ads_inp_ren_iga_dis_d": {
+    "task_name": "ads_inp_ren_iga_dis_d",
+    "task_type": "ads",
+    "professions": [
+      "肾病专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_ren_dis_d"
+    ]
+  },
+  "dws_inp_ren_dis_d": {
+    "task_name": "dws_inp_ren_dis_d",
+    "task_type": "dws",
+    "professions": [
+      "肾病专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_ren_iga_dis_d"
+    ]
+  },
+  "ads_inp_ren_iga_fup_d": {
+    "task_name": "ads_inp_ren_iga_fup_d",
+    "task_type": "ads",
+    "professions": [
+      "肾病专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_ren_fup_d"
+    ]
+  },
+  "dws_inp_ren_fup_d": {
+    "task_name": "dws_inp_ren_fup_d",
+    "task_type": "dws",
+    "professions": [
+      "肾病专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_ren_iga_fup_d"
+    ]
+  },
+  "ads_thr_hdt_mon_d": {
+    "task_name": "ads_thr_hdt_mon_d",
+    "task_type": "ads",
+    "professions": [
+      "肾病专业"
+    ],
+    "depends_on_dws": [
+      "dws_thr_hdt_mon_d"
+    ]
+  },
+  "dws_thr_hdt_mon_d": {
+    "task_name": "dws_thr_hdt_mon_d",
+    "task_type": "dws",
+    "professions": [
+      "肾病专业"
+    ],
+    "used_by_ads": [
+      "ads_thr_hdt_mon_d"
+    ]
+  },
+  "ads_thr_hdt_new_d": {
+    "task_name": "ads_thr_hdt_new_d",
+    "task_type": "ads",
+    "professions": [
+      "肾病专业"
+    ],
+    "depends_on_dws": [
+      "dws_thr_hdt_trt_d"
+    ]
+  },
+  "dws_thr_hdt_trt_d": {
+    "task_name": "dws_thr_hdt_trt_d",
+    "task_type": "dws",
+    "professions": [
+      "肾病专业",
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "used_by_ads": [
+      "ads_thr_hdt_new_d",
+      "ads_thr_hdt_trt_d"
+    ]
+  },
+  "ads_thr_hdt_trt_d": {
+    "task_name": "ads_thr_hdt_trt_d",
+    "task_type": "ads",
+    "professions": [
+      "肾病专业",
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "depends_on_dws": [
+      "dws_thr_hdt_trt_d"
+    ]
+  },
+  "ads_thr_pdt_cycle_d": {
+    "task_name": "ads_thr_pdt_cycle_d",
+    "task_type": "ads",
+    "professions": [
+      "肾病专业"
+    ],
+    "depends_on_dws": [
+      "dws_thr_pdt_cycle_d"
+    ]
+  },
+  "dws_thr_pdt_cycle_d": {
+    "task_name": "dws_thr_pdt_cycle_d",
+    "task_type": "dws",
+    "professions": [
+      "肾病专业"
+    ],
+    "used_by_ads": [
+      "ads_thr_pdt_cycle_d"
+    ]
+  },
+  "ads_thr_pdt_mon_d": {
+    "task_name": "ads_thr_pdt_mon_d",
+    "task_type": "ads",
+    "professions": [
+      "肾病专业"
+    ],
+    "depends_on_dws": [
+      "dws_thr_pdt_mon_d"
+    ]
+  },
+  "dws_thr_pdt_mon_d": {
+    "task_name": "dws_thr_pdt_mon_d",
+    "task_type": "dws",
+    "professions": [
+      "肾病专业"
+    ],
+    "used_by_ads": [
+      "ads_thr_pdt_mon_d"
+    ]
+  },
+  "ads_thr_pdt_trt_d": {
+    "task_name": "ads_thr_pdt_trt_d",
+    "task_type": "ads",
+    "professions": [
+      "肾病专业"
+    ],
+    "depends_on_dws": [
+      "dws_thr_pdt_trt_d"
+    ]
+  },
+  "dws_thr_pdt_trt_d": {
+    "task_name": "dws_thr_pdt_trt_d",
+    "task_type": "dws",
+    "professions": [
+      "肾病专业"
+    ],
+    "used_by_ads": [
+      "ads_thr_pdt_trt_d"
+    ]
+  },
+  "ads_inp_ktx_dis_d": {
+    "task_name": "ads_inp_ktx_dis_d",
+    "task_type": "ads",
+    "professions": [
+      "肾脏移植手术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_ktx_dis_d"
+    ]
+  },
+  "dws_inp_ktx_dis_d": {
+    "task_name": "dws_inp_ktx_dis_d",
+    "task_type": "dws",
+    "professions": [
+      "肾脏移植手术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ktx_dis_d"
+    ]
+  },
+  "ads_inp_ktx_fup_d": {
+    "task_name": "ads_inp_ktx_fup_d",
+    "task_type": "ads",
+    "professions": [
+      "肾脏移植手术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_ktx_fup_d"
+    ]
+  },
+  "dws_inp_ktx_fup_d": {
+    "task_name": "dws_inp_ktx_fup_d",
+    "task_type": "dws",
+    "professions": [
+      "肾脏移植手术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ktx_fup_d"
+    ]
+  },
+  "ads_inp_ktx_fup_sch_d": {
+    "task_name": "ads_inp_ktx_fup_sch_d",
+    "task_type": "ads",
+    "professions": [
+      "肾脏移植手术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_ktx_fup_sch_d"
+    ]
+  },
+  "dws_inp_ktx_fup_sch_d": {
+    "task_name": "dws_inp_ktx_fup_sch_d",
+    "task_type": "dws",
+    "professions": [
+      "肾脏移植手术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ktx_fup_sch_d"
+    ]
+  },
+  "ads_qc_ktx_fup_rpt_d": {
+    "task_name": "ads_qc_ktx_fup_rpt_d",
+    "task_type": "ads",
+    "professions": [
+      "肾脏移植手术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_qc_ktx_fup_rpt_d"
+    ]
+  },
+  "dws_qc_ktx_fup_rpt_d": {
+    "task_name": "dws_qc_ktx_fup_rpt_d",
+    "task_type": "dws",
+    "professions": [
+      "肾脏移植手术"
+    ],
+    "used_by_ads": [
+      "ads_qc_ktx_fup_rpt_d"
+    ]
+  },
+  "ads_qc_ktx_rpt_d": {
+    "task_name": "ads_qc_ktx_rpt_d",
+    "task_type": "ads",
+    "professions": [
+      "肾脏移植手术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_qc_ktx_rpt_d"
+    ]
+  },
+  "dws_qc_ktx_rpt_d": {
+    "task_name": "dws_qc_ktx_rpt_d",
+    "task_type": "dws",
+    "professions": [
+      "肾脏移植手术"
+    ],
+    "used_by_ads": [
+      "ads_qc_ktx_rpt_d"
+    ]
+  },
+  "ads_inp_pai_d": {
+    "task_name": "ads_inp_pai_d",
+    "task_type": "ads",
+    "professions": [
+      "疼痛专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_pai_d"
+    ]
+  },
+  "dws_inp_pai_d": {
+    "task_name": "dws_inp_pai_d",
+    "task_type": "dws",
+    "professions": [
+      "疼痛专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_pai_d"
+    ]
+  },
+  "ads_inp_pai_vst_d": {
+    "task_name": "ads_inp_pai_vst_d",
+    "task_type": "ads",
+    "professions": [
+      "疼痛专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_pai_vst_d"
+    ]
+  },
+  "dws_inp_pai_vst_d": {
+    "task_name": "dws_inp_pai_vst_d",
+    "task_type": "dws",
+    "professions": [
+      "疼痛专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_pai_vst_d"
+    ]
+  },
+  "ads_pai_hrc_d": {
+    "task_name": "ads_pai_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "疼痛专业"
+    ],
+    "depends_on_dws": [
+      "dws_hrc_pai_d"
+    ]
+  },
+  "dws_hrc_pai_d": {
+    "task_name": "dws_hrc_pai_d",
+    "task_type": "dws",
+    "professions": [
+      "疼痛专业"
+    ],
+    "used_by_ads": [
+      "ads_pai_hrc_d"
+    ]
+  },
+  "ads_inp_ecm_fup_d": {
+    "task_name": "ads_inp_ecm_fup_d",
+    "task_type": "ads",
+    "professions": [
+      "体外膜肺氧合技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_ecm_fup_d",
+      "dws_inp_encounter_d",
+      "dws_thr_ecm_trt_d"
+    ]
+  },
+  "dws_inp_ecm_fup_d": {
+    "task_name": "dws_inp_ecm_fup_d",
+    "task_type": "dws",
+    "professions": [
+      "体外膜肺氧合技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ecm_fup_d"
+    ]
+  },
+  "dws_thr_ecm_trt_d": {
+    "task_name": "dws_thr_ecm_trt_d",
+    "task_type": "dws",
+    "professions": [
+      "体外膜肺氧合技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ecm_fup_d",
+      "ads_inp_ecm_fup_sch_d",
+      "ads_thr_ecm_eqp_d",
+      "ads_thr_ecm_trt_d"
+    ]
+  },
+  "ads_inp_ecm_fup_sch_d": {
+    "task_name": "ads_inp_ecm_fup_sch_d",
+    "task_type": "ads",
+    "professions": [
+      "体外膜肺氧合技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_ecm_fup_sch_d",
+      "dws_inp_encounter_d",
+      "dws_thr_ecm_trt_d"
+    ]
+  },
+  "dws_inp_ecm_fup_sch_d": {
+    "task_name": "dws_inp_ecm_fup_sch_d",
+    "task_type": "dws",
+    "professions": [
+      "体外膜肺氧合技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ecm_fup_sch_d"
+    ]
+  },
+  "ads_thr_ecm_eqp_d": {
+    "task_name": "ads_thr_ecm_eqp_d",
+    "task_type": "ads",
+    "professions": [
+      "体外膜肺氧合技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_thr_ecm_eqp_d",
+      "dws_thr_ecm_trt_d"
+    ]
+  },
+  "dws_thr_ecm_eqp_d": {
+    "task_name": "dws_thr_ecm_eqp_d",
+    "task_type": "dws",
+    "professions": [
+      "体外膜肺氧合技术"
+    ],
+    "used_by_ads": [
+      "ads_thr_ecm_eqp_d"
+    ]
+  },
+  "ads_thr_ecm_trt_d": {
+    "task_name": "ads_thr_ecm_trt_d",
+    "task_type": "ads",
+    "professions": [
+      "体外膜肺氧合技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_thr_ecm_trt_d"
+    ]
+  },
+  "ads_medtech_end_exam_d": {
+    "task_name": "ads_medtech_end_exam_d",
+    "task_type": "ads",
+    "professions": [
+      "消化内镜"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_end_exam_d"
+    ]
+  },
+  "dws_medtech_end_exam_d": {
+    "task_name": "dws_medtech_end_exam_d",
+    "task_type": "dws",
+    "professions": [
+      "消化内镜"
+    ],
+    "used_by_ads": [
+      "ads_medtech_end_exam_d"
+    ]
+  },
+  "ads_medtech_end_hrc_d": {
+    "task_name": "ads_medtech_end_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "消化内镜"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_end_hrc_d"
+    ]
+  },
+  "dws_medtech_end_hrc_d": {
+    "task_name": "dws_medtech_end_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "消化内镜"
+    ],
+    "used_by_ads": [
+      "ads_medtech_end_hrc_d"
+    ]
+  },
+  "ads_medtech_end_treat_d": {
+    "task_name": "ads_medtech_end_treat_d",
+    "task_type": "ads",
+    "professions": [
+      "消化内镜"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_end_treat_d"
+    ]
+  },
+  "dws_medtech_end_treat_d": {
+    "task_name": "dws_medtech_end_treat_d",
+    "task_type": "dws",
+    "professions": [
+      "消化内镜"
+    ],
+    "used_by_ads": [
+      "ads_medtech_end_treat_d"
+    ]
+  },
+  "ads_inp_car_af_d": {
+    "task_name": "ads_inp_car_af_d",
+    "task_type": "ads",
+    "professions": [
+      "心血管专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_car_af_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_car_af_d": {
+    "task_name": "dws_inp_car_af_d",
+    "task_type": "dws",
+    "professions": [
+      "心血管专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_car_af_d"
+    ]
+  },
+  "ads_inp_car_avs_d": {
+    "task_name": "ads_inp_car_avs_d",
+    "task_type": "ads",
+    "professions": [
+      "心血管专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_car_avs_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_car_avs_d": {
+    "task_name": "dws_inp_car_avs_d",
+    "task_type": "dws",
+    "professions": [
+      "心血管专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_car_avs_d"
+    ]
+  },
+  "ads_inp_car_cabg_d": {
+    "task_name": "ads_inp_car_cabg_d",
+    "task_type": "ads",
+    "professions": [
+      "心血管专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_car_cabg_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_car_cabg_d": {
+    "task_name": "dws_inp_car_cabg_d",
+    "task_type": "dws",
+    "professions": [
+      "心血管专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_car_cabg_d"
+    ]
+  },
+  "ads_inp_car_chd_d": {
+    "task_name": "ads_inp_car_chd_d",
+    "task_type": "ads",
+    "professions": [
+      "心血管专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_car_chd_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_car_chd_d": {
+    "task_name": "dws_inp_car_chd_d",
+    "task_type": "dws",
+    "professions": [
+      "心血管专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_car_chd_d"
+    ]
+  },
+  "ads_inp_car_cnt_d": {
+    "task_name": "ads_inp_car_cnt_d",
+    "task_type": "ads",
+    "professions": [
+      "心血管专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_car_cnt_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_car_cnt_d": {
+    "task_name": "dws_inp_car_cnt_d",
+    "task_type": "dws",
+    "professions": [
+      "心血管专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_car_cnt_d"
+    ]
+  },
+  "ads_inp_car_evar_d": {
+    "task_name": "ads_inp_car_evar_d",
+    "task_type": "ads",
+    "professions": [
+      "心血管专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_car_evar_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_car_evar_d": {
+    "task_name": "dws_inp_car_evar_d",
+    "task_type": "dws",
+    "professions": [
+      "心血管专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_car_evar_d"
+    ]
+  },
+  "ads_inp_car_hf_d": {
+    "task_name": "ads_inp_car_hf_d",
+    "task_type": "ads",
+    "professions": [
+      "心血管专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_car_hf_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_car_hf_d": {
+    "task_name": "dws_inp_car_hf_d",
+    "task_type": "dws",
+    "professions": [
+      "心血管专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_car_hf_d"
+    ]
+  },
+  "ads_inp_car_htn_d": {
+    "task_name": "ads_inp_car_htn_d",
+    "task_type": "ads",
+    "professions": [
+      "心血管专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_car_htn_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_car_htn_d": {
+    "task_name": "dws_inp_car_htn_d",
+    "task_type": "dws",
+    "professions": [
+      "心血管专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_car_htn_d"
+    ]
+  },
+  "ads_inp_car_mvs_d": {
+    "task_name": "ads_inp_car_mvs_d",
+    "task_type": "ads",
+    "professions": [
+      "心血管专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_car_mvs_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_car_mvs_d": {
+    "task_name": "dws_inp_car_mvs_d",
+    "task_type": "dws",
+    "professions": [
+      "心血管专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_car_mvs_d"
+    ]
+  },
+  "ads_inp_car_pci_d": {
+    "task_name": "ads_inp_car_pci_d",
+    "task_type": "ads",
+    "professions": [
+      "心血管专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_car_pci_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_car_pci_d": {
+    "task_name": "dws_inp_car_pci_d",
+    "task_type": "dws",
+    "professions": [
+      "心血管专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_car_pci_d"
+    ]
+  },
+  "ads_inp_car_stemi_d": {
+    "task_name": "ads_inp_car_stemi_d",
+    "task_type": "ads",
+    "professions": [
+      "心血管专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_car_stemi_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_car_stemi_d": {
+    "task_name": "dws_inp_car_stemi_d",
+    "task_type": "dws",
+    "professions": [
+      "心血管专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_car_stemi_d"
+    ]
+  },
+  "ads_inp_htx_dis_d": {
+    "task_name": "ads_inp_htx_dis_d",
+    "task_type": "ads",
+    "professions": [
+      "心脏移植手术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_htx_dis_d"
+    ]
+  },
+  "dws_inp_htx_dis_d": {
+    "task_name": "dws_inp_htx_dis_d",
+    "task_type": "dws",
+    "professions": [
+      "心脏移植手术"
+    ],
+    "used_by_ads": [
+      "ads_inp_htx_dis_d"
+    ]
+  },
+  "ads_inp_htx_fup_d": {
+    "task_name": "ads_inp_htx_fup_d",
+    "task_type": "ads",
+    "professions": [
+      "心脏移植手术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_htx_fup_d"
+    ]
+  },
+  "dws_inp_htx_fup_d": {
+    "task_name": "dws_inp_htx_fup_d",
+    "task_type": "dws",
+    "professions": [
+      "心脏移植手术"
+    ],
+    "used_by_ads": [
+      "ads_inp_htx_fup_d"
+    ]
+  },
+  "ads_inp_htx_fup_sch_d": {
+    "task_name": "ads_inp_htx_fup_sch_d",
+    "task_type": "ads",
+    "professions": [
+      "心脏移植手术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_htx_fup_sch_d"
+    ]
+  },
+  "dws_inp_htx_fup_sch_d": {
+    "task_name": "dws_inp_htx_fup_sch_d",
+    "task_type": "dws",
+    "professions": [
+      "心脏移植手术"
+    ],
+    "used_by_ads": [
+      "ads_inp_htx_fup_sch_d"
+    ]
+  },
+  "ads_qc_htx_fup_rpt_d": {
+    "task_name": "ads_qc_htx_fup_rpt_d",
+    "task_type": "ads",
+    "professions": [
+      "心脏移植手术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_qc_htx_fup_rpt_d"
+    ]
+  },
+  "dws_qc_htx_fup_rpt_d": {
+    "task_name": "dws_qc_htx_fup_rpt_d",
+    "task_type": "dws",
+    "professions": [
+      "心脏移植手术"
+    ],
+    "used_by_ads": [
+      "ads_qc_htx_fup_rpt_d"
+    ]
+  },
+  "ads_qc_htx_rpt_d": {
+    "task_name": "ads_qc_htx_rpt_d",
+    "task_type": "ads",
+    "professions": [
+      "心脏移植手术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_qc_htx_rpt_d"
+    ]
+  },
+  "dws_qc_htx_rpt_d": {
+    "task_name": "dws_qc_htx_rpt_d",
+    "task_type": "dws",
+    "professions": [
+      "心脏移植手术"
+    ],
+    "used_by_ads": [
+      "ads_qc_htx_rpt_d"
+    ]
+  },
+  "ads_inp_mon_bed_day_d": {
+    "task_name": "ads_inp_mon_bed_day_d",
+    "task_type": "ads",
+    "professions": [
+      "药事管理"
+    ],
+    "depends_on_dws": [
+      "dws_inp_mon_bed_day_d"
+    ]
+  },
+  "dws_inp_mon_bed_day_d": {
+    "task_name": "dws_inp_mon_bed_day_d",
+    "task_type": "dws",
+    "professions": [
+      "药事管理"
+    ],
+    "used_by_ads": [
+      "ads_inp_mon_bed_day_d"
+    ]
+  },
+  "ads_inp_phm_d": {
+    "task_name": "ads_inp_phm_d",
+    "task_type": "ads",
+    "professions": [
+      "药事管理",
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_phm_d"
+    ]
+  },
+  "dws_inp_phm_d": {
+    "task_name": "dws_inp_phm_d",
+    "task_type": "dws",
+    "professions": [
+      "药事管理",
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_phm_d"
+    ]
+  },
+  "ads_phm_hrc_d": {
+    "task_name": "ads_phm_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "药事管理"
+    ],
+    "depends_on_dws": [
+      "dws_phm_hrc_d"
+    ]
+  },
+  "dws_phm_hrc_d": {
+    "task_name": "dws_phm_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "药事管理"
+    ],
+    "used_by_ads": [
+      "ads_phm_hrc_d"
+    ]
+  },
+  "ads_phm_ipx_aud_d": {
+    "task_name": "ads_phm_ipx_aud_d",
+    "task_type": "ads",
+    "professions": [
+      "药事管理"
+    ],
+    "depends_on_dws": [
+      "dws_phm_ipx_aud_d"
+    ]
+  },
+  "dws_phm_ipx_aud_d": {
+    "task_name": "dws_phm_ipx_aud_d",
+    "task_type": "dws",
+    "professions": [
+      "药事管理"
+    ],
+    "used_by_ads": [
+      "ads_phm_ipx_aud_d"
+    ]
+  },
+  "ads_phm_ipx_use_d": {
+    "task_name": "ads_phm_ipx_use_d",
+    "task_type": "ads",
+    "professions": [
+      "药事管理"
+    ],
+    "depends_on_dws": [
+      "dws_phm_ipx_use_d"
+    ]
+  },
+  "dws_phm_ipx_use_d": {
+    "task_name": "dws_phm_ipx_use_d",
+    "task_type": "dws",
+    "professions": [
+      "药事管理"
+    ],
+    "used_by_ads": [
+      "ads_phm_ipx_use_d"
+    ]
+  },
+  "ads_phm_opx_aud_d": {
+    "task_name": "ads_phm_opx_aud_d",
+    "task_type": "ads",
+    "professions": [
+      "药事管理"
+    ],
+    "depends_on_dws": [
+      "dws_phm_opx_aud_d"
+    ]
+  },
+  "dws_phm_opx_aud_d": {
+    "task_name": "dws_phm_opx_aud_d",
+    "task_type": "dws",
+    "professions": [
+      "药事管理"
+    ],
+    "used_by_ads": [
+      "ads_phm_opx_aud_d"
+    ]
+  },
+  "ads_phm_pdm_rev_d": {
+    "task_name": "ads_phm_pdm_rev_d",
+    "task_type": "ads",
+    "professions": [
+      "药事管理"
+    ],
+    "depends_on_dws": [
+      "dws_outp_encounter_d",
+      "dws_phm_pdm_rev_d"
+    ]
+  },
+  "dws_phm_pdm_rev_d": {
+    "task_name": "dws_phm_pdm_rev_d",
+    "task_type": "dws",
+    "professions": [
+      "药事管理"
+    ],
+    "used_by_ads": [
+      "ads_phm_pdm_rev_d"
+    ]
+  },
+  "ads_medtech_ris_req_d": {
+    "task_name": "ads_medtech_ris_req_d",
+    "task_type": "ads",
+    "professions": [
+      "医技检查"
+    ],
+    "depends_on_dws": [
+      "dws_medtech_ris_req_d"
+    ]
+  },
+  "dws_medtech_ris_req_d": {
+    "task_name": "dws_medtech_ris_req_d",
+    "task_type": "dws",
+    "professions": [
+      "医技检查"
+    ],
+    "used_by_ads": [
+      "ads_medtech_ris_req_d"
+    ]
+  },
+  "ads_drgs_busi_ana_d": {
+    "task_name": "ads_drgs_busi_ana_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗服务能力与医院质量安全专业",
+      "资源配置与运行"
+    ],
+    "depends_on_dws": [
+      "dws_drgs_main_d",
+      "dws_drgs_main_type_d",
+      "dws_mahp_main_d"
+    ]
+  },
+  "dws_drgs_main_d": {
+    "task_name": "dws_drgs_main_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗服务能力与医院质量安全专业",
+      "资源配置与运行"
+    ],
+    "used_by_ads": [
+      "ads_drgs_busi_ana_d"
+    ]
+  },
+  "dws_drgs_main_type_d": {
+    "task_name": "dws_drgs_main_type_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗服务能力与医院质量安全专业",
+      "资源配置与运行"
+    ],
+    "used_by_ads": [
+      "ads_drgs_busi_ana_d",
+      "ads_drgs_dict_type_d"
+    ]
+  },
+  "dws_mahp_main_d": {
+    "task_name": "dws_mahp_main_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗服务能力与医院质量安全专业",
+      "资源配置与运行"
+    ],
+    "used_by_ads": [
+      "ads_drgs_busi_ana_d"
+    ]
+  },
+  "ads_drgs_dict_type_d": {
+    "task_name": "ads_drgs_dict_type_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "depends_on_dws": [
+      "dws_drgs_main_type_d"
+    ]
+  },
+  "ads_et_ais_d": {
+    "task_name": "ads_et_ais_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "depends_on_dws": [
+      "dws_et_ais_d",
+      "dws_et_encounter_d"
+    ]
+  },
+  "dws_et_ais_d": {
+    "task_name": "dws_et_ais_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "used_by_ads": [
+      "ads_et_ais_d"
+    ]
+  },
+  "ads_icu_pat_d": {
+    "task_name": "ads_icu_pat_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗服务能力与医院质量安全专业",
+      "重症医学"
+    ],
+    "depends_on_dws": [
+      "dws_icu_adm_d",
+      "dws_icu_pat_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_icu_adm_d": {
+    "task_name": "dws_icu_adm_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗服务能力与医院质量安全专业",
+      "重症医学"
+    ],
+    "used_by_ads": [
+      "ads_icu_pat_d",
+      "ads_icu_adm_d"
+    ]
+  },
+  "dws_icu_pat_d": {
+    "task_name": "dws_icu_pat_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗服务能力与医院质量安全专业",
+      "重症医学"
+    ],
+    "used_by_ads": [
+      "ads_icu_pat_d"
+    ]
+  },
+  "ads_inp_comp_dx_d": {
+    "task_name": "ads_inp_comp_dx_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_dx_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_dx_d": {
+    "task_name": "dws_inp_dx_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_comp_dx_d"
+    ]
+  },
+  "ads_inp_discharge_qc_d": {
+    "task_name": "ads_inp_discharge_qc_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗服务能力与医院质量安全专业",
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_record_d"
+    ]
+  },
+  "ads_inp_dx_type_detail_d": {
+    "task_name": "ads_inp_dx_type_detail_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_dx_type_d"
+    ]
+  },
+  "dws_inp_dx_type_d": {
+    "task_name": "dws_inp_dx_type_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_dx_type_detail_d"
+    ]
+  },
+  "ads_inp_onc_d": {
+    "task_name": "ads_inp_onc_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_d"
+    ]
+  },
+  "dws_inp_onc_d": {
+    "task_name": "dws_inp_onc_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_onc_d"
+    ]
+  },
+  "ads_medtech_recog_rec_d": {
+    "task_name": "ads_medtech_recog_rec_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_medtech_recog_rec_d"
+    ]
+  },
+  "dws_medtech_recog_rec_d": {
+    "task_name": "dws_medtech_recog_rec_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗服务能力与医院质量安全专业"
+    ],
+    "used_by_ads": [
+      "ads_medtech_recog_rec_d"
+    ]
+  },
+  "ads_mr_record_d": {
+    "task_name": "ads_mr_record_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗服务能力与医院质量安全专业",
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_mr_manage_d"
+    ]
+  },
+  "dws_mr_manage_d": {
+    "task_name": "dws_mr_manage_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗服务能力与医院质量安全专业",
+      "医疗质量安全核心制度专业"
+    ],
+    "used_by_ads": [
+      "ads_mr_record_d",
+      "ads_mr_surgery_d",
+      "ads_mr_transfusion_d"
+    ]
+  },
+  "ads_crv_report_detail_d": {
+    "task_name": "ads_crv_report_detail_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_crv_report_d"
+    ]
+  },
+  "ads_inp_admission_d": {
+    "task_name": "ads_inp_admission_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_record_d"
+    ]
+  },
+  "ads_inp_consultation_d": {
+    "task_name": "ads_inp_consultation_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_consultation_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_consultation_d": {
+    "task_name": "dws_inp_consultation_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗质量安全核心制度专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_consultation_d"
+    ]
+  },
+  "ads_inp_death_d": {
+    "task_name": "ads_inp_death_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_record_d"
+    ]
+  },
+  "ads_inp_order_d": {
+    "task_name": "ads_inp_order_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_clin_order_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_clin_order_d": {
+    "task_name": "dws_inp_clin_order_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗质量安全核心制度专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_order_d"
+    ]
+  },
+  "ads_mr_surgery_d": {
+    "task_name": "ads_mr_surgery_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_mr_manage_d"
+    ]
+  },
+  "ads_mr_transfusion_d": {
+    "task_name": "ads_mr_transfusion_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_bld_transfusion_d",
+      "dws_inp_encounter_d",
+      "dws_mr_manage_d"
+    ]
+  },
+  "ads_surg_type_d": {
+    "task_name": "ads_surg_type_d",
+    "task_type": "ads",
+    "professions": [
+      "医疗质量安全核心制度专业"
+    ],
+    "depends_on_dws": [
+      "dws_oper_surg_type_d"
+    ]
+  },
+  "dws_oper_surg_type_d": {
+    "task_name": "dws_oper_surg_type_d",
+    "task_type": "dws",
+    "professions": [
+      "医疗质量安全核心制度专业"
+    ],
+    "used_by_ads": [
+      "ads_surg_type_d"
+    ]
+  },
+  "ads_inp_ahsct_dis_d": {
+    "task_name": "ads_inp_ahsct_dis_d",
+    "task_type": "ads",
+    "professions": [
+      "异基因造血干细胞移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_ahsct_dis_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_ahsct_dis_d": {
+    "task_name": "dws_inp_ahsct_dis_d",
+    "task_type": "dws",
+    "professions": [
+      "异基因造血干细胞移植技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ahsct_dis_d"
+    ]
+  },
+  "ads_inp_ahsct_fup_d": {
+    "task_name": "ads_inp_ahsct_fup_d",
+    "task_type": "ads",
+    "professions": [
+      "异基因造血干细胞移植技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_ahsct_fup_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_inp_ahsct_fup_d": {
+    "task_name": "dws_inp_ahsct_fup_d",
+    "task_type": "dws",
+    "professions": [
+      "异基因造血干细胞移植技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ahsct_fup_d"
+    ]
+  },
+  "ads_hai_bed_d": {
+    "task_name": "ads_hai_bed_d",
+    "task_type": "ads",
+    "professions": [
+      "院感专业"
+    ],
+    "depends_on_dws": [
+      "dws_hai_bed_d"
+    ]
+  },
+  "dws_hai_bed_d": {
+    "task_name": "dws_hai_bed_d",
+    "task_type": "dws",
+    "professions": [
+      "院感专业"
+    ],
+    "used_by_ads": [
+      "ads_hai_bed_d"
+    ]
+  },
+  "ads_hai_dis_d": {
+    "task_name": "ads_hai_dis_d",
+    "task_type": "ads",
+    "professions": [
+      "院感专业"
+    ],
+    "depends_on_dws": [
+      "dws_hai_dis_d"
+    ]
+  },
+  "dws_hai_dis_d": {
+    "task_name": "dws_hai_dis_d",
+    "task_type": "dws",
+    "professions": [
+      "院感专业"
+    ],
+    "used_by_ads": [
+      "ads_hai_dis_d"
+    ]
+  },
+  "ads_hai_hh_d": {
+    "task_name": "ads_hai_hh_d",
+    "task_type": "ads",
+    "professions": [
+      "院感专业"
+    ],
+    "depends_on_dws": [
+      "dws_hai_hh_d"
+    ]
+  },
+  "dws_hai_hh_d": {
+    "task_name": "dws_hai_hh_d",
+    "task_type": "dws",
+    "professions": [
+      "院感专业"
+    ],
+    "used_by_ads": [
+      "ads_hai_hh_d"
+    ]
+  },
+  "ads_hai_hrc_d": {
+    "task_name": "ads_hai_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "院感专业"
+    ],
+    "depends_on_dws": [
+      "dws_hai_hrc_d"
+    ]
+  },
+  "dws_hai_hrc_d": {
+    "task_name": "dws_hai_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "院感专业"
+    ],
+    "used_by_ads": [
+      "ads_hai_hrc_d"
+    ]
+  },
+  "ads_hai_ics_d": {
+    "task_name": "ads_hai_ics_d",
+    "task_type": "ads",
+    "professions": [
+      "院感专业"
+    ],
+    "depends_on_dws": [
+      "dws_hai_ics_d"
+    ]
+  },
+  "dws_hai_ics_d": {
+    "task_name": "dws_hai_ics_d",
+    "task_type": "dws",
+    "professions": [
+      "院感专业"
+    ],
+    "used_by_ads": [
+      "ads_hai_ics_d"
+    ]
+  },
+  "ads_hai_oper_d": {
+    "task_name": "ads_hai_oper_d",
+    "task_type": "ads",
+    "professions": [
+      "院感专业"
+    ],
+    "depends_on_dws": [
+      "dws_hai_oper_d"
+    ]
+  },
+  "dws_hai_oper_d": {
+    "task_name": "dws_hai_oper_d",
+    "task_type": "dws",
+    "professions": [
+      "院感专业"
+    ],
+    "used_by_ads": [
+      "ads_hai_oper_d"
+    ]
+  },
+  "ads_treat_dial_d": {
+    "task_name": "ads_treat_dial_d",
+    "task_type": "ads",
+    "professions": [
+      "院感专业"
+    ],
+    "depends_on_dws": [
+      "dws_treat_dial_d"
+    ]
+  },
+  "dws_treat_dial_d": {
+    "task_name": "dws_treat_dial_d",
+    "task_type": "dws",
+    "professions": [
+      "院感专业"
+    ],
+    "used_by_ads": [
+      "ads_treat_dial_d"
+    ]
+  },
+  "ads_inp_ablt_dis_d": {
+    "task_name": "ads_inp_ablt_dis_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤消融治疗技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_thr_ablt_trt_d"
+    ]
+  },
+  "dws_thr_ablt_trt_d": {
+    "task_name": "dws_thr_ablt_trt_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤消融治疗技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ablt_dis_d",
+      "ads_inp_ablt_fup_d",
+      "ads_inp_ablt_fup_sch_d",
+      "ads_thr_ablt_trt_d"
+    ]
+  },
+  "ads_inp_ablt_fup_d": {
+    "task_name": "ads_inp_ablt_fup_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤消融治疗技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_ablt_fup_d",
+      "dws_inp_encounter_d",
+      "dws_thr_ablt_trt_d"
+    ]
+  },
+  "dws_inp_ablt_fup_d": {
+    "task_name": "dws_inp_ablt_fup_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤消融治疗技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ablt_fup_d"
+    ]
+  },
+  "ads_inp_ablt_fup_sch_d": {
+    "task_name": "ads_inp_ablt_fup_sch_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤消融治疗技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_ablt_fup_sch_d",
+      "dws_inp_encounter_d",
+      "dws_thr_ablt_trt_d"
+    ]
+  },
+  "dws_inp_ablt_fup_sch_d": {
+    "task_name": "dws_inp_ablt_fup_sch_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤消融治疗技术"
+    ],
+    "used_by_ads": [
+      "ads_inp_ablt_fup_sch_d"
+    ]
+  },
+  "ads_thr_ablt_trt_d": {
+    "task_name": "ads_thr_ablt_trt_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤消融治疗技术"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_thr_ablt_trt_d"
+    ]
+  },
+  "ads_inp_onc_bc_d": {
+    "task_name": "ads_inp_onc_bc_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_bc_d"
+    ]
+  },
+  "dws_inp_onc_bc_d": {
+    "task_name": "dws_inp_onc_bc_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_onc_bc_d"
+    ]
+  },
+  "ads_inp_onc_cc_d": {
+    "task_name": "ads_inp_onc_cc_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_cc_d"
+    ]
+  },
+  "dws_inp_onc_cc_d": {
+    "task_name": "dws_inp_onc_cc_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_onc_cc_d"
+    ]
+  },
+  "ads_inp_onc_crc_d": {
+    "task_name": "ads_inp_onc_crc_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_crc_d"
+    ]
+  },
+  "dws_inp_onc_crc_d": {
+    "task_name": "dws_inp_onc_crc_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_onc_crc_d"
+    ]
+  },
+  "ads_inp_onc_ec_d": {
+    "task_name": "ads_inp_onc_ec_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_ec_d"
+    ]
+  },
+  "dws_inp_onc_ec_d": {
+    "task_name": "dws_inp_onc_ec_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_onc_ec_d"
+    ]
+  },
+  "ads_inp_onc_gc_d": {
+    "task_name": "ads_inp_onc_gc_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_gc_d"
+    ]
+  },
+  "dws_inp_onc_gc_d": {
+    "task_name": "dws_inp_onc_gc_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_onc_gc_d"
+    ]
+  },
+  "ads_inp_onc_hcc_d": {
+    "task_name": "ads_inp_onc_hcc_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_hcc_d"
+    ]
+  },
+  "dws_inp_onc_hcc_d": {
+    "task_name": "dws_inp_onc_hcc_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_onc_hcc_d"
+    ]
+  },
+  "ads_inp_onc_lc_d": {
+    "task_name": "ads_inp_onc_lc_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_lc_d"
+    ]
+  },
+  "dws_inp_onc_lc_d": {
+    "task_name": "dws_inp_onc_lc_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_onc_lc_d"
+    ]
+  },
+  "ads_inp_onc_pc_d": {
+    "task_name": "ads_inp_onc_pc_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_pc_d"
+    ]
+  },
+  "dws_inp_onc_pc_d": {
+    "task_name": "dws_inp_onc_pc_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_onc_pc_d"
+    ]
+  },
+  "ads_inp_onc_rc_d": {
+    "task_name": "ads_inp_onc_rc_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_rc_d"
+    ]
+  },
+  "dws_inp_onc_rc_d": {
+    "task_name": "dws_inp_onc_rc_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_onc_rc_d"
+    ]
+  },
+  "ads_inp_onc_tc_d": {
+    "task_name": "ads_inp_onc_tc_d",
+    "task_type": "ads",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "depends_on_dws": [
+      "dws_inp_encounter_d",
+      "dws_inp_onc_tc_d"
+    ]
+  },
+  "dws_inp_onc_tc_d": {
+    "task_name": "dws_inp_onc_tc_d",
+    "task_type": "dws",
+    "professions": [
+      "肿瘤专业"
+    ],
+    "used_by_ads": [
+      "ads_inp_onc_tc_d"
+    ]
+  },
+  "ads_icu_adm_d": {
+    "task_name": "ads_icu_adm_d",
+    "task_type": "ads",
+    "professions": [
+      "重症医学"
+    ],
+    "depends_on_dws": [
+      "dws_icu_adm_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "ads_icu_cath_inf_d": {
+    "task_name": "ads_icu_cath_inf_d",
+    "task_type": "ads",
+    "professions": [
+      "重症医学"
+    ],
+    "depends_on_dws": [
+      "dws_icu_cath_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_icu_cath_d": {
+    "task_name": "dws_icu_cath_d",
+    "task_type": "dws",
+    "professions": [
+      "重症医学"
+    ],
+    "used_by_ads": [
+      "ads_icu_cath_inf_d",
+      "ads_icu_cath_use_d"
+    ]
+  },
+  "ads_icu_cath_use_d": {
+    "task_name": "ads_icu_cath_use_d",
+    "task_type": "ads",
+    "professions": [
+      "重症医学"
+    ],
+    "depends_on_dws": [
+      "dws_icu_cath_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "ads_icu_hrc_d": {
+    "task_name": "ads_icu_hrc_d",
+    "task_type": "ads",
+    "professions": [
+      "重症医学"
+    ],
+    "depends_on_dws": [
+      "dws_icu_hrc_d"
+    ]
+  },
+  "dws_icu_hrc_d": {
+    "task_name": "dws_icu_hrc_d",
+    "task_type": "dws",
+    "professions": [
+      "重症医学"
+    ],
+    "used_by_ads": [
+      "ads_icu_hrc_d"
+    ]
+  },
+  "ads_icu_trans_d": {
+    "task_name": "ads_icu_trans_d",
+    "task_type": "ads",
+    "professions": [
+      "重症医学"
+    ],
+    "depends_on_dws": [
+      "dws_icu_trans_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_icu_trans_d": {
+    "task_name": "dws_icu_trans_d",
+    "task_type": "dws",
+    "professions": [
+      "重症医学"
+    ],
+    "used_by_ads": [
+      "ads_icu_trans_d"
+    ]
+  },
+  "ads_icu_vap_d": {
+    "task_name": "ads_icu_vap_d",
+    "task_type": "ads",
+    "professions": [
+      "重症医学"
+    ],
+    "depends_on_dws": [
+      "dws_icu_vent_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "dws_icu_vent_d": {
+    "task_name": "dws_icu_vent_d",
+    "task_type": "dws",
+    "professions": [
+      "重症医学"
+    ],
+    "used_by_ads": [
+      "ads_icu_vap_d",
+      "ads_icu_vent_d",
+      "ads_icu_vent_use_d"
+    ]
+  },
+  "ads_icu_vent_d": {
+    "task_name": "ads_icu_vent_d",
+    "task_type": "ads",
+    "professions": [
+      "重症医学"
+    ],
+    "depends_on_dws": [
+      "dws_icu_vent_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "ads_icu_vent_use_d": {
+    "task_name": "ads_icu_vent_use_d",
+    "task_type": "ads",
+    "professions": [
+      "重症医学"
+    ],
+    "depends_on_dws": [
+      "dws_icu_vent_d",
+      "dws_inp_encounter_d"
+    ]
+  },
+  "ads_cost_accounting_d": {
+    "task_name": "ads_cost_accounting_d",
+    "task_type": "ads",
+    "professions": [
+      "资源配置与运行"
+    ],
+    "depends_on_dws": [
+      "dws_cost_accounting_d"
+    ]
+  },
+  "dws_cost_accounting_d": {
+    "task_name": "dws_cost_accounting_d",
+    "task_type": "dws",
+    "professions": [
+      "资源配置与运行"
+    ],
+    "used_by_ads": [
+      "ads_cost_accounting_d"
+    ]
+  },
+  "ads_edu_tech_transfer_d": {
+    "task_name": "ads_edu_tech_transfer_d",
+    "task_type": "ads",
+    "professions": [
+      "资源配置与运行"
+    ],
+    "depends_on_dws": [
+      "dws_edu_tech_transfer_d"
+    ]
+  },
+  "dws_edu_tech_transfer_d": {
+    "task_name": "dws_edu_tech_transfer_d",
+    "task_type": "dws",
+    "professions": [
+      "资源配置与运行"
+    ],
+    "used_by_ads": [
+      "ads_edu_tech_transfer_d"
+    ]
+  },
+  "ads_hrp_empl_d": {
+    "task_name": "ads_hrp_empl_d",
+    "task_type": "ads",
+    "professions": [
+      "资源配置与运行"
+    ],
+    "depends_on_dws": [
+      "dws_hrp_empl_d"
+    ]
+  },
+  "dws_hrp_empl_d": {
+    "task_name": "dws_hrp_empl_d",
+    "task_type": "dws",
+    "professions": [
+      "资源配置与运行"
+    ],
+    "used_by_ads": [
+      "ads_hrp_empl_d"
+    ]
+  },
+  "ads_oper_surg_room_d": {
+    "task_name": "ads_oper_surg_room_d",
+    "task_type": "ads",
+    "professions": [
+      "资源配置与运行"
+    ],
+    "depends_on_dws": [
+      "dws_oper_surg_room_d"
+    ]
+  },
+  "dws_oper_surg_room_d": {
+    "task_name": "dws_oper_surg_room_d",
+    "task_type": "dws",
+    "professions": [
+      "资源配置与运行"
+    ],
+    "used_by_ads": [
+      "ads_oper_surg_room_d"
+    ]
+  },
+  "ads_org_campus_d": {
+    "task_name": "ads_org_campus_d",
+    "task_type": "ads",
+    "professions": [
+      "资源配置与运行"
+    ],
+    "depends_on_dws": [
+      "dws_org_campus_d"
+    ]
+  },
+  "dws_org_campus_d": {
+    "task_name": "dws_org_campus_d",
+    "task_type": "dws",
+    "professions": [
+      "资源配置与运行"
+    ],
+    "used_by_ads": [
+      "ads_org_campus_d"
+    ]
+  }
+}

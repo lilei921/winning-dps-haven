@@ -1,0 +1,44 @@
+{
+  "migration_id": "03086ac92d7c406c8a752a4283d42729",
+  "environment_key": "default",
+  "environment_name": "默认环境",
+  "completed_at": "2026-11-24T12:09:00+00:00",
+  "status": "complete",
+  "mode": "copy",
+  "legacy_preserved": true,
+  "sources": {
+    "input": {
+      "source": "input",
+      "target": "runtime_data/env/default/input",
+      "file_count": 0,
+      "directory_count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": [],
+      "directories": []
+    },
+    "source_sql": {
+      "source": "source_sql",
+      "target": "runtime_data/env/default/source_sql",
+      "file_count": 0,
+      "directory_count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": [],
+      "directories": []
+    },
+    "output": {
+      "source": "output",
+      "target": "runtime_data/env/default/output",
+      "file_count": 0,
+      "directory_count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": [],
+      "directories": []
+    }
+  },
+  "copied_file_count": 0,
+  "copied_directory_count": 0,
+  "skipped_identical_file_count": 0,
+  "conflict_file_count": 0,
+  "hash_verified": true,
+  "backfilled_run_count": 0
+}

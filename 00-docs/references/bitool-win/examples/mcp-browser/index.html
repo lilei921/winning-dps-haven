@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>指标运维工具 MCP · 浏览器调用 Demo</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; padding: 24px; background: #0f1115; color: #d6e2ff; }
+  h1 { font-size: 17px; margin: 0 0 4px; }
+  p.hint { margin: 0 0 18px; color: #8b98b2; }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9fb0cc; }
+  input { padding: 7px 9px; border-radius: 6px; border: 1px solid #2b3445; background: #151a23; color: #e6edff; font: inherit; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  button { padding: 7px 14px; border-radius: 6px; border: 1px solid #35507a; background: #1b2b44; color: #cfe0ff; font: inherit; cursor: pointer; }
+  button:hover { background: #223655; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { margin-left: 6px; color: #7fd1a3; }
+  #status.err { color: #ff9a9a; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #161a22; border: 1px solid #232b3a; padding: 12px; border-radius: 8px; min-height: 220px; }
+</style>
+</head>
+<body>
+<h1>指标运维工具 MCP · 浏览器调用 Demo</h1>
+<p class="hint">
+  页面与 MCP 服务端不同源，走的是真实 CORS 预检。先启动：
+  <code>make mcp-http</code>（默认 127.0.0.1:8766），再把本页用任意静态服务器打开。
+</p>
+
+<form id="cfg">
+  <label>MCP 端点 <input id="endpoint" value="http://127.0.0.1:8766/mcp"></label>
+  <label>MCP Token（未启用鉴权可留空） <input id="token" placeholder="MCP_HTTP_TOKEN"></label>
+  <label>画布（留空自动挑选） <input id="canvas" placeholder="临床检验专业医疗质量控制指标11_202604.21新-skills"></label>
+  <label>指标代码（留空自动挑选） <input id="code" placeholder="HSI08080036_1"></label>
+  <label>运行号（可选） <input id="runId" placeholder="20261204-134317-0cc08c79"></label>
+</form>
+
+<div class="row">
+  <button id="runAll">一键跑通</button>
+  <button id="runScripts">只取四端脚本</button>
+  <button id="clear">清空输出</button>
+  <span id="status"></span>
+</div>
+
+<pre id="out">等待操作…</pre>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const out = $("out");
+const statusLine = $("status");
+
+function setStatus(text, isError = false) {
+  statusLine.textContent = text;
+  statusLine.className = isError ? "err" : "";
+}
+function show(value) {
+  out.textContent = typeof value === "string" ? value : JSON.stringify(value, null, 2);
+}
+
+async function rpc(method, params) {
+  const headers = { "Content-Type": "application/json" };
+  const token = $("token").value.trim();
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+  const response = await fetch($("endpoint").value.trim(), {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ jsonrpc: "2.0", id: Date.now(), method, params }),
+  });
+  const text = await response.text();
+  if (!response.ok) throw new Error(`HTTP ${response.status}: ${text}`);
+  const payload = text ? JSON.parse(text) : {};
+  if (payload.error) throw new Error(`${method} 错误: ${JSON.stringify(payload.error)}`);
+  return payload.result;
+}
+
+async function callTool(name, args) {
+  const result = await rpc("tools/call", { name, arguments: args });
+  if (result.isError) throw new Error(result.content[0].text);
+  return result.structuredContent;
+}
+
+let session = {};
+
+async function handshake() {
+  const init = await rpc("initialize", {
+    protocolVersion: "2025-06-18",
+    capabilities: {},
+    clientInfo: { name: "browser-demo", version: "0.1.0" },
+  });
+  const tools = await rpc("tools/list");
+  session = { init, tools };
+  return { server: init.serverInfo, tools: tools.tools.map((tool) => tool.name) };
+}
+
+async function pickCanvas() {
+  const explicit = $("canvas").value.trim();
+  if (explicit) return explicit;
+  const canvases = (await callTool("metrics_list_canvases", { system: "quality" })).canvases || [];
+  for (const item of canvases.slice(0, 12)) {
+    const indicators = await callTool("metrics_list_indicators", { canvas: item.name });
+    if ((indicators.indicators || []).some((row) => (row.generated_layers || []).length)) return item.name;
+  }
+  throw new Error("前 12 个画布都没有已生成的四端脚本，请手动画布名");
+}
+
+async function pickIndicator(canvas) {
+  const explicit = $("code").value.trim();
+  if (explicit) return explicit;
+  const indicators = (await callTool("metrics_list_indicators", { canvas })).indicators || [];
+  const target = indicators.find((row) => (row.generated_layers || []).length);
+  if (!target) throw new Error("该画布没有已生成四端脚本的指标");
+  return target.indicator_code;
+}
+
+async function fetchScripts(canvas, code) {
+  const payload = await callTool("metrics_get_four_end_scripts", {
+    canvas,
+    indicator_codes: code ? [code] : undefined,
+  });
+  return payload;
+}
+
+async function fetchValues(canvas, code) {
+  const args = { canvas };
+  if (code) args.indicator_codes = [code];
+  const runId = $("runId").value.trim();
+  if (runId) args.run_id = runId;
+  return callTool("metrics_get_four_end_results", args);
+}
+
+async function runAll() {
+  setStatus("握手…");
+  const summary = { handshake: await handshake() };
+  setStatus("挑画布…");
+  const canvas = await pickCanvas();
+  setStatus("挑指标…");
+  const code = await pickIndicator(canvas);
+  setStatus("取四端脚本…");
+  summary.canvas = canvas;
+  summary.indicatorCode = code;
+  const scripts = await fetchScripts(canvas, code);
+  const scriptItem = (scripts.indicators || [])[0] || {};
+  summary.scripts = {
+    indicatorName: scriptItem.indicator_name,
+    layers: Object.fromEntries(
+      Object.entries(scriptItem.layers || {}).map(([layer, cell]) => [
+        layer,
+        { status: cell.status, sqlLength: (cell.sql || "").length, sqlHead: (cell.sql || "").slice(0, 80) },
+      ])
+    ),
+  };
+  setStatus("取四端结果值…");
+  const values = await fetchValues(canvas, code);
+  summary.found = values.found;
+  summary.run = values.run;
+  if (values.found) {
+    summary.values = Object.fromEntries(
+      (values.indicators || []).map((item) => [
+        item.indicator_code,
+        {
+          name: item.indicator_name,
+          layers: Object.fromEntries(
+            Object.entries(item.layers || {}).map(([layer, cell]) => [layer, cell.result_value])
+          ),
+          consistency: item.consistency && item.consistency.check_status,
+        },
+      ])
+    );
+  } else {
+    summary.hint = values.hint;
+  }
+  summary.ok = true;
+  show(summary);
+  setStatus("完成");
+}
+
+async function runScriptsOnly() {
+  setStatus("取四端脚本…");
+  const canvas = await pickCanvas();
+  const code = await pickIndicator(canvas);
+  show(await fetchScripts(canvas, code));
+  setStatus("完成");
+}
+
+$("runAll").addEventListener("click", () => {
+  runAll().catch((error) => {
+    show(String(error));
+    setStatus("失败", true);
+  });
+});
+$("runScripts").addEventListener("click", () => {
+  runScriptsOnly().catch((error) => {
+    show(String(error));
+    setStatus("失败", true);
+  });
+});
+$("clear").addEventListener("click", () => {
+  show("等待操作…");
+  setStatus("");
+});
+</script>
+</body>
+</html>

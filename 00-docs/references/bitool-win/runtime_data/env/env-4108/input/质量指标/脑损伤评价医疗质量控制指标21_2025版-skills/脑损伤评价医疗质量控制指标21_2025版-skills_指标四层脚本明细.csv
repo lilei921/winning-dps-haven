@@ -1,0 +1,501 @@
+﻿画布名称,画布ID,screen_id,关联画布配置指标代码,关联画布配置指标名称,原子指标代码,原子指标名称,是否补录类,指标类型,事实表,度量值,ADS状态,ADS脚本信息,DWS状态,DWS脚本信息,HDW状态,HDW脚本信息,ODS状态,ODS脚本信息,错误信息,脚本文件
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032544_1,自发性脑出血患者CTA检查率,HSI03032527_1,行CTA的自发性脑出血出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032527_1 (行CTA的自发性脑出血出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(sich_cta_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032527_1 (行CTA的自发性脑出血出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SICH_FLAG = 1 AND DWS_INP_BDI_D.CTA_DONE_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032527_1 (行CTA的自发性脑出血出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SICH_FLAG = '98175' AND BDI_QCTAG_INP_ENC.CTA_DONE_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032527_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032544_1,自发性脑出血患者CTA检查率,HSI03032528_1,自发性脑出血出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(sich_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SICH_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SICH_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032528_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032545_1,自发性脑出血患者GCS评估率,HSI03032529_1,完成GCS评分的自发性脑出血出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032529_1 (完成GCS评分的自发性脑出血出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(sich_gcs_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032529_1 (完成GCS评分的自发性脑出血出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SICH_FLAG = 1 AND DWS_INP_BDI_D.GCS_ASSESS_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032529_1 (完成GCS评分的自发性脑出血出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SICH_FLAG = '98175' AND BDI_QCTAG_INP_ENC.GCS_ASSESS_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032529_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032545_1,自发性脑出血患者GCS评估率,HSI03032528_1,自发性脑出血出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(sich_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SICH_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SICH_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032528_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032546_1,自发性脑出血患者mRS评估率,HSI03032530_1,完成mRS评估的自发性脑出血出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032530_1 (完成mRS评估的自发性脑出血出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(sich_mrs_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032530_1 (完成mRS评估的自发性脑出血出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SICH_FLAG = 1 AND DWS_INP_BDI_D.MRS_ASSESS_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032530_1 (完成mRS评估的自发性脑出血出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SICH_FLAG = '98175' AND BDI_QCTAG_INP_ENC.MRS_ASSESS_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032530_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032546_1,自发性脑出血患者mRS评估率,HSI03032528_1,自发性脑出血出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(sich_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SICH_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SICH_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032528_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032547_1,轻中度自发性脑出血患者紧急降压有效率,HSI03032531_1,降压有效缓解的轻中度自发性脑出血出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032531_1 (降压有效缓解的轻中度自发性脑出血出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(sich_mild_ahpn_eff_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032531_1 (降压有效缓解的轻中度自发性脑出血出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SICH_FLAG = 1 AND DWS_INP_BDI_D.MILD_SICH_FLAG = 1 AND DWS_INP_BDI_D.EMERG_ANTIHPN_FLAG = 1 AND DWS_INP_BDI_D.ANTIHPN_EFFECTIVE_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032531_1 (降压有效缓解的轻中度自发性脑出血出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SICH_FLAG = '98175' AND BDI_QCTAG_INP_ENC.MILD_SICH_FLAG = '98175' AND BDI_QCTAG_INP_ENC.EMERG_ANTIHPN_FLAG = '98175' AND BDI_QCTAG_INP_ENC.ANTIHPN_EFFECTIVE_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032531_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032547_1,轻中度自发性脑出血患者紧急降压有效率,HSI03032532_1,行紧急降压的轻中度自发性脑出血出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032532_1 (行紧急降压的轻中度自发性脑出血出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(sich_mild_ehyp_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032532_1 (行紧急降压的轻中度自发性脑出血出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SICH_FLAG = 1 AND DWS_INP_BDI_D.MILD_SICH_FLAG = 1 AND DWS_INP_BDI_D.EMERG_ANTIHPN_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032532_1 (行紧急降压的轻中度自发性脑出血出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SICH_FLAG = '98175' AND BDI_QCTAG_INP_ENC.MILD_SICH_FLAG = '98175' AND BDI_QCTAG_INP_ENC.EMERG_ANTIHPN_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032532_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032548_1,自发性脑出血患者随访率,HSI03032533_1,完成6个月随访的自发性脑出血出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032533_1 (完成6个月随访的自发性脑出血出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(sich_fu6m_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032533_1 (完成6个月随访的自发性脑出血出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SICH_FLAG = 1 AND DWS_INP_BDI_D.FOLLOWUP_6M_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032533_1 (完成6个月随访的自发性脑出血出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SICH_FLAG = '98175' AND BDI_QCTAG_INP_ENC.FOLLOWUP_6M_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032533_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032548_1,自发性脑出血患者随访率,HSI03032528_1,自发性脑出血出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(sich_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SICH_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032528_1 (自发性脑出血出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SICH_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032528_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032549_1,急性重型颅脑创伤患者ICP监测率,HSI03032534_1,行ICP监测的急性重型颅脑创伤出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032534_1 (行ICP监测的急性重型颅脑创伤出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(stbi_icp_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032534_1 (行ICP监测的急性重型颅脑创伤出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SEVERE_TBI_FLAG = 1 AND DWS_INP_BDI_D.ICP_MONITOR_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032534_1 (行ICP监测的急性重型颅脑创伤出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SEVERE_TBI_FLAG = '98175' AND BDI_QCTAG_INP_ENC.ICP_MONITOR_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032534_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032549_1,急性重型颅脑创伤患者ICP监测率,HSI03032535_1,急性重型颅脑创伤出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032535_1 (急性重型颅脑创伤出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(stbi_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032535_1 (急性重型颅脑创伤出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.SEVERE_TBI_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032535_1 (急性重型颅脑创伤出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.SEVERE_TBI_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032535_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032550_1,急性颅脑创伤患者GCS评估率,HSI03032536_1,完成GCS评估的急性颅脑创伤出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032536_1 (完成GCS评估的急性颅脑创伤出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(tbi_gcs_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032536_1 (完成GCS评估的急性颅脑创伤出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.TBI_FLAG = 1 AND DWS_INP_BDI_D.GCS_ASSESS_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032536_1 (完成GCS评估的急性颅脑创伤出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.TBI_FLAG = '98175' AND BDI_QCTAG_INP_ENC.GCS_ASSESS_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032536_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032550_1,急性颅脑创伤患者GCS评估率,HSI03032537_1,急性颅脑创伤出院人次,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032537_1 (急性颅脑创伤出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(tbi_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032537_1 (急性颅脑创伤出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.TBI_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032537_1 (急性颅脑创伤出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.TBI_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032537_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032551_1,急性颅脑创伤患者随访GOS评估率,HSI03032538_1,完成6个月随访GOS评估的急性颅脑创伤出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032538_1 (完成6个月随访GOS评估的急性颅脑创伤出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(tbi_fu6m_gos_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032538_1 (完成6个月随访GOS评估的急性颅脑创伤出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.TBI_FLAG = 1 AND DWS_INP_BDI_D.FOLLOWUP_6M_GOS_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032538_1 (完成6个月随访GOS评估的急性颅脑创伤出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.TBI_FLAG = '98175' AND BDI_QCTAG_INP_ENC.FOLLOWUP_6M_GOS_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032538_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032551_1,急性颅脑创伤患者随访GOS评估率,HSI03032537_1,急性颅脑创伤出院人次,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032537_1 (急性颅脑创伤出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(tbi_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032537_1 (急性颅脑创伤出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.TBI_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032537_1 (急性颅脑创伤出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.TBI_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032537_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032552_1,急性脑梗死初诊患者脑血管影像学评估率,HSI03032539_1,完成脑血管影像学评估的急性脑梗死初诊出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032539_1 (完成脑血管影像学评估的急性脑梗死初诊出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(aci_first_cvimg_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032539_1 (完成脑血管影像学评估的急性脑梗死初诊出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.ACI_FIRST_DIAG_FLAG = 1 AND DWS_INP_BDI_D.CVIMG_DONE_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032539_1 (完成脑血管影像学评估的急性脑梗死初诊出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.ACI_FIRST_DIAG_FLAG = '98175' AND BDI_QCTAG_INP_ENC.CVIMG_DONE_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032539_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032552_1,急性脑梗死初诊患者脑血管影像学评估率,HSI03032540_1,急性脑梗死初诊出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032540_1 (急性脑梗死初诊出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(aci_first_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032540_1 (急性脑梗死初诊出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.ACI_FIRST_DIAG_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032540_1 (急性脑梗死初诊出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.ACI_FIRST_DIAG_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032540_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032553_1,脑梗死患者康复治疗率,HSI03032541_1,接受康复治疗的脑梗死出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032541_1 (接受康复治疗的脑梗死出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ci_rehab_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032541_1 (接受康复治疗的脑梗死出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.CI_FLAG = 1 AND DWS_INP_BDI_D.REHAB_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032541_1 (接受康复治疗的脑梗死出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.CI_FLAG = '98175' AND BDI_QCTAG_INP_ENC.REHAB_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032541_1_four_end_sql.md
+脑损伤评价医疗质量控制指标21（2025年版）-skills,498267840384421891,498267840384421889,HSI03032553_1,脑梗死患者康复治疗率,HSI03032542_1,脑梗死出院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032542_1 (脑梗死出院人次)
+-- 表名：ads_inp_bdi_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ci_pat_cnt) molecule_value from ads_inp_bdi_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032542_1 (脑梗死出院人次)
+-- 表名：DWS_INP_BDI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_BDI_D.CI_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_BDI_D DWS_INP_BDI_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_INP_BDI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+    AND CAST(DWS_INP_BDI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+    AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_INP_BDI_D.IS_DEL = 0
+  AND DWS_INP_BDI_D.DISCHARGE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032542_1 (脑梗死出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_BDI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN BDI_QCTAG_INP_ENC.CI_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM BDI_QCTAG_INP_ENC BDI_QCTAG_INP_ENC
+  WHERE BDI_QCTAG_INP_ENC.IS_DEL = 0
+  AND BDI_QCTAG_INP_ENC.DISCHARGED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：无法从 BDI_QCTAG_INP_ENC source_sql 选择 ODS 来源 SELECT/FROM/JOIN,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-220717-004c3d05/sg/batch/sql/HSI03032542_1_four_end_sql.md

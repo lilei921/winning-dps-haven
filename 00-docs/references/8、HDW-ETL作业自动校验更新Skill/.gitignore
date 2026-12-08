@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+config/df_login_config.json
+config/dolphinscheduler_config.json
+config/postgresql_connections.json
+config/df_batch_transform.json
+config/df_existing_incremental.json
+fetched/
+runs/
+references/value-set-terminology/value_set.rows.jsonl
+references/value-set-terminology/value_set.by_value_desc.json
+references/value-set-terminology/value_set.value_id_to_desc.json
+references/hdw-target-table-structure/hdw_target_table_structure.fields.jsonl
+.tmp

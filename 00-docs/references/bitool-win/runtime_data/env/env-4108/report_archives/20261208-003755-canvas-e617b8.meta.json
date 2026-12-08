@@ -1,0 +1,21 @@
+{
+  "id": "20261208-003755-canvas-e617b8",
+  "archived_at": "2026-12-08T00:37:55",
+  "env_key": "env-4108",
+  "env_name": "wzzxyy-测试环境",
+  "system": "quality",
+  "scope": "canvas",
+  "start": "2026-01-01",
+  "end": "2026-12-08",
+  "row_count": 1001,
+  "canvas_count": 48,
+  "summary": {
+    "total": 1001,
+    "has_data": 990,
+    "zero": 11,
+    "rate": 98.9,
+    "nonzero": 240,
+    "nonzero_rate": 24,
+    "errors": 1
+  }
+}

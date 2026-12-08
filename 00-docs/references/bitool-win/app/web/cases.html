@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" id="themeColor" content="#f4f6fb">
+  <title>Case 工作台 · BI-指标运维工具</title>
+  <script>document.documentElement.setAttribute("data-theme", "light");document.documentElement.setAttribute("data-theme-mode", "light");</script>
+  <link rel="stylesheet" href="cases.css?v=20261205light">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+</head>
+<body>
+  <header class="case-header">
+    <div>
+      <a class="back" href="/">← 返回主界面</a>
+      <h1>Case 工作台</h1>
+      <p>交付案例 · 就绪门禁 · 问题 · 证据 · 时间线</p>
+    </div>
+    <div class="env-box">
+      <label for="envSelect">环境</label>
+      <select id="envSelect"><option value="">全部环境</option></select>
+      <button id="themeToggle" class="ghost" type="button" title="切换皮肤">深色</button>
+      <button id="refreshButton" class="primary">刷新</button>
+    </div>
+  </header>
+
+  <main class="case-layout">
+    <section class="case-list-panel">
+      <div class="panel-head">
+        <input id="caseSearch" type="search" placeholder="搜索画布 / 菜单 / report_id">
+        <span id="caseCount" class="muted">0 个 Case</span>
+      </div>
+      <div id="caseList" class="case-list"><p class="empty">正在加载索引…</p></div>
+    </section>
+
+    <section class="case-detail-panel">
+      <div id="caseDetail" class="case-detail">
+        <p class="empty">从左侧选择一个 Case。</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/auth.js"></script>
+  <script>
+    (function () {
+      document.documentElement.setAttribute("data-theme", "light");
+      document.documentElement.setAttribute("data-theme-mode", "light");
+      var color = document.getElementById("themeColor");
+      if (color) color.setAttribute("content", "#f4f6fb");
+    })();
+  </script>
+  <script src="cases.js"></script>
+</body>
+</html>

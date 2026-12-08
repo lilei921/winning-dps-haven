@@ -1,0 +1,54 @@
+{
+  "base_url": "http://172.17.1.96:8888",
+  "org_id": "1",
+  "parent_id": "填写主流程ID",
+  "parent_name": "填写主流程名称",
+  "job_group_id": "填写作业组ID，fetch 会解析为主题分类/主题分组",
+  "sample_parent_id": "可选：新建主流程时填写同类主流程ID作为开始/结束/子流程节点模板",
+  "sample_child_id": "填写同类TableInput到TableOutput子流程ID",
+  "base_transform_id": "",
+  "out_dir": "/private/tmp/df_batch_transform",
+  "target_table_case": "lower",
+  "job_name_suffix": "定时同步",
+  "operate_type": "merge",
+  "incremental_where_enabled": false,
+  "incremental_time_field_candidates": [
+    "db_last_update_date",
+    "update_date",
+    "last_update_date",
+    "modified_at",
+    "modified_time",
+    "update_time",
+    "timetemp"
+  ],
+  "force_incremental_time_field": "",
+  "force_incremental_time_field_confirmed": false,
+  "allowed_unmapped_target_columns": [
+    "lake_modified_at",
+    "lake_del_flag"
+  ],
+  "source_db": {
+    "clusterId": "1",
+    "dbId": "填写源库dbId",
+    "dbName": "填写源库名称",
+    "dbType": "sqlserver",
+    "schema": "dbo",
+    "schemaId": "dbo",
+    "port": 50497,
+    "ip": "填写源库IP"
+  },
+  "target_db": {
+    "clusterId": "1",
+    "dbId": "填写目标库dbId",
+    "dbName": "填写目标库名称",
+    "dbType": "greenplum",
+    "schema": "ods",
+    "schemaId": "ods",
+    "port": 5436,
+    "ip": "填写目标库IP"
+  },
+  "tables": [
+    "TABLE_A",
+    "TABLE_B"
+  ]
+}

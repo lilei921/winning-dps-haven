@@ -1,0 +1,91 @@
+{
+  "dv": {
+    "endpoint": "http://127.0.0.1:18737/prod-api/dvDataSource/executeQuery",
+    "token": "",
+    "login": {
+      "username": "",
+      "password_env": "DV_LOGIN_PASSWORD"
+    },
+    "data_source_field": "dsId",
+    "sql_field": "sql",
+    "timeout": 60,
+    "data_sources": {
+      "data_visual": "NEW_DATA_VISUAL_YYJC",
+      "data_visual_zlzb": "NEW_DATA_VISUAL_ZLZB",
+      "data_visual_jxkh": "NEW_DATA_VISUAL_JXKH",
+      "odr60": "HOSPITAL_CUBEDB",
+      "hdw": "HOSPITAL_HDW",
+      "ods": "HOSPITAL_CUBEDB"
+    },
+    "database_dsids": {
+      "NEW_DATA_VISUAL_YYJC": "",
+      "NEW_DATA_VISUAL_ZLZB": "",
+      "NEW_DATA_VISUAL_JXKH": "",
+      "HOSPITAL_CUBEDB": "",
+      "HOSPITAL_HDW": ""
+    }
+  },
+  "canvas": {
+    "data_sources": {
+      "data_visual": {
+        "type": "PostgreSQL",
+        "database": "NEW_DATA_VISUAL_DEV_DKJ",
+        "schema": "public",
+        "sql_dialect": "postgresql",
+        "dv_source": "data_visual"
+      },
+      "data_visual_jxkh": {
+        "type": "PostgreSQL",
+        "database": "NEW_DATA_VISUAL_JXKH",
+        "schema": "public",
+        "sql_dialect": "postgresql",
+        "dv_source": "data_visual_jxkh"
+      },
+      "data_visual_zlzb": {
+        "type": "PostgreSQL",
+        "database": "NEW_DATA_VISUAL_ZLZB",
+        "schema": "public",
+        "sql_dialect": "postgresql",
+        "dv_source": "data_visual_zlzb"
+      }
+    }
+  },
+  "table_check": {
+    "data_sources": {
+      "odr": {
+        "schema": "public",
+        "dv_source": "odr60"
+      },
+      "hdw": {
+        "schema": "HDW_MID",
+        "dv_source": "hdw"
+      },
+      "ods": {
+        "schema": "ODS",
+        "dv_source": "ods"
+      }
+    }
+  },
+  "app_indicator": {
+    "timeout": 60,
+    "paths": {
+      "ads": "/prod-api/appIndicator/adsHandler/queryTablelist",
+      "dws": "/prod-api/appIndicator/dwsHandler/queryTablelist",
+      "dim": "/prod-api/appIndicator/dimHandler/queryTablelist"
+    },
+    "preview_paths": {
+      "ads": "/prod-api/appIndicator/adsHandler/previewChildItemSql",
+      "dws": "/prod-api/appIndicator/dwsHandler/previewChildItemSql",
+      "dim": "/prod-api/appIndicator/dimHandler/previewChildItemSql"
+    },
+    "child_paths": {
+      "ads": "/prod-api/appIndicator/adsHandler/queryAdsTableChild",
+      "dws": "/prod-api/appIndicator/dwsHandler/queryDwsTableChild",
+      "dim": "/prod-api/appIndicator/dimHandler/queryDimTableChild"
+    },
+    "payload": {
+      "pageNum": 1,
+      "pageSize": 1000
+    }
+  }
+}

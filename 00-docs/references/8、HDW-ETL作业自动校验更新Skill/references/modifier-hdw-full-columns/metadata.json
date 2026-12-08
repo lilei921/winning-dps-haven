@@ -1,0 +1,75 @@
+{
+  "name": "modifier_hdw_full_columns",
+  "source_file": "C:\\Users\\Administrator\\Desktop\\modifier_hdw_full_columns_20260611.xlsx",
+  "main_sheet": "完整合并",
+  "summary_sheet": "汇总",
+  "built_at": "2026-06-12T23:54:28",
+  "columns": [
+    "代码",
+    "中文名",
+    "类别",
+    "依赖表达式/口径说明",
+    "业务描述",
+    "HDW表名称",
+    "目标字段",
+    "目标字段注释",
+    "业务域中文名",
+    "表名",
+    "表中文名",
+    "字段名",
+    "字段描述",
+    "是否可出数据",
+    "关联来源"
+  ],
+  "outputs": {
+    "records": "modifier_hdw_full_columns.records.jsonl",
+    "table_index": "modifier_hdw_full_columns.table_index.json",
+    "target_field_index": "modifier_hdw_full_columns.target_field_index.json",
+    "code_index": "modifier_hdw_full_columns.code_index.json",
+    "source_table_index": "modifier_hdw_full_columns.source_table_index.json",
+    "source_field_index": "modifier_hdw_full_columns.source_field_index.json"
+  },
+  "stats": {
+    "record_count": 1734,
+    "hdw_table_count": 112,
+    "target_field_key_count": 1652,
+    "code_count": 1156,
+    "source_table_count": 78,
+    "source_field_key_count": 1436,
+    "relation_source_counts": {
+      "仅modifier存在": 772,
+      "仅HDW存在": 557,
+      "modifier与HDW均已关联": 405
+    },
+    "category_counts": {
+      "": 557,
+      "质量标志": 364,
+      "治疗方式": 236,
+      "临床事件": 178,
+      "诊断筛选": 71,
+      "评估标志": 69,
+      "流程标志": 37,
+      "业务条件": 35,
+      "科室筛选": 34,
+      "时间窗口": 34,
+      "结局事件": 33,
+      "人员筛选": 24,
+      "结果筛选": 19,
+      "分类筛选": 18,
+      "人群筛选": 12,
+      "TAG条件": 9,
+      "院区筛选": 2,
+      "标本筛选": 1,
+      "统计条件": 1
+    },
+    "summary_sheet": {
+      "合并总行数": "2034",
+      "modifier与HDW均已关联": "548",
+      "仅modifier存在": "772",
+      "仅HDW存在": "714",
+      "mapping列数": "8",
+      "HDW列数": "6",
+      "合并后总列数": "15"
+    }
+  }
+}

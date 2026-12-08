@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HDW-ETL 调试修复控制台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>HDW-ETL 调试修复控制台</h1>
+      <p>本地执行 DataFactory 导出、知识库校验、数据库回滚校验和回写计划。</p>
+    </div>
+    <div class="status-pill" id="serverStatus">本机模式</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <div class="section-title">
+        <h2>运行参数</h2>
+        <button type="button" class="ghost" id="resetBtn">清空</button>
+      </div>
+
+      <div class="grid two">
+        <label>
+          <span>专业</span>
+          <input id="profession" placeholder="例如：麻醉专业">
+        </label>
+        <label>
+          <span>指标编码</span>
+          <input id="indicatorCodes" placeholder="多个用逗号分隔">
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label>
+          <span>父作业 ID</span>
+          <input id="jobId" placeholder="优先填写，避免中文名称传参问题">
+        </label>
+        <label>
+          <span>父作业名称</span>
+          <input id="jobName" placeholder="已有 ID 时可不填">
+        </label>
+      </div>
+
+      <label>
+        <span>子转换名称</span>
+        <textarea id="transformNames" rows="2" placeholder="多个用逗号或换行分隔；不填则处理全部"></textarea>
+      </label>
+
+      <div class="grid two">
+        <label>
+          <span>已有 SQL 导出目录</span>
+          <input id="sqlDir" placeholder="可选：runs\xxx_sql_export">
+        </label>
+        <label>
+          <span>修复 SQL 目录</span>
+          <input id="repairDir" placeholder="第二次复跑时填写 repair_sql 目录">
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label>
+          <span>DF 配置文件</span>
+          <input id="dfConfig" value="config\df_login_config.json">
+        </label>
+        <label>
+          <span>数据库配置文件</span>
+          <input id="dbConfig" value="config\postgresql_connections.json">
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label>
+          <span>数据库连接名</span>
+          <input id="dbConnection" placeholder="可选，默认读取配置 default_connection">
+        </label>
+        <label>
+          <span>SQL 占位时间</span>
+          <input id="timestamp" value="1970-01-01 00:00:00">
+        </label>
+      </div>
+
+      <div class="switches">
+        <label class="check">
+          <input type="checkbox" id="skipRuntimeCheck">
+          <span>跳过数据库回滚校验</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="requireRuntimeCheck">
+          <span>数据库不可用时直接失败</span>
+        </label>
+        <label class="check danger">
+          <input type="checkbox" id="executeUpdate">
+          <span>执行 DF 回写</span>
+        </label>
+        <label class="check danger">
+          <input type="checkbox" id="executeDfDebug">
+          <span>触发 DF 设计器调试</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="runBtn">启动流水线</button>
+        <button type="button" class="secondary" id="refreshBtn">刷新任务</button>
+      </div>
+      <p class="hint">默认只生成工作区和 dry-run 计划。勾选危险动作前，请确认目标 DF 和数据库环境。</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>任务状态</h2>
+        <span id="activeJobLabel">未启动</span>
+      </div>
+      <div class="summary-grid">
+        <div>
+          <span>状态</span>
+          <strong id="jobStatus">-</strong>
+        </div>
+        <div>
+          <span>返回码</span>
+          <strong id="returnCode">-</strong>
+        </div>
+        <div>
+          <span>工作目录</span>
+          <strong id="workDir">-</strong>
+        </div>
+      </div>
+      <div class="report-links" id="reportLinks"></div>
+      <pre id="logBox">等待任务启动。</pre>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "note": "DF 作业清单未登记 WN_ 上传作业、但业务确认为三方中间库上传表的 HDW 表；ODS 层按设计跳过。2612 环境存在 WN_SSR_QCTAG_PROJ_TRANS（科技成果转化合同事实表）上传作业。",
+  "tables": [
+    "SSR_QCTAG_PROJ_TRANS"
+  ]
+}

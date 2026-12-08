@@ -1,0 +1,70 @@
+{
+  "name": "tag_data_source_decision_plan",
+  "source_file": "C:\\Users\\Administrator\\Desktop\\标签数据来源与判定方案_V2.xlsx",
+  "plan_sheet": "标签数据来源方案",
+  "anchor_sheet": "源表锚点约定",
+  "built_at": "2026-06-12T23:57:32",
+  "plan_columns": [
+    "标签代码",
+    "标签中文名",
+    "类别",
+    "分桶",
+    "数据获取方式",
+    "医学判定标准（原文）",
+    "依据规范/指南",
+    "数据落点（系统→文书/报告→段落/字段）",
+    "可落地判定标准与取数来源（按①②③拆分）",
+    "需沟通科室",
+    "建议（结构化节点/病历模板/系统改造）"
+  ],
+  "anchor_columns": [
+    "逻辑表名",
+    "来源系统(全称/映射码)",
+    "关键字段(含时间锚点)"
+  ],
+  "outputs": {
+    "records": "tag_data_source_decision_plan.records.jsonl",
+    "source_anchors": "tag_data_source_decision_plan.source_anchors.jsonl",
+    "code_index": "tag_data_source_decision_plan.code_index.json",
+    "category_index": "tag_data_source_decision_plan.category_index.json",
+    "bucket_index": "tag_data_source_decision_plan.bucket_index.json",
+    "acquisition_method_index": "tag_data_source_decision_plan.acquisition_method_index.json",
+    "department_index": "tag_data_source_decision_plan.department_index.json",
+    "logical_table_index": "tag_data_source_decision_plan.logical_table_index.json",
+    "source_anchor_index": "tag_data_source_decision_plan.source_anchor_index.json"
+  },
+  "stats": {
+    "record_count": 137,
+    "source_anchor_count": 35,
+    "tag_code_count": 137,
+    "category_counts": {
+      "质量标志": 67,
+      "治疗方式": 33,
+      "临床事件": 13,
+      "评估标志": 10,
+      "时间窗口": 6,
+      "诊断筛选": 4,
+      "业务条件": 1,
+      "TAG条件": 1,
+      "人员筛选": 1,
+      "流程标志": 1
+    },
+    "bucket_counts": {
+      "桶5治疗方式疗效": 35,
+      "桶3临床事件并发症": 25,
+      "桶4病历质控": 22,
+      "桶6评估分期": 18,
+      "桶2时间窗计算": 12,
+      "桶7专科器械操作成功": 12,
+      "桶8人员流程器官获取": 10,
+      "桶1诊断编码筛选": 3
+    },
+    "data_acquisition_method_counts": {
+      "C NLP解析": 58,
+      "D 多源关联": 42,
+      "B 时间差计算": 20,
+      "A 字典匹配": 17
+    },
+    "logical_table_index_count": 9
+  }
+}

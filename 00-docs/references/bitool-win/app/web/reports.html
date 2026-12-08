@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>统计报表 · BI-指标运维</title>
+<script>document.documentElement.setAttribute("data-theme", "light");document.documentElement.setAttribute("data-theme-mode", "light");</script>
+<link rel="stylesheet" href="/reports.css?v=20261208archive1" />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><img class="brand-logo" src="/assets/logo.svg" alt="" width="24" height="24" />BI-指标运维</div>
+    <div class="sys-tabs" id="sysTabs">
+      <button type="button" data-system="operation">运营决策</button>
+      <button type="button" data-system="quality" class="on">质量指标</button>
+      <button type="button" data-system="performance">绩效考核</button>
+    </div>
+    <div class="env-row">
+      <label>环境</label>
+      <select id="envSelect" title="统计环境"></select>
+    </div>
+    <nav class="nav">
+      <h4>统计报表</h4>
+      <a href="/reports.html" class="on"><span class="ico"></span>原子指标出数率</a>
+      <a href="/canvas-reports.html"><span class="ico"></span>菜单页面指标出数率</a>
+      <a href="/extracted-reports.html"><span class="ico"></span>已抽数指标出数率</a>
+      <a href="/reasonableness.html"><span class="ico"></span>指标数据合理性分析</a>
+    </nav>
+    <div class="side-foot"><span class="dot"></span><span id="sideStatus">统计只读，不影响工作台</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="head">
+      <div>
+        <div class="crumbs">统计报表 / <b>原子指标出数率</b></div>
+        <h1>原子指标出数率统计</h1>
+        <div class="meta" id="headMeta">正在加载…</div>
+      </div>
+      <div class="head-actions">
+        <div class="seg" role="tablist" aria-label="视图切换">
+          <a href="/" role="tab" aria-selected="false">工作台</a>
+          <a href="/reports.html" class="on" role="tab" aria-selected="true">统计报表</a>
+        </div>
+        <button class="hbtn" id="themeBtn" type="button">浅色</button>
+        <button class="hbtn" id="exportBtn" type="button">导出 CSV</button>
+        <button class="hbtn primary" id="refreshBtn" type="button">刷新统计</button>
+      </div>
+    </header>
+
+    <div class="filters">
+      <span class="field date-field">统计区间
+        <span class="date-range" id="dateRange">
+          <button class="date-range-btn" id="dateRangeBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
+            <svg class="cal-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.2" width="12" height="10.8" rx="2"/><path d="M2 6.6h12M5 1.6v3.2M11 1.6v3.2"/></svg>
+            <span id="dateRangeText">—</span>
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="calendar" id="calendar" role="dialog" aria-label="选择统计区间" hidden>
+            <div class="cal-presets" id="calPresets">
+              <button type="button" data-preset="7">近 7 天</button>
+              <button type="button" data-preset="30">近 30 天</button>
+              <button type="button" data-preset="month">本月</button>
+              <button type="button" data-preset="lastmonth">上月</button>
+              <button type="button" data-preset="quarter">当季</button>
+              <button type="button" data-preset="year">当年</button>
+            </div>
+            <div class="cal-head">
+              <button type="button" id="calPrev" aria-label="上个月">‹</button>
+              <b id="calTitle"></b>
+              <button type="button" id="calNext" aria-label="下个月">›</button>
+            </div>
+            <div class="cal-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-foot">
+              <span id="calHint">请选择开始日期</span>
+              <button type="button" class="cal-cancel" id="calCancel">取消</button>
+              <button type="button" class="cal-ok" id="calOk">确定</button>
+            </div>
+          </div>
+        </span>
+        <button class="hbtn primary" id="queryBtn" type="button">查询</button>
+        <button class="hbtn" id="archiveBtn" type="button" title="归档当前查询结果">归档</button>
+        <button class="hbtn" id="archivesBtn" type="button" title="打开历史归档">归档记录</button>
+      </span>
+    </div>
+
+    <div class="content">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2 rank-grid" id="rankGrid">
+        <section class="card" id="canvasTopRankCard">
+          <div class="card-h"><strong>出数率菜单排名-前五</strong></div>
+          <div class="rank" id="canvasTopRank"></div>
+        </section>
+        <section class="card" id="canvasRankCard">
+          <div class="card-h"><strong>出数率菜单排名-后五</strong></div>
+          <div class="rank" id="canvasRank"></div>
+        </section>
+      </div>
+      <div class="grid2 rank-grid" id="nonzeroRankGrid">
+        <section class="card" id="canvasNonzeroTopRankCard">
+          <div class="card-h"><strong>非零出数率菜单排名-前五</strong></div>
+          <div class="rank" id="canvasNonzeroTopRank"></div>
+        </section>
+        <section class="card" id="canvasNonzeroRankCard">
+          <div class="card-h"><strong>非零出数率菜单排名-后五</strong></div>
+          <div class="rank" id="canvasNonzeroRank"></div>
+        </section>
+      </div>
+      <div class="note" id="defNote"></div>
+
+      <section class="card menu-list-card" id="menuListCard">
+        <div class="menu-list-head">
+          <div class="menu-list-title">
+            <strong>菜单出数清单</strong>
+            <span class="menu-list-sub" id="menuListSub">尚未查询</span>
+          </div>
+          <div class="menu-list-tools">
+            <input type="search" id="menuListSearch" placeholder="搜索菜单名称或路径" />
+            <select id="menuListSort" title="排序">
+              <option value="menu" selected>菜单顺序</option>
+              <option value="rateDesc">全部出数率 ↓</option>
+              <option value="totalDesc">指标数 ↓</option>
+              <option value="nonRateDesc">非补录出数率 ↓</option>
+              <option value="nonzeroRateDesc">非零出数率 ↓</option>
+            </select>
+            <button class="hbtn" id="menuListExport" type="button">导出清单</button>
+            <button class="hbtn list-fullscreen-btn" id="menuListFullscreen" type="button" title="全屏查看" aria-label="全屏查看" aria-pressed="false">
+              <svg class="fs-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6M3 3l7 7M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7M15 21h6v-6M21 21l-7-7"/></svg>
+              <svg class="fs-collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h6V3M9 9 3 3M21 9h-6V3M15 9l6-6M3 15h6v6M9 15l-6 6M21 15h-6v6M15 15l6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="menu-list-filters">
+          <button class="chip on" type="button" data-menu-filter="all">全部 <b id="menuFilterAll">0</b></button>
+          <button class="chip" type="button" data-menu-filter="zero">零出数 <b id="menuFilterZero">0</b></button>
+          <button class="chip" type="button" data-menu-filter="supp">有补录 <b id="menuFilterSupp">0</b></button>
+          <span class="menu-list-warn" id="menuListWarn"></span>
+        </div>
+        <div class="table-scroll menu-list-scroll">
+          <table class="menu-list-table">
+            <colgroup>
+              <col style="width:26%" /><col style="width:5%" />
+              <col style="width:4%" /><col style="width:4%" /><col style="width:4.5%" /><col style="width:4.5%" /><col style="width:6%" />
+              <col style="width:4%" /><col style="width:4%" /><col style="width:4.5%" /><col style="width:4.5%" /><col style="width:6%" />
+              <col style="width:4%" /><col style="width:4%" /><col style="width:4.5%" /><col style="width:4.5%" /><col style="width:6%" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th rowspan="2">菜单</th>
+                <th rowspan="2" class="num">指标数</th>
+                <th colspan="5" class="ml-g-all ml-gstart">全部出数</th>
+                <th colspan="5" class="ml-g-non ml-gstart">非补录出数</th>
+                <th colspan="5" class="ml-g-supp ml-gstart" title="补录指标结果来自平台 paraCal 接口">补录数据</th>
+              </tr>
+              <tr>
+                <th class="ml-g-all ml-gstart num">应出</th><th class="ml-g-all num">有数</th><th class="ml-g-all num">出数率</th><th class="ml-g-all num" title="ADS 有数且结果值 ≠ 0 的指标数">非零数</th><th class="ml-g-all num" title="非零数 ÷ 应出">非零出数率</th>
+                <th class="ml-g-non ml-gstart num">应出</th><th class="ml-g-non num">有数</th><th class="ml-g-non num">出数率</th><th class="ml-g-non num" title="非补录指标中 ADS 有数且结果值 ≠ 0 的指标数">非零数</th><th class="ml-g-non num" title="非补录非零数 ÷ 非补录应出">非零出数率</th>
+                <th class="ml-g-supp ml-gstart num">补录数</th><th class="ml-g-supp num">已补录</th><th class="ml-g-supp num">补录率</th><th class="ml-g-supp num">非零数</th><th class="ml-g-supp num">非零出数率</th>
+              </tr>
+            </thead>
+            <tbody id="menuListBody"></tbody>
+            <tfoot id="menuListFoot"></tfoot>
+          </table>
+          <div class="empty-state hidden" id="menuListEmpty">当前筛选条件下没有菜单</div>
+        </div>
+        <div class="menu-list-foot">
+          <span>出数率 = 有数 ÷ 应出；“补录数据”仅统计 <b>是否补录类 = 是</b> 的指标。</span>
+          <span class="menu-list-foot-note" id="menuListFootNote">补录指标结果来自平台 paraCal 接口</span>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+
+<div class="modal" id="archiveModal" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
+  <div class="m-h">
+    <strong id="archiveTitle">归档记录</strong><span class="badge" id="archiveCount"></span>
+    <button class="x" id="archiveClose" type="button" aria-label="关闭">×</button>
+  </div>
+  <div class="m-b">
+    <div class="drill-filters">
+      <span id="archiveHint">归档当前环境与系统的历史查询结果；打开后以只读方式查看，点击“查询”返回实时结果。</span>
+    </div>
+    <div class="table-scroll">
+      <table class="detail-table">
+        <colgroup><col style="width:18%"/><col style="width:13%"/><col style="width:16%"/><col style="width:15%"/><col style="width:9%"/><col style="width:9%"/><col style="width:20%"/></colgroup>
+        <thead><tr><th>归档时间</th><th>报表</th><th>环境</th><th>统计区间</th><th>指标数</th><th>有数</th><th>操作</th></tr></thead>
+        <tbody id="archiveBody"></tbody>
+      </table>
+      <div class="empty-state hidden" id="archiveEmpty">暂无归档记录</div>
+    </div>
+  </div>
+  <div class="m-f"><span class="m-hint" id="archiveFootHint"></span><button class="hbtn" id="archiveCloseBtn" type="button">关闭</button></div>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="modal" id="drillModal" role="dialog" aria-modal="true" aria-labelledby="drillTitle">
+  <div class="m-h">
+    <strong id="drillTitle">指标明细</strong><span class="badge" id="drillCount"></span>
+    <button class="x" id="drillClose" type="button" aria-label="关闭">×</button>
+  </div>
+  <div class="m-b">
+    <div class="drill-filters">
+      <input type="search" id="menuSearch" placeholder="菜单查询" />
+      <select id="drillStatusFilter" title="按状态过滤">
+        <option value="">全部状态</option>
+        <option value="has">有数据</option>
+        <option value="zero">无数据</option>
+      </select>
+      <input type="search" id="indicatorSearch" placeholder="指标查询" />
+      <span id="drillHint"></span>
+      <button class="hbtn" id="drillExport" type="button">导出清单</button>
+    </div>
+    <div id="drillIndicatorView">
+      <div class="table-scroll">
+        <table class="detail-table">
+          <colgroup><col style="width:30%"/><col style="width:28%"/><col style="width:12%"/><col style="width:10%"/><col style="width:20%"/></colgroup>
+          <thead><tr><th>菜单</th><th>指标</th><th>指标值</th><th>状态</th><th>说明</th></tr></thead>
+          <tbody id="drillBody"></tbody>
+        </table>
+        <div class="empty-state hidden" id="drillEmpty">没有匹配的指标</div>
+      </div>
+      <div class="drill-pager" id="drillPager"></div>
+    </div>
+    <div id="drillCanvasView" class="hidden">
+      <div class="canvas-list" id="drillCanvasList"></div>
+      <div class="drill-pager" id="canvasPager"></div>
+    </div>
+  </div>
+  <div class="m-f"><span class="m-hint" id="drillFootHint"></span><button class="hbtn" id="drillCloseBtn" type="button">关闭</button></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/reports.js?v=20261208archive3"></script>
+</body>
+</html>

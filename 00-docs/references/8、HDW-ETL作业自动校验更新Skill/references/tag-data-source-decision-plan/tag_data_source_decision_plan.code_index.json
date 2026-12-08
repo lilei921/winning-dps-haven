@@ -1,0 +1,413 @@
+{
+  "_ablation_complete": [
+    117
+  ],
+  "_ablation_indication": [
+    113
+  ],
+  "_abx_rec_comply": [
+    42
+  ],
+  "_anhepatic_le60": [
+    9
+  ],
+  "_archive_complete": [
+    41
+  ],
+  "_asp1h": [
+    5
+  ],
+  "_atom_0c3a29": [
+    119
+  ],
+  "_atom_16158e": [
+    95
+  ],
+  "_atom_315b23": [
+    18
+  ],
+  "_atom_376e51": [
+    123
+  ],
+  "_atom_45fb99": [
+    118
+  ],
+  "_atom_5b71e4": [
+    40
+  ],
+  "_atom_76a51d": [
+    116
+  ],
+  "_atom_864371": [
+    96
+  ],
+  "_atom_99c6ba": [
+    19
+  ],
+  "_atom_eef17c": [
+    121
+  ],
+  "_atom_f2b29b": [
+    21
+  ],
+  "_bb24h": [
+    7
+  ],
+  "_bc_1trt": [
+    63
+  ],
+  "_bc_alnd_ge10": [
+    75
+  ],
+  "_bc_mrm_rt": [
+    74
+  ],
+  "_biliary_comp_1m": [
+    25
+  ],
+  "_biliary_comp_1y": [
+    27
+  ],
+  "_biliary_comp_6m": [
+    26
+  ],
+  "_blood_rec_comply": [
+    44
+  ],
+  "_cancer_pain_effect": [
+    97
+  ],
+  "_canpain_trt_eff": [
+    3
+  ],
+  "_cas_predrg_flag": [
+    93
+  ],
+  "_cc_1trt": [
+    64
+  ],
+  "_cc_adv": [
+    99
+  ],
+  "_cc_bracht": [
+    83
+  ],
+  "_cc_bracht_prec": [
+    84
+  ],
+  "_cc_early": [
+    98
+  ],
+  "_cc_ebrt": [
+    81
+  ],
+  "_cc_ebrt_prec": [
+    82
+  ],
+  "_cc_figostrat": [
+    107
+  ],
+  "_cc_rt_comp": [
+    24
+  ],
+  "_cc_sedlis": [
+    108
+  ],
+  "_cc_stdreg": [
+    89
+  ],
+  "_chemo_rec_comply": [
+    45
+  ],
+  "_chemo_record_complete": [
+    54
+  ],
+  "_cit_le12h": [
+    11
+  ],
+  "_cit_le24h": [
+    12
+  ],
+  "_cit_le6h": [
+    10
+  ],
+  "_consent_std": [
+    52
+  ],
+  "_copy_paste_issue": [
+    53
+  ],
+  "_crc_1chemo_1l": [
+    90
+  ],
+  "_crc_1dxmeta": [
+    101
+  ],
+  "_crc_1trt": [
+    65
+  ],
+  "_crc_anastleak": [
+    23
+  ],
+  "_crc_lndge12": [
+    76
+  ],
+  "_crc_noneoadj": [
+    91
+  ],
+  "_crc_unplan2nd": [
+    22
+  ],
+  "_ctmri_rec_comply": [
+    46
+  ],
+  "_culture_rec_comply": [
+    43
+  ],
+  "_diffrec": [
+    62
+  ],
+  "_donor_isch_le6h": [
+    8
+  ],
+  "_early_folliculitis": [
+    122
+  ],
+  "_ec_1trt": [
+    66
+  ],
+  "_ec_1trt_pathdx": [
+    109
+  ],
+  "_ec_dosege50": [
+    88
+  ],
+  "_ec_lndge15": [
+    77
+  ],
+  "_ec_neoadj_stgeval": [
+    110
+  ],
+  "_ec_precrt": [
+    85
+  ],
+  "_ec_radrt": [
+    87
+  ],
+  "_ecg10": [
+    4
+  ],
+  "_ecmo_wean_success": [
+    120
+  ],
+  "_ethics_approved": [
+    132
+  ],
+  "_flap_crisis_48h_id": [
+    124
+  ],
+  "_gc_1trt": [
+    67
+  ],
+  "_gc_lndge16": [
+    78
+  ],
+  "_hcc_1trt": [
+    68
+  ],
+  "_hcc_cnlcstrat": [
+    106
+  ],
+  "_hemolysis": [
+    17
+  ],
+  "_icc_1trt": [
+    69
+  ],
+  "_impl_ssi": [
+    39
+  ],
+  "_implant_rec_comply": [
+    49
+  ],
+  "_insulin_reduce": [
+    94
+  ],
+  "_ip_mr_staff": [
+    129
+  ],
+  "_lc_1trt": [
+    70
+  ],
+  "_lc_precrt": [
+    86
+  ],
+  "_lc_r0": [
+    80
+  ],
+  "_lc_s3": [
+    102
+  ],
+  "_lc_s4": [
+    103
+  ],
+  "_living_related_donor": [
+    136
+  ],
+  "_lv_advstg": [
+    104
+  ],
+  "_marginal_donor": [
+    135
+  ],
+  "_mdro_inf_1m": [
+    29
+  ],
+  "_mdro_inf_1w": [
+    28
+  ],
+  "_mdro_inf_1y": [
+    31
+  ],
+  "_mdro_inf_6m": [
+    30
+  ],
+  "_mr_coder": [
+    128
+  ],
+  "_multi_tumor_le3": [
+    115
+  ],
+  "_on_time": [
+    131
+  ],
+  "_op_mr_staff": [
+    130
+  ],
+  "_p2y12_1h": [
+    6
+  ],
+  "_path_rec_comply": [
+    47
+  ],
+  "_pc_1trt": [
+    71
+  ],
+  "_pc_mhspc": [
+    105
+  ],
+  "_postop_dose_verify": [
+    126
+  ],
+  "_ppci": [
+    1
+  ],
+  "_preop_tps": [
+    127
+  ],
+  "_preserv_culture_pos": [
+    137
+  ],
+  "_pri_diag_code_correct": [
+    56
+  ],
+  "_pri_diag_correct": [
+    55
+  ],
+  "_pri_surg_code_correct": [
+    58
+  ],
+  "_pri_surg_correct": [
+    57
+  ],
+  "_procurement_done": [
+    133
+  ],
+  "_rc_ladv": [
+    100
+  ],
+  "_rcc_1trt": [
+    72
+  ],
+  "_rejection_1m": [
+    33
+  ],
+  "_rejection_1w": [
+    32
+  ],
+  "_rejection_6m": [
+    34
+  ],
+  "_reopn": [
+    20
+  ],
+  "_report_72h": [
+    15
+  ],
+  "_resus_rec_timely": [
+    50
+  ],
+  "_round_rec_complete": [
+    51
+  ],
+  "_rt_rec_comply": [
+    48
+  ],
+  "_seed_effective": [
+    125
+  ],
+  "_seed_indication": [
+    112
+  ],
+  "_single_tumor_le5cm": [
+    114
+  ],
+  "_ssi_30d": [
+    38
+  ],
+  "_std_diag_use": [
+    61
+  ],
+  "_stemi12h": [
+    2
+  ],
+  "_surg_cd_corr": [
+    59
+  ],
+  "_surg_fill_corr": [
+    60
+  ],
+  "_surind": [
+    111
+  ],
+  "_tc_1trt": [
+    73
+  ],
+  "_transf": [
+    16
+  ],
+  "_tx_complete": [
+    134
+  ],
+  "_vasc_comp_1m": [
+    36
+  ],
+  "_vasc_comp_1w": [
+    35
+  ],
+  "_vasc_comp_3m": [
+    37
+  ],
+  "_wit_le10min": [
+    14
+  ],
+  "_wit_le1min": [
+    13
+  ],
+  "mod_lymph_node_dissection": [
+    79
+  ],
+  "mod_nonsurg_treatment_eval": [
+    92
+  ]
+}

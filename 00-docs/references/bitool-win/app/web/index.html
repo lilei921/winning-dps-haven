@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" id="themeColor" content="#f3f5f9" />
+    <title>BI-指标运维</title>
+    <script>document.documentElement.setAttribute("data-theme", "light");document.documentElement.setAttribute("data-theme-mode", "light");</script>
+    <link rel="stylesheet" href="/styles.css?v=20261205light2" />
+    <link rel="stylesheet" href="/redesign.css?v=20261119hide" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-heading">
+            <img class="brand-logo" src="/assets/logo.svg" alt="" width="24" height="24" />
+            <span class="brand-title">BI-指标运维</span>
+          </div>
+          <select class="system-select" id="systemSelect" aria-label="系统" title="系统">
+            <option value="operation">运营决策</option>
+            <option value="quality" selected>质量指标</option>
+            <option value="performance">绩效考核</option>
+          </select>
+          <div class="system-tabs" id="systemTabs" role="tablist" aria-label="系统切换">
+            <button type="button" role="tab" data-system-tab="operation" aria-selected="false">运营决策</button>
+            <button type="button" role="tab" data-system-tab="quality" aria-selected="true">质量指标</button>
+            <button type="button" role="tab" data-system-tab="performance" aria-selected="false">绩效考核</button>
+          </div>
+        </div>
+        <div class="sidebar-context">
+          <div class="toolbar-cluster environment-panel" aria-label="当前环境">
+            <span class="toolbar-label">环境</span>
+            <select id="environmentSelect" title="当前环境"></select>
+            <span class="environment-meta" id="environmentMeta">未加载</span>
+            <button class="link-button" id="openEnvironmentMenu" type="button">管理</button>
+          </div>
+          <div class="brand-controls">
+            <button class="canvas-menu-button" id="openCanvasMenu" type="button" aria-expanded="false" aria-controls="canvasMenu">
+              画布操作
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+            </button>
+            <div class="floating-menu canvas-menu" id="canvasMenu" aria-label="画布操作">
+              <button class="ghost-button reparse-canvas-button" id="reparseCanvasMenu" type="button">重新解析菜单</button>
+              <button class="ghost-button reparse-canvas-button" id="reparseCanvases" type="button">重新解析画布</button>
+            </div>
+          </div>
+          <div class="sidebar-tools">
+            <input id="menuSearch" type="search" placeholder="搜索画布名称" />
+          </div>
+        </div>
+        <div class="nav-head">
+          <span>画布</span>
+          <b id="canvasNavCount">0 个</b>
+          <span id="canvasNavIndicatorCount">0 项指标</span>
+        </div>
+        <div class="tree" id="canvasTree" tabindex="-1">
+          <div class="empty-cell">菜单加载中</div>
+        </div>
+        <div class="side-foot">
+          <span class="dot idle" id="sideSourceDot" aria-hidden="true"></span>
+          <span id="sideSourceText">数据源未检测</span>
+          <a class="case-workbench-link" href="/cases.html" target="_blank" rel="noopener">Case 工作台</a>
+        </div>
+      </aside>
+
+      <div
+        class="sidebar-resizer"
+        id="sidebarResizer"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="调整左侧菜单宽度"
+        title="拖拽调整左侧菜单宽度"
+      ></div>
+
+      <main class="workspace">
+        <header class="canvas-head">
+          <div class="canvas-head-main">
+            <div class="canvas-crumbs" id="canvasCrumbs">BI-指标运维</div>
+            <h1 class="canvas-title" id="canvasTitle">选择左侧画布开始</h1>
+            <div class="canvas-meta">
+              <span id="canvasMetricMeta"><b>0</b> 个原子指标</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span class="layer-chain" aria-label="四层链路"><i>ADS</i><em>→</em><i>DWS</i><em>→</em><i>HDW</i><em>→</em><i>ODS</i></span>
+              <span class="sep" aria-hidden="true"></span>
+              <span id="canvasLastRun">尚未校验</span>
+            </div>
+          </div>
+          <div class="canvas-head-actions">
+            <div class="workspace-switch ui-hidden" role="tablist" aria-label="工作区切换">
+              <button class="selected" id="showQcWorkspace" type="button" data-workspace-mode="qc" role="tab" aria-selected="true">校验</button>
+              <button id="showAcademyWorkspace" type="button" data-workspace-mode="academy" role="tab" aria-selected="false">指标学院</button>
+            </div>
+            <button class="head-button" id="openCaseDrawer" type="button" title="查看当前画布的 Case 状态、就绪门禁、问题与时间线">Case 状态</button>
+            <button class="head-button alert-badge ui-hidden" id="alertBadge" type="button" title="查看队列/Issue/调度告警">告警 <span id="alertCount">0</span></button>
+            <div class="theme-control">
+              <button class="head-button theme-button" id="openThemeMenu" type="button" aria-expanded="false" aria-controls="themeMenu" title="切换皮肤">
+                <span class="theme-icon" id="themeIcon" aria-hidden="true"></span>
+                <span id="themeLabel">浅色</span>
+              </button>
+              <div class="floating-menu theme-menu" id="themeMenu" role="menu" aria-label="皮肤">
+                <div class="theme-menu-title">皮肤</div>
+                <button type="button" role="menuitemradio" data-theme-mode="light" aria-checked="true"><span>浅色</span><b>✓</b></button>
+                <button type="button" role="menuitemradio" data-theme-mode="dark" aria-checked="false"><span>深色</span><b>✓</b></button>
+                <button type="button" role="menuitemradio" data-theme-mode="system" aria-checked="false"><span>跟随系统</span><b>✓</b></button>
+              </div>
+            </div>
+            <div class="view-switch" role="tablist" aria-label="视图切换">
+              <a href="/" class="selected" role="tab" aria-selected="true">工作台</a>
+              <a href="/reports.html" role="tab" aria-selected="false">统计报表</a>
+            </div>
+            <button class="head-button" id="openSettingsMenu" type="button" aria-expanded="false" aria-controls="settingsMenu">设置</button>
+          </div>
+        </header>
+
+        <section class="parambar" aria-label="当前画布操作">
+          <div class="workflow-bar">
+            <div class="workflow-row workflow-context-row">
+              <div class="sql-generate-menu">
+                <button class="ghost-button sql-menu-button" id="generateSqlMenuButton" type="button" aria-expanded="false" aria-controls="generateSqlMenu">
+                  生成四层 SQL
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+                </button>
+                <div class="floating-menu sql-generate-menu-list" id="generateSqlMenu" aria-label="生成四层计算SQL">
+                  <button id="generateLayerSql" type="button" title="生成当前画布的四层计算SQL">当前画布<span>生成当前画布的四层计算SQL</span></button>
+                  <button id="generateSystemLayerSql" type="button" title="生成当前系统全部画布指标的四层计算SQL">当前系统全部画布<span>生成当前系统全部画布指标的四层计算SQL</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="workflow-row workflow-action-row">
+              <div class="canvas-view-toggle" role="tablist" aria-label="视图切换">
+                <button id="showIssueView" type="button" role="tab" aria-selected="false">问题 <span id="issueCount" class="view-count">0</span></button>
+                <button id="showMatrixView" type="button" class="selected" role="tab" aria-selected="true">矩阵 <span id="matrixTotalCount" class="view-count">0</span></button>
+              </div>
+              <div class="primary-actions" aria-label="校验操作">
+                <div class="toolbar-cluster range-panel" aria-label="校验范围">
+                  <div class="range-fields">
+                    <label><span>开始</span><input id="startDate" type="date" value="2026-06-01" /></label>
+                    <span class="range-divider"></span>
+                    <label><span>结束</span><input id="endDate" type="date" value="2026-06-30" /></label>
+                  </div>
+                </div>
+                <div class="action-group execute-action-group" aria-label="校验执行">
+                  <button class="primary-button" id="runSelected" type="button">四端校验</button>
+                </div>
+                <div class="action-group search-action-group" aria-label="检索与查询">
+                  <input id="indicatorSearchInput" class="indicator-search-input" type="search" placeholder="搜索指标 / 原因" autocomplete="off" aria-label="检索下方列表" />
+                  <button class="ghost-button" id="querySavedQcResult" type="button" title="载入同条件保存的上次校验结果">上次结果</button>
+                  <button class="ghost-button ui-hidden" id="exportCases" type="button" title="导出当前环境的 Case 清单 CSV">导出</button>
+                </div>
+              </div>
+              <span class="metric ui-hidden">共 <strong id="metricTotal">0</strong> 项</span>
+            </div>
+          </div>
+          <input id="hospitalKey" type="hidden" value="-1" />
+          <input id="hospitalSoid" type="hidden" value="-1" />
+
+          <div class="floating-menu settings-menu" id="settingsMenu" aria-label="设置菜单">
+            <button id="openDatasourceDrawer" type="button">数据源维护</button>
+            <button id="openScriptSourceDrawer" type="button">脚本来源</button>
+            <button id="openDatafactoryJobs" type="button">DF作业清单</button>
+            <button id="openOdrJobs" type="button">ODR作业清单</button>
+            <button id="openIndicatorListMenu" type="button">指标清单</button>
+            <button id="openUpgradeNotes" type="button">升级内容</button>
+            <button id="openUserManual" type="button">使用手册</button>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="table-region" id="qcWorkspace">
+            <div class="issue-view ui-hidden" id="issueView" aria-live="polite"></div>
+            <div class="matrix-toolbar" id="matrixToolbar">
+              <div class="filter-chips" id="matrixFilterChips" role="tablist" aria-label="矩阵筛选">
+                <button type="button" class="selected" data-matrix-filter="all">全部 <b id="matrixAllCount">0</b></button>
+                <button type="button" data-matrix-filter="consistent">一致 <b id="matrixConsistentCount">0</b></button>
+                <button type="button" data-matrix-filter="inconsistent">不一致 <b id="matrixInconsistentCount">0</b></button>
+                <button type="button" data-matrix-filter="unrun">待校验 <b id="matrixUnrunCount">0</b></button>
+                <button type="button" data-matrix-filter="pending">待修复 <b id="matrixPendingCount">0</b></button>
+                <button type="button" data-matrix-filter="skipped">跳过 <b id="matrixSkippedCount">0</b></button>
+              </div>
+              <span class="matrix-count" id="matrixCount">显示 0 / 0</span>
+            </div>
+            <div class="table-scroll">
+              <table class="indicator-table">
+                <thead>
+                  <tr>
+                    <th class="col-indicator">指标</th>
+                    <th class="col-status">状态</th>
+                    <th class="col-layer">ADS层结果</th>
+                    <th class="col-layer">DWS层结果</th>
+                    <th class="col-layer">HDW层结果</th>
+                    <th class="col-layer">ODS层结果</th>
+                    <th class="col-drill">下钻明细SQL</th>
+                    <th class="col-ops">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="indicatorRows">
+                  <tr>
+                    <td colspan="8" class="empty-cell">请先选择左侧画布</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="run-dock" id="runDock" aria-live="polite">
+              <div class="run-dock-status">
+                <span class="run-dock-dot" id="runDockDot"></span>
+                <strong id="runDockLabel">尚未校验</strong>
+                <span class="run-dock-meta" id="runDockMeta">选择画布并运行后，这里显示本次结果摘要</span>
+                <span class="run-dock-meta" id="runDockQueue"></span>
+              </div>
+              <div class="run-dock-actions">
+                <div class="run-dock-track" aria-hidden="true"><span id="runDockBar"></span></div>
+                <button class="ghost-button" id="showRunResult" type="button">结果面板</button>
+              </div>
+            </div>
+            <div class="table-pagination" id="indicatorPagination">
+              <span id="indicatorPageInfo">共 0 条</span>
+              <div class="pagination-controls">
+                <label>每页
+                  <select id="indicatorPageSize">
+                    <option value="10">10</option>
+                    <option value="20" selected>20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                  </select>
+                </label>
+                <button class="ghost-button" id="prevIndicatorPage" type="button">上一页</button>
+                <span id="indicatorPageNo">1 / 1</span>
+                <button class="ghost-button" id="nextIndicatorPage" type="button">下一页</button>
+              </div>
+            </div>
+          </div>
+
+          <section class="academy-workspace ui-hidden" id="academyWorkspace" aria-label="指标学院指标血缘">
+            <div class="academy-empty">请先选择左侧画布</div>
+          </section>
+
+          <div
+            class="result-panel-resizer"
+            id="resultPanelResizer"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="调整校验结果区宽度"
+            title="拖拽调整校验结果区宽度"
+          ></div>
+
+          <button class="result-panel-restore ui-hidden" id="showResultPanel" type="button" title="显示校验进展快读">显示校验进展</button>
+
+          <aside class="result-panel" id="resultPanel">
+            <div class="panel-header">
+              <strong id="progressTitle">校验进展</strong>
+              <div class="panel-header-actions">
+                <span id="runStatus">未开始</span>
+                <button class="icon-button result-panel-hide" id="hideResultPanel" type="button" title="隐藏校验进展快读" aria-label="隐藏校验进展快读">隐藏</button>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="progressPercent">0%</span>
+              <span id="currentStep">等待操作</span>
+            </div>
+            <div class="panel-actions">
+              <button class="ghost-button" id="cancelRun" type="button" disabled>取消</button>
+              <a class="download-link disabled" id="downloadResult" href="#">下载结果</a>
+            </div>
+            <p class="panel-idle" id="resultPanelIdle">四端校验后，这里显示进度、结果摘要与日志；也可以点击“上次结果”载入同条件的历史校验结果。</p>
+            <div class="tabs">
+              <button class="tab active" data-tab="result" type="button">结果</button>
+              <button class="tab ui-hidden" data-tab="logs" type="button">日志</button>
+              <button class="tab ui-hidden" data-tab="layers" type="button">分层</button>
+              <button class="tab ui-hidden" data-tab="consistency" type="button">一致性</button>
+            </div>
+            <div id="resultTab" class="tab-body active">
+              <dl class="result-list ui-hidden" id="qcResultSummary">
+                <dt>指标总数</dt><dd id="summaryCount">0</dd>
+                <dt>异常指标</dt><dd id="abnormalCount">0</dd>
+                <dt>四层一致</dt><dd id="consistentCount">0</dd>
+                <dt>四层不一致</dt><dd id="inconsistentCount">0</dd>
+                <dt class="ui-hidden">输出目录</dt><dd id="outputPath" class="ui-hidden">-</dd>
+              </dl>
+              <div id="scriptGenerationResult" class="script-generation-result ui-hidden">等待脚本生成</div>
+            </div>
+            <pre id="logsTab" class="tab-body log-view ui-hidden"></pre>
+            <div id="layersTab" class="tab-body layer-list ui-hidden"></div>
+            <div id="consistencyTab" class="tab-body layer-list ui-hidden"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <section class="drawer wide" id="datasourceDrawer" aria-label="数据源维护">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <strong>数据源维护</strong>
+          <span class="drawer-environment-badge" id="datasourceEnvironmentBadge">当前环境：未加载</span>
+        </div>
+        <button class="icon-button" data-close type="button">x</button>
+      </div>
+      <label class="timeout-field">查询超时秒数 <input id="queryTimeout" value="60" /></label>
+      <div class="source-grid">
+        <fieldset>
+          <legend>ODR</legend>
+          <label>数据库类型
+            <select id="odrDbType">
+              <option value="postgresql">PostgreSQL</option>
+              <option value="doris">Doris</option>
+            </select>
+          </label>
+          <div class="field-row">
+            <label>主机 <input id="odrHost" /></label>
+            <label>端口 <input id="odrPort" value="5432" /></label>
+          </div>
+          <div class="field-row">
+            <label>库名 <input id="odrDatabase" /></label>
+            <label>schema <input id="odrSchema" /></label>
+          </div>
+          <div class="field-row equal">
+            <label>用户 <input id="odrUsername" /></label>
+            <label>密码 <input id="odrPassword" type="password" /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>HDW/ODS</legend>
+          <label>数据库类型
+            <select id="hdwDbType">
+              <option value="postgresql">PostgreSQL</option>
+              <option value="doris">Doris</option>
+              <option value="sqlserver">SQL Server</option>
+            </select>
+          </label>
+          <div class="field-row">
+            <label>主机 <input id="hdwHost" /></label>
+            <label>端口 <input id="hdwPort" value="5432" /></label>
+          </div>
+          <div class="field-row">
+            <label>库名 <input id="hdwDatabase" /></label>
+            <label>schema <input id="hdwSchema" /></label>
+          </div>
+          <div class="field-row equal">
+            <label>用户 <input id="hdwUsername" /></label>
+            <label>密码 <input id="hdwPassword" type="password" /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>DF 数据库</legend>
+          <div class="field-row">
+            <label>主机 <input id="dfDbHost" /></label>
+            <label>端口 <input id="dfDbPort" value="5432" /></label>
+          </div>
+          <div class="field-row">
+            <label>库名 <input id="dfDbDatabase" /></label>
+            <label>schema <input id="dfDbSchema" /></label>
+          </div>
+          <div class="field-row equal">
+            <label>用户 <input id="dfDbUsername" /></label>
+            <label>密码 <input id="dfDbPassword" type="password" /></label>
+          </div>
+        </fieldset>
+      </div>
+      <section class="datasource-validation" id="datasourceValidation" aria-label="数据源校验结果">
+        <div class="validation-title">校验结果</div>
+        <div class="validation-grid" id="datasourceValidationRows">
+          <div class="validation-empty">尚未校验</div>
+        </div>
+      </section>
+      <div class="drawer-actions">
+        <button class="ghost-button" id="validateDatasource" type="button">校验</button>
+        <button class="primary-button" id="saveDatasource" type="button">保存</button>
+      </div>
+    </section>
+
+    <section class="drawer script-source-drawer" id="scriptSourceDrawer" aria-label="脚本来源维护">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <strong>脚本来源</strong>
+          <span class="drawer-environment-badge" id="scriptSourceEnvironmentBadge">当前环境：未加载</span>
+        </div>
+        <button class="icon-button" data-close type="button">x</button>
+      </div>
+      <div class="validation-summary">
+        <strong>最新脚本获取</strong>
+        <span>运营决策用于获取 ADS/DWS/DIM 抽取脚本；质量指标和绩效考核可独立维护系统登录信息；数据工厂用于获取 HDW 层表抽取脚本。</span>
+      </div>
+      <div class="script-source-grid">
+        <fieldset>
+          <legend>运营决策</legend>
+          <label>IP/地址 <input id="scriptBiHost" placeholder="例如 https://10.1.1.1:8090" /></label>
+          <div class="field-row equal">
+            <label>账号 <input id="scriptBiUsername" /></label>
+            <label>密码 <input id="scriptBiPassword" type="password" /></label>
+          </div>
+          <label>版本 <select id="scriptBiVersion">
+            <option value="V2612">V2612</option>
+            <option value="V2604">V2604</option>
+            <option value="V2505">V2505</option>
+            <option value="V2410">V2410</option>
+          </select></label>
+          <label>当前机构 <select id="scriptBiOrgId" disabled title="机构选择暂未开放"><option value="">暂未启用</option></select></label>
+        </fieldset>
+        <fieldset>
+          <legend>质量指标</legend>
+          <label>IP/地址 <input id="scriptQualityHost" placeholder="例如 https://10.1.1.2:8090" /></label>
+          <div class="field-row equal">
+            <label>账号 <input id="scriptQualityUsername" /></label>
+            <label>密码 <input id="scriptQualityPassword" type="password" /></label>
+          </div>
+          <label>版本 <select id="scriptQualityVersion">
+            <option value="V2612">V2612</option>
+            <option value="V2604">V2604</option>
+            <option value="V2505">V2505</option>
+            <option value="V2410">V2410</option>
+          </select></label>
+          <label>当前机构 <select id="scriptQualityOrgId" disabled title="机构选择暂未开放"><option value="">暂未启用</option></select></label>
+        </fieldset>
+        <fieldset>
+          <legend>绩效考核</legend>
+          <label>IP/地址 <input id="scriptPerformanceHost" placeholder="例如 https://10.1.1.3:8090" /></label>
+          <div class="field-row equal">
+            <label>账号 <input id="scriptPerformanceUsername" /></label>
+            <label>密码 <input id="scriptPerformancePassword" type="password" /></label>
+          </div>
+          <label>版本 <select id="scriptPerformanceVersion">
+            <option value="V2612">V2612</option>
+            <option value="V2604">V2604</option>
+            <option value="V2505">V2505</option>
+            <option value="V2410">V2410</option>
+          </select></label>
+          <label>当前机构 <select id="scriptPerformanceOrgId" disabled title="机构选择暂未开放"><option value="">暂未启用</option></select></label>
+        </fieldset>
+        <fieldset>
+          <legend>数据工厂</legend>
+          <label>IP/地址 <input id="scriptDfHost" placeholder="例如 http://10.2.2.2:19033" /></label>
+          <div class="field-row equal">
+            <label>账号 <input id="scriptDfUsername" /></label>
+            <label>密码 <input id="scriptDfPassword" type="password" /></label>
+          </div>
+          <label>版本 <select id="scriptDfVersion">
+            <option value="V2612">V2612</option>
+            <option value="V2604">V2604</option>
+            <option value="V2505">V2505</option>
+            <option value="V2410">V2410</option>
+          </select></label>
+          <label>当前机构 <select id="scriptDatafactoryOrgId"><option value="">未选择机构</option></select></label>
+        </fieldset>
+        <fieldset class="wide">
+          <legend>source_sql 缓存</legend>
+          <label>存放目录 <input id="scriptSourceSqlDir" placeholder="例如 source_sql" /></label>
+          <div class="cache-options">
+            <label class="checkbox-label"><input id="scriptRefreshLatest" type="checkbox" />生成时强制刷新 source_sql</label>
+            <label class="checkbox-label"><input id="scriptNeverRefreshSourceSql" type="checkbox" />生成时永不刷新 source_sql（缺失抽取脚本时自动跳过）</label>
+            <label class="checkbox-label"><input id="scriptOptimizeGeneratedSql" type="checkbox" checked />SQL性能优化</label>
+          </div>
+        </fieldset>
+      </div>
+      <section class="datasource-validation" id="scriptSourceValidation" aria-label="脚本来源登录校验结果">
+        <div class="validation-title">登录校验结果</div>
+        <div class="validation-grid" id="scriptSourceValidationRows">
+          <div class="validation-empty">尚未校验</div>
+        </div>
+      </section>
+      <div class="drawer-actions">
+        <span class="drawer-note">密码以掩码展示，保存掩码值时会保留原密码。</span>
+        <button class="ghost-button" id="validateScriptSource" type="button">校验并保存</button>
+        <button class="primary-button" id="saveScriptSource" type="button">保存</button>
+      </div>
+    </section>
+
+    <div class="context-menu" id="canvasContextMenu">
+      <button id="reparseCurrentCanvasMenu" type="button">重新解析当前画布配置的指标</button>
+      <div class="context-menu-separator" role="separator"></div>
+      <button id="viewCanvasDependenciesMenu" type="button">查看当前画布指标的每层表及字段依赖列表</button>
+      <button id="viewLayerSqlMenu" type="button">查看原子指标每层计算sql</button>
+    </div>
+
+    <div class="context-menu" id="indicatorRowContextMenu">
+      <button id="regenerateLayerSqlMenu" type="button">重新生成当前指标四端计算sql</button>
+      <button id="generateCurrentPageLayerSqlMenu" type="button">生成当前页所有指标的四端计算sql</button>
+      <button id="generateCurrentPageFailedLayerSqlMenu" type="button">生成当前页所有失败节点的计算sql</button>
+      <div class="context-menu-separator" role="separator"></div>
+      <button id="checkCurrentIndicatorMenu" type="button">校验当前指标四端结果</button>
+      <button id="checkCurrentPageIndicatorsMenu" type="button">检验当前页指标四端结果</button>
+      <div class="context-menu-separator" role="separator"></div>
+      <button id="viewDwsDrilldownMenu" type="button">生成该指标的下钻明细查询sql</button>
+      <button id="exportPageDrilldownSqlMenu" type="button">生成当前页面所有指标的下钻明细查询sql</button>
+      <button id="saveQualityDrilldownMenu" type="button">更新该原子指标下钻明细sql</button>
+      <button id="saveQualityCanvasDrilldownMenu" type="button">更新该画布下所有原子指标下钻明细sql</button>
+    </div>
+
+    <div class="context-menu" id="datafactoryJobContextMenu">
+      <button id="fetchDatafactoryCurrentRowJobScriptsMenu" type="button">获取当前行作业抽取逻辑脚本</button>
+      <button id="fetchDatafactoryCurrentPageJobScriptsMenu" type="button">获取当前页作业抽取逻辑脚本</button>
+    </div>
+
+    <div class="context-menu" id="odrJobContextMenu">
+      <button id="fetchOdrCurrentRowJobScriptsMenu" type="button">获取当前行作业抽取逻辑脚本</button>
+      <button id="fetchOdrCurrentPageJobScriptsMenu" type="button">获取当前页作业抽取逻辑脚本</button>
+    </div>
+
+    <div class="context-menu" id="indicatorListContextMenu">
+      <button id="generateIndicatorListRowDrilldownMenu" type="button">生成当前指标的下钻sql</button>
+      <button id="updateIndicatorListRowDrilldownMenu" type="button">更新当前指标的下钻sql</button>
+      <div class="context-menu-separator" role="separator"></div>
+      <button id="generateIndicatorListPageDrilldownMenu" type="button">生成当前页所有指标的下钻sql</button>
+      <button id="updateIndicatorListPageDrilldownMenu" type="button">更新当前页所有指标的下钻sql</button>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <section class="drawer" id="alertDrawer" aria-label="运行告警">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <strong>运行告警</strong>
+          <span class="drawer-environment-badge" id="alertSubtitle">队列 / Issue / 调度</span>
+        </div>
+        <div class="drawer-actions">
+          <button class="ghost-button" id="refreshAlerts" type="button">刷新</button>
+          <button class="ghost-button" id="closeAlertDrawer" type="button">关闭</button>
+        </div>
+      </div>
+      <div class="alert-list" id="alertList"><p class="muted">正在加载…</p></div>
+    </section>
+
+    <section class="drawer wide" id="caseDrawer" aria-label="当前画布 Case 状态">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <strong>Case 状态</strong>
+          <span class="drawer-environment-badge" id="caseDrawerSubtitle">当前画布</span>
+        </div>
+        <button class="ghost-button" id="closeCaseDrawer" type="button">关闭</button>
+      </div>
+      <div class="case-drawer-body" id="caseDrawerBody">
+        <p class="muted">请先选择画布。</p>
+      </div>
+    </section>
+
+    <section class="modal" id="layerSqlModal" aria-label="原子指标每层计算SQL">
+      <div class="modal-header">
+        <div>
+          <strong>原子指标每层计算SQL</strong>
+          <small id="layerSqlMeta">未加载</small>
+        </div>
+        <button class="icon-button" id="closeLayerSqlModal" type="button">x</button>
+      </div>
+      <div class="modal-body" id="layerSqlBody">
+        <div class="empty-cell">右键左侧画布后查看</div>
+      </div>
+    </section>
+
+    <section class="modal compact drilldown-sql-modal" id="drilldownSqlModal" aria-label="下钻明细查询SQL">
+      <div class="modal-header">
+        <div>
+          <strong>下钻明细查询SQL</strong>
+          <small id="drilldownSqlMeta">未加载</small>
+        </div>
+        <button class="icon-button" id="closeDrilldownSqlModal" type="button">x</button>
+      </div>
+      <div class="modal-body" id="drilldownSqlBody">
+        <div class="empty-cell">右键原子指标生成下钻明细查询SQL</div>
+      </div>
+    </section>
+
+    <section class="modal canvas-dependency-modal" id="canvasDependencyModal" role="dialog" aria-modal="true" aria-labelledby="canvasDependencyTitle" aria-describedby="canvasDependencyMeta">
+      <div class="modal-header">
+        <div>
+          <div class="dependency-title-row">
+            <strong id="canvasDependencyTitle">当前画布指标的每层表及字段依赖列表</strong>
+            <span class="dependency-readonly-badge">只读分析</span>
+          </div>
+          <small id="canvasDependencyMeta">未加载</small>
+        </div>
+        <button class="icon-button" id="closeCanvasDependencyModal" type="button" aria-label="关闭">x</button>
+      </div>
+      <div class="modal-body canvas-dependency-body">
+        <div class="dependency-summary" id="canvasDependencySummary" aria-label="依赖统计"></div>
+        <div class="dependency-toolbar">
+          <div class="segmented dependency-view-switch" role="tablist" aria-label="展示模式">
+            <button class="selected" id="dependencySummaryViewTab" type="button" data-dependency-view="summary" role="tab" tabindex="0" aria-selected="true" aria-controls="canvasDependencyTable">按层汇总</button>
+            <button id="dependencyDictionaryViewTab" type="button" data-dependency-view="dictionary" role="tab" tabindex="-1" aria-selected="false" aria-controls="canvasDependencyTable">指标依赖字典</button>
+          </div>
+          <input id="dependencySearch" type="search" aria-label="搜索指标、表名或字段名" placeholder="搜索指标、表名或字段名" autocomplete="off" />
+          <select id="dependencyLayerFilter" aria-label="层级筛选">
+            <option value="">全部层级</option>
+            <option value="ADS">ADS</option><option value="DWS">DWS</option><option value="HDW">HDW</option><option value="ODS">ODS</option>
+          </select>
+          <select id="dependencyStatusFilter" aria-label="解析状态筛选">
+            <option value="">全部状态</option>
+            <option value="resolved">已解析</option><option value="partial">部分解析</option><option value="absent">缺少 SQL</option>
+          </select>
+          <button class="primary-button ui-hidden" id="exportDependencyExcel" type="button">导出 Excel</button>
+        </div>
+        <div class="dependency-layer-tabs" id="dependencyLayerTabs" role="tablist" aria-label="汇总层级">
+          <button class="selected" id="dependencyAdsTab" type="button" data-dependency-layer="ADS" role="tab" tabindex="0" aria-selected="true" aria-controls="canvasDependencyTable">ADS</button>
+          <button id="dependencyDwsTab" type="button" data-dependency-layer="DWS" role="tab" tabindex="-1" aria-selected="false" aria-controls="canvasDependencyTable">DWS</button>
+          <button id="dependencyHdwTab" type="button" data-dependency-layer="HDW" role="tab" tabindex="-1" aria-selected="false" aria-controls="canvasDependencyTable">HDW</button>
+          <button id="dependencyOdsTab" type="button" data-dependency-layer="ODS" role="tab" tabindex="-1" aria-selected="false" aria-controls="canvasDependencyTable">ODS</button>
+        </div>
+        <div class="dependency-table-scroll" id="canvasDependencyTable" role="tabpanel" aria-labelledby="dependencyAdsTab"></div>
+        <div class="table-pagination dependency-pagination" id="dependencyPagination">
+          <span id="dependencyPageInfo">共 0 条</span>
+          <div class="pagination-controls">
+            <label>每页 <select id="dependencyPageSize"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="100">100</option></select></label>
+            <button class="ghost-button" id="dependencyPrevPage" type="button">上一页</button>
+            <span id="dependencyPageNo">1 / 1</span>
+            <button class="ghost-button" id="dependencyNextPage" type="button">下一页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="modal datafactory-jobs-modal" id="datafactoryJobsModal" aria-label="DF作业清单">
+      <div class="modal-header">
+        <div>
+          <strong>DF作业清单</strong>
+          <small id="datafactoryJobsMeta">默认读取本地缓存，点击刷新并保存后从 DF 数据库更新</small>
+        </div>
+        <button class="icon-button" id="closeDatafactoryJobsModal" type="button">x</button>
+      </div>
+      <div class="modal-body datafactory-jobs-body datafactory-jobs-body-with-progress">
+        <div class="datafactory-jobs-toolbar">
+          <input id="datafactoryJobsSearch" type="search" placeholder="搜索父作业、子作业、作业ID或机构名称" />
+          <span id="datafactoryJobsCount" class="datafactory-jobs-count">共 0 条</span>
+          <button class="ghost-button" id="refreshDatafactoryJobs" type="button">刷新并保存</button>
+          <button class="ghost-button" id="fetchDatafactoryJobScripts" type="button" title="忽略已有脚本，重新获取并保存全部作业的抽取脚本">重新获取全部脚本</button>
+          <button class="ghost-button" id="fetchMissingDatafactoryJobScripts" type="button" title="只获取还没有抽取脚本的作业，已有脚本不重复获取">补齐缺失脚本</button>
+        </div>
+        <div class="job-script-progress ui-hidden" id="datafactoryJobScriptProgress">
+          <div class="job-script-progress-head">
+            <strong id="datafactoryJobScriptProgressText">等待 DF 抽取脚本任务</strong>
+            <span id="datafactoryJobScriptProgressPercent">0%</span>
+          </div>
+          <div class="mini-progress"><span id="datafactoryJobScriptProgressBar"></span></div>
+          <pre id="datafactoryJobScriptLogs" class="job-script-log"></pre>
+        </div>
+        <div class="datafactory-jobs-table-scroll">
+          <table class="datafactory-jobs-table">
+            <thead>
+              <tr>
+                <th>父作业名</th>
+                <th>子作业名</th>
+                <th>机构ID</th>
+                <th>机构名称</th>
+                <th>抽取脚本获取时间</th>
+              </tr>
+            </thead>
+            <tbody id="datafactoryJobsRows">
+              <tr>
+                <td colspan="5" class="empty-cell">未找到缓存时请点击刷新并保存</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-pagination job-list-pagination">
+          <span id="datafactoryJobsPageInfo">共 0 条</span>
+          <div class="pagination-controls">
+            <label>每页
+              <select id="datafactoryJobsPageSize">
+                <option value="20">20</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="200">200</option>
+              </select>
+            </label>
+            <button class="ghost-button" id="datafactoryJobsPrevPage" type="button">上一页</button>
+            <span id="datafactoryJobsPageNo">1 / 1</span>
+            <button class="ghost-button" id="datafactoryJobsNextPage" type="button">下一页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="modal datafactory-script-modal" id="datafactoryScriptModal" aria-label="DF作业抽取脚本">
+      <div class="modal-header">
+        <div>
+          <strong id="datafactoryScriptTitle">DF作业抽取脚本</strong>
+          <small id="datafactoryScriptMeta">双击 DF 作业清单行查看本地已保存脚本</small>
+        </div>
+        <button class="icon-button" id="closeDatafactoryScriptModal" type="button">x</button>
+      </div>
+      <div class="modal-body" id="datafactoryScriptBody">
+        <div class="empty-cell">请选择 DF 作业</div>
+      </div>
+    </section>
+
+    <section class="modal odr-jobs-modal" id="odrJobsModal" aria-label="ODR作业清单">
+      <div class="modal-header">
+        <div>
+          <strong>ODR作业清单</strong>
+          <small id="odrJobsMeta">按 ADS / DWS / DIM 类型管理 ODR 抽取脚本清单</small>
+        </div>
+        <button class="icon-button" id="closeOdrJobsModal" type="button">x</button>
+      </div>
+      <div class="modal-body datafactory-jobs-body odr-jobs-body">
+        <div class="datafactory-jobs-toolbar">
+          <select id="odrJobsTypeFilter" aria-label="ODR 作业类型筛选">
+            <option value="">全部类型</option>
+            <option value="ADS">ADS</option>
+            <option value="DWS">DWS</option>
+            <option value="DIM">DIM</option>
+          </select>
+          <input id="odrJobsSearch" type="search" placeholder="搜索类型、作业名、目标表、来源表" />
+          <span id="odrJobsCount" class="datafactory-jobs-count">共 0 条</span>
+          <button class="ghost-button" id="refreshOdrJobs" type="button">刷新并保存</button>
+          <button class="ghost-button" id="fetchOdrJobScripts" type="button" title="忽略已有脚本，重新获取并保存全部作业的抽取脚本">重新获取全部脚本</button>
+          <button class="ghost-button" id="fetchMissingOdrJobScripts" type="button" title="只获取还没有抽取脚本的作业，已有脚本不重复获取">补齐缺失脚本</button>
+        </div>
+        <div class="job-script-progress ui-hidden" id="odrJobScriptProgress">
+          <div class="job-script-progress-head">
+            <strong id="odrJobScriptProgressText">等待 ODR 抽取脚本任务</strong>
+            <span id="odrJobScriptProgressPercent">0%</span>
+          </div>
+          <div class="mini-progress"><span id="odrJobScriptProgressBar"></span></div>
+          <pre id="odrJobScriptLogs" class="job-script-log"></pre>
+        </div>
+        <div class="datafactory-jobs-table-scroll">
+          <table class="datafactory-jobs-table odr-jobs-table">
+            <thead>
+              <tr>
+                <th>类型</th>
+                <th>作业名</th>
+                <th>节点名称</th>
+                <th>目标表</th>
+                <th>来源表</th>
+                <th>作业ID</th>
+                <th>抽取脚本获取时间</th>
+              </tr>
+            </thead>
+            <tbody id="odrJobsRows">
+              <tr>
+                <td colspan="7" class="empty-cell">前端预览数据加载中</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-pagination job-list-pagination">
+          <span id="odrJobsPageInfo">共 0 条</span>
+          <div class="pagination-controls">
+            <label>每页
+              <select id="odrJobsPageSize">
+                <option value="20">20</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="200">200</option>
+              </select>
+            </label>
+            <button class="ghost-button" id="odrJobsPrevPage" type="button">上一页</button>
+            <span id="odrJobsPageNo">1 / 1</span>
+            <button class="ghost-button" id="odrJobsNextPage" type="button">下一页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="modal indicator-list-modal" id="indicatorListModal" aria-label="指标清单">
+      <div class="modal-header">
+        <div>
+          <strong>指标清单</strong>
+          <small id="indicatorListMeta">从平台指标定义库获取；未取用时请点击“从平台刷新”</small>
+        </div>
+        <button class="icon-button" id="closeIndicatorListModal" type="button">x</button>
+      </div>
+      <div class="modal-body datafactory-jobs-body odr-jobs-body">
+        <div class="datafactory-jobs-toolbar">
+          <input id="indicatorListSearch" type="search" placeholder="检索指标编码、名称、分类" />
+          <select id="indicatorListTypeFilter" aria-label="按类型过滤">
+            <option value="">类型：全部</option>
+            <option value="原子">原子</option>
+            <option value="派生">派生</option>
+            <option value="复合">复合</option>
+          </select>
+          <select id="indicatorListDrilldownFilter" aria-label="按下钻明细SQL过滤">
+            <option value="">下钻明细SQL：全部</option>
+            <option value="maintained">已维护</option>
+            <option value="unmaintained">未维护</option>
+          </select>
+          <span id="indicatorListCount" class="datafactory-jobs-count">共 0 条</span>
+          <button class="ghost-button" id="refreshIndicatorList" type="button">从平台刷新</button>
+        </div>
+        <div class="datafactory-jobs-table-scroll">
+          <table class="datafactory-jobs-table indicator-list-table">
+            <thead>
+              <tr>
+                <th>指标编码</th>
+                <th>指标名称</th>
+                <th>业务域</th>
+                <th>类型</th>
+                <th>下钻明细SQL</th>
+                <th>状态</th>
+                <th>更新时间</th>
+              </tr>
+            </thead>
+            <tbody id="indicatorListRows">
+              <tr>
+                <td colspan="7" class="empty-cell">当前环境还没有指标清单缓存，请点击“从平台刷新”</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-pagination job-list-pagination">
+          <span id="indicatorListPageInfo">共 0 条</span>
+          <div class="pagination-controls">
+            <label>每页
+              <select id="indicatorListPageSize">
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="200">200</option>
+                <option value="500">500</option>
+              </select>
+            </label>
+            <button class="ghost-button" id="indicatorListPrevPage" type="button">上一页</button>
+            <span id="indicatorListPageNo">1 / 1</span>
+            <button class="ghost-button" id="indicatorListNextPage" type="button">下一页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="modal odr-script-modal" id="odrScriptModal" aria-label="ODR作业抽取脚本">
+      <div class="modal-header">
+        <div>
+          <strong id="odrScriptTitle">ODR作业抽取脚本</strong>
+          <small id="odrScriptMeta">双击 ODR 作业清单行查看本地已保存脚本</small>
+        </div>
+        <button class="icon-button" id="closeOdrScriptModal" type="button">x</button>
+      </div>
+      <div class="modal-body" id="odrScriptBody">
+        <div class="empty-cell">请选择 ODR 作业</div>
+      </div>
+    </section>
+
+    <section class="modal manual-modal" id="userManualModal" aria-label="使用手册">
+      <div class="modal-header">
+        <div>
+          <strong>使用手册</strong>
+          <small>指标四层计算 SQL 校验工具</small>
+        </div>
+        <button class="icon-button" id="closeUserManualModal" type="button">x</button>
+      </div>
+      <div class="modal-body">
+        <div class="manual-content">
+          <section class="manual-workflow" aria-labelledby="manualWorkflowTitle">
+            <div class="manual-workflow-heading">
+              <div>
+                <span class="manual-workflow-kicker">推荐使用顺序</span>
+                <h3 id="manualWorkflowTitle">从环境配置到结果交付</h3>
+              </div>
+              <p>首次使用按 1–7 完整执行；日常复查可从第 6 步直接载入上次结果，或重新执行校验。</p>
+            </div>
+            <ol class="manual-workflow-steps" aria-label="工具使用流程">
+              <li>
+                <span class="manual-workflow-number">1</span>
+                <strong>选择环境</strong>
+                <small>在左栏“环境”选择测试或生产环境；每套环境独立保存配置、画布、缓存和结果。</small>
+                <figure class="manual-workflow-shot focus-left">
+                  <img src="assets/manual/environment-and-scope.png?v=20261119overlap" alt="左栏环境选择与当前画布工作台" width="1440" height="720" loading="lazy" decoding="async" />
+                  <figcaption>左栏选择环境</figcaption>
+                </figure>
+              </li>
+              <li>
+                <span class="manual-workflow-number">2</span>
+                <strong>配置并校验连接</strong>
+                <small>右上角“设置”进入数据源维护和脚本来源，逐项校验数据库与系统登录。</small>
+                <figure class="manual-workflow-shot focus-top-right">
+                  <img src="assets/manual/settings-menu.png?v=20261119overlap" alt="右上角设置菜单" width="1440" height="720" loading="lazy" decoding="async" />
+                  <figcaption>右上角“设置”维护连接</figcaption>
+                </figure>
+              </li>
+              <li>
+                <span class="manual-workflow-number">3</span>
+                <strong>更新作业与脚本</strong>
+                <small>在“设置 - DF作业清单 / ODR作业清单”刷新清单并获取最新抽取脚本。</small>
+                <figure class="manual-workflow-shot focus-center">
+                  <img src="assets/manual/odr-job-list.png?v=20261119overlap" alt="ODR 作业清单与抽取脚本操作" width="1440" height="720" loading="lazy" decoding="async" />
+                  <figcaption>刷新并保存作业清单</figcaption>
+                </figure>
+              </li>
+              <li>
+                <span class="manual-workflow-number">4</span>
+                <strong>选择系统与画布</strong>
+                <small>左栏切换系统、搜索画布、展开分组；画布头会显示当前菜单路径、指标数和上次校验。</small>
+                <figure class="manual-workflow-shot focus-left">
+                  <img src="assets/manual/environment-and-scope.png?v=20261119overlap" alt="左栏系统与画布导航、画布头" width="1440" height="720" loading="lazy" decoding="async" />
+                  <figcaption>选择画布并确认上下文</figcaption>
+                </figure>
+              </li>
+              <li>
+                <span class="manual-workflow-number">5</span>
+                <strong>生成四层 SQL</strong>
+                <small>工具栏“生成四层 SQL”可选择当前画布或当前系统全部画布；失败项会按根因进入问题视图。</small>
+                <figure class="manual-workflow-shot focus-code">
+                  <img src="assets/manual/four-layer-sql.png?v=20261119overlap" alt="四层计算 SQL 页签弹窗" width="1440" height="720" loading="lazy" decoding="async" />
+                  <figcaption>生成后查看四层 SQL</figcaption>
+                </figure>
+              </li>
+              <li>
+                <span class="manual-workflow-number">6</span>
+                <strong>设置范围并校验</strong>
+                <small>设置开始/结束日期，点击日期后的“四端校验 · N 项”，或对单个指标执行四端校验。</small>
+                <figure class="manual-workflow-shot focus-top-right">
+                  <img src="assets/manual/environment-and-scope.png?v=20261119overlap" alt="工具栏日期范围与四端校验按钮" width="1440" height="720" loading="lazy" decoding="async" />
+                  <figcaption>日期范围后点击四端校验</figcaption>
+                </figure>
+              </li>
+              <li>
+                <span class="manual-workflow-number">7</span>
+                <strong>核对并交付结果</strong>
+                <small>在问题视图修复、矩阵视图筛选核对，查看四层 SQL/下钻明细后下载结果。</small>
+                <figure class="manual-workflow-shot focus-code">
+                  <img src="assets/manual/sql-review.png?v=20261119overlap" alt="矩阵状态、层级结果与筛选" width="1440" height="720" loading="lazy" decoding="async" />
+                  <figcaption>核对四层结果并交付</figcaption>
+                </figure>
+              </li>
+            </ol>
+            <div class="manual-workflow-note">
+              <strong>日常最短路径</strong>
+              <span>脚本未变化时：左栏选环境和画布 → 设置日期 → 四端校验或载入上次结果 → 核对并下载。</span>
+            </div>
+          </section>
+          <section class="manual-section">
+            <h3>1. 启动与环境选择</h3>
+            <ul>
+              <li>macOS 在工具目录执行 <code>./run.sh</code>，Windows 双击 <code>start-windows.bat</code>；浏览器访问 <code>http://127.0.0.1:8765/</code>。</li>
+              <li>在左栏“环境”选择测试或生产环境。切换后数据源、脚本来源、画布、作业缓存、抽取脚本和校验结果都会切换到该环境。</li>
+              <li>点击环境右侧“管理”，可新增、编辑、复制或删除环境；复制会同时复制当前环境运行数据。</li>
+              <li>界面固定使用浅色；皮肤切换入口已隐藏。</li>
+              <li>左栏底部“Case 工作台”进入交付案例、就绪门禁、问题、证据和时间线页面；Case 工作台同样使用浅色界面。</li>
+              <li>环境数据统一保存在 <code>runtime_data/env/&lt;环境key&gt;/</code>，日常使用无需手工维护旧的 <code>input</code>、<code>source_sql</code>、<code>output</code> 目录。</li>
+            </ul>
+          </section>
+          <section class="manual-section">
+            <h3>2. 数据源与脚本来源</h3>
+            <ul>
+              <li>点击右上角“设置 - 数据源维护”，维护 ODR、HDW/ODS 和 DF 数据库三组独立连接；当前环境标识会显示在标题旁。</li>
+              <li>ADS、DWS 默认使用 ODR；HDW、ODS 默认使用 HDW/ODS。HDW/ODS 支持 PostgreSQL、Doris 或 SQL Server，选择类型后端口会自动带出默认值。</li>
+              <li>点击“设置 - 脚本来源”，维护运营决策、质量指标、绩效考核和数据工厂的地址、账号和密码；地址必须包含 <code>http://</code> 或 <code>https://</code>。</li>
+              <li>运营决策用于获取 ADS/DWS/DIM 抽取脚本；质量指标和绩效考核支持独立登录校验；数据工厂用于获取 HDW 层表抽取脚本。</li>
+              <li>数据工厂版本 <code>V2604</code> 及以上使用新 DF 作业逻辑（<code>etl_job</code> / <code>etl_task</code>、<code>/dataintegration</code> 接口），<code>V2604</code> 以下使用旧 DF 逻辑（<code>datatransfer_job</code>、<code>/dataIntegration</code> 接口）。</li>
+              <li>保存前执行“校验”或“校验并保存”。校验结果会显示在抽屉底部；失败时给出具体数据库连接或登录错误。</li>
+              <li>密码以掩码显示；保存掩码值时会保留原密码，不会把掩码写入配置。</li>
+            </ul>
+          </section>
+          <section class="manual-section">
+            <h3>3. 更新作业与抽取脚本缓存</h3>
+            <ul>
+              <li>在“设置 - DF作业清单”中点击“刷新并保存”，从 DF 数据库更新父子作业关系；“重新获取全部脚本”忽略已有脚本全量重取，“补齐缺失脚本”只获取还没有脚本的作业；也可右键当前作业或本页获取，双击作业可查看已保存脚本。</li>
+              <li>在“设置 - ODR作业清单”中按 ADS、DWS、DIM 过滤作业，刷新清单后可用“重新获取全部脚本”全量获取，或用“补齐缺失脚本”只补没有脚本的作业；也可右键当前作业或本页获取，双击可查看脚本。</li>
+              <li>在“设置 - 指标清单”中查看平台指标定义库，支持按编码、名称、分类检索；首次使用或需要最新数据时点“从平台刷新”。</li>
+              <li>脚本获取任务会显示进度和日志；结果只写入当前环境的 <code>source_sql</code> 缓存。</li>
+            </ul>
+          </section>
+          <section class="manual-section">
+            <h3>4. 更新画布与指标</h3>
+            <ul>
+              <li>左栏顶部是“运营决策 / 质量指标 / 绩效考核”三段系统切换；切换系统会重新加载该系统画布。</li>
+              <li>“画布操作”菜单提供“重新解析菜单”和“重新解析画布”。“重新解析菜单”只刷新菜单层级、画布名称和画布 ID，不覆盖已有指标及四层 SQL。</li>
+              <li>“重新解析画布”会读取全部可用画布及配置指标，递归展开原子指标；未变化指标会保留已有四层 SQL，执行前请确认覆盖提示。</li>
+              <li>右键左侧画布，可只重新解析当前画布，或查看“当前画布指标的每层表及字段依赖列表”；依赖列表支持按层汇总、指标依赖字典、搜索筛选和导出 Excel。</li>
+              <li>画布搜索支持按目录名、菜单标题和菜单路径过滤；画布分组和每一项右侧显示指标数。</li>
+              <li>画布头会显示当前菜单路径、画布标题、原子指标数、ADS→DWS→HDW→ODS 链路和上次校验摘要；左侧切换画布后以画布头为准确认上下文。</li>
+              <li>接口中新增的空画布也会显示；本次菜单已移除的旧画布只会隐藏，磁盘目录和人工脚本不会删除。</li>
+            </ul>
+          </section>
+          <section class="manual-section">
+            <h3>5. 生成四层计算 SQL</h3>
+            <ul>
+              <li>选择画布后点击工具栏“生成四层 SQL”，下拉提供“当前画布”和“当前系统全部画布”两个范围；当前系统会按菜单顺序串行处理，单个画布失败不阻断后续画布。</li>
+              <li>单指标或页面级重生成：右键原子指标，或点击行末“⋯ - 重新生成四端 SQL”；“更多操作”里还可选择当前页全部指标或当前页所有失败节点。</li>
+              <li>生成过程按“脚本来源”设置决定是否强制刷新或永不刷新 source_sql；任务进度显示在底部运行坞，进度、日志和生成步骤在右侧“结果面板”中查看，可随时取消剩余任务。</li>
+              <li>生成阶段只调用 BI/DataFactory 接口获取脚本并回填画布明细，不会通过外部 API 执行校验 SQL。</li>
+              <li>生成后点击行末“SQL”，在“原子指标每层计算SQL”弹窗中切换 ADS / DWS / HDW / ODS 页签；每层显示依赖表、替换了当前时间参数的 SQL 和“复制脚本”，未生成的层会置灰。</li>
+              <li>双击矩阵中某层结果格可直接打开该层 SQL；点击依赖表名可补取并查看对应抽取脚本。</li>
+            </ul>
+          </section>
+          <section class="manual-section">
+            <h3>6. 四端校验（批量校验）</h3>
+            <ul>
+              <li>在左栏选择画布，设置工具栏的开始时间和结束时间；校验范围最多 31 天，超出时会提示并阻止提交。</li>
+              <li>点击结束日期后的“四端校验 · N 项”，工具会执行当前画布内每个原子指标的 ADS、DWS、HDW、ODS 四层 SQL。</li>
+              <li>单个指标校验：点击行末“⋯ - 该指标四端校验”，只执行该指标四层 SQL；它与顶部四端校验使用同一套结果链路，不再单独提供“校验四端结果”入口。</li>
+              <li>页面级批量操作在“⋯ - 更多操作”中：生成当前页全部/失败节点 SQL、检验当前页指标四端结果。</li>
+              <li>同一环境、画布、开始时间、结束时间和参数下，校验完成后会自动保存结果；点击工具栏“上次结果”可载入同条件历史结果，不重新执行数据库 SQL。</li>
+              <li>运行过程中底部运行坞显示状态、进度和本次摘要；点击“结果面板”查看指标总数、异常指标、四层一致/不一致、日志和分层结果。</li>
+              <li>运行中才启用“取消”；结束后禁用，避免误以为可以取消已完成任务。</li>
+            </ul>
+          </section>
+          <section class="manual-section">
+            <h3>7. 结果、SQL 与下钻明细</h3>
+            <ul>
+              <li>工具栏“问题 / 矩阵”切换两种工作模式：问题负责修复，矩阵负责核对数值。</li>
+              <li>问题视图按根因聚合（引用 DIM_* 维表、上游未生成、缺少 source_sql 等）。组头显示影响层、项数和修复建议；行内“详情”打开修复建议，“重新生成”或组头“批量重新生成”提交脚本生成。不可追溯属于「按设计不生成」，不进入待修复列表。</li>
+              <li>矩阵列：指标 / 状态 / ADS层结果 / DWS层结果 / HDW层结果 / ODS层结果 / 下钻明细SQL / 操作。</li>
+              <li>状态列：待校验、一致、不一致、待修复、跳过、部分结果。层级列中“已生成”表示脚本就绪但尚未校验，“未生成”表示脚本缺失，“跳过”“中间库、不生成”“不可追溯”“空值”分别表示设计跳过、三方中间库上传表按设计不生成、上游不可追溯和执行成功但结果为空；含不可追溯层的指标行状态记为“待校验”，不计入待修复。</li>
+              <li>矩阵筛选条：全部 / 一致 / 不一致 / 待校验 / 待修复 / 跳过；计数与当前指标状态同步。工具栏“搜索指标 / 原因”在问题和矩阵模式都生效。</li>
+              <li>行末“SQL”打开该指标四层 SQL 页签；“⋯”提供该指标四端校验、重新生成四端 SQL、生成下钻明细 SQL 和更多操作。</li>
+              <li>某层结果为 0 或为空时，页面会展示查询表 SQL 涉及数据量；数据量不为 0 但结果异常时，会展示不满足的过滤条件，并用“空值”或零值原因标签提示。</li>
+              <li>“下钻明细SQL”列展示未生成 / 已生成 / 已更新到系统三态。双击可查看已保存的下钻 SQL；生成只保存到本地，不写入指标系统，更新后状态变为“已更新到系统”。</li>
+              <li>“更多操作”是旧版完整菜单：可按当前页批量生成/校验，也可把单指标或整画布下钻 SQL 写回指标系统；整画布任务会跳过常量指标并显示逐项日志。</li>
+              <li>下钻 SQL 保存到当前环境配置的 BI Server；目标环境未部署新版保存接口时，工具会自动回退旧版接口，并保留时间、医院和科室筛选参数。</li>
+              <li>右侧“结果面板”的“下载结果”可导出本次校验结果；“指标学院”提供当前画布原子指标的口径、四层链路、字段映射、SQL 对照和异常诊断。</li>
+            </ul>
+          </section>
+          <section class="manual-section">
+            <h3>8. 注意事项</h3>
+            <ul>
+              <li>批量校验独立运行，不依赖外部 executeQuery 接口执行 SQL；运行前请确认当前环境和数据源正确。</li>
+              <li>四层 SQL 生成会调用运营决策/数据工厂 API 获取最新脚本，并用 DF 数据库查询子作业元数据；批量校验使用“数据源维护”中的数据库连接直接执行 SQL。</li>
+              <li>“已生成”只代表脚本已回填，必须执行四端校验后才会产生四层结果值；不要把脚本状态当作校验结果。</li>
+              <li>补录指标已从中间原子指标列表过滤，不参与列表行操作和当前画布批量校验。</li>
+              <li>环境切换或手工修改当前环境运行文件后，建议刷新页面并重新选择系统和画布。</li>
+              <li>界面固定使用浅色，不再保存皮肤设置。</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="modal upgrade-notes-modal" id="upgradeNotesModal" aria-label="升级内容">
+      <div class="modal-header">
+        <div>
+          <strong>升级内容</strong>
+          <small>当前版本：V1.1.0</small>
+        </div>
+        <button class="icon-button" id="closeUpgradeNotesModal" type="button">x</button>
+      </div>
+      <div class="modal-body">
+        <div class="upgrade-notes-content">
+          <div class="upgrade-current-version">当前版本号：V1.1.0</div>
+          <section class="manual-section upgrade-version-list">
+            <h3>版本升级清单</h3>
+            <div class="upgrade-version-item">
+              <div class="upgrade-version-head">
+                <strong>V1.1.0</strong>
+                <span>本次升级内容</span>
+              </div>
+              <ul>
+                <li>新增多环境隔离管理：测试、生产等环境可独立维护数据源、脚本来源、画布、作业缓存和校验结果，并支持新增、复制、重命名、切换和删除环境。</li>
+                <li>升级画布同步能力：支持分别重新解析菜单、全部画布和当前画布；菜单刷新不会覆盖已有指标与四层 SQL，失效画布只隐藏不删除，历史目录按画布 ID 安全去重。</li>
+                <li>新增当前系统全部画布四层 SQL 批量生成，按菜单顺序串行处理并逐画布回填；单个画布失败不影响后续任务，同时保留单指标、当前页和失败节点的局部生成入口。</li>
+                <li>完善 DF/ODR 作业管理：支持刷新作业清单，按全部、本页或单个作业获取抽取脚本，查看本地脚本，并把清单与 source_sql 缓存隔离到当前环境。</li>
+                <li>完善校验执行与结果复用：支持当前画布、当前指标和当前页校验，按环境及校验范围保存和查询历史结果，并增强零值、空值、不可追溯和脚本未生成原因展示。</li>
+                <li>新增 DWS 明细下钻和回算：按当前校验条件查询患者、就诊及业务明细，展示明细粒度，并核对明细回算结果与 DWS 指标值。</li>
+                <li>下钻 SQL 更新扩展至运营决策、质量指标和绩效考核，支持单指标与整画布批量更新；目标环境缺少新版保存接口时自动回退旧版接口。</li>
+                <li>结果列表新增“下钻明细SQL”列，按未生成、已生成、已更新到系统三态展示；双击已生成的单元格可弹框查看下钻明细查询 SQL，并可直接查看 DWS 明细数据核对回算值。</li>
+                <li>新增“生成该指标的下钻明细查询sql”和“生成当前页面所有指标的下钻明细查询sql”两个右键入口：均只生成并保存到本地，不写入指标系统。</li>
+                <li>增强画布解析和四层 SQL 生成可靠性：兼容多 screen、租户前缀、多指标代码及接口降级场景，强化跨层字段血缘、别名作用域、临时表链路、聚合和窗口去重处理，无法证明的 SQL 不再强行交付。</li>
+                <li>更新内置使用手册和启动兼容性：手册按最新完整操作流程重写，macOS 启动优先复用项目 <code>.venv</code>，Windows 便携包继续支持无本机 Python 环境运行。</li>
+              </ul>
+            </div>
+            <div class="upgrade-version-item">
+              <div class="upgrade-version-head">
+                <strong>V1.0.3</strong>
+                <span>历史升级内容</span>
+              </div>
+              <ul>
+                <li>脚本来源新增“质量指标”和“绩效考核”系统维护，支持独立地址、账号、密码保存及登录校验。</li>
+                <li>HDW 层新增强制静态校验，禁止最终计算 SQL 引用 DIM_* 表，避免维表日历展开类逻辑被误判为可追溯来源。</li>
+                <li>顶层别名可见性校验支持 EXISTS 子查询作用域，避免把子查询内真实可见的 HDW 来源别名误判为外层不可见别名。</li>
+                <li>HDW 生成前增加无关维表裁剪处理，先删除可证明不参与计算的 DIM_* JOIN，再执行最终强校验。</li>
+                <li>DIM_ANES、DIM_OPER_GRADE 维表键会按维表抽取逻辑和正式维表 KEY-&gt;NO 映射反投影到真实 HDW 编码字段，TMP/TEMP 派生链路会回写到顶层可见别名，ODS 过滤投影会递归展开这些嵌套派生别名，最终 HDW SQL 仍禁止直接引用 DIM_* 表。</li>
+                <li>DWS source_sql 的无列清单 TMP/TEMP 插入会按 CREATE TABLE 字段顺序补齐映射；裸度量字段若未出现在 DWS 输出字段中，会先报字段映射失败，不再误报 DIM_* 静态校验。</li>
+                <li>ADS source_sql 反推 DWS 时，裸度量字段若未出现在 ADS 输出字段中，会先报 DWS 字段映射失败，不再生成不可证明的 DWS SQL。</li>
+                <li>ADS 和跨层反推会忽略只服务查询范围的医院过滤，包含 @hospital_key 占位条件和默认全量条件 HOSPITAL_KEY IN (-1) OR -1 IN (-1)；ADS 清理后只剩查询维度字段的 GROUP BY 会同步删除。</li>
+              <li>时间字段不可追溯提示升级为“xx层时间字段xx给的是xx，xx层不可追溯”，默认时间表达式不再继续下推生成。</li>
+              <li>ODS 来源识别扩展为支持非 TMP/TEMP 的任意 FROM/JOIN 来源表；若最终来源落在当前测试库明确不可用的旧系统 schema，则 ODS 层不生成计算 SQL。</li>
+              <li>HDW 主表缺少 source_sql 但 DF 作业清单存在 WN_ 前缀子作业时，识别为三方中间库模式，ODS 层标记为「中间库、不生成」。DF 清单未登记上传作业时，可在环境 <code>source_sql/intermediate_library_tables.json</code> 显式登记中间库表。</li>
+              <li>补充 HSI03034328_1 等 DIM_TIME 场景定位：当前不生成是规则约束触发，需业务 SQL 投影真实 HDW 字段后再生成。</li>
+              </ul>
+            </div>
+            <div class="upgrade-version-item">
+              <div class="upgrade-version-head">
+                <strong>V1.0.2</strong>
+                <span>历史升级内容</span>
+              </div>
+              <ul>
+                <li>新增四层结果值直接校验，支持本地直连数据源执行 ADS/DWS/HDW/ODS SQL 并输出一致性结果。</li>
+                <li>新增多环境配置和任务环境快照，支持测试、生产等环境独立维护和切换。</li>
+                <li>集成最新四端脚本生成，支持画布批量生成和单个原子指标右键重新生成。</li>
+                <li>增强 DataFactory source_sql 刷新、旧 DF 链路解析和 ODS 层反推校验。</li>
+                <li>新增校验结果保存与复用、每层 SQL 查看、source_sql 展开、零值/空值诊断和当前页指标右键检验。</li>
+                <li>新增 Windows 便携运行包，便于在无 Python 环境的机器上部署。</li>
+              </ul>
+            </div>
+            <div class="upgrade-version-item">
+              <div class="upgrade-version-head">
+                <strong>V1.0.1</strong>
+                <span>历史升级内容</span>
+              </div>
+              <ul>
+                <li>较上一版本：头部操作区布局更紧凑，减少环境、校验范围和操作按钮之间的空白。</li>
+                <li>顶部“检索列表”输入框加宽，便于输入指标代码、名称或结果关键字。</li>
+                <li>设置菜单新增“升级内容”，用于查看每次版本升级的功能简单清单。</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="modal environment-management-modal" id="environmentManagementModal" aria-label="环境管理">
+      <div class="modal-header">
+        <div>
+          <strong>环境管理</strong>
+          <small>维护环境名称、复制环境或删除不再使用的环境。</small>
+        </div>
+        <button class="icon-button" id="closeEnvironmentManagementModal" type="button">x</button>
+      </div>
+      <div class="modal-body environment-management-body">
+        <div class="environment-management-toolbar">
+          <span id="environmentManagementCount">共 0 套环境</span>
+          <button class="primary-button" id="createEnvironment" type="button">新增环境</button>
+        </div>
+        <div class="environment-list-scroll">
+          <table class="environment-list-table">
+            <thead>
+              <tr>
+                <th>环境名称</th>
+                <th>环境标识</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="environmentManagementRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="modal environment-name-modal" id="environmentNameModal" aria-label="环境命名">
+      <div class="modal-header">
+        <div>
+          <strong id="environmentModalTitle">新增环境</strong>
+          <small id="environmentModalHint">为当前环境配置命名，便于区分生产、测试等多套配置。</small>
+        </div>
+        <button class="icon-button" id="closeEnvironmentNameModal" type="button">x</button>
+      </div>
+      <form class="modal-body environment-name-form" id="environmentNameForm">
+        <label>环境名称 <input id="environmentModalName" autocomplete="off" placeholder="例如 生产环境" /></label>
+        <div class="environment-name-actions">
+          <button class="ghost-button" id="cancelEnvironmentModal" type="button">取消</button>
+          <button class="primary-button" id="confirmEnvironmentModal" type="submit">确认</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="modal issue-advice-modal" id="issueAdviceModal" role="dialog" aria-modal="true" aria-labelledby="issueAdviceTitle">
+      <div class="modal-header">
+        <div>
+          <strong id="issueAdviceTitle">修复建议</strong>
+          <small id="issueAdviceSubtitle">先修复上游，再重新生成</small>
+        </div>
+        <button class="icon-button" id="closeIssueAdviceModal" type="button">x</button>
+      </div>
+      <div class="modal-body" id="issueAdviceBody"></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+    <script src="/auth.js"></script>
+    <script src="/app.js?v=20261207brand"></script>
+    <script src="/workspace.js?v=20261119overlap"></script>
+  </body>
+</html>

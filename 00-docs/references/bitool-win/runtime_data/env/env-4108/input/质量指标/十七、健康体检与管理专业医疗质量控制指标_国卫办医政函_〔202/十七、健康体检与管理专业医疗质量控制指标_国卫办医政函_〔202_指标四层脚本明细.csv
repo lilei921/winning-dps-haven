@@ -1,0 +1,93 @@
+﻿画布名称,画布ID,screen_id,关联画布配置指标代码,关联画布配置指标名称,原子指标代码,原子指标名称,是否补录类,指标类型,事实表,度量值,ADS状态,ADS脚本信息,DWS状态,DWS脚本信息,HDW状态,HDW脚本信息,ODS状态,ODS脚本信息,错误信息,脚本文件
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032330_1,高级职称医师签署报告率,HSI03032318_1,高级职称医师签署体检报告主检结论数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032318_1 (高级职称医师签署体检报告数)
+-- 表名：ads_pe_report_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(pe_highdoc_report_qty) molecule_value from ads_pe_report_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032330_1,高级职称医师签署报告率,HSI03032319_1,体检报告数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032319_1 (体检报告发放数)
+-- 表名：ads_pe_report_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(pe_report_qty) molecule_value from ads_pe_report_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032331_1,,HSI03032331_1,,,,,,未生成,,未生成,,未生成,,未生成,,指标定义查询失败：Remote end closed connection without response; ODS: 生成函数未返回 ODS SQL; ADS: 指标定义未返回计算 SQL（sql_middle）,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032332_1,大便标本留取率,HSI03032323_1,留取大便标本体检人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032323_1 (留取大便标本的健康体检人次)
+-- 表名：ads_pe_encounter_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(pe_stool_specimen_qty) molecule_value from ads_pe_encounter_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032332_1,大便标本留取率,HSI03032324_1,,,,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032324_1 (开具健康体检大便常规检查项目人次)
+-- 表名：ads_pe_encounter_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(pe_stool_test_qty) molecule_value from ads_pe_encounter_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,指标定义查询失败：Remote end closed connection without response; ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032333_1,高危异常结果通知率,HSI03032326_1,完成高危异常结果通知人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032326_1 (体检高危异常结果通知人次)
+-- 表名：ads_pe_encounter_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(high_risk_abnormal_notice_qty) molecule_value from ads_pe_encounter_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032333_1,高危异常结果通知率,HSI03032327_1,检出高危异常结果人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032327_1 (体检检出高危异常结果人次)
+-- 表名：ads_pe_encounter_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(high_risk_abnormal_qty) molecule_value from ads_pe_encounter_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032334_1,重要异常结果随访率,HSI03032328_1,完成重要异常结果随访人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032328_1 (体检重要异常结果随访人次)
+-- 表名：ads_pe_encounter_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(important_abnormal_followup_qty) molecule_value from ads_pe_encounter_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032334_1,重要异常结果随访率,HSI03032329_1,检出重要异常结果人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032329_1 (体检检出重要异常结果人次)
+-- 表名：ads_pe_encounter_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(important_abnormal_qty) molecule_value from ads_pe_encounter_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032362_1,健康体检报告平均完成时间,HSI03032325_1,体检报告完成时长,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032325_1 (健康体检报告完成时长)
+-- 表名：ads_pe_report_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(pe_completion_time_qty) molecule_value from ads_pe_report_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032362_1,健康体检报告平均完成时间,HSI03032319_1,体检报告数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032319_1 (体检报告发放数)
+-- 表名：ads_pe_report_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(pe_report_qty) molecule_value from ads_pe_report_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032363_1,超声医师日均负担超声检查部位数,HSI03032322_1,超声检查部位数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032322_1 (超声检查部位数)
+-- 表名：ads_pe_miis_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(pe_miis_qty) molecule_value from ads_pe_miis_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032363_1,超声医师日均负担超声检查部位数,HSI03031515_1,超声医师人数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03031515_1 (超声医师人数)
+-- 表名：ads_pe_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT employee_id) molecule_value from ads_pe_hrc_d a WHERE time_key between @kssj and @jssj;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,
+健康体检与管理专业医疗质量控制指标17（2025年版）2605.08新,497984494949453829,497984494949453825,HSI03032363_1,超声医师日均负担超声检查部位数,HSI03020417_1,工作日天数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03020417_1 (工作日天数)
+-- 表名：无事实表，使用 sql_middle 原始口径
+-- 生成方式：使用 sql_middle 原始口径
+
+select count(1) fz from dim_time where time_key between @kssj and @jssj and is_holiday=0;
+",未生成,,未生成,,未生成,,ODS: 生成函数未返回 ODS SQL,

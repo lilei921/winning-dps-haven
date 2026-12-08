@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>指标溯源审核稿</title>
+    <link rel="stylesheet" href="/lineage-review.css?v=20260707graph" />
+  </head>
+  <body>
+    <main class="lineage-page">
+      <header class="window-title">
+        <strong>指标溯源</strong>
+        <button class="close-button" type="button" aria-label="关闭">×</button>
+      </header>
+
+      <section class="lineage-toolbar" aria-label="指标溯源工具栏">
+        <div class="lineage-title">
+          <span class="title-mark"></span>
+          <strong id="lineageTitle">指标 / 术中牙齿损伤发生率</strong>
+        </div>
+        <div class="toolbar-row">
+          <nav class="entity-tabs" aria-label="实体类型">
+            <button class="selected" type="button" data-entity="indicator">指标</button>
+            <button type="button" data-entity="dataset">数据表</button>
+            <button type="button" data-entity="master">主表</button>
+            <button type="button" data-entity="schedule">调度任务</button>
+            <button type="button" data-entity="field">溯源字段</button>
+            <button type="button" data-entity="caliber">口径</button>
+          </nav>
+
+          <div class="legend-group" aria-label="图例">
+            <span><i class="layer-dot ads"></i>ADS层</span>
+            <span><i class="layer-dot dws"></i>DWS层</span>
+            <span><i class="layer-dot hdw"></i>HDW层</span>
+            <span><i class="layer-dot ods"></i>ODS层</span>
+            <span><i class="line-sample direct"></i>直接血缘</span>
+            <span><i class="line-sample indirect"></i>间接血缘</span>
+            <span><i class="field-filter"></i>字段血缘</span>
+          </div>
+
+          <div class="toolbar-actions">
+            <label class="date-range">
+              <input id="startDateReview" type="date" value="2026-05-01" />
+              <span>至</span>
+              <input id="endDateReview" type="date" value="2026-07-31" />
+            </label>
+            <button class="search-button" id="lineageSearch" type="button">查询</button>
+            <label class="direct-toggle">
+              <input id="directOnlyToggle" type="checkbox" checked />
+              <span>只看直接血缘</span>
+            </label>
+            <button class="primary-action" id="refreshLineage" type="button">链路更新</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="review-shell">
+        <aside class="indicator-rail" aria-label="指标列表">
+          <div class="rail-head">
+            <span>当前指标</span>
+            <strong id="indicatorCount">0</strong>
+          </div>
+          <input id="indicatorFilter" type="search" placeholder="搜索指标代码或名称" />
+          <div id="indicatorList" class="indicator-list">
+            <button class="indicator-item active" type="button">加载中</button>
+          </div>
+        </aside>
+
+        <section class="graph-stage" aria-label="血缘图谱">
+          <div class="stage-watermark" aria-hidden="true"></div>
+          <div class="graph-heading">
+            <div class="graph-column-label">指标</div>
+            <div class="graph-column-label">原子指标</div>
+            <div class="graph-column-label">ADS 层</div>
+            <div class="graph-column-label">DWS 层</div>
+            <div class="graph-column-label">HDW / ODS 源</div>
+          </div>
+
+          <div class="graph-canvas" id="graphCanvas">
+            <div class="graph-line row-main line-1"></div>
+            <div class="graph-line row-main line-2"></div>
+            <div class="graph-line row-main line-3"></div>
+            <div class="graph-line row-secondary branch-a"></div>
+            <div class="graph-line row-secondary branch-b"></div>
+            <div class="graph-elbow row-secondary"></div>
+
+            <article class="graph-node indicator-node node-metric selected" data-node-id="metric">
+              <div class="node-head"><span>指标</span><small>主指标</small></div>
+              <strong>术中牙齿损伤发生率</strong>
+              <p id="metricCode">HSI03032453</p>
+              <div class="node-value">指标值 <b>0</b></div>
+            </article>
+
+            <article class="graph-node indicator-node node-mid" data-node-id="atomic-main">
+              <div class="node-head"><span>指标</span><small>分子</small></div>
+              <strong>发生术中牙齿损伤的插管全麻例数</strong>
+              <p>HSI03032424_1</p>
+              <div class="node-row">
+                <span>指标值 <b>0</b></span>
+                <button type="button">分析维度</button>
+              </div>
+            </article>
+
+            <article class="graph-node indicator-node node-branch" data-node-id="atomic-denominator">
+              <div class="node-head"><span>指标</span><small>分母</small></div>
+              <strong>插管全麻例数</strong>
+              <p>HSI03032425_1</p>
+              <div class="node-row">
+                <span>指标值 <b>0</b></span>
+                <button type="button">分析维度</button>
+              </div>
+            </article>
+
+            <article class="graph-node ads-node node-ads-main" data-node-id="ads-main">
+              <div class="node-head"><span>ADS层</span><small>结果表</small></div>
+              <strong>ADS_麻醉(ANES)_麻醉质控</strong>
+              <p>牙齿损伤例数（teeth_injury_count）</p>
+            </article>
+
+            <article class="graph-node ads-node node-ads-branch" data-node-id="ads-branch">
+              <div class="node-head"><span>ADS层</span><small>结果表</small></div>
+              <strong>ADS_麻醉(ANES)_麻醉质控</strong>
+              <p>插管全麻例数（intub_general_count）</p>
+            </article>
+
+            <article class="graph-node dws-node node-dws-main" data-node-id="dws-main">
+              <div class="node-head"><span>DWS层</span><small>明细宽表</small></div>
+              <strong>dws_手术麻醉(oper)_手术记录</strong>
+              <p>术中牙齿损伤标志 = 1</p>
+              <p>麻醉完成时间（anes_complete_time）</p>
+            </article>
+
+            <article class="graph-node dws-node node-dws-branch" data-node-id="dws-branch">
+              <div class="node-head"><span>DWS层</span><small>明细宽表</small></div>
+              <strong>dws_手术麻醉(oper)_手术记录</strong>
+              <p>插管全身麻醉标志 = 1</p>
+              <p>麻醉完成时间（anes_complete_time）</p>
+            </article>
+
+            <article class="graph-node source-node node-source-main" data-node-id="source-main">
+              <div class="node-head"><span>HDW/ODS</span><small>字段血缘</small></div>
+              <strong>OPER_ANES_RECORD</strong>
+              <p>TEETH_INJURY_FLAG</p>
+              <p>ANES_COMPLETE_TIME</p>
+            </article>
+
+            <article class="graph-node source-node node-source-branch" data-node-id="source-branch">
+              <div class="node-head"><span>HDW/ODS</span><small>字段血缘</small></div>
+              <strong>OPER_ANES_RECORD</strong>
+              <p>INTUB_GENERAL_ANES_FLAG</p>
+              <p>ANES_COMPLETE_TIME</p>
+            </article>
+          </div>
+        </section>
+
+        <aside class="node-inspector" aria-label="节点详情">
+          <div class="inspector-head">
+            <span>节点详情</span>
+            <strong id="inspectorLayer">指标</strong>
+          </div>
+          <h2 id="inspectorTitle">术中牙齿损伤发生率</h2>
+          <dl>
+            <dt>节点类型</dt><dd id="inspectorType">指标</dd>
+            <dt>来源字段</dt><dd id="inspectorField">指标值 / 分子 / 分母</dd>
+            <dt>血缘关系</dt><dd id="inspectorRelation">直接血缘</dd>
+            <dt>更新时间</dt><dd id="inspectorUpdated">2026-07-07 10:30</dd>
+          </dl>
+          <div class="sql-evidence">
+            <span>证据 SQL</span>
+            <pre id="inspectorSql">select numerator_value / nullif(denominator_value, 0) from metric_lineage;</pre>
+          </div>
+          <div class="inspector-actions">
+            <button type="button" id="focusSelectedNode">定位节点</button>
+            <button type="button" id="copyEvidence">复制证据</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="/lineage-review.js?v=20260707graph"></script>
+  </body>
+</html>

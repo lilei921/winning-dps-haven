@@ -1,0 +1,765 @@
+# 作业: 不良事件_60 - SQL脚本
+
+共 1 个子作业
+
+## 子作业 1 (job501217737788876803 - OUTP_QCTAG_AE_RPT_60)
+
+目标表：PUBLIC.OUTP_QCTAG_AE_RPT
+
+
+```sql
+-- group: QC-不良事件
+-- job_id: 501217737788876803
+-- job_name: OUTP_QCTAG_AE_RPT
+-- job_update_time: 2026-06-24 20:40:37
+-- exported_at: 2026-07-07T10:28:05
+-- OUTP_QCTAG_AE_RPT  不良事件报告(非护理专业) 数据抽取SQL
+-- 数据库：PostgreSQL | 创建：2026-05-25 | 修复：2026-06-13 | 修复：2026-11-26
+-- 说明：
+--   - 源表：AERS_EVENT + AERS_EVENTITEM + AERS_EVENT_LITIGANT
+--   - 逻辑主键：OUTP_AE_RPT_ID（E.ID）
+--   - FLAG 字段：VARCHAR(8) 枚举 98175=是  98176=否
+--   - 仅门诊数据：E.BRJZXS = '0'
+--   - 修复：E.SJEJLX 是 numeric 类型，直接处理 NULL
+-- 2026-11-26 修复记录（对应缺陷：结构漂移 / 科室标识空串 / 就诊ID取错）：
+--   1) 临时表 DDL、INSERT#1、INSERT#2 三处列清单与物理表 public.outp_qctag_ae_rpt 全量对齐（71 列），
+--      补齐 STOM_MD_AE_FLAG / ENDO_FILE_FRACT_FLAG / IOL_AE_FLAG / REPORTED_AE_FLAG / FIRST_REPORT_AT /
+--      SYS_DATA_SOURCE / IS_SYNC / LOCAL_CREATED_AT / LOCAL_MODIFIED_AT。
+--      LOCAL_CREATED_AT / LOCAL_MODIFIED_AT 为 timestamp，供下游 dws_ae_main_d.source_etl_time 取值，
+--      原 LOCAL_TABLE_CREATED_AT / SOURCE_TABLE_CREATED_AT 继续保留，两套命名并存以保证新旧口径都不为空。
+--   2) EVENT_DEPT_ID / EVENT_WARD_ID 不再写空串占位，源端无 DICT_DEPT / DICT_WARD 主键时写 NULL。
+--   3) ENCOUNTER_ID 不再直接写 ARES 门诊号 MZH，改由 Step 1-1 映射为 WIN60 统一门诊就诊 ID，映射不到写 NULL。
+--   以下口径需研发最终确认（当前按可追溯的既有实现落地，见各列注释）：
+--     4 个 FLAG 与 FIRST_REPORT_AT 的取数口径（口腔专业 UPDATE 脚本、天津口腔互联网诊疗实现、AERS_EVENT.SBRQ）。
+-- ============================================================================
+-- ============================================================================
+-- Step 1: 创建临时主表，抽取源数据
+-- ============================================================================
+DROP TABLE IF EXISTS tmp.tmp_outp_qctag_ae_rpt_main;
+CREATE TABLE tmp.tmp_outp_qctag_ae_rpt_main AS
+SELECT
+DISTINCT E.ID AS OUTP_AE_RPT_ID
+FROM
+ods_blsj.AERS_EVENT E
+LEFT JOIN ods_blsj.AERS_EVENTITEM EI ON EI.ID = E.SJEJLX
+WHERE
+E.BRJZXS :: text = '0'
+AND (
+E.lake_modified_at :: TIMESTAMP > ${QCTAG_INCREMENT_TIME}
+OR EI.lake_modified_at :: TIMESTAMP > ${QCTAG_INCREMENT_TIME}
+);
+-- ============================================================================
+-- Step 1-1: 构建门诊就诊 ID 映射（ARES 门诊号 / 就诊卡号 -> WIN60 统一门诊就诊 ID）
+--   背景：ARES_EVENT.MZH 是 ARES 业务系统门诊号，不是 WIN60 统一就诊 ID，
+--         直接写入 ENCOUNTER_ID 会与 ods_win60.outpatient_encounter 完全无法关联。
+--   映射口径（按优先级取第一条命中）：
+--     1) ARES 门诊号（MZH）命中 WIN60 门诊就诊主键 encounter_id 或挂号流水号 enc_reg_seq_no；
+--     2) ARES 就诊卡号（BRJZKH）命中 WIN60 门诊卡号（health_care_no / insurance_care_no）。
+--   未命中映射的事件由主查询写 NULL，不再用 ARES 门诊号冒充就诊键。
+--   注意：映射键与 WIN60 门诊号字段的最终对应关系需研发确认，确认后在此处调整即可。
+-- ============================================================================
+DROP TABLE IF EXISTS tmp.tmp_outp_qctag_ae_rpt_enc_map;
+CREATE TABLE tmp.tmp_outp_qctag_ae_rpt_enc_map AS
+SELECT DISTINCT ON (OUTP_AE_RPT_ID)
+OUTP_AE_RPT_ID,
+ENCOUNTER_ID
+FROM
+(
+SELECT
+E.ID AS OUTP_AE_RPT_ID,
+CAST(ENC.encounter_id AS varchar(64)) AS ENCOUNTER_ID,
+1 AS PRIORITY
+FROM
+tmp.tmp_outp_qctag_ae_rpt_main main
+INNER JOIN ods_blsj.AERS_EVENT E ON E.ID = main.OUTP_AE_RPT_ID
+INNER JOIN ods_win60.outpatient_encounter ENC ON NULLIF(BTRIM(E.MZH),
+     '') IS NOT NULL
+AND (
+CAST(ENC.encounter_id AS varchar(64)) = BTRIM(E.MZH)
+OR ENC.enc_reg_seq_no = BTRIM(E.MZH)
+)
+WHERE
+COALESCE(ENC.lake_del_flag,
+     0) = 0
+UNION ALL
+SELECT
+E.ID AS OUTP_AE_RPT_ID,
+CAST(ENC.encounter_id AS varchar(64)) AS ENCOUNTER_ID,
+2 AS PRIORITY
+FROM
+tmp.tmp_outp_qctag_ae_rpt_main main
+INNER JOIN ods_blsj.AERS_EVENT E ON E.ID = main.OUTP_AE_RPT_ID
+INNER JOIN ods_win60.outpatient_record R ON NULLIF(BTRIM(E.BRJZKH),
+     '') IS NOT NULL
+AND BTRIM(E.BRJZKH) = COALESCE(
+NULLIF(BTRIM(R.health_care_no),
+     ''),
+NULLIF(BTRIM(R.insurance_care_no),
+     '')
+)
+INNER JOIN ods_win60.outpatient_encounter ENC ON ENC.encounter_id = R.encounter_id
+WHERE
+COALESCE(R.lake_del_flag,
+     0) = 0
+AND COALESCE(ENC.lake_del_flag,
+     0) = 0
+) U
+ORDER BY
+OUTP_AE_RPT_ID,
+PRIORITY;
+-- ============================================================================
+-- Step 2: 创建数据临时表
+-- ============================================================================
+DROP TABLE IF EXISTS tmp.tmp_outp_qctag_ae_rpt;
+CREATE TABLE IF NOT EXISTS tmp.tmp_outp_qctag_ae_rpt (
+OUTP_AE_RPT_ID varchar(64) NOT NULL,
+ENCOUNTER_ID varchar(64) NULL,
+ENCOUNTER_TYPE_CODE varchar(64) NULL,
+ENCOUNTER_TYPE_NO varchar(64) NULL,
+ENCOUNTER_TYPE_NAME varchar(128) NULL,
+PERSON_ID varchar(64) NULL,
+FULL_NAME varchar(128) NULL,
+GENDER_CODE varchar(64) NULL,
+GENDER_NO varchar(64) NULL,
+GENDER_NAME varchar(128) NULL,
+AE_MAIN_ID varchar(64) NULL,
+EVENT_DEPT_ID varchar(64) NULL,
+EVENT_DEPT_NO varchar(32) NULL,
+EVENT_DEPT_NAME varchar(64) NULL,
+EVENT_WARD_ID varchar(64) NULL,
+EVENT_WARD_NO varchar(32) NULL,
+EVENT_WARD_NAME varchar(64) NULL,
+EVENT_AT TIMESTAMP NULL,
+EVENT_PLACE varchar(128) NULL,
+EVENT_SUBJECT varchar(256) NULL,
+AE_TYPE_NO varchar(64) NULL,
+AE_TYPE_NAME varchar(128) NULL,
+EVENT_LEVEL_NO varchar(64) NULL,
+EVENT_LEVEL_NAME varchar(128) NULL,
+EVENT_SEVERITY_NO varchar(64) NULL,
+EVENT_SEVERITY_NAME varchar(128) NULL,
+RPT_BY_NO varchar(16) NULL,
+RPT_BY_NAME varchar(64) NULL,
+RPT_BY_DEPT_NO varchar(16) NULL,
+RPT_BY_DEPT_NAME varchar(64) NULL,
+PARTY_BY_FLAG varchar(8) NULL,
+ANON_RPT_FLAG varchar(8) NULL,
+PROACT_RPT_FLAG varchar(8) NULL,
+PARTY_BY_NO varchar(64) NULL,
+PARTY_BY_NAME varchar(64) NULL,
+PARTY_BY_TITLE_NO varchar(16) NULL,
+PARTY_BY_TITLE_NAME varchar(32) NULL,
+PARTY_BY_DEPT_NO varchar(16) NULL,
+PARTY_BY_DEPT_NAME varchar(32) NULL,
+OUTP_FLAG varchar(8) NULL,
+EMER_FLAG varchar(8) NULL,
+IV_ADR_FLAG varchar(8) NULL,
+AE_NTR_CATEGORY_FLAG varchar(8) NULL,
+PN_AE_SOURCE_FLAG varchar(8) NULL,
+EN_AE_SOURCE_FLAG varchar(8) NULL,
+DN_AE_SOURCE_FLAG varchar(8) NULL,
+MAE_FLAG varchar(8) NULL,
+MED_ERROR_FLAG varchar(8) NULL,
+MED_NCC_MERP_CODE varchar(64) NULL,
+MED_NCC_MERP_NO varchar(64) NULL,
+MED_NCC_MERP_NAME varchar(128) NULL,
+MED_ERROR_CI_FLAG varchar(8) NULL,
+MAE_SER_ADR_FLAG varchar(8) NULL,
+CURRENT_STATUS varchar(64) NULL,
+HOSP_SCOPE_SOID varchar(64) NOT NULL,
+HOSPITAL_SOID varchar(64) NULL,
+SYS_SOID varchar(64) NOT NULL,
+IS_DEL SMALLINT NULL,
+CREATED_AT TIMESTAMP NULL,
+MODIFIED_AT TIMESTAMP NULL,
+LAKE_MODIFIED_AT TIMESTAMP NULL,
+STOM_MD_AE_FLAG varchar(8) NULL,
+ENDO_FILE_FRACT_FLAG varchar(8) NULL,
+IOL_AE_FLAG varchar(8) NULL,
+REPORTED_AE_FLAG varchar(8) NULL,
+FIRST_REPORT_AT TIMESTAMP NULL,
+SYS_DATA_SOURCE varchar(32) NULL,
+IS_SYNC varchar(8) NULL,
+LOCAL_CREATED_AT TIMESTAMP NULL,
+LOCAL_MODIFIED_AT TIMESTAMP NULL
+);
+-- ============================================================================
+-- Step 3: 插入数据到临时表
+-- ============================================================================
+INSERT INTO
+tmp.tmp_outp_qctag_ae_rpt (
+OUTP_AE_RPT_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+PERSON_ID,
+FULL_NAME,
+GENDER_CODE,
+GENDER_NO,
+GENDER_NAME,
+AE_MAIN_ID,
+EVENT_DEPT_ID,
+EVENT_DEPT_NO,
+EVENT_DEPT_NAME,
+EVENT_WARD_ID,
+EVENT_WARD_NO,
+EVENT_WARD_NAME,
+EVENT_AT,
+EVENT_PLACE,
+EVENT_SUBJECT,
+AE_TYPE_NO,
+AE_TYPE_NAME,
+EVENT_LEVEL_NO,
+EVENT_LEVEL_NAME,
+EVENT_SEVERITY_NO,
+EVENT_SEVERITY_NAME,
+RPT_BY_NO,
+RPT_BY_NAME,
+RPT_BY_DEPT_NO,
+RPT_BY_DEPT_NAME,
+PARTY_BY_FLAG,
+ANON_RPT_FLAG,
+PROACT_RPT_FLAG,
+PARTY_BY_NO,
+PARTY_BY_NAME,
+PARTY_BY_TITLE_NO,
+PARTY_BY_TITLE_NAME,
+PARTY_BY_DEPT_NO,
+PARTY_BY_DEPT_NAME,
+OUTP_FLAG,
+EMER_FLAG,
+IV_ADR_FLAG,
+AE_NTR_CATEGORY_FLAG,
+PN_AE_SOURCE_FLAG,
+EN_AE_SOURCE_FLAG,
+DN_AE_SOURCE_FLAG,
+MAE_FLAG,
+MED_ERROR_FLAG,
+MED_NCC_MERP_CODE,
+MED_NCC_MERP_NO,
+MED_NCC_MERP_NAME,
+MED_ERROR_CI_FLAG,
+MAE_SER_ADR_FLAG,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT,
+LAKE_MODIFIED_AT,
+STOM_MD_AE_FLAG,
+ENDO_FILE_FRACT_FLAG,
+IOL_AE_FLAG,
+REPORTED_AE_FLAG,
+FIRST_REPORT_AT,
+SYS_DATA_SOURCE,
+IS_SYNC,
+LOCAL_CREATED_AT,
+LOCAL_MODIFIED_AT
+)
+SELECT
+E.ID AS OUTP_AE_RPT_ID,
+-- 就诊ID：统一取 WIN60 门诊就诊主键（见 Step 1-1 映射），映射不到置 NULL；不再直接写 ARES 门诊号 MZH
+ENCMAP.ENCOUNTER_ID AS ENCOUNTER_ID,
+CASE
+E.BRJZXS
+WHEN '0' 
+THEN '138138'
+WHEN '3' 
+THEN '138139'
+WHEN '1' 
+THEN '145235'
+ELSE '138141'
+END AS ENCOUNTER_TYPE_CODE,
+CASE
+E.BRJZXS
+WHEN '0' 
+THEN '1'
+WHEN '3' 
+THEN '2'
+WHEN '1' 
+THEN '4'
+ELSE ''
+END AS ENCOUNTER_TYPE_NO,
+CASE
+E.BRJZXS
+WHEN '0' 
+THEN '门诊'
+WHEN '1' 
+THEN '住院'
+WHEN '3' 
+THEN '急诊'
+ELSE '其他'
+END AS ENCOUNTER_TYPE_NAME,
+E.PATID AS PERSON_ID,
+E.BRXM AS FULL_NAME,
+'' AS GENDER_CODE,
+CASE
+E.BRXB
+WHEN '1' 
+THEN '1'
+WHEN '2' 
+THEN '2'
+ELSE '3'
+END AS GENDER_NO,
+CASE
+E.BRXB
+WHEN '1' 
+THEN '男'
+WHEN '2' 
+THEN '女'
+ELSE '未知'
+END AS GENDER_NAME,
+E.ID AS AE_MAIN_ID,
+-- 源端只有科室/病区编码与名称，没有 DICT_DEPT / DICT_WARD 主键，按口径写 NULL，不用空串冒充有值
+NULL :: varchar(64) AS EVENT_DEPT_ID,
+COALESCE(E.SJFSKSDM,
+     E.SBRKSDM) AS EVENT_DEPT_NO,
+COALESCE(E.SJFSKS,
+     E.SBRKS) AS EVENT_DEPT_NAME,
+NULL :: varchar(64) AS EVENT_WARD_ID,
+COALESCE(E.SJFSBQDM,
+     E.SBRBQDM) AS EVENT_WARD_NO,
+COALESCE(E.SJFSBQ,
+     E.SBRBQ) AS EVENT_WARD_NAME,
+NULLIF(E.FSRQ,
+     '') :: timestamp AS EVENT_AT,
+'' AS EVENT_PLACE,
+EI.THEME AS EVENT_SUBJECT,
+EI.ID AS AE_TYPE_NO,
+EI.NAME AS AE_TYPE_NAME,
+'0' || E.HSZSJDJ AS EVENT_LEVEL_NO,
+CASE
+E.HSZSJDJ
+WHEN '1' 
+THEN 'Ⅰ类事件(警告事件)'
+WHEN '2' 
+THEN 'Ⅱ类事件(有后果事件)'
+WHEN '3' 
+THEN 'Ⅲ类事件(无后果事件)'
+WHEN '4' 
+THEN 'Ⅳ类事件(隐患事件)'
+ELSE ''
+END AS EVENT_LEVEL_NAME,
+CASE
+E.SJYZCD
+WHEN '9' 
+THEN '1'
+WHEN '8' 
+THEN '2'
+WHEN '7' 
+THEN '3'
+WHEN '6' 
+THEN '4'
+WHEN '5' 
+THEN '5'
+WHEN '4' 
+THEN '6'
+WHEN '3' 
+THEN '6'
+WHEN '2' 
+THEN '6'
+WHEN '1' 
+THEN '7'
+ELSE ''
+END AS EVENT_SEVERITY_NO,
+CASE
+E.SJYZCD
+WHEN '1' 
+THEN 'A级：客观环境或条件可能引发不良事件（不良事件隐患）'
+WHEN '2' 
+THEN 'B级：不良事件发生但未累及患者'
+WHEN '3' 
+THEN 'C级：不良事件累及到患者但没有造成伤害'
+WHEN '4' 
+THEN 'D级：不良事件累及到患者需要进行监测以确保患者不被伤害，或需通过干预阻止伤害发生'
+WHEN '5' 
+THEN 'E级：不良事件造成患者暂时性伤害并需要进行治疗或干预'
+WHEN '6' 
+THEN 'F级：不良事件造成患者暂时性伤害并需要住院或延长住院时间'
+WHEN '7' 
+THEN 'G级：不良事件造成患者永久性伤害'
+WHEN '8' 
+THEN 'H级：不良事件发生并导致患者需要治疗挽救生命'
+WHEN '9' 
+THEN 'I级：不良事件发生导致患者死亡'
+ELSE ''
+END AS EVENT_SEVERITY_NAME,
+E.SBRID AS RPT_BY_NO,
+E.SBRXM AS RPT_BY_NAME,
+E.SBRKS AS RPT_BY_DEPT_NO,
+'' AS RPT_BY_DEPT_NAME,
+CASE
+WHEN E.SFWDSR = '1' 
+THEN '98175'
+ELSE '98176'
+END AS PARTY_BY_FLAG,
+CASE
+WHEN E.NMSBBZ = '1' 
+THEN '98175'
+ELSE '98176'
+END AS ANON_RPT_FLAG,
+CASE
+WHEN E.SFZDSB = '1' 
+THEN '98175'
+ELSE '98176'
+END AS PROACT_RPT_FLAG,
+LITIGANT.DSRID AS PARTY_BY_NO,
+LITIGANT.DSRXM AS PARTY_BY_NAME,
+LITIGANT.DSRZCDM AS PARTY_BY_TITLE_NO,
+LITIGANT.DSRZC AS PARTY_BY_TITLE_NAME,
+LITIGANT.DSRKSDM AS PARTY_BY_DEPT_NO,
+LITIGANT.DSRKS AS PARTY_BY_DEPT_NAME,
+CASE 
+WHEN E.BRJZXS='0' 
+THEN '98175' 
+ELSE '98176' 
+END AS OUTP_FLAG,
+CASE 
+WHEN E.BRJZXS='3' 
+THEN '98175' 
+ELSE '98176' 
+END AS EMER_FLAG,
+CASE
+WHEN EI.NAME LIKE '%静脉%'
+OR EI.NAME LIKE '%输液%'
+OR EI.NAME LIKE '%给药%' 
+THEN '98175'
+ELSE '98176'
+END AS IV_ADR_FLAG,
+CASE
+WHEN EI.NAME LIKE '%营养%' 
+THEN '98175'
+ELSE '98176'
+END AS AE_NTR_CATEGORY_FLAG,
+CASE
+WHEN EI.NAME LIKE '%肠外营养%' 
+THEN '98175'
+ELSE '98176'
+END AS PN_AE_SOURCE_FLAG,
+CASE
+WHEN EI.NAME LIKE '%肠内营养%' 
+THEN '98175'
+ELSE '98176'
+END AS EN_AE_SOURCE_FLAG,
+CASE
+WHEN EI.NAME LIKE '%膳食%' 
+THEN '98175'
+ELSE '98176'
+END AS DN_AE_SOURCE_FLAG,
+CASE
+WHEN EI.NAME LIKE '%药品不良反应%' 
+THEN '98175'
+ELSE '98176'
+END AS MAE_FLAG,
+CASE
+WHEN EI.NAME LIKE '%用药错误%' 
+THEN '98175'
+ELSE '98176'
+END AS MED_ERROR_FLAG,
+'' AS MED_NCC_MERP_CODE,
+'' AS MED_NCC_MERP_NO,
+'' AS MED_NCC_MERP_NAME,
+CASE
+WHEN EI.NAME LIKE '%用药错误%'
+AND (
+EI.NAME LIKE '%C级%'
+OR EI.NAME LIKE '%D级%'
+) 
+THEN '98175'
+ELSE '98176'
+END AS MED_ERROR_CI_FLAG,
+CASE
+WHEN EI.NAME LIKE '%严重%ADR%'
+OR EI.NAME LIKE '%新的%ADR%' 
+THEN '98175'
+ELSE '98176'
+END AS MAE_SER_ADR_FLAG,
+'1' AS CURRENT_STATUS,
+COALESCE(BO.id,
+     COALESCE(YY.SOID,
+     '1')) AS HOSP_SCOPE_SOID,
+COALESCE(BO.id,
+     COALESCE(YY.SOID,
+     '1')) AS HOSPITAL_SOID,
+'AERS' AS SYS_SOID,
+0 AS IS_DEL,
+now() AS CREATED_AT,
+now() AS MODIFIED_AT,
+E.lake_modified_at :: TIMESTAMP AS LAKE_MODIFIED_AT,
+-- 口腔专科器械不良事件标志：沿用口腔专业 UPDATE 脚本口径（事件主题/类型文本命中 口腔、牙、根管、器械）
+CASE
+WHEN COALESCE(EI.THEME,
+     '') LIKE '%口腔%'
+OR COALESCE(EI.THEME,
+     '') LIKE '%牙%'
+OR COALESCE(EI.THEME,
+     '') LIKE '%根管%'
+OR COALESCE(EI.THEME,
+     '') LIKE '%器械%'
+OR COALESCE(EI.NAME,
+     '') LIKE '%口腔%'
+OR COALESCE(EI.NAME,
+     '') LIKE '%牙%'
+OR COALESCE(EI.NAME,
+     '') LIKE '%根管%'
+OR COALESCE(EI.NAME,
+     '') LIKE '%器械%' 
+THEN '98175'
+ELSE '98176'
+END AS STOM_MD_AE_FLAG,
+-- 根管治疗断针标志：沿用口腔专业 UPDATE 脚本口径（根管/牙 且 断针/折断/器械折断）
+CASE
+WHEN (
+COALESCE(EI.THEME,
+     '') LIKE '%根管%'
+OR COALESCE(EI.THEME,
+     '') LIKE '%牙%'
+OR COALESCE(EI.NAME,
+     '') LIKE '%根管%'
+OR COALESCE(EI.NAME,
+     '') LIKE '%牙%'
+)
+AND (
+COALESCE(EI.THEME,
+     '') LIKE '%断针%'
+OR COALESCE(EI.THEME,
+     '') LIKE '%折断%'
+OR COALESCE(EI.NAME,
+     '') LIKE '%断针%'
+OR COALESCE(EI.NAME,
+     '') LIKE '%折断%'
+) 
+THEN '98175'
+ELSE '98176'
+END AS ENDO_FILE_FRACT_FLAG,
+-- 互联网诊疗不良事件标志：沿用天津口腔实现口径（事件主题/类型/发生原因/经过描述文本命中 互联网）
+CASE
+WHEN COALESCE(EI.THEME,
+     '') LIKE '%互联网%'
+OR COALESCE(EI.NAME,
+     '') LIKE '%互联网%'
+OR COALESCE(E.SJZT,
+     '') LIKE '%互联网%'
+OR COALESCE(E.SJZYBX,
+     '') LIKE '%互联网%'
+OR COALESCE(E.SJFSYY,
+     '') LIKE '%互联网%'
+OR COALESCE(E.JGMS,
+     '') LIKE '%互联网%' 
+THEN '98175'
+ELSE '98176'
+END AS IOL_AE_FLAG,
+-- 已上报不良事件标志：AERS 抽取到的记录均为已提交上报事件
+'98175' AS REPORTED_AE_FLAG,
+-- 首次报告时间：取 AERS_EVENT 上报日期 SBRQ（兼容 yyyy-mm-dd / yyyyMMdd / yyyyMMddHH24MISS）
+CASE
+WHEN BTRIM(COALESCE(E.SBRQ,
+     '')) ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}' 
+THEN BTRIM(E.SBRQ) :: timestamp
+WHEN BTRIM(COALESCE(E.SBRQ,
+     '')) ~ '^[0-9]{14}$' 
+THEN TO_TIMESTAMP(BTRIM(E.SBRQ),
+     'YYYYMMDDHH24MISS')
+WHEN BTRIM(COALESCE(E.SBRQ,
+     '')) ~ '^[0-9]{8}$' 
+THEN TO_TIMESTAMP(BTRIM(E.SBRQ),
+     'YYYYMMDD')
+END AS FIRST_REPORT_AT,
+-- 数据来源标识（源表级血缘）
+'AERS_EVENT' AS SYS_DATA_SOURCE,
+'0' AS IS_SYNC,
+-- 本地时间戳：供下游 dws_ae_main_d.source_etl_time 取值，避免 COALESCE 后恒为 NULL
+CURRENT_TIMESTAMP AS LOCAL_CREATED_AT,
+CURRENT_TIMESTAMP AS LOCAL_MODIFIED_AT
+FROM
+tmp.tmp_outp_qctag_ae_rpt_main main
+INNER JOIN ods_blsj.AERS_EVENT E ON main.OUTP_AE_RPT_ID = E.ID
+LEFT JOIN tmp.tmp_outp_qctag_ae_rpt_enc_map ENCMAP ON ENCMAP.OUTP_AE_RPT_ID = E.ID
+LEFT JOIN ods_blsj.AERS_EVENTITEM EI ON EI.ID = E.SJEJLX
+LEFT JOIN ods_blsj.AERS_YYDMK YY ON E.YYDM = YY.YYDM
+LEFT JOIN (
+SELECT
+DISTINCT ON (EVENTID) *
+FROM
+ods_blsj.AERS_EVENT_LITIGANT
+ORDER BY
+EVENTID,
+ID
+) LITIGANT ON E.ID = LITIGANT.EVENTID
+LEFT JOIN public.basedata_organization BO ON COALESCE(YY.SOID,
+     '1') = BO.code
+AND BO.is_del = '0'
+WHERE
+E.BRJZXS :: text = '0';
+-- ============================================================================
+-- Step 4: 删除目标表中已存在的记录
+-- ============================================================================
+DELETE 
+FROM
+public.OUTP_QCTAG_AE_RPT T USING tmp.tmp_outp_qctag_ae_rpt D
+WHERE
+T.OUTP_AE_RPT_ID = D.OUTP_AE_RPT_ID
+AND T.SYS_SOID = D.SYS_SOID
+AND T.HOSP_SCOPE_SOID = D.HOSP_SCOPE_SOID;
+-- ============================================================================
+-- Step 5: 全量插入新记录
+-- ============================================================================
+INSERT INTO
+public.OUTP_QCTAG_AE_RPT (
+OUTP_AE_RPT_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+PERSON_ID,
+FULL_NAME,
+GENDER_CODE,
+GENDER_NO,
+GENDER_NAME,
+AE_MAIN_ID,
+EVENT_DEPT_ID,
+EVENT_DEPT_NO,
+EVENT_DEPT_NAME,
+EVENT_WARD_ID,
+EVENT_WARD_NO,
+EVENT_WARD_NAME,
+EVENT_AT,
+EVENT_PLACE,
+EVENT_SUBJECT,
+AE_TYPE_NO,
+AE_TYPE_NAME,
+EVENT_LEVEL_NO,
+EVENT_LEVEL_NAME,
+EVENT_SEVERITY_NO,
+EVENT_SEVERITY_NAME,
+RPT_BY_NO,
+RPT_BY_NAME,
+RPT_BY_DEPT_NO,
+RPT_BY_DEPT_NAME,
+PARTY_BY_FLAG,
+ANON_RPT_FLAG,
+PROACT_RPT_FLAG,
+PARTY_BY_NO,
+PARTY_BY_NAME,
+PARTY_BY_TITLE_NO,
+PARTY_BY_TITLE_NAME,
+PARTY_BY_DEPT_NO,
+PARTY_BY_DEPT_NAME,
+OUTP_FLAG,
+EMER_FLAG,
+IV_ADR_FLAG,
+AE_NTR_CATEGORY_FLAG,
+PN_AE_SOURCE_FLAG,
+EN_AE_SOURCE_FLAG,
+DN_AE_SOURCE_FLAG,
+MAE_FLAG,
+MED_ERROR_FLAG,
+MED_NCC_MERP_CODE,
+MED_NCC_MERP_NO,
+MED_NCC_MERP_NAME,
+MED_ERROR_CI_FLAG,
+MAE_SER_ADR_FLAG,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT,
+STOM_MD_AE_FLAG,
+ENDO_FILE_FRACT_FLAG,
+IOL_AE_FLAG,
+REPORTED_AE_FLAG,
+FIRST_REPORT_AT,
+SYS_DATA_SOURCE,
+IS_SYNC,
+LOCAL_CREATED_AT,
+LOCAL_MODIFIED_AT,
+LOCAL_TABLE_CREATED_AT,
+SOURCE_TABLE_CREATED_AT
+)
+SELECT
+OUTP_AE_RPT_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+PERSON_ID,
+FULL_NAME,
+GENDER_CODE,
+GENDER_NO,
+GENDER_NAME,
+AE_MAIN_ID,
+EVENT_DEPT_ID,
+EVENT_DEPT_NO,
+EVENT_DEPT_NAME,
+EVENT_WARD_ID,
+EVENT_WARD_NO,
+EVENT_WARD_NAME,
+EVENT_AT,
+EVENT_PLACE,
+EVENT_SUBJECT,
+AE_TYPE_NO,
+AE_TYPE_NAME,
+EVENT_LEVEL_NO,
+EVENT_LEVEL_NAME,
+EVENT_SEVERITY_NO,
+EVENT_SEVERITY_NAME,
+RPT_BY_NO,
+RPT_BY_NAME,
+RPT_BY_DEPT_NO,
+RPT_BY_DEPT_NAME,
+PARTY_BY_FLAG,
+ANON_RPT_FLAG,
+PROACT_RPT_FLAG,
+PARTY_BY_NO,
+PARTY_BY_NAME,
+PARTY_BY_TITLE_NO,
+PARTY_BY_TITLE_NAME,
+PARTY_BY_DEPT_NO,
+PARTY_BY_DEPT_NAME,
+OUTP_FLAG,
+EMER_FLAG,
+IV_ADR_FLAG,
+AE_NTR_CATEGORY_FLAG,
+PN_AE_SOURCE_FLAG,
+EN_AE_SOURCE_FLAG,
+DN_AE_SOURCE_FLAG,
+MAE_FLAG,
+MED_ERROR_FLAG,
+MED_NCC_MERP_CODE,
+MED_NCC_MERP_NO,
+MED_NCC_MERP_NAME,
+MED_ERROR_CI_FLAG,
+MAE_SER_ADR_FLAG,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+NOW() AS CREATED_AT,
+NOW() AS MODIFIED_AT,
+D.STOM_MD_AE_FLAG AS STOM_MD_AE_FLAG,
+D.ENDO_FILE_FRACT_FLAG AS ENDO_FILE_FRACT_FLAG,
+D.IOL_AE_FLAG AS IOL_AE_FLAG,
+D.REPORTED_AE_FLAG AS REPORTED_AE_FLAG,
+D.FIRST_REPORT_AT AS FIRST_REPORT_AT,
+D.SYS_DATA_SOURCE AS SYS_DATA_SOURCE,
+D.IS_SYNC AS IS_SYNC,
+D.LOCAL_CREATED_AT AS LOCAL_CREATED_AT,
+D.LOCAL_MODIFIED_AT AS LOCAL_MODIFIED_AT,
+CURRENT_TIMESTAMP AS LOCAL_TABLE_CREATED_AT,
+D.LAKE_MODIFIED_AT AS SOURCE_TABLE_CREATED_AT
+FROM
+tmp.tmp_outp_qctag_ae_rpt D;
+-- ============================================================================
+-- Step 6: 清理临时表
+-- ============================================================================
+DROP TABLE IF EXISTS tmp.tmp_outp_qctag_ae_rpt;
+DROP TABLE IF EXISTS tmp.tmp_outp_qctag_ae_rpt_enc_map;
+DROP TABLE IF EXISTS tmp.tmp_outp_qctag_ae_rpt_main;
+```
+

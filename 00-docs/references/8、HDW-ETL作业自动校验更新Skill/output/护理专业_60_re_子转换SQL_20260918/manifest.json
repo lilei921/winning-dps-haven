@@ -1,0 +1,112 @@
+{
+  "exportedAt": "2026-09-18T16:45:33",
+  "parent": {
+    "id": "516381905806419969",
+    "jobName": "护理专业_60_re",
+    "jobType": "job",
+    "jobGroupId": "500767550054328321"
+  },
+  "outDir": "output\\护理专业_60_re_子转换SQL_20260918",
+  "transforms": [
+    {
+      "order": 3,
+      "transformName": "NIS_QCTAG_SHIFT_REC_60_re",
+      "transformId": "516382084047562754",
+      "actualJobName": "NIS_QCTAG_SHIFT_REC_60_re",
+      "executeScriptCount": 1,
+      "scriptPaths": [
+        "jsonDetail.steps[0].data.script"
+      ],
+      "file": "output\\护理专业_60_re_子转换SQL_20260918\\NIS_QCTAG_SHIFT_REC_60_re.sql",
+      "bytes": 13482,
+      "chars": 12940,
+      "empty": false
+    },
+    {
+      "order": 4,
+      "transformName": "NIS_QCTAG_PAT_REC_60_re",
+      "transformId": "516382090490013698",
+      "actualJobName": "NIS_QCTAG_PAT_REC_60_re",
+      "executeScriptCount": 1,
+      "scriptPaths": [
+        "jsonDetail.steps[0].data.script"
+      ],
+      "file": "output\\护理专业_60_re_子转换SQL_20260918\\NIS_QCTAG_PAT_REC_60_re.sql",
+      "bytes": 26932,
+      "chars": 26412,
+      "empty": false
+    },
+    {
+      "order": 5,
+      "transformName": "NIS_QCTAG_NURS_EXEC_60_re",
+      "transformId": "516382096932464642",
+      "actualJobName": "NIS_QCTAG_NURS_EXEC_60_re",
+      "executeScriptCount": 1,
+      "scriptPaths": [
+        "jsonDetail.steps[0].data.script"
+      ],
+      "file": "output\\护理专业_60_re_子转换SQL_20260918\\NIS_QCTAG_NURS_EXEC_60_re.sql",
+      "bytes": 33537,
+      "chars": 32729,
+      "empty": false
+    },
+    {
+      "order": 6,
+      "transformName": "NIS_QCTAG_HRC_60_re",
+      "transformId": "516382103374915587",
+      "actualJobName": "NIS_QCTAG_HRC_60_re",
+      "executeScriptCount": 1,
+      "scriptPaths": [
+        "jsonDetail.steps[0].data.script"
+      ],
+      "file": "output\\护理专业_60_re_子转换SQL_20260918\\NIS_QCTAG_HRC_60_re.sql",
+      "bytes": 22337,
+      "chars": 21649,
+      "empty": false
+    },
+    {
+      "order": 7,
+      "transformName": "NIS_QCTAG_HRC_TURNOVER_60_re",
+      "transformId": "516382111964850178",
+      "actualJobName": "NIS_QCTAG_HRC_TURNOVER_60_re",
+      "executeScriptCount": 1,
+      "scriptPaths": [
+        "jsonDetail.steps[0].data.script"
+      ],
+      "file": "output\\护理专业_60_re_子转换SQL_20260918\\NIS_QCTAG_HRC_TURNOVER_60_re.sql",
+      "bytes": 13373,
+      "chars": 13205,
+      "empty": false
+    },
+    {
+      "order": 8,
+      "transformName": "NIS_QCTAG_HAI_REC_60_re",
+      "transformId": "516382120554784770",
+      "actualJobName": "NIS_QCTAG_HAI_REC_60_re",
+      "executeScriptCount": 1,
+      "scriptPaths": [
+        "jsonDetail.steps[0].data.script"
+      ],
+      "file": "output\\护理专业_60_re_子转换SQL_20260918\\NIS_QCTAG_HAI_REC_60_re.sql",
+      "bytes": 10732,
+      "chars": 10436,
+      "empty": false
+    },
+    {
+      "order": 9,
+      "transformName": "NIS_QCTAG_AE_REC_60_re",
+      "transformId": "516382129144719363",
+      "actualJobName": "NIS_QCTAG_AE_REC_60_re",
+      "executeScriptCount": 1,
+      "scriptPaths": [
+        "jsonDetail.steps[0].data.script"
+      ],
+      "file": "output\\护理专业_60_re_子转换SQL_20260918\\NIS_QCTAG_AE_REC_60_re.sql",
+      "bytes": 34126,
+      "chars": 33068,
+      "empty": false
+    }
+  ],
+  "skipped": [],
+  "encodingWarnings": []
+}

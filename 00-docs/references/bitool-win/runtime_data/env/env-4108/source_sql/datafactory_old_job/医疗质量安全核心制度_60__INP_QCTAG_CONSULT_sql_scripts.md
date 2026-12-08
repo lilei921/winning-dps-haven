@@ -1,0 +1,1081 @@
+# 作业: 医疗质量安全核心制度_60 - SQL脚本
+
+共 1 个子作业
+
+## 子作业 1 (job503468047248910343 - INP_QCTAG_CONSULT_60)
+
+目标表：PUBLIC.INP_QCTAG_CONSULT
+
+
+```sql
+-- ============================================================
+-- INP_QCTAG_CONSULT 医疗质量安全核心制度 HDW 抽取脚本
+-- 目标表: public.INP_QCTAG_CONSULT
+-- 源库: ods_win60
+-- 目标库: public
+-- 规则: 主临时表捕获参与 ODS 表 lake_modified_at 增量；flag 字段按 98175=是、98176=否 输出；不使用通配字段和公共表表达式。
+-- ============================================================
+-- 指标口径: IP_WDR_CSL_PAT_CNT_ECSL10M、IP_WDR_CSL_PAT_CNT_ECSL、IP_WDR_CSL_PAT_CNT_ECSL_EFF、
+--           IP_WDR_CSL_PAT_CNT_GEN24H、IP_WDR_CSL_PAT_CNT_GEN、IP_WDR_CSL_PAT_CNT_GEN_EFF
+-- 业务源表: ods_win60.inpatient_consult_apply、ods_win60.inpatient_consult_reply、
+--           ods_win60.inp_cli_order、ods_win60.inpatient_encounter
+-- 时间口径: 请求时间取 apply_consult_at；到位时间取最早 consult_replay_at；
+--           签章与完成时间取 consult_completed_at；
+--           急会诊医嘱窗口为最早答复后 40 分钟内，普通会诊医嘱窗口为会诊完成后 24 小时内，均按 ODS_SQL 第 22、28 行。
+-- ============================================================
+DROP TABLE IF EXISTS tmp.tmp_inp_qctag_consult_main;
+CREATE TABLE tmp.tmp_inp_qctag_consult_main
+(
+CONSULT_ID VARCHAR(64),
+SOURCE_INP_CONSULT_APPLY_ID NUMERIC,
+HOSPITAL_SOID VARCHAR(64),
+HOSPITAL_SOID_SRC NUMERIC,
+HOSP_SCOPE_SOID VARCHAR(64),
+SYS_SOID VARCHAR(64)
+);
+INSERT INTO tmp.tmp_inp_qctag_consult_main
+(
+CONSULT_ID,
+SOURCE_INP_CONSULT_APPLY_ID,
+HOSPITAL_SOID,
+HOSPITAL_SOID_SRC,
+HOSP_SCOPE_SOID,
+SYS_SOID
+)
+SELECT DISTINCT
+CAST(ca.inp_consult_apply_id AS VARCHAR) AS CONSULT_ID,
+ca.inp_consult_apply_id AS SOURCE_INP_CONSULT_APPLY_ID,
+CAST(hos.id AS VARCHAR) AS HOSPITAL_SOID,
+ie.hospital_soid AS HOSPITAL_SOID_SRC,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_consult_apply ca
+ON ie.encounter_id = ca.encounter_id
+AND ie.hospital_soid = ca.hospital_soid
+LEFT JOIN public.basedata_organization hos
+ON CAST(ie.source_hospital_area_id AS VARCHAR) = hos.code
+AND hos.is_del = '0'
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+(
+ie.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+OR ca.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+)
+UNION
+SELECT DISTINCT
+CAST(ca.inp_consult_apply_id AS VARCHAR) AS CONSULT_ID,
+ca.inp_consult_apply_id AS SOURCE_INP_CONSULT_APPLY_ID,
+CAST(hos.id AS VARCHAR) AS HOSPITAL_SOID,
+ie.hospital_soid AS HOSPITAL_SOID_SRC,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_consult_apply ca
+ON ie.encounter_id = ca.encounter_id
+AND ie.hospital_soid = ca.hospital_soid
+INNER JOIN ods_win60.inpatient_consult_reply cr
+ON ca.inp_consult_apply_id = cr.inp_consult_apply_id
+AND ca.hospital_soid = cr.hospital_soid
+LEFT JOIN public.basedata_organization hos
+ON CAST(ie.source_hospital_area_id AS VARCHAR) = hos.code
+AND hos.is_del = '0'
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+(
+ie.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+OR ca.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+OR cr.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+)
+UNION
+SELECT DISTINCT
+CAST(ca.inp_consult_apply_id AS VARCHAR) AS CONSULT_ID,
+ca.inp_consult_apply_id AS SOURCE_INP_CONSULT_APPLY_ID,
+CAST(hos.id AS VARCHAR) AS HOSPITAL_SOID,
+ie.hospital_soid AS HOSPITAL_SOID_SRC,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_consult_apply ca
+ON ie.encounter_id = ca.encounter_id
+AND ie.hospital_soid = ca.hospital_soid
+INNER JOIN ods_win60.inp_cli_order o
+ON ca.encounter_id = o.encounter_id
+AND ca.hospital_soid = o.hospital_soid
+LEFT JOIN public.basedata_organization hos
+ON CAST(ie.source_hospital_area_id AS VARCHAR) = hos.code
+AND hos.is_del = '0'
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+(
+ie.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+OR ca.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+OR o.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+)
+UNION
+SELECT DISTINCT
+CAST(ca.inp_consult_apply_id AS VARCHAR) AS CONSULT_ID,
+ca.inp_consult_apply_id AS SOURCE_INP_CONSULT_APPLY_ID,
+CAST(hos.id AS VARCHAR) AS HOSPITAL_SOID,
+ie.hospital_soid AS HOSPITAL_SOID_SRC,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_consult_apply ca
+ON ie.encounter_id = ca.encounter_id
+AND ie.hospital_soid = ca.hospital_soid
+INNER JOIN ods_win60.organization dept_org
+ON ca.dept_id = dept_org.org_id
+AND ca.hospital_soid = dept_org.hospital_soid
+LEFT JOIN public.basedata_organization hos
+ON CAST(ie.source_hospital_area_id AS VARCHAR) = hos.code
+AND hos.is_del = '0'
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+(
+ie.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+OR ca.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+OR dept_org.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+)
+UNION
+SELECT DISTINCT
+CAST(ca.inp_consult_apply_id AS VARCHAR) AS CONSULT_ID,
+ca.inp_consult_apply_id AS SOURCE_INP_CONSULT_APPLY_ID,
+CAST(hos.id AS VARCHAR) AS HOSPITAL_SOID,
+ie.hospital_soid AS HOSPITAL_SOID_SRC,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+'WIN60' AS SYS_SOID
+FROM ods_win60.inpatient_encounter ie
+INNER JOIN ods_win60.inpatient_consult_apply ca
+ON ie.encounter_id = ca.encounter_id
+AND ie.hospital_soid = ca.hospital_soid
+INNER JOIN ods_win60.inpatient_consult_reply cr
+ON ca.inp_consult_apply_id = cr.inp_consult_apply_id
+AND ca.hospital_soid = cr.hospital_soid
+INNER JOIN ods_win60.employee_info super_emp
+ON cr.created_by = super_emp.employee_id
+AND ca.hospital_soid = super_emp.hospital_soid
+LEFT JOIN public.basedata_organization hos
+ON CAST(ie.source_hospital_area_id AS VARCHAR) = hos.code
+AND hos.is_del = '0'
+LEFT JOIN public.basedata_organization org
+ON CAST(ie.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+(
+ie.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+OR ca.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+OR cr.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+OR super_emp.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+)
+;
+CREATE INDEX idx_tmp_inp_qctag_consult_main_key
+ON tmp.tmp_inp_qctag_consult_main
+(
+CONSULT_ID,
+HOSP_SCOPE_SOID
+);
+DROP TABLE IF EXISTS tmp.tmp_inp_qctag_consult_01_apply;
+CREATE TABLE tmp.tmp_inp_qctag_consult_01_apply
+(
+CONSULT_ID VARCHAR(64),
+HOSP_SCOPE_SOID VARCHAR(64),
+INP_CONSULT_APPLY_ID NUMERIC,
+ENCOUNTER_ID_SRC NUMERIC,
+REQUEST_AT TIMESTAMP,
+COMPLETED_AT TIMESTAMP,
+CONSULT_TYPE_CODE VARCHAR(64),
+CONSULT_TYPE_NO VARCHAR(64),
+CONSULT_TYPE_NAME VARCHAR(128),
+CONSULT_LEVEL_CODE NUMERIC,
+CONSULT_LEVEL_NO VARCHAR(64),
+CONSULT_LEVEL_NAME VARCHAR(128),
+DEPT_ID_SRC NUMERIC,
+APPLY_CONSULT_EMPLOYEE_ID VARCHAR(64),
+APPLY_CONSULT_EMPLOYEE_NO VARCHAR(64),
+APPLY_CONSULT_EMPLOYEE_NAME VARCHAR(128),
+CONFIRM_DOCTOR_ID VARCHAR(64),
+CONFIRM_DOCTOR_NO VARCHAR(64),
+CONFIRM_DOCTOR_NAME VARCHAR(128),
+CURRENT_STATUS VARCHAR(64),
+APPLY_CREATED_AT TIMESTAMP,
+APPLY_MODIFIED_AT TIMESTAMP,
+APPLY_LAKE_MODIFIED_AT TIMESTAMP
+);
+INSERT INTO tmp.tmp_inp_qctag_consult_01_apply
+(
+CONSULT_ID,
+HOSP_SCOPE_SOID,
+INP_CONSULT_APPLY_ID,
+ENCOUNTER_ID_SRC,
+REQUEST_AT,
+COMPLETED_AT,
+CONSULT_TYPE_CODE,
+CONSULT_TYPE_NO,
+CONSULT_TYPE_NAME,
+CONSULT_LEVEL_CODE,
+CONSULT_LEVEL_NO,
+CONSULT_LEVEL_NAME,
+DEPT_ID_SRC,
+APPLY_CONSULT_EMPLOYEE_ID,
+APPLY_CONSULT_EMPLOYEE_NO,
+APPLY_CONSULT_EMPLOYEE_NAME,
+CONFIRM_DOCTOR_ID,
+CONFIRM_DOCTOR_NO,
+CONFIRM_DOCTOR_NAME,
+CURRENT_STATUS,
+APPLY_CREATED_AT,
+APPLY_MODIFIED_AT,
+APPLY_LAKE_MODIFIED_AT
+)
+SELECT
+m.CONSULT_ID AS CONSULT_ID,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+ca.inp_consult_apply_id AS INP_CONSULT_APPLY_ID,
+ca.encounter_id AS ENCOUNTER_ID_SRC,
+ca.apply_consult_at AS REQUEST_AT,
+ca.consult_completed_at AS COMPLETED_AT,
+CAST(ca.consult_type_code AS VARCHAR) AS CONSULT_TYPE_CODE,
+SUBSTRING(ctype_vs.value_no,
+     1,
+     64) AS CONSULT_TYPE_NO,
+SUBSTRING(ctype_vs.value_desc,
+     1,
+     128) AS CONSULT_TYPE_NAME,
+ca.consult_level_code AS CONSULT_LEVEL_CODE,
+SUBSTRING(clevel_vs.value_no,
+     1,
+     64) AS CONSULT_LEVEL_NO,
+SUBSTRING(clevel_vs.value_desc,
+     1,
+     128) AS CONSULT_LEVEL_NAME,
+ca.dept_id AS DEPT_ID_SRC,
+CAST(ca.apply_consult_employee_id AS VARCHAR) AS APPLY_CONSULT_EMPLOYEE_ID,
+SUBSTRING(ca.apply_consult_employee_no,
+     1,
+     64) AS APPLY_CONSULT_EMPLOYEE_NO,
+SUBSTRING(ca.apply_consult_employee_name,
+     1,
+     128) AS APPLY_CONSULT_EMPLOYEE_NAME,
+CAST(ca.confirm_doctor_id AS VARCHAR) AS CONFIRM_DOCTOR_ID,
+SUBSTRING(ca.confirm_doctor_no,
+     1,
+     64) AS CONFIRM_DOCTOR_NO,
+SUBSTRING(ca.confirm_doctor_name,
+     1,
+     128) AS CONFIRM_DOCTOR_NAME,
+SUBSTRING(cstatus_vs.value_no,
+     1,
+     64) AS CURRENT_STATUS,
+ca.created_at AS APPLY_CREATED_AT,
+ca.modified_at AS APPLY_MODIFIED_AT,
+ca.lake_modified_at AS APPLY_LAKE_MODIFIED_AT
+FROM tmp.tmp_inp_qctag_consult_main m
+INNER JOIN ods_win60.inpatient_consult_apply ca
+ON m.SOURCE_INP_CONSULT_APPLY_ID = ca.inp_consult_apply_id
+LEFT JOIN public.value_set ctype_vs
+ON CAST(ca.consult_type_code AS VARCHAR) = ctype_vs.value_id
+LEFT JOIN public.value_set clevel_vs
+ON CAST(ca.consult_level_code AS VARCHAR) = clevel_vs.value_id
+LEFT JOIN public.value_set cstatus_vs
+ON CAST(ca.consult_status_code AS VARCHAR) = cstatus_vs.value_id
+WHERE
+ca.lake_del_flag = 0
+AND ca.is_del = 0
+AND ca.apply_consult_at IS NOT NULL
+AND ca.consult_cancel_at IS NULL
+AND COALESCE(ca.consult_cancel_flag,
+     0) in (0,
+    98176)
+AND ca.foreign_org_code IS NULL
+AND ca.foreign_employee_name IS NULL
+AND (
+cstatus_vs.value_desc IS NULL
+OR (
+cstatus_vs.value_desc NOT LIKE '%取消%'
+AND cstatus_vs.value_desc NOT LIKE '%作废%'
+AND cstatus_vs.value_desc NOT LIKE '%撤销%'
+AND cstatus_vs.value_desc NOT LIKE '%退回%'
+)
+)
+;
+CREATE INDEX idx_tmp_inp_qctag_consult_01_key
+ON tmp.tmp_inp_qctag_consult_01_apply
+(
+CONSULT_ID,
+HOSP_SCOPE_SOID
+);
+DROP TABLE IF EXISTS tmp.tmp_inp_qctag_consult_02_reply;
+CREATE TABLE tmp.tmp_inp_qctag_consult_02_reply
+(
+CONSULT_ID VARCHAR(64),
+HOSP_SCOPE_SOID VARCHAR(64),
+CONSULT_REPLAY_AT TIMESTAMP,
+REPLY_CREATED_BY NUMERIC,
+REPLY_RN INTEGER
+);
+INSERT INTO tmp.tmp_inp_qctag_consult_02_reply
+(
+CONSULT_ID,
+HOSP_SCOPE_SOID,
+CONSULT_REPLAY_AT,
+REPLY_CREATED_BY,
+REPLY_RN
+)
+SELECT
+m.CONSULT_ID AS CONSULT_ID,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+cr.consult_replay_at AS CONSULT_REPLAY_AT,
+cr.created_by AS REPLY_CREATED_BY,
+ROW_NUMBER() OVER (PARTITION BY m.CONSULT_ID,
+     m.HOSP_SCOPE_SOID 
+ORDER BY cr.consult_replay_at ASC,
+     cr.inpatient_consult_reply_id ASC) AS REPLY_RN
+FROM tmp.tmp_inp_qctag_consult_main m
+INNER JOIN ods_win60.inpatient_consult_apply ca
+ON m.SOURCE_INP_CONSULT_APPLY_ID = ca.inp_consult_apply_id
+INNER JOIN ods_win60.inpatient_consult_reply cr
+ON ca.inp_consult_apply_id = cr.inp_consult_apply_id
+AND ca.hospital_soid = cr.hospital_soid
+WHERE
+cr.lake_del_flag = 0
+AND cr.is_del = 0
+;
+CREATE INDEX idx_tmp_inp_qctag_consult_02_key
+ON tmp.tmp_inp_qctag_consult_02_reply
+(
+CONSULT_ID,
+HOSP_SCOPE_SOID,
+REPLY_RN
+);
+DROP TABLE IF EXISTS tmp.tmp_inp_qctag_consult_03_order;
+CREATE TABLE tmp.tmp_inp_qctag_consult_03_order
+(
+CONSULT_ID VARCHAR(64),
+HOSP_SCOPE_SOID VARCHAR(64),
+URG_ORDER_AT TIMESTAMP,
+NOR_ORDER_AT TIMESTAMP
+);
+INSERT INTO tmp.tmp_inp_qctag_consult_03_order
+(
+CONSULT_ID,
+HOSP_SCOPE_SOID,
+URG_ORDER_AT,
+NOR_ORDER_AT
+)
+SELECT
+m.CONSULT_ID AS CONSULT_ID,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+MIN(
+CASE
+WHEN r.CONSULT_REPLAY_AT IS NOT NULL
+AND o.prescribed_at > r.CONSULT_REPLAY_AT
+AND o.prescribed_at <= r.CONSULT_REPLAY_AT + INTERVAL '40 minutes'
+THEN o.prescribed_at
+END
+) AS URG_ORDER_AT,
+MIN(
+CASE
+WHEN a.COMPLETED_AT IS NOT NULL
+AND o.prescribed_at > a.COMPLETED_AT
+AND o.prescribed_at <= a.COMPLETED_AT + INTERVAL '24 hours'
+THEN o.prescribed_at
+END
+) AS NOR_ORDER_AT
+FROM tmp.tmp_inp_qctag_consult_main m
+INNER JOIN tmp.tmp_inp_qctag_consult_01_apply a
+ON m.CONSULT_ID = a.CONSULT_ID
+AND m.HOSP_SCOPE_SOID = a.HOSP_SCOPE_SOID
+INNER JOIN tmp.tmp_inp_qctag_consult_02_reply r
+ON m.CONSULT_ID = r.CONSULT_ID
+AND m.HOSP_SCOPE_SOID = r.HOSP_SCOPE_SOID
+INNER JOIN ods_win60.inpatient_consult_apply ca
+ON a.INP_CONSULT_APPLY_ID = ca.inp_consult_apply_id
+INNER JOIN ods_win60.inp_cli_order o
+ON ca.encounter_id = o.encounter_id
+AND ca.hospital_soid = o.hospital_soid
+WHERE
+r.REPLY_RN = 1
+AND o.lake_del_flag = 0
+AND o.is_del = 0
+AND (
+ca.consult_order_id IS NULL
+OR o.cli_order_id <> ca.consult_order_id
+)
+GROUP BY
+m.CONSULT_ID,
+m.HOSP_SCOPE_SOID
+;
+CREATE INDEX idx_tmp_inp_qctag_consult_03_key
+ON tmp.tmp_inp_qctag_consult_03_order
+(
+CONSULT_ID,
+HOSP_SCOPE_SOID
+);
+DROP TABLE IF EXISTS tmp.tmp_inp_qctag_consult_04_base;
+CREATE TABLE tmp.tmp_inp_qctag_consult_04_base
+(
+CONSULT_ID VARCHAR(64),
+REQUEST_AT TIMESTAMP,
+ENCOUNTER_ID VARCHAR(64),
+ENCOUNTER_TYPE_CODE VARCHAR(64),
+ENCOUNTER_TYPE_NO VARCHAR(64),
+ENCOUNTER_TYPE_NAME VARCHAR(128),
+PERSON_ID VARCHAR(64),
+FULL_NAME VARCHAR(128),
+ARRIVAL_AT TIMESTAMP,
+SIGN_AT TIMESTAMP,
+COMPLETED_AT TIMESTAMP,
+CONSULT_TYPE_CODE VARCHAR(64),
+CONSULT_TYPE_NO VARCHAR(64),
+CONSULT_TYPE_NAME VARCHAR(128),
+CONSULT_LEVEL_CODE VARCHAR(64),
+CONSULT_LEVEL_NO VARCHAR(64),
+CONSULT_LEVEL_NAME VARCHAR(128),
+DEPT_ID VARCHAR(64),
+DEPT_NO VARCHAR(32),
+DEPT_NAME VARCHAR(64),
+APPLY_CONSULT_EMPLOYEE_ID VARCHAR(64),
+APPLY_CONSULT_EMPLOYEE_NO VARCHAR(64),
+APPLY_CONSULT_EMPLOYEE_NAME VARCHAR(128),
+CONFIRM_DOCTOR_ID VARCHAR(64),
+CONFIRM_DOCTOR_NO VARCHAR(64),
+CONFIRM_DOCTOR_NAME VARCHAR(128),
+SUPER_DOCTOR_ID VARCHAR(64),
+SUPER_DOCTOR_NO VARCHAR(64),
+SUPER_DOCTOR_NAME VARCHAR(128),
+URG_CONS_FLAG VARCHAR(8),
+CONS_10M_ARR_FLAG VARCHAR(8),
+URG_CONS_ORD_FLAG VARCHAR(8),
+NOR_CONS_FLAG VARCHAR(8),
+CONS_24H_FIN_FLAG VARCHAR(8),
+NOR_CONS_ORD_FLAG VARCHAR(8),
+CURRENT_STATUS VARCHAR(64),
+HOSPITAL_AREA_ID VARCHAR(64),
+HOSPITAL_AREA_NO VARCHAR(64),
+HOSP_SCOPE_SOID VARCHAR(64),
+HOSPITAL_SOID VARCHAR(64),
+SYS_SOID VARCHAR(64),
+APPLY_CREATED_AT TIMESTAMP,
+APPLY_MODIFIED_AT TIMESTAMP,
+APPLY_LAKE_MODIFIED_AT TIMESTAMP
+);
+INSERT INTO tmp.tmp_inp_qctag_consult_04_base
+(
+CONSULT_ID,
+REQUEST_AT,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+PERSON_ID,
+FULL_NAME,
+ARRIVAL_AT,
+SIGN_AT,
+COMPLETED_AT,
+CONSULT_TYPE_CODE,
+CONSULT_TYPE_NO,
+CONSULT_TYPE_NAME,
+CONSULT_LEVEL_CODE,
+CONSULT_LEVEL_NO,
+CONSULT_LEVEL_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+APPLY_CONSULT_EMPLOYEE_ID,
+APPLY_CONSULT_EMPLOYEE_NO,
+APPLY_CONSULT_EMPLOYEE_NAME,
+CONFIRM_DOCTOR_ID,
+CONFIRM_DOCTOR_NO,
+CONFIRM_DOCTOR_NAME,
+SUPER_DOCTOR_ID,
+SUPER_DOCTOR_NO,
+SUPER_DOCTOR_NAME,
+URG_CONS_FLAG,
+CONS_10M_ARR_FLAG,
+URG_CONS_ORD_FLAG,
+NOR_CONS_FLAG,
+CONS_24H_FIN_FLAG,
+NOR_CONS_ORD_FLAG,
+CURRENT_STATUS,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+APPLY_CREATED_AT,
+APPLY_MODIFIED_AT,
+APPLY_LAKE_MODIFIED_AT
+)
+SELECT
+m.CONSULT_ID AS CONSULT_ID,
+a.REQUEST_AT AS REQUEST_AT,
+CAST(ie.encounter_id AS VARCHAR) AS ENCOUNTER_ID,
+CAST(ie.encounter_type_code AS VARCHAR) AS ENCOUNTER_TYPE_CODE,
+SUBSTRING(enc_type_vs.value_no,
+     1,
+     64) AS ENCOUNTER_TYPE_NO,
+SUBSTRING(enc_type_vs.value_desc,
+     1,
+     128) AS ENCOUNTER_TYPE_NAME,
+CAST(ie.person_id AS VARCHAR) AS PERSON_ID,
+SUBSTRING(ie.full_name,
+     1,
+     128) AS FULL_NAME,
+r.CONSULT_REPLAY_AT AS ARRIVAL_AT,
+a.COMPLETED_AT AS SIGN_AT,
+a.COMPLETED_AT AS COMPLETED_AT,
+a.CONSULT_TYPE_CODE AS CONSULT_TYPE_CODE,
+a.CONSULT_TYPE_NO AS CONSULT_TYPE_NO,
+a.CONSULT_TYPE_NAME AS CONSULT_TYPE_NAME,
+CAST(a.CONSULT_LEVEL_CODE AS VARCHAR) AS CONSULT_LEVEL_CODE,
+a.CONSULT_LEVEL_NO AS CONSULT_LEVEL_NO,
+a.CONSULT_LEVEL_NAME AS CONSULT_LEVEL_NAME,
+CAST(a.DEPT_ID_SRC AS VARCHAR) AS DEPT_ID,
+SUBSTRING(dept_org.org_no,
+     1,
+     32) AS DEPT_NO,
+SUBSTRING(dept_org.org_name,
+     1,
+     64) AS DEPT_NAME,
+a.APPLY_CONSULT_EMPLOYEE_ID AS APPLY_CONSULT_EMPLOYEE_ID,
+a.APPLY_CONSULT_EMPLOYEE_NO AS APPLY_CONSULT_EMPLOYEE_NO,
+a.APPLY_CONSULT_EMPLOYEE_NAME AS APPLY_CONSULT_EMPLOYEE_NAME,
+a.CONFIRM_DOCTOR_ID AS CONFIRM_DOCTOR_ID,
+a.CONFIRM_DOCTOR_NO AS CONFIRM_DOCTOR_NO,
+a.CONFIRM_DOCTOR_NAME AS CONFIRM_DOCTOR_NAME,
+CAST(r.REPLY_CREATED_BY AS VARCHAR) AS SUPER_DOCTOR_ID,
+SUBSTRING(super_emp.employee_no,
+     1,
+     64) AS SUPER_DOCTOR_NO,
+SUBSTRING(super_emp.employee_name,
+     1,
+     128) AS SUPER_DOCTOR_NAME,
+CASE
+WHEN a.CONSULT_LEVEL_CODE =977578
+OR COALESCE(a.CONSULT_TYPE_NAME,
+     '') LIKE '%急%'
+OR COALESCE(a.CONSULT_LEVEL_NAME,
+     '') LIKE '%急%'
+THEN '98175'
+ELSE '98176'
+END AS URG_CONS_FLAG,
+CASE
+WHEN (
+a.CONSULT_LEVEL_CODE =977578
+OR COALESCE(a.CONSULT_TYPE_NAME,
+     '') LIKE '%急%'
+OR COALESCE(a.CONSULT_LEVEL_NAME,
+     '') LIKE '%急%'
+)
+AND r.CONSULT_REPLAY_AT IS NOT NULL
+AND r.CONSULT_REPLAY_AT >= a.REQUEST_AT
+AND r.CONSULT_REPLAY_AT <= a.REQUEST_AT + INTERVAL '10 minutes'
+THEN '98175'
+ELSE '98176'
+END AS CONS_10M_ARR_FLAG,
+CASE
+WHEN (
+a.CONSULT_LEVEL_CODE =977578
+OR COALESCE(a.CONSULT_TYPE_NAME,
+     '') LIKE '%急%'
+OR COALESCE(a.CONSULT_LEVEL_NAME,
+     '') LIKE '%急%'
+)
+AND oor.URG_ORDER_AT IS NOT NULL
+THEN '98175'
+ELSE '98176'
+END AS URG_CONS_ORD_FLAG,
+CASE
+WHEN a.CONSULT_LEVEL_CODE =977577
+OR (
+COALESCE(a.CONSULT_LEVEL_CODE,
+     0) <> 977578
+AND COALESCE(a.CONSULT_TYPE_NAME,
+     '') NOT LIKE '%急%'
+AND COALESCE(a.CONSULT_LEVEL_NAME,
+     '') NOT LIKE '%急%'
+)
+THEN '98175'
+ELSE '98176'
+END AS NOR_CONS_FLAG,
+CASE
+WHEN (
+a.CONSULT_LEVEL_CODE =977577
+OR (
+COALESCE(a.CONSULT_LEVEL_CODE,
+     0) <> 977578
+AND COALESCE(a.CONSULT_TYPE_NAME,
+     '') NOT LIKE '%急%'
+AND COALESCE(a.CONSULT_LEVEL_NAME,
+     '') NOT LIKE '%急%'
+)
+)
+AND a.COMPLETED_AT IS NOT NULL
+AND a.COMPLETED_AT >= a.REQUEST_AT
+AND a.COMPLETED_AT <= a.REQUEST_AT + INTERVAL '24 hours'
+THEN '98175'
+ELSE '98176'
+END AS CONS_24H_FIN_FLAG,
+CASE
+WHEN (
+a.CONSULT_LEVEL_CODE =977577
+OR (
+COALESCE(a.CONSULT_LEVEL_CODE,
+     0) <> 977578
+AND COALESCE(a.CONSULT_TYPE_NAME,
+     '') NOT LIKE '%急%'
+AND COALESCE(a.CONSULT_LEVEL_NAME,
+     '') NOT LIKE '%急%'
+)
+)
+AND oor.NOR_ORDER_AT IS NOT NULL
+THEN '98175'
+ELSE '98176'
+END AS NOR_CONS_ORD_FLAG,
+a.CURRENT_STATUS AS CURRENT_STATUS,
+CAST(ie.source_hospital_area_id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(ie.source_hospital_area_id AS VARCHAR) AS HOSPITAL_AREA_NO,
+SUBSTRING(m.HOSP_SCOPE_SOID,
+     1,
+     64) AS HOSP_SCOPE_SOID,
+SUBSTRING(m.HOSPITAL_SOID,
+     1,
+     64) AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+a.APPLY_CREATED_AT AS APPLY_CREATED_AT,
+a.APPLY_MODIFIED_AT AS APPLY_MODIFIED_AT,
+a.APPLY_LAKE_MODIFIED_AT AS APPLY_LAKE_MODIFIED_AT
+FROM tmp.tmp_inp_qctag_consult_main m
+INNER JOIN tmp.tmp_inp_qctag_consult_01_apply a
+ON m.CONSULT_ID = a.CONSULT_ID
+AND m.HOSP_SCOPE_SOID = a.HOSP_SCOPE_SOID
+INNER JOIN ods_win60.inpatient_encounter ie
+ON a.ENCOUNTER_ID_SRC = ie.encounter_id
+AND m.HOSPITAL_SOID_SRC = ie.hospital_soid
+LEFT JOIN tmp.tmp_inp_qctag_consult_02_reply r
+ON m.CONSULT_ID = r.CONSULT_ID
+AND m.HOSP_SCOPE_SOID = r.HOSP_SCOPE_SOID
+AND r.REPLY_RN = 1
+LEFT JOIN tmp.tmp_inp_qctag_consult_03_order oor
+ON m.CONSULT_ID = oor.CONSULT_ID
+AND m.HOSP_SCOPE_SOID = oor.HOSP_SCOPE_SOID
+LEFT JOIN ods_win60.organization dept_org
+ON a.DEPT_ID_SRC = dept_org.org_id
+AND m.HOSPITAL_SOID_SRC = dept_org.hospital_soid
+LEFT JOIN ods_win60.employee_info super_emp
+ON r.REPLY_CREATED_BY = super_emp.employee_id
+AND m.HOSPITAL_SOID_SRC = super_emp.hospital_soid
+LEFT JOIN public.value_set enc_type_vs
+ON CAST(ie.encounter_type_code AS VARCHAR) = enc_type_vs.value_id
+WHERE
+COALESCE(ie.lake_del_flag,
+     0) = 0
+AND (
+dept_org.org_id IS NULL
+OR COALESCE(dept_org.lake_del_flag,
+     dept_org.is_del,
+     0) = 0
+)
+AND (
+super_emp.employee_id IS NULL
+OR COALESCE(super_emp.lake_del_flag,
+     super_emp.is_del,
+     0) = 0
+)
+;
+CREATE INDEX idx_tmp_inp_qctag_consult_04_key
+ON tmp.tmp_inp_qctag_consult_04_base
+(
+CONSULT_ID,
+HOSP_SCOPE_SOID
+);
+DROP TABLE IF EXISTS tmp.tmp_inp_qctag_consult_99_final;
+CREATE TABLE tmp.tmp_inp_qctag_consult_99_final
+(
+CONSULT_ID VARCHAR(64),
+REQUEST_AT TIMESTAMP,
+ENCOUNTER_ID VARCHAR(64),
+ENCOUNTER_TYPE_CODE VARCHAR(64),
+ENCOUNTER_TYPE_NO VARCHAR(64),
+ENCOUNTER_TYPE_NAME VARCHAR(128),
+PERSON_ID VARCHAR(64),
+FULL_NAME VARCHAR(128),
+ARRIVAL_AT TIMESTAMP,
+SIGN_AT TIMESTAMP,
+COMPLETED_AT TIMESTAMP,
+CONSULT_TYPE_CODE VARCHAR(64),
+CONSULT_TYPE_NO VARCHAR(64),
+CONSULT_TYPE_NAME VARCHAR(128),
+CONSULT_LEVEL_CODE VARCHAR(64),
+CONSULT_LEVEL_NO VARCHAR(64),
+CONSULT_LEVEL_NAME VARCHAR(128),
+DEPT_ID VARCHAR(64),
+DEPT_NO VARCHAR(32),
+DEPT_NAME VARCHAR(64),
+APPLY_CONSULT_EMPLOYEE_ID VARCHAR(64),
+APPLY_CONSULT_EMPLOYEE_NO VARCHAR(64),
+APPLY_CONSULT_EMPLOYEE_NAME VARCHAR(128),
+CONFIRM_DOCTOR_ID VARCHAR(64),
+CONFIRM_DOCTOR_NO VARCHAR(64),
+CONFIRM_DOCTOR_NAME VARCHAR(128),
+SUPER_DOCTOR_ID VARCHAR(64),
+SUPER_DOCTOR_NO VARCHAR(64),
+SUPER_DOCTOR_NAME VARCHAR(128),
+URG_CONS_FLAG VARCHAR(8),
+CONS_10M_ARR_FLAG VARCHAR(8),
+URG_CONS_ORD_FLAG VARCHAR(8),
+NOR_CONS_FLAG VARCHAR(8),
+CONS_24H_FIN_FLAG VARCHAR(8),
+NOR_CONS_ORD_FLAG VARCHAR(8),
+CURRENT_STATUS VARCHAR(64),
+HOSPITAL_AREA_ID VARCHAR(64),
+HOSPITAL_AREA_NO VARCHAR(64),
+HOSP_SCOPE_SOID VARCHAR(64),
+HOSPITAL_SOID VARCHAR(64),
+SYS_SOID VARCHAR(64),
+IS_DEL SMALLINT,
+CREATED_AT TIMESTAMP,
+MODIFIED_AT TIMESTAMP,
+SYS_DATA_SOURCE VARCHAR(32),
+IS_SYNC VARCHAR(8),
+LOCAL_CREATED_AT TIMESTAMP,
+LOCAL_MODIFIED_AT TIMESTAMP,
+SOURCE_TABLE_CREATED_AT VARCHAR(64),
+LOCAL_TABLE_CREATED_AT VARCHAR(64)
+);
+INSERT INTO tmp.tmp_inp_qctag_consult_99_final
+(
+CONSULT_ID,
+REQUEST_AT,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+PERSON_ID,
+FULL_NAME,
+ARRIVAL_AT,
+SIGN_AT,
+COMPLETED_AT,
+CONSULT_TYPE_CODE,
+CONSULT_TYPE_NO,
+CONSULT_TYPE_NAME,
+CONSULT_LEVEL_CODE,
+CONSULT_LEVEL_NO,
+CONSULT_LEVEL_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+APPLY_CONSULT_EMPLOYEE_ID,
+APPLY_CONSULT_EMPLOYEE_NO,
+APPLY_CONSULT_EMPLOYEE_NAME,
+CONFIRM_DOCTOR_ID,
+CONFIRM_DOCTOR_NO,
+CONFIRM_DOCTOR_NAME,
+SUPER_DOCTOR_ID,
+SUPER_DOCTOR_NO,
+SUPER_DOCTOR_NAME,
+URG_CONS_FLAG,
+CONS_10M_ARR_FLAG,
+URG_CONS_ORD_FLAG,
+NOR_CONS_FLAG,
+CONS_24H_FIN_FLAG,
+NOR_CONS_ORD_FLAG,
+CURRENT_STATUS,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT,
+SYS_DATA_SOURCE,
+IS_SYNC,
+LOCAL_CREATED_AT,
+LOCAL_MODIFIED_AT,
+SOURCE_TABLE_CREATED_AT,
+LOCAL_TABLE_CREATED_AT
+)
+SELECT
+b.CONSULT_ID AS CONSULT_ID,
+     -- 会诊ID
+b.REQUEST_AT AS REQUEST_AT,
+     -- 会诊申请时间
+b.ENCOUNTER_ID AS ENCOUNTER_ID,
+     -- 就诊ID
+b.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+     -- 就诊类型代码
+b.ENCOUNTER_TYPE_NO AS ENCOUNTER_TYPE_NO,
+     -- 就诊类型编号
+b.ENCOUNTER_TYPE_NAME AS ENCOUNTER_TYPE_NAME,
+     -- 就诊类型名称
+b.PERSON_ID AS PERSON_ID,
+     -- 患者ID
+b.FULL_NAME AS FULL_NAME,
+     -- 患者姓名
+b.ARRIVAL_AT AS ARRIVAL_AT,
+     -- 会诊到达时间
+b.SIGN_AT AS SIGN_AT,
+     -- 会诊签章时间
+b.COMPLETED_AT AS COMPLETED_AT,
+     -- 会诊完成时间
+b.CONSULT_TYPE_CODE AS CONSULT_TYPE_CODE,
+     -- 会诊类型代码
+b.CONSULT_TYPE_NO AS CONSULT_TYPE_NO,
+     -- 会诊类型编号
+b.CONSULT_TYPE_NAME AS CONSULT_TYPE_NAME,
+     -- 会诊类型名称
+b.CONSULT_LEVEL_CODE AS CONSULT_LEVEL_CODE,
+     -- 会诊级别代码
+b.CONSULT_LEVEL_NO AS CONSULT_LEVEL_NO,
+     -- 会诊级别编号
+b.CONSULT_LEVEL_NAME AS CONSULT_LEVEL_NAME,
+     -- 会诊级别名称
+b.DEPT_ID AS DEPT_ID,
+     -- 科室ID
+b.DEPT_NO AS DEPT_NO,
+     -- 科室编号
+b.DEPT_NAME AS DEPT_NAME,
+     -- 科室名称
+b.APPLY_CONSULT_EMPLOYEE_ID AS APPLY_CONSULT_EMPLOYEE_ID,
+     -- 申请会诊医生ID
+b.APPLY_CONSULT_EMPLOYEE_NO AS APPLY_CONSULT_EMPLOYEE_NO,
+     -- 申请会诊医生编号
+b.APPLY_CONSULT_EMPLOYEE_NAME AS APPLY_CONSULT_EMPLOYEE_NAME,
+     -- 申请会诊医生姓名
+b.CONFIRM_DOCTOR_ID AS CONFIRM_DOCTOR_ID,
+     -- 确认医生ID
+b.CONFIRM_DOCTOR_NO AS CONFIRM_DOCTOR_NO,
+     -- 确认医生编号
+b.CONFIRM_DOCTOR_NAME AS CONFIRM_DOCTOR_NAME,
+     -- 确认医生姓名
+b.SUPER_DOCTOR_ID AS SUPER_DOCTOR_ID,
+     -- 上级医生ID
+b.SUPER_DOCTOR_NO AS SUPER_DOCTOR_NO,
+     -- 上级医生编号
+b.SUPER_DOCTOR_NAME AS SUPER_DOCTOR_NAME,
+     -- 上级医生姓名
+b.URG_CONS_FLAG AS URG_CONS_FLAG,
+     -- 急会诊标志
+b.CONS_10M_ARR_FLAG AS CONS_10M_ARR_FLAG,
+     -- 10分钟内到位标志
+b.URG_CONS_ORD_FLAG AS URG_CONS_ORD_FLAG,
+     -- 急会诊后40分钟内开具医嘱标志
+b.NOR_CONS_FLAG AS NOR_CONS_FLAG,
+     -- 普通会诊标志
+b.CONS_24H_FIN_FLAG AS CONS_24H_FIN_FLAG,
+     -- 普通会诊24小时内完成标志
+b.NOR_CONS_ORD_FLAG AS NOR_CONS_ORD_FLAG,
+     -- 普通会诊后24小时内开具医嘱标志
+b.CURRENT_STATUS AS CURRENT_STATUS,
+     -- 当前状态
+b.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+     -- 院区ID
+b.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+     -- 院区编号
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+     -- 医院范围SOID
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+     -- 医院SOID
+b.SYS_SOID AS SYS_SOID,
+     -- 系统SOID
+CAST(0 AS SMALLINT) AS IS_DEL,
+     -- 删除标志
+COALESCE(b.APPLY_CREATED_AT,
+     b.APPLY_LAKE_MODIFIED_AT) AS CREATED_AT,
+     -- 创建时间
+COALESCE(b.APPLY_MODIFIED_AT,
+     b.APPLY_LAKE_MODIFIED_AT) AS MODIFIED_AT,
+     -- 修改时间
+'WIN60' AS SYS_DATA_SOURCE,
+     -- 系统数据来源
+'0' AS IS_SYNC,
+     -- 同步标志
+clock_timestamp() AS LOCAL_CREATED_AT,
+     -- 本地创建时间
+clock_timestamp() AS LOCAL_MODIFIED_AT,
+     -- 本地修改时间
+CAST(b.APPLY_LAKE_MODIFIED_AT AS VARCHAR) AS SOURCE_TABLE_CREATED_AT,
+     -- 源表创建时间
+CAST(clock_timestamp() AS VARCHAR) AS LOCAL_TABLE_CREATED_AT -- 本地表创建时间
+FROM tmp.tmp_inp_qctag_consult_04_base b
+;
+DELETE 
+FROM public.INP_QCTAG_CONSULT t
+USING tmp.tmp_inp_qctag_consult_main m
+WHERE
+t.CONSULT_ID = m.CONSULT_ID
+AND t.SYS_SOID = m.SYS_SOID
+AND t.HOSP_SCOPE_SOID = m.HOSP_SCOPE_SOID
+;
+INSERT INTO public.INP_QCTAG_CONSULT
+(
+CONSULT_ID,
+REQUEST_AT,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+PERSON_ID,
+FULL_NAME,
+ARRIVAL_AT,
+SIGN_AT,
+COMPLETED_AT,
+CONSULT_TYPE_CODE,
+CONSULT_TYPE_NO,
+CONSULT_TYPE_NAME,
+CONSULT_LEVEL_CODE,
+CONSULT_LEVEL_NO,
+CONSULT_LEVEL_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+APPLY_CONSULT_EMPLOYEE_ID,
+APPLY_CONSULT_EMPLOYEE_NO,
+APPLY_CONSULT_EMPLOYEE_NAME,
+CONFIRM_DOCTOR_ID,
+CONFIRM_DOCTOR_NO,
+CONFIRM_DOCTOR_NAME,
+SUPER_DOCTOR_ID,
+SUPER_DOCTOR_NO,
+SUPER_DOCTOR_NAME,
+URG_CONS_FLAG,
+CONS_10M_ARR_FLAG,
+URG_CONS_ORD_FLAG,
+NOR_CONS_FLAG,
+CONS_24H_FIN_FLAG,
+NOR_CONS_ORD_FLAG,
+CURRENT_STATUS,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT,
+SYS_DATA_SOURCE,
+IS_SYNC,
+LOCAL_CREATED_AT,
+LOCAL_MODIFIED_AT,
+SOURCE_TABLE_CREATED_AT,
+LOCAL_TABLE_CREATED_AT
+)
+SELECT
+f.CONSULT_ID AS CONSULT_ID,
+     -- 会诊ID
+f.REQUEST_AT AS REQUEST_AT,
+     -- 会诊申请时间
+f.ENCOUNTER_ID AS ENCOUNTER_ID,
+     -- 就诊ID
+f.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+     -- 就诊类型代码
+f.ENCOUNTER_TYPE_NO AS ENCOUNTER_TYPE_NO,
+     -- 就诊类型编号
+f.ENCOUNTER_TYPE_NAME AS ENCOUNTER_TYPE_NAME,
+     -- 就诊类型名称
+f.PERSON_ID AS PERSON_ID,
+     -- 患者ID
+f.FULL_NAME AS FULL_NAME,
+     -- 患者姓名
+f.ARRIVAL_AT AS ARRIVAL_AT,
+     -- 会诊到达时间
+f.SIGN_AT AS SIGN_AT,
+     -- 会诊签章时间
+f.COMPLETED_AT AS COMPLETED_AT,
+     -- 会诊完成时间
+f.CONSULT_TYPE_CODE AS CONSULT_TYPE_CODE,
+     -- 会诊类型代码
+f.CONSULT_TYPE_NO AS CONSULT_TYPE_NO,
+     -- 会诊类型编号
+f.CONSULT_TYPE_NAME AS CONSULT_TYPE_NAME,
+     -- 会诊类型名称
+f.CONSULT_LEVEL_CODE AS CONSULT_LEVEL_CODE,
+     -- 会诊级别代码
+f.CONSULT_LEVEL_NO AS CONSULT_LEVEL_NO,
+     -- 会诊级别编号
+f.CONSULT_LEVEL_NAME AS CONSULT_LEVEL_NAME,
+     -- 会诊级别名称
+f.DEPT_ID AS DEPT_ID,
+     -- 科室ID
+f.DEPT_NO AS DEPT_NO,
+     -- 科室编号
+f.DEPT_NAME AS DEPT_NAME,
+     -- 科室名称
+f.APPLY_CONSULT_EMPLOYEE_ID AS APPLY_CONSULT_EMPLOYEE_ID,
+     -- 申请会诊医生ID
+f.APPLY_CONSULT_EMPLOYEE_NO AS APPLY_CONSULT_EMPLOYEE_NO,
+     -- 申请会诊医生编号
+f.APPLY_CONSULT_EMPLOYEE_NAME AS APPLY_CONSULT_EMPLOYEE_NAME,
+     -- 申请会诊医生姓名
+f.CONFIRM_DOCTOR_ID AS CONFIRM_DOCTOR_ID,
+     -- 确认医生ID
+f.CONFIRM_DOCTOR_NO AS CONFIRM_DOCTOR_NO,
+     -- 确认医生编号
+f.CONFIRM_DOCTOR_NAME AS CONFIRM_DOCTOR_NAME,
+     -- 确认医生姓名
+f.SUPER_DOCTOR_ID AS SUPER_DOCTOR_ID,
+     -- 上级医生ID
+f.SUPER_DOCTOR_NO AS SUPER_DOCTOR_NO,
+     -- 上级医生编号
+f.SUPER_DOCTOR_NAME AS SUPER_DOCTOR_NAME,
+     -- 上级医生姓名
+f.URG_CONS_FLAG AS URG_CONS_FLAG,
+     -- 急会诊标志
+f.CONS_10M_ARR_FLAG AS CONS_10M_ARR_FLAG,
+     -- 10分钟内到位标志
+f.URG_CONS_ORD_FLAG AS URG_CONS_ORD_FLAG,
+     -- 急会诊后40分钟内开具医嘱标志
+f.NOR_CONS_FLAG AS NOR_CONS_FLAG,
+     -- 普通会诊标志
+f.CONS_24H_FIN_FLAG AS CONS_24H_FIN_FLAG,
+     -- 普通会诊24小时内完成标志
+f.NOR_CONS_ORD_FLAG AS NOR_CONS_ORD_FLAG,
+     -- 普通会诊后24小时内开具医嘱标志
+f.CURRENT_STATUS AS CURRENT_STATUS,
+     -- 当前状态
+f.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+     -- 院区ID
+f.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+     -- 院区编号
+f.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+     -- 医院范围SOID
+f.HOSPITAL_SOID AS HOSPITAL_SOID,
+     -- 医院SOID
+f.SYS_SOID AS SYS_SOID,
+     -- 系统SOID
+f.IS_DEL AS IS_DEL,
+     -- 删除标志
+f.CREATED_AT AS CREATED_AT,
+     -- 创建时间
+f.MODIFIED_AT AS MODIFIED_AT,
+     -- 修改时间
+f.SYS_DATA_SOURCE AS SYS_DATA_SOURCE,
+     -- 系统数据来源
+f.IS_SYNC AS IS_SYNC,
+     -- 同步标志
+f.LOCAL_CREATED_AT AS LOCAL_CREATED_AT,
+     -- 本地创建时间
+f.LOCAL_MODIFIED_AT AS LOCAL_MODIFIED_AT,
+     -- 本地修改时间
+f.SOURCE_TABLE_CREATED_AT AS SOURCE_TABLE_CREATED_AT,
+     -- 源表创建时间
+f.LOCAL_TABLE_CREATED_AT AS LOCAL_TABLE_CREATED_AT -- 本地表创建时间
+FROM tmp.tmp_inp_qctag_consult_99_final f
+;
+```
+

@@ -1,0 +1,8 @@
+{
+  "base_url": "http://172.17.1.80:8888/",
+  "user_id": "dxx",
+  "password": "dxx@123",
+  "org_id": "1",
+  "locale": "zh_CN",
+  "tokey": "datafactory"
+}

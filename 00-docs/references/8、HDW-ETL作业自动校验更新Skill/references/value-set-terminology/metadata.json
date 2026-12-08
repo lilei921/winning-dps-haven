@@ -1,0 +1,57 @@
+{
+  "kb_name": "value-set-terminology",
+  "description": "Onsite public.value_set terminology/value dictionary extracted from HDW PostgreSQL.",
+  "source": {
+    "connection": "hdw",
+    "host": "172.16.252.238",
+    "port": 6888,
+    "database": "HOSPITAL_HDW",
+    "schema": "public",
+    "table": "value_set"
+  },
+  "generated_at": "2026-06-17T10:41:23",
+  "row_count": 352774,
+  "fetched_record_count": 352774,
+  "columns": [
+    "value_id",
+    "concept_desc_id",
+    "concept_id",
+    "code_system_id",
+    "value_soid",
+    "value_oid",
+    "value_no",
+    "value_desc",
+    "pinyin",
+    "wubi",
+    "value_status",
+    "description",
+    "parent_value_id",
+    "hospital_soid",
+    "sys_soid",
+    "is_del",
+    "created_at",
+    "modified_at",
+    "hosp_scope_soid",
+    "sys_data_source",
+    "is_sync",
+    "local_created_at",
+    "local_modified_at",
+    "source_table_created_at",
+    "local_table_created_at"
+  ],
+  "indexes": {
+    "value_id": {
+      "file": "value_set.by_value_id.json",
+      "key_count": 352774
+    },
+    "value_desc": {
+      "file": "value_set.by_value_desc.json",
+      "key_count": 262777
+    },
+    "value_id_to_desc": {
+      "file": "value_set.value_id_to_desc.json",
+      "key_count": 352774
+    }
+  },
+  "pg8000_path": "C:\\Users\\Administrator\\Desktop\\新版skill\\BI-skills\\.tmp_pg8000"
+}

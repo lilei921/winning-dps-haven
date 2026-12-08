@@ -1,0 +1,223 @@
+----病理专职人力统计质量标签_主表 
+DROP TABLE 
+  IF EXISTS tmp.MEDTECH_PIS_QCTAG_HRC_main; 
+ 
+CREATE TABLE 
+  tmp.MEDTECH_PIS_QCTAG_HRC_main AS 
+SELECT 
+  DISTINCT CAST(l.ApplyNo as varchar(64)) AS REPORT_DETAIL_ID 
+FROM 
+  ods_wn_ris.RIS_LIST l 
+  INNER JOIN ods_wn_ris.Instrument i ON l.ReportID = i.InstID 
+  AND i.SubSysCode = 'RIS_BL' 
+WHERE 
+  l.lake_modified_at:: TIMESTAMP > ${QCTAG_INCREMENT_TIME} --and l.deleteflag=0 and l.status=60 --需要放到最后写入正式表的时候限制，否则数据变化后无法获取，就不能删掉历史数据 
+; 
+ 
+----病理专职人力统计质量标签_临时表 
+DROP TABLE 
+  IF EXISTS tmp.MEDTECH_PIS_QCTAG_HRC; 
+ 
+CREATE TABLE 
+  tmp.MEDTECH_PIS_QCTAG_HRC ( 
+    REPORT_DETAIL_ID VARCHAR(64) NOT NULL, 
+    STAT_DATE_AT VARCHAR(8) NULL, 
+    STAT_TYPE_NO VARCHAR(64) NULL, 
+    STAT_TYPE_NAME VARCHAR(64) NULL, 
+    STAT_SOURCE_NO VARCHAR(64) NULL, 
+    STAT_SOURCE_NAME VARCHAR(64) NULL, 
+    STAT_DAT_VER TIMESTAMP(0) NULL, 
+    DEPT_ID VARCHAR(64) NULL, 
+    DEPT_NO VARCHAR(32) NULL, 
+    DEPT_NAME VARCHAR(64) NULL, 
+    PIS_TECH_ID VARCHAR(64) NULL, 
+    PIS_TECH_NO VARCHAR(64) NULL, 
+    PIS_TECH_NAME VARCHAR(128) NULL, 
+    FULL_TECH_FLAG VARCHAR(8) NULL, 
+    FULL_DOCTOR_FLAG VARCHAR(8) NULL, 
+    CURRENT_STATUS VARCHAR(64) NULL, 
+    HOSPITAL_AREA_ID VARCHAR(64) NULL, 
+    HOSPITAL_AREA_NO VARCHAR(64) NULL, 
+    HOSP_SCOPE_SOID VARCHAR(64) NOT NULL, 
+    HOSPITAL_SOID VARCHAR(64) NOT NULL, 
+    SYS_SOID VARCHAR(64) NOT NULL, 
+    IS_DEL SMALLINT DEFAULT 0 NOT NULL, 
+    CREATED_AT TIMESTAMP(0) NOT NULL, 
+    MODIFIED_AT TIMESTAMP(0) NULL, 
+    REPORT_STATUS_NO VARCHAR(64) NULL,
+	PATH_DEPT_FLAG VARCHAR(8) NULL
+  ); 
+ 
+----插入数据  报告医生 
+INSERT INTO 
+  tmp.MEDTECH_PIS_QCTAG_HRC( 
+    REPORT_DETAIL_ID, 
+    STAT_DATE_AT, 
+    STAT_TYPE_NO, 
+    STAT_TYPE_NAME, 
+    STAT_SOURCE_NO, 
+    STAT_SOURCE_NAME, 
+    STAT_DAT_VER, 
+    DEPT_ID, 
+    DEPT_NO, 
+    DEPT_NAME, 
+    PIS_TECH_ID, 
+    PIS_TECH_NO, 
+    PIS_TECH_NAME, 
+    FULL_TECH_FLAG, 
+    FULL_DOCTOR_FLAG, 
+    CURRENT_STATUS, 
+    HOSPITAL_AREA_ID, 
+    HOSPITAL_AREA_NO, 
+    HOSP_SCOPE_SOID, 
+    HOSPITAL_SOID, 
+    SYS_SOID, 
+    IS_DEL, 
+    CREATED_AT, 
+    MODIFIED_AT, 
+    REPORT_STATUS_NO,
+	PATH_DEPT_FLAG	
+  ) 
+SELECT 
+  distinct CAST(l.ApplyNo as varchar(64)) AS REPORT_DETAIL_ID -- 报告明细标识 
+, 
+  TO_CHAR(l.PublicTime, 'YYYYMMDD') AS STAT_DATE_AT -- 报告统计日期 
+, 
+  '01' AS STAT_TYPE_NO -- 统计报告类型编码 
+, 
+  CAST('日报' AS VARCHAR(64)) AS STAT_TYPE_NAME -- 统计报告类型名称 
+, 
+  '01' AS STAT_SOURCE_NO -- 统计数据来源编码 
+, 
+  CAST('业务定期汇总' AS VARCHAR(64)) AS STAT_SOURCE_NAME -- 统计数据来源名称 
+, 
+  CURRENT_TIMESTAMP AS STAT_DAT_VER -- 报告刷新时间戳 
+, 
+  d.DeptNo AS DEPT_ID -- 科室标识 
+, 
+  d.ExternCode AS DEPT_NO -- 科室编码 
+, 
+  d.DeptName AS DEPT_NAME -- 科室名称 
+, 
+  u.UserID AS PIS_TECH_ID -- 病理专职人员标识 
+, 
+  u.ExternCode AS PIS_TECH_NO -- 病理专职人员编码 
+, 
+  u.UserName AS PIS_TECH_NAME -- 病理专职人员姓名 
+, 
+  NULL AS FULL_TECH_FLAG -- 专职技术人员标志 
+, 
+  NULL AS FULL_DOCTOR_FLAG -- 专职医师人员标志 
+, 
+  '1' AS CURRENT_STATUS -- 当前记录状态 
+, 
+  d2.DeptNo AS HOSPITAL_AREA_ID -- 院区标识 
+, 
+  d2.ExternCode AS HOSPITAL_AREA_NO -- 院区编码 
+, 
+  COALESCE(BO.id, CAST(i.HOSPITALCODE AS VARCHAR)) AS HOSP_SCOPE_SOID -- 医疗机构SOID 
+, 
+  COALESCE(BO.id, CAST(i.HOSPITALCODE AS VARCHAR)) AS HOSPITAL_SOID -- 医院SOID 
+, 
+  'Miis60Pro' AS SYS_SOID -- 系统SOID 
+, 
+  l.DeleteFlag AS IS_DEL -- 逻辑删除 
+, 
+  l.AcceptTime:: TIMESTAMP AS CREATED_AT -- 原始创建时间 
+, 
+  l.FinallyEditTime:: TIMESTAMP AS MODIFIED_AT -- 原始修改时间 
+, 
+  l.Status AS REPORT_STATUS_NO -- 报告状态编码
+,
+  case when d.DeptName like '%病理%' then '98175' else '98176' end as PATH_DEPT_FLAG
+FROM 
+  tmp.MEDTECH_PIS_QCTAG_HRC_main main 
+  INNER JOIN ods_wn_ris.RIS_LIST l ON main.REPORT_DETAIL_ID = CAST(l.ApplyNo as varchar(64)) 
+  INNER JOIN ods_wn_ris.Instrument i ON l.ReportID = i.InstID 
+  AND i.SubSysCode = 'RIS_BL' 
+  INNER JOIN ods_wn_ris.Dept d ON d.DeptNo = i.ExecDept 
+  AND d.HOSPITALCODE = i.HOSPITALCODE 
+  LEFT JOIN ods_wn_ris.Dept d2 ON d2.DeptNo = l.Ward 
+  AND d2.HOSPITALCODE = i.HOSPITALCODE 
+  LEFT JOIN ods_wn_ris.Users u on u.UserID = l.VerifyDoctor 
+  and u.HOSPITALCODE = i.HOSPITALCODE 
+  LEFT JOIN public.basedata_organization BO ON CAST(i.HOSPITALCODE AS VARCHAR) = BO.code; 
+ 
+----删除重复数据 
+DELETE FROM 
+  public.MEDTECH_PIS_QCTAG_HRC a 
+WHERE 
+  EXISTS ( 
+    SELECT 
+      1 
+    FROM 
+      tmp.MEDTECH_PIS_QCTAG_HRC b 
+    WHERE 
+      a.REPORT_DETAIL_ID = b.REPORT_DETAIL_ID 
+      AND a.HOSPITAL_SOID = b.HOSPITAL_SOID 
+      AND a.SYS_SOID = b.SYS_SOID 
+  ); 
+ 
+----插入数据到目标表 
+INSERT INTO 
+  public.MEDTECH_PIS_QCTAG_HRC ( 
+    REPORT_DETAIL_ID, 
+    STAT_DATE_AT, 
+    STAT_TYPE_NO, 
+    STAT_TYPE_NAME, 
+    STAT_SOURCE_NO, 
+    STAT_SOURCE_NAME, 
+    STAT_DAT_VER, 
+    DEPT_ID, 
+    DEPT_NO, 
+    DEPT_NAME, 
+    PIS_TECH_ID, 
+    PIS_TECH_NO, 
+    PIS_TECH_NAME, 
+    FULL_TECH_FLAG, 
+    FULL_DOCTOR_FLAG, 
+    CURRENT_STATUS, 
+    HOSPITAL_AREA_ID, 
+    HOSPITAL_AREA_NO, 
+    HOSP_SCOPE_SOID, 
+    HOSPITAL_SOID, 
+    SYS_SOID, 
+    IS_DEL, 
+    CREATED_AT, 
+    MODIFIED_AT, 
+    LOCAL_TABLE_CREATED_AT,
+	PATH_DEPT_FLAG
+  ) 
+SELECT 
+  distinct REPORT_DETAIL_ID, 
+  STAT_DATE_AT, 
+  STAT_TYPE_NO, 
+  STAT_TYPE_NAME, 
+  STAT_SOURCE_NO, 
+  STAT_SOURCE_NAME, 
+  STAT_DAT_VER, 
+  DEPT_ID, 
+  DEPT_NO, 
+  DEPT_NAME, 
+  PIS_TECH_ID, 
+  PIS_TECH_NO, 
+  PIS_TECH_NAME, 
+  FULL_TECH_FLAG, 
+  FULL_DOCTOR_FLAG, 
+  CURRENT_STATUS, 
+  HOSPITAL_AREA_ID, 
+  HOSPITAL_AREA_NO, 
+  HOSP_SCOPE_SOID, 
+  HOSPITAL_SOID, 
+  SYS_SOID, 
+  IS_DEL, 
+  CREATED_AT, 
+  MODIFIED_AT, 
+  CURRENT_TIMESTAMP AS LOCAL_TABLE_CREATED_AT,
+  PATH_DEPT_FLAG
+FROM 
+  tmp.MEDTECH_PIS_QCTAG_HRC 
+where 
+  IS_DEL = 0 
+  and REPORT_STATUS_NO = '60' --需要放到最后写入正式表的时候限制，否则数据变化后无法获取，就不能删掉历史数据 
+;

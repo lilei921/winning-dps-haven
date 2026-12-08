@@ -1,0 +1,18 @@
+{
+  "id": "20261208-010357-reasonableness-1f8a12",
+  "archived_at": "2026-12-08T01:03:57",
+  "env_key": "env-4108",
+  "env_name": "wzzxyy-测试环境",
+  "system": "quality",
+  "scope": "reasonableness",
+  "start": "2026-01-01",
+  "end": "2026-12-08",
+  "row_count": 965,
+  "canvas_count": 48,
+  "summary": {
+    "total": 965,
+    "rate": 73.1,
+    "checked": 954,
+    "gray": 11
+  }
+}

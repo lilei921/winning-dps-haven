@@ -1,0 +1,89 @@
+{
+  "active_profile": "env-4108",
+  "profiles": {
+    "env-4108": {
+      "key": "env-4108",
+      "name": "wzzxyy-测试环境",
+      "datasource": {
+        "timeout": 60,
+        "data_sources": {
+          "odr": {
+            "name": "ODR",
+            "db_type": "postgresql",
+            "host": "127.0.0.1",
+            "port": 20937,
+            "database": "HOSPITAL_CUBEDB",
+            "username": "winning",
+            "password": "K%mi2c%oe5l",
+            "schema": "odr60",
+            "connect_timeout": 10,
+            "sslmode": "",
+            "enabled": true,
+            "table_schema_overrides": {}
+          },
+          "hdw_ods": {
+            "name": "HDW/ODS",
+            "db_type": "postgresql",
+            "host": "",
+            "port": 5432,
+            "database": "",
+            "username": "",
+            "password": "",
+            "schema": "",
+            "connect_timeout": 10,
+            "sslmode": "",
+            "enabled": false,
+            "table_schema_overrides": {}
+          },
+          "datafactory": {
+            "name": "DF 数据库",
+            "db_type": "postgresql",
+            "host": "127.0.0.1",
+            "port": 20937,
+            "database": "winning_datafactory",
+            "username": "winning",
+            "password": "K%mi2c%oe5l",
+            "schema": "public",
+            "connect_timeout": 10,
+            "sslmode": "",
+            "enabled": true,
+            "table_schema_overrides": {}
+          }
+        },
+        "layer_routes": {
+          "ADS": "odr",
+          "DWS": "odr",
+          "HDW": "hdw_ods",
+          "ODS": "hdw_ods"
+        }
+      },
+      "script_source": {
+        "bi_host": "",
+        "bi_username": "",
+        "bi_password": "",
+        "bi_version": "V2612",
+        "quality_host": "http://localhost:5397/login#/",
+        "quality_username": "winningBI",
+        "quality_password": "BI@bi$20240606!",
+        "quality_version": "V2612",
+        "performance_host": "",
+        "performance_username": "",
+        "performance_password": "",
+        "performance_version": "V2612",
+        "df_host": "http://localhost:6230/webui-datafactory/login",
+        "df_username": "winningAdmin",
+        "df_password": "Winning@123",
+        "df_version": "V2612",
+        "datafactory_org_id": "1",
+        "datafactory_org_name": "温州市中心医院",
+        "timeout": 600,
+        "refresh_latest_scripts": false,
+        "never_refresh_source_sql": false,
+        "optimize_generated_sql": true,
+        "indicator_definition_source": "auto",
+        "atomic_sql_sheet": "原子指标清单",
+        "source_sql_dir": "source_sql"
+      }
+    }
+  }
+}

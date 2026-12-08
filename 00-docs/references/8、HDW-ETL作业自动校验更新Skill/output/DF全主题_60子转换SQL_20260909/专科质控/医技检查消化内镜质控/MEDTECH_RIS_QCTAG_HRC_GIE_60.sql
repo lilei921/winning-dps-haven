@@ -1,0 +1,185 @@
+-- 高风险患者管理标签_消化内镜（MEDTECH_RIS_QCTAG_HRC_GIE）
+-- 数据来源：ods_win60.EMPLOYEE_INFO A, ods_win60.ORGANIZATION_X_EMPLOYEE C, ods_win60.ORGANIZATION B,
+--           public.basedata_organization
+-- 说明：按内镜科室维度统计高风险患者管理相关的病理专职人员和科室标志信息
+
+-- 1. 删除临时表
+DROP TABLE IF EXISTS TMP.TEMP_MEDTECH_RIS_QCTAG_HRC_GIE;
+
+-- 2. 创建临时表
+CREATE TABLE TMP.TEMP_MEDTECH_RIS_QCTAG_HRC_GIE (
+    REPORT_DETAIL_ID    VARCHAR(64)  NOT NULL, -- 报告明细标识
+    STAT_DATE_AT        VARCHAR(8)   NOT NULL, -- 报告统计日期
+    STAT_TYPE_NO        VARCHAR(64)  NOT NULL, -- 统计报告类型编码
+    STAT_TYPE_NAME      VARCHAR(64)  NULL,     -- 统计报告类型名称
+    STAT_SOURCE_NO      VARCHAR(64)  NOT NULL, -- 统计数据来源编码
+    STAT_SOURCE_NAME    VARCHAR(64)  NULL,     -- 统计数据来源名称
+    STAT_DAT_VER        TIMESTAMP    NOT NULL, -- 报告刷新时间戳
+    DEPT_ID             VARCHAR(64)  NULL,     -- 科室标识
+    DEPT_NO             VARCHAR(32)  NOT NULL, -- 科室编码
+    DEPT_NAME           VARCHAR(64)  NOT NULL, -- 科室名称
+    PIS_TECH_ID         VARCHAR(64)  NULL,     -- 病理专职人员标识
+    PIS_TECH_NO         VARCHAR(64)  NULL,     -- 病理专职人员编码
+    PIS_TECH_NAME       VARCHAR(128) NULL,     -- 病理专职人员姓名
+    ENDO_CENTER_DEPT_FLAG VARCHAR(8) NOT NULL, -- 消化内镜中心科室标志（98175:是,98176:否）
+    FULL_TECH_FLAG      VARCHAR(8)   NOT NULL, -- 专职技术人员标志（98175:是,98176:否）
+    CURRENT_STATUS      VARCHAR(64)  NOT NULL, -- 当前记录状态（1:启用,2:停用）
+    HOSPITAL_AREA_ID    VARCHAR(64)  NULL,     -- 院区标识
+    HOSPITAL_AREA_NO    VARCHAR(64)  NULL,     -- 院区编码
+    HOSP_SCOPE_SOID     VARCHAR(64)  NOT NULL, -- 医疗机构SOID
+    HOSPITAL_SOID       VARCHAR(64)  NOT NULL, -- 医院SOID
+    SYS_SOID            VARCHAR(64)  NOT NULL, -- 系统SOID
+    IS_DEL              SMALLINT     NOT NULL, -- 逻辑删除
+    CREATED_AT          TIMESTAMP    NOT NULL, -- 创建日期时间
+    MODIFIED_AT         TIMESTAMP    NULL      -- 最后修改日期时间
+);
+
+-- 3. 插入数据到临时表
+INSERT INTO TMP.TEMP_MEDTECH_RIS_QCTAG_HRC_GIE (
+    REPORT_DETAIL_ID,
+    STAT_DATE_AT,
+    STAT_TYPE_NO,
+    STAT_TYPE_NAME,
+    STAT_SOURCE_NO,
+    STAT_SOURCE_NAME,
+    STAT_DAT_VER,
+    DEPT_ID,
+    DEPT_NO,
+    DEPT_NAME,
+    PIS_TECH_ID,
+    PIS_TECH_NO,
+    PIS_TECH_NAME,
+    ENDO_CENTER_DEPT_FLAG,
+    FULL_TECH_FLAG,
+    CURRENT_STATUS,
+    HOSPITAL_AREA_ID,
+    HOSPITAL_AREA_NO,
+    HOSP_SCOPE_SOID,
+    HOSPITAL_SOID,
+    SYS_SOID,
+    IS_DEL,
+    CREATED_AT,
+    MODIFIED_AT
+)
+SELECT DISTINCT
+    A.EMPLOYEE_NO || '_' || C.ORG_ID        AS REPORT_DETAIL_ID,
+    TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDD')  AS STAT_DATE_AT,
+    '01'                                    AS STAT_TYPE_NO,
+    CAST('日报' AS VARCHAR(64))             AS STAT_TYPE_NAME,
+    '01'                                    AS STAT_SOURCE_NO,
+    CAST('业务定期汇总' AS VARCHAR(64))     AS STAT_SOURCE_NAME,
+    CURRENT_TIMESTAMP                       AS STAT_DAT_VER,
+    C.ORG_ID                                AS DEPT_ID,
+    B.ORG_NO                                AS DEPT_NO,
+    B.ORG_NAME                              AS DEPT_NAME,
+    A.EMPLOYEE_ID			                AS PIS_TECH_ID,
+    A.EMPLOYEE_NO			                AS PIS_TECH_NO,
+    A.EMPLOYEE_NAME			                AS PIS_TECH_NAME,
+    CAST('98175' AS VARCHAR(8))             AS ENDO_CENTER_DEPT_FLAG,
+    CAST('98176' AS VARCHAR(8))             AS FULL_TECH_FLAG,
+    CAST('1' AS VARCHAR(64))                AS CURRENT_STATUS,
+    CAST(NULL AS VARCHAR(64))               AS HOSPITAL_AREA_ID,
+    CAST(NULL AS VARCHAR(64))               AS HOSPITAL_AREA_NO,
+    basedata_organization.id                AS HOSP_SCOPE_SOID,
+    basedata_organization.id                AS HOSPITAL_SOID,
+    CAST('WIN60' AS VARCHAR(64))            AS SYS_SOID,
+    CAST(0 AS INT2)                         AS IS_DEL,
+    CURRENT_TIMESTAMP                       AS CREATED_AT,
+    CURRENT_TIMESTAMP                       AS MODIFIED_AT
+FROM
+    ods_win60.EMPLOYEE_INFO A,
+    ods_win60.ORGANIZATION_X_EMPLOYEE C,
+    ods_win60.ORGANIZATION B,
+    public.basedata_organization basedata_organization
+WHERE A.EMPLOYEE_ID = C.EMPLOYEE_ID
+  AND C.ORG_ID = B.ORG_ID
+  AND basedata_organization.code = CAST(A.HOSPITAL_SOID AS VARCHAR)
+  AND A.IS_DEL = 0
+  AND C.IS_DEL = 0
+  AND B.IS_DEL = 0;
+
+-- ===================== 补充标志位 ==================================
+-- 消化内镜中心科室标志：科室名称包含内镜关键字
+UPDATE TMP.TEMP_MEDTECH_RIS_QCTAG_HRC_GIE TMP
+SET ENDO_CENTER_DEPT_FLAG = '98175'
+WHERE TMP.DEPT_NAME LIKE '%内镜%';
+
+-- 专职技术人员标志：通过员工岗位信息判定（预留扩展逻辑，暂按默认值98176）
+-- TODO: 后续根据实际岗位字典完善 FULL_TECH_FLAG 判断逻辑
+
+-- 4. 删除目标表中的旧数据
+DELETE FROM public.MEDTECH_RIS_QCTAG_HRC_GIE
+WHERE (STAT_DATE_AT, REPORT_DETAIL_ID, HOSP_SCOPE_SOID, SYS_SOID)
+IN (
+    SELECT STAT_DATE_AT, REPORT_DETAIL_ID, HOSP_SCOPE_SOID, SYS_SOID
+    FROM TMP.TEMP_MEDTECH_RIS_QCTAG_HRC_GIE
+);
+
+-- 5. 写入目标表
+INSERT INTO public.MEDTECH_RIS_QCTAG_HRC_GIE (
+    REPORT_DETAIL_ID,
+    STAT_DATE_AT,
+    STAT_TYPE_NO,
+    STAT_TYPE_NAME,
+    STAT_SOURCE_NO,
+    STAT_SOURCE_NAME,
+    STAT_DAT_VER,
+    DEPT_ID,
+    DEPT_NO,
+    DEPT_NAME,
+    PIS_TECH_ID,
+    PIS_TECH_NO,
+    PIS_TECH_NAME,
+    ENDO_CENTER_DEPT_FLAG,
+    FULL_TECH_FLAG,
+    CURRENT_STATUS,
+    HOSPITAL_AREA_ID,
+    HOSPITAL_AREA_NO,
+    HOSP_SCOPE_SOID,
+    HOSPITAL_SOID,
+    SYS_SOID,
+    IS_DEL,
+    CREATED_AT,
+    MODIFIED_AT,
+    SYS_DATA_SOURCE,
+    IS_SYNC,
+    LOCAL_CREATED_AT,
+    LOCAL_MODIFIED_AT,
+    SOURCE_TABLE_CREATED_AT,
+    LOCAL_TABLE_CREATED_AT
+)
+SELECT
+    REPORT_DETAIL_ID,
+    STAT_DATE_AT,
+    STAT_TYPE_NO,
+    STAT_TYPE_NAME,
+    STAT_SOURCE_NO,
+    STAT_SOURCE_NAME,
+    STAT_DAT_VER,
+    DEPT_ID,
+    DEPT_NO,
+    DEPT_NAME,
+    PIS_TECH_ID,
+    PIS_TECH_NO,
+    PIS_TECH_NAME,
+    ENDO_CENTER_DEPT_FLAG,
+    FULL_TECH_FLAG,
+    CURRENT_STATUS,
+    HOSPITAL_AREA_ID,
+    HOSPITAL_AREA_NO,
+    HOSP_SCOPE_SOID,
+    HOSPITAL_SOID,
+    SYS_SOID,
+    IS_DEL,
+    CREATED_AT,
+    MODIFIED_AT,
+	CAST('EMPLOYEE_INFO' AS VARCHAR ) AS SYS_DATA_SOURCE,
+ '1' AS  IS_SYNC,
+ NOW() AS  LOCAL_CREATED_AT,
+ NOW() AS  LOCAL_MODIFIED_AT,
+ CAST(MODIFIED_AT AS VARCHAR) AS  SOURCE_TABLE_CREATED_AT,
+ CAST(NOW() AS VARCHAR)  AS  LOCAL_TABLE_CREATED_AT
+FROM TMP.TEMP_MEDTECH_RIS_QCTAG_HRC_GIE;
+
+-- 6. 删除临时表
+DROP TABLE IF EXISTS TMP.TEMP_MEDTECH_RIS_QCTAG_HRC_GIE;

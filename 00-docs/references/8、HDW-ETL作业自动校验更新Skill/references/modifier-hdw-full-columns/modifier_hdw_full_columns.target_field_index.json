@@ -1,0 +1,5244 @@
+{
+  "3m_flag": [
+    599
+  ],
+  "7d_followup_flag": [
+    600
+  ],
+  "8h_flag": [
+    601
+  ],
+  "ab_flag": [
+    1322
+  ],
+  "abg_exam_flag": [
+    1444
+  ],
+  "ablation_fu_complete_flag": [
+    602
+  ],
+  "ablation_fu_eligible_flag": [
+    603
+  ],
+  "ablt_bleed_flag": [
+    1517
+  ],
+  "ablt_loc_ctrl_flag": [
+    1495
+  ],
+  "ablt_org_inj_flag": [
+    1519
+  ],
+  "ablt_pneu_flag": [
+    1520
+  ],
+  "ablt_sev_inf_flag": [
+    1521
+  ],
+  "abpm_flag": [
+    131
+  ],
+  "absolute_indication_flag": [
+    604
+  ],
+  "abx_pre_culture_flag": [
+    605
+  ],
+  "abx_prevent_flag": [
+    249
+  ],
+  "abx_treatment_flag": [
+    606
+  ],
+  "acag_flag": [
+    607
+  ],
+  "accidental_decannu_flag": [
+    608
+  ],
+  "acei_arb_arni_dc_flag": [
+    609
+  ],
+  "acei_arb_dc_flag": [
+    610
+  ],
+  "acg_flag": [
+    611
+  ],
+  "aci_initial_flag": [
+    612
+  ],
+  "active_end_flag": [
+    613
+  ],
+  "active_start_flag": [
+    614
+  ],
+  "acute_rej_1y_flag": [
+    1483
+  ],
+  "adenoma_detect_flag": [
+    575,
+    576
+  ],
+  "adl_improve_flag": [
+    615
+  ],
+  "adm24h_flag": [
+    531
+  ],
+  "adscr_flag": [
+    616
+  ],
+  "adult_pat_flag": [
+    489
+  ],
+  "adv_meta_bc_flag": [
+    1114
+  ],
+  "aecopd_flag": [
+    1445
+  ],
+  "aedcont_flag": [
+    617
+  ],
+  "aedstd_flag": [
+    618
+  ],
+  "af_flag": [
+    53
+  ],
+  "airt_surg_flag": [
+    1252
+  ],
+  "airway_anas_comp_6m_flag": [
+    521
+  ],
+  "airway_flag": [
+    619
+  ],
+  "aki_flag": [
+    74
+  ],
+  "allergy_flag": [
+    620
+  ],
+  "allo_bld_le1l_flag": [
+    522
+  ],
+  "allo_hsct_engraft_100d_flag": [
+    621
+  ],
+  "allo_hsct_indication_flag": [
+    622
+  ],
+  "allo_hsct_nrm_100d_flag": [
+    623
+  ],
+  "alt_eval_method_flag": [
+    624
+  ],
+  "alvo_flag": [
+    625
+  ],
+  "analgesia_assess_flag": [
+    291
+  ],
+  "analgesia_flag": [
+    1
+  ],
+  "anes_dept_flag": [
+    19
+  ],
+  "anes_exec_qctag_rpt.analgesia_flag": [
+    1
+  ],
+  "anes_exec_qctag_rpt.cardiac_arrest_flag": [
+    2,
+    3
+  ],
+  "anes_exec_qctag_rpt.delivery_vaginal_flag": [
+    4
+  ],
+  "anes_exec_qctag_rpt.elective_surg_flag": [
+    5,
+    6
+  ],
+  "anes_exec_qctag_rpt.hypothermia_flag": [
+    7
+  ],
+  "anes_exec_qctag_rpt.intraop_trans_flag": [
+    8
+  ],
+  "anes_exec_qctag_rpt.intraspinal_anes_flag": [
+    9
+  ],
+  "anes_exec_qctag_rpt.neuro_comp_flag": [
+    10
+  ],
+  "anes_exec_qctag_rpt.nullipara_flag": [
+    11
+  ],
+  "anes_exec_qctag_rpt.outside_or_flag": [
+    12,
+    13
+  ],
+  "anes_exec_qctag_rpt.tooth_injury_flag": [
+    14
+  ],
+  "anes_exec_qctag_rpt.unplan_airway_flag": [
+    15
+  ],
+  "anes_exec_qctag_rpt.unplan_icu_flag": [
+    16,
+    17
+  ],
+  "anes_exec_qctag_rpt.vaginal_delivery_flag": [
+    18
+  ],
+  "anes_qctag_hrc.anes_dept_flag": [
+    19
+  ],
+  "anes_surg_cancel_flag": [
+    1491,
+    1492
+  ],
+  "anesrx_flag": [
+    626
+  ],
+  "angio_success_flag": [
+    147
+  ],
+  "anhepatic_60_120_flag": [
+    627
+  ],
+  "anhepatic_gt120_flag": [
+    628
+  ],
+  "annual_qc_pass_flag": [
+    629
+  ],
+  "ans_fix_md_flag": [
+    630
+  ],
+  "anti_coag_flag": [
+    1446
+  ],
+  "anti_inf_pre_samp_flag": [
+    1447,
+    1448
+  ],
+  "anticoag_specimen_flag": [
+    631
+  ],
+  "apache15_flag": [
+    632
+  ],
+  "apgar_low_flag": [
+    633
+  ],
+  "appr_flag": [
+    634
+  ],
+  "apt48_flag": [
+    635
+  ],
+  "arch2d_flag": [
+    532
+  ],
+  "ards_mod_sev_flag": [
+    636
+  ],
+  "artifact_flag": [
+    591
+  ],
+  "aspir_flag": [
+    637
+  ],
+  "assess_done_flag": [
+    467
+  ],
+  "asym_flag": [
+    638
+  ],
+  "atom_003eb6_flag": [
+    639
+  ],
+  "atom_00b99a_flag": [
+    640
+  ],
+  "atom_02cd5f_flag": [
+    641
+  ],
+  "atom_030fcc_flag": [
+    642
+  ],
+  "atom_043789_flag": [
+    643
+  ],
+  "atom_0bf0db_flag": [
+    644
+  ],
+  "atom_1015df_flag": [
+    645
+  ],
+  "atom_1d94a7_flag": [
+    646
+  ],
+  "atom_35c2e3_flag": [
+    647
+  ],
+  "atom_35ee9b_flag": [
+    648
+  ],
+  "atom_3601e2_flag": [
+    649
+  ],
+  "atom_36ef65_flag": [
+    650
+  ],
+  "atom_3a4f5a_flag": [
+    651
+  ],
+  "atom_474722_flag": [
+    652
+  ],
+  "atom_475f08_flag": [
+    653
+  ],
+  "atom_5167c5_flag": [
+    654
+  ],
+  "atom_5756d2_flag": [
+    655
+  ],
+  "atom_5a6ed1_flag": [
+    656
+  ],
+  "atom_5c6f50_flag": [
+    657
+  ],
+  "atom_5d797d_flag": [
+    658
+  ],
+  "atom_5fe782_flag": [
+    659
+  ],
+  "atom_630a17_flag": [
+    660
+  ],
+  "atom_661d2c_flag": [
+    661
+  ],
+  "atom_766262_flag": [
+    662
+  ],
+  "atom_786f57_flag": [
+    663
+  ],
+  "atom_8133ca_flag": [
+    664
+  ],
+  "atom_8b6650_flag": [
+    665
+  ],
+  "atom_8da475_flag": [
+    666
+  ],
+  "atom_8fed5f_flag": [
+    667
+  ],
+  "atom_90c820_flag": [
+    668
+  ],
+  "atom_926f17_flag": [
+    669
+  ],
+  "atom_9a09a6_flag": [
+    670
+  ],
+  "atom_9fd316_flag": [
+    671
+  ],
+  "atom_a5a5f7_flag": [
+    672
+  ],
+  "atom_a92828_flag": [
+    673
+  ],
+  "atom_a96db0_flag": [
+    674
+  ],
+  "atom_aa3b8d_flag": [
+    675
+  ],
+  "atom_b3c83c_flag": [
+    676
+  ],
+  "atom_bdafce_flag": [
+    677
+  ],
+  "atom_be2206_flag": [
+    678
+  ],
+  "atom_c6e5e1_flag": [
+    679
+  ],
+  "atom_e1c3d7_flag": [
+    680
+  ],
+  "atom_e357ea_flag": [
+    681
+  ],
+  "atom_e54de3_flag": [
+    682
+  ],
+  "atom_e6765e_flag": [
+    683
+  ],
+  "atom_ee505c_flag": [
+    684
+  ],
+  "atom_f5e4d1_flag": [
+    685
+  ],
+  "atom_f6ebb0_flag": [
+    686
+  ],
+  "atom_f7d60c_flag": [
+    687
+  ],
+  "atom_f8a2f3_flag": [
+    688
+  ],
+  "atom_fac142_flag": [
+    689
+  ],
+  "atom_fb0afd_flag": [
+    690
+  ],
+  "atom_fbadee_flag": [
+    691
+  ],
+  "atom_fcdd19_flag": [
+    692
+  ],
+  "atom_fe1ebe_flag": [
+    693
+  ],
+  "avb_flag": [
+    95
+  ],
+  "avs_flag": [
+    75
+  ],
+  "avt_hcv_flag": [
+    694
+  ],
+  "b2m_6m_test_flag": [
+    695
+  ],
+  "bact_inf_3m_flag": [
+    523
+  ],
+  "bbe_flag": [
+    696
+  ],
+  "bc_flag": [
+    1116
+  ],
+  "bc_surg_flag": [
+    697
+  ],
+  "bc_tnm_flag": [
+    699
+  ],
+  "bc_tnmstrat_flag": [
+    698
+  ],
+  "bcs_post_rt_flag": [
+    1115
+  ],
+  "bdi_qctag_inp_enc.ci_flag": [
+    23
+  ],
+  "bdi_qctag_inp_enc.cta_done_flag": [
+    24
+  ],
+  "bdi_qctag_inp_enc.cvimg_done_flag": [
+    25,
+    26
+  ],
+  "bdi_qctag_inp_enc.followup_6m_flag": [
+    29
+  ],
+  "bdi_qctag_inp_enc.followup_6m_gos_flag": [
+    30
+  ],
+  "bdi_qctag_inp_enc.gcs_assess_flag": [
+    31,
+    32
+  ],
+  "bdi_qctag_inp_enc.mrs_assess_flag": [
+    35,
+    36
+  ],
+  "bdi_qctag_inp_enc.rehab_flag": [
+    37
+  ],
+  "bdi_qctag_inp_enc.severe_tbi_flag": [
+    38
+  ],
+  "bdi_qctag_inp_enc.tbi_flag": [
+    40
+  ],
+  "bile_duct_stone_clear_flag": [
+    593,
+    594
+  ],
+  "birads_done_flag": [
+    700
+  ],
+  "biz_flag": [
+    701
+  ],
+  "bld_lab_dict_item.no_eqc_flag": [
+    41
+  ],
+  "bld_lab_dict_item.stop_flag": [
+    42
+  ],
+  "bld_qctag_hrc.prof_tech_staff_flag": [
+    43,
+    44
+  ],
+  "bld_str_inf_flag": [
+    197
+  ],
+  "bleed_comp_flag": [
+    198
+  ],
+  "bleed_risk_flag": [
+    54
+  ],
+  "blood_trans_flag": [
+    1077,
+    1078
+  ],
+  "bowel_prep_good_flag": [
+    577,
+    578
+  ],
+  "branch_campus_flag": [
+    176
+  ],
+  "breast_lesion_flag": [
+    702
+  ],
+  "breast_mass_flag": [
+    703
+  ],
+  "bseed_fup_win_flag": [
+    1325
+  ],
+  "c1_ivab24_flag": [
+    704
+  ],
+  "ca_flag": [
+    65
+  ],
+  "cabg_flag": [
+    83
+  ],
+  "cann_acc_flag": [
+    199
+  ],
+  "canpain_fulleval_24h_flag": [
+    705
+  ],
+  "canpain_modsev_opioid_flag": [
+    706
+  ],
+  "canpain_surg_flag": [
+    707
+  ],
+  "cap_flag": [
+    1449
+  ],
+  "cap_low_risk_flag": [
+    1450,
+    1451
+  ],
+  "capsule_complete_flag": [
+    579,
+    580
+  ],
+  "cardiac_arrest_flag": [
+    2,
+    3
+  ],
+  "cardiac_tamp_flag": [
+    64
+  ],
+  "carotid_stenosis_50_flag": [
+    708
+  ],
+  "cas_disdapt_flag": [
+    987
+  ],
+  "cas_dm_flag": [
+    990
+  ],
+  "cas_flag": [
+    991
+  ],
+  "cas_fu1y_flag": [
+    992
+  ],
+  "cas_fu1y_ipsstk_flag": [
+    993
+  ],
+  "cas_fu30_ipsstk_flag": [
+    995
+  ],
+  "cas_htn_flag": [
+    998
+  ],
+  "cas_preimg_flag": [
+    1000
+  ],
+  "cas_premrs_flag": [
+    1001
+  ],
+  "cas_protdev_flag": [
+    1003
+  ],
+  "cas_techsuc_flag": [
+    1006
+  ],
+  "cauti_flag": [
+    709
+  ],
+  "cc_flag": [
+    1137
+  ],
+  "cc_lnd_flag": [
+    710
+  ],
+  "cc_surg_flag": [
+    711
+  ],
+  "cesarean_flag": [
+    1079,
+    1080
+  ],
+  "cgvhd_flag": [
+    712
+  ],
+  "chemo_flag": [
+    1287
+  ],
+  "chemo_sae_flag": [
+    1288
+  ],
+  "chest_img_exam_flag": [
+    1453,
+    1454
+  ],
+  "ci_45h_flag": [
+    1007
+  ],
+  "ci_6h_flag": [
+    1008
+  ],
+  "ci_6h_reperf_flag": [
+    1009
+  ],
+  "ci_flag": [
+    23
+  ],
+  "ci_nihss_flag": [
+    1010
+  ],
+  "cied_flag": [
+    66
+  ],
+  "cir_air_ent_flag": [
+    200
+  ],
+  "cit_6_12h_flag": [
+    713
+  ],
+  "cit_gt12h_flag": [
+    714
+  ],
+  "clabsi_cvc_flag": [
+    715
+  ],
+  "clabsi_flag": [
+    239
+  ],
+  "clabsi_picc_flag": [
+    716
+  ],
+  "clean_wound_surg_flag": [
+    717
+  ],
+  "clin_success_flag": [
+    148
+  ],
+  "cogscr_flag": [
+    718
+  ],
+  "comp_flag": [
+    720
+  ],
+  "complaint_flag": [
+    719
+  ],
+  "confirm_test_flag": [
+    132
+  ],
+  "cons_10m_arr_flag": [
+    334
+  ],
+  "consc_assess_flag": [
+    292
+  ],
+  "contrast_extrav_flag": [
+    721
+  ],
+  "conv_csec_flag": [
+    1081
+  ],
+  "conversion_flag": [
+    722
+  ],
+  "copd_flag": [
+    1455
+  ],
+  "cpr_flag": [
+    723
+  ],
+  "crc_flag": [
+    1147
+  ],
+  "crc_gene_flag": [
+    724
+  ],
+  "crc_tgtimm_flag": [
+    725
+  ],
+  "crc_tnm_flag": [
+    727
+  ],
+  "crc_tnmstrat_flag": [
+    726
+  ],
+  "critical_10min_flag": [
+    728
+  ],
+  "critical_reported_flag": [
+    729
+  ],
+  "crrt_use_flag": [
+    281
+  ],
+  "crv_qctag_rpt.notify_30min_flag": [
+    50
+  ],
+  "cse_flag": [
+    1016
+  ],
+  "csf72h_flag": [
+    730
+  ],
+  "ct30m_flag": [
+    731
+  ],
+  "cta_30d_flag": [
+    103
+  ],
+  "cta_done_flag": [
+    24
+  ],
+  "ctrl1h_flag": [
+    732
+  ],
+  "cv_fail_flag": [
+    734
+  ],
+  "cv_report_ontime_item_flag": [
+    552
+  ],
+  "cv_required_flag": [
+    735
+  ],
+  "cv_risk_flag": [
+    133
+  ],
+  "cvc_flag": [
+    733
+  ],
+  "cvd_qctag_inp_af.af_flag": [
+    53
+  ],
+  "cvd_qctag_inp_af.bleed_risk_flag": [
+    54
+  ],
+  "cvd_qctag_inp_af.dis_acgl_flag": [
+    55
+  ],
+  "cvd_qctag_inp_af.dis_warfarin_flag": [
+    56
+  ],
+  "cvd_qctag_inp_af.laac_comp_flag": [
+    57
+  ],
+  "cvd_qctag_inp_af.laac_flag": [
+    58
+  ],
+  "cvd_qctag_inp_af.nvaf_flag": [
+    59
+  ],
+  "cvd_qctag_inp_af.te_risk_flag": [
+    60
+  ],
+  "cvd_qctag_inp_af.vaf_flag": [
+    61
+  ],
+  "cvd_qctag_inp_ara.ca_flag": [
+    65
+  ],
+  "cvd_qctag_inp_ara.cardiac_tamp_flag": [
+    64
+  ],
+  "cvd_qctag_inp_ara.cied_flag": [
+    66
+  ],
+  "cvd_qctag_inp_avs.aki_flag": [
+    74
+  ],
+  "cvd_qctag_inp_avs.avs_flag": [
+    75
+  ],
+  "cvd_qctag_inp_avs.deep_inf_flag": [
+    76
+  ],
+  "cvd_qctag_inp_avs.mv_24h_flag": [
+    79
+  ],
+  "cvd_qctag_inp_avs.stroke_flag": [
+    80
+  ],
+  "cvd_qctag_inp_avs.tee_flag": [
+    81
+  ],
+  "cvd_qctag_inp_cabg.cabg_flag": [
+    83
+  ],
+  "cvd_qctag_inp_cabg.dis_asa_cabg_flag": [
+    86
+  ],
+  "cvd_qctag_inp_cabg.dis_bb_cabg_flag": [
+    87
+  ],
+  "cvd_qctag_inp_cabg.dis_statin_cabg_flag": [
+    88
+  ],
+  "cvd_qctag_inp_cabg.ima_flag": [
+    89
+  ],
+  "cvd_qctag_inp_cabg.post_asa_24h_flag": [
+    91
+  ],
+  "cvd_qctag_inp_cabg.pre_bb_24h_flag": [
+    92
+  ],
+  "cvd_qctag_inp_chd.avb_flag": [
+    95
+  ],
+  "cvd_qctag_inp_evar.cta_30d_flag": [
+    103
+  ],
+  "cvd_qctag_inp_evar.endoleak_flag": [
+    105
+  ],
+  "cvd_qctag_inp_evar.evar_flag": [
+    106
+  ],
+  "cvd_qctag_inp_evar.mi_flag": [
+    108
+  ],
+  "cvd_qctag_inp_evar.pre_bb_evar_flag": [
+    110
+  ],
+  "cvd_qctag_inp_evar.pre_statin_evar_flag": [
+    111
+  ],
+  "cvd_qctag_inp_evar.sci_flag": [
+    112,
+    113
+  ],
+  "cvd_qctag_inp_hf.dis_mra_flag": [
+    121
+  ],
+  "cvd_qctag_inp_hf.diuretic_flag": [
+    122
+  ],
+  "cvd_qctag_inp_hf.dth_30d_dis_hf_flag": [
+    123
+  ],
+  "cvd_qctag_inp_hf.fu_30d_flag": [
+    124
+  ],
+  "cvd_qctag_inp_hf.hf_flag": [
+    125
+  ],
+  "cvd_qctag_inp_hf.hf_readmit_30d_flag": [
+    126
+  ],
+  "cvd_qctag_inp_hf.np_24h_flag": [
+    128
+  ],
+  "cvd_qctag_inp_hf.ucg_48h_flag": [
+    129
+  ],
+  "cvd_qctag_inp_hf.vol_overload_flag": [
+    130
+  ],
+  "cvd_qctag_inp_htn.abpm_flag": [
+    131
+  ],
+  "cvd_qctag_inp_htn.confirm_test_flag": [
+    132
+  ],
+  "cvd_qctag_inp_htn.cv_risk_flag": [
+    133
+  ],
+  "cvd_qctag_inp_htn.htn_flag": [
+    134
+  ],
+  "cvd_qctag_inp_htn.pa_flag": [
+    135
+  ],
+  "cvd_qctag_inp_mvs.mvs_flag": [
+    142
+  ],
+  "cvd_qctag_inp_mvs.no_prev_card_surg_flag": [
+    144
+  ],
+  "cvd_qctag_inp_pci.angio_success_flag": [
+    147
+  ],
+  "cvd_qctag_inp_pci.clin_success_flag": [
+    148
+  ],
+  "cvd_qctag_inp_pci.elect_pci_flag": [
+    150
+  ],
+  "cvd_qctag_inp_pci.inp_statin_flag": [
+    151
+  ],
+  "cvd_qctag_inp_pci.nste_risk_flag": [
+    153
+  ],
+  "cvd_qctag_inp_pci.pci_comp_flag": [
+    154
+  ],
+  "cvd_qctag_inp_pci.pci_flag": [
+    155
+  ],
+  "cvd_qctag_inp_pci.pre_dapt_flag": [
+    156
+  ],
+  "cvd_qctag_inp_pci.stent_flag": [
+    158
+  ],
+  "cvd_qctag_inp_stemi.stemi_24h_dtd90_flag": [
+    162
+  ],
+  "cvd_qctag_inp_stemi.stemi_24h_flag": [
+    163,
+    164
+  ],
+  "cvd_qctag_inp_stemi.stemi_24h_repf_flag": [
+    165
+  ],
+  "cvd_qctag_inp_stemi.stemi_24h_throm_dtn30_flag": [
+    166
+  ],
+  "cvd_qctag_inp_stemi.stemi_24h_throm_flag": [
+    167
+  ],
+  "cvd_qctag_inp_stemi.stemi_flag": [
+    172
+  ],
+  "cvd_qctag_inp_stemi.stemi_p2y12_dc_flag": [
+    173
+  ],
+  "cvimg_done_flag": [
+    25,
+    26
+  ],
+  "dbcd_donor_flag": [
+    1253
+  ],
+  "dbcd_organ_flag": [
+    736
+  ],
+  "dbd_donor_flag": [
+    1254
+  ],
+  "dbd_organ_flag": [
+    737
+  ],
+  "dbs_flag": [
+    738
+  ],
+  "dcd_donor_flag": [
+    1255
+  ],
+  "dcd_organ_flag": [
+    739
+  ],
+  "death_30d_flag": [
+    187,
+    490,
+    1327,
+    1496
+  ],
+  "deep_inf_flag": [
+    76
+  ],
+  "delay_flag": [
+    740
+  ],
+  "delivery_vaginal_flag": [
+    4
+  ],
+  "dfs_1y_flag": [
+    469,
+    741
+  ],
+  "dfs_3y_flag": [
+    470
+  ],
+  "dfs_5y_flag": [
+    471
+  ],
+  "dgf_flag": [
+    1256,
+    1257
+  ],
+  "diag_match_flag": [
+    524
+  ],
+  "diag_ref_avail_flag": [
+    742
+  ],
+  "diarr_abx_flag": [
+    743
+  ],
+  "diarr_fluid_ors_flag": [
+    744
+  ],
+  "diarr_pathpos_flag": [
+    300
+  ],
+  "dict_branch.branch_campus_flag": [
+    176
+  ],
+  "dict_surg_operation_mahp.oper_l3_flag": [
+    177
+  ],
+  "dict_surg_operation_mahp.oper_l4_flag": [
+    178
+  ],
+  "diff_flag": [
+    745
+  ],
+  "dis24h_flag": [
+    539
+  ],
+  "dis_acgl_flag": [
+    55
+  ],
+  "dis_asa_cabg_flag": [
+    86
+  ],
+  "dis_bb_cabg_flag": [
+    87
+  ],
+  "dis_mra_flag": [
+    121
+  ],
+  "dis_statin_cabg_flag": [
+    88
+  ],
+  "dis_warfarin_flag": [
+    56
+  ],
+  "disc_flag": [
+    746
+  ],
+  "discharge_flag": [
+    251
+  ],
+  "disp_flag": [
+    747
+  ],
+  "diuretic_flag": [
+    122
+  ],
+  "dm_insulin_treat_flag": [
+    1060,
+    1061,
+    1062
+  ],
+  "dn_ae_source_flag": [
+    1051,
+    1052
+  ],
+  "dn_therapy_flag": [
+    1071,
+    1072
+  ],
+  "dnt60_flag": [
+    748
+  ],
+  "doc_ft_flag": [
+    749
+  ],
+  "donor_maj_comp_30d_flag": [
+    1486
+  ],
+  "dpt90_flag": [
+    750
+  ],
+  "drg_group_flag": [
+    179
+  ],
+  "drgs_main_type.drg_group_flag": [
+    179
+  ],
+  "dsa_flag": [
+    979
+  ],
+  "dsa_preimg_flag": [
+    983
+  ],
+  "dth24h_flag": [
+    751
+  ],
+  "dth5d_flag": [
+    752
+  ],
+  "dth90d_flag": [
+    753
+  ],
+  "dth_30d_dis_hf_flag": [
+    123
+  ],
+  "dth_admin_flag": [
+    754
+  ],
+  "dth_chief_flag": [
+    755
+  ],
+  "dth_req_flag": [
+    756
+  ],
+  "dvt48_flag": [
+    757
+  ],
+  "dvt_exam_flag": [
+    1456,
+    1457
+  ],
+  "dvt_prevent_flag": [
+    758
+  ],
+  "early_bc_flag": [
+    1117
+  ],
+  "early_crc_flag": [
+    581,
+    582
+  ],
+  "early_digest_ca_flag": [
+    595,
+    596
+  ],
+  "early_esoph_ca_flag": [
+    583,
+    584
+  ],
+  "early_gastric_ca_flag": [
+    585,
+    586
+  ],
+  "early_preterm_flag": [
+    1082,
+    1083,
+    1084,
+    1085
+  ],
+  "early_rehab_flag": [
+    759
+  ],
+  "ec_flag": [
+    1159
+  ],
+  "ec_tnm_flag": [
+    761
+  ],
+  "ec_tnmstrat_flag": [
+    760
+  ],
+  "ecg_exam_flag": [
+    1458
+  ],
+  "echo_exam_flag": [
+    1459
+  ],
+  "ecmo_qctag_dev_rec.oxyg_fail_flag": [
+    184
+  ],
+  "ecmo_qctag_dev_rec.pump_hd_fail_flag": [
+    186
+  ],
+  "ecmo_qctag_followup.death_30d_flag": [
+    187
+  ],
+  "ecmo_qctag_followup.fup_1y_win_flag": [
+    189
+  ],
+  "ecmo_qctag_followup.fup_30d_win_flag": [
+    190
+  ],
+  "ecmo_qctag_followup.lost_follow_flag": [
+    191
+  ],
+  "ecmo_qctag_followup.surv_1y_flag": [
+    192,
+    193
+  ],
+  "ecmo_qctag_trt_rpt.bld_str_inf_flag": [
+    197
+  ],
+  "ecmo_qctag_trt_rpt.bleed_comp_flag": [
+    198
+  ],
+  "ecmo_qctag_trt_rpt.cann_acc_flag": [
+    199
+  ],
+  "ecmo_qctag_trt_rpt.cir_air_ent_flag": [
+    200
+  ],
+  "ecmo_qctag_trt_rpt.hemo_comp_flag": [
+    202
+  ],
+  "ecmo_qctag_trt_rpt.limb_isc_nec_flag": [
+    203
+  ],
+  "ecmo_qctag_trt_rpt.pump_stop_fail_flag": [
+    205
+  ],
+  "ecmo_qctag_trt_rpt.thromb_comp_flag": [
+    206
+  ],
+  "ecmo_use_flag": [
+    283
+  ],
+  "eegmon24h_flag": [
+    762
+  ],
+  "ele_done_flag": [
+    763
+  ],
+  "elect_pci_flag": [
+    150
+  ],
+  "elective_surg_flag": [
+    5,
+    6
+  ],
+  "em_flag": [
+    764
+  ],
+  "em_sepshk_init_flag": [
+    765
+  ],
+  "emr_qctag_inp.op_pat_flag": [
+    217,
+    218,
+    219,
+    220
+  ],
+  "emr_qctag_inp.surg_match_flag": [
+    231,
+    232
+  ],
+  "emr_record_flag": [
+    1291
+  ],
+  "en_ae_source_flag": [
+    1053,
+    1054
+  ],
+  "en_therapy_flag": [
+    1073,
+    1074
+  ],
+  "endo_trt_flag": [
+    1169
+  ],
+  "endoleak_flag": [
+    105
+  ],
+  "enhanced_exam_flag": [
+    592
+  ],
+  "ep_aedsae_flag": [
+    1018
+  ],
+  "ep_flag": [
+    1022
+  ],
+  "ep_psyscr_flag": [
+    1023
+  ],
+  "eqa_flag": [
+    766
+  ],
+  "eqa_offered_eligible_flag": [
+    555,
+    556,
+    557
+  ],
+  "eqa_organized_flag": [
+    767
+  ],
+  "eqa_pass_flag": [
+    768
+  ],
+  "eqa_program_flag": [
+    769
+  ],
+  "ercp_deep_cannul_flag": [
+    597,
+    598
+  ],
+  "et_qctag_resus.prehosp_ca_flag": [
+    235,
+    236
+  ],
+  "et_qctag_resus.resus_succ_flag": [
+    237,
+    238
+  ],
+  "etiex_flag": [
+    770
+  ],
+  "etiol_flag": [
+    771
+  ],
+  "ett_flag": [
+    772
+  ],
+  "eus_exam_complete_flag": [
+    587,
+    588
+  ],
+  "eus_fna_path_pos_flag": [
+    773
+  ],
+  "evar_flag": [
+    106
+  ],
+  "exam_questionnaire_flag": [
+    774
+  ],
+  "exam_source_flag": [
+    775
+  ],
+  "exp_ge20y_flag": [
+    776
+  ],
+  "exp_lt5y_flag": [
+    777
+  ],
+  "extub_flag": [
+    778
+  ],
+  "fall_flag": [
+    1045
+  ],
+  "fall_injury_flag": [
+    1046
+  ],
+  "fer_flag": [
+    780
+  ],
+  "ferr_tsat_6m_test_flag": [
+    779
+  ],
+  "fetal_lethal_anomaly_flag": [
+    781
+  ],
+  "first_exam_local_flag": [
+    782
+  ],
+  "first_nonsurg_trt_flag": [
+    1118,
+    1119,
+    1120,
+    1121,
+    1122,
+    1123
+  ],
+  "first_tumor_drug_flag": [
+    1124
+  ],
+  "flap_vasc_crisis_flag": [
+    1264,
+    1265
+  ],
+  "flu_abx_flag": [
+    783
+  ],
+  "flu_antiviral_drug_flag": [
+    302
+  ],
+  "flu_avdrug_pathpos_flag": [
+    784
+  ],
+  "flu_sev_flag": [
+    305,
+    306,
+    785
+  ],
+  "fluid_ther_flag": [
+    301
+  ],
+  "followup_6m_flag": [
+    29
+  ],
+  "followup_6m_gos_flag": [
+    30
+  ],
+  "fp24h_flag": [
+    540
+  ],
+  "freq_flag": [
+    786
+  ],
+  "fu_30d_flag": [
+    124
+  ],
+  "fu_window_10y_flag": [
+    262
+  ],
+  "fu_window_1y_flag": [
+    254
+  ],
+  "fu_window_30d_flag": [
+    264
+  ],
+  "fu_window_3y_flag": [
+    265
+  ],
+  "fu_window_5y_flag": [
+    266
+  ],
+  "fu_window_6m_flag": [
+    506
+  ],
+  "fung_inf_3m_flag": [
+    526
+  ],
+  "fup_1y_win_flag": [
+    189,
+    1328
+  ],
+  "fup_2m_win_flag": [
+    1329
+  ],
+  "fup_30d_win_flag": [
+    190,
+    1330,
+    1499
+  ],
+  "fup_6m_win_flag": [
+    1331
+  ],
+  "fup_done_flag": [
+    1332
+  ],
+  "gadavg_flag": [
+    787
+  ],
+  "gc_flag": [
+    1171
+  ],
+  "gc_tnmstrat_flag": [
+    788
+  ],
+  "gcs_assess_flag": [
+    31,
+    32
+  ],
+  "gen_flag": [
+    789
+  ],
+  "gi_tube_flag": [
+    790
+  ],
+  "gw28_delivery_flag": [
+    791
+  ],
+  "hai_flag": [
+    240
+  ],
+  "hai_qctag_case_rpt.clabsi_flag": [
+    239
+  ],
+  "hai_qctag_case_rpt.hai_flag": [
+    240
+  ],
+  "hai_qctag_case_rpt.hd_infection_flag": [
+    241
+  ],
+  "hai_qctag_case_rpt.mdro_flag": [
+    242
+  ],
+  "hai_qctag_case_rpt.newborn_flag": [
+    243
+  ],
+  "hai_qctag_case_rpt.vap_flag": [
+    244
+  ],
+  "hai_qctag_hhm_check.hh_execute_flag": [
+    245
+  ],
+  "hai_qctag_hhm_check.hh_observe_flag": [
+    246
+  ],
+  "hai_qctag_inp_enc.key_abx_combi_flag": [
+    247
+  ],
+  "hai_qctag_inp_enc.pre_etiology_flag": [
+    248
+  ],
+  "hai_qctag_inp_oper.abx_prevent_flag": [
+    249
+  ],
+  "hai_qctag_inp_oper.infected_flag": [
+    250
+  ],
+  "hai_qctag_pat_rec.discharge_flag": [
+    251
+  ],
+  "has_transfusion_flag": [
+    792
+  ],
+  "hcc_flag": [
+    1185
+  ],
+  "hcc_s2b3a_flag": [
+    794
+  ],
+  "hcct_flag": [
+    793
+  ],
+  "hcv_ab_first_pos_flag": [
+    307,
+    308
+  ],
+  "hcv_rna_pos_flag": [
+    311
+  ],
+  "hcv_rna_test_flag": [
+    312
+  ],
+  "hcvrna_pos_avt_flag": [
+    795
+  ],
+  "hd_adq_pass_flag": [
+    1407,
+    1408
+  ],
+  "hd_alb_pass_flag": [
+    1409,
+    1410
+  ],
+  "hd_avf_long_term_flag": [
+    1411,
+    1412
+  ],
+  "hd_biochem_3m_13item_flag": [
+    1413,
+    1414
+  ],
+  "hd_biom_6m_4item_flag": [
+    1415,
+    1416
+  ],
+  "hd_biom_flag": [
+    1417,
+    1418
+  ],
+  "hd_blood_3m_flag": [
+    1419
+  ],
+  "hd_bp_pass_flag": [
+    1420,
+    1421
+  ],
+  "hd_ckdmbd_pass_flag": [
+    1422,
+    1423
+  ],
+  "hd_crp_6m_flag": [
+    1424
+  ],
+  "hd_hbv_hcv_inc_flag": [
+    1425,
+    1426
+  ],
+  "hd_idwg_pass_flag": [
+    1427,
+    1428
+  ],
+  "hd_infection_flag": [
+    241
+  ],
+  "hd_ipth_6m_flag": [
+    1429
+  ],
+  "hd_ra_pass_flag": [
+    1430,
+    1431
+  ],
+  "hd_treat_ster_pass_flag": [
+    1403,
+    1404
+  ],
+  "hd_water_mic_pass_flag": [
+    1405,
+    1406
+  ],
+  "hemo_comp_flag": [
+    202
+  ],
+  "hf_flag": [
+    125
+  ],
+  "hf_readmit_30d_flag": [
+    126
+  ],
+  "hh_execute_flag": [
+    245
+  ],
+  "hh_observe_flag": [
+    246
+  ],
+  "high_abn_cost_pat_flag": [
+    411,
+    412,
+    413,
+    414
+  ],
+  "high_risk_abnormal_flag": [
+    796
+  ],
+  "high_risk_notified_flag": [
+    797
+  ],
+  "hlab_flag": [
+    798
+  ],
+  "ho_flag": [
+    800
+  ],
+  "hosp_acquired_flag": [
+    799
+  ],
+  "hsct_qctag_followup.fu_window_1y_flag": [
+    254
+  ],
+  "hsct_qctag_surg_rpt.sev_agvhd_100d_flag": [
+    260
+  ],
+  "htn_flag": [
+    134
+  ],
+  "htx_qctag_followup.fu_window_10y_flag": [
+    262
+  ],
+  "htx_qctag_followup.fu_window_30d_flag": [
+    264
+  ],
+  "htx_qctag_followup.fu_window_3y_flag": [
+    265
+  ],
+  "htx_qctag_followup.fu_window_5y_flag": [
+    266
+  ],
+  "htx_qctag_followup.survival_10y_flag": [
+    269
+  ],
+  "htx_qctag_followup.survival_30d_flag": [
+    271
+  ],
+  "htx_qctag_surg_rpt.crrt_use_flag": [
+    281
+  ],
+  "htx_qctag_surg_rpt.ecmo_use_flag": [
+    283
+  ],
+  "htx_qctag_surg_rpt.iabp_use_flag": [
+    285
+  ],
+  "htx_qctag_surg_rpt.post_compl_flag": [
+    286
+  ],
+  "htx_qctag_surg_rpt.post_mv_le_48h_flag": [
+    287
+  ],
+  "htx_qctag_surg_rpt.preop_cpet_exam_flag": [
+    288
+  ],
+  "htx_qctag_surg_rpt.preop_inv_pap_mon_flag": [
+    289
+  ],
+  "hypothermia_flag": [
+    7
+  ],
+  "hyst_flag": [
+    801
+  ],
+  "iabp_use_flag": [
+    285
+  ],
+  "ic_sign_exists_flag": [
+    542
+  ],
+  "icd10_4digit_flag": [
+    802
+  ],
+  "icd9cm3_4digit_flag": [
+    803
+  ],
+  "ich_bp_effect_flag": [
+    804
+  ],
+  "ich_mod_bpe_flag": [
+    805
+  ],
+  "icp_monitor_flag": [
+    806
+  ],
+  "icu_flag": [
+    1048
+  ],
+  "icu_qctag_adm.analgesia_assess_flag": [
+    291
+  ],
+  "icu_qctag_adm.consc_assess_flag": [
+    292
+  ],
+  "icu_qctag_adm.restraint_flag": [
+    293
+  ],
+  "icu_qctag_adm.sedative_assess_flag": [
+    294
+  ],
+  "icu_qctag_adm.vent_flag": [
+    295
+  ],
+  "icu_qctag_vent.unplanned_extub_flag": [
+    296
+  ],
+  "icu_readmit_48h_flag": [
+    807
+  ],
+  "iga_biopsy_sev_compl_flag": [
+    1380,
+    1381
+  ],
+  "iga_bp_ctrl_flag": [
+    1394,
+    1395
+  ],
+  "iga_fu_done_flag": [
+    1396,
+    1397
+  ],
+  "iga_immsup_sev_compl_flag": [
+    1382,
+    1383
+  ],
+  "iga_path_type_flag": [
+    1388,
+    1389
+  ],
+  "iga_preop_chk_flag": [
+    1390,
+    1391
+  ],
+  "iga_prot_lt1g_flag": [
+    1399,
+    1400
+  ],
+  "iga_ren_worsen_flag": [
+    1401,
+    1402
+  ],
+  "ihca_flag": [
+    808
+  ],
+  "ima_flag": [
+    89
+  ],
+  "important_abnormal_flag": [
+    809
+  ],
+  "important_followup_flag": [
+    810
+  ],
+  "inf_100d_flag": [
+    1487
+  ],
+  "infconv_flag": [
+    811
+  ],
+  "infdept_flag": [
+    812
+  ],
+  "infect_qctag_inp_enc.diarr_pathpos_flag": [
+    300
+  ],
+  "infect_qctag_inp_enc.flu_antiviral_drug_flag": [
+    302
+  ],
+  "infect_qctag_inp_enc.flu_sev_flag": [
+    305,
+    306
+  ],
+  "infect_qctag_inp_enc.fluid_ther_flag": [
+    301
+  ],
+  "infect_qctag_inp_enc.hcv_ab_first_pos_flag": [
+    307,
+    308
+  ],
+  "infect_qctag_inp_enc.hcv_rna_pos_flag": [
+    311
+  ],
+  "infect_qctag_inp_enc.hcv_rna_test_flag": [
+    312
+  ],
+  "infected_flag": [
+    250
+  ],
+  "init_trt_flag": [
+    1196
+  ],
+  "initrx_flag": [
+    813
+  ],
+  "inp_48h_trans_flag": [
+    419,
+    420,
+    421,
+    422
+  ],
+  "inp_qctag_clinic_order.long_term_order_flag": [
+    332
+  ],
+  "inp_qctag_consult.cons_10m_arr_flag": [
+    334
+  ],
+  "inp_qctag_encounter.high_abn_cost_pat_flag": [
+    411,
+    412,
+    413,
+    414
+  ],
+  "inp_qctag_encounter.inp_48h_trans_flag": [
+    419,
+    420,
+    421,
+    422
+  ],
+  "inp_qctag_encounter.oper_cmpl_flag": [
+    434,
+    435,
+    436,
+    437
+  ],
+  "inp_qctag_vte_prev.assess_done_flag": [
+    467
+  ],
+  "inp_statin_flag": [
+    151
+  ],
+  "intermittent_cath_impl_flag": [
+    1370,
+    1371
+  ],
+  "intraop_bld_loss_ge2k_flag": [
+    493
+  ],
+  "intraop_dev_ae_flag": [
+    1258
+  ],
+  "intraop_tmpmon_flag": [
+    814
+  ],
+  "intraop_trans_flag": [
+    8
+  ],
+  "intraspinal_anes_flag": [
+    9
+  ],
+  "intub_flag": [
+    815
+  ],
+  "ip_abx_use_flag": [
+    817
+  ],
+  "ipc_flag": [
+    816
+  ],
+  "iqc_flag": [
+    818
+  ],
+  "iqc_pass_flag": [
+    819
+  ],
+  "is_ntr_tech": [
+    1057,
+    1058
+  ],
+  "is_rehab_doctor": [
+    1366,
+    1367
+  ],
+  "is_rehab_therapist": [
+    1368,
+    1369
+  ],
+  "iv_adr_flag": [
+    1283
+  ],
+  "iv_infusion_treat_flag": [
+    1372
+  ],
+  "iv_spec_collect_flag": [
+    553
+  ],
+  "iv_treatment_flag": [
+    1290
+  ],
+  "ivpump_flag": [
+    1323
+  ],
+  "key_abx_combi_flag": [
+    247
+  ],
+  "laac_comp_flag": [
+    57
+  ],
+  "laac_flag": [
+    58
+  ],
+  "lab45m_flag": [
+    820
+  ],
+  "lab_conducted_flag": [
+    821
+  ],
+  "lab_dept_flag": [
+    551
+  ],
+  "lab_flag": [
+    822
+  ],
+  "lab_report_incorrect_flag": [
+    823
+  ],
+  "labc_flag": [
+    1125
+  ],
+  "lc_combo_flag": [
+    824
+  ],
+  "lc_flag": [
+    1197
+  ],
+  "lc_medln_ge3st_flag": [
+    825
+  ],
+  "ldopa_flag": [
+    826
+  ],
+  "limb_isc_nec_flag": [
+    203
+  ],
+  "live_birth_flag": [
+    1111
+  ],
+  "long_term_order_flag": [
+    332
+  ],
+  "lost_follow_flag": [
+    191
+  ],
+  "ltx_qctag_followup.dfs_1y_flag": [
+    469
+  ],
+  "ltx_qctag_followup.dfs_3y_flag": [
+    470
+  ],
+  "ltx_qctag_followup.dfs_5y_flag": [
+    471
+  ],
+  "ltx_qctag_surg_rpt.adult_pat_flag": [
+    489
+  ],
+  "ltx_qctag_surg_rpt.death_30d_flag": [
+    490
+  ],
+  "ltx_qctag_surg_rpt.intraop_bld_loss_ge2k_flag": [
+    493
+  ],
+  "ltx_qctag_surg_rpt.post_ead_flag": [
+    496
+  ],
+  "ltx_qctag_surg_rpt.reject_1y_flag": [
+    497
+  ],
+  "ltx_qctag_surg_rpt.surg_time_le6h_flag": [
+    501
+  ],
+  "lutx_qctag_followup.fu_window_6m_flag": [
+    506
+  ],
+  "lutx_qctag_surg_rpt.airway_anas_comp_6m_flag": [
+    521
+  ],
+  "lutx_qctag_surg_rpt.allo_bld_le1l_flag": [
+    522
+  ],
+  "lutx_qctag_surg_rpt.bact_inf_3m_flag": [
+    523
+  ],
+  "lutx_qctag_surg_rpt.diag_match_flag": [
+    524
+  ],
+  "lutx_qctag_surg_rpt.fung_inf_3m_flag": [
+    526
+  ],
+  "lutx_qctag_surg_rpt.reopen_chest_1m_flag": [
+    528
+  ],
+  "lutx_qctag_surg_rpt.vir_inf_3m_flag": [
+    530
+  ],
+  "lv_combo_flag": [
+    827
+  ],
+  "macrosomia_flag": [
+    1088,
+    1089
+  ],
+  "mae_flag": [
+    1284
+  ],
+  "mahp_qctag_archive.adm24h_flag": [
+    531
+  ],
+  "mahp_qctag_archive.arch2d_flag": [
+    532
+  ],
+  "mahp_qctag_archive.dis24h_flag": [
+    539
+  ],
+  "mahp_qctag_archive.fp24h_flag": [
+    540
+  ],
+  "mahp_qctag_archive.ic_sign_exists_flag": [
+    542
+  ],
+  "mahp_qctag_archive.rescue_treat_flag": [
+    547
+  ],
+  "mahp_qctag_archive.surg_opr24h_flag": [
+    549,
+    550
+  ],
+  "main_flag": [
+    828
+  ],
+  "major_compl_flag": [
+    1259
+  ],
+  "maternal_death_flag": [
+    1090,
+    1091
+  ],
+  "mc_flag": [
+    830
+  ],
+  "mcscr_flag": [
+    829
+  ],
+  "mdro_flag": [
+    242
+  ],
+  "mdt_flag": [
+    831
+  ],
+  "med_error_ci_flag": [
+    1285
+  ],
+  "medtech_lab_dict_item.lab_dept_flag": [
+    551
+  ],
+  "medtech_lis_qctag_rpt.cv_report_ontime_item_flag": [
+    552
+  ],
+  "medtech_lis_qctag_sample.iv_spec_collect_flag": [
+    553
+  ],
+  "medtech_lis_qctag_sample.spec_error_flag": [
+    554
+  ],
+  "medtech_nm_dict_item.eqa_offered_eligible_flag": [
+    555,
+    556,
+    557
+  ],
+  "medtech_pis_qctag_sample.qualified_flag": [
+    558
+  ],
+  "medtech_pis_qctag_sample.standard_fix_flag": [
+    559
+  ],
+  "medtech_pis_qctag_slice.stain_he_flag": [
+    560
+  ],
+  "medtech_pis_qctag_slice.stain_ihc_flag": [
+    561
+  ],
+  "medtech_qctag_inp_nm.nm_i131_pre_tsh_qual_flag": [
+    562
+  ],
+  "medtech_qctag_inp_nm.nm_i131_treat_flag": [
+    563
+  ],
+  "medtech_qctag_inp_nm.nm_thy_dtc_ca_flag": [
+    564,
+    565
+  ],
+  "medtech_qctag_rpt_nm.nm_deauville_score_flag": [
+    566
+  ],
+  "medtech_qctag_rpt_nm.nm_path_exist_flag": [
+    567,
+    568
+  ],
+  "medtech_qctag_rpt_nm.nm_petct_img_qc_flag": [
+    569,
+    570
+  ],
+  "medtech_qctag_rpt_nm.nm_petct_rpt_elem_comp_flag": [
+    571
+  ],
+  "medtech_qctag_rpt_nm.nm_spect_img_qc_flag": [
+    572,
+    573
+  ],
+  "medtech_qctag_rpt_nm.rpt_write_std_flag": [
+    574
+  ],
+  "medtech_ris_qctag_rpt_gie.adenoma_detect_flag": [
+    575,
+    576
+  ],
+  "medtech_ris_qctag_rpt_gie.bowel_prep_good_flag": [
+    577,
+    578
+  ],
+  "medtech_ris_qctag_rpt_gie.capsule_complete_flag": [
+    579,
+    580
+  ],
+  "medtech_ris_qctag_rpt_gie.early_crc_flag": [
+    581,
+    582
+  ],
+  "medtech_ris_qctag_rpt_gie.early_esoph_ca_flag": [
+    583,
+    584
+  ],
+  "medtech_ris_qctag_rpt_gie.early_gastric_ca_flag": [
+    585,
+    586
+  ],
+  "medtech_ris_qctag_rpt_gie.eus_exam_complete_flag": [
+    587,
+    588
+  ],
+  "medtech_ris_qctag_rpt_gie.ugi_exam_complete_flag": [
+    589,
+    590
+  ],
+  "medtech_ris_qctag_rpt_ri.artifact_flag": [
+    591
+  ],
+  "medtech_ris_qctag_rpt_ri.enhanced_exam_flag": [
+    592
+  ],
+  "medtech_ris_qctag_treat_gie.bile_duct_stone_clear_flag": [
+    593,
+    594
+  ],
+  "medtech_ris_qctag_treat_gie.early_digest_ca_flag": [
+    595,
+    596
+  ],
+  "medtech_ris_qctag_treat_gie.ercp_deep_cannul_flag": [
+    597,
+    598
+  ],
+  "mhd_active_flag": [
+    1432
+  ],
+  "mi_flag": [
+    108
+  ],
+  "mild_mod_flag": [
+    832
+  ],
+  "mini_oper_flag": [
+    1186
+  ],
+  "mod_comorb_af_flag": [
+    833
+  ],
+  "mod_dept_rehab_flag": [
+    834
+  ],
+  "mod_discharge_adm_flag": [
+    835
+  ],
+  "mod_discharge_ahtn_flag": [
+    836
+  ],
+  "mod_discharge_antithromb_flag": [
+    837
+  ],
+  "mod_evt_flag": [
+    838
+  ],
+  "mod_first_line_drug_flag": [
+    839
+  ],
+  "mod_fu_30d_discharge_flag": [
+    840
+  ],
+  "mod_ivf_flag": [
+    841,
+    842
+  ],
+  "mod_key_record_flag": [
+    843
+  ],
+  "mod_onset_24h_ed_flag": [
+    844
+  ],
+  "mod_rehab_eval_flag": [
+    845
+  ],
+  "mod_rescue_success_flag": [
+    846
+  ],
+  "mod_sepsis_3h_flag": [
+    847
+  ],
+  "mod_swallow_screen_flag": [
+    848
+  ],
+  "mod_tumor_dx_flag": [
+    849
+  ],
+  "mod_vte_highrisk_flag": [
+    850
+  ],
+  "modifier_qctag_pool.3m_flag": [
+    599
+  ],
+  "modifier_qctag_pool.7d_followup_flag": [
+    600
+  ],
+  "modifier_qctag_pool.8h_flag": [
+    601
+  ],
+  "modifier_qctag_pool.ablation_fu_complete_flag": [
+    602
+  ],
+  "modifier_qctag_pool.ablation_fu_eligible_flag": [
+    603
+  ],
+  "modifier_qctag_pool.absolute_indication_flag": [
+    604
+  ],
+  "modifier_qctag_pool.abx_pre_culture_flag": [
+    605
+  ],
+  "modifier_qctag_pool.abx_treatment_flag": [
+    606
+  ],
+  "modifier_qctag_pool.acag_flag": [
+    607
+  ],
+  "modifier_qctag_pool.accidental_decannu_flag": [
+    608
+  ],
+  "modifier_qctag_pool.acei_arb_arni_dc_flag": [
+    609
+  ],
+  "modifier_qctag_pool.acei_arb_dc_flag": [
+    610
+  ],
+  "modifier_qctag_pool.acg_flag": [
+    611
+  ],
+  "modifier_qctag_pool.aci_initial_flag": [
+    612
+  ],
+  "modifier_qctag_pool.active_end_flag": [
+    613
+  ],
+  "modifier_qctag_pool.active_start_flag": [
+    614
+  ],
+  "modifier_qctag_pool.adl_improve_flag": [
+    615
+  ],
+  "modifier_qctag_pool.adscr_flag": [
+    616
+  ],
+  "modifier_qctag_pool.aedcont_flag": [
+    617
+  ],
+  "modifier_qctag_pool.aedstd_flag": [
+    618
+  ],
+  "modifier_qctag_pool.airway_flag": [
+    619
+  ],
+  "modifier_qctag_pool.allergy_flag": [
+    620
+  ],
+  "modifier_qctag_pool.allo_hsct_engraft_100d_flag": [
+    621
+  ],
+  "modifier_qctag_pool.allo_hsct_indication_flag": [
+    622
+  ],
+  "modifier_qctag_pool.allo_hsct_nrm_100d_flag": [
+    623
+  ],
+  "modifier_qctag_pool.alt_eval_method_flag": [
+    624
+  ],
+  "modifier_qctag_pool.alvo_flag": [
+    625
+  ],
+  "modifier_qctag_pool.anesrx_flag": [
+    626
+  ],
+  "modifier_qctag_pool.anhepatic_60_120_flag": [
+    627
+  ],
+  "modifier_qctag_pool.anhepatic_gt120_flag": [
+    628
+  ],
+  "modifier_qctag_pool.annual_qc_pass_flag": [
+    629
+  ],
+  "modifier_qctag_pool.ans_fix_md_flag": [
+    630
+  ],
+  "modifier_qctag_pool.anticoag_specimen_flag": [
+    631
+  ],
+  "modifier_qctag_pool.apache15_flag": [
+    632
+  ],
+  "modifier_qctag_pool.apgar_low_flag": [
+    633
+  ],
+  "modifier_qctag_pool.appr_flag": [
+    634
+  ],
+  "modifier_qctag_pool.apt48_flag": [
+    635
+  ],
+  "modifier_qctag_pool.ards_mod_sev_flag": [
+    636
+  ],
+  "modifier_qctag_pool.aspir_flag": [
+    637
+  ],
+  "modifier_qctag_pool.asym_flag": [
+    638
+  ],
+  "modifier_qctag_pool.atom_003eb6_flag": [
+    639
+  ],
+  "modifier_qctag_pool.atom_00b99a_flag": [
+    640
+  ],
+  "modifier_qctag_pool.atom_02cd5f_flag": [
+    641
+  ],
+  "modifier_qctag_pool.atom_030fcc_flag": [
+    642
+  ],
+  "modifier_qctag_pool.atom_043789_flag": [
+    643
+  ],
+  "modifier_qctag_pool.atom_0bf0db_flag": [
+    644
+  ],
+  "modifier_qctag_pool.atom_1015df_flag": [
+    645
+  ],
+  "modifier_qctag_pool.atom_1d94a7_flag": [
+    646
+  ],
+  "modifier_qctag_pool.atom_35c2e3_flag": [
+    647
+  ],
+  "modifier_qctag_pool.atom_35ee9b_flag": [
+    648
+  ],
+  "modifier_qctag_pool.atom_3601e2_flag": [
+    649
+  ],
+  "modifier_qctag_pool.atom_36ef65_flag": [
+    650
+  ],
+  "modifier_qctag_pool.atom_3a4f5a_flag": [
+    651
+  ],
+  "modifier_qctag_pool.atom_474722_flag": [
+    652
+  ],
+  "modifier_qctag_pool.atom_475f08_flag": [
+    653
+  ],
+  "modifier_qctag_pool.atom_5167c5_flag": [
+    654
+  ],
+  "modifier_qctag_pool.atom_5756d2_flag": [
+    655
+  ],
+  "modifier_qctag_pool.atom_5a6ed1_flag": [
+    656
+  ],
+  "modifier_qctag_pool.atom_5c6f50_flag": [
+    657
+  ],
+  "modifier_qctag_pool.atom_5d797d_flag": [
+    658
+  ],
+  "modifier_qctag_pool.atom_5fe782_flag": [
+    659
+  ],
+  "modifier_qctag_pool.atom_630a17_flag": [
+    660
+  ],
+  "modifier_qctag_pool.atom_661d2c_flag": [
+    661
+  ],
+  "modifier_qctag_pool.atom_766262_flag": [
+    662
+  ],
+  "modifier_qctag_pool.atom_786f57_flag": [
+    663
+  ],
+  "modifier_qctag_pool.atom_8133ca_flag": [
+    664
+  ],
+  "modifier_qctag_pool.atom_8b6650_flag": [
+    665
+  ],
+  "modifier_qctag_pool.atom_8da475_flag": [
+    666
+  ],
+  "modifier_qctag_pool.atom_8fed5f_flag": [
+    667
+  ],
+  "modifier_qctag_pool.atom_90c820_flag": [
+    668
+  ],
+  "modifier_qctag_pool.atom_926f17_flag": [
+    669
+  ],
+  "modifier_qctag_pool.atom_9a09a6_flag": [
+    670
+  ],
+  "modifier_qctag_pool.atom_9fd316_flag": [
+    671
+  ],
+  "modifier_qctag_pool.atom_a5a5f7_flag": [
+    672
+  ],
+  "modifier_qctag_pool.atom_a92828_flag": [
+    673
+  ],
+  "modifier_qctag_pool.atom_a96db0_flag": [
+    674
+  ],
+  "modifier_qctag_pool.atom_aa3b8d_flag": [
+    675
+  ],
+  "modifier_qctag_pool.atom_b3c83c_flag": [
+    676
+  ],
+  "modifier_qctag_pool.atom_bdafce_flag": [
+    677
+  ],
+  "modifier_qctag_pool.atom_be2206_flag": [
+    678
+  ],
+  "modifier_qctag_pool.atom_c6e5e1_flag": [
+    679
+  ],
+  "modifier_qctag_pool.atom_e1c3d7_flag": [
+    680
+  ],
+  "modifier_qctag_pool.atom_e357ea_flag": [
+    681
+  ],
+  "modifier_qctag_pool.atom_e54de3_flag": [
+    682
+  ],
+  "modifier_qctag_pool.atom_e6765e_flag": [
+    683
+  ],
+  "modifier_qctag_pool.atom_ee505c_flag": [
+    684
+  ],
+  "modifier_qctag_pool.atom_f5e4d1_flag": [
+    685
+  ],
+  "modifier_qctag_pool.atom_f6ebb0_flag": [
+    686
+  ],
+  "modifier_qctag_pool.atom_f7d60c_flag": [
+    687
+  ],
+  "modifier_qctag_pool.atom_f8a2f3_flag": [
+    688
+  ],
+  "modifier_qctag_pool.atom_fac142_flag": [
+    689
+  ],
+  "modifier_qctag_pool.atom_fb0afd_flag": [
+    690
+  ],
+  "modifier_qctag_pool.atom_fbadee_flag": [
+    691
+  ],
+  "modifier_qctag_pool.atom_fcdd19_flag": [
+    692
+  ],
+  "modifier_qctag_pool.atom_fe1ebe_flag": [
+    693
+  ],
+  "modifier_qctag_pool.avt_hcv_flag": [
+    694
+  ],
+  "modifier_qctag_pool.b2m_6m_test_flag": [
+    695
+  ],
+  "modifier_qctag_pool.bbe_flag": [
+    696
+  ],
+  "modifier_qctag_pool.bc_surg_flag": [
+    697
+  ],
+  "modifier_qctag_pool.bc_tnm_flag": [
+    699
+  ],
+  "modifier_qctag_pool.bc_tnmstrat_flag": [
+    698
+  ],
+  "modifier_qctag_pool.birads_done_flag": [
+    700
+  ],
+  "modifier_qctag_pool.biz_flag": [
+    701
+  ],
+  "modifier_qctag_pool.breast_lesion_flag": [
+    702
+  ],
+  "modifier_qctag_pool.breast_mass_flag": [
+    703
+  ],
+  "modifier_qctag_pool.c1_ivab24_flag": [
+    704
+  ],
+  "modifier_qctag_pool.canpain_fulleval_24h_flag": [
+    705
+  ],
+  "modifier_qctag_pool.canpain_modsev_opioid_flag": [
+    706
+  ],
+  "modifier_qctag_pool.canpain_surg_flag": [
+    707
+  ],
+  "modifier_qctag_pool.carotid_stenosis_50_flag": [
+    708
+  ],
+  "modifier_qctag_pool.cauti_flag": [
+    709
+  ],
+  "modifier_qctag_pool.cc_lnd_flag": [
+    710
+  ],
+  "modifier_qctag_pool.cc_surg_flag": [
+    711
+  ],
+  "modifier_qctag_pool.cgvhd_flag": [
+    712
+  ],
+  "modifier_qctag_pool.cit_6_12h_flag": [
+    713
+  ],
+  "modifier_qctag_pool.cit_gt12h_flag": [
+    714
+  ],
+  "modifier_qctag_pool.clabsi_cvc_flag": [
+    715
+  ],
+  "modifier_qctag_pool.clabsi_picc_flag": [
+    716
+  ],
+  "modifier_qctag_pool.clean_wound_surg_flag": [
+    717
+  ],
+  "modifier_qctag_pool.cogscr_flag": [
+    718
+  ],
+  "modifier_qctag_pool.comp_flag": [
+    720
+  ],
+  "modifier_qctag_pool.complaint_flag": [
+    719
+  ],
+  "modifier_qctag_pool.contrast_extrav_flag": [
+    721
+  ],
+  "modifier_qctag_pool.conversion_flag": [
+    722
+  ],
+  "modifier_qctag_pool.cpr_flag": [
+    723
+  ],
+  "modifier_qctag_pool.crc_gene_flag": [
+    724
+  ],
+  "modifier_qctag_pool.crc_tgtimm_flag": [
+    725
+  ],
+  "modifier_qctag_pool.crc_tnm_flag": [
+    727
+  ],
+  "modifier_qctag_pool.crc_tnmstrat_flag": [
+    726
+  ],
+  "modifier_qctag_pool.critical_10min_flag": [
+    728
+  ],
+  "modifier_qctag_pool.critical_reported_flag": [
+    729
+  ],
+  "modifier_qctag_pool.csf72h_flag": [
+    730
+  ],
+  "modifier_qctag_pool.ct30m_flag": [
+    731
+  ],
+  "modifier_qctag_pool.ctrl1h_flag": [
+    732
+  ],
+  "modifier_qctag_pool.cv_fail_flag": [
+    734
+  ],
+  "modifier_qctag_pool.cv_required_flag": [
+    735
+  ],
+  "modifier_qctag_pool.cvc_flag": [
+    733
+  ],
+  "modifier_qctag_pool.dbcd_organ_flag": [
+    736
+  ],
+  "modifier_qctag_pool.dbd_organ_flag": [
+    737
+  ],
+  "modifier_qctag_pool.dbs_flag": [
+    738
+  ],
+  "modifier_qctag_pool.dcd_organ_flag": [
+    739
+  ],
+  "modifier_qctag_pool.delay_flag": [
+    740
+  ],
+  "modifier_qctag_pool.dfs_1y_flag": [
+    741
+  ],
+  "modifier_qctag_pool.diag_ref_avail_flag": [
+    742
+  ],
+  "modifier_qctag_pool.diarr_abx_flag": [
+    743
+  ],
+  "modifier_qctag_pool.diarr_fluid_ors_flag": [
+    744
+  ],
+  "modifier_qctag_pool.diff_flag": [
+    745
+  ],
+  "modifier_qctag_pool.disc_flag": [
+    746
+  ],
+  "modifier_qctag_pool.disp_flag": [
+    747
+  ],
+  "modifier_qctag_pool.dnt60_flag": [
+    748
+  ],
+  "modifier_qctag_pool.doc_ft_flag": [
+    749
+  ],
+  "modifier_qctag_pool.dpt90_flag": [
+    750
+  ],
+  "modifier_qctag_pool.dth24h_flag": [
+    751
+  ],
+  "modifier_qctag_pool.dth5d_flag": [
+    752
+  ],
+  "modifier_qctag_pool.dth90d_flag": [
+    753
+  ],
+  "modifier_qctag_pool.dth_admin_flag": [
+    754
+  ],
+  "modifier_qctag_pool.dth_chief_flag": [
+    755
+  ],
+  "modifier_qctag_pool.dth_req_flag": [
+    756
+  ],
+  "modifier_qctag_pool.dvt48_flag": [
+    757
+  ],
+  "modifier_qctag_pool.dvt_prevent_flag": [
+    758
+  ],
+  "modifier_qctag_pool.early_rehab_flag": [
+    759
+  ],
+  "modifier_qctag_pool.ec_tnm_flag": [
+    761
+  ],
+  "modifier_qctag_pool.ec_tnmstrat_flag": [
+    760
+  ],
+  "modifier_qctag_pool.eegmon24h_flag": [
+    762
+  ],
+  "modifier_qctag_pool.ele_done_flag": [
+    763
+  ],
+  "modifier_qctag_pool.em_flag": [
+    764
+  ],
+  "modifier_qctag_pool.em_sepshk_init_flag": [
+    765
+  ],
+  "modifier_qctag_pool.eqa_flag": [
+    766
+  ],
+  "modifier_qctag_pool.eqa_organized_flag": [
+    767
+  ],
+  "modifier_qctag_pool.eqa_pass_flag": [
+    768
+  ],
+  "modifier_qctag_pool.eqa_program_flag": [
+    769
+  ],
+  "modifier_qctag_pool.etiex_flag": [
+    770
+  ],
+  "modifier_qctag_pool.etiol_flag": [
+    771
+  ],
+  "modifier_qctag_pool.ett_flag": [
+    772
+  ],
+  "modifier_qctag_pool.eus_fna_path_pos_flag": [
+    773
+  ],
+  "modifier_qctag_pool.exam_questionnaire_flag": [
+    774
+  ],
+  "modifier_qctag_pool.exam_source_flag": [
+    775
+  ],
+  "modifier_qctag_pool.exp_ge20y_flag": [
+    776
+  ],
+  "modifier_qctag_pool.exp_lt5y_flag": [
+    777
+  ],
+  "modifier_qctag_pool.extub_flag": [
+    778
+  ],
+  "modifier_qctag_pool.fer_flag": [
+    780
+  ],
+  "modifier_qctag_pool.ferr_tsat_6m_test_flag": [
+    779
+  ],
+  "modifier_qctag_pool.fetal_lethal_anomaly_flag": [
+    781
+  ],
+  "modifier_qctag_pool.first_exam_local_flag": [
+    782
+  ],
+  "modifier_qctag_pool.flu_abx_flag": [
+    783
+  ],
+  "modifier_qctag_pool.flu_avdrug_pathpos_flag": [
+    784
+  ],
+  "modifier_qctag_pool.flu_sev_flag": [
+    785
+  ],
+  "modifier_qctag_pool.freq_flag": [
+    786
+  ],
+  "modifier_qctag_pool.gadavg_flag": [
+    787
+  ],
+  "modifier_qctag_pool.gc_tnmstrat_flag": [
+    788
+  ],
+  "modifier_qctag_pool.gen_flag": [
+    789
+  ],
+  "modifier_qctag_pool.gi_tube_flag": [
+    790
+  ],
+  "modifier_qctag_pool.gw28_delivery_flag": [
+    791
+  ],
+  "modifier_qctag_pool.has_transfusion_flag": [
+    792
+  ],
+  "modifier_qctag_pool.hcc_s2b3a_flag": [
+    794
+  ],
+  "modifier_qctag_pool.hcct_flag": [
+    793
+  ],
+  "modifier_qctag_pool.hcvrna_pos_avt_flag": [
+    795
+  ],
+  "modifier_qctag_pool.high_risk_abnormal_flag": [
+    796
+  ],
+  "modifier_qctag_pool.high_risk_notified_flag": [
+    797
+  ],
+  "modifier_qctag_pool.hlab_flag": [
+    798
+  ],
+  "modifier_qctag_pool.ho_flag": [
+    800
+  ],
+  "modifier_qctag_pool.hosp_acquired_flag": [
+    799
+  ],
+  "modifier_qctag_pool.hyst_flag": [
+    801
+  ],
+  "modifier_qctag_pool.icd10_4digit_flag": [
+    802
+  ],
+  "modifier_qctag_pool.icd9cm3_4digit_flag": [
+    803
+  ],
+  "modifier_qctag_pool.ich_bp_effect_flag": [
+    804
+  ],
+  "modifier_qctag_pool.ich_mod_bpe_flag": [
+    805
+  ],
+  "modifier_qctag_pool.icp_monitor_flag": [
+    806
+  ],
+  "modifier_qctag_pool.icu_readmit_48h_flag": [
+    807
+  ],
+  "modifier_qctag_pool.ihca_flag": [
+    808
+  ],
+  "modifier_qctag_pool.important_abnormal_flag": [
+    809
+  ],
+  "modifier_qctag_pool.important_followup_flag": [
+    810
+  ],
+  "modifier_qctag_pool.infconv_flag": [
+    811
+  ],
+  "modifier_qctag_pool.infdept_flag": [
+    812
+  ],
+  "modifier_qctag_pool.initrx_flag": [
+    813
+  ],
+  "modifier_qctag_pool.intraop_tmpmon_flag": [
+    814
+  ],
+  "modifier_qctag_pool.intub_flag": [
+    815
+  ],
+  "modifier_qctag_pool.ip_abx_use_flag": [
+    817
+  ],
+  "modifier_qctag_pool.ipc_flag": [
+    816
+  ],
+  "modifier_qctag_pool.iqc_flag": [
+    818
+  ],
+  "modifier_qctag_pool.iqc_pass_flag": [
+    819
+  ],
+  "modifier_qctag_pool.lab45m_flag": [
+    820
+  ],
+  "modifier_qctag_pool.lab_conducted_flag": [
+    821
+  ],
+  "modifier_qctag_pool.lab_flag": [
+    822
+  ],
+  "modifier_qctag_pool.lab_report_incorrect_flag": [
+    823
+  ],
+  "modifier_qctag_pool.lc_combo_flag": [
+    824
+  ],
+  "modifier_qctag_pool.lc_medln_ge3st_flag": [
+    825
+  ],
+  "modifier_qctag_pool.ldopa_flag": [
+    826
+  ],
+  "modifier_qctag_pool.lv_combo_flag": [
+    827
+  ],
+  "modifier_qctag_pool.main_flag": [
+    828
+  ],
+  "modifier_qctag_pool.mc_flag": [
+    830
+  ],
+  "modifier_qctag_pool.mcscr_flag": [
+    829
+  ],
+  "modifier_qctag_pool.mdt_flag": [
+    831
+  ],
+  "modifier_qctag_pool.mild_mod_flag": [
+    832
+  ],
+  "modifier_qctag_pool.mod_comorb_af_flag": [
+    833
+  ],
+  "modifier_qctag_pool.mod_dept_rehab_flag": [
+    834
+  ],
+  "modifier_qctag_pool.mod_discharge_adm_flag": [
+    835
+  ],
+  "modifier_qctag_pool.mod_discharge_ahtn_flag": [
+    836
+  ],
+  "modifier_qctag_pool.mod_discharge_antithromb_flag": [
+    837
+  ],
+  "modifier_qctag_pool.mod_evt_flag": [
+    838
+  ],
+  "modifier_qctag_pool.mod_first_line_drug_flag": [
+    839
+  ],
+  "modifier_qctag_pool.mod_fu_30d_discharge_flag": [
+    840
+  ],
+  "modifier_qctag_pool.mod_ivf_flag": [
+    841,
+    842
+  ],
+  "modifier_qctag_pool.mod_key_record_flag": [
+    843
+  ],
+  "modifier_qctag_pool.mod_onset_24h_ed_flag": [
+    844
+  ],
+  "modifier_qctag_pool.mod_rehab_eval_flag": [
+    845
+  ],
+  "modifier_qctag_pool.mod_rescue_success_flag": [
+    846
+  ],
+  "modifier_qctag_pool.mod_sepsis_3h_flag": [
+    847
+  ],
+  "modifier_qctag_pool.mod_swallow_screen_flag": [
+    848
+  ],
+  "modifier_qctag_pool.mod_tumor_dx_flag": [
+    849
+  ],
+  "modifier_qctag_pool.mod_vte_highrisk_flag": [
+    850
+  ],
+  "modifier_qctag_pool.mrict_flag": [
+    851
+  ],
+  "modifier_qctag_pool.mrs02_flag": [
+    852
+  ],
+  "modifier_qctag_pool.mrs90_flag": [
+    853
+  ],
+  "modifier_qctag_pool.mv_flag": [
+    854
+  ],
+  "modifier_qctag_pool.ndis_flag": [
+    855
+  ],
+  "modifier_qctag_pool.neoem_flag": [
+    856
+  ],
+  "modifier_qctag_pool.neuro_assess_flag": [
+    857
+  ],
+  "modifier_qctag_pool.nimg72h_flag": [
+    858
+  ],
+  "modifier_qctag_pool.niocm_flag": [
+    859
+  ],
+  "modifier_qctag_pool.nit_cvc_flag": [
+    860
+  ],
+  "modifier_qctag_pool.nit_ecpr_flag": [
+    861
+  ],
+  "modifier_qctag_pool.nit_flag": [
+    862
+  ],
+  "modifier_qctag_pool.nit_svtrauma_flag": [
+    863
+  ],
+  "modifier_qctag_pool.nl1_flag": [
+    864
+  ],
+  "modifier_qctag_pool.non_exam_report_flag": [
+    865
+  ],
+  "modifier_qctag_pool.norm_flag": [
+    866
+  ],
+  "modifier_qctag_pool.ntr_cpl_flag": [
+    867
+  ],
+  "modifier_qctag_pool.ntr_md_flag": [
+    868
+  ],
+  "modifier_qctag_pool.nur_ft_flag": [
+    869
+  ],
+  "modifier_qctag_pool.nur_post_flag": [
+    870
+  ],
+  "modifier_qctag_pool.nwlk_flag": [
+    871
+  ],
+  "modifier_qctag_pool.occdisl_flag": [
+    872
+  ],
+  "modifier_qctag_pool.ohscr_flag": [
+    873
+  ],
+  "modifier_qctag_pool.op_time_6_10h_flag": [
+    874
+  ],
+  "modifier_qctag_pool.op_time_gt10h_flag": [
+    875
+  ],
+  "modifier_qctag_pool.overlap_flag": [
+    876
+  ],
+  "modifier_qctag_pool.p90_flag": [
+    877
+  ],
+  "modifier_qctag_pool.paineval_8h_flag": [
+    878
+  ],
+  "modifier_qctag_pool.paraffin_concordant_flag": [
+    879
+  ],
+  "modifier_qctag_pool.path_exam_done_flag": [
+    880
+  ],
+  "modifier_qctag_pool.pc_combo_flag": [
+    882
+  ],
+  "modifier_qctag_pool.pc_mhspc_1l_flag": [
+    883
+  ],
+  "modifier_qctag_pool.pc_tnmstrat_flag": [
+    884
+  ],
+  "modifier_qctag_pool.pcompl_flag": [
+    881
+  ],
+  "modifier_qctag_pool.pe_flag": [
+    889
+  ],
+  "modifier_qctag_pool.periop_death_flag": [
+    885
+  ],
+  "modifier_qctag_pool.pet_6m_done_flag": [
+    888
+  ],
+  "modifier_qctag_pool.petct_fdg_ip_1st_path_dxmatch_flag": [
+    886
+  ],
+  "modifier_qctag_pool.petct_fdg_lym_dvl_flag": [
+    887
+  ],
+  "modifier_qctag_pool.phn_1st_line_flag": [
+    890
+  ],
+  "modifier_qctag_pool.phn_first_1ldrug_flag": [
+    891
+  ],
+  "modifier_qctag_pool.phn_mentaleval_flag": [
+    892
+  ],
+  "modifier_qctag_pool.picc_flag": [
+    893
+  ],
+  "modifier_qctag_pool.pimg_flag": [
+    894
+  ],
+  "modifier_qctag_pool.pirads_done_flag": [
+    895
+  ],
+  "modifier_qctag_pool.plan_flag": [
+    896
+  ],
+  "modifier_qctag_pool.postop_func_assess_flag": [
+    897
+  ],
+  "modifier_qctag_pool.ppci_dtd_flag": [
+    898
+  ],
+  "modifier_qctag_pool.prealb_6m_test_flag": [
+    899
+  ],
+  "modifier_qctag_pool.preg_flag": [
+    900
+  ],
+  "modifier_qctag_pool.prt60_flag": [
+    901
+  ],
+  "modifier_qctag_pool.psy_flag": [
+    902
+  ],
+  "modifier_qctag_pool.qc_diag_concordant_flag": [
+    903
+  ],
+  "modifier_qctag_pool.qual_flag": [
+    904
+  ],
+  "modifier_qctag_pool.radio_extrav_flag": [
+    905
+  ],
+  "modifier_qctag_pool.ras_use_flag": [
+    906
+  ],
+  "modifier_qctag_pool.rcc_systrt_eval_flag": [
+    907
+  ],
+  "modifier_qctag_pool.rcc_systrt_flag": [
+    908
+  ],
+  "modifier_qctag_pool.rcc_tnmstrat_flag": [
+    909
+  ],
+  "modifier_qctag_pool.recheck_flag": [
+    910
+  ],
+  "modifier_qctag_pool.ref_img_avail_flag": [
+    911
+  ],
+  "modifier_qctag_pool.reintub_48h_flag": [
+    912
+  ],
+  "modifier_qctag_pool.renal_path_diag_flag": [
+    913
+  ],
+  "modifier_qctag_pool.renal_path_stain_flag": [
+    914
+  ],
+  "modifier_qctag_pool.replan_flag": [
+    915
+  ],
+  "modifier_qctag_pool.report_2h_flag": [
+    916
+  ],
+  "modifier_qctag_pool.report_positive_flag": [
+    917
+  ],
+  "modifier_qctag_pool.report_qual_pass_flag": [
+    918
+  ],
+  "modifier_qctag_pool.rhb_adli_flag": [
+    919
+  ],
+  "modifier_qctag_pool.rhb_sci_neuro_flag": [
+    920
+  ],
+  "modifier_qctag_pool.rhb_stroke_shpn_flag": [
+    921
+  ],
+  "modifier_qctag_pool.rhb_tka_funct_flag": [
+    922
+  ],
+  "modifier_qctag_pool.rhb_vte_flag": [
+    923
+  ],
+  "modifier_qctag_pool.rn_license_flag": [
+    924
+  ],
+  "modifier_qctag_pool.rosc_coma_flag": [
+    925
+  ],
+  "modifier_qctag_pool.rsc_alive_exit_flag": [
+    926
+  ],
+  "modifier_qctag_pool.sci_erh_flag": [
+    927
+  ],
+  "modifier_qctag_pool.section_good_flag": [
+    928
+  ],
+  "modifier_qctag_pool.senior_doc_sign_flag": [
+    929
+  ],
+  "modifier_qctag_pool.sepsis_bundle_done_flag": [
+    930
+  ],
+  "modifier_qctag_pool.should_conduct_flag": [
+    932
+  ],
+  "modifier_qctag_pool.shoulder_pain_prev_flag": [
+    931
+  ],
+  "modifier_qctag_pool.sich_flag": [
+    933
+  ],
+  "modifier_qctag_pool.specimen_clot_flag": [
+    934
+  ],
+  "modifier_qctag_pool.specimen_container_err_flag": [
+    935
+  ],
+  "modifier_qctag_pool.specimen_vol_err_flag": [
+    936
+  ],
+  "modifier_qctag_pool.stddx_flag": [
+    937
+  ],
+  "modifier_qctag_pool.steroid_is_flag": [
+    938
+  ],
+  "modifier_qctag_pool.stool_collected_flag": [
+    939
+  ],
+  "modifier_qctag_pool.stool_ord_flag": [
+    940
+  ],
+  "modifier_qctag_pool.stroke_erh_flag": [
+    941
+  ],
+  "modifier_qctag_pool.surdept_flag": [
+    942
+  ],
+  "modifier_qctag_pool.surg_blood_use_flag": [
+    943
+  ],
+  "modifier_qctag_pool.surg_flag": [
+    944
+  ],
+  "modifier_qctag_pool.surg_path_flag": [
+    945
+  ],
+  "modifier_qctag_pool.surg_rcd_comp_flag": [
+    946
+  ],
+  "modifier_qctag_pool.sym_flag": [
+    947
+  ],
+  "modifier_qctag_pool.tc_tnm_flag": [
+    950
+  ],
+  "modifier_qctag_pool.tc_tnmstrat_flag": [
+    949
+  ],
+  "modifier_qctag_pool.tcm_flag": [
+    948
+  ],
+  "modifier_qctag_pool.techconv_flag": [
+    951
+  ],
+  "modifier_qctag_pool.timely_flag": [
+    952
+  ],
+  "modifier_qctag_pool.tka_erh_flag": [
+    953
+  ],
+  "modifier_qctag_pool.transfuse_flag": [
+    954
+  ],
+  "modifier_qctag_pool.transfusion_order_qual_flag": [
+    955
+  ],
+  "modifier_qctag_pool.trauma_flag": [
+    956
+  ],
+  "modifier_qctag_pool.triage_done_flag": [
+    957
+  ],
+  "modifier_qctag_pool.tumor_tnm_flag": [
+    958
+  ],
+  "modifier_qctag_pool.unplan_flag": [
+    959
+  ],
+  "modifier_qctag_pool.unplan_reop_flag": [
+    960
+  ],
+  "modifier_qctag_pool.updrs_flag": [
+    961
+  ],
+  "modifier_qctag_pool.urinary_cath_flag": [
+    962
+  ],
+  "modifier_qctag_pool.us_diag_concordant_flag": [
+    963
+  ],
+  "modifier_qctag_pool.us_guided_interv_flag": [
+    964
+  ],
+  "modifier_qctag_pool.us_img_concordant_flag": [
+    965
+  ],
+  "modifier_qctag_pool.us_path_concordant_flag": [
+    966
+  ],
+  "modifier_qctag_pool.us_prenatal_flag": [
+    967
+  ],
+  "modifier_qctag_pool.uti_inhosp_flag": [
+    968
+  ],
+  "modifier_qctag_pool.vap_flag": [
+    969
+  ],
+  "modifier_qctag_pool.vasc7_flag": [
+    970
+  ],
+  "modifier_qctag_pool.vasc_cath_flag": [
+    971
+  ],
+  "modifier_qctag_pool.vol_resign_flag": [
+    972
+  ],
+  "modifier_qctag_pool.vte_inhosp_flag": [
+    973
+  ],
+  "modifier_qctag_pool.ward_post_flag": [
+    974
+  ],
+  "modifier_qctag_pool.wca_flag": [
+    975
+  ],
+  "modifier_qctag_pool.withdrawal_ge6min_flag": [
+    976
+  ],
+  "modifier_qctag_pool.within_48h_flag": [
+    977
+  ],
+  "modsev_flag": [
+    1299,
+    1300,
+    1301
+  ],
+  "motor_func_assess_flag": [
+    1373,
+    1374
+  ],
+  "mrict_flag": [
+    851
+  ],
+  "mrs02_flag": [
+    852
+  ],
+  "mrs90_flag": [
+    853
+  ],
+  "mrs_assess_flag": [
+    35,
+    36
+  ],
+  "mv_24h_flag": [
+    79
+  ],
+  "mv_flag": [
+    854
+  ],
+  "mvs_flag": [
+    142
+  ],
+  "ndis_flag": [
+    855
+  ],
+  "neb_bronchdil_flag": [
+    1463
+  ],
+  "neoadj_trt_flag": [
+    1126
+  ],
+  "neoem_flag": [
+    856
+  ],
+  "neu_qctag_inp_cag.dsa_flag": [
+    979
+  ],
+  "neu_qctag_inp_cag.dsa_preimg_flag": [
+    983
+  ],
+  "neu_qctag_inp_cas.cas_disdapt_flag": [
+    987
+  ],
+  "neu_qctag_inp_cas.cas_dm_flag": [
+    990
+  ],
+  "neu_qctag_inp_cas.cas_flag": [
+    991
+  ],
+  "neu_qctag_inp_cas.cas_fu1y_flag": [
+    992
+  ],
+  "neu_qctag_inp_cas.cas_fu1y_ipsstk_flag": [
+    993
+  ],
+  "neu_qctag_inp_cas.cas_fu30_ipsstk_flag": [
+    995
+  ],
+  "neu_qctag_inp_cas.cas_htn_flag": [
+    998
+  ],
+  "neu_qctag_inp_cas.cas_preimg_flag": [
+    1000
+  ],
+  "neu_qctag_inp_cas.cas_premrs_flag": [
+    1001
+  ],
+  "neu_qctag_inp_cas.cas_protdev_flag": [
+    1003
+  ],
+  "neu_qctag_inp_cas.cas_techsuc_flag": [
+    1006
+  ],
+  "neu_qctag_inp_ci.ci_45h_flag": [
+    1007
+  ],
+  "neu_qctag_inp_ci.ci_6h_flag": [
+    1008
+  ],
+  "neu_qctag_inp_ci.ci_6h_reperf_flag": [
+    1009
+  ],
+  "neu_qctag_inp_ci.ci_nihss_flag": [
+    1010
+  ],
+  "neu_qctag_inp_ep_cse.cse_flag": [
+    1016
+  ],
+  "neu_qctag_inp_ep_cse.ep_aedsae_flag": [
+    1018
+  ],
+  "neu_qctag_inp_ep_cse.ep_flag": [
+    1022
+  ],
+  "neu_qctag_inp_ep_cse.ep_psyscr_flag": [
+    1023
+  ],
+  "neu_qctag_inp_pd.pd_flag": [
+    1035
+  ],
+  "neuro_assess_flag": [
+    857
+  ],
+  "neuro_comp_flag": [
+    10
+  ],
+  "newborn_flag": [
+    243
+  ],
+  "nimg72h_flag": [
+    858
+  ],
+  "niocm_flag": [
+    859
+  ],
+  "nis_qctag_ae_rec.fall_flag": [
+    1045
+  ],
+  "nis_qctag_ae_rec.fall_injury_flag": [
+    1046
+  ],
+  "nis_qctag_ae_rec.pressure_injury_ge_stage2_flag": [
+    1047
+  ],
+  "nis_qctag_hrc.icu_flag": [
+    1048
+  ],
+  "nis_qctag_shift_rec.responsible_nurse_flag": [
+    1049
+  ],
+  "nit_cvc_flag": [
+    860
+  ],
+  "nit_ecpr_flag": [
+    861
+  ],
+  "nit_flag": [
+    862
+  ],
+  "nit_svtrauma_flag": [
+    863
+  ],
+  "nl1_flag": [
+    864
+  ],
+  "nm_deauville_score_flag": [
+    566
+  ],
+  "nm_i131_pre_tsh_qual_flag": [
+    562
+  ],
+  "nm_i131_treat_flag": [
+    563
+  ],
+  "nm_path_exist_flag": [
+    567,
+    568
+  ],
+  "nm_petct_img_qc_flag": [
+    569,
+    570
+  ],
+  "nm_petct_rpt_elem_comp_flag": [
+    571
+  ],
+  "nm_spect_img_qc_flag": [
+    572,
+    573
+  ],
+  "nm_thy_dtc_ca_flag": [
+    564,
+    565
+  ],
+  "no_eqc_flag": [
+    41
+  ],
+  "no_prev_card_surg_flag": [
+    144
+  ],
+  "non_exam_report_flag": [
+    865
+  ],
+  "norm_flag": [
+    866
+  ],
+  "notify_30min_flag": [
+    50
+  ],
+  "np_24h_flag": [
+    128
+  ],
+  "nste_risk_flag": [
+    153
+  ],
+  "ntr_assess_flag": [
+    1064,
+    1065
+  ],
+  "ntr_cpl_flag": [
+    867
+  ],
+  "ntr_md_flag": [
+    868
+  ],
+  "ntr_nrs_screen_flag": [
+    1066
+  ],
+  "ntr_qctag_ae_rpt.dn_ae_source_flag": [
+    1051,
+    1052
+  ],
+  "ntr_qctag_ae_rpt.en_ae_source_flag": [
+    1053,
+    1054
+  ],
+  "ntr_qctag_ae_rpt.pn_ae_source_flag": [
+    1055,
+    1056
+  ],
+  "ntr_qctag_hrc.is_ntr_tech": [
+    1057,
+    1058
+  ],
+  "ntr_qctag_inp_enc.dm_insulin_treat_flag": [
+    1060,
+    1061,
+    1062
+  ],
+  "ntr_qctag_inp_enc.ntr_assess_flag": [
+    1064,
+    1065
+  ],
+  "ntr_qctag_inp_enc.ntr_nrs_screen_flag": [
+    1066
+  ],
+  "ntr_qctag_inp_enc.ntr_risk_pos_flag": [
+    1067,
+    1068
+  ],
+  "ntr_qctag_inp_enc.ntr_treat_flag": [
+    1069,
+    1070
+  ],
+  "ntr_qctag_treat_rec.dn_therapy_flag": [
+    1071,
+    1072
+  ],
+  "ntr_qctag_treat_rec.en_therapy_flag": [
+    1073,
+    1074
+  ],
+  "ntr_qctag_treat_rec.pn_therapy_flag": [
+    1075,
+    1076
+  ],
+  "ntr_risk_pos_flag": [
+    1067,
+    1068
+  ],
+  "ntr_treat_flag": [
+    1069,
+    1070
+  ],
+  "nullipara_flag": [
+    11
+  ],
+  "nur_ft_flag": [
+    869
+  ],
+  "nur_post_flag": [
+    870
+  ],
+  "nvaf_flag": [
+    59
+  ],
+  "nwlk_flag": [
+    871
+  ],
+  "obs_qctag_maternal_rec.blood_trans_flag": [
+    1077,
+    1078
+  ],
+  "obs_qctag_maternal_rec.cesarean_flag": [
+    1079,
+    1080
+  ],
+  "obs_qctag_maternal_rec.conv_csec_flag": [
+    1081
+  ],
+  "obs_qctag_maternal_rec.early_preterm_flag": [
+    1082,
+    1083,
+    1084,
+    1085
+  ],
+  "obs_qctag_maternal_rec.macrosomia_flag": [
+    1088,
+    1089
+  ],
+  "obs_qctag_maternal_rec.maternal_death_flag": [
+    1090,
+    1091
+  ],
+  "obs_qctag_maternal_rec.preg_hysterectomy_flag": [
+    1094,
+    1095
+  ],
+  "obs_qctag_maternal_rec.preterm_flag": [
+    1096,
+    1097
+  ],
+  "obs_qctag_maternal_rec.severe_pph_flag": [
+    1104,
+    1105
+  ],
+  "obs_qctag_neo_rec.live_birth_flag": [
+    1111
+  ],
+  "obs_qctag_neo_rec.term_flag": [
+    1113
+  ],
+  "occdisl_flag": [
+    872
+  ],
+  "ohscr_flag": [
+    873
+  ],
+  "onc_qc_002_flag": [
+    1139,
+    1187,
+    1237
+  ],
+  "onc_qc_003_flag": [
+    1238
+  ],
+  "onc_qc_004_flag": [
+    1140,
+    1141
+  ],
+  "onc_qc_005_flag": [
+    1161
+  ],
+  "onc_qc_007_flag": [
+    1239
+  ],
+  "onc_qc_008_flag": [
+    1142,
+    1174,
+    1211,
+    1240
+  ],
+  "onc_qc_009_flag": [
+    1143,
+    1162,
+    1175,
+    1212,
+    1227
+  ],
+  "onc_qc_010_flag": [
+    1163,
+    1213,
+    1228
+  ],
+  "onc_qc_011_flag": [
+    1176,
+    1214,
+    1229
+  ],
+  "onc_qc_012_flag": [
+    1164,
+    1177,
+    1244
+  ],
+  "onc_qc_013_flag": [
+    1178,
+    1189,
+    1231,
+    1245
+  ],
+  "onc_qc_014_flag": [
+    1152,
+    1165,
+    1215,
+    1246
+  ],
+  "onc_qc_015_flag": [
+    1127,
+    1247
+  ],
+  "onc_qc_016_flag": [
+    1128,
+    1153,
+    1248
+  ],
+  "onc_qc_017_flag": [
+    1129
+  ],
+  "onc_qc_018_flag": [
+    1130,
+    1180,
+    1202
+  ],
+  "onc_qc_019_flag": [
+    1203
+  ],
+  "onc_qc_020_flag": [
+    1204
+  ],
+  "onc_qc_022_flag": [
+    1218
+  ],
+  "onc_qctag_inp_bc.adv_meta_bc_flag": [
+    1114
+  ],
+  "onc_qctag_inp_bc.bc_flag": [
+    1116
+  ],
+  "onc_qctag_inp_bc.bcs_post_rt_flag": [
+    1115
+  ],
+  "onc_qctag_inp_bc.early_bc_flag": [
+    1117
+  ],
+  "onc_qctag_inp_bc.first_nonsurg_trt_flag": [
+    1118,
+    1119,
+    1120,
+    1121,
+    1122,
+    1123
+  ],
+  "onc_qctag_inp_bc.first_tumor_drug_flag": [
+    1124
+  ],
+  "onc_qctag_inp_bc.labc_flag": [
+    1125
+  ],
+  "onc_qctag_inp_bc.neoadj_trt_flag": [
+    1126
+  ],
+  "onc_qctag_inp_bc.onc_qc_015_flag": [
+    1127
+  ],
+  "onc_qctag_inp_bc.onc_qc_016_flag": [
+    1128
+  ],
+  "onc_qctag_inp_bc.onc_qc_017_flag": [
+    1129
+  ],
+  "onc_qctag_inp_bc.onc_qc_018_flag": [
+    1130
+  ],
+  "onc_qctag_inp_bc.pre_nonsurg_path_dx_flag": [
+    1132
+  ],
+  "onc_qctag_inp_bc.sln_biopsy_surg_flag": [
+    1134
+  ],
+  "onc_qctag_inp_bc.sys_trt_flag": [
+    1136
+  ],
+  "onc_qctag_inp_cc.cc_flag": [
+    1137
+  ],
+  "onc_qctag_inp_cc.onc_qc_002_flag": [
+    1139
+  ],
+  "onc_qctag_inp_cc.onc_qc_004_flag": [
+    1140,
+    1141
+  ],
+  "onc_qctag_inp_cc.onc_qc_008_flag": [
+    1142
+  ],
+  "onc_qctag_inp_cc.onc_qc_009_flag": [
+    1143
+  ],
+  "onc_qctag_inp_crc.crc_flag": [
+    1147
+  ],
+  "onc_qctag_inp_crc.onc_qc_014_flag": [
+    1152
+  ],
+  "onc_qctag_inp_crc.onc_qc_016_flag": [
+    1153
+  ],
+  "onc_qctag_inp_ec.ec_flag": [
+    1159
+  ],
+  "onc_qctag_inp_ec.onc_qc_005_flag": [
+    1161
+  ],
+  "onc_qctag_inp_ec.onc_qc_009_flag": [
+    1162
+  ],
+  "onc_qctag_inp_ec.onc_qc_010_flag": [
+    1163
+  ],
+  "onc_qctag_inp_ec.onc_qc_012_flag": [
+    1164
+  ],
+  "onc_qctag_inp_ec.onc_qc_014_flag": [
+    1165
+  ],
+  "onc_qctag_inp_gc.endo_trt_flag": [
+    1169
+  ],
+  "onc_qctag_inp_gc.gc_flag": [
+    1171
+  ],
+  "onc_qctag_inp_gc.onc_qc_008_flag": [
+    1174
+  ],
+  "onc_qctag_inp_gc.onc_qc_009_flag": [
+    1175
+  ],
+  "onc_qctag_inp_gc.onc_qc_011_flag": [
+    1176
+  ],
+  "onc_qctag_inp_gc.onc_qc_012_flag": [
+    1177
+  ],
+  "onc_qctag_inp_gc.onc_qc_013_flag": [
+    1178
+  ],
+  "onc_qctag_inp_gc.onc_qc_018_flag": [
+    1180
+  ],
+  "onc_qctag_inp_hcc.hcc_flag": [
+    1185
+  ],
+  "onc_qctag_inp_hcc.mini_oper_flag": [
+    1186
+  ],
+  "onc_qctag_inp_hcc.onc_qc_002_flag": [
+    1187
+  ],
+  "onc_qctag_inp_hcc.onc_qc_013_flag": [
+    1189
+  ],
+  "onc_qctag_inp_lc.init_trt_flag": [
+    1196
+  ],
+  "onc_qctag_inp_lc.lc_flag": [
+    1197
+  ],
+  "onc_qctag_inp_lc.onc_qc_018_flag": [
+    1202
+  ],
+  "onc_qctag_inp_lc.onc_qc_019_flag": [
+    1203
+  ],
+  "onc_qctag_inp_lc.onc_qc_020_flag": [
+    1204
+  ],
+  "onc_qctag_inp_pc.onc_qc_008_flag": [
+    1211
+  ],
+  "onc_qctag_inp_pc.onc_qc_009_flag": [
+    1212
+  ],
+  "onc_qctag_inp_pc.onc_qc_010_flag": [
+    1213
+  ],
+  "onc_qctag_inp_pc.onc_qc_011_flag": [
+    1214
+  ],
+  "onc_qctag_inp_pc.onc_qc_014_flag": [
+    1215
+  ],
+  "onc_qctag_inp_pc.onc_qc_022_flag": [
+    1218
+  ],
+  "onc_qctag_inp_pc.pc_flag": [
+    1219
+  ],
+  "onc_qctag_inp_rc.onc_qc_009_flag": [
+    1227
+  ],
+  "onc_qctag_inp_rc.onc_qc_010_flag": [
+    1228
+  ],
+  "onc_qctag_inp_rc.onc_qc_011_flag": [
+    1229
+  ],
+  "onc_qctag_inp_rc.onc_qc_013_flag": [
+    1231
+  ],
+  "onc_qctag_inp_rc.rc_flag": [
+    1234
+  ],
+  "onc_qctag_inp_tc.onc_qc_002_flag": [
+    1237
+  ],
+  "onc_qctag_inp_tc.onc_qc_003_flag": [
+    1238
+  ],
+  "onc_qctag_inp_tc.onc_qc_007_flag": [
+    1239
+  ],
+  "onc_qctag_inp_tc.onc_qc_008_flag": [
+    1240
+  ],
+  "onc_qctag_inp_tc.onc_qc_012_flag": [
+    1244
+  ],
+  "onc_qctag_inp_tc.onc_qc_013_flag": [
+    1245
+  ],
+  "onc_qctag_inp_tc.onc_qc_014_flag": [
+    1246
+  ],
+  "onc_qctag_inp_tc.onc_qc_015_flag": [
+    1247
+  ],
+  "onc_qctag_inp_tc.onc_qc_016_flag": [
+    1248
+  ],
+  "onc_qctag_inp_tc.tc_flag": [
+    1251
+  ],
+  "op_pat_flag": [
+    217,
+    218,
+    219,
+    220
+  ],
+  "op_time_6_10h_flag": [
+    874
+  ],
+  "op_time_gt10h_flag": [
+    875
+  ],
+  "oper_cmpl_flag": [
+    434,
+    435,
+    436,
+    437
+  ],
+  "oper_exec_qctag_rpt.airt_surg_flag": [
+    1252
+  ],
+  "oper_exec_qctag_rpt.dbcd_donor_flag": [
+    1253
+  ],
+  "oper_exec_qctag_rpt.dbd_donor_flag": [
+    1254
+  ],
+  "oper_exec_qctag_rpt.dcd_donor_flag": [
+    1255
+  ],
+  "oper_exec_qctag_rpt.dgf_flag": [
+    1256,
+    1257
+  ],
+  "oper_exec_qctag_rpt.intraop_dev_ae_flag": [
+    1258
+  ],
+  "oper_exec_qctag_rpt.major_compl_flag": [
+    1259
+  ],
+  "oper_exec_qctag_rpt.organ_txpl_oper_flag": [
+    1260
+  ],
+  "oper_exec_qctag_rpt.pnf_flag": [
+    1261
+  ],
+  "oper_l3_flag": [
+    177
+  ],
+  "oper_l4_flag": [
+    178
+  ],
+  "oper_plst_qctag_rpt.flap_vasc_crisis_flag": [
+    1264,
+    1265
+  ],
+  "oper_plst_qctag_rpt.proph_abx_flag": [
+    1270,
+    1271
+  ],
+  "oper_plst_qctag_rpt.rectal_injury_flag": [
+    1272,
+    1273
+  ],
+  "oper_plst_qctag_rpt.revision_surg_flag": [
+    1274,
+    1275
+  ],
+  "oper_plst_qctag_rpt.wound_heal_a_flag": [
+    1278,
+    1279
+  ],
+  "opo_qctag_org_deta.post_proc_biop_flag": [
+    1280
+  ],
+  "opo_qctag_org_deta.pre_proc_biop_flag": [
+    1281
+  ],
+  "organ_txpl_oper_flag": [
+    1260
+  ],
+  "outp_qctag_ae_rpt.iv_adr_flag": [
+    1283
+  ],
+  "outp_qctag_ae_rpt.mae_flag": [
+    1284
+  ],
+  "outp_qctag_ae_rpt.med_error_ci_flag": [
+    1285
+  ],
+  "outp_qctag_chemo_rec.chemo_flag": [
+    1287
+  ],
+  "outp_qctag_chemo_rec.chemo_sae_flag": [
+    1288
+  ],
+  "outp_qctag_chemo_rec.iv_treatment_flag": [
+    1290
+  ],
+  "outp_qctag_enc.emr_record_flag": [
+    1291
+  ],
+  "outp_qctag_shift_rec.scheduled_flag": [
+    1296
+  ],
+  "outside_or_flag": [
+    12,
+    13
+  ],
+  "overlap_flag": [
+    876
+  ],
+  "oxyg_fail_flag": [
+    184
+  ],
+  "p90_flag": [
+    877
+  ],
+  "pa_flag": [
+    135
+  ],
+  "pain_qctag_followup.modsev_flag": [
+    1299,
+    1300,
+    1301
+  ],
+  "pain_qctag_inp_rpt.phn_first_diag_flag": [
+    1311,
+    1312
+  ],
+  "pain_qctag_inp_rpt.phn_trt_eff_flag": [
+    1313,
+    1314
+  ],
+  "pain_qctag_inp_rpt.surg_comp_flag": [
+    1315,
+    1316
+  ],
+  "paineval_8h_flag": [
+    878
+  ],
+  "paraffin_concordant_flag": [
+    879
+  ],
+  "path_exam_done_flag": [
+    880
+  ],
+  "pc_combo_flag": [
+    882
+  ],
+  "pc_flag": [
+    1219
+  ],
+  "pc_mhspc_1l_flag": [
+    883
+  ],
+  "pc_tnmstrat_flag": [
+    884
+  ],
+  "pci_comp_flag": [
+    154
+  ],
+  "pci_flag": [
+    155
+  ],
+  "pcompl_flag": [
+    881
+  ],
+  "pd_adq_pass_flag": [
+    1436,
+    1437
+  ],
+  "pd_alb_pass_flag": [
+    1438,
+    1439
+  ],
+  "pd_bp_pass_flag": [
+    1440,
+    1441
+  ],
+  "pd_ckdmbd_pass_flag": [
+    1442,
+    1443
+  ],
+  "pd_exit_flag": [
+    1433
+  ],
+  "pd_flag": [
+    1035
+  ],
+  "pd_treat_ster_pass_flag": [
+    1434,
+    1435
+  ],
+  "pe_flag": [
+    889
+  ],
+  "pe_qctag_hrc.ultrasound_doctor_flag": [
+    1320
+  ],
+  "periop_death_flag": [
+    885
+  ],
+  "pet_6m_done_flag": [
+    888
+  ],
+  "petct_fdg_ip_1st_path_dxmatch_flag": [
+    886
+  ],
+  "petct_fdg_lym_dvl_flag": [
+    887
+  ],
+  "pharm_care_flag": [
+    1324
+  ],
+  "pharm_flag": [
+    1321
+  ],
+  "pharm_qctag_hrc.pharm_flag": [
+    1321
+  ],
+  "pharm_qctag_inp_drug.ab_flag": [
+    1322
+  ],
+  "pharm_qctag_inp_drug.ivpump_flag": [
+    1323
+  ],
+  "pharm_qctag_inp_revw.pharm_care_flag": [
+    1324
+  ],
+  "phn_1st_line_flag": [
+    890
+  ],
+  "phn_first_1ldrug_flag": [
+    891
+  ],
+  "phn_first_diag_flag": [
+    1311,
+    1312
+  ],
+  "phn_mentaleval_flag": [
+    892
+  ],
+  "phn_trt_eff_flag": [
+    1313,
+    1314
+  ],
+  "picc_flag": [
+    893
+  ],
+  "pimg_flag": [
+    894
+  ],
+  "pirads_done_flag": [
+    895
+  ],
+  "plan_flag": [
+    896
+  ],
+  "pn_ae_source_flag": [
+    1055,
+    1056
+  ],
+  "pn_therapy_flag": [
+    1075,
+    1076
+  ],
+  "pnf_flag": [
+    1261
+  ],
+  "post_asa_24h_flag": [
+    91
+  ],
+  "post_compl_flag": [
+    286
+  ],
+  "post_ead_flag": [
+    496
+  ],
+  "post_mv_le_48h_flag": [
+    287
+  ],
+  "post_proc_biop_flag": [
+    1280
+  ],
+  "postop_func_assess_flag": [
+    897
+  ],
+  "ppci_dtd_flag": [
+    898
+  ],
+  "pre_bb_24h_flag": [
+    92
+  ],
+  "pre_bb_evar_flag": [
+    110
+  ],
+  "pre_dapt_flag": [
+    156
+  ],
+  "pre_etiology_flag": [
+    248
+  ],
+  "pre_nonsurg_path_dx_flag": [
+    1132
+  ],
+  "pre_proc_biop_flag": [
+    1281
+  ],
+  "pre_statin_evar_flag": [
+    111
+  ],
+  "prealb_6m_test_flag": [
+    899
+  ],
+  "preg_flag": [
+    900
+  ],
+  "preg_hysterectomy_flag": [
+    1094,
+    1095
+  ],
+  "prehosp_ca_flag": [
+    235,
+    236
+  ],
+  "preop_cpet_exam_flag": [
+    288
+  ],
+  "preop_inv_pap_mon_flag": [
+    289
+  ],
+  "pressure_injury_ge_stage2_flag": [
+    1047
+  ],
+  "preterm_flag": [
+    1096,
+    1097
+  ],
+  "prof_tech_staff_flag": [
+    43,
+    44
+  ],
+  "proph_abx_flag": [
+    1270,
+    1271
+  ],
+  "prt60_flag": [
+    901
+  ],
+  "psy_flag": [
+    902
+  ],
+  "pte_diag_chk_flag": [
+    1464,
+    1465
+  ],
+  "pte_flag": [
+    1466
+  ],
+  "pte_high_risk_flag": [
+    1467
+  ],
+  "pump_hd_fail_flag": [
+    186
+  ],
+  "pump_stop_fail_flag": [
+    205
+  ],
+  "punc_bleed_flag": [
+    1353
+  ],
+  "punc_infect_flag": [
+    1354
+  ],
+  "punc_main_comp_flag": [
+    1355
+  ],
+  "punc_nerve_inj_flag": [
+    1356
+  ],
+  "punc_pneu_flag": [
+    1357
+  ],
+  "qc_diag_concordant_flag": [
+    903
+  ],
+  "qual_flag": [
+    904
+  ],
+  "qualified_flag": [
+    558
+  ],
+  "rad_brain_nec_flag": [
+    1358
+  ],
+  "rad_cyst_flag": [
+    1359
+  ],
+  "rad_enter_flag": [
+    1360
+  ],
+  "rad_impl_qctag_followup.bseed_fup_win_flag": [
+    1325
+  ],
+  "rad_impl_qctag_followup.death_30d_flag": [
+    1327
+  ],
+  "rad_impl_qctag_followup.fup_1y_win_flag": [
+    1328
+  ],
+  "rad_impl_qctag_followup.fup_2m_win_flag": [
+    1329
+  ],
+  "rad_impl_qctag_followup.fup_30d_win_flag": [
+    1330
+  ],
+  "rad_impl_qctag_followup.fup_6m_win_flag": [
+    1331
+  ],
+  "rad_impl_qctag_followup.fup_done_flag": [
+    1332
+  ],
+  "rad_impl_qctag_followup.surv_1y_flag": [
+    1334
+  ],
+  "rad_impl_qctag_followup.surv_2m_flag": [
+    1335
+  ],
+  "rad_impl_qctag_followup.surv_6m_flag": [
+    1336,
+    1337
+  ],
+  "rad_impl_qctag_surg_rpt.punc_bleed_flag": [
+    1353
+  ],
+  "rad_impl_qctag_surg_rpt.punc_infect_flag": [
+    1354
+  ],
+  "rad_impl_qctag_surg_rpt.punc_main_comp_flag": [
+    1355
+  ],
+  "rad_impl_qctag_surg_rpt.punc_nerve_inj_flag": [
+    1356
+  ],
+  "rad_impl_qctag_surg_rpt.punc_pneu_flag": [
+    1357
+  ],
+  "rad_impl_qctag_surg_rpt.rad_brain_nec_flag": [
+    1358
+  ],
+  "rad_impl_qctag_surg_rpt.rad_cyst_flag": [
+    1359
+  ],
+  "rad_impl_qctag_surg_rpt.rad_enter_flag": [
+    1360
+  ],
+  "rad_impl_qctag_surg_rpt.rad_main_comp_flag": [
+    1361
+  ],
+  "rad_impl_qctag_surg_rpt.rad_myel_flag": [
+    1362
+  ],
+  "rad_impl_qctag_surg_rpt.rad_pneu_flag": [
+    1363
+  ],
+  "rad_impl_qctag_surg_rpt.rad_skin_ulc_flag": [
+    1364
+  ],
+  "rad_main_comp_flag": [
+    1361
+  ],
+  "rad_myel_flag": [
+    1362
+  ],
+  "rad_pneu_flag": [
+    1363
+  ],
+  "rad_skin_ulc_flag": [
+    1364
+  ],
+  "radio_extrav_flag": [
+    905
+  ],
+  "ras_use_flag": [
+    906
+  ],
+  "rc_flag": [
+    1234
+  ],
+  "rcc_systrt_eval_flag": [
+    907
+  ],
+  "rcc_systrt_flag": [
+    908
+  ],
+  "rcc_tnmstrat_flag": [
+    909
+  ],
+  "recheck_flag": [
+    910
+  ],
+  "rectal_injury_flag": [
+    1272,
+    1273
+  ],
+  "ref_img_avail_flag": [
+    911
+  ],
+  "rehab_flag": [
+    37
+  ],
+  "rehab_qctag_hrc.is_rehab_doctor": [
+    1366,
+    1367
+  ],
+  "rehab_qctag_hrc.is_rehab_therapist": [
+    1368,
+    1369
+  ],
+  "rehab_qctag_inp_rpt.intermittent_cath_impl_flag": [
+    1370,
+    1371
+  ],
+  "rehab_qctag_inp_rpt.iv_infusion_treat_flag": [
+    1372
+  ],
+  "rehab_qctag_inp_rpt.motor_func_assess_flag": [
+    1373,
+    1374
+  ],
+  "rehab_qctag_inp_rpt.speech_func_assess_flag": [
+    1375,
+    1376
+  ],
+  "rehab_qctag_inp_rpt.swallow_func_assess_flag": [
+    1377,
+    1378
+  ],
+  "rehab_qctag_inp_rpt.vte_proph_std_flag": [
+    1379
+  ],
+  "reintub_48h_flag": [
+    912
+  ],
+  "reject_1y_flag": [
+    497
+  ],
+  "ren_qctag_enc_iga.iga_biopsy_sev_compl_flag": [
+    1380,
+    1381
+  ],
+  "ren_qctag_enc_iga.iga_immsup_sev_compl_flag": [
+    1382,
+    1383
+  ],
+  "ren_qctag_enc_iga.iga_path_type_flag": [
+    1388,
+    1389
+  ],
+  "ren_qctag_enc_iga.iga_preop_chk_flag": [
+    1390,
+    1391
+  ],
+  "ren_qctag_fu_iga.iga_bp_ctrl_flag": [
+    1394,
+    1395
+  ],
+  "ren_qctag_fu_iga.iga_fu_done_flag": [
+    1396,
+    1397
+  ],
+  "ren_qctag_fu_iga.iga_prot_lt1g_flag": [
+    1399,
+    1400
+  ],
+  "ren_qctag_fu_iga.iga_ren_worsen_flag": [
+    1401,
+    1402
+  ],
+  "ren_qctag_hd_env.hd_treat_ster_pass_flag": [
+    1403,
+    1404
+  ],
+  "ren_qctag_hd_env.hd_water_mic_pass_flag": [
+    1405,
+    1406
+  ],
+  "ren_qctag_hd_rec.hd_adq_pass_flag": [
+    1407,
+    1408
+  ],
+  "ren_qctag_hd_rec.hd_alb_pass_flag": [
+    1409,
+    1410
+  ],
+  "ren_qctag_hd_rec.hd_avf_long_term_flag": [
+    1411,
+    1412
+  ],
+  "ren_qctag_hd_rec.hd_biochem_3m_13item_flag": [
+    1413,
+    1414
+  ],
+  "ren_qctag_hd_rec.hd_biom_6m_4item_flag": [
+    1415,
+    1416
+  ],
+  "ren_qctag_hd_rec.hd_biom_flag": [
+    1417,
+    1418
+  ],
+  "ren_qctag_hd_rec.hd_blood_3m_flag": [
+    1419
+  ],
+  "ren_qctag_hd_rec.hd_bp_pass_flag": [
+    1420,
+    1421
+  ],
+  "ren_qctag_hd_rec.hd_ckdmbd_pass_flag": [
+    1422,
+    1423
+  ],
+  "ren_qctag_hd_rec.hd_crp_6m_flag": [
+    1424
+  ],
+  "ren_qctag_hd_rec.hd_hbv_hcv_inc_flag": [
+    1425,
+    1426
+  ],
+  "ren_qctag_hd_rec.hd_idwg_pass_flag": [
+    1427,
+    1428
+  ],
+  "ren_qctag_hd_rec.hd_ipth_6m_flag": [
+    1429
+  ],
+  "ren_qctag_hd_rec.hd_ra_pass_flag": [
+    1430,
+    1431
+  ],
+  "ren_qctag_hd_rec.mhd_active_flag": [
+    1432
+  ],
+  "ren_qctag_pd_cycle.pd_exit_flag": [
+    1433
+  ],
+  "ren_qctag_pd_env.pd_treat_ster_pass_flag": [
+    1434,
+    1435
+  ],
+  "ren_qctag_pd_rec.pd_adq_pass_flag": [
+    1436,
+    1437
+  ],
+  "ren_qctag_pd_rec.pd_alb_pass_flag": [
+    1438,
+    1439
+  ],
+  "ren_qctag_pd_rec.pd_bp_pass_flag": [
+    1440,
+    1441
+  ],
+  "ren_qctag_pd_rec.pd_ckdmbd_pass_flag": [
+    1442,
+    1443
+  ],
+  "renal_path_diag_flag": [
+    913
+  ],
+  "renal_path_stain_flag": [
+    914
+  ],
+  "reopen_chest_1m_flag": [
+    528
+  ],
+  "replan_flag": [
+    915
+  ],
+  "report_2h_flag": [
+    916
+  ],
+  "report_positive_flag": [
+    917
+  ],
+  "report_qual_pass_flag": [
+    918
+  ],
+  "rescue_treat_flag": [
+    547
+  ],
+  "resp_qctag_inp_enc.abg_exam_flag": [
+    1444
+  ],
+  "resp_qctag_inp_enc.aecopd_flag": [
+    1445
+  ],
+  "resp_qctag_inp_enc.anti_coag_flag": [
+    1446
+  ],
+  "resp_qctag_inp_enc.anti_inf_pre_samp_flag": [
+    1447,
+    1448
+  ],
+  "resp_qctag_inp_enc.cap_flag": [
+    1449
+  ],
+  "resp_qctag_inp_enc.cap_low_risk_flag": [
+    1450,
+    1451
+  ],
+  "resp_qctag_inp_enc.chest_img_exam_flag": [
+    1453,
+    1454
+  ],
+  "resp_qctag_inp_enc.copd_flag": [
+    1455
+  ],
+  "resp_qctag_inp_enc.dvt_exam_flag": [
+    1456,
+    1457
+  ],
+  "resp_qctag_inp_enc.ecg_exam_flag": [
+    1458
+  ],
+  "resp_qctag_inp_enc.echo_exam_flag": [
+    1459
+  ],
+  "resp_qctag_inp_enc.neb_bronchdil_flag": [
+    1463
+  ],
+  "resp_qctag_inp_enc.pte_diag_chk_flag": [
+    1464,
+    1465
+  ],
+  "resp_qctag_inp_enc.pte_flag": [
+    1466
+  ],
+  "resp_qctag_inp_enc.pte_high_risk_flag": [
+    1467
+  ],
+  "resp_qctag_inp_enc.thrombolysis_flag": [
+    1469
+  ],
+  "responsible_nurse_flag": [
+    1049
+  ],
+  "restraint_flag": [
+    293
+  ],
+  "resus_succ_flag": [
+    237,
+    238
+  ],
+  "revision_surg_flag": [
+    1274,
+    1275
+  ],
+  "rhb_adli_flag": [
+    919
+  ],
+  "rhb_sci_neuro_flag": [
+    920
+  ],
+  "rhb_stroke_shpn_flag": [
+    921
+  ],
+  "rhb_tka_funct_flag": [
+    922
+  ],
+  "rhb_vte_flag": [
+    923
+  ],
+  "rn_license_flag": [
+    924
+  ],
+  "rosc_coma_flag": [
+    925
+  ],
+  "rpt_write_std_flag": [
+    574
+  ],
+  "rsc_alive_exit_flag": [
+    926
+  ],
+  "rtx_qctag_followup.survival_1y_flag": [
+    1475
+  ],
+  "rtx_qctag_followup.survival_3y_flag": [
+    1476
+  ],
+  "rtx_qctag_followup.survival_5y_flag": [
+    1477
+  ],
+  "rtx_qctag_surg_rpt.acute_rej_1y_flag": [
+    1483
+  ],
+  "rtx_qctag_surg_rpt.donor_maj_comp_30d_flag": [
+    1486
+  ],
+  "rtx_qctag_surg_rpt.inf_100d_flag": [
+    1487
+  ],
+  "rtx_qctag_surg_rpt.vasc_comp_1y_flag": [
+    1490
+  ],
+  "scheduled_flag": [
+    1296
+  ],
+  "sci_erh_flag": [
+    927
+  ],
+  "sci_flag": [
+    112,
+    113
+  ],
+  "section_good_flag": [
+    928
+  ],
+  "sedative_assess_flag": [
+    294
+  ],
+  "senior_doc_sign_flag": [
+    929
+  ],
+  "sepsis_bundle_done_flag": [
+    930
+  ],
+  "sev_agvhd_100d_flag": [
+    260
+  ],
+  "severe_pph_flag": [
+    1104,
+    1105
+  ],
+  "severe_tbi_flag": [
+    38
+  ],
+  "should_conduct_flag": [
+    932
+  ],
+  "shoulder_pain_prev_flag": [
+    931
+  ],
+  "sich_flag": [
+    933
+  ],
+  "sln_biopsy_surg_flag": [
+    1134
+  ],
+  "spec_error_flag": [
+    554
+  ],
+  "specimen_clot_flag": [
+    934
+  ],
+  "specimen_container_err_flag": [
+    935
+  ],
+  "specimen_vol_err_flag": [
+    936
+  ],
+  "speech_func_assess_flag": [
+    1375,
+    1376
+  ],
+  "stain_he_flag": [
+    560
+  ],
+  "stain_ihc_flag": [
+    561
+  ],
+  "standard_fix_flag": [
+    559
+  ],
+  "stddx_flag": [
+    937
+  ],
+  "stemi_24h_dtd90_flag": [
+    162
+  ],
+  "stemi_24h_flag": [
+    163,
+    164
+  ],
+  "stemi_24h_repf_flag": [
+    165
+  ],
+  "stemi_24h_throm_dtn30_flag": [
+    166
+  ],
+  "stemi_24h_throm_flag": [
+    167
+  ],
+  "stemi_flag": [
+    172
+  ],
+  "stemi_p2y12_dc_flag": [
+    173
+  ],
+  "stent_flag": [
+    158
+  ],
+  "steroid_is_flag": [
+    938
+  ],
+  "stool_collected_flag": [
+    939
+  ],
+  "stool_ord_flag": [
+    940
+  ],
+  "stop_flag": [
+    42
+  ],
+  "stroke_erh_flag": [
+    941
+  ],
+  "stroke_flag": [
+    80
+  ],
+  "surdept_flag": [
+    942
+  ],
+  "surg_anes_exec_record.anes_surg_cancel_flag": [
+    1491,
+    1492
+  ],
+  "surg_anes_exec_record.unplanned_endotra_intubat_flag": [
+    1493
+  ],
+  "surg_blood_use_flag": [
+    943
+  ],
+  "surg_comp_flag": [
+    1315,
+    1316
+  ],
+  "surg_flag": [
+    944
+  ],
+  "surg_match_flag": [
+    231,
+    232
+  ],
+  "surg_opr24h_flag": [
+    549,
+    550
+  ],
+  "surg_path_flag": [
+    945
+  ],
+  "surg_rcd_comp_flag": [
+    946
+  ],
+  "surg_time_le6h_flag": [
+    501
+  ],
+  "surv_1y_flag": [
+    192,
+    193,
+    1334
+  ],
+  "surv_2m_flag": [
+    1335
+  ],
+  "surv_3y_flag": [
+    1506
+  ],
+  "surv_5y_flag": [
+    1507
+  ],
+  "surv_6m_flag": [
+    1336,
+    1337
+  ],
+  "survival_10y_flag": [
+    269
+  ],
+  "survival_1y_flag": [
+    1475
+  ],
+  "survival_30d_flag": [
+    271
+  ],
+  "survival_3y_flag": [
+    1476
+  ],
+  "survival_5y_flag": [
+    1477
+  ],
+  "swallow_func_assess_flag": [
+    1377,
+    1378
+  ],
+  "sym_flag": [
+    947
+  ],
+  "sys_trt_flag": [
+    1136
+  ],
+  "tbi_flag": [
+    40
+  ],
+  "tc_flag": [
+    1251
+  ],
+  "tc_tnm_flag": [
+    950
+  ],
+  "tc_tnmstrat_flag": [
+    949
+  ],
+  "tcm_flag": [
+    948
+  ],
+  "te_risk_flag": [
+    60
+  ],
+  "techconv_flag": [
+    951
+  ],
+  "tee_flag": [
+    81
+  ],
+  "term_flag": [
+    1113
+  ],
+  "thromb_comp_flag": [
+    206
+  ],
+  "thrombolysis_flag": [
+    1469
+  ],
+  "timely_flag": [
+    952
+  ],
+  "tka_erh_flag": [
+    953
+  ],
+  "tooth_injury_flag": [
+    14
+  ],
+  "transfuse_flag": [
+    954
+  ],
+  "transfusion_order_qual_flag": [
+    955
+  ],
+  "trauma_flag": [
+    956
+  ],
+  "triage_done_flag": [
+    957
+  ],
+  "tum_ablat_qctag_followup.ablt_loc_ctrl_flag": [
+    1495
+  ],
+  "tum_ablat_qctag_followup.death_30d_flag": [
+    1496
+  ],
+  "tum_ablat_qctag_followup.fup_30d_win_flag": [
+    1499
+  ],
+  "tum_ablat_qctag_followup.surv_3y_flag": [
+    1506
+  ],
+  "tum_ablat_qctag_followup.surv_5y_flag": [
+    1507
+  ],
+  "tum_ablat_qctag_trt_rpt.ablt_bleed_flag": [
+    1517
+  ],
+  "tum_ablat_qctag_trt_rpt.ablt_org_inj_flag": [
+    1519
+  ],
+  "tum_ablat_qctag_trt_rpt.ablt_pneu_flag": [
+    1520
+  ],
+  "tum_ablat_qctag_trt_rpt.ablt_sev_inf_flag": [
+    1521
+  ],
+  "tum_ablat_qctag_trt_rpt.tum_lt_2cm_flag": [
+    1526
+  ],
+  "tum_lt_2cm_flag": [
+    1526
+  ],
+  "tumor_tnm_flag": [
+    958
+  ],
+  "ucg_48h_flag": [
+    129
+  ],
+  "ugi_exam_complete_flag": [
+    589,
+    590
+  ],
+  "ultrasound_doctor_flag": [
+    1320
+  ],
+  "unplan_airway_flag": [
+    15
+  ],
+  "unplan_flag": [
+    959
+  ],
+  "unplan_icu_flag": [
+    16,
+    17
+  ],
+  "unplan_reop_flag": [
+    960
+  ],
+  "unplanned_endotra_intubat_flag": [
+    1493
+  ],
+  "unplanned_extub_flag": [
+    296
+  ],
+  "updrs_flag": [
+    961
+  ],
+  "urinary_cath_flag": [
+    962
+  ],
+  "us_diag_concordant_flag": [
+    963
+  ],
+  "us_guided_interv_flag": [
+    964
+  ],
+  "us_img_concordant_flag": [
+    965
+  ],
+  "us_path_concordant_flag": [
+    966
+  ],
+  "us_prenatal_flag": [
+    967
+  ],
+  "uti_inhosp_flag": [
+    968
+  ],
+  "vaf_flag": [
+    61
+  ],
+  "vaginal_delivery_flag": [
+    18
+  ],
+  "vap_flag": [
+    244,
+    969
+  ],
+  "vasc7_flag": [
+    970
+  ],
+  "vasc_cath_flag": [
+    971
+  ],
+  "vasc_comp_1y_flag": [
+    1490
+  ],
+  "vent_flag": [
+    295
+  ],
+  "vir_inf_3m_flag": [
+    530
+  ],
+  "vol_overload_flag": [
+    130
+  ],
+  "vol_resign_flag": [
+    972
+  ],
+  "vte_inhosp_flag": [
+    973
+  ],
+  "vte_proph_std_flag": [
+    1379
+  ],
+  "ward_post_flag": [
+    974
+  ],
+  "wca_flag": [
+    975
+  ],
+  "withdrawal_ge6min_flag": [
+    976
+  ],
+  "within_48h_flag": [
+    977
+  ],
+  "wound_heal_a_flag": [
+    1278,
+    1279
+  ]
+}

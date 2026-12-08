@@ -1,0 +1,528 @@
+# 作业: winex_batch11 - SQL脚本
+
+共 15 个子作业
+
+## 子作业 1 (job531517871656960 - charging_item_category)
+
+
+```sql
+select
+CHARGING_ITEM_CATEGORY.CHARGING_ITEM_CATEGORY_ID `charging_item_category_id`,
+CHARGING_ITEM_CATEGORY.BILLING_CLASS_ID `billing_class_id`,
+CHARGING_ITEM_CATEGORY.CHARGING_ITEM_CATEGORY_CODE `charging_item_category_code`,
+cast(CHARGING_ITEM_CATEGORY.CHARGING_ITEM_CATEGORY_NAME as STRING) `charging_item_category_name`,
+CHARGING_ITEM_CATEGORY.PINYIN `pinyin`,
+CHARGING_ITEM_CATEGORY.WUBI `wubi`,
+CHARGING_ITEM_CATEGORY.DISTRIBUTE_SOIDS `distribute_soids`,
+CHARGING_ITEM_CATEGORY.CHARGING_ITEM_CATEGORY_NO `charging_item_category_no`,
+CHARGING_ITEM_CATEGORY.OUTP_INVOICE_ITEM_CODE `outp_invoice_item_code`,
+CHARGING_ITEM_CATEGORY.INP_INVOICE_ITEM_CODE `inp_invoice_item_code`,
+CHARGING_ITEM_CATEGORY.OUTP_ACCOUNTING_SUBJECT_CODE `outp_accounting_subject_code`,
+CHARGING_ITEM_CATEGORY.INP_ACCOUNTING_SUBJECT_CODE `inp_accounting_subject_code`,
+CHARGING_ITEM_CATEGORY.OUTP_ACCOUNTING_ITEM_CODE `outp_accounting_item_code`,
+CHARGING_ITEM_CATEGORY.INP_ACCOUNTING_ITEM_CODE `inp_accounting_item_code`,
+CHARGING_ITEM_CATEGORY.ACCOUNTING_ITEM_CODE `accounting_item_code`,
+CHARGING_ITEM_CATEGORY.MEDICAL_RECORD_ITEM_CODE `medical_record_item_code`,
+CHARGING_ITEM_CATEGORY.NURSE_CALCULATE_SUBJECT_CODE `nurse_calculate_subject_code`,
+CHARGING_ITEM_CATEGORY.HOSPITAL_SOID `hospital_soid`,
+CHARGING_ITEM_CATEGORY.ENABLED_FLAG `enabled_flag`,
+CHARGING_ITEM_CATEGORY.IS_DEL `is_del`,
+CHARGING_ITEM_CATEGORY.CREATED_AT `created_at`,
+CHARGING_ITEM_CATEGORY.MODIFIED_AT `modified_at`,
+CHARGING_ITEM_CATEGORY.DISPLAY_ORDER `display_order`,
+CHARGING_ITEM_CATEGORY.INP_INSURACE_ITEM_CODE `inp_insurace_item_code`,
+CHARGING_ITEM_CATEGORY.OUTP_INSURACE_ITEM_CODE `outp_insurace_item_code`,
+CHARGING_ITEM_CATEGORY.STATISTICS_CODE `statistics_code`,
+CHARGING_ITEM_CATEGORY.CUST_ITEM_CODE5 `cust_item_code5`,
+CHARGING_ITEM_CATEGORY.CUST_ITEM_CODE1 `cust_item_code1`,
+CHARGING_ITEM_CATEGORY.CUST_ITEM_CODE2 `cust_item_code2`,
+CHARGING_ITEM_CATEGORY.CUST_ITEM_CODE3 `cust_item_code3`,
+CHARGING_ITEM_CATEGORY.CUST_ITEM_CODE4 `cust_item_code4`,
+cast(now() AS TIMESTAMP(3)) `lake_modified_at`,
+cast(0 as INTEGER) `lake_del_flag`
+from
+`CHARGING_ITEM_CATEGORY` `CHARGING_ITEM_CATEGORY`
+where
+CHARGING_ITEM_CATEGORY.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 2 (job531685483536384 - clinical_pathway)
+
+
+```sql
+select
+CLINICAL_PATHWAY.CLI_PATH_ID `cli_path_id`,
+cast(CLINICAL_PATHWAY.CLI_PATH_NAME as STRING) `cli_path_name`,
+CLINICAL_PATHWAY.CLI_PATH_STATUS `cli_path_status`,
+CLINICAL_PATHWAY.CLI_PATH_VERSION `cli_path_version`,
+cast(CLINICAL_PATHWAY.CLI_PATH_COMMENT as STRING) `cli_path_comment`,
+cast(CLINICAL_PATHWAY.CLI_PATH_ENTRY_DESC as STRING) `cli_path_entry_desc`,
+cast(CLINICAL_PATHWAY.CLI_PATH_EXIT_DESC as STRING) `cli_path_exit_desc`,
+CLINICAL_PATHWAY.PINYIN `pinyin`,
+CLINICAL_PATHWAY.WUBI `wubi`,
+CLINICAL_PATHWAY.STD_HOSP_STAY_DAYS_MIN `std_hosp_stay_days_min`,
+CLINICAL_PATHWAY.STD_HOSP_STAY_DAYS_MAX `std_hosp_stay_days_max`,
+CLINICAL_PATHWAY.HOSP_STAY_COST_MIN `hosp_stay_cost_min`,
+CLINICAL_PATHWAY.HOSP_STAY_COST_MAX `hosp_stay_cost_max`,
+CLINICAL_PATHWAY.CLI_PATH_UPGRADE_FLAG `cli_path_upgrade_flag`,
+CLINICAL_PATHWAY.FIRST_DIAGNOSIS_ENTRY_FLAG `first_diagnosis_entry_flag`,
+CLINICAL_PATHWAY.CLI_PATH_VERIFI_RSLT_CODE `cli_path_verifi_rslt_code`,
+CLINICAL_PATHWAY.CLI_PATH_VERIFIED_AT `cli_path_verified_at`,
+CLINICAL_PATHWAY.CLI_PATH_VERIFIED_BY `cli_path_verified_by`,
+CLINICAL_PATHWAY.HOSPITAL_SOID `hospital_soid`,
+CLINICAL_PATHWAY.IS_DEL `is_del`,
+CLINICAL_PATHWAY.CREATED_AT `created_at`,
+CLINICAL_PATHWAY.MODIFIED_AT `modified_at`,
+CLINICAL_PATHWAY.CREATED_BY `created_by`,
+CLINICAL_PATHWAY.MODIFIED_BY `modified_by`,
+cast(now() AS TIMESTAMP(3)) `lake_modified_at`,
+cast(0 as INTEGER) `lake_del_flag`
+from
+`CLINICAL_PATHWAY` `CLINICAL_PATHWAY`
+where
+CLINICAL_PATHWAY.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 3 (job531685478604800 - clinic_room)
+
+
+```sql
+select
+CLINIC_ROOM.CLINIC_ROOM_ID `clinic_room_id`,
+CLINIC_ROOM.CLINIC_AREA_ID `clinic_area_id`,
+cast(CLINIC_ROOM.CLINIC_ROOM_NAME as STRING) `clinic_room_name`,
+CLINIC_ROOM.LOCATION_ID `location_id`,
+cast(CLINIC_ROOM.MEMO as STRING) `memo`,
+CLINIC_ROOM.HOSPITAL_SOID `hospital_soid`,
+CLINIC_ROOM.IS_DEL `is_del`,
+CLINIC_ROOM.CREATED_AT `created_at`,
+CLINIC_ROOM.MODIFIED_AT `modified_at`,
+CLINIC_ROOM.SEQ_NO `seq_no`,
+CLINIC_ROOM.CLINIC_ROOM_NO `clinic_room_no`,
+cast(now() AS TIMESTAMP(3)) `lake_modified_at`,
+cast(0 as INTEGER) `lake_del_flag`
+from
+`CLINIC_ROOM` `CLINIC_ROOM`
+where
+CLINIC_ROOM.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 4 (job531346732859392 - hospital_info)
+
+
+```sql
+select
+HOSPITAL_INFO.ORG_ID `org_id`,
+HOSPITAL_INFO.HOSPITAL_BU_TYPE_CODE `hospital_bu_type_code`,
+HOSPITAL_INFO.HOSP_LEVEL_CODE `hosp_level_code`,
+HOSPITAL_INFO.BEDS_AMOUNT `beds_amount`,
+HOSPITAL_INFO.HOSP_SOC_INSUR_NO `hosp_soc_insur_no`,
+HOSPITAL_INFO.GENERAL_HOSPITAL_FLAG `general_hospital_flag`,
+cast(HOSPITAL_INFO.COUNTRY_AREA_NAME_CODE as DECIMAL(38,
+0)) `country_area_name_code`,
+HOSPITAL_INFO.IS_DEL `is_del`,
+HOSPITAL_INFO.HOSPITAL_SOID `hospital_soid`,
+HOSPITAL_INFO.HOSPITAL_DISTRICT_FLAG `hospital_district_flag`,
+HOSPITAL_INFO.LEGAL_TENDER_TYPE_CODE `legal_tender_type_code`,
+HOSPITAL_INFO.MAIN_LANGUAGE_TYPE_CODE `main_language_type_code`,
+HOSPITAL_INFO.CREATED_AT `created_at`,
+now() `lake_modified_at`,
+HOSPITAL_INFO.MODIFIED_AT `modified_at`,
+cast(0 as INTEGER) `lake_del_flag`
+from
+`HOSPITAL_INFO` `HOSPITAL_INFO`
+where
+HOSPITAL_INFO.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 5 (job531346737217536 - inpatient_room)
+
+
+```sql
+select
+INPATIENT_ROOM.INPAT_ROOM_ID `inpat_room_id`,
+INPATIENT_ROOM.INPAT_ROOM_NO `inpat_room_no`,
+INPATIENT_ROOM.WARD_ID `ward_id`,
+cast(INPATIENT_ROOM.ROOM_NAME as STRING) `room_name`,
+INPATIENT_ROOM.ROOM_CLASS_CODE `room_class_code`,
+cast(INPATIENT_ROOM.MEMO as STRING) `memo`,
+INPATIENT_ROOM.ROOM_GRADE_CODE `room_grade_code`,
+INPATIENT_ROOM.ROOM_TYPE_CODE `room_type_code`,
+INPATIENT_ROOM.VIRTUAL_ROOM_FLAG `virtual_room_flag`,
+INPATIENT_ROOM.LOCATION_ID `location_id`,
+INPATIENT_ROOM.SEQ_NO `seq_no`,
+INPATIENT_ROOM.MODIFIED_AT `modified_at`,
+INPATIENT_ROOM.HOSPITAL_SOID `hospital_soid`,
+INPATIENT_ROOM.IS_DEL `is_del`,
+INPATIENT_ROOM.POSITION_DESC `position_desc`,
+INPATIENT_ROOM.CREATED_AT `created_at`,
+cast(0 as INTEGER) `lake_del_flag`,
+now() `lake_modified_at`
+from
+`INPATIENT_ROOM` `INPATIENT_ROOM`
+where
+INPATIENT_ROOM.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 6 (job536288777056256 - inp_emr_set_clinical_order)
+
+
+```sql
+select
+INP_EMR_SET_CLINICAL_ORDER.INP_EMR_SET_CLINICAL_ORDER_ID `inp_emr_set_clinical_order_id`,
+cast(0 as INTEGER) `lake_del_flag`,
+INP_EMR_SET_CLINICAL_ORDER.CANCEL_CHANNEL_CODE `cancel_channel_code`,
+now() `lake_modified_at`,
+INP_EMR_SET_CLINICAL_ORDER.INP_MRT_MONITOR_ID `inp_mrt_monitor_id`,
+INP_EMR_SET_CLINICAL_ORDER.ORD_START_DTIME `ord_start_dtime`,
+INP_EMR_SET_CLINICAL_ORDER.MODIFIED_BY `modified_by`,
+INP_EMR_SET_CLINICAL_ORDER.CREATED_BY `created_by`,
+INP_EMR_SET_CLINICAL_ORDER.MODIFIED_AT `modified_at`,
+INP_EMR_SET_CLINICAL_ORDER.HOSPITAL_SOID `hospital_soid`,
+INP_EMR_SET_CLINICAL_ORDER.IS_DEL `is_del`,
+INP_EMR_SET_CLINICAL_ORDER.CREATED_AT `created_at`,
+INP_EMR_SET_CLINICAL_ORDER.DISCHARGE_ORDER_PRESCRIBED_AT `discharge_order_prescribed_at`,
+cast(INP_EMR_SET_CLINICAL_ORDER.ORDER_CONTENT as STRING) `order_content`,
+INP_EMR_SET_CLINICAL_ORDER.EXEC_ORDER_ID `exec_order_id`,
+INP_EMR_SET_CLINICAL_ORDER.CLI_ORDER_ID `cli_order_id`,
+INP_EMR_SET_CLINICAL_ORDER.ORD_TYPE_CODE `ord_type_code`,
+INP_EMR_SET_CLINICAL_ORDER.INP_EMR_SET_ID `inp_emr_set_id`,
+INP_EMR_SET_CLINICAL_ORDER.ENCOUNTER_ID `encounter_id`
+from
+`INP_EMR_SET_CLINICAL_ORDER` `INP_EMR_SET_CLINICAL_ORDER`
+where
+INP_EMR_SET_CLINICAL_ORDER.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 7 (job536288782647296 - inp_emr_surgery_record)
+
+
+```sql
+select
+INP_EMR_SURGERY_RECORD.INP_EMR_SURGERY_RECORD_ID `inp_emr_surgery_record_id`,
+now() `lake_modified_at`,
+INP_EMR_SURGERY_RECORD.MODIFIED_BY `modified_by`,
+INP_EMR_SURGERY_RECORD.ORDER_STATUS `order_status`,
+cast(0 as INTEGER) `lake_del_flag`,
+INP_EMR_SURGERY_RECORD.MODIFIED_AT `modified_at`,
+INP_EMR_SURGERY_RECORD.INP_MRT_MONITOR_ID `inp_mrt_monitor_id`,
+INP_EMR_SURGERY_RECORD.IS_DEL `is_del`,
+INP_EMR_SURGERY_RECORD.CREATED_BY `created_by`,
+INP_EMR_SURGERY_RECORD.CREATED_AT `created_at`,
+INP_EMR_SURGERY_RECORD.HOSPITAL_SOID `hospital_soid`,
+INP_EMR_SURGERY_RECORD.ENCOUNTER_ID `encounter_id`,
+INP_EMR_SURGERY_RECORD.ORDER_ID `order_id`,
+INP_EMR_SURGERY_RECORD.ORDER_ITEM_ID `order_item_id`,
+INP_EMR_SURGERY_RECORD.INP_EMR_SET_ID `inp_emr_set_id`
+from
+`INP_EMR_SURGERY_RECORD` `INP_EMR_SURGERY_RECORD`
+where
+INP_EMR_SURGERY_RECORD.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 8 (job536288788643840 - inp_order_item_emr_set)
+
+
+```sql
+select
+INP_ORDER_ITEM_EMR_SET.INP_ORDER_ITEM_EMR_SET_ID `inp_order_item_emr_set_id`,
+cast(0 as INTEGER) `lake_del_flag`,
+now() `lake_modified_at`,
+INP_ORDER_ITEM_EMR_SET.CONTROL_TYPE_CODE `control_type_code`,
+INP_ORDER_ITEM_EMR_SET.MODIFIED_BY `modified_by`,
+INP_ORDER_ITEM_EMR_SET.CREATED_BY `created_by`,
+INP_ORDER_ITEM_EMR_SET.MODIFIED_AT `modified_at`,
+INP_ORDER_ITEM_EMR_SET.CREATED_AT `created_at`,
+INP_ORDER_ITEM_EMR_SET.INP_EMR_SET_ID `inp_emr_set_id`,
+INP_ORDER_ITEM_EMR_SET.HOSPITAL_SOID `hospital_soid`,
+INP_ORDER_ITEM_EMR_SET.CLI_ORDER_ITEM_ID `cli_order_item_id`,
+INP_ORDER_ITEM_EMR_SET.IS_DEL `is_del`
+from
+`INP_ORDER_ITEM_EMR_SET` `INP_ORDER_ITEM_EMR_SET`
+where
+INP_ORDER_ITEM_EMR_SET.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 9 (job536288793735168 - inp_pathology_order_item_sp)
+
+
+```sql
+select
+INP_PATHOLOGY_ORDER_ITEM_SP.PATHOL_ORDER_ITEM_SPECI_ID `pathol_order_item_speci_id`,
+INP_PATHOLOGY_ORDER_ITEM_SP.SPECI_FIXED_AT `speci_fixed_at`,
+now() `lake_modified_at`,
+cast(0 as INTEGER) `lake_del_flag`,
+INP_PATHOLOGY_ORDER_ITEM_SP.SPECI_LEAVING_THE_BODY_AT `speci_leaving_the_body_at`,
+INP_PATHOLOGY_ORDER_ITEM_SP.CREATED_AT `created_at`,
+INP_PATHOLOGY_ORDER_ITEM_SP.MODIFIED_AT `modified_at`,
+INP_PATHOLOGY_ORDER_ITEM_SP.IS_DEL `is_del`,
+INP_PATHOLOGY_ORDER_ITEM_SP.HOSPITAL_SOID `hospital_soid`,
+INP_PATHOLOGY_ORDER_ITEM_SP.PRINTED_AT `printed_at`,
+INP_PATHOLOGY_ORDER_ITEM_SP.SPECI_BARCODE `speci_barcode`,
+INP_PATHOLOGY_ORDER_ITEM_SP.PRINTED_BY `printed_by`,
+INP_PATHOLOGY_ORDER_ITEM_SP.PRINTED_FLAG `printed_flag`,
+cast(INP_PATHOLOGY_ORDER_ITEM_SP.NOTES as STRING) `notes`,
+cast(INP_PATHOLOGY_ORDER_ITEM_SP.SPECI_TEXT as STRING) `speci_text`,
+cast(INP_PATHOLOGY_ORDER_ITEM_SP.COLLECTION_BODY_SITE_TEXT as STRING) `collection_body_site_text`,
+INP_PATHOLOGY_ORDER_ITEM_SP.SPECI_CODE `speci_code`,
+INP_PATHOLOGY_ORDER_ITEM_SP.TISSUE_FRAGMENT_QUANTITY `tissue_fragment_quantity`,
+INP_PATHOLOGY_ORDER_ITEM_SP.COLLECTION_BODY_SITE_CODE `collection_body_site_code`,
+INP_PATHOLOGY_ORDER_ITEM_SP.SEQ_NO `seq_no`,
+INP_PATHOLOGY_ORDER_ITEM_SP.CLI_ORDER_ITEM_ID `cli_order_item_id`
+from
+`INP_PATHOLOGY_ORDER_ITEM_SP` `INP_PATHOLOGY_ORDER_ITEM_SP`
+where
+INP_PATHOLOGY_ORDER_ITEM_SP.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 10 (job536288799395840 - inp_surgical_feedback)
+
+
+```sql
+select
+INP_SURGICAL_FEEDBACK.CLI_ORDER_ITEM_ID `cli_order_item_id`,
+now() `lake_modified_at`,
+INP_SURGICAL_FEEDBACK.ANESTHESIA_START_AT `anesthesia_start_at`,
+INP_SURGICAL_FEEDBACK.ANESTHESIA_END_AT `anesthesia_end_at`,
+cast(0 as INTEGER) `lake_del_flag`,
+INP_SURGICAL_FEEDBACK.MODIFIED_BY `modified_by`,
+INP_SURGICAL_FEEDBACK.CREATED_AT `created_at`,
+INP_SURGICAL_FEEDBACK.CREATED_BY `created_by`,
+INP_SURGICAL_FEEDBACK.IS_DEL `is_del`,
+INP_SURGICAL_FEEDBACK.MODIFIED_AT `modified_at`,
+INP_SURGICAL_FEEDBACK.HOSPITAL_SOID `hospital_soid`,
+INP_SURGICAL_FEEDBACK.SURGERY_STATUS `surgery_status`,
+INP_SURGICAL_FEEDBACK.OPERATION_COUNT `operation_count`,
+INP_SURGICAL_FEEDBACK.CONSECUTIVE_OPERATION_FLAG `consecutive_operation_flag`,
+cast(INP_SURGICAL_FEEDBACK.OPERATION_ROOM as STRING) `operation_room`,
+INP_SURGICAL_FEEDBACK.ANESTHETIC_ROOM_ID `anesthetic_room_id`,
+INP_SURGICAL_FEEDBACK.SURGICAL_APPROACH_CODE `surgical_approach_code`,
+INP_SURGICAL_FEEDBACK.SURGERY_END_AT `surgery_end_at`,
+INP_SURGICAL_FEEDBACK.OPERATING_ROOM_ID `operating_room_id`,
+INP_SURGICAL_FEEDBACK.SURGERY_START_AT `surgery_start_at`,
+INP_SURGICAL_FEEDBACK.SURGERY_DURATION_UNIT_CODE `surgery_duration_unit_code`,
+INP_SURGICAL_FEEDBACK.PLANNED_SURGERY_DURATION `planned_surgery_duration`,
+INP_SURGICAL_FEEDBACK.PLANNED_SURGERY_AT `planned_surgery_at`,
+INP_SURGICAL_FEEDBACK.SURGICAL_INCISION_LEVEL_CODE `surgical_incision_level_code`,
+INP_SURGICAL_FEEDBACK.SURGERY_LEVEL_CODE `surgery_level_code`,
+INP_SURGICAL_FEEDBACK.ENCOUNTER_ID `encounter_id`,
+INP_SURGICAL_FEEDBACK.PERSON_ID `person_id`,
+INP_SURGICAL_FEEDBACK.CLI_ORDER_ID `cli_order_id`,
+INP_SURGICAL_FEEDBACK.BIZ_ROLE_ID `biz_role_id`
+from
+`INP_SURGICAL_FEEDBACK` `INP_SURGICAL_FEEDBACK`
+where
+INP_SURGICAL_FEEDBACK.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 11 (job531346741489664 - medication_dosage_route)
+
+
+```sql
+select
+MEDICATION_DOSAGE_ROUTE.MEDICATION_DOSAGE_ROUTE_ID `medication_dosage_route_id`,
+MEDICATION_DOSAGE_ROUTE.CS_ID `cs_id`,
+MEDICATION_DOSAGE_ROUTE.DOSAGE_ROUTE_TYPE_CODE `dosage_route_type_code`,
+MEDICATION_DOSAGE_ROUTE.IS_DEL `is_del`,
+MEDICATION_DOSAGE_ROUTE.HOSPITAL_SOID `hospital_soid`,
+MEDICATION_DOSAGE_ROUTE.MODIFIED_AT `modified_at`,
+now() `lake_modified_at`,
+MEDICATION_DOSAGE_ROUTE.CREATED_AT `created_at`,
+cast(0 as INTEGER) `lake_del_flag`
+from
+`MEDICATION_DOSAGE_ROUTE` `MEDICATION_DOSAGE_ROUTE`
+where
+MEDICATION_DOSAGE_ROUTE.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 12 (job531517122289664 - medicine)
+
+
+```sql
+select
+MEDICINE.MEDICINE_ID `medicine_id`,
+MEDICINE.CS_ID `cs_id`,
+MEDICINE.MEDICINE_CODE `medicine_code`,
+MEDICINE.MEDICINE_PRIMARY_NO `medicine_primary_no`,
+cast(MEDICINE.COMMODITY_NAME_CHINESE as STRING) `commodity_name_chinese`,
+cast(MEDICINE.COMMODITY_NAME_ENGLISH as STRING) `commodity_name_english`,
+MEDICINE.PINYIN `pinyin`,
+MEDICINE.WUBI `wubi`,
+MEDICINE.SHORTCUT `shortcut`,
+MEDICINE.VALID_PERIOD_IN_MONTH `valid_period_in_month`,
+MEDICINE.COMMODITY_ENABLE_FLAG `commodity_enable_flag`,
+MEDICINE.MANUFACTURER_ID `manufacturer_id`,
+MEDICINE.PLACE_OF_PRODUCTION_CODE `place_of_production_code`,
+MEDICINE.MEDICINE_SOURCE_CODE `medicine_source_code`,
+MEDICINE.PACK_SPEC `pack_spec`,
+MEDICINE.BASIC_PACK_UNIT_CODE `basic_pack_unit_code`,
+MEDICINE.RETAIL_PACK_UNIT_CODE `retail_pack_unit_code`,
+MEDICINE.RETAIL_PACK_CONV_FACTOR `retail_pack_conv_factor`,
+MEDICINE.APPLY_PLAN_UNIT_CODE `apply_plan_unit_code`,
+MEDICINE.APPLY_PLAN_CONV_FACTOR `apply_plan_conv_factor`,
+MEDICINE.HIGH_RISK_MEDICINE_LEVEL_CODE `high_risk_medicine_level_code`,
+MEDICINE.COMMODITY_DISCONTINUED_FLAG `commodity_discontinued_flag`,
+MEDICINE.COMMODITY_STOP_PRE_FLAG `commodity_stop_pre_flag`,
+MEDICINE.COMMODITY_STOP_PURCHASE_FLAG `commodity_stop_purchase_flag`,
+MEDICINE.MANUFACT_TYPE_CODE `manufact_type_code`,
+MEDICINE.NATIONAL_MED_INSUR_NO `national_med_insur_no`,
+cast(MEDICINE.MEMO as STRING) `memo`,
+MEDICINE.MED_EXT_REF_ID `med_ext_ref_id`,
+MEDICINE.REVIEW_STATUS `review_status`,
+MEDICINE.HAS_OCCURRED_BUSINESS_FLAG `has_occurred_business_flag`,
+MEDICINE.ATTENTION_NOTE `attention_note`,
+MEDICINE.HOSPITAL_SOID `hospital_soid`,
+MEDICINE.IS_DEL `is_del`,
+MEDICINE.CREATED_AT `created_at`,
+MEDICINE.MODIFIED_AT `modified_at`,
+MEDICINE.CREATED_BY `created_by`,
+MEDICINE.MODIFIED_BY `modified_by`,
+MEDICINE.UNIFIED_DICT_NO `unified_dict_no`,
+MEDICINE.OUT_DUAL_CHANNEL_MEDICINE_FLAG `out_dual_channel_medicine_flag`,
+MEDICINE.OUT_MEDICINE_TYPE_CODE `out_medicine_type_code`,
+cast(now() AS TIMESTAMP(3)) `lake_modified_at`,
+cast(0 as INTEGER) `lake_del_flag`
+from
+`MEDICINE` `MEDICINE`
+where
+MEDICINE.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 13 (job531346745794560 - medicine_detail)
+
+
+```sql
+select
+MEDICINE_DETAIL.MEDICINE_DETAIL_ID `medicine_detail_id`,
+MEDICINE_DETAIL.MEDICINE_ID `medicine_id`,
+MEDICINE_DETAIL.APPROVAL_NO `approval_no`,
+MEDICINE_DETAIL.DDD_VALUE `ddd_value`,
+MEDICINE_DETAIL.ANTIBACTRL_LEVEL_CODE `antibactrl_level_code`,
+MEDICINE_DETAIL.APPROVAL_LICENSE_EXPIRY_DATE `approval_license_expiry_date`,
+MEDICINE_DETAIL.DDD_UNIT_CODE `ddd_unit_code`,
+MEDICINE_DETAIL.OTC_FLAG `otc_flag`,
+MEDICINE_DETAIL.NATION_MONITORED_MEDICINE_FLAG `nation_monitored_medicine_flag`,
+MEDICINE_DETAIL.MEDICINE_BAR_CODE `medicine_bar_code`,
+MEDICINE_DETAIL.NEDL_FLAG `nedl_flag`,
+MEDICINE_DETAIL.BASIC_PACK_UNIT_DDD_VALUE `basic_pack_unit_ddd_value`,
+MEDICINE_DETAIL.OTC_CLASS_CODE `otc_class_code`,
+MEDICINE_DETAIL.AST_FREE_FLAG `ast_free_flag`,
+MEDICINE_DETAIL.REFRIGERATION_CODE `refrigeration_code`,
+MEDICINE_DETAIL.AST_REQIRED_FLAG `ast_reqired_flag`,
+MEDICINE_DETAIL.AST_VALID_PERIOD `ast_valid_period`,
+MEDICINE_DETAIL.LIGHT_AVOID_FLAG `light_avoid_flag`,
+MEDICINE_DETAIL.AST_VALID_PERIOD_UNIT_CODE `ast_valid_period_unit_code`,
+MEDICINE_DETAIL.AST_MED_NOT_DISPENSE_FLAG `ast_med_not_dispense_flag`,
+MEDICINE_DETAIL.LIQUOR_VOLUME `liquor_volume`,
+MEDICINE_DETAIL.ACTIVE_INGRED_WEIGHT `active_ingred_weight`,
+MEDICINE_DETAIL.LIQUOR_VOLUME_UNIT_CODE `liquor_volume_unit_code`,
+MEDICINE_DETAIL.ACTIVE_INGRED_STRENGTH `active_ingred_strength`,
+MEDICINE_DETAIL.ACTIVE_INGRED_WEIGHT_UNIT_CODE `active_ingred_weight_unit_code`,
+MEDICINE_DETAIL.HIGH_WARNING_MEDICINE_FLAG `high_warning_medicine_flag`,
+MEDICINE_DETAIL.PKG_DESC_URL `pkg_desc_url`,
+MEDICINE_DETAIL.MEDICINE_MENU_URL `medicine_menu_url`,
+MEDICINE_DETAIL.MARKET_LICENSED_HOLDER_SHORT `market_licensed_holder_short`,
+cast(MEDICINE_DETAIL.STORAGE_DESC as STRING) `storage_desc`,
+MEDICINE_DETAIL.MARKET_LICENSED_HOLDER `market_licensed_holder`,
+MEDICINE_DETAIL.HOSPITAL_SOID `hospital_soid`,
+MEDICINE_DETAIL.MEDICINE_TAX_RATE `medicine_tax_rate`,
+MEDICINE_DETAIL.CREATED_AT `created_at`,
+MEDICINE_DETAIL.CREATED_BY `created_by`,
+MEDICINE_DETAIL.MODIFIED_BY `modified_by`,
+MEDICINE_DETAIL.IS_DEL `is_del`,
+MEDICINE_DETAIL.MODIFIED_AT `modified_at`,
+MEDICINE_DETAIL.DOSAGE_UNIT_DDD_VALUE `dosage_unit_ddd_value`,
+MEDICINE_DETAIL.HERB_GRADE_CODE `herb_grade_code`,
+now() `lake_modified_at`,
+cast(0 as INTEGER) `lake_del_flag`,
+MEDICINE_DETAIL.TIME_STAMP `time_stamp`,
+MEDICINE_DETAIL.IMPLEMENTATION_STANDARDS_CODE `implementation_standards_code`
+from
+`MEDICINE_DETAIL` `MEDICINE_DETAIL`
+where
+MEDICINE_DETAIL.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 14 (job531346750328832 - organization)
+
+
+```sql
+select
+ORGANIZATION.ORG_ID `org_id`,
+cast(ORGANIZATION.ORG_NAME_EN as STRING) `org_name_en`,
+ORGANIZATION.ORG_NO `org_no`,
+cast(ORGANIZATION.ORG_NAME as STRING) `org_name`,
+ORGANIZATION.PINYIN `pinyin`,
+cast(ORGANIZATION.ORG_NAME_SL as STRING) `org_name_sl`,
+ORGANIZATION.WUBI `wubi`,
+ORGANIZATION.SHORTCUT `shortcut`,
+ORGANIZATION.ORG_PIC_URL `org_pic_url`,
+cast(ORGANIZATION.SHORTCUT_SL as STRING) `shortcut_sl`,
+cast(ORGANIZATION.ORG_DESC as STRING) `org_desc`,
+cast(ORGANIZATION.SHORTCUT_EN as STRING) `shortcut_en`,
+ORGANIZATION.ORG_TYPE_CODE `org_type_code`,
+ORGANIZATION.PARENT_ORG_ID `parent_org_id`,
+ORGANIZATION.INTERNAL_ORG_FLAG `internal_org_flag`,
+ORGANIZATION.ORG_STATUS `org_status`,
+ORGANIZATION.ACTIVATED_AT `activated_at`,
+cast(ORGANIZATION.ORG_GUIDANCE as STRING) `org_guidance`,
+ORGANIZATION.DEACTIVATED_AT `deactivated_at`,
+ORGANIZATION.ORG_LEVEL `org_level`,
+ORGANIZATION.SEQ_NO `seq_no`,
+ORGANIZATION.MODIFIED_BY `modified_by`,
+ORGANIZATION.IS_DEL `is_del`,
+ORGANIZATION.HOSPITAL_SOID `hospital_soid`,
+ORGANIZATION.ORG_BELONGING_PLACE_CODE `org_belonging_place_code`,
+now() `lake_modified_at`,
+ORGANIZATION.BUSINESS_ORG_FLAG `business_org_flag`,
+ORGANIZATION.CREATED_AT `created_at`,
+ORGANIZATION.MODIFIED_AT `modified_at`,
+cast(0 as INTEGER) `lake_del_flag`
+from
+`ORGANIZATION` `ORGANIZATION`
+where
+ORGANIZATION.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+
+## 子作业 15 (job531346754560000 - organization_x_employee)
+
+
+```sql
+select
+ORGANIZATION_X_EMPLOYEE.ORGANIZATION_X_EMPLOYEE_ID `organization_x_employee_id`,
+ORGANIZATION_X_EMPLOYEE.EMPLOYEE_ID `employee_id`,
+ORGANIZATION_X_EMPLOYEE.ORG_ID `org_id`,
+ORGANIZATION_X_EMPLOYEE.ADMIN_POSITION_CODE `admin_position_code`,
+ORGANIZATION_X_EMPLOYEE.ORGANIZATION_X_EMPLOYEE_TYPE `organization_x_employee_type`,
+ORGANIZATION_X_EMPLOYEE.CONTACT_FLAG `contact_flag`,
+ORGANIZATION_X_EMPLOYEE.ORG_ROLE_CODE `org_role_code`,
+ORGANIZATION_X_EMPLOYEE.EMP_ORG_ROLE_CODE `emp_org_role_code`,
+ORGANIZATION_X_EMPLOYEE.CREATED_AT `created_at`,
+ORGANIZATION_X_EMPLOYEE.IS_DEL `is_del`,
+ORGANIZATION_X_EMPLOYEE.MEDICAL_TEAM_ROLE_CODE `medical_team_role_code`,
+ORGANIZATION_X_EMPLOYEE.HOSPITAL_SOID `hospital_soid`,
+ORGANIZATION_X_EMPLOYEE.MODIFIED_AT `modified_at`,
+ORGANIZATION_X_EMPLOYEE.SEQ_NO `seq_no`,
+cast(0 as INTEGER) `lake_del_flag`,
+now() `lake_modified_at`
+from
+`ORGANIZATION_X_EMPLOYEE` `ORGANIZATION_X_EMPLOYEE`
+where
+ORGANIZATION_X_EMPLOYEE.MODIFIED_AT BETWEEN ${lowerbound} 
+AND ${upperbound}
+```
+

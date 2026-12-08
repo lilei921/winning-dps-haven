@@ -1,0 +1,4 @@
+interface:
+  display_name: "DF Job Auto Config"
+  short_description: "Login, model, export/add/update SQL, and save DataFactory job designs"
+  default_prompt: "Use $df-job-auto-config to login locally if needed, read DataFactory job designs, export ExecuteScript SQL with scripts/df_export_transform_sql.py, directly update DF transforms from HDW generator output with scripts/df_update_hdw_output_sql.py, add new ExecuteScript transforms with scripts/df_add_transform_sql.py after timestamped backup, update ExecuteScript SQL from local files with scripts/df_update_transform_sql.py after timestamped backup, or model and dry-run save payloads before any confirmed write."

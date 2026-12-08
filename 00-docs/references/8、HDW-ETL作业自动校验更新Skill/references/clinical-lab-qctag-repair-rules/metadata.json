@@ -1,0 +1,44 @@
+{
+  "source_files": [
+    "C:\\Users\\Administrator\\Desktop\\MEDTECH_LIS_QCTAG_SAMPLE_FLAG规则.md",
+    "C:\\Users\\Administrator\\Desktop\\MEDTECH_LIS_QCTAG_RPT_FLAG规则.md"
+  ],
+  "generated_at": "2026-06-14",
+  "knowledge_base": "clinical-lab-qctag-repair-rules",
+  "scope": [
+    "clinical-lab",
+    "LIS",
+    "quality-control-tags",
+    "DataFactory validation",
+    "HDW SQL repair",
+    "FLAG logic"
+  ],
+  "target_tables": [
+    "public.medtech_lis_qctag_sample",
+    "public.medtech_lis_qctag_rpt"
+  ],
+  "primary_source_tables": [
+    "ods_wn_lis.dv_qt_sample_list",
+    "ods_wn_lis.dv_qt_report_list"
+  ],
+  "related_source_tables": [
+    "ods_wn_lis.lis_result",
+    "ods_wn_lis.dv_qt_panic_list",
+    "ods_wn_lis.slave",
+    "public.basedata_organization"
+  ],
+  "flag_values": {
+    "98175": "yes/match/present",
+    "98176": "no/no-match/absent-or-unresolved"
+  },
+  "reusable_patterns": [
+    "missing source column replacement through validated detail table",
+    "EXISTS for one-to-many detail flags",
+    "non-zero status flag handling after value distribution check",
+    "prefix-coded reason classification",
+    "composite flag decomposition",
+    "hardcoded 98176 gap classification",
+    "insert/select column-count validation",
+    "post-DF-overwrite result verification"
+  ]
+}

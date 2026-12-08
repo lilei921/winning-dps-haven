@@ -1,0 +1,159 @@
+{
+  "active_profile": "test",
+  "profiles": {
+    "test": {
+      "name": "测试环境",
+      "datasource": {
+        "timeout": 60,
+        "data_sources": {
+          "odr": {
+            "name": "ODR",
+            "db_type": "postgresql",
+            "host": "",
+            "port": 5432,
+            "database": "",
+            "username": "",
+            "password": "",
+            "schema": "",
+            "connect_timeout": 10,
+            "sslmode": "",
+            "enabled": false,
+            "table_schema_overrides": {}
+          },
+          "hdw_ods": {
+            "name": "HDW/ODS",
+            "db_type": "postgresql",
+            "host": "",
+            "port": 5432,
+            "database": "",
+            "username": "",
+            "password": "",
+            "schema": "",
+            "connect_timeout": 10,
+            "sslmode": "",
+            "enabled": false,
+            "table_schema_overrides": {}
+          },
+          "datafactory": {
+            "name": "DF 数据库",
+            "db_type": "postgresql",
+            "host": "",
+            "port": 5432,
+            "database": "",
+            "username": "",
+            "password": "",
+            "schema": "",
+            "connect_timeout": 10,
+            "sslmode": "",
+            "enabled": false,
+            "table_schema_overrides": {}
+          }
+        },
+        "layer_routes": {
+          "ADS": "odr",
+          "DWS": "odr",
+          "HDW": "hdw_ods",
+          "ODS": "hdw_ods"
+        }
+      },
+      "script_source": {
+        "bi_host": "127.0.0.1:8090",
+        "bi_username": "",
+        "bi_password": "",
+        "quality_host": "",
+        "quality_username": "",
+        "quality_password": "",
+        "performance_host": "",
+        "performance_username": "",
+        "performance_password": "",
+        "df_host": "127.0.0.1:19033",
+        "df_username": "",
+        "df_password": "",
+        "timeout": 600,
+        "refresh_latest_scripts": true,
+        "never_refresh_source_sql": false,
+        "optimize_generated_sql": true,
+        "source_sql_dir": "source_sql/test",
+        "indicator_definition_source": "auto",
+        "atomic_sql_sheet": "原子指标清单"
+      }
+    },
+    "prod": {
+      "name": "生产环境",
+      "datasource": {
+        "timeout": 60,
+        "data_sources": {
+          "odr": {
+            "name": "ODR",
+            "db_type": "postgresql",
+            "host": "",
+            "port": 5432,
+            "database": "",
+            "username": "",
+            "password": "",
+            "schema": "",
+            "connect_timeout": 10,
+            "sslmode": "",
+            "enabled": false,
+            "table_schema_overrides": {}
+          },
+          "hdw_ods": {
+            "name": "HDW/ODS",
+            "db_type": "postgresql",
+            "host": "",
+            "port": 5432,
+            "database": "",
+            "username": "",
+            "password": "",
+            "schema": "",
+            "connect_timeout": 10,
+            "sslmode": "",
+            "enabled": false,
+            "table_schema_overrides": {}
+          },
+          "datafactory": {
+            "name": "DF 数据库",
+            "db_type": "postgresql",
+            "host": "",
+            "port": 5432,
+            "database": "",
+            "username": "",
+            "password": "",
+            "schema": "",
+            "connect_timeout": 10,
+            "sslmode": "",
+            "enabled": false,
+            "table_schema_overrides": {}
+          }
+        },
+        "layer_routes": {
+          "ADS": "odr",
+          "DWS": "odr",
+          "HDW": "hdw_ods",
+          "ODS": "hdw_ods"
+        }
+      },
+      "script_source": {
+        "bi_host": "127.0.0.1:8090",
+        "bi_username": "",
+        "bi_password": "",
+        "quality_host": "",
+        "quality_username": "",
+        "quality_password": "",
+        "performance_host": "",
+        "performance_username": "",
+        "performance_password": "",
+        "df_host": "127.0.0.1:19033",
+        "df_username": "",
+        "df_password": "",
+        "timeout": 600,
+        "refresh_latest_scripts": true,
+        "never_refresh_source_sql": false,
+        "optimize_generated_sql": true,
+        "source_sql_dir": "source_sql/prod",
+        "indicator_definition_source": "auto",
+        "atomic_sql_sheet": "原子指标清单"
+      }
+    }
+  }
+}

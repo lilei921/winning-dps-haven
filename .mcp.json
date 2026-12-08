@@ -12,7 +12,7 @@
       "type": "http",
       "url": "http://172.17.0.150/dataintegration/mcp",
       "headers": {
-        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2Njk2NjIzMzg1LCJleHAiOjE3OTY3ODMwMjN9.2MFLa-d5AELzKgqE-nRnk9SLUlxqifKF15NhmeI1z0qa8hs_Rb4MZA3b9E1MzUTxmVrRgN7f9hyRVXu8CjQ7Pg",
+        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2NzI4NDY4ODcxLCJleHAiOjE3OTY4MTQ4Njh9.7PFtI9GFnasasdROTglDEML6ywFXl5jmco5XITXVlmBefYKgJnKX69y8C_ajjZJVKvGqMpj8BOPKEQazKcu5Qw",
         "Accept-system-org": "531834332663808"
       }
     }

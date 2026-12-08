@@ -1,0 +1,5648 @@
+﻿画布名称,画布ID,screen_id,关联画布配置指标代码,关联画布配置指标名称,原子指标代码,原子指标名称,是否补录类,指标类型,事实表,度量值,ADS状态,ADS脚本信息,DWS状态,DWS脚本信息,HDW状态,HDW脚本信息,ODS状态,ODS脚本信息,错误信息,脚本文件
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080055_1,标本类型错误率,HSI08080036_1,类型不符合要求的标本数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080036_1 (类型不符合要求的标本数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj AND speci_type_error_flag in (1);
+",已生成,"-- 指标：HSI08080036_1 (类型不符合要求的标本数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SPECI_TYPE_ERROR_FLAG in (1)
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080036_1 (类型不符合要求的标本数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND CASE WHEN MEDTECH_LIS_QCTAG_SAMPLE.MULTI_FLAG = '98175' THEN 1 WHEN MEDTECH_LIS_QCTAG_SAMPLE.MULTI_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND NULL BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080036_1 (类型不符合要求的标本数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND CASE WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.MULTI_FLAG = '98175' THEN 1 WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.MULTI_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND NULL BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080036_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080055_1,标本类型错误率,HSI08080037_1,标本采集数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080037_1 (标本采集数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080037_1 (标本采集数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080037_1 (标本采集数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND NULL BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080037_1 (标本采集数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND NULL BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080037_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080056_1,标本容器错误率,HSI08080038_1,采集容器不符合要求的标本数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080038_1 (采集容器不符合要求的标本数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj AND speci_type_error_flag in (1);
+",已生成,"-- 指标：HSI08080038_1 (采集容器不符合要求的标本数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SPECI_TYPE_ERROR_FLAG in (1)
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080038_1 (采集容器不符合要求的标本数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND CASE WHEN MEDTECH_LIS_QCTAG_SAMPLE.MULTI_FLAG = '98175' THEN 1 WHEN MEDTECH_LIS_QCTAG_SAMPLE.MULTI_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND NULL BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080038_1 (采集容器不符合要求的标本数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND CASE WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.MULTI_FLAG = '98175' THEN 1 WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.MULTI_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND NULL BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080038_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080056_1,标本容器错误率,HSI08080037_1,标本采集数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080037_1 (标本采集数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080037_1 (标本采集数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080037_1 (标本采集数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND NULL BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080037_1 (标本采集数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND NULL BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080037_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080057_1,标本采集量错误率,HSI08080039_1,采集量不符合要求的标本数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080039_1 (采集量不符合要求的标本数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj AND speci_type_error_flag in (1);
+",已生成,"-- 指标：HSI08080039_1 (采集量不符合要求的标本数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SPECI_TYPE_ERROR_FLAG in (1)
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080039_1 (采集量不符合要求的标本数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND CASE WHEN MEDTECH_LIS_QCTAG_SAMPLE.MULTI_FLAG = '98175' THEN 1 WHEN MEDTECH_LIS_QCTAG_SAMPLE.MULTI_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND NULL BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080039_1 (采集量不符合要求的标本数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND CASE WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.MULTI_FLAG = '98175' THEN 1 WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.MULTI_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND NULL BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080039_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080057_1,标本采集量错误率,HSI08080037_1,标本采集数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080037_1 (标本采集数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080037_1 (标本采集数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080037_1 (标本采集数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND NULL BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080037_1 (标本采集数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND NULL BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080037_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080058_1,血培养污染率,HSI08080040_1,污染的血培养套数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080040_1 (污染的血培养套数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode_group_key) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj AND hemoculture_fail_flag in (1);
+",已生成,"-- 指标：HSI08080040_1 (污染的血培养套数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE_GROUP_KEY) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.HEMOCULTURE_FAIL_FLAG in (1)
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080040_1 (污染的血培养套数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+-- 口径等价改写：DIM_LIS_BARCODE_GROUP.BARCODE_GROUP_KEY 由维表序列生成、HDW 无法复现，按业务确认改为 BARCODE_GROUP_NO 等价去重
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE_GROUP_NO) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND CASE WHEN MEDTECH_LIS_QCTAG_SAMPLE.HEMOCULTURE_FAIL_FLAG = '98175' THEN 1 WHEN MEDTECH_LIS_QCTAG_SAMPLE.HEMOCULTURE_FAIL_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND MEDTECH_LIS_QCTAG_SAMPLE.SIGN_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080040_1 (污染的血培养套数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE_GROUP_NO) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND CASE WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.HEMOCULTURE_FAIL_FLAG = '98175' THEN 1 WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.HEMOCULTURE_FAIL_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.SIGN_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-214506-f8dc8a7c/sg/page/sql/HSI08080040_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080058_1,血培养污染率,HSI08080041_1,血培养套数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080041_1 (血培养套数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode_group_key) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080041_1 (血培养套数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE_GROUP_KEY) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080041_1 (血培养套数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+-- 口径等价改写：DIM_LIS_BARCODE_GROUP.BARCODE_GROUP_KEY 由维表序列生成、HDW 无法复现，按业务确认改为 BARCODE_GROUP_NO 等价去重
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE_GROUP_NO) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND MEDTECH_LIS_QCTAG_SAMPLE.SIGN_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080041_1 (血培养套数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE_GROUP_NO) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.SIGN_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-214506-f8dc8a7c/sg/page/sql/HSI08080041_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080059_1,抗凝标本凝集率,HSI08080042_1,凝集的抗凝标本数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080042_1 (凝集的抗凝标本数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj AND anticoagulant_flag in (1);
+",已生成,"-- 指标：HSI08080042_1 (凝集的抗凝标本数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.ANTICOAGULANT_FLAG in (1)
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080042_1 (凝集的抗凝标本数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND CASE WHEN MEDTECH_LIS_QCTAG_SAMPLE.HEMOCULTURE_FAIL_FLAG = '98175' THEN 1 WHEN MEDTECH_LIS_QCTAG_SAMPLE.HEMOCULTURE_FAIL_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND NULL BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080042_1 (凝集的抗凝标本数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND CASE WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.HEMOCULTURE_FAIL_FLAG = '98175' THEN 1 WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.HEMOCULTURE_FAIL_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND NULL BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080042_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080059_1,抗凝标本凝集率,HSI08080043_1,需抗凝的标本数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080043_1 (需抗凝的标本数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj AND anticoagulant_flag in (1);
+",已生成,"-- 指标：HSI08080043_1 (需抗凝的标本数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.ANTICOAGULANT_FLAG in (1)
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080043_1 (需抗凝的标本数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND CASE WHEN MEDTECH_LIS_QCTAG_SAMPLE.HEMOCULTURE_FAIL_FLAG = '98175' THEN 1 WHEN MEDTECH_LIS_QCTAG_SAMPLE.HEMOCULTURE_FAIL_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND NULL BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080043_1 (需抗凝的标本数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND CASE WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.HEMOCULTURE_FAIL_FLAG = '98175' THEN 1 WHEN TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.HEMOCULTURE_FAIL_FLAG = '98176' THEN 0 ELSE NULL END in (1)
+  AND NULL BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080043_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080060_1,标本拒收率,HSI08080044_1,拒收的标本数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080044_1 (拒收的标本数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj AND reject_flag in (1);
+",已生成,"-- 指标：HSI08080044_1 (拒收的标本数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND reject_flag in (1)
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080044_1 (拒收的标本数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND reject_flag in (1)
+  AND NULL BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080044_1 (拒收的标本数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND reject_flag in (1)
+  AND NULL BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080044_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080060_1,标本拒收率,HSI08080037_1,标本采集数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080037_1 (标本采集数)
+-- 表名：ads_medtech_lis_qc_sample_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT barcode) molecule_value from ads_medtech_lis_qc_sample_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080037_1 (标本采集数)
+-- 表名：DWS_MEDTECH_LIS_QC_SAMPLE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_MEDTECH_LIS_QC_SAMPLE_D.BARCODE) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_SAMPLE_D DWS_MEDTECH_LIS_QC_SAMPLE_D
+WHERE DWS_MEDTECH_LIS_QC_SAMPLE_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_QC_SAMPLE_D.SIGN_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080037_1 (标本采集数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_SAMPLE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT MEDTECH_LIS_QCTAG_SAMPLE.BARCODE) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_SAMPLE MEDTECH_LIS_QCTAG_SAMPLE
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = MEDTECH_LIS_REPORT.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = MEDTECH_LIS_REPORT.PERSON_ID
+    AND CAST(MEDTECH_LIS_QCTAG_SAMPLE.SYS_SOID AS varchar) = CAST(MEDTECH_LIS_REPORT.SYS_SOID AS varchar)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.MEDTECH_RPT_ID = MEDTECH_LIS_REPORT.MEDTECH_RPT_ID
+LEFT JOIN INP_RECORD INP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD 
+    ON MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_SAMPLE.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_SAMPLE.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_SAMPLE.IS_DEL = 0
+  AND NULL BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080037_1 (标本采集数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_SAMPLE 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT AS (
+SELECT
+CAST(dept.deptid AS varchar) AS deptid_text,
+dept.hospitalcode,
+dept.deptcode,
+dept.deptname,
+dept.lake_modified_at,
+dept.lake_del_flag
+FROM ods_wn_lis.sys_dept dept
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+'WN_LIS' AS sys_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+),
+TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL AS (
+SELECT
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END AS lis_qctag_sample_id,
+COALESCE(t.txm,
+     '') AS barcode,
+t.srctxm AS source_barcode,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_id,
+COALESCE(t.qt_work_group_code,
+     '') AS qt_work_group_no,
+t.qt_work_group_name AS qt_work_group_name,
+t.mainsamplecode AS specimen_type_id,
+t.mainsamplecode AS specimen_type_no,
+t.mainsamplename AS specimen_type_name,
+t.sampledesccode AS sample_desc_id,
+t.sampledesccode AS sample_desc_no,
+t.sampledescname AS sample_desc_name,
+COALESCE(t.patientid,
+     '') AS person_id,
+t.empiid AS empi_id,
+CASE 
+WHEN COALESCE(t.yexh,
+     '') != '' 
+THEN '98175' 
+ELSE '98176' 
+END AS baby_flag,
+t.yexh AS newborn_no,
+t.patpropcode AS pat_prop_id,
+t.patpropcode AS pat_prop_no,
+t.patpropname AS pat_prop_name,
+t.qt_pattype_code AS qt_pat_type_no,
+t.qt_pattype_name AS qt_pat_type_name,
+t.m_phone AS phone,
+t.address AS contact_addr_detail,
+COALESCE(t.cureno,
+     '') AS encounter_id,
+CASE t.wardorregname
+WHEN '门诊' 
+THEN '138138'
+WHEN '急诊' 
+THEN '138139'
+WHEN '体检' 
+THEN '138140'
+WHEN '住院' 
+THEN '145235'
+WHEN '家床' 
+THEN '145236'
+ELSE '138141'
+END AS encounter_type_code,
+enc_type_vs.value_no AS encounter_type_no,
+enc_type_vs.value_desc AS encounter_type_name,
+t.hospno AS omrn,
+t.hisapplyno AS his_req_no,
+t.collectpartcode AS sampled_position_code,
+t.collectpartname AS sampled_position_name,
+t.collectsource AS collect_source,
+t.collecttype AS collect_type,
+t.cxbatchno AS bind_batch_no,
+t.bargroupno AS barcode_group_no,
+CASE 
+WHEN COALESCE(t.qt_sample_status,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unbind_flag,
+t.cxsj AS bind_at,
+t.sampleplace AS sample_place_no,
+t.sampleplacename AS sample_place_name,
+CASE 
+WHEN COALESCE(t.hasupdatedrawdate,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS sample_mod_flag,
+t.drawdate AS sampled_at,
+NULL::varchar(64) AS bc_set_no,
+t.nurseconfirmbatchno AS nurse_confirm_batch_no,
+t.nurseconfirmdate AS nurse_confirm_at,
+t.workerbatchno AS attendant_batch_no,
+t.workerdate AS attendant_sign_at,
+t.workerdate2 AS attendant_confirm_at,
+t.qssj AS sign_at,
+t.qsbatchno AS sign_batch_no,
+t.qsxh::varchar AS sign_no,
+t.splitdate AS split_at,
+t.groupbarcount::numeric(9,
+    2) AS group_barcode_count,
+NULL::varchar(64) AS group_barcode_no,
+t.orderdate AS prescribed_at,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_id,
+COALESCE(sys_dept_req.deptcode,
+     t.applydeptcode) AS req_dept_no,
+t.applydeptname AS req_dept_name,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_id,
+COALESCE(sys_dept_ward.deptcode,
+     t.ward) AS req_ward_no,
+t.wardname AS req_ward_name,
+NULL::timestamp AS exec_at,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_id,
+COALESCE(sys_dept_exec.deptcode,
+     t.execdeptcode) AS exec_dept_no,
+t.execdeptname AS exec_dept_name,
+t.rkinstid::varchar AS inst_code_id,
+t.instgroupcode AS inst_group_id,
+t.instgroupcode AS inst_group_no,
+t.instgroupname AS inst_group_name,
+t.hisordercode AS his_charging_item_group_id,
+t.hisordercode AS his_charging_item_group_no,
+t.hisordername AS his_charging_item_group_name,
+t.groupitemcode AS labtest_item_group_no,
+t.chargeamount AS charge_amount,
+CASE 
+WHEN COALESCE(t.qt_sample_flag,
+     0) = -1 
+THEN '98175' 
+ELSE '98176' 
+END AS unqual_spc_flag,
+t.qt_reason_type AS unqual_reason_type,
+t.qt_reason_typename AS unqual_reason_type_name,
+t.qt_reason_info AS unqual_reason_info,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(02)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS speci_type_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(03)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS container_error_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(04)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS volumn_error_flag,
+CASE 
+WHEN COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(06)([^0-9]|$)' 
+AND COALESCE(t.needantifreezing,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS anticoagulant_fail_flag,
+CASE 
+WHEN COALESCE(t.barexamname,
+     '') LIKE '%血培养%' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(05)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS hemoculture_fail_flag,
+CASE 
+WHEN COALESCE(t.mjzbz,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS urgent_flag,
+CASE 
+WHEN COALESCE(t.biohazardflag,
+     0) = 1 
+THEN '98175' 
+ELSE '98176' 
+END AS infect_disease_flag,
+NULL::varchar(8) AS lab_dept_flag,
+CASE 
+WHEN COALESCE(t.multiflag,
+     0) != 0 
+THEN '98175' 
+ELSE '98176' 
+END AS multi_flag,
+COALESCE(t.multiflag,
+     0)::varchar AS multi_type,
+t.specexamgroupcode AS unqual_spc_group_id,
+t.specexamgroupcode AS unqual_spc_group_no,
+t.specexamgroupname AS unqual_spc_group_name,
+t.qt_operate_time AS operated_at,
+t.qt_operate_type AS qt_operate_type,
+(
+SELECT r.pubdatetime 
+FROM ods_wn_lis.dv_qt_report_list r
+WHERE r.applyno = t.applyno 
+AND r.hospitalcode = t.hospitalcode
+LIMIT 1) AS publish_at,
+t.remark AS memo,
+t.srclab AS ref_inst_code,
+t.targetlab AS test_inst_code,
+NULL::varchar(64) AS current_status,
+t.hospitalcode AS hospital_area_id,
+t.hospitalcode AS hospital_area_no,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+bop.id AS hospital_soid,
+'WN_LIS' AS sys_soid,
+COALESCE(t.lake_del_flag,
+     0)::smallint AS is_del,
+NOW() AS created_at,
+NOW() AS modified_at,
+NOW() AS local_table_created_at,
+t.lake_modified_at AS source_table_created_at,
+t.applyno::varchar AS medtech_rpt_id,
+t.samplecode AS specimen_id,
+t.samplecode AS specimen_no,
+t.samplename AS specimen_name,
+t.groupitemcode AS group_item_group_no,
+t.groupitemname AS group_item_group_name,
+t.serialno::integer AS serial_no,
+case when t.drawdate IS NOT NULL 
+AND t.samplename IN ('血清',
+     '全血',
+     '血浆',
+     '血液') 
+THEN '98175' 
+ELSE '98176' 
+END AS iv_spec_collect_flag,
+CASE 
+WHEN t.qt_reason_type ~ '(^|[^0-9])(01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|20|21|22|23|24|90)([^0-9]|$)' 
+THEN '98175' 
+ELSE '98176' 
+END AS spec_error_flag
+FROM ods_wn_lis.dv_qt_sample_list t
+LEFT JOIN public.value_set enc_type_vs
+ON 
+CASE
+WHEN t.wardorregname = '门诊' 
+THEN '138138'
+WHEN t.wardorregname = '急诊' 
+THEN '138139'
+WHEN t.wardorregname = '体检' 
+THEN '138140'
+WHEN t.wardorregname = '住院' 
+THEN '145235'
+WHEN t.wardorregname = '家床' 
+THEN '145236'
+ELSE '138141'
+END = enc_type_vs.value_id
+AND enc_type_vs.code_system_id = '97746'
+AND enc_type_vs.is_del = '0'
+LEFT JOIN public.basedata_organization bop ON (t.hospitalcode = bop.code) 
+AND bop.is_del = '0'
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_req
+ON t.applydeptcode = sys_dept_req.deptid_text
+AND t.hospitalcode = sys_dept_req.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_ward
+ON t.ward = sys_dept_ward.deptid_text
+AND t.hospitalcode = sys_dept_ward.hospitalcode
+LEFT JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT sys_dept_exec
+ON t.execdeptcode = sys_dept_exec.deptid_text
+AND t.hospitalcode = sys_dept_exec.hospitalcode
+WHERE EXISTS (
+SELECT 1
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN m
+WHERE 
+CASE 
+WHEN (t.qt_work_group_code IS NULL 
+OR t.qt_pattype_code IS NULL 
+OR t.txm IS NULL)
+THEN concat_ws('_',
+     t.serialno::varchar,
+     t.orderno)
+ELSE concat_ws('_',
+     t.serialno::varchar,
+     t.txm,
+     t.qt_pattype_code,
+     t.qt_work_group_code)
+END = m.lis_qctag_sample_id
+AND 'WN_LIS' = m.sys_soid
+AND COALESCE(bop.parent_id,
+     bop.id) = m.hosp_scope_soid
+)
+
+OR EXISTS (
+SELECT 1 
+FROM ods_wn_lis.dv_qt_report_list report_inc
+WHERE report_inc.applyno = t.applyno
+AND report_inc.hospitalcode = t.hospitalcode
+
+)
+OR EXISTS (
+SELECT 1 
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_00_DEPT dept_inc
+WHERE dept_inc.hospitalcode = t.hospitalcode
+AND dept_inc.deptid_text IN (t.applydeptcode,
+     t.ward,
+     t.execdeptcode)
+
+)
+)
+
+SELECT COUNT(DISTINCT TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.BARCODE) ODS_VALUE
+FROM TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL
+INNER JOIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN
+ON CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.lis_qctag_sample_id AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.lis_qctag_sample_id AS varchar)
+AND TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.sys_soid = 'WN_LIS'
+AND CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.hosp_scope_soid AS varchar) = CAST(TMP_MEDTECH_LIS_QCTAG_SAMPLE_MAIN.hosp_scope_soid AS varchar)
+  WHERE TMP_MEDTECH_LIS_QCTAG_SAMPLE_FINAL.IS_DEL = 0
+  AND NULL BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080037_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080061_1,室内质控项目开展率,HSI03031566_1,开展室内质控的检验项目数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03031566_1 (开展室内质控的检验项目数)
+-- 表名：ads_medtech_lis_qc_item_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT qc_item_id) molecule_value from ads_medtech_lis_qc_item_d a WHERE time_key between @kssj and @jssj AND lab_dept_flag in (1) AND iqc_done_flag in (1) AND iqc_req_flag in (1);
+",已生成,"-- 指标：HSI03031566_1 (开展室内质控的检验项目数)
+-- 表名：DWS_MEDTECH_LIS_ITEM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT CONCAT(DWS_MEDTECH_LIS_ITEM_D.ITEM_ID, '_', DWS_MEDTECH_LIS_ITEM_D.INST_NO)) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_ITEM_D DWS_MEDTECH_LIS_ITEM_D
+WHERE DWS_MEDTECH_LIS_ITEM_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_ITEM_D.LAB_DEPT_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.IQC_DONE_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.IQC_REQ_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: HDW 生成失败：dws层时间字段SNAPSHOT_AT给的是NOW()，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215111-2f511e49/sg/page/sql/HSI03031566_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080061_1,室内质控项目开展率,HSI08080045_1,应开展检验项目数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080045_1 (应开展检验项目数)
+-- 表名：ads_medtech_lis_qc_item_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT qc_item_id) molecule_value from ads_medtech_lis_qc_item_d a WHERE time_key between @kssj and @jssj AND lab_dept_flag in (1) AND iqc_req_flag in (1);
+",已生成,"-- 指标：HSI08080045_1 (应开展检验项目数)
+-- 表名：DWS_MEDTECH_LIS_ITEM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT CONCAT(DWS_MEDTECH_LIS_ITEM_D.ITEM_ID, '_', DWS_MEDTECH_LIS_ITEM_D.INST_NO)) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_ITEM_D DWS_MEDTECH_LIS_ITEM_D
+WHERE DWS_MEDTECH_LIS_ITEM_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_ITEM_D.LAB_DEPT_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.IQC_REQ_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: HDW 生成失败：dws层时间字段SNAPSHOT_AT给的是NOW()，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215111-2f511e49/sg/page/sql/HSI08080045_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080062_1,室内质控项目变异系数不合格率,HSI08080046_1,室内质控变异系数高于要求的检验项目数,,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080046_1 (室内质控变异系数高于要求的检验项目数)
+-- 表名：ads_medtech_lis_iqc_cv_item_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT qc_item_id) molecule_value from ads_medtech_lis_iqc_cv_item_d a WHERE time_key between @kssj and @jssj AND lab_dept_flag in (1) AND iqc_req_flag in (1) AND cv_need_flag in (1) AND cv_over_flag in (1);
+",已生成,"-- 指标：HSI08080046_1 (室内质控变异系数高于要求的检验项目数)
+-- 表名：DWS_MEDTECH_LIS_IQC_CV_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT CONCAT(DWS_MEDTECH_LIS_IQC_CV_D.ITEM_ID, '_', DWS_MEDTECH_LIS_IQC_CV_D.INST_ID)) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_IQC_CV_D DWS_MEDTECH_LIS_IQC_CV_D
+WHERE COALESCE(DWS_MEDTECH_LIS_IQC_CV_D.IS_DEL, 0) = 0
+  AND DWS_MEDTECH_LIS_IQC_CV_D.STAT_DATE_AT BETWEEN @kssj AND @jssj
+HAVING MAX(DWS_MEDTECH_LIS_IQC_CV_D.LAB_DEPT_FLAG) in (1) AND MAX(DWS_MEDTECH_LIS_IQC_CV_D.IQC_REQ_FLAG) in (1) AND MAX(DWS_MEDTECH_LIS_IQC_CV_D.CV_NEED_FLAG) in (1) AND MAX(DWS_MEDTECH_LIS_IQC_CV_D.CV_OVER_FLAG) in (1);",未生成,,未生成,,"HDW: HDW SQL 静态校验失败：派生表 T 未输出外层引用字段 REPORT_DETAIL_ID, INST_NO, HOSP_SCOPE_SOID, SYS_SOID; ODS: 生成函数未返回 ODS SQL",/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215111-2f511e49/sg/page/sql/HSI08080046_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080062_1,室内质控项目变异系数不合格率,HSI08080047_1,有室内质控变异系数要求的检验项目数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080047_1 (有室内质控变异系数要求的检验项目数)
+-- 表名：ads_medtech_lis_qc_item_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT qc_item_id) molecule_value from ads_medtech_lis_qc_item_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080047_1 (有室内质控变异系数要求的检验项目数)
+-- 表名：DWS_MEDTECH_LIS_ITEM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT CONCAT(DWS_MEDTECH_LIS_ITEM_D.ITEM_ID, '_', DWS_MEDTECH_LIS_ITEM_D.INST_NO)) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_ITEM_D DWS_MEDTECH_LIS_ITEM_D
+WHERE DWS_MEDTECH_LIS_ITEM_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_ITEM_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: HDW 生成失败：dws层时间字段SNAPSHOT_AT给的是NOW()，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215111-2f511e49/sg/page/sql/HSI08080047_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080064_1,检验项目替代评价方法使用率,HSI08080049_1,使用替代评价方法的无室间质评计划检验项目数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080049_1 (使用替代评价方法的无室间质评计划检验项目数)
+-- 表名：ads_medtech_lis_qc_item_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT qc_item_id) molecule_value from ads_medtech_lis_qc_item_d a WHERE time_key between @kssj and @jssj AND iqc_req_flag in (1) AND no_eqc_flag in (1) AND alt_evaluation_flag in (1) AND lab_dept_flag in (1);
+",已生成,"-- 指标：HSI08080049_1 (使用替代评价方法的无室间质评计划检验项目数)
+-- 表名：DWS_MEDTECH_LIS_ITEM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT CONCAT(DWS_MEDTECH_LIS_ITEM_D.ITEM_ID, '_', DWS_MEDTECH_LIS_ITEM_D.INST_NO)) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_ITEM_D DWS_MEDTECH_LIS_ITEM_D
+WHERE DWS_MEDTECH_LIS_ITEM_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_ITEM_D.IQC_REQ_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.NO_EQC_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.ALT_EVALUATION_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.LAB_DEPT_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: HDW 生成失败：dws层时间字段SNAPSHOT_AT给的是NOW()，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215111-2f511e49/sg/page/sql/HSI08080049_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080064_1,检验项目替代评价方法使用率,HSI08080050_1,无室间质评计划检验项目数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080050_1 (无室间质评计划检验项目数)
+-- 表名：ads_medtech_lis_qc_item_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT qc_item_id) molecule_value from ads_medtech_lis_qc_item_d a WHERE time_key between @kssj and @jssj AND lab_dept_flag in (1) AND iqc_req_flag in (1) AND no_eqc_flag in (1);
+",已生成,"-- 指标：HSI08080050_1 (无室间质评计划检验项目数)
+-- 表名：DWS_MEDTECH_LIS_ITEM_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT CONCAT(DWS_MEDTECH_LIS_ITEM_D.ITEM_ID, '_', DWS_MEDTECH_LIS_ITEM_D.INST_NO)) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_ITEM_D DWS_MEDTECH_LIS_ITEM_D
+WHERE DWS_MEDTECH_LIS_ITEM_D.IS_DEL = 0
+  AND DWS_MEDTECH_LIS_ITEM_D.LAB_DEPT_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.IQC_REQ_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.NO_EQC_FLAG in (1)
+  AND DWS_MEDTECH_LIS_ITEM_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: HDW 生成失败：dws层时间字段SNAPSHOT_AT给的是NOW()，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215111-2f511e49/sg/page/sql/HSI08080050_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080065_1,检验报告不正确率,HSI08080051_1,不正确的检验报告数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080051_1 (不正确的检验报告数)
+-- 表名：ads_medtech_lis_qc_report_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(incorrect_rpt_qty) molecule_value from ads_medtech_lis_qc_report_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080051_1 (不正确的检验报告数)
+-- 表名：DWS_MEDTECH_LIS_QC_REPORT_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(CASE WHEN INCORRECT_RPT_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_REPORT_D DWS_MEDTECH_LIS_QC_REPORT_D
+WHERE
+    DWS_MEDTECH_LIS_QC_REPORT_D.IS_DEL = 0
+  AND WNBI_DATE(DWS_MEDTECH_LIS_QC_REPORT_D.PUBLISH_AT) BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080051_1 (不正确的检验报告数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_REPORT_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(CASE WHEN MEDTECH_LIS_QCTAG_RPT.INCORRECT_RPT_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_RPT MEDTECH_LIS_QCTAG_RPT
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT ON MEDTECH_LIS_REPORT.MEDTECH_RPT_ID = MEDTECH_LIS_QCTAG_RPT.MEDTECH_RPT_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (MEDTECH_LIS_REPORT.HOSPITAL_SOID, MEDTECH_LIS_REPORT.HOSP_SCOPE_SOID)
+LEFT JOIN INP_RECORD INP_RECORD ON MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_RPT.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD ON MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_RPT.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_RPT.IS_DEL = 0
+  AND WNBI_DATE(COALESCE(MEDTECH_LIS_QCTAG_RPT.PUBLISH_AT, NULL)) BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080051_1 (不正确的检验报告数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+CASE
+WHEN t.qt_work_group_code IS NULL
+OR t.qt_pattype_code IS NULL
+THEN concat_ws('_',
+     CAST(t.serialno AS varchar),
+     CAST(t.applyno AS varchar))
+ELSE concat_ws(
+'_',
+CAST(t.serialno AS varchar),
+CAST(t.applyno AS varchar),
+t.qt_pattype_code,
+t.qt_work_group_code
+)
+END AS lis_qctag_rpt_id,
+t.serialno AS serial_no,
+t.applyno AS applyno,
+t.hospitalcode AS hospitalcode,
+t.subsyscode AS subsyscode,
+bop.id AS hospital_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+CASE
+WHEN t.subsyscode = 'BIS' 
+THEN 'WN_SX'
+ELSE 'WN_LIS'
+END AS sys_soid
+FROM ods_wn_lis.dv_qt_report_list t
+LEFT JOIN public.basedata_organization bop
+ON t.hospitalcode = bop.code
+AND bop.is_del = '0'
+LEFT JOIN ods_wn_lis.slave ss
+ON t.wardorreg = ss.slaveno
+AND t.hospitalcode = ss.hospitalcode
+AND t.subsyscode = ss.subsyscode
+AND ss.classcode = '病人类型'
+),
+TMP_MEDTECH_LIS_QCTAG_RPT_01_RPT AS (
+SELECT
+    t.pubdatetime AS PUBLISH_AT,
+    CASE
+WHEN COALESCE(t.lake_del_flag,
+     0) = 0
+AND t.recyclecontent LIKE '%回收原因%'
+THEN '98175'
+ELSE '98176'
+END AS INCORRECT_RPT_FLAG,
+    CAST(COALESCE(t.lake_del_flag,
+     0) AS smallint) AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_MAIN m
+INNER JOIN ods_wn_lis.dv_qt_report_list t
+ON m.serial_no = t.serialno
+AND m.applyno = t.applyno
+AND m.hospitalcode = t.hospitalcode
+),
+TMP_MEDTECH_LIS_QCTAG_RPT_FINAL AS (
+SELECT
+    b.publish_at AS PUBLISH_AT,
+    b.incorrect_rpt_flag AS INCORRECT_RPT_FLAG,
+    b.is_del AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_01_RPT b
+),
+TARGET_ROWS AS (
+SELECT
+    f.publish_at AS PUBLISH_AT,
+    f.incorrect_rpt_flag AS INCORRECT_RPT_FLAG,
+    f.is_del AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_FINAL f
+)
+SELECT sum(CASE WHEN TARGET_ROWS.INCORRECT_RPT_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND WNBI_DATE(COALESCE(TARGET_ROWS.PUBLISH_AT, NULL)) BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080051_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080065_1,检验报告不正确率,HSI03031576_1,检验报告数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03031576_1 (检验报告数)
+-- 表名：ads_medtech_lis_qc_report_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(medtech_rpt_qty) molecule_value from ads_medtech_lis_qc_report_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03031576_1 (检验报告数)
+-- 表名：DWS_MEDTECH_LIS_QC_REPORT_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(CASE WHEN MEDTECH_RPT_ID IS NOT NULL THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_REPORT_D DWS_MEDTECH_LIS_QC_REPORT_D
+WHERE
+    DWS_MEDTECH_LIS_QC_REPORT_D.IS_DEL = 0
+  AND WNBI_DATE(DWS_MEDTECH_LIS_QC_REPORT_D.PUBLISH_AT) BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03031576_1 (检验报告数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_REPORT_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(CASE WHEN MEDTECH_LIS_QCTAG_RPT.MEDTECH_RPT_ID IS NOT NULL THEN 1 ELSE 0 END) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_RPT MEDTECH_LIS_QCTAG_RPT
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT ON MEDTECH_LIS_REPORT.MEDTECH_RPT_ID = MEDTECH_LIS_QCTAG_RPT.MEDTECH_RPT_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (MEDTECH_LIS_REPORT.HOSPITAL_SOID, MEDTECH_LIS_REPORT.HOSP_SCOPE_SOID)
+LEFT JOIN INP_RECORD INP_RECORD ON MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_RPT.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD ON MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_RPT.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_RPT.IS_DEL = 0
+  AND WNBI_DATE(COALESCE(MEDTECH_LIS_QCTAG_RPT.PUBLISH_AT, NULL)) BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03031576_1 (检验报告数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+CASE
+WHEN t.qt_work_group_code IS NULL
+OR t.qt_pattype_code IS NULL
+THEN concat_ws('_',
+     CAST(t.serialno AS varchar),
+     CAST(t.applyno AS varchar))
+ELSE concat_ws(
+'_',
+CAST(t.serialno AS varchar),
+CAST(t.applyno AS varchar),
+t.qt_pattype_code,
+t.qt_work_group_code
+)
+END AS lis_qctag_rpt_id,
+t.serialno AS serial_no,
+t.applyno AS applyno,
+t.hospitalcode AS hospitalcode,
+t.subsyscode AS subsyscode,
+bop.id AS hospital_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+CASE
+WHEN t.subsyscode = 'BIS' 
+THEN 'WN_SX'
+ELSE 'WN_LIS'
+END AS sys_soid
+FROM ods_wn_lis.dv_qt_report_list t
+LEFT JOIN public.basedata_organization bop
+ON t.hospitalcode = bop.code
+AND bop.is_del = '0'
+LEFT JOIN ods_wn_lis.slave ss
+ON t.wardorreg = ss.slaveno
+AND t.hospitalcode = ss.hospitalcode
+AND t.subsyscode = ss.subsyscode
+AND ss.classcode = '病人类型'
+),
+TMP_MEDTECH_LIS_QCTAG_RPT_01_RPT AS (
+SELECT
+    CAST(t.applyno AS varchar) AS MEDTECH_RPT_ID,
+    t.pubdatetime AS PUBLISH_AT,
+    CAST(COALESCE(t.lake_del_flag,
+     0) AS smallint) AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_MAIN m
+INNER JOIN ods_wn_lis.dv_qt_report_list t
+ON m.serial_no = t.serialno
+AND m.applyno = t.applyno
+AND m.hospitalcode = t.hospitalcode
+),
+TMP_MEDTECH_LIS_QCTAG_RPT_FINAL AS (
+SELECT
+    b.medtech_rpt_id AS MEDTECH_RPT_ID,
+    b.publish_at AS PUBLISH_AT,
+    b.is_del AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_01_RPT b
+),
+TARGET_ROWS AS (
+SELECT
+    f.medtech_rpt_id AS MEDTECH_RPT_ID,
+    f.publish_at AS PUBLISH_AT,
+    f.is_del AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_FINAL f
+)
+SELECT sum(CASE WHEN TARGET_ROWS.MEDTECH_RPT_ID IS NOT NULL THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND WNBI_DATE(COALESCE(TARGET_ROWS.PUBLISH_AT, NULL)) BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI03031576_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080067_1,危急值通报及时率,HSI08080054_1,通报时间符合规定的检验危急值数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080054_1 (通报时间符合规定的检验危急值数)
+-- 表名：ads_medtech_lis_qc_report_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(critical_circulate_ontime_qty) molecule_value from ads_medtech_lis_qc_report_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080054_1 (通报时间符合规定的检验危急值数)
+-- 表名：DWS_MEDTECH_LIS_QC_REPORT_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(CASE WHEN CV_REPORT_ONTIME_ITEM_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_REPORT_D DWS_MEDTECH_LIS_QC_REPORT_D
+WHERE
+    DWS_MEDTECH_LIS_QC_REPORT_D.IS_DEL = 0
+  AND WNBI_DATE(DWS_MEDTECH_LIS_QC_REPORT_D.PUBLISH_AT) BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080054_1 (通报时间符合规定的检验危急值数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_REPORT_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(CASE WHEN MEDTECH_LIS_QCTAG_RPT.CV_REPORT_ONTIME_ITEM_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_RPT MEDTECH_LIS_QCTAG_RPT
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT ON MEDTECH_LIS_REPORT.MEDTECH_RPT_ID = MEDTECH_LIS_QCTAG_RPT.MEDTECH_RPT_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (MEDTECH_LIS_REPORT.HOSPITAL_SOID, MEDTECH_LIS_REPORT.HOSP_SCOPE_SOID)
+LEFT JOIN INP_RECORD INP_RECORD ON MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_RPT.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD ON MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_RPT.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_RPT.IS_DEL = 0
+  AND WNBI_DATE(COALESCE(MEDTECH_LIS_QCTAG_RPT.PUBLISH_AT, NULL)) BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080054_1 (通报时间符合规定的检验危急值数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+CASE
+WHEN t.qt_work_group_code IS NULL
+OR t.qt_pattype_code IS NULL
+THEN concat_ws('_',
+     CAST(t.serialno AS varchar),
+     CAST(t.applyno AS varchar))
+ELSE concat_ws(
+'_',
+CAST(t.serialno AS varchar),
+CAST(t.applyno AS varchar),
+t.qt_pattype_code,
+t.qt_work_group_code
+)
+END AS lis_qctag_rpt_id,
+t.serialno AS serial_no,
+t.applyno AS applyno,
+t.hospitalcode AS hospitalcode,
+t.subsyscode AS subsyscode,
+bop.id AS hospital_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+CASE
+WHEN t.subsyscode = 'BIS' 
+THEN 'WN_SX'
+ELSE 'WN_LIS'
+END AS sys_soid
+FROM ods_wn_lis.dv_qt_report_list t
+LEFT JOIN public.basedata_organization bop
+ON t.hospitalcode = bop.code
+AND bop.is_del = '0'
+LEFT JOIN ods_wn_lis.slave ss
+ON t.wardorreg = ss.slaveno
+AND t.hospitalcode = ss.hospitalcode
+AND t.subsyscode = ss.subsyscode
+AND ss.classcode = '病人类型'
+),
+TMP_MEDTECH_LIS_QCTAG_RPT_01_RPT AS (
+SELECT
+    t.pubdatetime AS PUBLISH_AT,
+    NULL::varchar(8) AS CV_REPORT_ONTIME_ITEM_FLAG,
+    CAST(COALESCE(t.lake_del_flag,
+     0) AS smallint) AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_MAIN m
+INNER JOIN ods_wn_lis.dv_qt_report_list t
+ON m.serial_no = t.serialno
+AND m.applyno = t.applyno
+AND m.hospitalcode = t.hospitalcode
+),
+TMP_MEDTECH_LIS_QCTAG_RPT_FINAL AS (
+SELECT
+    b.publish_at AS PUBLISH_AT,
+    b.cv_report_ontime_item_flag AS CV_REPORT_ONTIME_ITEM_FLAG,
+    b.is_del AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_01_RPT b
+),
+TARGET_ROWS AS (
+SELECT
+    f.publish_at AS PUBLISH_AT,
+    f.cv_report_ontime_item_flag AS CV_REPORT_ONTIME_ITEM_FLAG,
+    f.is_del AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_FINAL f
+)
+SELECT sum(CASE WHEN TARGET_ROWS.CV_REPORT_ONTIME_ITEM_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND WNBI_DATE(COALESCE(TARGET_ROWS.PUBLISH_AT, NULL)) BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080054_1_four_end_sql.md
+临床检验专业医疗质量控制指标11（202604.21新）-skills,518042260626219018,518042260626219008,HSI08080067_1,危急值通报及时率,HSI08080053_1,检验危急值上报数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080053_1 (检验危急值上报数)
+-- 表名：ads_medtech_lis_qc_report_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(critical_rpt_qty) molecule_value from ads_medtech_lis_qc_report_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080053_1 (检验危急值上报数)
+-- 表名：DWS_MEDTECH_LIS_QC_REPORT_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(CASE WHEN CRITICAL_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_MEDTECH_LIS_QC_REPORT_D DWS_MEDTECH_LIS_QC_REPORT_D
+WHERE
+    DWS_MEDTECH_LIS_QC_REPORT_D.IS_DEL = 0
+  AND WNBI_DATE(DWS_MEDTECH_LIS_QC_REPORT_D.PUBLISH_AT) BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080053_1 (检验危急值上报数)
+-- 数据来源：从 DWS 表 DWS_MEDTECH_LIS_QC_REPORT_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(CASE WHEN MEDTECH_LIS_QCTAG_RPT.CRITICAL_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM MEDTECH_LIS_QCTAG_RPT MEDTECH_LIS_QCTAG_RPT
+LEFT JOIN MEDTECH_LIS_REPORT MEDTECH_LIS_REPORT ON MEDTECH_LIS_REPORT.MEDTECH_RPT_ID = MEDTECH_LIS_QCTAG_RPT.MEDTECH_RPT_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (MEDTECH_LIS_REPORT.HOSPITAL_SOID, MEDTECH_LIS_REPORT.HOSP_SCOPE_SOID)
+LEFT JOIN INP_RECORD INP_RECORD ON MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_ID = INP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_RPT.PERSON_ID = INP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_TYPE_CODE = '145235'
+LEFT JOIN OUTP_RECORD OUTP_RECORD ON MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_ID = OUTP_RECORD.ENCOUNTER_ID
+    AND MEDTECH_LIS_QCTAG_RPT.PERSON_ID = OUTP_RECORD.PERSON_ID
+    AND MEDTECH_LIS_QCTAG_RPT.HOSP_SCOPE_SOID IN (OUTP_RECORD.HOSPITAL_SOID, OUTP_RECORD.HOSP_SCOPE_SOID)
+    AND MEDTECH_LIS_QCTAG_RPT.ENCOUNTER_TYPE_CODE IN ('138138', '138139')
+  WHERE MEDTECH_LIS_QCTAG_RPT.IS_DEL = 0
+  AND WNBI_DATE(COALESCE(MEDTECH_LIS_QCTAG_RPT.PUBLISH_AT, NULL)) BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080053_1 (检验危急值上报数)
+-- 数据来源：从旧 DataFactory 子作业 MEDTECH_LIS_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_MEDTECH_LIS_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+CASE
+WHEN t.qt_work_group_code IS NULL
+OR t.qt_pattype_code IS NULL
+THEN concat_ws('_',
+     CAST(t.serialno AS varchar),
+     CAST(t.applyno AS varchar))
+ELSE concat_ws(
+'_',
+CAST(t.serialno AS varchar),
+CAST(t.applyno AS varchar),
+t.qt_pattype_code,
+t.qt_work_group_code
+)
+END AS lis_qctag_rpt_id,
+t.serialno AS serial_no,
+t.applyno AS applyno,
+t.hospitalcode AS hospitalcode,
+t.subsyscode AS subsyscode,
+bop.id AS hospital_soid,
+COALESCE(bop.parent_id,
+     bop.id) AS hosp_scope_soid,
+CASE
+WHEN t.subsyscode = 'BIS' 
+THEN 'WN_SX'
+ELSE 'WN_LIS'
+END AS sys_soid
+FROM ods_wn_lis.dv_qt_report_list t
+LEFT JOIN public.basedata_organization bop
+ON t.hospitalcode = bop.code
+AND bop.is_del = '0'
+LEFT JOIN ods_wn_lis.slave ss
+ON t.wardorreg = ss.slaveno
+AND t.hospitalcode = ss.hospitalcode
+AND t.subsyscode = ss.subsyscode
+AND ss.classcode = '病人类型'
+),
+TMP_MEDTECH_LIS_QCTAG_RPT_01_RPT AS (
+SELECT
+    t.pubdatetime AS PUBLISH_AT,
+    CASE
+WHEN COALESCE(t.panicflag,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS CRITICAL_FLAG,
+    CAST(COALESCE(t.lake_del_flag,
+     0) AS smallint) AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_MAIN m
+INNER JOIN ods_wn_lis.dv_qt_report_list t
+ON m.serial_no = t.serialno
+AND m.applyno = t.applyno
+AND m.hospitalcode = t.hospitalcode
+),
+TMP_MEDTECH_LIS_QCTAG_RPT_FINAL AS (
+SELECT
+    b.publish_at AS PUBLISH_AT,
+    b.critical_flag AS CRITICAL_FLAG,
+    b.is_del AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_01_RPT b
+),
+TARGET_ROWS AS (
+SELECT
+    f.publish_at AS PUBLISH_AT,
+    f.critical_flag AS CRITICAL_FLAG,
+    f.is_del AS IS_DEL
+FROM TMP_MEDTECH_LIS_QCTAG_RPT_FINAL f
+)
+SELECT sum(CASE WHEN TARGET_ROWS.CRITICAL_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND WNBI_DATE(COALESCE(TARGET_ROWS.PUBLISH_AT, NULL)) BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0001/sg/batch/sql/HSI08080053_1_four_end_sql.md

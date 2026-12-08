@@ -1,0 +1,23 @@
+{
+  "bi_host": "127.0.0.1:8090",
+  "bi_username": "",
+  "bi_password": "",
+  "quality_host": "",
+  "quality_username": "",
+  "quality_password": "",
+  "performance_host": "",
+  "performance_username": "",
+  "performance_password": "",
+  "df_host": "127.0.0.1:19033",
+  "df_username": "",
+  "df_password": "",
+  "datafactory_org_id": "",
+  "datafactory_org_name": "",
+  "timeout": 600,
+  "refresh_latest_scripts": true,
+  "never_refresh_source_sql": false,
+  "optimize_generated_sql": true,
+  "source_sql_dir": "source_sql",
+  "indicator_definition_source": "auto",
+  "atomic_sql_sheet": "原子指标清单"
+}

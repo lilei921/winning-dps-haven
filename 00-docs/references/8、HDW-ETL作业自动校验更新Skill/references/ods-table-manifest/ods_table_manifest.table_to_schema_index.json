@@ -1,0 +1,2387 @@
+{
+  "aers_blfy_sx": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_blfy_sx",
+      "field_count": 115,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 23
+    }
+  ],
+  "aers_blfy_yp": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_blfy_yp",
+      "field_count": 98,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 149
+    }
+  ],
+  "aers_blfy_yp_yyxx": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_blfy_yp_yyxx",
+      "field_count": 33,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 279
+    }
+  ],
+  "aers_event": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_event",
+      "field_count": 754,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 323
+    }
+  ],
+  "aers_event_litigant": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_event_litigant",
+      "field_count": 38,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 1240
+    }
+  ],
+  "aers_eventitem": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_eventitem",
+      "field_count": 31,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 1289
+    }
+  ],
+  "aers_ywbl_hl_bbcw": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_ywbl_hl_bbcw",
+      "field_count": 48,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 1331
+    }
+  ],
+  "aers_ywbl_hl_ddzc": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_ywbl_hl_ddzc",
+      "field_count": 304,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 1411
+    }
+  ],
+  "aers_ywbl_hl_nmxyc": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_ywbl_hl_nmxyc",
+      "field_count": 38,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 1786
+    }
+  ],
+  "aers_ywbl_hl_sts": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_ywbl_hl_sts",
+      "field_count": 35,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 1835
+    }
+  ],
+  "aers_ywbl_hl_sy": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_ywbl_hl_sy",
+      "field_count": 33,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 1881
+    }
+  ],
+  "aers_ywbl_yl_fjhzcss": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_ywbl_yl_fjhzcss",
+      "field_count": 41,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 1925
+    }
+  ],
+  "aers_ywbl_yl_ss": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_ywbl_yl_ss",
+      "field_count": 60,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 1977
+    }
+  ],
+  "aers_ywblsj_hl": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_ywblsj_hl",
+      "field_count": 187,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 2058
+    }
+  ],
+  "aers_yydmk": [
+    {
+      "schema_name": "ods_blsj",
+      "qualified_table_name": "ods_blsj.aers_yydmk",
+      "field_count": 9,
+      "source_script": "ods_blsj.sql",
+      "table_definition_line": 2256
+    }
+  ],
+  "nsqi_aers_info": [
+    {
+      "schema_name": "ods_nms",
+      "qualified_table_name": "ods_nms.nsqi_aers_info",
+      "field_count": 24,
+      "source_script": "ods_nms.sql",
+      "table_definition_line": 23
+    }
+  ],
+  "nsqi_aers_pressure_sore": [
+    {
+      "schema_name": "ods_nms",
+      "qualified_table_name": "ods_nms.nsqi_aers_pressure_sore",
+      "field_count": 14,
+      "source_script": "ods_nms.sql",
+      "table_definition_line": 80
+    }
+  ],
+  "nsqi_aers_uex": [
+    {
+      "schema_name": "ods_nms",
+      "qualified_table_name": "ods_nms.nsqi_aers_uex",
+      "field_count": 10,
+      "source_script": "ods_nms.sql",
+      "table_definition_line": 118
+    }
+  ],
+  "nsqi_aers_ward": [
+    {
+      "schema_name": "ods_nms",
+      "qualified_table_name": "ods_nms.nsqi_aers_ward",
+      "field_count": 8,
+      "source_script": "ods_nms.sql",
+      "table_definition_line": 148
+    }
+  ],
+  "nsqi_schedule_class": [
+    {
+      "schema_name": "ods_nms",
+      "qualified_table_name": "ods_nms.nsqi_schedule_class",
+      "field_count": 18,
+      "source_script": "ods_nms.sql",
+      "table_definition_line": 174
+    }
+  ],
+  "appointment": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.appointment",
+      "field_count": 44,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 23
+    }
+  ],
+  "basic_data_mapping": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.basic_data_mapping",
+      "field_count": 19,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 78
+    }
+  ],
+  "call_action": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.call_action",
+      "field_count": 12,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 108
+    }
+  ],
+  "charging_item": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.charging_item",
+      "field_count": 94,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 131
+    }
+  ],
+  "charging_window": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.charging_window",
+      "field_count": 24,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 236
+    }
+  ],
+  "chart_item_value": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.chart_item_value",
+      "field_count": 50,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 271
+    }
+  ],
+  "chart_main": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.chart_main",
+      "field_count": 73,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 332
+    }
+  ],
+  "chart_main_class": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.chart_main_class",
+      "field_count": 37,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 416
+    }
+  ],
+  "cis_outpatient_encounter": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.cis_outpatient_encounter",
+      "field_count": 214,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 464
+    }
+  ],
+  "cli_diag": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.cli_diag",
+      "field_count": 27,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 689
+    }
+  ],
+  "cli_diag_code_system": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.cli_diag_code_system",
+      "field_count": 16,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 727
+    }
+  ],
+  "cli_diag_system_mapping": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.cli_diag_system_mapping",
+      "field_count": 14,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 754
+    }
+  ],
+  "clibasic_surg_enc_info": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.clibasic_surg_enc_info",
+      "field_count": 50,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 779
+    }
+  ],
+  "clinic_area": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.clinic_area",
+      "field_count": 16,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 840
+    }
+  ],
+  "clinic_desk": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.clinic_desk",
+      "field_count": 15,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 867
+    }
+  ],
+  "clinic_room": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.clinic_room",
+      "field_count": 14,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 893
+    }
+  ],
+  "clinical_document": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.clinical_document",
+      "field_count": 28,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 918
+    }
+  ],
+  "clinical_order": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.clinical_order",
+      "field_count": 86,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 957
+    }
+  ],
+  "clinical_order_item": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.clinical_order_item",
+      "field_count": 60,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1054
+    }
+  ],
+  "clinical_service": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.clinical_service",
+      "field_count": 51,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1125
+    }
+  ],
+  "clinical_service_medication": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.clinical_service_medication",
+      "field_count": 32,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1187
+    }
+  ],
+  "clinical_service_surgery": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.clinical_service_surgery",
+      "field_count": 27,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1230
+    }
+  ],
+  "code_system": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.code_system",
+      "field_count": 25,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1268
+    }
+  ],
+  "diagnosis_encounter": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.diagnosis_encounter",
+      "field_count": 15,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1304
+    }
+  ],
+  "diagnosis_principal": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.diagnosis_principal",
+      "field_count": 39,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1330
+    }
+  ],
+  "drug_order": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.drug_order",
+      "field_count": 33,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1380
+    }
+  ],
+  "emergency_outcome": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.emergency_outcome",
+      "field_count": 26,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1424
+    }
+  ],
+  "employee_info": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.employee_info",
+      "field_count": 38,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1461
+    }
+  ],
+  "emr_qc_bill": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.emr_qc_bill",
+      "field_count": 49,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1510
+    }
+  ],
+  "emr_record_content": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.emr_record_content",
+      "field_count": 21,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1570
+    }
+  ],
+  "emr_set": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.emr_set",
+      "field_count": 60,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1602
+    }
+  ],
+  "emr_template": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.emr_template",
+      "field_count": 52,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1673
+    }
+  ],
+  "emr_template_class": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.emr_template_class",
+      "field_count": 17,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1736
+    }
+  ],
+  "enc_subj_service": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.enc_subj_service",
+      "field_count": 46,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1764
+    }
+  ],
+  "ess_category": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.ess_category",
+      "field_count": 24,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1821
+    }
+  ],
+  "exam_attachment": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.exam_attachment",
+      "field_count": 27,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1856
+    }
+  ],
+  "exam_charge_item": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.exam_charge_item",
+      "field_count": 29,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1894
+    }
+  ],
+  "exam_encounter": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.exam_encounter",
+      "field_count": 19,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1934
+    }
+  ],
+  "exam_equipment": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.exam_equipment",
+      "field_count": 26,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 1964
+    }
+  ],
+  "exam_img_relationship": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.exam_img_relationship",
+      "field_count": 16,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2001
+    }
+  ],
+  "exam_register_item": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.exam_register_item",
+      "field_count": 19,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2028
+    }
+  ],
+  "exam_report": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.exam_report",
+      "field_count": 42,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2058
+    }
+  ],
+  "exam_task": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.exam_task",
+      "field_count": 98,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2111
+    }
+  ],
+  "exec_plan": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.exec_plan",
+      "field_count": 35,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2220
+    }
+  ],
+  "followup": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.followup",
+      "field_count": 21,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2266
+    }
+  ],
+  "frequency": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.frequency",
+      "field_count": 28,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2298
+    }
+  ],
+  "hospital_info": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.hospital_info",
+      "field_count": 17,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2337
+    }
+  ],
+  "inp_cli_order": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inp_cli_order",
+      "field_count": 137,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2365
+    }
+  ],
+  "inp_cli_order_item": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inp_cli_order_item",
+      "field_count": 144,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2513
+    }
+  ],
+  "inp_emr_section_data_element": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inp_emr_section_data_element",
+      "field_count": 29,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2668
+    }
+  ],
+  "inp_invoice": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inp_invoice",
+      "field_count": 46,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2708
+    }
+  ],
+  "inp_patient_enc_diagnosis": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inp_patient_enc_diagnosis",
+      "field_count": 60,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2765
+    }
+  ],
+  "inp_psychotropics_rec_info": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inp_psychotropics_rec_info",
+      "field_count": 25,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2836
+    }
+  ],
+  "inp_surgical_anesthesia_plan": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inp_surgical_anesthesia_plan",
+      "field_count": 25,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2872
+    }
+  ],
+  "inp_surgical_plan": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inp_surgical_plan",
+      "field_count": 100,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 2908
+    }
+  ],
+  "inpat_admission_certificate": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_admission_certificate",
+      "field_count": 55,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3019
+    }
+  ],
+  "inpat_admitted": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_admitted",
+      "field_count": 18,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3085
+    }
+  ],
+  "inpat_appointment": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_appointment",
+      "field_count": 22,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3114
+    }
+  ],
+  "inpat_bed_in_use": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_bed_in_use",
+      "field_count": 16,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3147
+    }
+  ],
+  "inpat_bed_trace": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_bed_trace",
+      "field_count": 31,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3174
+    }
+  ],
+  "inpat_certificate": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_certificate",
+      "field_count": 31,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3216
+    }
+  ],
+  "inpat_dept_trace": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_dept_trace",
+      "field_count": 14,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3258
+    }
+  ],
+  "inpat_discharge": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_discharge",
+      "field_count": 21,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3283
+    }
+  ],
+  "inpat_encounter_customer": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_encounter_customer",
+      "field_count": 37,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3315
+    }
+  ],
+  "inpat_encounter_maternity": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_encounter_maternity",
+      "field_count": 24,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3363
+    }
+  ],
+  "inpat_encounter_newborn": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_encounter_newborn",
+      "field_count": 25,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3398
+    }
+  ],
+  "inpat_health_condition": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_health_condition",
+      "field_count": 31,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3434
+    }
+  ],
+  "inpat_obs_delivery": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_obs_delivery",
+      "field_count": 72,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3476
+    }
+  ],
+  "inpat_obs_dlvr_detail": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_obs_dlvr_detail",
+      "field_count": 42,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3559
+    }
+  ],
+  "inpat_obs_dlvr_fetus": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_obs_dlvr_fetus",
+      "field_count": 124,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3612
+    }
+  ],
+  "inpat_register": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_register",
+      "field_count": 84,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3747
+    }
+  ],
+  "inpat_transfer": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpat_transfer",
+      "field_count": 35,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3842
+    }
+  ],
+  "inpatient_bed_service": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_bed_service",
+      "field_count": 31,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3888
+    }
+  ],
+  "inpatient_bill": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_bill",
+      "field_count": 23,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3930
+    }
+  ],
+  "inpatient_bill_detail": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_bill_detail",
+      "field_count": 133,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 3964
+    }
+  ],
+  "inpatient_consult_apply": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_consult_apply",
+      "field_count": 101,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4108
+    }
+  ],
+  "inpatient_consult_reply": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_consult_reply",
+      "field_count": 30,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4220
+    }
+  ],
+  "inpatient_contact": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_contact",
+      "field_count": 28,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4261
+    }
+  ],
+  "inpatient_emr_content": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_emr_content",
+      "field_count": 21,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4300
+    }
+  ],
+  "inpatient_emr_incomplete": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_emr_incomplete",
+      "field_count": 34,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4332
+    }
+  ],
+  "inpatient_emr_section": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_emr_section",
+      "field_count": 25,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4377
+    }
+  ],
+  "inpatient_emr_set": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_emr_set",
+      "field_count": 91,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4413
+    }
+  ],
+  "inpatient_encounter": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_encounter",
+      "field_count": 104,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4515
+    }
+  ],
+  "inpatient_insurance": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_insurance",
+      "field_count": 53,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4630
+    }
+  ],
+  "inpatient_medical_team": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_medical_team",
+      "field_count": 14,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4694
+    }
+  ],
+  "inpatient_participant": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_participant",
+      "field_count": 20,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4719
+    }
+  ],
+  "inpatient_record": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_record",
+      "field_count": 76,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4750
+    }
+  ],
+  "inpatient_rhb_diagnosis": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_rhb_diagnosis",
+      "field_count": 26,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4837
+    }
+  ],
+  "inpatient_rhb_record": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_rhb_record",
+      "field_count": 131,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 4874
+    }
+  ],
+  "inpatient_room": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_room",
+      "field_count": 19,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 5016
+    }
+  ],
+  "inpatient_settlement": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_settlement",
+      "field_count": 79,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 5046
+    }
+  ],
+  "inpatient_settlement_detail": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.inpatient_settlement_detail",
+      "field_count": 111,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 5136
+    }
+  ],
+  "mahp_dmts_chemotherapy": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_chemotherapy",
+      "field_count": 25,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 5258
+    }
+  ],
+  "mahp_dmts_clinical_diagnosis": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_clinical_diagnosis",
+      "field_count": 79,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 5294
+    }
+  ],
+  "mahp_dmts_clinical_operation": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_clinical_operation",
+      "field_count": 286,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 5384
+    }
+  ],
+  "mahp_dmts_cost": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_cost",
+      "field_count": 86,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 5681
+    }
+  ],
+  "mahp_dmts_drug_allergen": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_drug_allergen",
+      "field_count": 18,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 5778
+    }
+  ],
+  "mahp_dmts_encounter": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_encounter",
+      "field_count": 108,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 5807
+    }
+  ],
+  "mahp_dmts_exam": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_exam",
+      "field_count": 57,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 5926
+    }
+  ],
+  "mahp_dmts_extension": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_extension",
+      "field_count": 13,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 5994
+    }
+  ],
+  "mahp_dmts_gestation": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_gestation",
+      "field_count": 61,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 6018
+    }
+  ],
+  "mahp_dmts_icd_diagnosis": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_icd_diagnosis",
+      "field_count": 79,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 6090
+    }
+  ],
+  "mahp_dmts_icd_operation": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_icd_operation",
+      "field_count": 286,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 6180
+    }
+  ],
+  "mahp_dmts_icu": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_icu",
+      "field_count": 21,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 6477
+    }
+  ],
+  "mahp_dmts_main": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_main",
+      "field_count": 169,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 6509
+    }
+  ],
+  "mahp_dmts_newborn": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_newborn",
+      "field_count": 100,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 6689
+    }
+  ],
+  "mahp_dmts_patient": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_patient",
+      "field_count": 93,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 6800
+    }
+  ],
+  "mahp_dmts_qc": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_qc",
+      "field_count": 72,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 6904
+    }
+  ],
+  "mahp_dmts_referral": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_referral",
+      "field_count": 20,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 6987
+    }
+  ],
+  "mahp_dmts_transfusion": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_transfusion",
+      "field_count": 23,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7018
+    }
+  ],
+  "mahp_dmts_treatment": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_treatment",
+      "field_count": 115,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7052
+    }
+  ],
+  "mahp_dmts_tumour": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.mahp_dmts_tumour",
+      "field_count": 63,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7178
+    }
+  ],
+  "maternal_death_record": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.maternal_death_record",
+      "field_count": 52,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7252
+    }
+  ],
+  "med_insti_insur_class": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.med_insti_insur_class",
+      "field_count": 15,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7315
+    }
+  ],
+  "med_insti_medical_insurance": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.med_insti_medical_insurance",
+      "field_count": 48,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7341
+    }
+  ],
+  "med_insur_basic_data": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.med_insur_basic_data",
+      "field_count": 46,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7400
+    }
+  ],
+  "med_insur_category": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.med_insur_category",
+      "field_count": 11,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7457
+    }
+  ],
+  "medical_service": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.medical_service",
+      "field_count": 18,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7479
+    }
+  ],
+  "medication_dosage_route": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.medication_dosage_route",
+      "field_count": 10,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7508
+    }
+  ],
+  "medicine": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.medicine",
+      "field_count": 44,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7529
+    }
+  ],
+  "medicine_allergy_test_history": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.medicine_allergy_test_history",
+      "field_count": 45,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7584
+    }
+  ],
+  "medicine_detail": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.medicine_detail",
+      "field_count": 43,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7640
+    }
+  ],
+  "medicine_extended_attribute": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.medicine_extended_attribute",
+      "field_count": 15,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7694
+    }
+  ],
+  "medicine_hospital_settings": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.medicine_hospital_settings",
+      "field_count": 73,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7720
+    }
+  ],
+  "medicine_packing_unit": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.medicine_packing_unit",
+      "field_count": 15,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7804
+    }
+  ],
+  "medicine_price": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.medicine_price",
+      "field_count": 16,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7830
+    }
+  ],
+  "medicine_region_settings": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.medicine_region_settings",
+      "field_count": 25,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7857
+    }
+  ],
+  "medtech_ris_report_result": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.medtech_ris_report_result",
+      "field_count": 18,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7893
+    }
+  ],
+  "modality_perf_proc_step": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.modality_perf_proc_step",
+      "field_count": 28,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7922
+    }
+  ],
+  "newborn_apgar": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.newborn_apgar",
+      "field_count": 21,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7961
+    }
+  ],
+  "newborn_death_register": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.newborn_death_register",
+      "field_count": 22,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 7993
+    }
+  ],
+  "nis_catheter": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.nis_catheter",
+      "field_count": 39,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8026
+    }
+  ],
+  "nis_chart_base_template": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.nis_chart_base_template",
+      "field_count": 29,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8076
+    }
+  ],
+  "nis_inspection": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.nis_inspection",
+      "field_count": 22,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8116
+    }
+  ],
+  "nis_mobile_exe": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.nis_mobile_exe",
+      "field_count": 38,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8149
+    }
+  ],
+  "nst_encounter": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.nst_encounter",
+      "field_count": 52,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8198
+    }
+  ],
+  "nst_record": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.nst_record",
+      "field_count": 37,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8261
+    }
+  ],
+  "organization": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.organization",
+      "field_count": 31,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8309
+    }
+  ],
+  "organization_correlation": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.organization_correlation",
+      "field_count": 13,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8351
+    }
+  ],
+  "organization_x_employee": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.organization_x_employee",
+      "field_count": 17,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8375
+    }
+  ],
+  "outp_emr_section": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.outp_emr_section",
+      "field_count": 20,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8403
+    }
+  ],
+  "outp_med_dispense_detail": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.outp_med_dispense_detail",
+      "field_count": 60,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8434
+    }
+  ],
+  "outp_schedule": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.outp_schedule",
+      "field_count": 67,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8505
+    }
+  ],
+  "outpatient_encounter": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.outpatient_encounter",
+      "field_count": 95,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8583
+    }
+  ],
+  "outpatient_record": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.outpatient_record",
+      "field_count": 101,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8689
+    }
+  ],
+  "pe_critical_report": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.pe_critical_report",
+      "field_count": 45,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8801
+    }
+  ],
+  "pe_encounter": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.pe_encounter",
+      "field_count": 73,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8857
+    }
+  ],
+  "pe_ex_question": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.pe_ex_question",
+      "field_count": 18,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8941
+    }
+  ],
+  "pe_followup_plan": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.pe_followup_plan",
+      "field_count": 23,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 8970
+    }
+  ],
+  "pe_item": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.pe_item",
+      "field_count": 41,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9004
+    }
+  ],
+  "pe_order_item": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.pe_order_item",
+      "field_count": 56,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9056
+    }
+  ],
+  "pe_person": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.pe_person",
+      "field_count": 49,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9123
+    }
+  ],
+  "pe_question_form_record": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.pe_question_form_record",
+      "field_count": 19,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9183
+    }
+  ],
+  "pe_report": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.pe_report",
+      "field_count": 89,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9213
+    }
+  ],
+  "pe_ris_report": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.pe_ris_report",
+      "field_count": 33,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9313
+    }
+  ],
+  "person": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.person",
+      "field_count": 105,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9357
+    }
+  ],
+  "personal_identity": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.personal_identity",
+      "field_count": 12,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9473
+    }
+  ],
+  "role_waiting_information": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.role_waiting_information",
+      "field_count": 73,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9496
+    }
+  ],
+  "role_waiting_information_es": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.role_waiting_information_es",
+      "field_count": 71,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9580
+    }
+  ],
+  "self_affording_ratio": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.self_affording_ratio",
+      "field_count": 18,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9662
+    }
+  ],
+  "service_purch_order_detail": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.service_purch_order_detail",
+      "field_count": 126,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9691
+    }
+  ],
+  "service_requisition": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.service_requisition",
+      "field_count": 16,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9828
+    }
+  ],
+  "settlement": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.settlement",
+      "field_count": 78,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9855
+    }
+  ],
+  "settlement_detail": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.settlement_detail",
+      "field_count": 101,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 9944
+    }
+  ],
+  "settlement_payment": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.settlement_payment",
+      "field_count": 14,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 10056
+    }
+  ],
+  "storage_window": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.storage_window",
+      "field_count": 37,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 10081
+    }
+  ],
+  "storage_window_service_type": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.storage_window_service_type",
+      "field_count": 10,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 10129
+    }
+  ],
+  "surgery_classity_operate": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.surgery_classity_operate",
+      "field_count": 22,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 10150
+    }
+  ],
+  "top_delivery": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.top_delivery",
+      "field_count": 42,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 10183
+    }
+  ],
+  "triage": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.triage",
+      "field_count": 44,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 10236
+    }
+  ],
+  "waitlist_triage_scope": [
+    {
+      "schema_name": "ods_win60",
+      "qualified_table_name": "ods_win60.waitlist_triage_scope",
+      "field_count": 11,
+      "source_script": "ods_win60.sql",
+      "table_definition_line": 10291
+    }
+  ],
+  "icis_assess_form_config": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_assess_form_config",
+      "field_count": 23,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 23
+    }
+  ],
+  "icis_assess_form_data_total": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_assess_form_data_total",
+      "field_count": 28,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 78
+    }
+  ],
+  "icis_base_catheter": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_base_catheter",
+      "field_count": 19,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 144
+    }
+  ],
+  "icis_busi_catheter_record": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_busi_catheter_record",
+      "field_count": 59,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 192
+    }
+  ],
+  "icis_busi_catheter_record_infect": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_busi_catheter_record_infect",
+      "field_count": 31,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 320
+    }
+  ],
+  "icis_busi_icu_info": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_busi_icu_info",
+      "field_count": 77,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 392
+    }
+  ],
+  "icis_busi_inpatient": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_busi_inpatient",
+      "field_count": 23,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 556
+    }
+  ],
+  "icis_busi_moniitem_record": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_busi_moniitem_record",
+      "field_count": 34,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 611
+    }
+  ],
+  "icis_busi_patient": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_busi_patient",
+      "field_count": 36,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 657
+    }
+  ],
+  "icis_busi_patient_diag": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_busi_patient_diag",
+      "field_count": 21,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 738
+    }
+  ],
+  "icis_busi_quality_control": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_busi_quality_control",
+      "field_count": 54,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 790
+    }
+  ],
+  "icis_busi_skin_record": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_busi_skin_record",
+      "field_count": 114,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 908
+    }
+  ],
+  "icis_busi_treatment_picco": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_busi_treatment_picco",
+      "field_count": 15,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 1146
+    }
+  ],
+  "icis_config_icu_ward": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_config_icu_ward",
+      "field_count": 7,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 1186
+    }
+  ],
+  "icis_config_user_ward": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_config_user_ward",
+      "field_count": 5,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 1210
+    }
+  ],
+  "icis_his_area": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_his_area",
+      "field_count": 12,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 1230
+    }
+  ],
+  "icis_sys_dict_group": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_sys_dict_group",
+      "field_count": 10,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 1264
+    }
+  ],
+  "icis_sys_dict_item": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_sys_dict_item",
+      "field_count": 12,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 1287
+    }
+  ],
+  "icis_sys_enty": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_sys_enty",
+      "field_count": 20,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 1311
+    }
+  ],
+  "icis_sys_param": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_sys_param",
+      "field_count": 17,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 1361
+    }
+  ],
+  "icis_sys_user": [
+    {
+      "schema_name": "ods_wn_icu",
+      "qualified_table_name": "ods_wn_icu.icis_sys_user",
+      "field_count": 38,
+      "source_script": "ods_wn_icu.sql",
+      "table_definition_line": 1405
+    }
+  ],
+  "dv_qt_panic_list": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.dv_qt_panic_list",
+      "field_count": 116,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 23
+    }
+  ],
+  "dv_qt_report_list": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.dv_qt_report_list",
+      "field_count": 129,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 150
+    }
+  ],
+  "dv_qt_sample_list": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.dv_qt_sample_list",
+      "field_count": 153,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 290
+    }
+  ],
+  "lis_acceptitems": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.lis_acceptitems",
+      "field_count": 119,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 454
+    }
+  ],
+  "lis_barexamclass": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.lis_barexamclass",
+      "field_count": 42,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 584
+    }
+  ],
+  "lis_hisitem": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.lis_hisitem",
+      "field_count": 70,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 637
+    }
+  ],
+  "lis_institem": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.lis_institem",
+      "field_count": 92,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 718
+    }
+  ],
+  "lis_instrument": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.lis_instrument",
+      "field_count": 142,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 821
+    }
+  ],
+  "lis_item": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.lis_item",
+      "field_count": 24,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 974
+    }
+  ],
+  "lis_item_p": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.lis_item_p",
+      "field_count": 21,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1009
+    }
+  ],
+  "lis_list": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.lis_list",
+      "field_count": 200,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1041
+    }
+  ],
+  "lis_ordermaster": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.lis_ordermaster",
+      "field_count": 175,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1252
+    }
+  ],
+  "lis_qt_dimension": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.lis_qt_dimension",
+      "field_count": 18,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1438
+    }
+  ],
+  "lis_result": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.lis_result",
+      "field_count": 63,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1467
+    }
+  ],
+  "mis_appraisalantidtl": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.mis_appraisalantidtl",
+      "field_count": 40,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1541
+    }
+  ],
+  "mis_appraisalorganism": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.mis_appraisalorganism",
+      "field_count": 75,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1592
+    }
+  ],
+  "mis_culture": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.mis_culture",
+      "field_count": 69,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1678
+    }
+  ],
+  "mis_culturemedium": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.mis_culturemedium",
+      "field_count": 24,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1758
+    }
+  ],
+  "mis_cultureresult": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.mis_cultureresult",
+      "field_count": 16,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1793
+    }
+  ],
+  "mis_observation": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.mis_observation",
+      "field_count": 43,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1820
+    }
+  ],
+  "mis_organism": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.mis_organism",
+      "field_count": 17,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1874
+    }
+  ],
+  "mis_report": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.mis_report",
+      "field_count": 37,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1902
+    }
+  ],
+  "mis_sample": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.mis_sample",
+      "field_count": 181,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 1950
+    }
+  ],
+  "mis_tentative": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.mis_tentative",
+      "field_count": 55,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 2142
+    }
+  ],
+  "qc_result": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.qc_result",
+      "field_count": 34,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 2208
+    }
+  ],
+  "qc_testtarget": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.qc_testtarget",
+      "field_count": 16,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 2253
+    }
+  ],
+  "slave": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.slave",
+      "field_count": 28,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 2280
+    }
+  ],
+  "slave_p": [
+    {
+      "schema_name": "ods_wn_lis",
+      "qualified_table_name": "ods_wn_lis.slave_p",
+      "field_count": 25,
+      "source_script": "ods_wn_lis.sql",
+      "table_definition_line": 2319
+    }
+  ],
+  "dt_drug_catalog": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.dt_drug_catalog",
+      "field_count": 82,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 23
+    }
+  ],
+  "th_basic_anesthesia_evt": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_basic_anesthesia_evt",
+      "field_count": 16,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 134
+    }
+  ],
+  "th_basic_drug_take_way": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_basic_drug_take_way",
+      "field_count": 18,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 175
+    }
+  ],
+  "th_basic_io_def": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_basic_io_def",
+      "field_count": 31,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 217
+    }
+  ],
+  "th_basic_operation_def": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_basic_operation_def",
+      "field_count": 17,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 286
+    }
+  ],
+  "th_basic_operation_room": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_basic_operation_room",
+      "field_count": 26,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 326
+    }
+  ],
+  "th_basic_sys_dept": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_basic_sys_dept",
+      "field_count": 17,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 385
+    }
+  ],
+  "th_basic_sys_enty": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_basic_sys_enty",
+      "field_count": 23,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 427
+    }
+  ],
+  "th_basic_sys_region": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_basic_sys_region",
+      "field_count": 12,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 476
+    }
+  ],
+  "th_basic_sys_role": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_basic_sys_role",
+      "field_count": 8,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 508
+    }
+  ],
+  "th_basic_sys_user": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_basic_sys_user",
+      "field_count": 38,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 534
+    }
+  ],
+  "th_basic_sys_user_role": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_basic_sys_user_role",
+      "field_count": 5,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 619
+    }
+  ],
+  "th_busi_anaes_quality_control": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_anaes_quality_control",
+      "field_count": 130,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 639
+    }
+  ],
+  "th_busi_doc_anaes_pacu_rec": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_doc_anaes_pacu_rec",
+      "field_count": 150,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 902
+    }
+  ],
+  "th_busi_doc_anaes_rec": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_doc_anaes_rec",
+      "field_count": 216,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 1202
+    }
+  ],
+  "th_busi_evt_anaes": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_evt_anaes",
+      "field_count": 16,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 1625
+    }
+  ],
+  "th_busi_evt_anaes_method": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_evt_anaes_method",
+      "field_count": 9,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 1667
+    }
+  ],
+  "th_busi_evt_drug": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_evt_drug",
+      "field_count": 71,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 1694
+    }
+  ],
+  "th_busi_evt_in": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_evt_in",
+      "field_count": 60,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 1843
+    }
+  ],
+  "th_busi_evt_opt_diag": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_evt_opt_diag",
+      "field_count": 7,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 1971
+    }
+  ],
+  "th_busi_evt_opt_opername": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_evt_opt_opername",
+      "field_count": 12,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 1995
+    }
+  ],
+  "th_busi_evt_opt_staff": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_evt_opt_staff",
+      "field_count": 13,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 2028
+    }
+  ],
+  "th_busi_operation_info": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_operation_info",
+      "field_count": 183,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 2063
+    }
+  ],
+  "th_busi_operation_sched": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_busi_operation_sched",
+      "field_count": 43,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 2406
+    }
+  ],
+  "th_dict_item": [
+    {
+      "schema_name": "ods_wn_sm",
+      "qualified_table_name": "ods_wn_sm.th_dict_item",
+      "field_count": 13,
+      "source_script": "ods_wn_sm.sql",
+      "table_definition_line": 2501
+    }
+  ]
+}

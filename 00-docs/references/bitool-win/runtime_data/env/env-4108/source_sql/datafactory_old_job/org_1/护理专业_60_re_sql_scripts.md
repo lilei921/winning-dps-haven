@@ -1,0 +1,4044 @@
+# 作业: 护理专业_60_re - SQL脚本
+
+共 7 个子作业
+
+## 子作业 1 (job516382129144719363 - NIS_QCTAG_AE_REC_60_re)
+
+目标表：PUBLIC.NIS_QCTAG_AE_REC
+
+
+```sql
+-- ============================================================
+-- NIS_QCTAG_AE_REC 药事管理专业 60 版 HDW 抽取脚本
+-- 目标表: public.NIS_QCTAG_AE_REC（主键: NIS_AE_REC_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID）
+-- 源库: HDW source schema（ods_ys 药事系统 / ods_win60 HIS）；目标库: public
+-- 结构: ① 第一步 = main 主临时表，直接捕获全部业务表增量（
+UNION 分段，段内 
+OR）
+--       ② _02_* 明细拆分表：一对多来源按主键收敛成一行（DISTINCT ON + 窗口聚合，flag 任一满足）
+--       ③ _01_base 从 main 驱动做 1:1 关联（不做 MAX 压明细）
+--       ④ _99_final 组装目标全字段
+-- 口径: 桌面《01 质量指标核查协作.xlsx》→「药事管理」sheet 第 11 列 ODS_SQL
+-- ============================================================
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_ae_rec_main;
+CREATE TABLE tmp.tmp_nis_qctag_ae_rec_main
+(
+KEY_ID varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64)
+);
+-- 主临时表增量捕获分段（每段一个业务表为主，段内 
+OR；维度表不参与增量）
+INSERT INTO tmp.tmp_nis_qctag_ae_rec_main
+(
+KEY_ID,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID
+)
+SELECT DISTINCT
+'A' || i.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_info i
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+AND i.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+'A' || ps.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_pressure_sore ps
+WHERE
+COALESCE(ps.lake_del_flag,
+     0) = 0
+AND ps.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+'A' || ux.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_uex ux
+WHERE
+COALESCE(ux.lake_del_flag,
+     0) = 0
+AND ux.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+'U' || pu.pipe_out_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_pipe_unplaned pu
+WHERE
+COALESCE(pu.lake_del_flag,
+     0) = 0
+AND pu.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+;
+CREATE INDEX idx_tmp_nis_qctag_ae_rec_main_key ON tmp.tmp_nis_qctag_ae_rec_main(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_ae_rec_02_ev;
+CREATE TABLE tmp.tmp_nis_qctag_ae_rec_02_ev
+(
+KEY_ID varchar(64),
+EVENT_TYPE varchar(64),
+EVENT_SUB_TYPE varchar(64),
+HAPPEN_AT timestamp,
+DAMAGE_GRADE varchar(64),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128),
+INPATIENT_ID varchar(64),
+PATIENT_INFO varchar(256),
+STAGE_NO varchar(64),
+STAGE_NAME varchar(128)
+);
+INSERT INTO tmp.tmp_nis_qctag_ae_rec_02_ev
+(
+KEY_ID,
+EVENT_TYPE,
+EVENT_SUB_TYPE,
+HAPPEN_AT,
+DAMAGE_GRADE,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME,
+INPATIENT_ID,
+PATIENT_INFO,
+STAGE_NO,
+STAGE_NAME
+)
+SELECT DISTINCT ON (m.KEY_ID)
+m.KEY_ID AS KEY_ID,
+CAST(i.event_type AS VARCHAR) AS EVENT_TYPE,
+CAST(i.event_secondary_type AS VARCHAR) AS EVENT_SUB_TYPE,
+i.happen_at AS HAPPEN_AT,
+CAST(i.damage_grade AS VARCHAR) AS DAMAGE_GRADE,
+i.happen_ward_code AS WARD_ID,
+aw.ward_name AS WARD_NAME,
+i.reporter_dept_code AS DEPT_ID,
+(NULL)::varchar(128) AS DEPT_NAME,
+i.inpatient_id AS INPATIENT_ID,
+CAST(i.patient_info AS VARCHAR) AS PATIENT_INFO,
+CAST(ps.by_stages AS VARCHAR) AS STAGE_NO,
+CAST(ps.by_stages AS VARCHAR) AS STAGE_NAME
+FROM tmp.tmp_nis_qctag_ae_rec_main m
+LEFT JOIN ods_nms.nsqi_aers_info i
+ON m.KEY_ID = 'A' || i.event_id
+LEFT JOIN ods_nms.nsqi_aers_ward aw
+ON aw.ward_code = i.happen_ward_code
+LEFT JOIN ods_nms.nsqi_aers_pressure_sore ps
+ON ps.event_id = i.event_id
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_ae_rec_02_ev_key ON tmp.tmp_nis_qctag_ae_rec_02_ev(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_ae_rec_02_ux;
+CREATE TABLE tmp.tmp_nis_qctag_ae_rec_02_ux
+(
+KEY_ID varchar(64),
+PIPE_TYPE varchar(64),
+PIPE_OUT_TYPE varchar(64),
+PIPE_OUT_AT timestamp,
+URETER_FLAG varchar(8),
+CVC_FLAG varchar(8),
+PICC_FLAG varchar(8),
+TRACHEAL_FLAG varchar(8),
+GI_FLAG varchar(8)
+);
+INSERT INTO tmp.tmp_nis_qctag_ae_rec_02_ux
+(
+KEY_ID,
+PIPE_TYPE,
+PIPE_OUT_TYPE,
+PIPE_OUT_AT,
+URETER_FLAG,
+CVC_FLAG,
+PICC_FLAG,
+TRACHEAL_FLAG,
+GI_FLAG
+)
+SELECT DISTINCT ON (m.KEY_ID)
+m.KEY_ID AS KEY_ID,
+COALESCE(CAST(ux.pipe_type AS VARCHAR),
+     CAST(pu.pipe_type AS VARCHAR)) AS PIPE_TYPE,
+COALESCE(CAST(ux.type AS VARCHAR),
+     CAST(pu.pipe_out_type AS VARCHAR)) AS PIPE_OUT_TYPE,
+COALESCE(ux.uex_at,
+     pu.pipe_out_at) AS PIPE_OUT_AT,
+CASE 
+WHEN COALESCE(CAST(ux.pipe_type AS VARCHAR),
+     CAST(pu.pipe_type AS VARCHAR)) = '导尿管'
+THEN '98175' 
+ELSE '98176' 
+END AS URETER_FLAG,
+CASE 
+WHEN COALESCE(CAST(ux.pipe_type AS VARCHAR),
+     CAST(pu.pipe_type AS VARCHAR)) = 'CVC'
+THEN '98175' 
+ELSE '98176' 
+END AS CVC_FLAG,
+CASE 
+WHEN COALESCE(CAST(ux.pipe_type AS VARCHAR),
+     CAST(pu.pipe_type AS VARCHAR)) = 'PICC'
+THEN '98175' 
+ELSE '98176' 
+END AS PICC_FLAG,
+CASE 
+WHEN COALESCE(CAST(ux.pipe_type AS VARCHAR),
+     CAST(pu.pipe_type AS VARCHAR)) = '气管导管'
+THEN '98175' 
+ELSE '98176' 
+END AS TRACHEAL_FLAG,
+CASE 
+WHEN COALESCE(CAST(ux.pipe_type AS VARCHAR),
+     CAST(pu.pipe_type AS VARCHAR))
+= '胃肠管（经口鼻）' 
+THEN '98175' 
+ELSE '98176' 
+END AS GI_FLAG
+FROM tmp.tmp_nis_qctag_ae_rec_main m
+LEFT JOIN ods_nms.nsqi_aers_uex ux
+ON m.KEY_ID = 'A' || ux.event_id
+LEFT JOIN ods_nms.nsqi_biz_patient_pipe_unplaned pu
+ON m.KEY_ID = 'U' || pu.pipe_out_id
+ORDER BY
+m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_ae_rec_02_ux_key ON tmp.tmp_nis_qctag_ae_rec_02_ux(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_ae_rec_01_base;
+CREATE TABLE tmp.tmp_nis_qctag_ae_rec_01_base
+(
+NIS_AE_REC_ID varchar(64),
+PERSON_ID varchar(64),
+ENCOUNTER_ID varchar(64),
+ENCOUNTER_TYPE_CODE varchar(64),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128),
+ADVERSE_EVENT_ID varchar(64),
+AE_TYPE_CODE varchar(64),
+AE_NURSING_EVENT_ID varchar(64),
+AE_OCCURRED_AT timestamp,
+FIRST_REPORT_AT timestamp,
+AE_DESC varchar(256),
+INJURY_LEVEL_NO varchar(64),
+FALL_FLAG varchar(8),
+FALL_INJURY_FLAG varchar(8),
+PRESSURE_INJURY_FLAG varchar(8),
+PRESSURE_INJURY_GE_STAGE2_FLAG varchar(8),
+PRESSURE_INJURY_STAGE_NO varchar(64),
+UNPLANNED_EXTUB_TRACHEAL_FLAG varchar(8),
+UNPLANNED_EXTUB_GI_FLAG varchar(8),
+UNPLANNED_EXTUB_URINARY_FLAG varchar(8),
+UNPLANNED_EXTUB_CVC_FLAG varchar(8),
+UNPLANNED_EXTUB_PICC_FLAG varchar(8),
+CURRENT_STATUS varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+LAKE_MODIFIED_AT timestamp
+);
+-- 1:1 组装（明细已在 _02_* 收敛，此处不压明细）
+INSERT INTO tmp.tmp_nis_qctag_ae_rec_01_base
+(
+NIS_AE_REC_ID,
+PERSON_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME,
+ADVERSE_EVENT_ID,
+AE_TYPE_CODE,
+AE_NURSING_EVENT_ID,
+AE_OCCURRED_AT,
+FIRST_REPORT_AT,
+AE_DESC,
+INJURY_LEVEL_NO,
+FALL_FLAG,
+FALL_INJURY_FLAG,
+PRESSURE_INJURY_FLAG,
+PRESSURE_INJURY_GE_STAGE2_FLAG,
+PRESSURE_INJURY_STAGE_NO,
+UNPLANNED_EXTUB_TRACHEAL_FLAG,
+UNPLANNED_EXTUB_GI_FLAG,
+UNPLANNED_EXTUB_URINARY_FLAG,
+UNPLANNED_EXTUB_CVC_FLAG,
+UNPLANNED_EXTUB_PICC_FLAG,
+CURRENT_STATUS,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+LAKE_MODIFIED_AT
+)
+SELECT
+ev.KEY_ID AS NIS_AE_REC_ID,
+ev.INPATIENT_ID AS PERSON_ID,
+ev.INPATIENT_ID AS ENCOUNTER_ID,
+'3' AS ENCOUNTER_TYPE_CODE,
+ev.WARD_ID AS WARD_ID,
+ev.WARD_NAME AS WARD_NAME,
+ev.DEPT_ID AS DEPT_ID,
+ev.DEPT_NAME AS DEPT_NAME,
+ev.KEY_ID AS ADVERSE_EVENT_ID,
+ev.EVENT_TYPE AS AE_TYPE_CODE,
+ux.PIPE_TYPE AS AE_NURSING_EVENT_ID,
+COALESCE(ev.HAPPEN_AT,
+     ux.PIPE_OUT_AT) AS AE_OCCURRED_AT,
+ev.HAPPEN_AT AS FIRST_REPORT_AT,
+ev.PATIENT_INFO AS AE_DESC,
+ev.DAMAGE_GRADE AS INJURY_LEVEL_NO,
+CASE 
+WHEN ev.EVENT_TYPE = '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS FALL_FLAG,
+CASE 
+WHEN ev.EVENT_TYPE = '1' 
+AND ev.DAMAGE_GRADE IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS FALL_INJURY_FLAG,
+CASE 
+WHEN ev.STAGE_NO IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS PRESSURE_INJURY_FLAG,
+CASE 
+WHEN ev.STAGE_NO IN ('2',
+     '3',
+     '4',
+     '2期',
+     '3期',
+     '4期') 
+THEN '98175' 
+ELSE '98176' 
+END AS PRESSURE_INJURY_GE_STAGE2_FLAG,
+ev.STAGE_NO AS PRESSURE_INJURY_STAGE_NO,
+ux.TRACHEAL_FLAG AS UNPLANNED_EXTUB_TRACHEAL_FLAG,
+ux.GI_FLAG AS UNPLANNED_EXTUB_GI_FLAG,
+ux.URETER_FLAG AS UNPLANNED_EXTUB_URINARY_FLAG,
+ux.CVC_FLAG AS UNPLANNED_EXTUB_CVC_FLAG,
+ux.PICC_FLAG AS UNPLANNED_EXTUB_PICC_FLAG,
+COALESCE(ux.PIPE_OUT_TYPE,
+     '已上报') AS CURRENT_STATUS,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+COALESCE(ev.HAPPEN_AT,
+     ux.PIPE_OUT_AT) AS LAKE_MODIFIED_AT
+FROM tmp.tmp_nis_qctag_ae_rec_main m
+LEFT JOIN tmp.tmp_nis_qctag_ae_rec_02_ev ev
+ON ev.KEY_ID = m.KEY_ID
+LEFT JOIN tmp.tmp_nis_qctag_ae_rec_02_ux ux
+ON ux.KEY_ID = m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_ae_rec_01_base_key ON tmp.tmp_nis_qctag_ae_rec_01_base(NIS_AE_REC_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_ae_rec_99_final;
+CREATE TABLE tmp.tmp_nis_qctag_ae_rec_99_final
+(
+NIS_AE_REC_ID varchar(64),
+PERSON_ID varchar(64),
+ENCOUNTER_ID varchar(64),
+ENCOUNTER_TYPE_CODE varchar(64),
+ENCOUNTER_TYPE_NO varchar(64),
+ENCOUNTER_TYPE_NAME varchar(128),
+WARD_ID varchar(64),
+WARD_NO varchar(32),
+WARD_NAME varchar(64),
+DEPT_ID varchar(64),
+DEPT_NO varchar(32),
+DEPT_NAME varchar(64),
+ADVERSE_EVENT_ID varchar(64),
+AE_TYPE_CODE varchar(64),
+AE_TYPE_NO varchar(64),
+AE_TYPE_NAME varchar(128),
+AE_NURSING_EVENT_ID varchar(64),
+AE_OCCURRED_AT timestamp,
+FIRST_REPORT_AT timestamp,
+AE_DESC varchar(512),
+INJURY_LEVEL_NO varchar(64),
+INJURY_LEVEL_DESC varchar(128),
+FALL_FLAG varchar(8),
+FALL_INJURY_FLAG varchar(8),
+PRESSURE_INJURY_FLAG varchar(8),
+PRESSURE_INJURY_GE_STAGE2_FLAG varchar(8),
+PRESSURE_INJURY_STAGE_NO varchar(64),
+PRESSURE_INJURY_STAGE_NAME varchar(128),
+UNPLANNED_EXTUB_TRACHEAL_FLAG varchar(8),
+UNPLANNED_EXTUB_GI_FLAG varchar(8),
+UNPLANNED_EXTUB_URINARY_FLAG varchar(8),
+UNPLANNED_EXTUB_CVC_FLAG varchar(8),
+UNPLANNED_EXTUB_PICC_FLAG varchar(8),
+CURRENT_STATUS varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+IS_DEL smallint,
+CREATED_AT timestamp,
+MODIFIED_AT timestamp
+);
+INSERT INTO tmp.tmp_nis_qctag_ae_rec_99_final
+(
+NIS_AE_REC_ID,
+PERSON_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+ADVERSE_EVENT_ID,
+AE_TYPE_CODE,
+AE_TYPE_NO,
+AE_TYPE_NAME,
+AE_NURSING_EVENT_ID,
+AE_OCCURRED_AT,
+FIRST_REPORT_AT,
+AE_DESC,
+INJURY_LEVEL_NO,
+INJURY_LEVEL_DESC,
+FALL_FLAG,
+FALL_INJURY_FLAG,
+PRESSURE_INJURY_FLAG,
+PRESSURE_INJURY_GE_STAGE2_FLAG,
+PRESSURE_INJURY_STAGE_NO,
+PRESSURE_INJURY_STAGE_NAME,
+UNPLANNED_EXTUB_TRACHEAL_FLAG,
+UNPLANNED_EXTUB_GI_FLAG,
+UNPLANNED_EXTUB_URINARY_FLAG,
+UNPLANNED_EXTUB_CVC_FLAG,
+UNPLANNED_EXTUB_PICC_FLAG,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT
+)
+SELECT
+b.NIS_AE_REC_ID AS NIS_AE_REC_ID,
+b.PERSON_ID AS PERSON_ID,
+b.ENCOUNTER_ID AS ENCOUNTER_ID,
+b.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+(NULL)::varchar(64) AS ENCOUNTER_TYPE_NO,
+(NULL)::varchar(128) AS ENCOUNTER_TYPE_NAME,
+b.WARD_ID AS WARD_ID,
+b.WARD_ID AS WARD_NO,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_ID AS DEPT_NO,
+b.DEPT_NAME AS DEPT_NAME,
+b.ADVERSE_EVENT_ID AS ADVERSE_EVENT_ID,
+b.AE_TYPE_CODE AS AE_TYPE_CODE,
+b.AE_TYPE_CODE AS AE_TYPE_NO,
+COALESCE(ae_vs.value_desc,
+     b.AE_TYPE_CODE) AS AE_TYPE_NAME,
+b.AE_NURSING_EVENT_ID AS AE_NURSING_EVENT_ID,
+b.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+b.FIRST_REPORT_AT AS FIRST_REPORT_AT,
+b.AE_DESC AS AE_DESC,
+b.INJURY_LEVEL_NO AS INJURY_LEVEL_NO,
+b.INJURY_LEVEL_NO AS INJURY_LEVEL_DESC,
+b.FALL_FLAG AS FALL_FLAG,
+b.FALL_INJURY_FLAG AS FALL_INJURY_FLAG,
+b.PRESSURE_INJURY_FLAG AS PRESSURE_INJURY_FLAG,
+b.PRESSURE_INJURY_GE_STAGE2_FLAG AS PRESSURE_INJURY_GE_STAGE2_FLAG,
+b.PRESSURE_INJURY_STAGE_NO AS PRESSURE_INJURY_STAGE_NO,
+b.PRESSURE_INJURY_STAGE_NO AS PRESSURE_INJURY_STAGE_NAME,
+COALESCE(b.UNPLANNED_EXTUB_TRACHEAL_FLAG,
+     '98176') AS UNPLANNED_EXTUB_TRACHEAL_FLAG,
+COALESCE(b.UNPLANNED_EXTUB_GI_FLAG,
+     '98176') AS UNPLANNED_EXTUB_GI_FLAG,
+COALESCE(b.UNPLANNED_EXTUB_URINARY_FLAG,
+     '98176') AS UNPLANNED_EXTUB_URINARY_FLAG,
+COALESCE(b.UNPLANNED_EXTUB_CVC_FLAG,
+     '98176') AS UNPLANNED_EXTUB_CVC_FLAG,
+COALESCE(b.UNPLANNED_EXTUB_PICC_FLAG,
+     '98176') AS UNPLANNED_EXTUB_PICC_FLAG,
+b.CURRENT_STATUS AS CURRENT_STATUS,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM tmp.tmp_nis_qctag_ae_rec_01_base b
+LEFT JOIN public.value_set et_vs
+ON CAST(b.ENCOUNTER_TYPE_CODE AS VARCHAR) = et_vs.value_id
+LEFT JOIN public.value_set ae_vs
+ON CAST(b.AE_TYPE_CODE AS VARCHAR) = ae_vs.value_id
+;
+CREATE INDEX idx_tmp_nis_qctag_ae_rec_99_final_key ON tmp.tmp_nis_qctag_ae_rec_99_final(NIS_AE_REC_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID);
+DELETE 
+FROM public.NIS_QCTAG_AE_REC t
+USING tmp.tmp_nis_qctag_ae_rec_99_final f
+WHERE
+t.NIS_AE_REC_ID = f.NIS_AE_REC_ID
+AND t.HOSP_SCOPE_SOID = f.HOSP_SCOPE_SOID
+AND t.SYS_SOID = f.SYS_SOID
+;
+INSERT INTO public.NIS_QCTAG_AE_REC
+(
+NIS_AE_REC_ID,
+PERSON_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+ADVERSE_EVENT_ID,
+AE_TYPE_CODE,
+AE_TYPE_NO,
+AE_TYPE_NAME,
+AE_NURSING_EVENT_ID,
+AE_OCCURRED_AT,
+FIRST_REPORT_AT,
+AE_DESC,
+INJURY_LEVEL_NO,
+INJURY_LEVEL_DESC,
+FALL_FLAG,
+FALL_INJURY_FLAG,
+PRESSURE_INJURY_FLAG,
+PRESSURE_INJURY_GE_STAGE2_FLAG,
+PRESSURE_INJURY_STAGE_NO,
+PRESSURE_INJURY_STAGE_NAME,
+UNPLANNED_EXTUB_TRACHEAL_FLAG,
+UNPLANNED_EXTUB_GI_FLAG,
+UNPLANNED_EXTUB_URINARY_FLAG,
+UNPLANNED_EXTUB_CVC_FLAG,
+UNPLANNED_EXTUB_PICC_FLAG,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT,
+SYS_DATA_SOURCE,
+IS_SYNC,
+LOCAL_CREATED_AT,
+LOCAL_MODIFIED_AT,
+SOURCE_TABLE_CREATED_AT,
+LOCAL_TABLE_CREATED_AT
+)
+SELECT
+f.NIS_AE_REC_ID,
+f.PERSON_ID,
+f.ENCOUNTER_ID,
+f.ENCOUNTER_TYPE_CODE,
+f.ENCOUNTER_TYPE_NO,
+f.ENCOUNTER_TYPE_NAME,
+f.WARD_ID,
+f.WARD_NO,
+f.WARD_NAME,
+f.DEPT_ID,
+f.DEPT_NO,
+f.DEPT_NAME,
+f.ADVERSE_EVENT_ID,
+f.AE_TYPE_CODE,
+f.AE_TYPE_NO,
+f.AE_TYPE_NAME,
+f.AE_NURSING_EVENT_ID,
+f.AE_OCCURRED_AT,
+f.FIRST_REPORT_AT,
+f.AE_DESC,
+f.INJURY_LEVEL_NO,
+f.INJURY_LEVEL_DESC,
+f.FALL_FLAG,
+f.FALL_INJURY_FLAG,
+f.PRESSURE_INJURY_FLAG,
+f.PRESSURE_INJURY_GE_STAGE2_FLAG,
+f.PRESSURE_INJURY_STAGE_NO,
+f.PRESSURE_INJURY_STAGE_NAME,
+f.UNPLANNED_EXTUB_TRACHEAL_FLAG,
+f.UNPLANNED_EXTUB_GI_FLAG,
+f.UNPLANNED_EXTUB_URINARY_FLAG,
+f.UNPLANNED_EXTUB_CVC_FLAG,
+f.UNPLANNED_EXTUB_PICC_FLAG,
+f.CURRENT_STATUS,
+f.HOSP_SCOPE_SOID,
+f.HOSPITAL_SOID,
+f.SYS_SOID,
+f.IS_DEL,
+f.CREATED_AT,
+f.MODIFIED_AT ,
+'WIN60' AS SYS_DATA_SOURCE,
+'0' AS IS_SYNC,
+clock_timestamp() AS LOCAL_CREATED_AT,
+clock_timestamp() AS LOCAL_MODIFIED_AT,
+clock_timestamp() AS SOURCE_TABLE_CREATED_AT,
+TO_CHAR(clock_timestamp(),
+     'YYYY-MM-DD HH24:MI:SS') AS LOCAL_TABLE_CREATED_AT
+FROM tmp.tmp_nis_qctag_ae_rec_99_final f
+;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_ae_rec_99_final;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_ae_rec_01_base;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_ae_rec_02_ev;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_ae_rec_02_ux;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_ae_rec_main;
+```
+
+## 子作业 2 (job516382120554784770 - NIS_QCTAG_HAI_REC_60_re)
+
+目标表：PUBLIC.NIS_QCTAG_HAI_REC
+
+
+```sql
+-- ============================================================
+-- NIS_QCTAG_HAI_REC 药事管理专业 60 版 HDW 抽取脚本
+-- 目标表: public.NIS_QCTAG_HAI_REC（主键: NIS_HAI_REC_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID）
+-- 源库: HDW source schema（ods_ys 药事系统 / ods_win60 HIS）；目标库: public
+-- 结构: ① 第一步 = main 主临时表，直接捕获全部业务表增量（
+UNION 分段，段内 
+OR）
+--       ② _02_* 明细拆分表：一对多来源按主键收敛成一行（DISTINCT ON + 窗口聚合，flag 任一满足）
+--       ③ _01_base 从 main 驱动做 1:1 关联（不做 MAX 压明细）
+--       ④ _99_final 组装目标全字段
+-- 口径: 桌面《01 质量指标核查协作.xlsx》→「药事管理」sheet 第 11 列 ODS_SQL
+-- ============================================================
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hai_rec_main;
+CREATE TABLE tmp.tmp_nis_qctag_hai_rec_main
+(
+KEY_ID varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64)
+);
+-- 主临时表增量捕获分段（每段一个业务表为主，段内 
+OR；维度表不参与增量）
+INSERT INTO tmp.tmp_nis_qctag_hai_rec_main
+(
+KEY_ID,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID
+)
+SELECT DISTINCT
+ift.infect_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_infect_info ift
+WHERE
+COALESCE(ift.lake_del_flag,
+     0) = 0
+AND ift.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+ift.infect_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_infect_info ift
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = ift.inpatient_id
+WHERE
+COALESCE(ift.lake_del_flag,
+     0) = 0
+AND p.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+;
+CREATE INDEX idx_tmp_nis_qctag_hai_rec_main_key ON tmp.tmp_nis_qctag_hai_rec_main(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hai_rec_02_inf;
+CREATE TABLE tmp.tmp_nis_qctag_hai_rec_02_inf
+(
+KEY_ID varchar(64),
+INPATIENT_ID varchar(64),
+INFECT_AT timestamp,
+INFECT_TYPE varchar(256),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128),
+REPORT_UNIT varchar(64)
+);
+INSERT INTO tmp.tmp_nis_qctag_hai_rec_02_inf
+(
+KEY_ID,
+INPATIENT_ID,
+INFECT_AT,
+INFECT_TYPE,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME,
+REPORT_UNIT
+)
+SELECT DISTINCT ON (m.KEY_ID)
+m.KEY_ID AS KEY_ID,
+ift.inpatient_id AS INPATIENT_ID,
+ift.infect_at AS INFECT_AT,
+CAST(ift.infect_type AS VARCHAR) AS INFECT_TYPE,
+ift.ward_code AS WARD_ID,
+ift.ward_name AS WARD_NAME,
+ift.dept_code AS DEPT_ID,
+ift.dept_name AS DEPT_NAME,
+CAST(ift.report_unit_code AS VARCHAR) AS REPORT_UNIT
+FROM tmp.tmp_nis_qctag_hai_rec_main m
+INNER JOIN ods_nms.nsqi_biz_patient_infect_info ift
+ON ift.infect_id = m.KEY_ID
+WHERE
+COALESCE(ift.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_hai_rec_02_inf_key ON tmp.tmp_nis_qctag_hai_rec_02_inf(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hai_rec_02_pat;
+CREATE TABLE tmp.tmp_nis_qctag_hai_rec_02_pat
+(
+KEY_ID varchar(64),
+PATIENT_NAME varchar(128),
+PATIENT_ID varchar(64),
+IN_WARD_AT timestamp,
+OUT_WARD_AT timestamp
+);
+INSERT INTO tmp.tmp_nis_qctag_hai_rec_02_pat
+(
+KEY_ID,
+PATIENT_NAME,
+PATIENT_ID,
+IN_WARD_AT,
+OUT_WARD_AT
+)
+SELECT DISTINCT ON (m.KEY_ID)
+m.KEY_ID AS KEY_ID,
+p.patient_name AS PATIENT_NAME,
+p.patient_id AS PATIENT_ID,
+p.in_ward_at AS IN_WARD_AT,
+p.out_ward_at AS OUT_WARD_AT
+FROM tmp.tmp_nis_qctag_hai_rec_main m
+INNER JOIN ods_nms.nsqi_biz_patient_infect_info ift
+ON ift.infect_id = m.KEY_ID
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = ift.inpatient_id
+WHERE
+COALESCE(p.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_hai_rec_02_pat_key ON tmp.tmp_nis_qctag_hai_rec_02_pat(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hai_rec_01_base;
+CREATE TABLE tmp.tmp_nis_qctag_hai_rec_01_base
+(
+NIS_HAI_REC_ID varchar(64),
+PERSON_ID varchar(64),
+ENCOUNTER_ID varchar(64),
+ENCOUNTER_TYPE_CODE varchar(64),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128),
+INFECTION_AT timestamp,
+INFECTION_SITE varchar(128),
+INFECTION_TYPE_CODE varchar(64),
+REPORTED_FLAG varchar(8),
+CAUTI_FLAG varchar(8),
+CLABSI_CVC_FLAG varchar(8),
+CLABSI_PICC_FLAG varchar(8),
+VAP_FLAG varchar(8),
+CURRENT_STATUS varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+LAKE_MODIFIED_AT timestamp
+);
+-- 1:1 组装（明细已在 _02_* 收敛，此处不压明细）
+INSERT INTO tmp.tmp_nis_qctag_hai_rec_01_base
+(
+NIS_HAI_REC_ID,
+PERSON_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME,
+INFECTION_AT,
+INFECTION_SITE,
+INFECTION_TYPE_CODE,
+REPORTED_FLAG,
+CAUTI_FLAG,
+CLABSI_CVC_FLAG,
+CLABSI_PICC_FLAG,
+VAP_FLAG,
+CURRENT_STATUS,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+LAKE_MODIFIED_AT
+)
+SELECT
+v.KEY_ID AS NIS_HAI_REC_ID,
+p.PATIENT_ID AS PERSON_ID,
+v.INPATIENT_ID AS ENCOUNTER_ID,
+'3' AS ENCOUNTER_TYPE_CODE,
+v.WARD_ID AS WARD_ID,
+v.WARD_NAME AS WARD_NAME,
+v.DEPT_ID AS DEPT_ID,
+v.DEPT_NAME AS DEPT_NAME,
+v.INFECT_AT AS INFECTION_AT,
+v.INFECT_TYPE AS INFECTION_SITE,
+v.REPORT_UNIT AS INFECTION_TYPE_CODE,
+CASE 
+WHEN v.INFECT_AT IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS REPORTED_FLAG,
+CASE 
+WHEN v.INFECT_TYPE LIKE '%尿路%' 
+OR v.INFECT_TYPE LIKE '%导尿管%'
+THEN '98175' 
+ELSE '98176' 
+END AS CAUTI_FLAG,
+CASE 
+WHEN v.INFECT_TYPE LIKE '%CVC%' 
+THEN '98175' 
+ELSE '98176' 
+END AS CLABSI_CVC_FLAG,
+CASE 
+WHEN v.INFECT_TYPE LIKE '%PICC%' 
+THEN '98175' 
+ELSE '98176' 
+END AS CLABSI_PICC_FLAG,
+CASE 
+WHEN v.INFECT_TYPE LIKE '%呼吸机%相关%肺炎%' 
+THEN '98175' 
+ELSE '98176' 
+END AS VAP_FLAG,
+CASE 
+WHEN p.OUT_WARD_AT IS NULL 
+THEN '在院' 
+ELSE '出院' 
+END AS CURRENT_STATUS,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+v.INFECT_AT AS LAKE_MODIFIED_AT
+FROM tmp.tmp_nis_qctag_hai_rec_main m
+INNER JOIN tmp.tmp_nis_qctag_hai_rec_02_inf v
+ON v.KEY_ID = m.KEY_ID
+LEFT JOIN tmp.tmp_nis_qctag_hai_rec_02_pat p
+ON p.KEY_ID = m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_hai_rec_01_base_key ON tmp.tmp_nis_qctag_hai_rec_01_base(NIS_HAI_REC_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hai_rec_99_final;
+CREATE TABLE tmp.tmp_nis_qctag_hai_rec_99_final
+(
+NIS_HAI_REC_ID varchar(64),
+REPORT_FILL_MAIN_ID varchar(64),
+PERSON_ID varchar(64),
+ENCOUNTER_ID varchar(64),
+ENCOUNTER_TYPE_CODE varchar(64),
+ENCOUNTER_TYPE_NO varchar(64),
+ENCOUNTER_TYPE_NAME varchar(128),
+WARD_ID varchar(64),
+WARD_NO varchar(32),
+WARD_NAME varchar(64),
+DEPT_ID varchar(64),
+DEPT_NO varchar(32),
+DEPT_NAME varchar(64),
+INFECTION_AT timestamp,
+INFECTION_SITE varchar(256),
+INFECTION_TYPE_CODE varchar(64),
+INFECTION_TYPE_NO varchar(64),
+INFECTION_TYPE_NAME varchar(128),
+REPORTED_FLAG varchar(8),
+CAUTI_FLAG varchar(8),
+CLABSI_CVC_FLAG varchar(8),
+CLABSI_PICC_FLAG varchar(8),
+VAP_FLAG varchar(8),
+CURRENT_STATUS varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+IS_DEL smallint,
+CREATED_AT timestamp,
+MODIFIED_AT timestamp
+);
+INSERT INTO tmp.tmp_nis_qctag_hai_rec_99_final
+(
+NIS_HAI_REC_ID,
+REPORT_FILL_MAIN_ID,
+PERSON_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+INFECTION_AT,
+INFECTION_SITE,
+INFECTION_TYPE_CODE,
+INFECTION_TYPE_NO,
+INFECTION_TYPE_NAME,
+REPORTED_FLAG,
+CAUTI_FLAG,
+CLABSI_CVC_FLAG,
+CLABSI_PICC_FLAG,
+VAP_FLAG,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT
+)
+SELECT
+b.NIS_HAI_REC_ID AS NIS_HAI_REC_ID,
+b.NIS_HAI_REC_ID AS REPORT_FILL_MAIN_ID,
+b.PERSON_ID AS PERSON_ID,
+b.ENCOUNTER_ID AS ENCOUNTER_ID,
+b.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+(NULL)::varchar(64) AS ENCOUNTER_TYPE_NO,
+(NULL)::varchar(128) AS ENCOUNTER_TYPE_NAME,
+b.WARD_ID AS WARD_ID,
+b.WARD_ID AS WARD_NO,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_ID AS DEPT_NO,
+b.DEPT_NAME AS DEPT_NAME,
+b.INFECTION_AT AS INFECTION_AT,
+b.INFECTION_SITE AS INFECTION_SITE,
+b.INFECTION_TYPE_CODE AS INFECTION_TYPE_CODE,
+b.INFECTION_TYPE_CODE AS INFECTION_TYPE_NO,
+(NULL)::varchar(128) AS INFECTION_TYPE_NAME,
+b.REPORTED_FLAG AS REPORTED_FLAG,
+b.CAUTI_FLAG AS CAUTI_FLAG,
+b.CLABSI_CVC_FLAG AS CLABSI_CVC_FLAG,
+b.CLABSI_PICC_FLAG AS CLABSI_PICC_FLAG,
+b.VAP_FLAG AS VAP_FLAG,
+b.CURRENT_STATUS AS CURRENT_STATUS,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM tmp.tmp_nis_qctag_hai_rec_01_base b
+LEFT JOIN public.value_set et_vs
+ON CAST(b.ENCOUNTER_TYPE_CODE AS VARCHAR) = et_vs.value_id
+;
+CREATE INDEX idx_tmp_nis_qctag_hai_rec_99_final_key ON tmp.tmp_nis_qctag_hai_rec_99_final(NIS_HAI_REC_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID);
+DELETE 
+FROM public.NIS_QCTAG_HAI_REC t
+USING tmp.tmp_nis_qctag_hai_rec_99_final f
+WHERE
+t.NIS_HAI_REC_ID = f.NIS_HAI_REC_ID
+AND t.HOSP_SCOPE_SOID = f.HOSP_SCOPE_SOID
+AND t.SYS_SOID = f.SYS_SOID
+;
+INSERT INTO public.NIS_QCTAG_HAI_REC
+(
+NIS_HAI_REC_ID,
+REPORT_FILL_MAIN_ID,
+PERSON_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+INFECTION_AT,
+INFECTION_SITE,
+INFECTION_TYPE_CODE,
+INFECTION_TYPE_NO,
+INFECTION_TYPE_NAME,
+REPORTED_FLAG,
+CAUTI_FLAG,
+CLABSI_CVC_FLAG,
+CLABSI_PICC_FLAG,
+VAP_FLAG,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT,
+SYS_DATA_SOURCE,
+IS_SYNC,
+LOCAL_CREATED_AT,
+LOCAL_MODIFIED_AT,
+SOURCE_TABLE_CREATED_AT,
+LOCAL_TABLE_CREATED_AT
+)
+SELECT
+f.NIS_HAI_REC_ID,
+f.REPORT_FILL_MAIN_ID,
+f.PERSON_ID,
+f.ENCOUNTER_ID,
+f.ENCOUNTER_TYPE_CODE,
+f.ENCOUNTER_TYPE_NO,
+f.ENCOUNTER_TYPE_NAME,
+f.WARD_ID,
+f.WARD_NO,
+f.WARD_NAME,
+f.DEPT_ID,
+f.DEPT_NO,
+f.DEPT_NAME,
+f.INFECTION_AT,
+f.INFECTION_SITE,
+f.INFECTION_TYPE_CODE,
+f.INFECTION_TYPE_NO,
+f.INFECTION_TYPE_NAME,
+f.REPORTED_FLAG,
+f.CAUTI_FLAG,
+f.CLABSI_CVC_FLAG,
+f.CLABSI_PICC_FLAG,
+f.VAP_FLAG,
+f.CURRENT_STATUS,
+f.HOSP_SCOPE_SOID,
+f.HOSPITAL_SOID,
+f.SYS_SOID,
+f.IS_DEL,
+f.CREATED_AT,
+f.MODIFIED_AT ,
+'WIN60' AS SYS_DATA_SOURCE,
+'0' AS IS_SYNC,
+clock_timestamp() AS LOCAL_CREATED_AT,
+clock_timestamp() AS LOCAL_MODIFIED_AT,
+clock_timestamp() AS SOURCE_TABLE_CREATED_AT,
+TO_CHAR(clock_timestamp(),
+     'YYYY-MM-DD HH24:MI:SS') AS LOCAL_TABLE_CREATED_AT
+FROM tmp.tmp_nis_qctag_hai_rec_99_final f
+;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hai_rec_99_final;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hai_rec_01_base;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hai_rec_02_inf;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hai_rec_02_pat;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hai_rec_main;
+```
+
+## 子作业 3 (job516382103374915587 - NIS_QCTAG_HRC_60_re)
+
+目标表：PUBLIC.NIS_QCTAG_HRC
+
+
+```sql
+-- ============================================================
+-- NIS_QCTAG_HRC 药事管理专业 60 版 HDW 抽取脚本
+-- 目标表: public.NIS_QCTAG_HRC（主键: REPORT_DETAIL_ID,
+     STAT_DATE_AT,
+     HOSP_SCOPE_SOID,
+     SYS_SOID）
+-- 源库: HDW source schema（ods_ys 药事系统 / ods_win60 HIS）；目标库: public
+-- 结构: ① 第一步 = main 主临时表，直接捕获全部业务表增量（
+UNION 分段，段内 
+OR）
+--       ② _02_* 明细拆分表：一对多来源按主键收敛成一行（DISTINCT ON + 窗口聚合，flag 任一满足）
+--       ③ _01_base 从 main 驱动做 1:1 关联（不做 MAX 压明细）
+--       ④ _99_final 组装目标全字段
+-- 口径: 桌面《01 质量指标核查协作.xlsx》→「药事管理」sheet 第 11 列 ODS_SQL
+-- ============================================================
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_main;
+CREATE TABLE tmp.tmp_nis_qctag_hrc_main
+(
+KEY_ID varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64)
+);
+-- 主临时表增量捕获分段（每段一个业务表为主，段内 
+OR；维度表不参与增量）
+INSERT INTO tmp.tmp_nis_qctag_hrc_main
+(
+KEY_ID,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID
+)
+SELECT DISTINCT
+e.employee_no AS KEY_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_win60.employee_info e
+LEFT JOIN public.basedata_organization org
+ON CAST(e.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+e.is_del = 0
+AND e.employment_type_code IN (253535,
+     399767227)
+AND e.employee_status = 98360
+AND e.employment_status = 152437
+UNION
+SELECT DISTINCT
+e.employee_no AS KEY_ID,
+CAST(org.id AS VARCHAR) AS HOSPITAL_AREA_ID,
+CAST(org.code AS VARCHAR) AS HOSPITAL_AREA_NO,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSP_SCOPE_SOID,
+CAST(COALESCE(org.id,
+     '1') AS VARCHAR) AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_win60.employee_info e
+INNER JOIN ods_win60.organization_x_employee xemp
+ON xemp.employee_id = e.employee_id
+LEFT JOIN public.basedata_organization org
+ON CAST(e.hospital_soid AS VARCHAR) = org.code
+AND org.is_del = '0'
+WHERE
+e.is_del = 0
+AND e.employment_type_code IN (253535,
+     399767227)
+AND e.employee_status = 98360
+AND e.employment_status = 152437
+UNION
+SELECT DISTINCT
+ne.emp_no AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_nhrs_employee ne
+WHERE
+COALESCE(ne.lake_del_flag,
+     0) = 0
+UNION
+SELECT DISTINCT
+ne.emp_no AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_nhrs_employee ne
+INNER JOIN ods_nms.nsqi_org_structure_node osn
+ON osn.manage_unit_code = ne.work_dept_code
+WHERE
+COALESCE(ne.lake_del_flag,
+     0) = 0
+;
+CREATE INDEX idx_tmp_nis_qctag_hrc_main_key ON tmp.tmp_nis_qctag_hrc_main(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_02_org_src;
+CREATE TABLE tmp.tmp_nis_qctag_hrc_02_org_src
+(
+KEY_ID varchar(64),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128),
+SRC_PRI integer
+);
+INSERT INTO tmp.tmp_nis_qctag_hrc_02_org_src
+(
+KEY_ID,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME,
+SRC_PRI
+)
+SELECT
+m.KEY_ID AS KEY_ID,
+CAST(o.org_id AS VARCHAR) AS WARD_ID,
+o.org_name AS WARD_NAME,
+CAST(o.org_id AS VARCHAR) AS DEPT_ID,
+o.org_name AS DEPT_NAME,
+1 AS SRC_PRI
+FROM tmp.tmp_nis_qctag_hrc_main m
+INNER JOIN ods_win60.employee_info e
+ON e.employee_no = m.KEY_ID
+INNER JOIN ods_win60.organization_x_employee xemp
+ON xemp.employee_id = e.employee_id
+AND xemp.is_del = 0
+INNER JOIN ods_win60.organization o
+ON o.org_id = xemp.org_id
+AND o.is_del = 0
+AND o.org_type_code = 230267
+UNION ALL
+SELECT
+m.KEY_ID AS KEY_ID,
+osn.ward_code AS WARD_ID,
+osn.ward_name AS WARD_NAME,
+osn.dept_code AS DEPT_ID,
+osn.dept_name AS DEPT_NAME,
+2 AS SRC_PRI
+FROM tmp.tmp_nis_qctag_hrc_main m
+INNER JOIN ods_nms.nsqi_nhrs_employee ne
+ON ne.emp_no = m.KEY_ID
+INNER JOIN ods_nms.nsqi_org_structure_node osn
+ON osn.manage_unit_code = ne.work_dept_code
+WHERE
+COALESCE(ne.lake_del_flag,
+     0) = 0
+AND COALESCE(osn.lake_del_flag,
+     0) = 0
+;
+CREATE INDEX idx_tmp_nis_qctag_hrc_02_org_src_key ON tmp.tmp_nis_qctag_hrc_02_org_src(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_02_org;
+CREATE TABLE tmp.tmp_nis_qctag_hrc_02_org
+(
+KEY_ID varchar(64),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128)
+);
+INSERT INTO tmp.tmp_nis_qctag_hrc_02_org
+(
+KEY_ID,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME
+)
+SELECT DISTINCT ON (s.KEY_ID)
+s.KEY_ID AS KEY_ID,
+s.WARD_ID AS WARD_ID,
+s.WARD_NAME AS WARD_NAME,
+s.DEPT_ID AS DEPT_ID,
+s.DEPT_NAME AS DEPT_NAME
+FROM tmp.tmp_nis_qctag_hrc_02_org_src s
+ORDER BY
+s.KEY_ID,
+s.SRC_PRI,
+s.WARD_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_hrc_02_org_key ON tmp.tmp_nis_qctag_hrc_02_org(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_02_emp;
+CREATE TABLE tmp.tmp_nis_qctag_hrc_02_emp
+(
+KEY_ID varchar(64),
+EMPLOYEE_ID varchar(64),
+EMPLOYEE_NAME varchar(128),
+GENDER_CODE varchar(64),
+ENTRY_DATE_AT timestamp,
+WORKING_YEARS numeric(9,
+     2),
+NURSE_CERT_FLAG varchar(8),
+NURSING_TITLE varchar(64),
+NMS_EMP_ID varchar(64)
+);
+INSERT INTO tmp.tmp_nis_qctag_hrc_02_emp
+(
+KEY_ID,
+EMPLOYEE_ID,
+EMPLOYEE_NAME,
+GENDER_CODE,
+ENTRY_DATE_AT,
+WORKING_YEARS,
+NURSE_CERT_FLAG,
+NURSING_TITLE,
+NMS_EMP_ID
+)
+SELECT DISTINCT ON (m.KEY_ID)
+m.KEY_ID AS KEY_ID,
+COALESCE(CAST(e.employee_id AS VARCHAR),
+     ne.emp_id) AS EMPLOYEE_ID,
+COALESCE(e.employee_name,
+     ne.emp_name) AS EMPLOYEE_NAME,
+COALESCE(CAST(e.gender_code AS VARCHAR),
+     CAST(ne.sex AS VARCHAR)) AS GENDER_CODE,
+COALESCE(e.personal_work_start_date,
+     ne.in_hosp_at) AS ENTRY_DATE_AT,
+CAST(ROUND(CAST(EXTRACT(YEAR 
+FROM AGE(CURRENT_DATE,
+     CAST(COALESCE(e.personal_work_start_date,
+     ne.in_hosp_at) AS DATE))) AS numeric)
++ CAST(EXTRACT(MONTH 
+FROM AGE(CURRENT_DATE,
+     CAST(COALESCE(e.personal_work_start_date,
+     ne.in_hosp_at) AS DATE))) AS numeric) / 12.0,
+     2)
+AS numeric(9,
+     2)) AS WORKING_YEARS,
+CASE 
+WHEN ne.cert_no_now IS NOT NULL
+AND (ne.cert_end_date_now IS NULL 
+OR ne.cert_end_date_now >= CURRENT_TIMESTAMP)
+THEN '98175' 
+ELSE '98176' 
+END AS NURSE_CERT_FLAG,
+ne.nurs_title_now AS NURSING_TITLE,
+ne.emp_id AS NMS_EMP_ID
+FROM tmp.tmp_nis_qctag_hrc_main m
+LEFT JOIN ods_win60.employee_info e
+ON e.employee_no = m.KEY_ID
+AND e.is_del = 0
+LEFT JOIN ods_nms.nsqi_nhrs_employee ne
+ON ne.emp_no = m.KEY_ID
+WHERE
+COALESCE(ne.lake_del_flag,
+     0) IN (0,
+     1)
+ORDER BY
+m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_hrc_02_emp_key ON tmp.tmp_nis_qctag_hrc_02_emp(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_01_base;
+CREATE TABLE tmp.tmp_nis_qctag_hrc_01_base
+(
+REPORT_DETAIL_ID varchar(64),
+EMPLOYEE_ID varchar(64),
+EMPLOYEE_NO varchar(64),
+EMPLOYEE_NAME varchar(128),
+GENDER_CODE varchar(64),
+ENTRY_DATE_AT timestamp,
+WORKING_YEARS numeric(9,
+     2),
+NURSE_CERT_FLAG varchar(8),
+NURSING_GRADE_CODE varchar(64),
+NURSING_LEVEL_CODE varchar(64),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128),
+WARD_NURSE_FLAG varchar(8),
+ICU_FLAG varchar(8),
+PEDIATRIC_DEPT_FLAG varchar(8),
+WORK_YEAR_LT_5_FLAG varchar(8),
+WORK_YEAR_GE_20_FLAG varchar(8),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+LAKE_MODIFIED_AT timestamp
+);
+-- 1:1 组装（明细已在 _02_* 收敛，此处不压明细）
+INSERT INTO tmp.tmp_nis_qctag_hrc_01_base
+(
+REPORT_DETAIL_ID,
+EMPLOYEE_ID,
+EMPLOYEE_NO,
+EMPLOYEE_NAME,
+GENDER_CODE,
+ENTRY_DATE_AT,
+WORKING_YEARS,
+NURSE_CERT_FLAG,
+NURSING_GRADE_CODE,
+NURSING_LEVEL_CODE,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME,
+WARD_NURSE_FLAG,
+ICU_FLAG,
+PEDIATRIC_DEPT_FLAG,
+WORK_YEAR_LT_5_FLAG,
+WORK_YEAR_GE_20_FLAG,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+LAKE_MODIFIED_AT
+)
+SELECT
+em.KEY_ID AS REPORT_DETAIL_ID,
+em.EMPLOYEE_ID AS EMPLOYEE_ID,
+em.KEY_ID AS EMPLOYEE_NO,
+em.EMPLOYEE_NAME AS EMPLOYEE_NAME,
+em.GENDER_CODE AS GENDER_CODE,
+em.ENTRY_DATE_AT AS ENTRY_DATE_AT,
+em.WORKING_YEARS AS WORKING_YEARS,
+em.NURSE_CERT_FLAG AS NURSE_CERT_FLAG,
+em.NURSING_TITLE AS NURSING_GRADE_CODE,
+em.NURSING_TITLE AS NURSING_LEVEL_CODE,
+og.WARD_ID AS WARD_ID,
+og.WARD_NAME AS WARD_NAME,
+og.DEPT_ID AS DEPT_ID,
+og.DEPT_NAME AS DEPT_NAME,
+CASE 
+WHEN og.WARD_ID IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS WARD_NURSE_FLAG,
+CASE 
+WHEN og.WARD_NAME LIKE '%重症%' 
+OR og.WARD_NAME LIKE '%ICU%'
+THEN '98175' 
+ELSE '98176' 
+END AS ICU_FLAG,
+CASE 
+WHEN og.WARD_NAME LIKE '%儿%' 
+THEN '98175' 
+ELSE '98176' 
+END AS PEDIATRIC_DEPT_FLAG,
+CASE 
+WHEN em.WORKING_YEARS < 5 
+THEN '98175' 
+ELSE '98176' 
+END AS WORK_YEAR_LT_5_FLAG,
+CASE 
+WHEN em.WORKING_YEARS >= 20 
+THEN '98175' 
+ELSE '98176' 
+END AS WORK_YEAR_GE_20_FLAG,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+em.ENTRY_DATE_AT AS LAKE_MODIFIED_AT
+FROM tmp.tmp_nis_qctag_hrc_main m
+INNER JOIN tmp.tmp_nis_qctag_hrc_02_emp em
+ON em.KEY_ID = m.KEY_ID
+LEFT JOIN tmp.tmp_nis_qctag_hrc_02_org og
+ON og.KEY_ID = m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_hrc_01_base_key ON tmp.tmp_nis_qctag_hrc_01_base(REPORT_DETAIL_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_99_final;
+CREATE TABLE tmp.tmp_nis_qctag_hrc_99_final
+(
+REPORT_DETAIL_ID varchar(64),
+STAT_DATE_AT varchar(8),
+STAT_TYPE_NO varchar(64),
+STAT_TYPE_NAME varchar(64),
+STAT_SOURCE_NO varchar(64),
+STAT_SOURCE_NAME varchar(64),
+STAT_DAT_VER timestamp,
+WARD_ID varchar(64),
+WARD_NO varchar(32),
+WARD_NAME varchar(64),
+DEPT_ID varchar(64),
+DEPT_NO varchar(32),
+DEPT_NAME varchar(64),
+EMPLOYEE_ID varchar(64),
+EMPLOYEE_NO varchar(64),
+EMPLOYEE_NAME varchar(128),
+GENDER_CODE varchar(64),
+GENDER_NO varchar(64),
+GENDER_NAME varchar(128),
+NURSING_GRADE_CODE varchar(64),
+NURSING_GRADE_NO varchar(64),
+NURSING_GRADE_NAME varchar(128),
+NURSING_LEVEL_CODE varchar(64),
+NURSING_LEVEL_NO varchar(64),
+NURSING_LEVEL_NAME varchar(128),
+ENTRY_DATE_AT date,
+WORKING_YEARS numeric(9,
+    2),
+NURSE_CERT_FLAG varchar(8),
+WARD_NURSE_FLAG varchar(8),
+ICU_FLAG varchar(8),
+PEDIATRIC_DEPT_FLAG varchar(8),
+WORK_YEAR_LT_5_FLAG varchar(8),
+WORK_YEAR_GE_20_FLAG varchar(8),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+IS_DEL smallint,
+CREATED_AT timestamp,
+MODIFIED_AT timestamp
+);
+INSERT INTO tmp.tmp_nis_qctag_hrc_99_final
+(
+REPORT_DETAIL_ID,
+STAT_DATE_AT,
+STAT_TYPE_NO,
+STAT_TYPE_NAME,
+STAT_SOURCE_NO,
+STAT_SOURCE_NAME,
+STAT_DAT_VER,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+EMPLOYEE_ID,
+EMPLOYEE_NO,
+EMPLOYEE_NAME,
+GENDER_CODE,
+GENDER_NO,
+GENDER_NAME,
+NURSING_GRADE_CODE,
+NURSING_GRADE_NO,
+NURSING_GRADE_NAME,
+NURSING_LEVEL_CODE,
+NURSING_LEVEL_NO,
+NURSING_LEVEL_NAME,
+ENTRY_DATE_AT,
+WORKING_YEARS,
+NURSE_CERT_FLAG,
+WARD_NURSE_FLAG,
+ICU_FLAG,
+PEDIATRIC_DEPT_FLAG,
+WORK_YEAR_LT_5_FLAG,
+WORK_YEAR_GE_20_FLAG,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT
+)
+SELECT
+b.REPORT_DETAIL_ID AS REPORT_DETAIL_ID,
+TO_CHAR(CURRENT_DATE - 1,
+     'YYYYMMDD') AS STAT_DATE_AT,
+'3' AS STAT_TYPE_NO,
+'人员配置' AS STAT_TYPE_NAME,
+'NIS' AS STAT_SOURCE_NO,
+'护理管理系统' AS STAT_SOURCE_NAME,
+CAST(CURRENT_DATE - 1 AS timestamp) AS STAT_DAT_VER,
+b.WARD_ID AS WARD_ID,
+b.WARD_ID AS WARD_NO,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_ID AS DEPT_NO,
+b.DEPT_NAME AS DEPT_NAME,
+b.EMPLOYEE_ID AS EMPLOYEE_ID,
+b.EMPLOYEE_NO AS EMPLOYEE_NO,
+b.EMPLOYEE_NAME AS EMPLOYEE_NAME,
+b.GENDER_CODE AS GENDER_CODE,
+(NULL)::varchar(64) AS GENDER_NO,
+(NULL)::varchar(128) AS GENDER_NAME,
+b.NURSING_GRADE_CODE AS NURSING_GRADE_CODE,
+b.NURSING_GRADE_CODE AS NURSING_GRADE_NO,
+COALESCE(ng_vs.value_desc,
+     b.NURSING_GRADE_CODE) AS NURSING_GRADE_NAME,
+b.NURSING_LEVEL_CODE AS NURSING_LEVEL_CODE,
+b.NURSING_LEVEL_CODE AS NURSING_LEVEL_NO,
+COALESCE(nl_vs.value_desc,
+     b.NURSING_LEVEL_CODE) AS NURSING_LEVEL_NAME,
+b.ENTRY_DATE_AT AS ENTRY_DATE_AT,
+b.WORKING_YEARS AS WORKING_YEARS,
+b.NURSE_CERT_FLAG AS NURSE_CERT_FLAG,
+b.WARD_NURSE_FLAG AS WARD_NURSE_FLAG,
+b.ICU_FLAG AS ICU_FLAG,
+b.PEDIATRIC_DEPT_FLAG AS PEDIATRIC_DEPT_FLAG,
+b.WORK_YEAR_LT_5_FLAG AS WORK_YEAR_LT_5_FLAG,
+b.WORK_YEAR_GE_20_FLAG AS WORK_YEAR_GE_20_FLAG,
+(NULL)::varchar(64) AS HOSPITAL_AREA_ID,
+(NULL)::varchar(64) AS HOSPITAL_AREA_NO,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM tmp.tmp_nis_qctag_hrc_01_base b
+LEFT JOIN public.value_set gd_vs
+ON CAST(b.GENDER_CODE AS VARCHAR) = gd_vs.value_id
+LEFT JOIN public.value_set ng_vs
+ON CAST(b.NURSING_GRADE_CODE AS VARCHAR) = ng_vs.value_id
+LEFT JOIN public.value_set nl_vs
+ON CAST(b.NURSING_LEVEL_CODE AS VARCHAR) = nl_vs.value_id
+;
+CREATE INDEX idx_tmp_nis_qctag_hrc_99_final_key ON tmp.tmp_nis_qctag_hrc_99_final(REPORT_DETAIL_ID,
+     STAT_DATE_AT,
+     HOSP_SCOPE_SOID,
+     SYS_SOID);
+-- 日快照表：先清除上一自然日快照，再整体写入
+DELETE 
+FROM public.NIS_QCTAG_HRC t
+WHERE
+t.STAT_DATE_AT = TO_CHAR(CURRENT_DATE - 1,
+     'YYYYMMDD')
+;
+DELETE 
+FROM public.NIS_QCTAG_HRC t
+USING tmp.tmp_nis_qctag_hrc_99_final f
+WHERE
+t.REPORT_DETAIL_ID = f.REPORT_DETAIL_ID
+AND t.STAT_DATE_AT = f.STAT_DATE_AT
+AND t.HOSP_SCOPE_SOID = f.HOSP_SCOPE_SOID
+AND t.SYS_SOID = f.SYS_SOID
+;
+INSERT INTO public.NIS_QCTAG_HRC
+(
+REPORT_DETAIL_ID,
+STAT_DATE_AT,
+STAT_TYPE_NO,
+STAT_TYPE_NAME,
+STAT_SOURCE_NO,
+STAT_SOURCE_NAME,
+STAT_DAT_VER,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+EMPLOYEE_ID,
+EMPLOYEE_NO,
+EMPLOYEE_NAME,
+GENDER_CODE,
+GENDER_NO,
+GENDER_NAME,
+NURSING_GRADE_CODE,
+NURSING_GRADE_NO,
+NURSING_GRADE_NAME,
+NURSING_LEVEL_CODE,
+NURSING_LEVEL_NO,
+NURSING_LEVEL_NAME,
+ENTRY_DATE_AT,
+WORKING_YEARS,
+NURSE_CERT_FLAG,
+WARD_NURSE_FLAG,
+ICU_FLAG,
+PEDIATRIC_DEPT_FLAG,
+WORK_YEAR_LT_5_FLAG,
+WORK_YEAR_GE_20_FLAG,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT,
+SYS_DATA_SOURCE,
+IS_SYNC,
+LOCAL_CREATED_AT,
+LOCAL_MODIFIED_AT,
+SOURCE_TABLE_CREATED_AT,
+LOCAL_TABLE_CREATED_AT
+)
+SELECT
+f.REPORT_DETAIL_ID,
+f.STAT_DATE_AT,
+f.STAT_TYPE_NO,
+f.STAT_TYPE_NAME,
+f.STAT_SOURCE_NO,
+f.STAT_SOURCE_NAME,
+f.STAT_DAT_VER,
+f.WARD_ID,
+f.WARD_NO,
+f.WARD_NAME,
+f.DEPT_ID,
+f.DEPT_NO,
+f.DEPT_NAME,
+f.EMPLOYEE_ID,
+f.EMPLOYEE_NO,
+f.EMPLOYEE_NAME,
+f.GENDER_CODE,
+f.GENDER_NO,
+f.GENDER_NAME,
+f.NURSING_GRADE_CODE,
+f.NURSING_GRADE_NO,
+f.NURSING_GRADE_NAME,
+f.NURSING_LEVEL_CODE,
+f.NURSING_LEVEL_NO,
+f.NURSING_LEVEL_NAME,
+f.ENTRY_DATE_AT,
+f.WORKING_YEARS,
+f.NURSE_CERT_FLAG,
+f.WARD_NURSE_FLAG,
+f.ICU_FLAG,
+f.PEDIATRIC_DEPT_FLAG,
+f.WORK_YEAR_LT_5_FLAG,
+f.WORK_YEAR_GE_20_FLAG,
+f.HOSPITAL_AREA_ID,
+f.HOSPITAL_AREA_NO,
+f.HOSP_SCOPE_SOID,
+f.HOSPITAL_SOID,
+f.SYS_SOID,
+f.IS_DEL,
+f.CREATED_AT,
+f.MODIFIED_AT,
+'WIN60' AS SYS_DATA_SOURCE,
+'0' AS IS_SYNC,
+clock_timestamp() AS LOCAL_CREATED_AT,
+clock_timestamp() AS LOCAL_MODIFIED_AT,
+clock_timestamp() AS SOURCE_TABLE_CREATED_AT,
+TO_CHAR(clock_timestamp(),
+     'YYYY-MM-DD HH24:MI:SS') AS LOCAL_TABLE_CREATED_AT
+FROM tmp.tmp_nis_qctag_hrc_99_final f
+;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_99_final;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_01_base;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_02_org_src;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_02_org;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_02_emp;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_main;
+```
+
+## 子作业 4 (job516382111964850178 - NIS_QCTAG_HRC_TURNOVER_60_re)
+
+目标表：PUBLIC.NIS_QCTAG_HRC_TURNOVER
+
+
+```sql
+-- ============================================================
+-- NIS_QCTAG_HRC_TURNOVER 药事管理专业 60 版 HDW 抽取脚本
+-- 目标表: public.NIS_QCTAG_HRC_TURNOVER（主键: NIS_HRC_TURNOVER_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID）
+-- 源库: HDW source schema（ods_ys 药事系统 / ods_win60 HIS）；目标库: public
+-- 结构: ① 第一步 = main 主临时表，直接捕获全部业务表增量（
+UNION 分段，段内 
+OR）
+--       ② _02_* 明细拆分表：一对多来源按主键收敛成一行（DISTINCT ON + 窗口聚合，flag 任一满足）
+--       ③ _01_base 从 main 驱动做 1:1 关联（不做 MAX 压明细）
+--       ④ _99_final 组装目标全字段
+-- 口径: 桌面《01 质量指标核查协作.xlsx》→「药事管理」sheet 第 11 列 ODS_SQL
+-- ============================================================
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_turnover_main;
+CREATE TABLE tmp.tmp_nis_qctag_hrc_turnover_main
+(
+KEY_ID varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64)
+);
+-- 主临时表增量捕获分段（每段一个业务表为主，段内 
+OR；维度表不参与增量）
+INSERT INTO tmp.tmp_nis_qctag_hrc_turnover_main
+(
+KEY_ID,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID
+)
+SELECT DISTINCT
+lv.leave_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_nhrs_employee_leave lv
+WHERE
+COALESCE(lv.lake_del_flag,
+     0) = 0
+AND lv.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+lv.leave_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_nhrs_employee_leave lv
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = lv.emp_id
+WHERE
+COALESCE(lv.lake_del_flag,
+     0) = 0
+AND e.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+;
+CREATE INDEX idx_tmp_nis_qctag_hrc_turnover_main_key ON tmp.tmp_nis_qctag_hrc_turnover_main(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_turnover_02_tn;
+CREATE TABLE tmp.tmp_nis_qctag_hrc_turnover_02_tn
+(
+KEY_ID varchar(64),
+EMP_ID varchar(64),
+EMP_NO varchar(64),
+EMP_NAME varchar(128),
+TURNOVER_AT timestamp,
+TURNOVER_REASON varchar(256),
+LEAVE_TYPE varchar(64),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128),
+LAKE_MODIFIED_AT timestamp
+);
+INSERT INTO tmp.tmp_nis_qctag_hrc_turnover_02_tn
+(
+KEY_ID,
+EMP_ID,
+EMP_NO,
+EMP_NAME,
+TURNOVER_AT,
+TURNOVER_REASON,
+LEAVE_TYPE,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME,
+LAKE_MODIFIED_AT
+)
+SELECT DISTINCT ON (m.KEY_ID)
+m.KEY_ID AS KEY_ID,
+lv.emp_id AS EMP_ID,
+e.emp_no AS EMP_NO,
+e.emp_name AS EMP_NAME,
+lv.leave_at AS TURNOVER_AT,
+CAST(lv.leave_reason AS VARCHAR) AS TURNOVER_REASON,
+CAST(lv.leave_type AS VARCHAR) AS LEAVE_TYPE,
+osn.ward_code AS WARD_ID,
+osn.ward_name AS WARD_NAME,
+osn.dept_code AS DEPT_ID,
+osn.dept_name AS DEPT_NAME,
+lv.lake_modified_at AS LAKE_MODIFIED_AT
+FROM tmp.tmp_nis_qctag_hrc_turnover_main m
+INNER JOIN ods_nms.nsqi_nhrs_employee_leave lv
+ON lv.leave_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = lv.emp_id
+LEFT JOIN ods_nms.nsqi_org_structure_node osn
+ON osn.manage_unit_code = e.work_dept_code
+ORDER BY
+m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_hrc_turnover_02_tn_key ON tmp.tmp_nis_qctag_hrc_turnover_02_tn(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_turnover_01_base;
+CREATE TABLE tmp.tmp_nis_qctag_hrc_turnover_01_base
+(
+NIS_HRC_TURNOVER_ID varchar(64),
+EMPLOYEE_ID varchar(64),
+EMPLOYEE_NO varchar(64),
+EMPLOYEE_NAME varchar(128),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128),
+NURSE_RESIGN_FLAG varchar(8),
+TURNOVER_AT timestamp,
+TURNOVER_REASON varchar(256),
+CURRENT_STATUS varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+LAKE_MODIFIED_AT timestamp
+);
+-- 1:1 组装（明细已在 _02_* 收敛，此处不压明细）
+INSERT INTO tmp.tmp_nis_qctag_hrc_turnover_01_base
+(
+NIS_HRC_TURNOVER_ID,
+EMPLOYEE_ID,
+EMPLOYEE_NO,
+EMPLOYEE_NAME,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME,
+NURSE_RESIGN_FLAG,
+TURNOVER_AT,
+TURNOVER_REASON,
+CURRENT_STATUS,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+LAKE_MODIFIED_AT
+)
+SELECT
+v.KEY_ID AS NIS_HRC_TURNOVER_ID,
+v.EMP_ID AS EMPLOYEE_ID,
+v.EMP_NO AS EMPLOYEE_NO,
+v.EMP_NAME AS EMPLOYEE_NAME,
+v.WARD_ID AS WARD_ID,
+v.WARD_NAME AS WARD_NAME,
+v.DEPT_ID AS DEPT_ID,
+v.DEPT_NAME AS DEPT_NAME,
+CASE 
+WHEN v.TURNOVER_AT IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS NURSE_RESIGN_FLAG,
+v.TURNOVER_AT AS TURNOVER_AT,
+v.TURNOVER_REASON AS TURNOVER_REASON,
+v.LEAVE_TYPE AS CURRENT_STATUS,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+v.LAKE_MODIFIED_AT AS LAKE_MODIFIED_AT
+FROM tmp.tmp_nis_qctag_hrc_turnover_main m
+INNER JOIN tmp.tmp_nis_qctag_hrc_turnover_02_tn v
+ON v.KEY_ID = m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_hrc_turnover_01_base_key ON tmp.tmp_nis_qctag_hrc_turnover_01_base(NIS_HRC_TURNOVER_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_turnover_99_final;
+CREATE TABLE tmp.tmp_nis_qctag_hrc_turnover_99_final
+(
+NIS_HRC_TURNOVER_ID varchar(64),
+EMPLOYEE_ID varchar(64),
+EMPLOYEE_NO varchar(64),
+EMPLOYEE_NAME varchar(128),
+WARD_ID varchar(64),
+WARD_NO varchar(32),
+WARD_NAME varchar(64),
+DEPT_ID varchar(64),
+DEPT_NO varchar(32),
+DEPT_NAME varchar(64),
+NURSE_RESIGN_FLAG varchar(8),
+TURNOVER_AT date,
+TURNOVER_REASON varchar(128),
+CURRENT_STATUS varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+IS_DEL smallint,
+CREATED_AT timestamp,
+MODIFIED_AT timestamp
+);
+INSERT INTO tmp.tmp_nis_qctag_hrc_turnover_99_final
+(
+NIS_HRC_TURNOVER_ID,
+EMPLOYEE_ID,
+EMPLOYEE_NO,
+EMPLOYEE_NAME,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+NURSE_RESIGN_FLAG,
+TURNOVER_AT,
+TURNOVER_REASON,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT
+)
+SELECT
+b.NIS_HRC_TURNOVER_ID AS NIS_HRC_TURNOVER_ID,
+b.EMPLOYEE_ID AS EMPLOYEE_ID,
+b.EMPLOYEE_NO AS EMPLOYEE_NO,
+b.EMPLOYEE_NAME AS EMPLOYEE_NAME,
+b.WARD_ID AS WARD_ID,
+b.WARD_ID AS WARD_NO,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_ID AS DEPT_NO,
+b.DEPT_NAME AS DEPT_NAME,
+b.NURSE_RESIGN_FLAG AS NURSE_RESIGN_FLAG,
+b.TURNOVER_AT AS TURNOVER_AT,
+b.TURNOVER_REASON AS TURNOVER_REASON,
+b.CURRENT_STATUS AS CURRENT_STATUS,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM tmp.tmp_nis_qctag_hrc_turnover_01_base b
+;
+CREATE INDEX idx_tmp_nis_qctag_hrc_turnover_99_final_key ON tmp.tmp_nis_qctag_hrc_turnover_99_final(NIS_HRC_TURNOVER_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID);
+DELETE 
+FROM public.NIS_QCTAG_HRC_TURNOVER t
+USING tmp.tmp_nis_qctag_hrc_turnover_99_final f
+WHERE
+t.NIS_HRC_TURNOVER_ID = f.NIS_HRC_TURNOVER_ID
+AND t.HOSP_SCOPE_SOID = f.HOSP_SCOPE_SOID
+AND t.SYS_SOID = f.SYS_SOID
+;
+INSERT INTO public.NIS_QCTAG_HRC_TURNOVER
+(
+NIS_HRC_TURNOVER_ID,
+EMPLOYEE_ID,
+EMPLOYEE_NO,
+EMPLOYEE_NAME,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+NURSE_RESIGN_FLAG,
+TURNOVER_AT,
+TURNOVER_REASON,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT,
+SYS_DATA_SOURCE,
+IS_SYNC,
+LOCAL_CREATED_AT,
+LOCAL_MODIFIED_AT,
+SOURCE_TABLE_CREATED_AT,
+LOCAL_TABLE_CREATED_AT
+)
+SELECT
+f.NIS_HRC_TURNOVER_ID,
+f.EMPLOYEE_ID,
+f.EMPLOYEE_NO,
+f.EMPLOYEE_NAME,
+f.WARD_ID,
+f.WARD_NO,
+f.WARD_NAME,
+f.DEPT_ID,
+f.DEPT_NO,
+f.DEPT_NAME,
+f.NURSE_RESIGN_FLAG,
+f.TURNOVER_AT,
+f.TURNOVER_REASON,
+f.CURRENT_STATUS,
+f.HOSP_SCOPE_SOID,
+f.HOSPITAL_SOID,
+f.SYS_SOID,
+f.IS_DEL,
+f.CREATED_AT,
+f.MODIFIED_AT ,
+'WIN60' AS SYS_DATA_SOURCE,
+'0' AS IS_SYNC,
+clock_timestamp() AS LOCAL_CREATED_AT,
+clock_timestamp() AS LOCAL_MODIFIED_AT,
+clock_timestamp() AS SOURCE_TABLE_CREATED_AT,
+TO_CHAR(clock_timestamp(),
+     'YYYY-MM-DD HH24:MI:SS') AS LOCAL_TABLE_CREATED_AT
+FROM tmp.tmp_nis_qctag_hrc_turnover_99_final f
+;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_turnover_99_final;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_turnover_01_base;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_turnover_02_tn;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_hrc_turnover_main;
+```
+
+## 子作业 5 (job516382096932464642 - NIS_QCTAG_NURS_EXEC_60_re)
+
+目标表：PUBLIC.NIS_QCTAG_NURS_EXEC
+
+
+```sql
+-- ============================================================
+-- NIS_QCTAG_NURS_EXEC 药事管理专业 60 版 HDW 抽取脚本
+-- 目标表: public.NIS_QCTAG_NURS_EXEC（主键: NIS_NURS_EXEC_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID）
+-- 源库: HDW source schema（ods_ys 药事系统 / ods_win60 HIS）；目标库: public
+-- 结构: ① 第一步 = main 主临时表，直接捕获全部业务表增量（
+UNION 分段，段内 
+OR）
+--       ② _02_* 明细拆分表：一对多来源按主键收敛成一行（DISTINCT ON + 窗口聚合，flag 任一满足）
+--       ③ _01_base 从 main 驱动做 1:1 关联（不做 MAX 压明细）
+--       ④ _99_final 组装目标全字段
+-- 口径: 桌面《01 质量指标核查协作.xlsx》→「药事管理」sheet 第 11 列 ODS_SQL
+-- ============================================================
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_nurs_exec_main;
+CREATE TABLE tmp.tmp_nis_qctag_nurs_exec_main
+(
+KEY_ID varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64)
+);
+-- 主临时表增量捕获分段（每段一个业务表为主，段内 
+OR；维度表不参与增量）
+INSERT INTO tmp.tmp_nis_qctag_nurs_exec_main
+(
+KEY_ID,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID
+)
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+AND o.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = o.inpatient_id
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+AND p.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = o.audit_by
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+AND e.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+;
+CREATE INDEX idx_tmp_nis_qctag_nurs_exec_main_key ON tmp.tmp_nis_qctag_nurs_exec_main(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_nurs_exec_02_ord;
+CREATE TABLE tmp.tmp_nis_qctag_nurs_exec_02_ord
+(
+KEY_ID varchar(64),
+INPATIENT_ID varchar(64),
+ORDER_CONTENT varchar(256),
+PRESCRIBED_AT timestamp,
+ORDER_STATUS varchar(64),
+ORDER_TYPE varchar(64),
+AUDIT_NURSE_ID varchar(64),
+EXEC_NURSE_NAME varchar(128),
+HIGH_RISK_CODE varchar(64)
+);
+INSERT INTO tmp.tmp_nis_qctag_nurs_exec_02_ord
+(
+KEY_ID,
+INPATIENT_ID,
+ORDER_CONTENT,
+PRESCRIBED_AT,
+ORDER_STATUS,
+ORDER_TYPE,
+AUDIT_NURSE_ID,
+EXEC_NURSE_NAME,
+HIGH_RISK_CODE
+)
+SELECT DISTINCT ON (m.KEY_ID)
+m.KEY_ID AS KEY_ID,
+o.inpatient_id AS INPATIENT_ID,
+o.diag_content AS ORDER_CONTENT,
+o.start_at AS PRESCRIBED_AT,
+CAST(o.order_status AS VARCHAR) AS ORDER_STATUS,
+CAST(o.order_type AS VARCHAR) AS ORDER_TYPE,
+CAST(o.audit_by AS VARCHAR) AS AUDIT_NURSE_ID,
+e.emp_name AS EXEC_NURSE_NAME,
+CAST(o.high_risk_medicine_level_code AS VARCHAR) AS HIGH_RISK_CODE
+FROM tmp.tmp_nis_qctag_nurs_exec_main m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.longterm_order_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = o.audit_by
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_nurs_exec_02_ord_key ON tmp.tmp_nis_qctag_nurs_exec_02_ord(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_nurs_exec_02_pat;
+CREATE TABLE tmp.tmp_nis_qctag_nurs_exec_02_pat
+(
+KEY_ID varchar(64),
+PERSON_ID varchar(64),
+PATIENT_NAME varchar(128),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128)
+);
+INSERT INTO tmp.tmp_nis_qctag_nurs_exec_02_pat
+(
+KEY_ID,
+PERSON_ID,
+PATIENT_NAME,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME
+)
+SELECT DISTINCT ON (m.KEY_ID)
+m.KEY_ID AS KEY_ID,
+p.inpatient_id AS PERSON_ID,
+p.patient_name AS PATIENT_NAME,
+p.ward_code AS WARD_ID,
+p.ward_name AS WARD_NAME,
+p.dept_code AS DEPT_ID,
+p.dept_name AS DEPT_NAME
+FROM tmp.tmp_nis_qctag_nurs_exec_main m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.longterm_order_id = m.KEY_ID
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = o.inpatient_id
+WHERE
+COALESCE(p.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_nurs_exec_02_pat_key ON tmp.tmp_nis_qctag_nurs_exec_02_pat(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_nurs_exec_01_base;
+CREATE TABLE tmp.tmp_nis_qctag_nurs_exec_01_base
+(
+NIS_NURS_EXEC_ID varchar(64),
+PERSON_ID varchar(64),
+ENCOUNTER_ID varchar(64),
+ENCOUNTER_TYPE_CODE varchar(64),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128),
+CLI_ORDER_ID varchar(64),
+CLI_ORDER_ITEM_ID varchar(64),
+PRESCRIBED_AT timestamp,
+SERVICE_TYPE_CODE varchar(64),
+ORDER_ITEM_CONTENT varchar(256),
+EXECUTED_AT timestamp,
+EXEC_NURSE_ID varchar(64),
+EXEC_NURSE_NAME varchar(128),
+QUANTITY numeric(16,
+     4),
+SPECIAL_CARE_FLAG varchar(8),
+LEVEL1_CARE_FLAG varchar(8),
+LEVEL2_CARE_FLAG varchar(8),
+LEVEL3_CARE_FLAG varchar(8),
+PHYSICAL_RESTRAINT_FLAG varchar(8),
+CVC_FLAG varchar(8),
+PICC_FLAG varchar(8),
+CATHETER_FLAG varchar(8),
+VENTILATOR_FLAG varchar(8),
+TRACHEAL_TUBE_FLAG varchar(8),
+GASTRO_CATHETER_FLAG varchar(8),
+GI_TUBE_FLAG varchar(8),
+CURRENT_STATUS varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+LAKE_MODIFIED_AT timestamp
+);
+-- 1:1 组装（明细已在 _02_* 收敛，此处不压明细）
+INSERT INTO tmp.tmp_nis_qctag_nurs_exec_01_base
+(
+NIS_NURS_EXEC_ID,
+PERSON_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME,
+CLI_ORDER_ID,
+CLI_ORDER_ITEM_ID,
+PRESCRIBED_AT,
+SERVICE_TYPE_CODE,
+ORDER_ITEM_CONTENT,
+EXECUTED_AT,
+EXEC_NURSE_ID,
+EXEC_NURSE_NAME,
+QUANTITY,
+SPECIAL_CARE_FLAG,
+LEVEL1_CARE_FLAG,
+LEVEL2_CARE_FLAG,
+LEVEL3_CARE_FLAG,
+PHYSICAL_RESTRAINT_FLAG,
+CVC_FLAG,
+PICC_FLAG,
+CATHETER_FLAG,
+VENTILATOR_FLAG,
+TRACHEAL_TUBE_FLAG,
+GASTRO_CATHETER_FLAG,
+GI_TUBE_FLAG,
+CURRENT_STATUS,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+LAKE_MODIFIED_AT
+)
+SELECT
+o.KEY_ID AS NIS_NURS_EXEC_ID,
+p.PERSON_ID AS PERSON_ID,
+p.PERSON_ID AS ENCOUNTER_ID,
+'3' AS ENCOUNTER_TYPE_CODE,
+p.WARD_ID AS WARD_ID,
+p.WARD_NAME AS WARD_NAME,
+p.DEPT_ID AS DEPT_ID,
+p.DEPT_NAME AS DEPT_NAME,
+(NULL)::VARCHAR(64) AS CLI_ORDER_ID,
+o.KEY_ID AS CLI_ORDER_ITEM_ID,
+o.PRESCRIBED_AT AS PRESCRIBED_AT,
+o.ORDER_TYPE AS SERVICE_TYPE_CODE,
+o.ORDER_CONTENT AS ORDER_ITEM_CONTENT,
+(NULL)::TIMESTAMP AS EXECUTED_AT,
+o.AUDIT_NURSE_ID AS EXEC_NURSE_ID,
+o.EXEC_NURSE_NAME AS EXEC_NURSE_NAME,
+(NULL)::numeric(16,
+     4) AS QUANTITY,
+CASE 
+WHEN o.ORDER_CONTENT LIKE '%特级护理%' 
+THEN '98175' 
+ELSE '98176' 
+END AS SPECIAL_CARE_FLAG,
+CASE 
+WHEN o.ORDER_CONTENT LIKE '%一级护理%' 
+THEN '98175' 
+ELSE '98176' 
+END AS LEVEL1_CARE_FLAG,
+CASE 
+WHEN o.ORDER_CONTENT LIKE '%二级护理%' 
+THEN '98175' 
+ELSE '98176' 
+END AS LEVEL2_CARE_FLAG,
+CASE 
+WHEN o.ORDER_CONTENT LIKE '%三级护理%' 
+THEN '98175' 
+ELSE '98176' 
+END AS LEVEL3_CARE_FLAG,
+'98176' AS PHYSICAL_RESTRAINT_FLAG,
+CASE 
+WHEN o.ORDER_CONTENT LIKE '%CVC%' 
+THEN '98175' 
+ELSE '98176' 
+END AS CVC_FLAG,
+CASE 
+WHEN o.ORDER_CONTENT LIKE '%PICC%' 
+THEN '98175' 
+ELSE '98176' 
+END AS PICC_FLAG,
+CASE 
+WHEN o.ORDER_CONTENT LIKE '%导尿管%' 
+THEN '98175' 
+ELSE '98176' 
+END AS CATHETER_FLAG,
+CASE 
+WHEN o.ORDER_CONTENT LIKE '%有创%机械%通气%' 
+THEN '98175' 
+ELSE '98176' 
+END AS VENTILATOR_FLAG,
+CASE 
+WHEN o.ORDER_CONTENT LIKE '%气管插管%' 
+OR o.ORDER_CONTENT LIKE '%气管切开%'
+THEN '98175' 
+ELSE '98176' 
+END AS TRACHEAL_TUBE_FLAG,
+CASE 
+WHEN o.ORDER_CONTENT LIKE '%胃肠管%' 
+THEN '98175' 
+ELSE '98176' 
+END AS GASTRO_CATHETER_FLAG,
+CASE 
+WHEN o.ORDER_CONTENT LIKE '%胃肠管%经口%' 
+OR o.ORDER_CONTENT LIKE '%胃肠管%鼻%'
+THEN '98175' 
+ELSE '98176' 
+END AS GI_TUBE_FLAG,
+o.ORDER_STATUS AS CURRENT_STATUS,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+o.PRESCRIBED_AT AS LAKE_MODIFIED_AT
+FROM tmp.tmp_nis_qctag_nurs_exec_main m
+INNER JOIN tmp.tmp_nis_qctag_nurs_exec_02_ord o
+ON o.KEY_ID = m.KEY_ID
+LEFT JOIN tmp.tmp_nis_qctag_nurs_exec_02_pat p
+ON p.KEY_ID = m.KEY_ID
+;
+CREATE INDEX idx_tmp_nis_qctag_nurs_exec_01_base_key ON tmp.tmp_nis_qctag_nurs_exec_01_base(NIS_NURS_EXEC_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_nurs_exec_99_final;
+CREATE TABLE tmp.tmp_nis_qctag_nurs_exec_99_final
+(
+NIS_NURS_EXEC_ID varchar(64),
+PERSON_ID varchar(64),
+ENCOUNTER_ID varchar(64),
+ENCOUNTER_TYPE_CODE varchar(64),
+ENCOUNTER_TYPE_NO varchar(64),
+ENCOUNTER_TYPE_NAME varchar(128),
+WARD_ID varchar(64),
+WARD_NO varchar(32),
+WARD_NAME varchar(64),
+DEPT_ID varchar(64),
+DEPT_NO varchar(32),
+DEPT_NAME varchar(64),
+CLI_ORDER_ID varchar(64),
+CLI_ORDER_ITEM_ID varchar(64),
+PRESCRIBED_AT timestamp,
+PRESCRIBING_DEPT_ID varchar(64),
+PRESCRIBING_DEPT_NO varchar(32),
+PRESCRIBING_DEPT_NAME varchar(64),
+PRESCRIBING_DOCTOR_ID varchar(64),
+PRESCRIBING_DOCTOR_NO varchar(64),
+PRESCRIBING_DOCTOR_NAME varchar(128),
+SERVICE_TYPE_CODE varchar(64),
+SERVICE_TYPE_NO varchar(64),
+SERVICE_TYPE_NAME varchar(128),
+ORDER_ITEM_CONTENT varchar(1024),
+BILLING_RESOURCE_ID varchar(64),
+BILLING_RESOURCE_NO varchar(64),
+BILLING_RESOURCE_NAME varchar(128),
+BILLING_RESOURCE_UNIT varchar(64),
+RETAIL_PRICE numeric(16,
+    6),
+RETAIL_QTY numeric(9,
+    2),
+RETAIL_AMOUNT numeric(16,
+    6),
+EXECUTED_AT timestamp,
+EXEC_NURSE_ID varchar(64),
+EXEC_NURSE_NO varchar(64),
+EXEC_NURSE_NAME varchar(128),
+QUANTITY numeric(9,
+    2),
+SPECIAL_CARE_FLAG varchar(8),
+LEVEL1_CARE_FLAG varchar(8),
+LEVEL2_CARE_FLAG varchar(8),
+LEVEL3_CARE_FLAG varchar(8),
+PHYSICAL_RESTRAINT_FLAG varchar(8),
+CVC_FLAG varchar(8),
+PICC_FLAG varchar(8),
+CATHETER_FLAG varchar(8),
+VENTILATOR_FLAG varchar(8),
+TRACHEAL_TUBE_FLAG varchar(8),
+GASTRO_CATHETER_FLAG varchar(8),
+GI_TUBE_FLAG varchar(8),
+CURRENT_STATUS varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+IS_DEL smallint,
+CREATED_AT timestamp,
+MODIFIED_AT timestamp
+);
+INSERT INTO tmp.tmp_nis_qctag_nurs_exec_99_final
+(
+NIS_NURS_EXEC_ID,
+PERSON_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+CLI_ORDER_ID,
+CLI_ORDER_ITEM_ID,
+PRESCRIBED_AT,
+PRESCRIBING_DEPT_ID,
+PRESCRIBING_DEPT_NO,
+PRESCRIBING_DEPT_NAME,
+PRESCRIBING_DOCTOR_ID,
+PRESCRIBING_DOCTOR_NO,
+PRESCRIBING_DOCTOR_NAME,
+SERVICE_TYPE_CODE,
+SERVICE_TYPE_NO,
+SERVICE_TYPE_NAME,
+ORDER_ITEM_CONTENT,
+BILLING_RESOURCE_ID,
+BILLING_RESOURCE_NO,
+BILLING_RESOURCE_NAME,
+BILLING_RESOURCE_UNIT,
+RETAIL_PRICE,
+RETAIL_QTY,
+RETAIL_AMOUNT,
+EXECUTED_AT,
+EXEC_NURSE_ID,
+EXEC_NURSE_NO,
+EXEC_NURSE_NAME,
+QUANTITY,
+SPECIAL_CARE_FLAG,
+LEVEL1_CARE_FLAG,
+LEVEL2_CARE_FLAG,
+LEVEL3_CARE_FLAG,
+PHYSICAL_RESTRAINT_FLAG,
+CVC_FLAG,
+PICC_FLAG,
+CATHETER_FLAG,
+VENTILATOR_FLAG,
+TRACHEAL_TUBE_FLAG,
+GASTRO_CATHETER_FLAG,
+GI_TUBE_FLAG,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT
+)
+SELECT
+b.NIS_NURS_EXEC_ID AS NIS_NURS_EXEC_ID,
+b.PERSON_ID AS PERSON_ID,
+b.ENCOUNTER_ID AS ENCOUNTER_ID,
+'3' AS ENCOUNTER_TYPE_CODE,
+(NULL)::varchar(64) AS ENCOUNTER_TYPE_NO,
+(NULL)::varchar(128) AS ENCOUNTER_TYPE_NAME,
+b.WARD_ID AS WARD_ID,
+b.WARD_ID AS WARD_NO,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_ID AS DEPT_NO,
+b.DEPT_NAME AS DEPT_NAME,
+b.CLI_ORDER_ID AS CLI_ORDER_ID,
+b.CLI_ORDER_ITEM_ID AS CLI_ORDER_ITEM_ID,
+b.PRESCRIBED_AT AS PRESCRIBED_AT,
+(NULL)::varchar(64) AS PRESCRIBING_DEPT_ID,
+(NULL)::varchar(32) AS PRESCRIBING_DEPT_NO,
+(NULL)::varchar(64) AS PRESCRIBING_DEPT_NAME,
+(NULL)::varchar(64) AS PRESCRIBING_DOCTOR_ID,
+(NULL)::varchar(64) AS PRESCRIBING_DOCTOR_NO,
+(NULL)::varchar(128) AS PRESCRIBING_DOCTOR_NAME,
+b.SERVICE_TYPE_CODE AS SERVICE_TYPE_CODE,
+b.SERVICE_TYPE_CODE AS SERVICE_TYPE_NO,
+(NULL)::varchar(128) AS SERVICE_TYPE_NAME,
+b.ORDER_ITEM_CONTENT AS ORDER_ITEM_CONTENT,
+(NULL)::varchar(64) AS BILLING_RESOURCE_ID,
+(NULL)::varchar(64) AS BILLING_RESOURCE_NO,
+(NULL)::varchar(128) AS BILLING_RESOURCE_NAME,
+(NULL)::varchar(64) AS BILLING_RESOURCE_UNIT,
+(NULL)::numeric(16,
+    6) AS RETAIL_PRICE,
+(NULL)::numeric(9,
+    2) AS RETAIL_QTY,
+(NULL)::numeric(16,
+    6) AS RETAIL_AMOUNT,
+b.EXECUTED_AT AS EXECUTED_AT,
+b.EXEC_NURSE_ID AS EXEC_NURSE_ID,
+b.EXEC_NURSE_ID AS EXEC_NURSE_NO,
+b.EXEC_NURSE_NAME AS EXEC_NURSE_NAME,
+b.QUANTITY AS QUANTITY,
+b.SPECIAL_CARE_FLAG AS SPECIAL_CARE_FLAG,
+b.LEVEL1_CARE_FLAG AS LEVEL1_CARE_FLAG,
+b.LEVEL2_CARE_FLAG AS LEVEL2_CARE_FLAG,
+b.LEVEL3_CARE_FLAG AS LEVEL3_CARE_FLAG,
+b.PHYSICAL_RESTRAINT_FLAG AS PHYSICAL_RESTRAINT_FLAG,
+b.CVC_FLAG AS CVC_FLAG,
+b.PICC_FLAG AS PICC_FLAG,
+b.CATHETER_FLAG AS CATHETER_FLAG,
+b.VENTILATOR_FLAG AS VENTILATOR_FLAG,
+b.TRACHEAL_TUBE_FLAG AS TRACHEAL_TUBE_FLAG,
+b.GASTRO_CATHETER_FLAG AS GASTRO_CATHETER_FLAG,
+b.GI_TUBE_FLAG AS GI_TUBE_FLAG,
+b.CURRENT_STATUS AS CURRENT_STATUS,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM tmp.tmp_nis_qctag_nurs_exec_01_base b
+LEFT JOIN public.value_set et_vs
+ON CAST(b.ENCOUNTER_TYPE_CODE AS VARCHAR) = et_vs.value_id
+;
+CREATE INDEX idx_tmp_nis_qctag_nurs_exec_99_final_key ON tmp.tmp_nis_qctag_nurs_exec_99_final(NIS_NURS_EXEC_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID);
+DELETE 
+FROM public.NIS_QCTAG_NURS_EXEC t
+USING tmp.tmp_nis_qctag_nurs_exec_99_final f
+WHERE
+t.NIS_NURS_EXEC_ID = f.NIS_NURS_EXEC_ID
+AND t.HOSP_SCOPE_SOID = f.HOSP_SCOPE_SOID
+AND t.SYS_SOID = f.SYS_SOID
+;
+INSERT INTO public.NIS_QCTAG_NURS_EXEC
+(
+NIS_NURS_EXEC_ID,
+PERSON_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+CLI_ORDER_ID,
+CLI_ORDER_ITEM_ID,
+PRESCRIBED_AT,
+PRESCRIBING_DEPT_ID,
+PRESCRIBING_DEPT_NO,
+PRESCRIBING_DEPT_NAME,
+PRESCRIBING_DOCTOR_ID,
+PRESCRIBING_DOCTOR_NO,
+PRESCRIBING_DOCTOR_NAME,
+SERVICE_TYPE_CODE,
+SERVICE_TYPE_NO,
+SERVICE_TYPE_NAME,
+ORDER_ITEM_CONTENT,
+BILLING_RESOURCE_ID,
+BILLING_RESOURCE_NO,
+BILLING_RESOURCE_NAME,
+BILLING_RESOURCE_UNIT,
+RETAIL_PRICE,
+RETAIL_QTY,
+RETAIL_AMOUNT,
+EXECUTED_AT,
+EXEC_NURSE_ID,
+EXEC_NURSE_NO,
+EXEC_NURSE_NAME,
+QUANTITY,
+SPECIAL_CARE_FLAG,
+LEVEL1_CARE_FLAG,
+LEVEL2_CARE_FLAG,
+LEVEL3_CARE_FLAG,
+PHYSICAL_RESTRAINT_FLAG,
+CVC_FLAG,
+PICC_FLAG,
+CATHETER_FLAG,
+VENTILATOR_FLAG,
+TRACHEAL_TUBE_FLAG,
+GASTRO_CATHETER_FLAG,
+GI_TUBE_FLAG,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT,
+SYS_DATA_SOURCE,
+IS_SYNC,
+LOCAL_CREATED_AT,
+LOCAL_MODIFIED_AT,
+SOURCE_TABLE_CREATED_AT,
+LOCAL_TABLE_CREATED_AT
+)
+SELECT
+f.NIS_NURS_EXEC_ID,
+f.PERSON_ID,
+f.ENCOUNTER_ID,
+f.ENCOUNTER_TYPE_CODE,
+f.ENCOUNTER_TYPE_NO,
+f.ENCOUNTER_TYPE_NAME,
+f.WARD_ID,
+f.WARD_NO,
+f.WARD_NAME,
+f.DEPT_ID,
+f.DEPT_NO,
+f.DEPT_NAME,
+f.CLI_ORDER_ID,
+f.CLI_ORDER_ITEM_ID,
+f.PRESCRIBED_AT,
+f.PRESCRIBING_DEPT_ID,
+f.PRESCRIBING_DEPT_NO,
+f.PRESCRIBING_DEPT_NAME,
+f.PRESCRIBING_DOCTOR_ID,
+f.PRESCRIBING_DOCTOR_NO,
+f.PRESCRIBING_DOCTOR_NAME,
+f.SERVICE_TYPE_CODE,
+f.SERVICE_TYPE_NO,
+f.SERVICE_TYPE_NAME,
+f.ORDER_ITEM_CONTENT,
+f.BILLING_RESOURCE_ID,
+f.BILLING_RESOURCE_NO,
+f.BILLING_RESOURCE_NAME,
+f.BILLING_RESOURCE_UNIT,
+f.RETAIL_PRICE,
+f.RETAIL_QTY,
+f.RETAIL_AMOUNT,
+f.EXECUTED_AT,
+f.EXEC_NURSE_ID,
+f.EXEC_NURSE_NO,
+f.EXEC_NURSE_NAME,
+f.QUANTITY,
+f.SPECIAL_CARE_FLAG,
+f.LEVEL1_CARE_FLAG,
+f.LEVEL2_CARE_FLAG,
+f.LEVEL3_CARE_FLAG,
+f.PHYSICAL_RESTRAINT_FLAG,
+f.CVC_FLAG,
+f.PICC_FLAG,
+f.CATHETER_FLAG,
+f.VENTILATOR_FLAG,
+f.TRACHEAL_TUBE_FLAG,
+f.GASTRO_CATHETER_FLAG,
+f.GI_TUBE_FLAG,
+f.CURRENT_STATUS,
+f.HOSP_SCOPE_SOID,
+f.HOSPITAL_SOID,
+f.SYS_SOID,
+f.IS_DEL,
+f.CREATED_AT,
+f.MODIFIED_AT,
+'WIN60' AS SYS_DATA_SOURCE,
+'0' AS IS_SYNC,
+clock_timestamp() AS LOCAL_CREATED_AT,
+clock_timestamp() AS LOCAL_MODIFIED_AT,
+clock_timestamp() AS SOURCE_TABLE_CREATED_AT,
+TO_CHAR(clock_timestamp(),
+     'YYYY-MM-DD HH24:MI:SS') AS LOCAL_TABLE_CREATED_AT
+FROM tmp.tmp_nis_qctag_nurs_exec_99_final f
+;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_nurs_exec_99_final;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_nurs_exec_01_base;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_nurs_exec_02_ord;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_nurs_exec_02_pat;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_nurs_exec_main;
+```
+
+## 子作业 6 (job516382090490013698 - NIS_QCTAG_PAT_REC_60_re)
+
+目标表：PUBLIC.NIS_QCTAG_PAT_REC
+
+
+```sql
+-- ============================================================
+-- NIS_QCTAG_PAT_REC 药事管理专业 60 版 HDW 抽取脚本
+-- 目标表: public.NIS_QCTAG_PAT_REC（主键: NIS_PAT_REC_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID）
+-- 源库: HDW source schema（ods_ys 药事系统 / ods_win60 HIS）；目标库: public
+-- 结构: ① 第一步 = main 主临时表，直接捕获全部业务表增量（
+UNION 分段，段内 
+OR）
+--       ② _02_* 明细拆分表：一对多来源按主键收敛成一行（DISTINCT ON + 窗口聚合，flag 任一满足）
+--       ③ _01_base 从 main 驱动做 1:1 关联（不做 MAX 压明细）
+--       ④ _99_final 组装目标全字段
+-- 口径: 桌面《01 质量指标核查协作.xlsx》→「药事管理」sheet 第 11 列 ODS_SQL
+-- ============================================================
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_main;
+CREATE TABLE tmp.tmp_nis_qctag_pat_rec_main
+(
+KEY_ID varchar(64),
+CENSUS_DATE date,
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64)
+);
+-- 主临时表增量捕获分段（每段一个业务表为主，段内 
+OR；维度表不参与增量）
+INSERT INTO tmp.tmp_nis_qctag_pat_rec_main
+(
+KEY_ID,
+CENSUS_DATE,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID
+)
+SELECT DISTINCT
+p.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient p
+CROSS 
+JOIN LATERAL generate_series(
+CAST(p.in_ward_at AS DATE),
+CAST(COALESCE(p.out_ward_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(p.lake_del_flag,
+     0) = 0
+AND p.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+CAST(b.inpatient_id AS VARCHAR) AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_bed b
+CROSS 
+JOIN LATERAL generate_series(
+CAST(b.start_at AS DATE),
+CAST(COALESCE(b.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(b.lake_del_flag,
+     0) = 0
+AND b.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+nl.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_nurse_level nl
+CROSS 
+JOIN LATERAL generate_series(
+CAST(nl.start_at AS DATE),
+CAST(COALESCE(nl.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(nl.lake_del_flag,
+     0) = 0
+AND nl.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+c.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_constraint c
+CROSS 
+JOIN LATERAL generate_series(
+CAST(c.start_at AS DATE),
+CAST(COALESCE(c.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(c.lake_del_flag,
+     0) = 0
+AND c.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+o.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+CROSS 
+JOIN LATERAL generate_series(
+CAST(o.start_at AS DATE),
+CAST(COALESCE(o.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+AND o.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+u.inpatient_id AS KEY_ID,
+CAST(u.pipe_out_at AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_pipe_unplaned u
+WHERE
+COALESCE(u.lake_del_flag,
+     0) = 0
+AND u.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+;
+CREATE INDEX idx_tmp_nis_qctag_pat_rec_main_key ON tmp.tmp_nis_qctag_pat_rec_main(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_02_level;
+CREATE TABLE tmp.tmp_nis_qctag_pat_rec_02_level
+(
+KEY_ID varchar(64),
+CENSUS_DATE date,
+NURS_LEVEL_CODE varchar(64),
+NURS_LEVEL_NAME varchar(128),
+NURSE_ID varchar(64),
+NURSE_NAME varchar(128)
+);
+INSERT INTO tmp.tmp_nis_qctag_pat_rec_02_level
+(
+KEY_ID,
+CENSUS_DATE,
+NURS_LEVEL_CODE,
+NURS_LEVEL_NAME,
+NURSE_ID,
+NURSE_NAME
+)
+SELECT DISTINCT ON (m.KEY_ID,
+     m.CENSUS_DATE)
+m.KEY_ID AS KEY_ID,
+m.CENSUS_DATE AS CENSUS_DATE,
+CAST(nl.level_code AS VARCHAR) AS NURS_LEVEL_CODE,
+CASE
+WHEN nl.level_code = '特级护理' 
+OR nl.level_code = '0' 
+THEN '特级护理'
+WHEN nl.level_code = '一级护理' 
+OR nl.level_code = '1' 
+THEN '一级护理'
+WHEN nl.level_code = '二级护理' 
+OR nl.level_code = '2' 
+THEN '二级护理'
+WHEN nl.level_code = '三级护理' 
+OR nl.level_code = '3' 
+THEN '三级护理'
+ELSE CAST(nl.level_code AS VARCHAR)
+END AS NURS_LEVEL_NAME,
+nl.respon_emp AS NURSE_ID,
+e.emp_name AS NURSE_NAME
+FROM tmp.tmp_nis_qctag_pat_rec_main m
+INNER JOIN ods_nms.nsqi_biz_patient_nurse_level nl
+ON nl.inpatient_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = nl.respon_emp
+WHERE
+COALESCE(nl.lake_del_flag,
+     0) = 0
+AND CAST(nl.start_at AS DATE) <= m.CENSUS_DATE
+AND m.CENSUS_DATE <= CAST(COALESCE(nl.end_at,
+     CURRENT_TIMESTAMP) AS DATE)
+ORDER BY
+m.KEY_ID,
+m.CENSUS_DATE,
+nl.start_at DESC
+;
+CREATE INDEX idx_tmp_nis_qctag_pat_rec_02_level_key ON tmp.tmp_nis_qctag_pat_rec_02_level(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_02_pipe;
+CREATE TABLE tmp.tmp_nis_qctag_pat_rec_02_pipe
+(
+KEY_ID varchar(64),
+CENSUS_DATE date,
+CVC_FLAG varchar(8),
+PICC_FLAG varchar(8),
+CATHETER_FLAG varchar(8),
+VENTILATOR_FLAG varchar(8),
+TRACHEAL_TUBE_FLAG varchar(8),
+GASTRO_CATHETER_FLAG varchar(8),
+GI_TUBE_FLAG varchar(8)
+);
+INSERT INTO tmp.tmp_nis_qctag_pat_rec_02_pipe
+(
+KEY_ID,
+CENSUS_DATE,
+CVC_FLAG,
+PICC_FLAG,
+CATHETER_FLAG,
+VENTILATOR_FLAG,
+TRACHEAL_TUBE_FLAG,
+GASTRO_CATHETER_FLAG,
+GI_TUBE_FLAG
+)
+SELECT
+m.KEY_ID AS KEY_ID,
+m.CENSUS_DATE AS CENSUS_DATE,
+CASE 
+WHEN SUM(
+CASE 
+WHEN o.diag_content LIKE '%CVC%' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS CVC_FLAG,
+CASE 
+WHEN SUM(
+CASE 
+WHEN o.diag_content LIKE '%PICC%' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS PICC_FLAG,
+CASE 
+WHEN SUM(
+CASE 
+WHEN o.diag_content LIKE '%导尿管%' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS CATHETER_FLAG,
+CASE 
+WHEN SUM(
+CASE 
+WHEN o.diag_content LIKE '%有创%机械%通气%' 
+OR o.diag_content LIKE '%呼吸机%'
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS VENTILATOR_FLAG,
+CASE 
+WHEN SUM(
+CASE 
+WHEN o.diag_content LIKE '%气管插管护理%' 
+OR o.diag_content LIKE '%气管切开护理%'
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS TRACHEAL_TUBE_FLAG,
+CASE 
+WHEN SUM(
+CASE 
+WHEN o.diag_content LIKE '%胃肠管%' 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS GASTRO_CATHETER_FLAG,
+CASE 
+WHEN SUM(
+CASE 
+WHEN o.diag_content LIKE '%胃肠管%经口%' 
+OR o.diag_content LIKE '%胃肠管%鼻%'
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS GI_TUBE_FLAG
+FROM tmp.tmp_nis_qctag_pat_rec_main m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.inpatient_id = m.KEY_ID
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+AND CAST(o.start_at AS DATE) <= m.CENSUS_DATE
+AND m.CENSUS_DATE <= CAST(COALESCE(o.end_at,
+     CURRENT_TIMESTAMP) AS DATE)
+GROUP BY
+m.KEY_ID,
+m.CENSUS_DATE
+;
+CREATE INDEX idx_tmp_nis_qctag_pat_rec_02_pipe_key ON tmp.tmp_nis_qctag_pat_rec_02_pipe(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_02_rst;
+CREATE TABLE tmp.tmp_nis_qctag_pat_rec_02_rst
+(
+KEY_ID varchar(64),
+CENSUS_DATE date,
+PHYSICAL_RESTRAINT_FLAG varchar(8)
+);
+INSERT INTO tmp.tmp_nis_qctag_pat_rec_02_rst
+(
+KEY_ID,
+CENSUS_DATE,
+PHYSICAL_RESTRAINT_FLAG
+)
+SELECT
+m.KEY_ID AS KEY_ID,
+m.CENSUS_DATE AS CENSUS_DATE,
+CASE 
+WHEN SUM(
+CASE 
+WHEN c.constr_id IS NOT NULL 
+THEN 1 
+ELSE 0 
+END) > 0
+THEN '98175' 
+ELSE '98176' 
+END AS PHYSICAL_RESTRAINT_FLAG
+FROM tmp.tmp_nis_qctag_pat_rec_main m
+LEFT JOIN ods_nms.nsqi_biz_patient_constraint c
+ON c.inpatient_id = m.KEY_ID
+WHERE
+COALESCE(c.lake_del_flag,
+     0) = 0
+AND CAST(c.start_at AS DATE) <= m.CENSUS_DATE
+AND m.CENSUS_DATE <= CAST(COALESCE(c.end_at,
+     CURRENT_TIMESTAMP) AS DATE)
+GROUP BY
+m.KEY_ID,
+m.CENSUS_DATE
+;
+CREATE INDEX idx_tmp_nis_qctag_pat_rec_02_rst_key ON tmp.tmp_nis_qctag_pat_rec_02_rst(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_01_base;
+CREATE TABLE tmp.tmp_nis_qctag_pat_rec_01_base
+(
+NIS_PAT_REC_ID varchar(64),
+PERSON_ID varchar(64),
+ENCOUNTER_ID varchar(64),
+ENCOUNTER_TYPE_CODE varchar(64),
+NEWBORN_FLAG varchar(8),
+CENSUS_DATE date,
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128),
+BED_ID varchar(64),
+NURS_LEVEL_CODE varchar(64),
+NURS_LEVEL_NAME varchar(128),
+NURSE_ID varchar(64),
+NURSE_NAME varchar(128),
+CVC_FLAG varchar(8),
+PICC_FLAG varchar(8),
+CATHETER_FLAG varchar(8),
+VENTILATOR_FLAG varchar(8),
+TRACHEAL_TUBE_FLAG varchar(8),
+GASTRO_CATHETER_FLAG varchar(8),
+GI_TUBE_FLAG varchar(8),
+PHYSICAL_RESTRAINT_FLAG varchar(8),
+INPATIENT_STATUS varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+LAKE_MODIFIED_AT timestamp
+);
+-- 1:1 组装（明细已在 _02_* 收敛，此处不压明细）
+INSERT INTO tmp.tmp_nis_qctag_pat_rec_01_base
+(
+NIS_PAT_REC_ID,
+PERSON_ID,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+NEWBORN_FLAG,
+CENSUS_DATE,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME,
+BED_ID,
+NURS_LEVEL_CODE,
+NURS_LEVEL_NAME,
+NURSE_ID,
+NURSE_NAME,
+CVC_FLAG,
+PICC_FLAG,
+CATHETER_FLAG,
+VENTILATOR_FLAG,
+TRACHEAL_TUBE_FLAG,
+GASTRO_CATHETER_FLAG,
+GI_TUBE_FLAG,
+PHYSICAL_RESTRAINT_FLAG,
+INPATIENT_STATUS,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+LAKE_MODIFIED_AT
+)
+SELECT
+CAST(m.KEY_ID || '_' || TO_CHAR(m.CENSUS_DATE,
+     'YYYYMMDD') AS VARCHAR(64)) AS NIS_PAT_REC_ID,
+p.inpatient_id AS PERSON_ID,
+p.inpatient_id AS ENCOUNTER_ID,
+'3' AS ENCOUNTER_TYPE_CODE,
+CASE 
+WHEN NULLIF(p.baby_id,
+     '0') IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS NEWBORN_FLAG,
+m.CENSUS_DATE AS CENSUS_DATE,
+CAST(p.ward_code AS VARCHAR) AS WARD_ID,
+p.ward_name AS WARD_NAME,
+CAST(p.dept_code AS VARCHAR) AS DEPT_ID,
+p.dept_name AS DEPT_NAME,
+CAST(bd.bed_id AS VARCHAR) AS BED_ID,
+lv.NURS_LEVEL_CODE AS NURS_LEVEL_CODE,
+lv.NURS_LEVEL_NAME AS NURS_LEVEL_NAME,
+lv.NURSE_ID AS NURSE_ID,
+lv.NURSE_NAME AS NURSE_NAME,
+pi.CVC_FLAG AS CVC_FLAG,
+pi.PICC_FLAG AS PICC_FLAG,
+pi.CATHETER_FLAG AS CATHETER_FLAG,
+pi.VENTILATOR_FLAG AS VENTILATOR_FLAG,
+pi.TRACHEAL_TUBE_FLAG AS TRACHEAL_TUBE_FLAG,
+pi.GASTRO_CATHETER_FLAG AS GASTRO_CATHETER_FLAG,
+pi.GI_TUBE_FLAG AS GI_TUBE_FLAG,
+rs.PHYSICAL_RESTRAINT_FLAG AS PHYSICAL_RESTRAINT_FLAG,
+CASE 
+WHEN p.out_ward_at IS NULL 
+THEN '在院' 
+ELSE '出院' 
+END AS INPATIENT_STATUS,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+p.lake_modified_at AS LAKE_MODIFIED_AT
+FROM tmp.tmp_nis_qctag_pat_rec_main m
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_inpatient_bed bd
+ON bd.inpatient_id = m.KEY_ID
+LEFT JOIN tmp.tmp_nis_qctag_pat_rec_02_level lv
+ON lv.KEY_ID = m.KEY_ID
+AND lv.CENSUS_DATE = m.CENSUS_DATE
+LEFT JOIN tmp.tmp_nis_qctag_pat_rec_02_pipe pi
+ON pi.KEY_ID = m.KEY_ID
+AND pi.CENSUS_DATE = m.CENSUS_DATE
+LEFT JOIN tmp.tmp_nis_qctag_pat_rec_02_rst rs
+ON rs.KEY_ID = m.KEY_ID
+AND rs.CENSUS_DATE = m.CENSUS_DATE
+WHERE
+COALESCE(p.lake_del_flag,
+     0) = 0
+AND (bd.inpatient_id IS NULL
+OR (COALESCE(bd.lake_del_flag,
+     0) = 0
+AND CAST(bd.start_at AS DATE) <= m.CENSUS_DATE
+AND m.CENSUS_DATE <= CAST(COALESCE(bd.end_at,
+     CURRENT_TIMESTAMP) AS DATE)))
+;
+CREATE INDEX idx_tmp_nis_qctag_pat_rec_01_base_key ON tmp.tmp_nis_qctag_pat_rec_01_base(NIS_PAT_REC_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_99_final;
+CREATE TABLE tmp.tmp_nis_qctag_pat_rec_99_final
+(
+NIS_PAT_REC_ID varchar(64),
+REC_DATE timestamp,
+SHIFT_TYPE_CODE varchar(64),
+SHIFT_TYPE_NO varchar(64),
+SHIFT_TYPE_NAME varchar(64),
+PERSON_ID varchar(64),
+NEWBORN_FLAG varchar(8),
+ENCOUNTER_ID varchar(64),
+ENCOUNTER_TYPE_CODE varchar(64),
+ENCOUNTER_TYPE_NO varchar(64),
+ENCOUNTER_TYPE_NAME varchar(128),
+ADMITTED_FLAG varchar(8),
+ADMITTED_TO_WARD_FLAG varchar(8),
+DISCHARGE_FLAG varchar(8),
+WARD_ID varchar(64),
+WARD_NO varchar(32),
+WARD_NAME varchar(64),
+DEPT_ID varchar(64),
+DEPT_NO varchar(32),
+DEPT_NAME varchar(64),
+BED_ID varchar(64),
+BED_NO varchar(32),
+NURS_LEVEL_CODE varchar(64),
+NURS_LEVEL_NO varchar(32),
+NURS_LEVEL_NAME varchar(64),
+NURSE_ID varchar(64),
+NURSE_NO varchar(64),
+NURSE_NAME varchar(128),
+CVC_FLAG varchar(8),
+PICC_FLAG varchar(8),
+CATHETER_FLAG varchar(8),
+VENTILATOR_FLAG varchar(8),
+TRACHEAL_TUBE_FLAG varchar(8),
+GASTRO_CATHETER_FLAG varchar(8),
+GI_TUBE_FLAG varchar(8),
+PHYSICAL_RESTRAINT_FLAG varchar(8),
+CURRENT_STATUS varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+IS_DEL smallint,
+CREATED_AT timestamp,
+MODIFIED_AT timestamp
+);
+INSERT INTO tmp.tmp_nis_qctag_pat_rec_99_final
+(
+NIS_PAT_REC_ID,
+REC_DATE,
+SHIFT_TYPE_CODE,
+SHIFT_TYPE_NO,
+SHIFT_TYPE_NAME,
+PERSON_ID,
+NEWBORN_FLAG,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+ADMITTED_FLAG,
+ADMITTED_TO_WARD_FLAG,
+DISCHARGE_FLAG,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+BED_ID,
+BED_NO,
+NURS_LEVEL_CODE,
+NURS_LEVEL_NO,
+NURS_LEVEL_NAME,
+NURSE_ID,
+NURSE_NO,
+NURSE_NAME,
+CVC_FLAG,
+PICC_FLAG,
+CATHETER_FLAG,
+VENTILATOR_FLAG,
+TRACHEAL_TUBE_FLAG,
+GASTRO_CATHETER_FLAG,
+GI_TUBE_FLAG,
+PHYSICAL_RESTRAINT_FLAG,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT
+)
+SELECT
+b.NIS_PAT_REC_ID AS NIS_PAT_REC_ID,
+CAST(b.CENSUS_DATE AS timestamp) AS REC_DATE,
+'0' AS SHIFT_TYPE_CODE,
+'0' AS SHIFT_TYPE_NO,
+'全天' AS SHIFT_TYPE_NAME,
+b.PERSON_ID AS PERSON_ID,
+b.NEWBORN_FLAG AS NEWBORN_FLAG,
+b.ENCOUNTER_ID AS ENCOUNTER_ID,
+b.ENCOUNTER_TYPE_CODE AS ENCOUNTER_TYPE_CODE,
+et_vs.value_no AS ENCOUNTER_TYPE_NO,
+et_vs.value_desc AS ENCOUNTER_TYPE_NAME,
+'98176' AS ADMITTED_FLAG,
+'98176' AS ADMITTED_TO_WARD_FLAG,
+CASE 
+WHEN b.INPATIENT_STATUS = '出院' 
+THEN '98175' 
+ELSE '98176' 
+END AS DISCHARGE_FLAG,
+b.WARD_ID AS WARD_ID,
+b.WARD_ID AS WARD_NO,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_ID AS DEPT_NO,
+b.DEPT_NAME AS DEPT_NAME,
+b.BED_ID AS BED_ID,
+b.BED_ID AS BED_NO,
+b.NURS_LEVEL_CODE AS NURS_LEVEL_CODE,
+b.NURS_LEVEL_CODE AS NURS_LEVEL_NO,
+COALESCE(nl_vs.value_desc,
+     b.NURS_LEVEL_NAME) AS NURS_LEVEL_NAME,
+b.NURSE_ID AS NURSE_ID,
+b.NURSE_ID AS NURSE_NO,
+b.NURSE_NAME AS NURSE_NAME,
+b.CVC_FLAG AS CVC_FLAG,
+b.PICC_FLAG AS PICC_FLAG,
+b.CATHETER_FLAG AS CATHETER_FLAG,
+b.VENTILATOR_FLAG AS VENTILATOR_FLAG,
+b.TRACHEAL_TUBE_FLAG AS TRACHEAL_TUBE_FLAG,
+b.GASTRO_CATHETER_FLAG AS GASTRO_CATHETER_FLAG,
+b.GI_TUBE_FLAG AS GI_TUBE_FLAG,
+COALESCE(b.PHYSICAL_RESTRAINT_FLAG,
+     '98176') AS PHYSICAL_RESTRAINT_FLAG,
+b.INPATIENT_STATUS AS CURRENT_STATUS,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM tmp.tmp_nis_qctag_pat_rec_01_base b
+LEFT JOIN public.value_set et_vs
+ON CAST(b.ENCOUNTER_TYPE_CODE AS VARCHAR) = et_vs.value_id
+LEFT JOIN public.value_set nl_vs
+ON CAST(b.NURS_LEVEL_CODE AS VARCHAR) = nl_vs.value_id
+;
+CREATE INDEX idx_tmp_nis_qctag_pat_rec_99_final_key ON tmp.tmp_nis_qctag_pat_rec_99_final(NIS_PAT_REC_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID);
+delete from tmp.tmp_nis_qctag_pat_rec_99_final where (gp_segment_id,
+    ctid) in
+(select t.gp_segment_id,
+    t.ctid from
+(select gp_segment_id,
+    ctid,
+row_number() over (partition by nis_pat_rec_id,
+    sys_soid,
+    hosp_scope_soid) rows_num
+from tmp.tmp_nis_qctag_pat_rec_99_final ) t
+where t.rows_num >=2);
+DELETE 
+FROM public.NIS_QCTAG_PAT_REC t
+USING tmp.tmp_nis_qctag_pat_rec_99_final f
+WHERE
+t.NIS_PAT_REC_ID = f.NIS_PAT_REC_ID
+AND t.HOSP_SCOPE_SOID = f.HOSP_SCOPE_SOID
+AND t.SYS_SOID = f.SYS_SOID
+;
+INSERT INTO public.NIS_QCTAG_PAT_REC
+(
+NIS_PAT_REC_ID,
+REC_DATE,
+SHIFT_TYPE_CODE,
+SHIFT_TYPE_NO,
+SHIFT_TYPE_NAME,
+PERSON_ID,
+NEWBORN_FLAG,
+ENCOUNTER_ID,
+ENCOUNTER_TYPE_CODE,
+ENCOUNTER_TYPE_NO,
+ENCOUNTER_TYPE_NAME,
+ADMITTED_FLAG,
+ADMITTED_TO_WARD_FLAG,
+DISCHARGE_FLAG,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+BED_ID,
+BED_NO,
+NURS_LEVEL_CODE,
+NURS_LEVEL_NO,
+NURS_LEVEL_NAME,
+NURSE_ID,
+NURSE_NO,
+NURSE_NAME,
+CVC_FLAG,
+PICC_FLAG,
+CATHETER_FLAG,
+VENTILATOR_FLAG,
+TRACHEAL_TUBE_FLAG,
+GASTRO_CATHETER_FLAG,
+GI_TUBE_FLAG,
+PHYSICAL_RESTRAINT_FLAG,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT,
+SYS_DATA_SOURCE,
+IS_SYNC,
+LOCAL_CREATED_AT,
+LOCAL_MODIFIED_AT,
+SOURCE_TABLE_CREATED_AT,
+LOCAL_TABLE_CREATED_AT
+)
+SELECT
+f.NIS_PAT_REC_ID,
+f.REC_DATE,
+f.SHIFT_TYPE_CODE,
+f.SHIFT_TYPE_NO,
+f.SHIFT_TYPE_NAME,
+f.PERSON_ID,
+f.NEWBORN_FLAG,
+f.ENCOUNTER_ID,
+f.ENCOUNTER_TYPE_CODE,
+f.ENCOUNTER_TYPE_NO,
+f.ENCOUNTER_TYPE_NAME,
+f.ADMITTED_FLAG,
+f.ADMITTED_TO_WARD_FLAG,
+f.DISCHARGE_FLAG,
+f.WARD_ID,
+f.WARD_NO,
+f.WARD_NAME,
+f.DEPT_ID,
+f.DEPT_NO,
+f.DEPT_NAME,
+f.BED_ID,
+f.BED_NO,
+f.NURS_LEVEL_CODE,
+f.NURS_LEVEL_NO,
+f.NURS_LEVEL_NAME,
+f.NURSE_ID,
+f.NURSE_NO,
+f.NURSE_NAME,
+f.CVC_FLAG,
+f.PICC_FLAG,
+f.CATHETER_FLAG,
+f.VENTILATOR_FLAG,
+f.TRACHEAL_TUBE_FLAG,
+f.GASTRO_CATHETER_FLAG,
+f.GI_TUBE_FLAG,
+f.PHYSICAL_RESTRAINT_FLAG,
+f.CURRENT_STATUS,
+f.HOSP_SCOPE_SOID,
+f.HOSPITAL_SOID,
+f.SYS_SOID,
+f.IS_DEL,
+f.CREATED_AT,
+f.MODIFIED_AT ,
+'WIN60' AS SYS_DATA_SOURCE,
+'0' AS IS_SYNC,
+clock_timestamp() AS LOCAL_CREATED_AT,
+clock_timestamp() AS LOCAL_MODIFIED_AT,
+clock_timestamp() AS SOURCE_TABLE_CREATED_AT,
+TO_CHAR(clock_timestamp(),
+     'YYYY-MM-DD HH24:MI:SS') AS LOCAL_TABLE_CREATED_AT
+FROM tmp.tmp_nis_qctag_pat_rec_99_final f
+;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_99_final;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_01_base;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_02_level;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_02_pipe;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_02_rst;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_pat_rec_main;
+```
+
+## 子作业 7 (job516382084047562754 - NIS_QCTAG_SHIFT_REC_60_re)
+
+目标表：PUBLIC.NIS_QCTAG_SHIFT_REC
+
+
+```sql
+-- ============================================================
+-- NIS_QCTAG_SHIFT_REC 药事管理专业 60 版 HDW 抽取脚本
+-- 目标表: public.NIS_QCTAG_SHIFT_REC（主键: NIS_SHIFT_REC_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID）
+-- 源库: HDW source schema（ods_ys 药事系统 / ods_win60 HIS）；目标库: public
+-- 结构: ① 第一步 = main 主临时表，直接捕获全部业务表增量（
+UNION 分段，段内 
+OR）
+--       ② _02_* 明细拆分表：一对多来源按主键收敛成一行（DISTINCT ON + 窗口聚合，flag 任一满足）
+--       ③ _01_base 从 main 驱动做 1:1 关联（不做 MAX 压明细）
+--       ④ _99_final 组装目标全字段
+-- 口径: 桌面《01 质量指标核查协作.xlsx》→「药事管理」sheet 第 11 列 ODS_SQL
+-- ============================================================
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_shift_rec_main;
+CREATE TABLE tmp.tmp_nis_qctag_shift_rec_main
+(
+KEY_ID varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64)
+);
+-- 主临时表增量捕获分段（每段一个业务表为主，段内 
+OR；维度表不参与增量）
+INSERT INTO tmp.tmp_nis_qctag_shift_rec_main
+(
+KEY_ID,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID
+)
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+AND si.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_schedule_class sc
+ON sc.class_code = si.class_code
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+AND sc.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_no = si.nurse_no
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+AND e.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_no = si.nurse_no
+INNER JOIN ods_nms.nsqi_org_structure_node osn
+ON osn.manage_unit_code = e.work_dept_code
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+AND osn.lake_modified_at >= ${QCTAG_INCREMENT_TIME}
+;
+CREATE INDEX idx_tmp_nis_qctag_shift_rec_main_key ON tmp.tmp_nis_qctag_shift_rec_main(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_shift_rec_02_cls;
+CREATE TABLE tmp.tmp_nis_qctag_shift_rec_02_cls
+(
+KEY_ID varchar(64),
+CLASS_CODE varchar(64),
+CLASS_NAME varchar(128),
+CLASS_TYPE varchar(64),
+START_AT varchar(64),
+END_AT varchar(64),
+PLAN_HOURS numeric(16,
+     4),
+IS_RESPON varchar(8)
+);
+INSERT INTO tmp.tmp_nis_qctag_shift_rec_02_cls
+(
+KEY_ID,
+CLASS_CODE,
+CLASS_NAME,
+CLASS_TYPE,
+START_AT,
+END_AT,
+PLAN_HOURS,
+IS_RESPON
+)
+SELECT DISTINCT ON (m.KEY_ID)
+m.KEY_ID AS KEY_ID,
+sc.class_code AS CLASS_CODE,
+sc.class_name AS CLASS_NAME,
+CAST(sc.class_type AS VARCHAR) AS CLASS_TYPE,
+sc.start1_at AS START_AT,
+sc.end1_at AS END_AT,
+sc.working_hours AS PLAN_HOURS,
+CASE 
+WHEN sc.is_respon = '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS IS_RESPON
+FROM tmp.tmp_nis_qctag_shift_rec_main m
+INNER JOIN ods_nms.nsqi_schedule_info si
+ON si.schedule_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_schedule_class sc
+ON sc.class_code = si.class_code
+ORDER BY
+m.KEY_ID,
+sc.class_code
+;
+CREATE INDEX idx_tmp_nis_qctag_shift_rec_02_cls_key ON tmp.tmp_nis_qctag_shift_rec_02_cls(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_shift_rec_02_emp;
+CREATE TABLE tmp.tmp_nis_qctag_shift_rec_02_emp
+(
+KEY_ID varchar(64),
+NURSE_ID varchar(64),
+NURSE_NAME varchar(128),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128)
+);
+INSERT INTO tmp.tmp_nis_qctag_shift_rec_02_emp
+(
+KEY_ID,
+NURSE_ID,
+NURSE_NAME,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME
+)
+SELECT DISTINCT ON (m.KEY_ID)
+m.KEY_ID AS KEY_ID,
+si.nurse_no AS NURSE_ID,
+si.nurse_name AS NURSE_NAME,
+osn.ward_code AS WARD_ID,
+osn.ward_name AS WARD_NAME,
+osn.dept_code AS DEPT_ID,
+osn.dept_name AS DEPT_NAME
+FROM tmp.tmp_nis_qctag_shift_rec_main m
+INNER JOIN ods_nms.nsqi_schedule_info si
+ON si.schedule_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_no = si.nurse_no
+LEFT JOIN ods_nms.nsqi_org_structure_node osn
+ON osn.manage_unit_code = e.work_dept_code
+ORDER BY
+m.KEY_ID,
+osn.ward_code
+;
+CREATE INDEX idx_tmp_nis_qctag_shift_rec_02_emp_key ON tmp.tmp_nis_qctag_shift_rec_02_emp(KEY_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_shift_rec_01_base;
+CREATE TABLE tmp.tmp_nis_qctag_shift_rec_01_base
+(
+NIS_SHIFT_REC_ID varchar(64),
+REC_DATE timestamp,
+SHIFT_TYPE_CODE varchar(64),
+NURSE_ID varchar(64),
+NURSE_NAME varchar(128),
+WARD_ID varchar(64),
+WARD_NAME varchar(128),
+DEPT_ID varchar(64),
+DEPT_NAME varchar(128),
+SHIFT_START_AT timestamp,
+SHIFT_END_AT timestamp,
+DAY_SHIFT_HOURS numeric(16,
+     4),
+NIGHT_SHIFT_HOURS numeric(16,
+     4),
+RESPONSIBLE_NURSE_FLAG varchar(8),
+PATIENT_COUNT integer,
+CURRENT_STATUS varchar(64),
+HOSPITAL_AREA_ID varchar(64),
+HOSPITAL_AREA_NO varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+LAKE_MODIFIED_AT timestamp
+);
+-- 1:1 组装（明细已在 _02_* 收敛，此处不压明细）
+INSERT INTO tmp.tmp_nis_qctag_shift_rec_01_base
+(
+NIS_SHIFT_REC_ID,
+REC_DATE,
+SHIFT_TYPE_CODE,
+NURSE_ID,
+NURSE_NAME,
+WARD_ID,
+WARD_NAME,
+DEPT_ID,
+DEPT_NAME,
+SHIFT_START_AT,
+SHIFT_END_AT,
+DAY_SHIFT_HOURS,
+NIGHT_SHIFT_HOURS,
+RESPONSIBLE_NURSE_FLAG,
+PATIENT_COUNT,
+CURRENT_STATUS,
+HOSPITAL_AREA_ID,
+HOSPITAL_AREA_NO,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+LAKE_MODIFIED_AT
+)
+SELECT
+si.schedule_id AS NIS_SHIFT_REC_ID,
+si.schedule_date AS REC_DATE,
+c.CLASS_TYPE AS SHIFT_TYPE_CODE,
+em.NURSE_ID AS NURSE_ID,
+em.NURSE_NAME AS NURSE_NAME,
+em.WARD_ID AS WARD_ID,
+em.WARD_NAME AS WARD_NAME,
+em.DEPT_ID AS DEPT_ID,
+em.DEPT_NAME AS DEPT_NAME,
+(NULL)::TIMESTAMP AS SHIFT_START_AT,
+(NULL)::TIMESTAMP AS SHIFT_END_AT,
+CASE 
+WHEN c.CLASS_TYPE <> '白班' 
+THEN CAST(0 AS numeric(16,
+     4))
+ELSE COALESCE(c.PLAN_HOURS,
+     CAST(0 AS numeric(16,
+     4))) 
+END AS DAY_SHIFT_HOURS,
+CASE 
+WHEN c.CLASS_TYPE = '白班' 
+THEN CAST(0 AS numeric(16,
+     4))
+ELSE COALESCE(c.PLAN_HOURS,
+     CAST(0 AS numeric(16,
+     4))) 
+END AS NIGHT_SHIFT_HOURS,
+c.IS_RESPON AS RESPONSIBLE_NURSE_FLAG,
+(NULL)::INTEGER AS PATIENT_COUNT,
+CAST(si.status AS VARCHAR) AS CURRENT_STATUS,
+m.HOSPITAL_AREA_ID AS HOSPITAL_AREA_ID,
+m.HOSPITAL_AREA_NO AS HOSPITAL_AREA_NO,
+m.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+m.HOSPITAL_SOID AS HOSPITAL_SOID,
+m.SYS_SOID AS SYS_SOID,
+si.lake_modified_at AS LAKE_MODIFIED_AT
+FROM tmp.tmp_nis_qctag_shift_rec_main m
+INNER JOIN ods_nms.nsqi_schedule_info si
+ON si.schedule_id = m.KEY_ID
+LEFT JOIN tmp.tmp_nis_qctag_shift_rec_02_cls c
+ON c.KEY_ID = m.KEY_ID
+LEFT JOIN tmp.tmp_nis_qctag_shift_rec_02_emp em
+ON em.KEY_ID = m.KEY_ID
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+;
+CREATE INDEX idx_tmp_nis_qctag_shift_rec_01_base_key ON tmp.tmp_nis_qctag_shift_rec_01_base(NIS_SHIFT_REC_ID);
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_shift_rec_99_final;
+CREATE TABLE tmp.tmp_nis_qctag_shift_rec_99_final
+(
+NIS_SHIFT_REC_ID varchar(64),
+REC_DATE timestamp,
+SHIFT_TYPE_CODE varchar(64),
+SHIFT_TYPE_NO varchar(64),
+SHIFT_TYPE_NAME varchar(64),
+NURSE_ID varchar(64),
+NURSE_NO varchar(64),
+NURSE_NAME varchar(128),
+WARD_ID varchar(64),
+WARD_NO varchar(32),
+WARD_NAME varchar(64),
+DEPT_ID varchar(64),
+DEPT_NO varchar(32),
+DEPT_NAME varchar(64),
+WARD_SHIFT_FLAG varchar(8),
+SHIFT_START_AT timestamp,
+SHIFT_END_AT timestamp,
+DAY_SHIFT_HOURS numeric(9,
+    2),
+NIGHT_SHIFT_HOURS numeric(9,
+    2),
+RESPONSIBLE_NURSE_FLAG varchar(8),
+PATIENT_COUNT numeric(9,
+    2),
+CURRENT_STATUS varchar(64),
+HOSP_SCOPE_SOID varchar(64),
+HOSPITAL_SOID varchar(64),
+SYS_SOID varchar(64),
+IS_DEL smallint,
+CREATED_AT timestamp,
+MODIFIED_AT timestamp
+);
+INSERT INTO tmp.tmp_nis_qctag_shift_rec_99_final
+(
+NIS_SHIFT_REC_ID,
+REC_DATE,
+SHIFT_TYPE_CODE,
+SHIFT_TYPE_NO,
+SHIFT_TYPE_NAME,
+NURSE_ID,
+NURSE_NO,
+NURSE_NAME,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+WARD_SHIFT_FLAG,
+SHIFT_START_AT,
+SHIFT_END_AT,
+DAY_SHIFT_HOURS,
+NIGHT_SHIFT_HOURS,
+RESPONSIBLE_NURSE_FLAG,
+PATIENT_COUNT,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT
+)
+SELECT
+b.NIS_SHIFT_REC_ID AS NIS_SHIFT_REC_ID,
+b.REC_DATE AS REC_DATE,
+b.SHIFT_TYPE_CODE AS SHIFT_TYPE_CODE,
+(NULL)::varchar(64) AS SHIFT_TYPE_NO,
+(NULL)::varchar(64) AS SHIFT_TYPE_NAME,
+b.NURSE_ID AS NURSE_ID,
+b.NURSE_ID AS NURSE_NO,
+b.NURSE_NAME AS NURSE_NAME,
+b.WARD_ID AS WARD_ID,
+b.WARD_ID AS WARD_NO,
+b.WARD_NAME AS WARD_NAME,
+b.DEPT_ID AS DEPT_ID,
+b.DEPT_ID AS DEPT_NO,
+b.DEPT_NAME AS DEPT_NAME,
+CASE 
+WHEN b.WARD_ID IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS WARD_SHIFT_FLAG,
+b.SHIFT_START_AT AS SHIFT_START_AT,
+b.SHIFT_END_AT AS SHIFT_END_AT,
+b.DAY_SHIFT_HOURS AS DAY_SHIFT_HOURS,
+b.NIGHT_SHIFT_HOURS AS NIGHT_SHIFT_HOURS,
+b.RESPONSIBLE_NURSE_FLAG AS RESPONSIBLE_NURSE_FLAG,
+b.PATIENT_COUNT AS PATIENT_COUNT,
+b.CURRENT_STATUS AS CURRENT_STATUS,
+b.HOSP_SCOPE_SOID AS HOSP_SCOPE_SOID,
+b.HOSPITAL_SOID AS HOSPITAL_SOID,
+b.SYS_SOID AS SYS_SOID,
+0 AS IS_DEL,
+clock_timestamp() AS CREATED_AT,
+clock_timestamp() AS MODIFIED_AT
+FROM tmp.tmp_nis_qctag_shift_rec_01_base b
+LEFT JOIN public.value_set st_vs
+ON CAST(b.SHIFT_TYPE_CODE AS VARCHAR) = st_vs.value_id
+;
+CREATE INDEX idx_tmp_nis_qctag_shift_rec_99_final_key ON tmp.tmp_nis_qctag_shift_rec_99_final(NIS_SHIFT_REC_ID,
+     HOSP_SCOPE_SOID,
+     SYS_SOID);
+DELETE 
+FROM public.NIS_QCTAG_SHIFT_REC t
+USING tmp.tmp_nis_qctag_shift_rec_99_final f
+WHERE
+t.NIS_SHIFT_REC_ID = f.NIS_SHIFT_REC_ID
+AND t.HOSP_SCOPE_SOID = f.HOSP_SCOPE_SOID
+AND t.SYS_SOID = f.SYS_SOID
+;
+INSERT INTO public.NIS_QCTAG_SHIFT_REC
+(
+NIS_SHIFT_REC_ID,
+REC_DATE,
+SHIFT_TYPE_CODE,
+SHIFT_TYPE_NO,
+SHIFT_TYPE_NAME,
+NURSE_ID,
+NURSE_NO,
+NURSE_NAME,
+WARD_ID,
+WARD_NO,
+WARD_NAME,
+DEPT_ID,
+DEPT_NO,
+DEPT_NAME,
+WARD_SHIFT_FLAG,
+SHIFT_START_AT,
+SHIFT_END_AT,
+DAY_SHIFT_HOURS,
+NIGHT_SHIFT_HOURS,
+RESPONSIBLE_NURSE_FLAG,
+PATIENT_COUNT,
+CURRENT_STATUS,
+HOSP_SCOPE_SOID,
+HOSPITAL_SOID,
+SYS_SOID,
+IS_DEL,
+CREATED_AT,
+MODIFIED_AT,
+SYS_DATA_SOURCE,
+IS_SYNC,
+LOCAL_CREATED_AT,
+LOCAL_MODIFIED_AT,
+SOURCE_TABLE_CREATED_AT,
+LOCAL_TABLE_CREATED_AT
+)
+SELECT
+f.NIS_SHIFT_REC_ID,
+f.REC_DATE,
+f.SHIFT_TYPE_CODE,
+f.SHIFT_TYPE_NO,
+f.SHIFT_TYPE_NAME,
+f.NURSE_ID,
+f.NURSE_NO,
+f.NURSE_NAME,
+f.WARD_ID,
+f.WARD_NO,
+f.WARD_NAME,
+f.DEPT_ID,
+f.DEPT_NO,
+f.DEPT_NAME,
+f.WARD_SHIFT_FLAG,
+f.SHIFT_START_AT,
+f.SHIFT_END_AT,
+f.DAY_SHIFT_HOURS,
+f.NIGHT_SHIFT_HOURS,
+f.RESPONSIBLE_NURSE_FLAG,
+f.PATIENT_COUNT,
+f.CURRENT_STATUS,
+f.HOSP_SCOPE_SOID,
+f.HOSPITAL_SOID,
+f.SYS_SOID,
+f.IS_DEL,
+f.CREATED_AT,
+f.MODIFIED_AT ,
+'WIN60' AS SYS_DATA_SOURCE,
+'0' AS IS_SYNC,
+clock_timestamp() AS LOCAL_CREATED_AT,
+clock_timestamp() AS LOCAL_MODIFIED_AT,
+clock_timestamp() AS SOURCE_TABLE_CREATED_AT,
+TO_CHAR(clock_timestamp(),
+     'YYYY-MM-DD HH24:MI:SS') AS LOCAL_TABLE_CREATED_AT
+FROM tmp.tmp_nis_qctag_shift_rec_99_final f
+;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_shift_rec_99_final;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_shift_rec_01_base;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_shift_rec_02_cls;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_shift_rec_02_emp;
+DROP TABLE IF EXISTS tmp.tmp_nis_qctag_shift_rec_main;
+```
+

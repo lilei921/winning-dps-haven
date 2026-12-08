@@ -1,0 +1,152 @@
+[
+  {
+    "column_name": "value_id",
+    "data_type": "character varying",
+    "ordinal_position": 1,
+    "is_nullable": "NO"
+  },
+  {
+    "column_name": "concept_desc_id",
+    "data_type": "character varying",
+    "ordinal_position": 2,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "concept_id",
+    "data_type": "character varying",
+    "ordinal_position": 3,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "code_system_id",
+    "data_type": "character varying",
+    "ordinal_position": 4,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "value_soid",
+    "data_type": "numeric",
+    "ordinal_position": 5,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "value_oid",
+    "data_type": "character varying",
+    "ordinal_position": 6,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "value_no",
+    "data_type": "character varying",
+    "ordinal_position": 7,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "value_desc",
+    "data_type": "character varying",
+    "ordinal_position": 8,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "pinyin",
+    "data_type": "character varying",
+    "ordinal_position": 9,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "wubi",
+    "data_type": "character varying",
+    "ordinal_position": 10,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "value_status",
+    "data_type": "numeric",
+    "ordinal_position": 11,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "description",
+    "data_type": "character varying",
+    "ordinal_position": 12,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "parent_value_id",
+    "data_type": "character varying",
+    "ordinal_position": 13,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "hospital_soid",
+    "data_type": "character varying",
+    "ordinal_position": 14,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "sys_soid",
+    "data_type": "character varying",
+    "ordinal_position": 15,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "is_del",
+    "data_type": "smallint",
+    "ordinal_position": 16,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "created_at",
+    "data_type": "timestamp without time zone",
+    "ordinal_position": 17,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "modified_at",
+    "data_type": "timestamp without time zone",
+    "ordinal_position": 18,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "hosp_scope_soid",
+    "data_type": "character varying",
+    "ordinal_position": 19,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "sys_data_source",
+    "data_type": "character varying",
+    "ordinal_position": 20,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "is_sync",
+    "data_type": "character varying",
+    "ordinal_position": 21,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "local_created_at",
+    "data_type": "timestamp without time zone",
+    "ordinal_position": 22,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "local_modified_at",
+    "data_type": "timestamp without time zone",
+    "ordinal_position": 23,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "source_table_created_at",
+    "data_type": "character varying",
+    "ordinal_position": 24,
+    "is_nullable": "YES"
+  },
+  {
+    "column_name": "local_table_created_at",
+    "data_type": "character varying",
+    "ordinal_position": 25,
+    "is_nullable": "YES"
+  }
+]

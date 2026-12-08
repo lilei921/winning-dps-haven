@@ -1,0 +1,35 @@
+{"row_id": 1, "logical_table_name": "ADT_ENCOUNTER", "source_system": "住院病人出入转系统 / HIS", "key_fields_and_time_anchors": "enc_id, pat_id, admit_time(入院时间), discharge_time(出院时间), discharge_disposition(离院方式), admit_plan(入院计划性)"}
+{"row_id": 2, "logical_table_name": "ED_VISIT", "source_system": "急诊临床信息系统 / HIS", "key_fields_and_time_anchors": "enc_id, pat_id, arrive_time(到院时间), triage_time(分诊时间), onset_time(发病时间;缺失时由急诊病历NLP回填)"}
+{"row_id": 3, "logical_table_name": "PHM_ORDER", "source_system": "合理用药管理系统 / PHM.RUM", "key_fields_and_time_anchors": "order_id, enc_id, pat_id, drug_generic_name(药品通用名), drug_class(药理分类), order_time(开立时间), admin_time(给药/执行时间), single_dose(单次剂量)"}
+{"row_id": 4, "logical_table_name": "ECG_REPORT", "source_system": "心电管理系统 / ECG", "key_fields_and_time_anchors": "enc_id, exam_time(检查时间), lead_type(导联类型)"}
+{"row_id": 5, "logical_table_name": "LAB_RESULT", "source_system": "临床检验系统 / LIS", "key_fields_and_time_anchors": "enc_id, item_name(项目名), result_value(结果值), unit(单位), sample_time(采样时间)"}
+{"row_id": 6, "logical_table_name": "LAB_MICRO", "source_system": "临床检验系统 / LIS", "key_fields_and_time_anchors": "enc_id, pat_id, specimen_type(标本类型), culture_result(培养结果), mdro_flag(多重耐药标志), sample_time(采样时间)"}
+{"row_id": 7, "logical_table_name": "EXM_REPORT", "source_system": "医学影像/超声/内镜 / PACS·US·END", "key_fields_and_time_anchors": "enc_id, exam_type(检查类型), exam_time(检查时间), lesion_count(病灶数目), max_diameter_cm(最大直径cm), impression(影像结论)"}
+{"row_id": 8, "logical_table_name": "PAT_REPORT", "source_system": "病理管理系统 / PAT", "key_fields_and_time_anchors": "enc_id, pat_id, specimen_part(标本部位), specimen_type(标本类型), report_time(报告时间), ln_count(淋巴结检出数), margin(切缘状态), rejection_grade(排斥分级), tumor_size(肿瘤大小)"}
+{"row_id": 9, "logical_table_name": "SUR_OPERATION", "source_system": "手术麻醉管理系统 / SUR.ANES", "key_fields_and_time_anchors": "enc_id, pat_id, op_seq(手术序号), op_name(手术名称), op_icd9(手术ICD-9-CM-3), plan_flag(计划性), surg_start_time(手术开始时间), surg_end_time(手术结束时间)"}
+{"row_id": 10, "logical_table_name": "SUR_ANES_RECORD", "source_system": "手术麻醉管理系统 / SUR.ANES", "key_fields_and_time_anchors": "op_id, anhepatic_start(无肝期开始时间), reperfusion_time(再灌注开放时间)"}
+{"row_id": 11, "logical_table_name": "TRN_TRANSFUSION", "source_system": "输血管理系统 / TRN", "key_fields_and_time_anchors": "enc_id, transfuse_start_time(输血开始时间), blood_product(血制品)"}
+{"row_id": 12, "logical_table_name": "MR_FIRST_PAGE", "source_system": "病案管理系统 / HIS", "key_fields_and_time_anchors": "enc_id, dx_icd(主诊断ICD), dx_name(主诊断名称), op_name(主要手术名称), op_icd9(主要手术ICD-9-CM-3), surg_flag(手术标志)"}
+{"row_id": 13, "logical_table_name": "MR_DIAGNOSIS", "source_system": "电子病历书写与管理系统 / EMR", "key_fields_and_time_anchors": "enc_id, pat_id, dx_icd(诊断ICD), dx_name(诊断名称), confirm_flag(确诊标志), confirm_time(确诊时间)"}
+{"row_id": 14, "logical_table_name": "FOLLOWUP_RECORD", "source_system": "随访系统 / HIS", "key_fields_and_time_anchors": "pat_id, followup_time(随访时间), death_flag(死亡标志), death_time(死亡时间), event_desc(随访事件描述)"}
+{"row_id": 15, "logical_table_name": "TX_REGISTER", "source_system": "电子病历/手麻 / EMR·SUR.ANES", "key_fields_and_time_anchors": "tx_id, pat_id, organ_type(器官类型), tx_done_time(移植完成时间), status(状态)"}
+{"row_id": 16, "logical_table_name": "TX_ORGAN_ISCHEMIA", "source_system": "手术麻醉管理系统 / SUR.ANES", "key_fields_and_time_anchors": "tx_id, clamp_time(血流阻断时间), cold_perfuse_start(冷灌注开始时间), reflow_time(开放血流时间)"}
+{"row_id": 17, "logical_table_name": "CHEMO_ORDER", "source_system": "化疗管理系统 / HIS", "key_fields_and_time_anchors": "pat_id, regimen_name(方案名称), line_no(治疗线数), admin_time(给药时间)"}
+{"row_id": 18, "logical_table_name": "RT_PLAN", "source_system": "放射治疗管理系统 / HIS", "key_fields_and_time_anchors": "pat_id, rt_type(放疗类型), rt_tech(放疗技术), image_guide(图像引导), intent(治疗意图), plan_type(计划类型), plan_time(计划时间), rt_start_time(放疗开始时间), rt_end_time(放疗结束时间)"}
+{"row_id": 19, "logical_table_name": "RT_DOSE", "source_system": "放射治疗管理系统 / HIS", "key_fields_and_time_anchors": "pat_id, total_dose_gy(处方总剂量Gy), postop_verify(术后剂量验证)"}
+{"row_id": 20, "logical_table_name": "ICU_ECMO_RECORD", "source_system": "重症监护系统 / ICU", "key_fields_and_time_anchors": "ecmo_id, pat_id, on_time(上机时间), off_time(撤机时间)"}
+{"row_id": 21, "logical_table_name": "INF_SSI_REPORT", "source_system": "院感/传染病管理系统 / HIS", "key_fields_and_time_anchors": "enc_id, pat_id, infect_date(感染日期), ssi_type(感染类型)"}
+{"row_id": 22, "logical_table_name": "VTE_ASSESS / VTE_PROPHYLAXIS", "source_system": "VTE系统 / HIS", "key_fields_and_time_anchors": "enc_id, risk_level(风险等级) / prophylaxis(预防措施)"}
+{"row_id": 23, "logical_table_name": "PAIN_ASSESS", "source_system": "电子病历书写与管理系统 / EMR", "key_fields_and_time_anchors": "enc_id, assess_time(评估时间), nrs(疼痛评分)"}
+{"row_id": 24, "logical_table_name": "NUTRITION_RECORD", "source_system": "营养系统 / HIS", "key_fields_and_time_anchors": "pat_id, nutri_start(营养治疗开始时间), nutri_end(营养治疗结束时间)"}
+{"row_id": 25, "logical_table_name": "HR_STAFF", "source_system": "人力资源管理系统 / HIS", "key_fields_and_time_anchors": "emp_id, dept(科室), post(岗位), duty_tag(职责标签)"}
+{"row_id": 26, "logical_table_name": "ETHICS_REVIEW", "source_system": "GCP管理系统 / HIS", "key_fields_and_time_anchors": "case_id, review_result(审查结论), review_time(决议时间)"}
+{"row_id": 27, "logical_table_name": "DELIVERY_RECORD", "source_system": "专科电子病历系统(产科) / HIS", "key_fields_and_time_anchors": "delivery_id, delivery_mode(分娩方式), convert_cs(是否中转剖宫产)"}
+{"row_id": 28, "logical_table_name": "OP_SCHEDULE / OP_VISIT", "source_system": "门诊医生站·排队叫号 / HIS", "key_fields_and_time_anchors": "sched_id, doctor_id, sched_start(排班开始时间) / first_seen_time(首位患者接诊时间)"}
+{"row_id": 29, "logical_table_name": "REPORT_SUBMIT", "source_system": "应急事件监测/疾病监测报告系统 / HIS", "key_fields_and_time_anchors": "report_id, event_time(事件发生时间), submit_time(报送提交时间)"}
+{"row_id": 30, "logical_table_name": "DONOR_INFO / DONOR_EVAL", "source_system": "电子病历/移植登记 / EMR", "key_fields_and_time_anchors": "donor_id, donor_type(供体类型), relation(供受关系), age(供体年龄), ecd_flag(扩大标准供体标志)"}
+{"row_id": 31, "logical_table_name": "TRT_EVENT", "source_system": "治理后(SUR_OPERATION∪CHEMO_ORDER∪RT_PLAN 的抗肿瘤治疗事件并集)", "key_fields_and_time_anchors": "pat_id, trt_type(治疗类型), trt_start_time(治疗开始时间)"}
+{"row_id": 32, "logical_table_name": "EXT_PRIOR_TRT", "source_system": "外联/转诊平台 + 病史NLP", "key_fields_and_time_anchors": "pat_id, prior_trt_flag(既往/外院抗肿瘤治疗史)"}
+{"row_id": 33, "logical_table_name": "TAG_EVT_BILIARY_COMP", "source_system": "治理后(EXM_REPORT MRCP/超声 + LAB_RESULT胆红素 + 病程NLP)", "key_fields_and_time_anchors": "pat_id, event_time(事件时间), comp_type(并发症类型)"}
+{"row_id": 34, "logical_table_name": "TAG_EVT_VASC_COMP", "source_system": "治理后(EXM_REPORT血管超声/CTA + 病程NLP)", "key_fields_and_time_anchors": "pat_id, event_time(事件时间), comp_type(并发症类型)"}
+{"row_id": 35, "logical_table_name": "DICT_PCI_PRIMARY / DICT_CRC_ICD / DICT_IMPLANT_SURG / DICT_PRECISE_RT", "source_system": "字典", "key_fields_and_time_anchors": "受控编码集(直接PCI术式码/结直肠癌ICD/假体植入术式/精确放疗技术)"}

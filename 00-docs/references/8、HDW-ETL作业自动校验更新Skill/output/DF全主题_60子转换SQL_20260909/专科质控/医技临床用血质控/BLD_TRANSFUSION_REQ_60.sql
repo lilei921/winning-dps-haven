@@ -1,0 +1,453 @@
+-- 输血申请单 INSERT 语句
+INSERT INTO public.BLD_TRANSFUSION_REQ (
+    BLD_TRANSFUSION_REQ_ID,
+    ENCOUNTER_ID,
+    ENCOUNTER_TYPE_CODE,
+    ENCOUNTER_TYPE_NO,
+    ENCOUNTER_TYPE_NAME,
+    ENC_REG_SEQ_NO,
+    PERSON_ID,
+    FULL_NAME,
+    MRN,
+    OUTP_MED_RECORD_NO,
+    INP_MED_RECORD_NO,
+    NEWBORN_NO,
+    HIS_REQ_NO,
+    REQ_TYPE_CODE,
+    REQ_TYPE_NAME,
+    REQ_AT,
+    REQ_DEPT_CODE,
+    REQ_DEPT_NO,
+    REQ_DEPT_NAME,
+    REQ_WARD_CODE,
+    REQ_WARD_NO,
+    REQ_WARD_NAME,
+    BED_NO,
+    REQ_DOCTOR_BY,
+    REQ_DOCTOR_BY_NO,
+    REQ_DOCTOR_BY_NAME,
+    EXAM_DEPT_CODE,
+    EXAM_DEPT_NO,
+    EXAM_DEPT_NAME,
+    VOID_BY,
+    VOID_BY_NAME,
+    VOID_AT,
+    CONFIRM_FLAG,
+    URGENT_FLAG,
+    PAST_DISEASE_DESC,
+    EXAM_PURPOSE_DESC,
+    BT_CONSENT_FLAG,
+    BT_LOCATION_CODE,
+    BT_LOCATION_NO,
+    BT_LOCATION_NAME,
+    BT_AT,
+    SUPERIOR_DOCTOR_BY,
+    SUPERIOR_DOCTOR_BY_NO,
+    SUPERIOR_DOCTOR_BY_NAME,
+    DIRECTOR_DOCTOR_BY,
+    DIRECTOR_DOCTOR_BY_NO,
+    DIRECTOR_DOCTOR_BY_NAME,
+    PAT_BLD_TYPE,
+    PAT_BLD_TYPE_NO,
+    PAT_BLD_TYPE_NAME,
+    RH_BLD_TYPE,
+    RH_BLD_TYPE_NO,
+    RH_BLD_TYPE_NAME,
+    BLD_ANTIBODY_SCREENING,
+    HBSAG,
+    REQ_STATUS_NO,
+    REQ_STATUS_NAME,
+    HIV,
+    ANTI_HCV,
+    SYPHILIS,
+    PLT,
+    PAST_MAT_HX,
+    HGB,
+    HCT_PERCENT,
+    ALT,
+    BT_HX,
+    RESERVE_BLD_APPT_CODE,
+    REQ_STATUS,
+    REQ_RECEIVE_AT,
+    REQ_RECEIVE_BY,
+    REQ_RECEIVE_BY_NO,
+    REQ_RECEIVE_BY_NAME,
+    REQ_RECEIVE_STATUS,
+    REQ_RECEIVE_STATUS_NO,
+    REQ_RECEIVE_STATUS_NAME,
+    HOSPITAL_SOID,
+    HOSP_SCOPE_SOID,
+    SYS_SOID,
+    IS_DEL,
+    CREATED_AT,
+    MODIFIED_AT,
+    LOCAL_TABLE_CREATED_AT
+)
+SELECT
+    -- 输血申请单标识
+    SHEETNO::VARCHAR(64),
+    -- 就诊标识
+    COALESCE(CURENO, ''),
+    -- 就诊类型代码（根据 BRLX 映射）
+    CASE
+        WHEN BRLX = '0' THEN '138138'::VARCHAR(64)
+        WHEN BRLX = '1' THEN '145235'::VARCHAR(64)
+        WHEN BRLX IN ('3', '4') THEN '138140'::VARCHAR(64)
+        ELSE '138141'::VARCHAR(64)
+    END,
+    -- 就诊类型编码
+    CASE
+        WHEN BRLX = '0' THEN '1'::VARCHAR(64)
+        WHEN BRLX = '1' THEN '4'::VARCHAR(64)
+        WHEN BRLX IN ('3', '4') THEN '3'::VARCHAR(64)
+        ELSE '10'::VARCHAR(64)
+    END,
+    -- 就诊类型名称
+    CASE
+        WHEN BRLX = '0' THEN '门诊'::VARCHAR(128)
+        WHEN BRLX = '1' THEN '住院'::VARCHAR(128)
+        WHEN BRLX IN ('3', '4') THEN '体检'::VARCHAR(128)
+        ELSE '其他'::VARCHAR(128)
+    END,
+    -- 就诊登记流水号
+    COALESCE(REGISTERNO, ''),
+    -- 患者ID
+    COALESCE(PATIENTID, ''),
+    -- 患者姓名
+    COALESCE(PATNAME, ''),
+    -- 门诊/住院病历号
+    COALESCE(HOSPNO, ''),
+    -- 门诊病历号
+    CASE WHEN BRLX = '0' THEN COALESCE(HOSPNO, '') ELSE '' END,
+    -- 住院病历号
+    CASE WHEN BRLX = '1' THEN COALESCE(HOSPNO, '') ELSE '' END,
+    -- 婴儿序号
+    COALESCE(YEXH, ''),
+    -- His申请单号
+    COALESCE(HISAPPLYNO, ''),
+    -- 源申请单分类代码
+    COALESCE(APPLYSHEETTYPE, ''),
+    -- 源申请单分类名称
+    COALESCE(APPLYSHEETTYPENAME, ''),
+    -- 申请日期
+    APPLYTIME,
+    -- 申请科室代码
+    COALESCE(APPLYDEPTCODE, ''),
+    -- 申请科室编码
+    COALESCE(APPLYDEPTCODE, ''),
+    -- 申请科室名称
+    COALESCE(APPLYDEPTNAME, ''),
+    -- 申请病区代码
+    COALESCE(WARD, ''),
+    -- 申请病区编码
+    COALESCE(WARD, ''),
+    -- 申请病区名称
+    COALESCE(WARDNAME, ''),
+    -- 床位号
+    COALESCE(BEDNO, ''),
+    -- 申请医生代码
+    COALESCE(APPLYDOCCODE, ''),
+    -- 申请医生编码
+    COALESCE(APPLYDOCCODE, ''),
+    -- 申请医生名称
+    COALESCE(APPLYDOCNAME, ''),
+    -- 检查科室代码（使用执行科室）
+    COALESCE(EXECDEPT, ''),
+    -- 检查科室编码
+    COALESCE(EXECDEPT, ''),
+    -- 检查科室名称
+    COALESCE(EXECDEPTNAME, ''),
+    -- 作废操作员号
+    CASE WHEN CANCELDOCCODE IS NOT NULL THEN CANCELDOCCODE ELSE '' END,
+    -- 作废操作员名称
+    CASE WHEN CANCELDOCCODE IS NOT NULL THEN COALESCE(CANCELDOCNAME, '') ELSE '' END,
+    -- 作废日期
+    CANCELTTIME,
+    -- 确认标志（根据申请单状态判断）
+    CASE WHEN SHEETSTATUS >= 40 THEN '98175'::VARCHAR(8) ELSE '98176'::VARCHAR(8) END,
+    -- 加急标志（根据 MJZBZ 判断）
+    CASE WHEN MJZBZ = 1 THEN '98175'::VARCHAR(8) ELSE '98176'::VARCHAR(8) END,
+    -- 临床信息(病史资料)
+    COALESCE(CLINICDESC, ''),
+    -- 检查目的
+    COALESCE(BLOODPURPOSE, ''),
+    -- 输血知情同意书标志
+    CASE WHEN INFORMEDSTATUS = '1' THEN '98175'::VARCHAR(8) ELSE '98176'::VARCHAR(8) END,
+    -- 输血地点代码
+    COALESCE(BLOODPLACE, ''),
+    -- 输血地点编码
+    COALESCE(BLOODPLACE, ''),
+    -- 输血地点名称
+    COALESCE(BLOODPLACE, ''),
+    -- 输血时间
+    BLOODTIME,
+    -- 上级医生代码
+    (SELECT userid FROM ods_wn_lis.sys_users WHERE usercode = sheetregcode LIMIT 1),
+    -- 上级医生编码
+    SHEETREGCODE ,
+    -- 上级医生名称
+    SHEETREGNAME ,
+    -- 主任医生代码
+    (SELECT userid FROM ods_wn_lis.sys_users WHERE usercode = sheetregcode LIMIT 1),
+    -- 主任医生编码
+    SHEETREGCODE,
+    -- 主任医生名称
+    SHEETREGNAME,
+    -- 受血者ABO血型代码（需要从字典映射）57605:A型,57606:B型,57607:O型,57608:AB型,57609:不详,399467538:未查
+    CASE
+        WHEN ABOTYPE = 'A型' THEN '57605'::VARCHAR(64)
+        WHEN ABOTYPE = 'B型' THEN '57606'::VARCHAR(64)
+        WHEN ABOTYPE = 'O型' THEN '57607'::VARCHAR(64)
+        WHEN ABOTYPE = 'AB型' THEN '57608'::VARCHAR(64)
+        WHEN ABOTYPE = '不详' THEN '57609'::VARCHAR(64)
+        WHEN ABOTYPE = '未查' THEN '399467538'::VARCHAR(64)
+        ELSE ''::VARCHAR(64)
+        END,
+    -- 受血者ABO血型编码
+    COALESCE(ABOTYPE, ''),
+    -- 受血者ABO血型名称
+    COALESCE(ABOTYPE, ''),
+    -- RH血型代码 136233:阳性,136234:不详,136235:未查
+    CASE
+        WHEN RHDTYPE = '阴性' THEN '64243'::VARCHAR(64)
+        WHEN RHDTYPE = '阳性' THEN '136233'::VARCHAR(64)
+        WHEN RHDTYPE = '不详' THEN '136234'::VARCHAR(64)
+        WHEN RHDTYPE = '未查' THEN '136235'::VARCHAR(64)
+        ELSE ''::VARCHAR(64)
+        END,
+    -- RH血型编码
+    COALESCE(RHDTYPE, ''),
+    -- RH血型名称
+    COALESCE(RHDTYPE, ''),
+    -- 血清抗筛
+    COALESCE(SERUMANTIBODY, ''),
+    -- 乙肝表面抗原
+    '',
+    -- 申请单状态编码
+    SHEETSTATUS::VARCHAR(64),
+    -- 申请单状态名称
+    CASE
+        WHEN SHEETSTATUS = -1 THEN '作废'::VARCHAR(128)
+        WHEN SHEETSTATUS = 0 THEN '开立'::VARCHAR(128)
+        WHEN SHEETSTATUS = 1 THEN '提交'::VARCHAR(128)
+        WHEN SHEETSTATUS = 2 THEN '审批驳回'::VARCHAR(128)
+        WHEN SHEETSTATUS = 3 THEN '部分审批'::VARCHAR(128)
+        WHEN SHEETSTATUS = 5 THEN '审批完成'::VARCHAR(128)
+        WHEN SHEETSTATUS = 20 THEN '输血科签收'::VARCHAR(128)
+        WHEN SHEETSTATUS = 30 THEN '申请单拒绝'::VARCHAR(128)
+        WHEN SHEETSTATUS = 40 THEN '输血科确认'::VARCHAR(128)
+        WHEN SHEETSTATUS = 45 THEN '已交叉配血'::VARCHAR(128)
+        WHEN SHEETSTATUS = 50 THEN '已发血'::VARCHAR(128)
+        WHEN SHEETSTATUS = 60 THEN '领血'::VARCHAR(128)
+        WHEN SHEETSTATUS = 70 THEN '病区接收血液'::VARCHAR(128)
+        WHEN SHEETSTATUS = 80 THEN '开始输注'::VARCHAR(128)
+        WHEN SHEETSTATUS = 90 THEN '巡视'::VARCHAR(128)
+        WHEN SHEETSTATUS = 100 THEN '输注结束'::VARCHAR(128)
+        ELSE '其他'::VARCHAR(128)
+    END,
+    -- HIV 检查结果
+    '',
+    -- Anti-HCV
+    '',
+    -- 梅毒
+    '',
+    -- 血小板
+    '',
+    -- 生育史
+    COALESCE(PREGNANCYHISTORY, ''),
+    -- 血红蛋白
+    '',
+    -- 血细胞比容
+    '',
+    -- ALT
+    '',
+    -- 输血史
+    COALESCE(TRANSFUSIONHISTORY, ''),
+    -- 备血预约
+    COALESCE(BXAPPTYPE, ''),
+    -- 申请单状态（映射到枚举值）
+    CASE
+        WHEN SHEETSTATUS = 20 THEN '1'::VARCHAR(64)
+        WHEN SHEETSTATUS = 30 THEN '4'::VARCHAR(64)
+        WHEN SHEETSTATUS >= 40 AND SHEETSTATUS < 50 THEN '2'::VARCHAR(64)
+        WHEN SHEETSTATUS >= 50 THEN '3'::VARCHAR(64)
+        ELSE '1'::VARCHAR(64)
+        END,
+    -- 申请单接收时间
+    RECEIVETIME,
+    -- 申请单接受操作员
+    COALESCE(RECEIVECODE, ''),
+    -- 申请单接受操作员编码
+    COALESCE(RECEIVECODE, ''),
+    -- 申请单接受操作员名称
+    COALESCE(RECEIVENAME, ''),
+    -- 申请单接受状态
+    CASE WHEN SHEETSTATUS >= 20 THEN '已接收'::VARCHAR(64) ELSE '未接收'::VARCHAR(64) END,
+    -- 申请单接受状态编码
+    CASE WHEN SHEETSTATUS >= 20 THEN '1'::VARCHAR(64) ELSE '0'::VARCHAR(64) END,
+    -- 申请单接受状态名称
+    CASE WHEN SHEETSTATUS >= 20 THEN '已接收'::VARCHAR(128) ELSE '未接收'::VARCHAR(128) END,
+    -- 医院SOID（需要根据实际业务配置）
+     bop.id AS HOSPITAL_SOID, 
+     bop.id AS HOSP_SCOPE_SOID, 
+    -- 系统SOID
+    'WN_LIS'::VARCHAR(64),
+    -- 逻辑删除
+    CASE WHEN SHEETSTATUS = -1 THEN 1::SMALLINT ELSE 0::SMALLINT END,
+    -- 创建日期时间
+    NOW(),
+    -- 最后修改日期时间
+    NOW(),
+    NOW()
+FROM ods_wn_lis.LIS_APPLYSHEETLIST
+INNER JOIN public.basedata_organization bop ON ods_wn_lis.LIS_APPLYSHEETLIST.hospitalcode = bop.CODE 
+  --AND bop.PARENT_ID IS NOT NULL 
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM public.BLD_TRANSFUSION_REQ btr
+    WHERE btr.BLD_TRANSFUSION_REQ_ID = ods_wn_lis.LIS_APPLYSHEETLIST.SHEETNO::VARCHAR(64)
+      AND btr.SYS_SOID = 'WN_LIS'
+      --AND btr.HOSPITAL_SOID = hospitalcode
+       and btr.HOSP_SCOPE_SOID = bop.id
+);
+
+-- 输血申请单 UPDATE 语句
+UPDATE public.BLD_TRANSFUSION_REQ btr
+SET
+    ENCOUNTER_ID = lis.CURENO,
+    ENCOUNTER_TYPE_CODE = CASE
+        WHEN lis.BRLX = '0' THEN '138138'::VARCHAR(64)
+        WHEN lis.BRLX = '1' THEN '145235'::VARCHAR(64)
+        WHEN lis.BRLX IN ('3', '4') THEN '138140'::VARCHAR(64)
+        ELSE '138141'::VARCHAR(64)
+    END,
+    ENCOUNTER_TYPE_NO = CASE
+        WHEN lis.BRLX = '0' THEN '1'::VARCHAR(64)
+        WHEN lis.BRLX = '1' THEN '4'::VARCHAR(64)
+        WHEN lis.BRLX IN ('3', '4') THEN '3'::VARCHAR(64)
+        ELSE '10'::VARCHAR(64)
+    END,
+    ENCOUNTER_TYPE_NAME = CASE
+        WHEN lis.BRLX = '0' THEN '门诊'::VARCHAR(128)
+        WHEN lis.BRLX = '1' THEN '住院'::VARCHAR(128)
+        WHEN lis.BRLX IN ('3', '4') THEN '体检'::VARCHAR(128)
+        ELSE '其他'::VARCHAR(128)
+    END,
+    ENC_REG_SEQ_NO = lis.REGISTERNO,
+    PERSON_ID = lis.PATIENTID,
+    FULL_NAME = lis.PATNAME,
+    MRN = lis.HOSPNO,
+    OUTP_MED_RECORD_NO = CASE WHEN lis.BRLX = '0' THEN lis.HOSPNO ELSE '' END,
+    INP_MED_RECORD_NO = CASE WHEN lis.BRLX = '1' THEN lis.HOSPNO ELSE '' END,
+    NEWBORN_NO = lis.YEXH,
+    HIS_REQ_NO = lis.HISAPPLYNO,
+    REQ_TYPE_CODE = lis.APPLYSHEETTYPE,
+    REQ_TYPE_NAME = lis.APPLYSHEETTYPENAME,
+    REQ_AT = lis.APPLYTIME,
+    REQ_DEPT_CODE = lis.APPLYDEPTCODE,
+    REQ_DEPT_NO = lis.APPLYDEPTCODE,
+    REQ_DEPT_NAME = lis.APPLYDEPTNAME,
+    REQ_WARD_CODE = lis.WARD,
+    REQ_WARD_NO = lis.WARD,
+    REQ_WARD_NAME = lis.WARDNAME,
+    BED_NO = lis.BEDNO,
+    REQ_DOCTOR_BY = lis.APPLYDOCCODE,
+    REQ_DOCTOR_BY_NO = lis.APPLYDOCCODE,
+    REQ_DOCTOR_BY_NAME = lis.APPLYDOCNAME,
+    EXAM_DEPT_CODE = lis.EXECDEPT,
+    EXAM_DEPT_NO = lis.EXECDEPT,
+    EXAM_DEPT_NAME = lis.EXECDEPTNAME,
+    VOID_BY = COALESCE(lis.CANCELDOCCODE, ''),
+    VOID_BY_NAME = COALESCE(lis.CANCELDOCNAME, ''),
+    VOID_AT = lis.CANCELTTIME,
+    CONFIRM_FLAG = CASE WHEN lis.SHEETSTATUS >= 40 THEN '98175'::VARCHAR(8) ELSE '98176'::VARCHAR(8) END,
+    URGENT_FLAG = CASE WHEN lis.MJZBZ = 1 THEN '98175'::VARCHAR(8) ELSE '98176'::VARCHAR(8) END,
+    PAST_DISEASE_DESC = lis.CLINICDESC,
+    EXAM_PURPOSE_DESC = lis.BLOODPURPOSE,
+    BT_CONSENT_FLAG = CASE WHEN lis.INFORMEDSTATUS = '1' THEN '98175'::VARCHAR(8) ELSE '98176'::VARCHAR(8) END,
+    BT_LOCATION_CODE = lis.BLOODPLACE,
+    BT_LOCATION_NO = lis.BLOODPLACE,
+    BT_LOCATION_NAME = lis.BLOODPLACE,
+    BT_AT = lis.BLOODTIME,
+    SUPERIOR_DOCTOR_BY = (SELECT userid FROM ods_wn_lis.sys_users WHERE usercode = lis.sheetregcode LIMIT 1),
+    SUPERIOR_DOCTOR_BY_NO = lis.SHEETREGCODE,
+    SUPERIOR_DOCTOR_BY_NAME = lis.SHEETREGNAME,
+    DIRECTOR_DOCTOR_BY = (SELECT userid FROM ods_wn_lis.sys_users WHERE usercode = lis.sheetregcode LIMIT 1),
+    DIRECTOR_DOCTOR_BY_NO = lis.SHEETREGCODE,
+    DIRECTOR_DOCTOR_BY_NAME = lis.SHEETREGNAME,
+    PAT_BLD_TYPE = CASE
+        WHEN lis.ABOTYPE = 'A型' THEN '57605'::VARCHAR(64)
+        WHEN lis.ABOTYPE = 'B型' THEN '57606'::VARCHAR(64)
+        WHEN lis.ABOTYPE = 'O型' THEN '57607'::VARCHAR(64)
+        WHEN lis.ABOTYPE = 'AB型' THEN '57608'::VARCHAR(64)
+        WHEN lis.ABOTYPE = '不详' THEN '57609'::VARCHAR(64)
+        WHEN lis.ABOTYPE = '未查' THEN '399467538'::VARCHAR(64)
+        ELSE ''::VARCHAR(64)
+    END,
+    PAT_BLD_TYPE_NO = lis.ABOTYPE,
+    PAT_BLD_TYPE_NAME = lis.ABOTYPE,
+    RH_BLD_TYPE = CASE
+        WHEN lis.RHDTYPE = '阴性' THEN '64243'::VARCHAR(64)
+        WHEN lis.RHDTYPE = '阳性' THEN '136233'::VARCHAR(64)
+        WHEN lis.RHDTYPE = '不详' THEN '136234'::VARCHAR(64)
+        WHEN lis.RHDTYPE = '未查' THEN '136235'::VARCHAR(64)
+        ELSE ''::VARCHAR(64)
+    END,
+    RH_BLD_TYPE_NO = lis.RHDTYPE,
+    RH_BLD_TYPE_NAME = lis.RHDTYPE,
+    BLD_ANTIBODY_SCREENING = lis.SERUMANTIBODY,
+    HBSAG = '',
+    REQ_STATUS_NO = lis.SHEETSTATUS::VARCHAR(64),
+    REQ_STATUS_NAME = CASE
+        WHEN lis.SHEETSTATUS = -1 THEN '作废'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 0 THEN '开立'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 1 THEN '提交'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 2 THEN '审批驳回'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 3 THEN '部分审批'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 5 THEN '审批完成'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 20 THEN '输血科签收'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 30 THEN '申请单拒绝'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 40 THEN '输血科确认'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 45 THEN '已交叉配血'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 50 THEN '已发血'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 60 THEN '领血'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 70 THEN '病区接收血液'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 80 THEN '开始输注'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 90 THEN '巡视'::VARCHAR(128)
+        WHEN lis.SHEETSTATUS = 100 THEN '输注结束'::VARCHAR(128)
+        ELSE '其他'::VARCHAR(128)
+    END,
+    HIV = '',
+    ANTI_HCV = '',
+    SYPHILIS = '',
+    PLT = '',
+    PAST_MAT_HX = lis.PREGNANCYHISTORY,
+    HGB = '',
+    HCT_PERCENT = '',
+    ALT = '',
+    BT_HX = lis.TRANSFUSIONHISTORY,
+    RESERVE_BLD_APPT_CODE = lis.BXAPPTYPE,
+    REQ_STATUS =  CASE
+                      WHEN lis.SHEETSTATUS = 20 THEN '1'::VARCHAR(64)
+                      WHEN lis.SHEETSTATUS = 30 THEN '4'::VARCHAR(64)
+                      WHEN lis.SHEETSTATUS >= 40 AND lis.SHEETSTATUS < 50 THEN '2'::VARCHAR(64)
+                      WHEN lis.SHEETSTATUS >= 50 THEN '3'::VARCHAR(64)
+                      ELSE '1'::VARCHAR(64)
+        END,
+    REQ_RECEIVE_AT = lis.RECEIVETIME,
+    REQ_RECEIVE_BY = lis.RECEIVECODE,
+    REQ_RECEIVE_BY_NO = lis.RECEIVECODE,
+    REQ_RECEIVE_BY_NAME = lis.RECEIVENAME,
+    REQ_RECEIVE_STATUS = CASE WHEN lis.SHEETSTATUS >= 20 THEN '已接收'::VARCHAR(64) ELSE '未接收'::VARCHAR(64) END,
+    REQ_RECEIVE_STATUS_NO = CASE WHEN lis.SHEETSTATUS >= 20 THEN '1'::VARCHAR(64) ELSE '0'::VARCHAR(64) END,
+    REQ_RECEIVE_STATUS_NAME = CASE WHEN lis.SHEETSTATUS >= 20 THEN '已接收'::VARCHAR(128) ELSE '未接收'::VARCHAR(128) END,
+    IS_DEL = CASE WHEN lis.SHEETSTATUS = -1 THEN 1::SMALLINT ELSE 0::SMALLINT END,
+    MODIFIED_AT = NOW(),
+    LOCAL_TABLE_CREATED_AT = NOW()
+FROM ods_wn_lis.LIS_APPLYSHEETLIST lis
+INNER JOIN public.basedata_organization bop ON lis.hospitalcode = bop.CODE
+WHERE btr.BLD_TRANSFUSION_REQ_ID = lis.SHEETNO::VARCHAR(64)
+  AND btr.SYS_SOID = 'WN_LIS'
+  --AND btr.HOSPITAL_SOID = lis.hospitalcode
+   AND btr.HOSP_SCOPE_SOID = bop.id
+;

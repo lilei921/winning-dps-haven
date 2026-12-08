@@ -1,0 +1,130 @@
+{
+  "source_file": "C:\\Users\\Administrator\\Desktop\\HDW目标表结构.xlsx",
+  "generated_at": "2026-06-12T21:43:11",
+  "format_version": 1,
+  "sheet_stats": [
+    {
+      "sheet_name": "HDW完整表结构",
+      "columns": 11,
+      "data_rows": 9590,
+      "headers": [
+        "文件夹名",
+        "业务域中文名",
+        "表名",
+        "表中文名",
+        "字段名",
+        "字段描述",
+        "主键",
+        "类型（长度）",
+        "必填",
+        "HDW语义映射",
+        "需要解析"
+      ],
+      "normalized_columns": [
+        "folder_name",
+        "domain_name",
+        "table_name",
+        "table_comment",
+        "column_name",
+        "column_comment",
+        "primary_key",
+        "data_type",
+        "required",
+        "hdw_semantic_mapping",
+        "needs_parse"
+      ]
+    },
+    {
+      "sheet_name": "非flag字段",
+      "columns": 11,
+      "data_rows": 2205,
+      "headers": [
+        "业务域中文名",
+        "表名",
+        "表中文名",
+        "字段名",
+        "字段描述",
+        "主键",
+        "类型（长度）",
+        "必填",
+        "HDW语义映射",
+        "需要解析",
+        "门诊住院"
+      ],
+      "normalized_columns": [
+        "domain_name",
+        "table_name",
+        "table_comment",
+        "column_name",
+        "column_comment",
+        "primary_key",
+        "data_type",
+        "required",
+        "hdw_semantic_mapping",
+        "needs_parse",
+        "encounter_scope"
+      ]
+    },
+    {
+      "sheet_name": "flag字段",
+      "columns": 10,
+      "data_rows": 1190,
+      "headers": [
+        "业务域中文名",
+        "表名",
+        "表中文名",
+        "字段名",
+        "字段描述",
+        "主键",
+        "类型（长度）",
+        "必填",
+        "HDW语义映射",
+        "需要解析"
+      ],
+      "normalized_columns": [
+        "domain_name",
+        "table_name",
+        "table_comment",
+        "column_name",
+        "column_comment",
+        "primary_key",
+        "data_type",
+        "required",
+        "hdw_semantic_mapping",
+        "needs_parse"
+      ]
+    }
+  ],
+  "row_count": 12985,
+  "table_count": 201,
+  "domain_count": 41,
+  "columns": [
+    "source_sheet",
+    "source_row",
+    "folder_name",
+    "domain_name",
+    "table_name",
+    "table_comment",
+    "column_name",
+    "column_comment",
+    "column_description",
+    "term_or_enum",
+    "note_or_example",
+    "primary_key",
+    "is_primary_key",
+    "data_type",
+    "required",
+    "is_required",
+    "needs_parse",
+    "needs_parse_bool",
+    "encounter_scope",
+    "hdw_semantic_mapping",
+    "mapping_entries",
+    "mapping_count"
+  ],
+  "files": {
+    "fields_jsonl": "C:\\Users\\Administrator\\Desktop\\新版skill\\DF作业自动校验更新Skill\\references\\hdw-target-table-structure\\hdw_target_table_structure.fields.jsonl",
+    "table_index_json": "C:\\Users\\Administrator\\Desktop\\新版skill\\DF作业自动校验更新Skill\\references\\hdw-target-table-structure\\hdw_target_table_structure.table_index.json",
+    "readme_md": "C:\\Users\\Administrator\\Desktop\\新版skill\\DF作业自动校验更新Skill\\references\\hdw-target-table-structure\\README.md"
+  }
+}

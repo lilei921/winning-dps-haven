@@ -1,0 +1,2968 @@
+﻿画布名称,画布ID,screen_id,关联画布配置指标代码,关联画布配置指标名称,原子指标代码,原子指标名称,是否补录类,指标类型,事实表,度量值,ADS状态,ADS脚本信息,DWS状态,DWS脚本信息,HDW状态,HDW脚本信息,ODS状态,ODS脚本信息,错误信息,脚本文件
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032691_1,整形美容手术I类切口围手术期预防性抗生素使用率,HSI03032676_1,整形美容I类切口围手术期预防性抗生素使用例数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032676_1 (整形美容I类切口围手术期预防性抗生素使用例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ic1_abx_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032676_1 (整形美容I类切口围手术期预防性抗生素使用例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.IC1_INCISION_SURGERY_FLAG = 1 AND DWS_OPER_PLST_D.PROPHYLACTIC_ABX_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032676_1 (整形美容I类切口围手术期预防性抗生素使用例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.I_INCISION_SURG_FLAG = '98175' AND OPER_PLST_QCTAG_RPT.PROPH_ABX_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032676_1 (整形美容I类切口围手术期预防性抗生素使用例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    CAST(surg.mahp_dmts_icd_operation_id AS VARCHAR) AS SOURCE_SURG_ID,
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+THEN 1
+ELSE 0
+END AS GRP_A_HIT,
+    CASE
+WHEN surg.incision_grade_code = 136611
+THEN 1
+ELSE 0
+END AS INCISION_I_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_01_ABX AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    CASE
+WHEN COUNT(DISTINCT oi.cli_order_item_id) > 0
+THEN 1
+ELSE 0
+END AS ABX_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.inp_cli_order_item oi
+ON m.SOURCE_ENCOUNTER_ID = oi.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = oi.hospital_soid
+INNER JOIN ods_win60.inp_cli_order od
+ON oi.cli_order_id = od.cli_order_id
+AND oi.hospital_soid = od.hospital_soid
+LEFT JOIN public.value_set intent_vs
+ON CAST(oi.drug_use_intention_code AS VARCHAR) = intent_vs.value_id
+LEFT JOIN public.value_set route_vs
+ON CAST(od.dosage_route_code AS VARCHAR) = route_vs.value_id
+AND route_vs.code_system_id = '97829'
+WHERE
+oi.is_del = 0
+AND od.is_del = 0
+AND od.cli_order_status = 399303726
+AND (
+oi.drug_use_intention_code IN (383940,
+     1000091,
+     399622463,
+     399622464,
+     399622465)
+OR intent_vs.parent_value_id IN ('383940',
+     '1000091',
+     '399622463',
+     '399622464',
+     '399622465')
+)
+AND (
+route_vs.value_id IS NULL
+OR route_vs.value_desc IN ()
+)
+GROUP BY
+m.SOURCE_SURG_ID,
+m.SOURCE_ENCOUNTER_ID,
+m.SOURCE_HOSPITAL_SOID
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_A_HIT,
+     0) = 1 
+AND COALESCE(s.INCISION_I_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS I_INCISION_SURG_FLAG,
+    CASE
+WHEN COALESCE(s.GRP_A_HIT,
+     0) = 1 
+AND COALESCE(o.ABX_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS PROPH_ABX_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+LEFT JOIN TMP_OPER_PLST_QCTAG_RPT_01_ABX o
+ON s.SOURCE_SURG_ID = o.SOURCE_SURG_ID
+AND s.SOURCE_HOSPITAL_SOID = o.SOURCE_HOSPITAL_SOID
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.I_INCISION_SURG_FLAG AS I_INCISION_SURG_FLAG,
+    f.PROPH_ABX_FLAG AS PROPH_ABX_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.I_INCISION_SURG_FLAG = '98175' AND TARGET_ROWS.PROPH_ABX_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032676_1_four_end_sql.md
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032691_1,整形美容手术I类切口围手术期预防性抗生素使用率,HSI03032677_1,整形美容I类切口手术例数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032677_1 (整形美容I类切口手术例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ic1_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032677_1 (整形美容I类切口手术例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.IC1_INCISION_SURGERY_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032677_1 (整形美容I类切口手术例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.I_INCISION_SURG_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032677_1 (整形美容I类切口手术例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+THEN 1
+ELSE 0
+END AS GRP_A_HIT,
+    CASE
+WHEN surg.incision_grade_code = 136611
+THEN 1
+ELSE 0
+END AS INCISION_I_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_A_HIT,
+     0) = 1 
+AND COALESCE(s.INCISION_I_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS I_INCISION_SURG_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.I_INCISION_SURG_FLAG AS I_INCISION_SURG_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.I_INCISION_SURG_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032677_1_four_end_sql.md
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032692_1,整形美容手术切口甲级愈合率,HSI03032678_1,整形美容手术切口甲级愈合例数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032678_1 (整形美容手术切口甲级愈合例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ps_gra_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032678_1 (整形美容手术切口甲级愈合例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.PLASTIC_SURGERY_DEPT_FLAG = 1 AND DWS_OPER_PLST_D.WOUND_HEALING_GRADE_A_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032678_1 (整形美容手术切口甲级愈合例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.PLAS_SURG_DEPT_FLAG = '98175' AND OPER_PLST_QCTAG_RPT.WOUND_HEAL_A_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032678_1 (整形美容手术切口甲级愈合例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+THEN 1
+ELSE 0
+END AS GRP_A_HIT,
+    CASE
+WHEN surg.healing_grade_code = 399629278
+THEN 1
+ELSE 0
+END AS HEAL_A_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_A_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS PLAS_SURG_DEPT_FLAG,
+    CASE
+WHEN COALESCE(s.GRP_A_HIT,
+     0) = 1 
+AND COALESCE(s.HEAL_A_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS WOUND_HEAL_A_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.PLAS_SURG_DEPT_FLAG AS PLAS_SURG_DEPT_FLAG,
+    f.WOUND_HEAL_A_FLAG AS WOUND_HEAL_A_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.PLAS_SURG_DEPT_FLAG = '98175' AND TARGET_ROWS.WOUND_HEAL_A_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032678_1_four_end_sql.md
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032692_1,整形美容手术切口甲级愈合率,HSI03032679_1,整形美容手术例数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032679_1 (整形美容手术例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ps_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032679_1 (整形美容手术例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.PLASTIC_SURGERY_DEPT_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032679_1 (整形美容手术例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.PLAS_SURG_DEPT_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032679_1 (整形美容手术例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+THEN 1
+ELSE 0
+END AS GRP_A_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_A_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS PLAS_SURG_DEPT_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.PLAS_SURG_DEPT_FLAG AS PLAS_SURG_DEPT_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.PLAS_SURG_DEPT_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032679_1_four_end_sql.md
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032693_1,假体植入手术早期手术部位感染发生率,HSI03032680_1,假体植入术后30天内手术部位感染例数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032680_1 (假体植入术后30天内手术部位感染例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(impl_ssi_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032680_1 (假体植入术后30天内手术部位感染例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.IMPLANT_SURGERY_FLAG = 1 AND DWS_OPER_PLST_D.SSI_WITHIN_30D_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032680_1 (假体植入术后30天内手术部位感染例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.IMPLANT_SURG_FLAG = '98175' AND OPER_PLST_QCTAG_RPT.SSI_30D_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032680_1 (假体植入术后30天内手术部位感染例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    CAST(surg.mahp_dmts_icd_operation_id AS VARCHAR) AS SOURCE_SURG_ID,
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID,
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_AT
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+THEN 1
+ELSE 0
+END AS GRP_B_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_04_INFECT AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    CASE
+WHEN COUNT(DISTINCT COALESCE(inf.pat_infect_date,
+     '') || '#' || COALESCE(CAST(inf.pat_infect_part_code AS VARCHAR),
+     '')) > 0
+THEN 1
+ELSE 0
+END AS SSI_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_yg.report_fill_main_info fm
+ON fm.visit_no = CAST(m.SOURCE_ENCOUNTER_ID AS VARCHAR)
+INNER JOIN ods_yg.report_infect_base_info inf
+ON inf.fill_main_id = fm.id
+WHERE
+COALESCE(fm.has_delete,
+     0) = 0
+AND COALESCE(fm.lake_del_flag,
+     0) = 0
+AND COALESCE(inf.lake_del_flag,
+     0) = 0
+AND inf.pat_infect_part_name IN ('表浅手术切口感染',
+     '深部手术切口感染',
+     '器官(或腔隙)感染')
+AND (
+CASE 
+WHEN inf.pat_infect_date ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}' 
+THEN CAST(NULLIF(TRIM(inf.pat_infect_date),
+     '') AS DATE) 
+END - CAST(m.SURG_AT AS DATE)) BETWEEN 0 
+AND 30
+GROUP BY
+m.SOURCE_SURG_ID,
+m.SOURCE_ENCOUNTER_ID,
+m.SOURCE_HOSPITAL_SOID
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_B_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS IMPLANT_SURG_FLAG,
+    CASE
+WHEN COALESCE(s.GRP_B_HIT,
+     0) = 1 
+AND COALESCE(i.SSI_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS SSI_30D_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+LEFT JOIN TMP_OPER_PLST_QCTAG_RPT_04_INFECT i
+ON s.SOURCE_SURG_ID = i.SOURCE_SURG_ID
+AND s.SOURCE_HOSPITAL_SOID = i.SOURCE_HOSPITAL_SOID
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.IMPLANT_SURG_FLAG AS IMPLANT_SURG_FLAG,
+    f.SSI_30D_FLAG AS SSI_30D_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.IMPLANT_SURG_FLAG = '98175' AND TARGET_ROWS.SSI_30D_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032680_1_four_end_sql.md
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032693_1,假体植入手术早期手术部位感染发生率,HSI03032681_1,假体植入手术例数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032681_1 (假体植入手术例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(impl_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032681_1 (假体植入手术例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.IMPLANT_SURGERY_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032681_1 (假体植入手术例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.IMPLANT_SURG_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032681_1 (假体植入手术例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+THEN 1
+ELSE 0
+END AS GRP_B_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_B_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS IMPLANT_SURG_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.IMPLANT_SURG_FLAG AS IMPLANT_SURG_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.IMPLANT_SURG_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032681_1_four_end_sql.md
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032695_1,重睑术二次手术率,HSI03032684_1,重睑术后二次手术例数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032684_1 (重睑术后二次手术例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(blph_reop_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032684_1 (重睑术后二次手术例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.BLEPHAROPLASTY_FLAG = 1 AND DWS_OPER_PLST_D.REVISION_SURGERY_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032684_1 (重睑术后二次手术例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.BLEPHARO_FLAG = '98175' AND OPER_PLST_QCTAG_RPT.REVISION_SURG_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032684_1 (重睑术后二次手术例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    CAST(surg.mahp_dmts_icd_operation_id AS VARCHAR) AS SOURCE_SURG_ID,
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+THEN 1
+ELSE 0
+END AS GRP_D_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_02_EMR AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    MAX(
+CASE
+WHEN (ies.inp_mrt_id = 2061320209632854016 
+OR ies.inp_emr_set_title = '手术记录')
+AND ec.inp_emr_content_plain_text LIKE '%二次手术修复%'
+THEN 1
+ELSE 0
+END) AS REVISION_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.inpatient_emr_set ies
+ON m.SOURCE_ENCOUNTER_ID = ies.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ies.hospital_soid
+INNER JOIN ods_win60.inpatient_emr_content ec
+ON ies.inp_emr_set_id = ec.inp_emr_set_id
+AND ies.hospital_soid = ec.hospital_soid
+WHERE
+ies.is_del = 0
+AND ec.is_del = 0
+GROUP BY
+m.SOURCE_SURG_ID,
+m.SOURCE_ENCOUNTER_ID,
+m.SOURCE_HOSPITAL_SOID
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_D_HIT,
+     0) = 1 
+AND COALESCE(e.REVISION_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS REVISION_SURG_FLAG,
+    CASE
+WHEN COALESCE(s.GRP_D_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS BLEPHARO_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+LEFT JOIN TMP_OPER_PLST_QCTAG_RPT_02_EMR e
+ON s.SOURCE_SURG_ID = e.SOURCE_SURG_ID
+AND s.SOURCE_HOSPITAL_SOID = e.SOURCE_HOSPITAL_SOID
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.REVISION_SURG_FLAG AS REVISION_SURG_FLAG,
+    f.BLEPHARO_FLAG AS BLEPHARO_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.BLEPHARO_FLAG = '98175' AND TARGET_ROWS.REVISION_SURG_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032684_1_four_end_sql.md
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032695_1,重睑术二次手术率,HSI03032685_1,重睑术例数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032685_1 (重睑术例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(blph_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032685_1 (重睑术例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.BLEPHAROPLASTY_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032685_1 (重睑术例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.BLEPHARO_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032685_1 (重睑术例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+THEN 1
+ELSE 0
+END AS GRP_D_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_D_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS BLEPHARO_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.BLEPHARO_FLAG AS BLEPHARO_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.BLEPHARO_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032685_1_four_end_sql.md
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032696_1,阴道紧缩术直肠损伤发生率,HSI03032686_1,阴道紧缩术后直肠损伤例数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032686_1 (阴道紧缩术后直肠损伤例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(vagt_rinj_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032686_1 (阴道紧缩术后直肠损伤例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.VAGINAL_TIGHTENING_FLAG = 1 AND DWS_OPER_PLST_D.RECTAL_INJURY_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032686_1 (阴道紧缩术后直肠损伤例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.VAG_TIGHTEN_FLAG = '98175' AND OPER_PLST_QCTAG_RPT.RECTAL_INJURY_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032686_1 (阴道紧缩术后直肠损伤例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    CAST(surg.mahp_dmts_icd_operation_id AS VARCHAR) AS SOURCE_SURG_ID,
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+THEN 1
+ELSE 0
+END AS GRP_E_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_03_DX AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    MAX(
+CASE
+WHEN dx.diagnosis_no IN ('S36.601',
+     'S36.611',
+     'N82.303',
+     'K62.500x001')
+AND dx.admission_condition_code = 64642
+THEN 1
+ELSE 0
+END) AS RECTAL_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.inp_patient_enc_diagnosis dx
+ON m.SOURCE_ENCOUNTER_ID = dx.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = dx.hospital_soid
+WHERE
+dx.is_del = 0
+GROUP BY
+m.SOURCE_SURG_ID,
+m.SOURCE_ENCOUNTER_ID,
+m.SOURCE_HOSPITAL_SOID
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_E_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS VAG_TIGHTEN_FLAG,
+    CASE
+WHEN COALESCE(s.GRP_E_HIT,
+     0) = 1 
+AND COALESCE(d.RECTAL_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS RECTAL_INJURY_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+LEFT JOIN TMP_OPER_PLST_QCTAG_RPT_03_DX d
+ON s.SOURCE_SURG_ID = d.SOURCE_SURG_ID
+AND s.SOURCE_HOSPITAL_SOID = d.SOURCE_HOSPITAL_SOID
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.VAG_TIGHTEN_FLAG AS VAG_TIGHTEN_FLAG,
+    f.RECTAL_INJURY_FLAG AS RECTAL_INJURY_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.VAG_TIGHTEN_FLAG = '98175' AND TARGET_ROWS.RECTAL_INJURY_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032686_1_four_end_sql.md
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032696_1,阴道紧缩术直肠损伤发生率,HSI03032687_1,阴道紧缩术例数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032687_1 (阴道紧缩术例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(vagt_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032687_1 (阴道紧缩术例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.VAGINAL_TIGHTENING_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032687_1 (阴道紧缩术例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.VAG_TIGHTEN_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032687_1 (阴道紧缩术例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+THEN 1
+ELSE 0
+END AS GRP_E_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_E_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS VAG_TIGHTEN_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.VAG_TIGHTEN_FLAG AS VAG_TIGHTEN_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.VAG_TIGHTEN_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032687_1_four_end_sql.md
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032697_1,皮瓣血管危象早期识别率,HSI03032688_1,皮瓣移植术后48小时内识别血管危象例数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032688_1 (皮瓣移植术后48小时内识别血管危象例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(flap_vcrs_vcid_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032688_1 (皮瓣移植术后48小时内识别血管危象例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.FLAP_SURGERY_FLAG = 1 AND DWS_OPER_PLST_D.FLAP_VASCULAR_CRISIS_FLAG = 1 AND DWS_OPER_PLST_D.VASCULAR_CRISIS_IDENTIFIED_48H_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032688_1 (皮瓣移植术后48小时内识别血管危象例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.FLAP_SURG_FLAG = '98175' AND OPER_PLST_QCTAG_RPT.FLAP_VASC_CRISIS_FLAG = '98175' AND OPER_PLST_QCTAG_RPT.VASC_CRISIS_IDENT_48H_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032688_1 (皮瓣移植术后48小时内识别血管危象例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    CAST(surg.mahp_dmts_icd_operation_id AS VARCHAR) AS SOURCE_SURG_ID,
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID,
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_AT
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+THEN 1
+ELSE 0
+END AS GRP_F_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_02_EMR AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    MAX(
+CASE
+WHEN ies.inp_emr_set_title = '皮瓣血管危象评估表'
+AND ec.inp_emr_content_plain_text LIKE '%皮瓣血管危象%'
+AND ec.inp_emr_content_plain_text NOT LIKE '%无%皮瓣血管危象%'
+AND ec.inp_emr_content_plain_text NOT LIKE '%未发生%皮瓣血管危象%'
+THEN 1
+ELSE 0
+END) AS VASC_EMR_HIT,
+    MAX(
+CASE
+WHEN ies.inp_emr_set_title = '皮瓣血管危象评估表'
+AND ec.inp_emr_content_plain_text LIKE '%皮瓣血管危象%'
+AND ec.inp_emr_content_plain_text NOT LIKE '%无%皮瓣血管危象%'
+AND ec.inp_emr_content_plain_text NOT LIKE '%未发生%皮瓣血管危象%'
+AND (EXTRACT(EPOCH 
+FROM (
+COALESCE(ies.emr_set_author_at,
+     ies.inp_emr_set_created_at,
+     ies.created_at)
+- m.SURG_AT)) / 3600) BETWEEN 0 
+AND 48
+THEN 1
+ELSE 0
+END) AS VASC_EMR_48H_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.inpatient_emr_set ies
+ON m.SOURCE_ENCOUNTER_ID = ies.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ies.hospital_soid
+INNER JOIN ods_win60.inpatient_emr_content ec
+ON ies.inp_emr_set_id = ec.inp_emr_set_id
+AND ies.hospital_soid = ec.hospital_soid
+WHERE
+ies.is_del = 0
+AND ec.is_del = 0
+GROUP BY
+m.SOURCE_SURG_ID,
+m.SOURCE_ENCOUNTER_ID,
+m.SOURCE_HOSPITAL_SOID
+),
+TMP_OPER_PLST_QCTAG_RPT_03_DX AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    MAX(
+CASE
+WHEN dx.diagnosis_no IN ('I73.903',
+     'T81.700x005')
+AND dx.admission_condition_code = 64642
+THEN 1
+ELSE 0
+END) AS VASC_DX_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.inp_patient_enc_diagnosis dx
+ON m.SOURCE_ENCOUNTER_ID = dx.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = dx.hospital_soid
+WHERE
+dx.is_del = 0
+GROUP BY
+m.SOURCE_SURG_ID,
+m.SOURCE_ENCOUNTER_ID,
+m.SOURCE_HOSPITAL_SOID
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_F_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS FLAP_SURG_FLAG,
+    CASE
+WHEN COALESCE(s.GRP_F_HIT,
+     0) = 1 
+AND (COALESCE(e.VASC_EMR_HIT,
+     0) = 1 
+OR COALESCE(d.VASC_DX_HIT,
+     0) = 1) 
+THEN '98175'
+ELSE '98176'
+END AS FLAP_VASC_CRISIS_FLAG,
+    CASE
+WHEN COALESCE(s.GRP_F_HIT,
+     0) = 1 
+AND (COALESCE(e.VASC_EMR_48H_HIT,
+     0) = 1 
+OR COALESCE(d.VASC_DX_HIT,
+     0) = 1) 
+THEN '98175'
+ELSE '98176'
+END AS VASC_CRISIS_IDENT_48H_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+LEFT JOIN TMP_OPER_PLST_QCTAG_RPT_02_EMR e
+ON s.SOURCE_SURG_ID = e.SOURCE_SURG_ID
+AND s.SOURCE_HOSPITAL_SOID = e.SOURCE_HOSPITAL_SOID
+LEFT JOIN TMP_OPER_PLST_QCTAG_RPT_03_DX d
+ON s.SOURCE_SURG_ID = d.SOURCE_SURG_ID
+AND s.SOURCE_HOSPITAL_SOID = d.SOURCE_HOSPITAL_SOID
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.FLAP_SURG_FLAG AS FLAP_SURG_FLAG,
+    f.FLAP_VASC_CRISIS_FLAG AS FLAP_VASC_CRISIS_FLAG,
+    f.VASC_CRISIS_IDENT_48H_FLAG AS VASC_CRISIS_IDENT_48H_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.FLAP_SURG_FLAG = '98175' AND TARGET_ROWS.FLAP_VASC_CRISIS_FLAG = '98175' AND TARGET_ROWS.VASC_CRISIS_IDENT_48H_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032688_1_four_end_sql.md
+整形美容专业医疗质量控制指标19（2025年版）-skills,496732679486394370,496732679486394368,HSI03032697_1,皮瓣血管危象早期识别率,HSI03032689_1,皮瓣移植术后血管危象例数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032689_1 (皮瓣移植术后血管危象例数)
+-- 表名：ads_oper_plst_surg_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(flap_vcrs_pat_cnt) molecule_value from ads_oper_plst_surg_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032689_1 (皮瓣移植术后血管危象例数)
+-- 表名：DWS_OPER_PLST_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_OPER_PLST_D.FLAP_SURGERY_FLAG = 1 AND DWS_OPER_PLST_D.FLAP_VASCULAR_CRISIS_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_OPER_PLST_D DWS_OPER_PLST_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '145235'
+       AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+    LEFT JOIN ODR60.DWS_OUTP_ENCOUNTER_D DWS_OUTP_ENCOUNTER_D
+        ON DWS_OPER_PLST_D.ENCOUNTER_ID = DWS_OUTP_ENCOUNTER_D.ENCOUNTER_ID
+       AND CAST(DWS_OPER_PLST_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_OUTP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+       AND DWS_OPER_PLST_D.ENCOUNTER_TYPE_CODE = '138138'
+       AND DWS_OUTP_ENCOUNTER_D.IS_DEL = 0
+WHERE
+    DWS_OPER_PLST_D.IS_DEL = 0
+  AND DWS_OPER_PLST_D.SURGERY_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032689_1 (皮瓣移植术后血管危象例数)
+-- 数据来源：从 DWS 表 DWS_OPER_PLST_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN OPER_PLST_QCTAG_RPT.FLAP_SURG_FLAG = '98175' AND OPER_PLST_QCTAG_RPT.FLAP_VASC_CRISIS_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM OPER_PLST_QCTAG_RPT OPER_PLST_QCTAG_RPT
+  WHERE OPER_PLST_QCTAG_RPT.IS_DEL = 0
+  AND OPER_PLST_QCTAG_RPT.SURG_START_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032689_1 (皮瓣移植术后血管危象例数)
+-- 数据来源：从旧 DataFactory 子作业 OPER_PLST_QCTAG_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_OPER_PLST_QCTAG_RPT_MAIN AS (
+SELECT DISTINCT
+    CAST(surg.mahp_dmts_icd_operation_id AS VARCHAR) AS SOURCE_SURG_ID,
+    surg.mahp_dmts_icd_operation_id AS SOURCE_SURG_ID_NUM,
+    surg.mahp_dmts_id AS SOURCE_MAHP_DMTS_ID,
+    dm.encounter_id AS SOURCE_ENCOUNTER_ID,
+    surg.hospital_soid AS SOURCE_HOSPITAL_SOID
+FROM ods_win60.mahp_dmts_icd_operation surg
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON surg.mahp_dmts_id = dm.mahp_dmts_id
+AND surg.hospital_soid = dm.hospital_soid
+WHERE
+surg.is_del = 0
+AND dm.is_del = 0
+AND surg.operation_category_code IN (957347,
+     957348)
+AND ((
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_name LIKE '%睑袋成形术%'
+OR surg.operation_name LIKE '%脂肪抽吸术%'
+OR surg.operation_name LIKE '%吸脂填充术%'
+OR surg.operation_name LIKE '%面部提拉术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%乳房再造术%'
+OR surg.operation_name LIKE '%体表良恶性肿瘤切除术%'
+OR surg.operation_name LIKE '%瘢痕修整术%'
+OR surg.operation_name LIKE '%毛发移植术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+surg.operation_name LIKE '%乳腺癌术后扩张器乳房再造术%'
+OR surg.operation_name LIKE '%乳腺癌术后假体乳房再造术%'
+OR surg.operation_name LIKE '%假体隆乳术%'
+OR surg.operation_name LIKE '%假体隆鼻术%'
+OR surg.operation_name LIKE '%假体隆鼻基底术%'
+OR surg.operation_name LIKE '%假体隆颏术%'
+OR surg.operation_name LIKE '%具有金属植入体的骨性轮廓重塑术%'
+)
+OR (
+surg.operation_name LIKE '%毛发移植%'
+OR surg.operation_no IN ('86.6400')
+)
+OR (
+surg.operation_name LIKE '%重睑术%'
+OR surg.operation_no IN ('08.8902')
+)
+OR (
+OR surg.operation_name LIKE '%阴道紧缩术%'
+OR surg.operation_no IN ('70.7903')
+)
+OR (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+)
+AND (
+
+
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order_item oi
+WHERE oi.encounter_id = dm.encounter_id
+AND oi.hospital_soid = surg.hospital_soid
+AND oi.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_cli_order od
+WHERE od.encounter_id = dm.encounter_id
+AND od.hospital_soid = surg.hospital_soid
+AND od.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_set ies
+WHERE ies.encounter_id = dm.encounter_id
+AND ies.hospital_soid = surg.hospital_soid
+AND ies.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_emr_content ec
+WHERE ec.encounter_id = dm.encounter_id
+AND ec.hospital_soid = surg.hospital_soid
+AND ec.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inp_patient_enc_diagnosis dx
+WHERE dx.encounter_id = dm.encounter_id
+AND dx.hospital_soid = surg.hospital_soid
+AND dx.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_win60.inpatient_encounter ie_inc
+WHERE ie_inc.encounter_id = dm.encounter_id
+AND ie_inc.hospital_soid = surg.hospital_soid
+AND ie_inc.is_del = 0
+
+)
+OR EXISTS (
+SELECT 1
+FROM ods_yg.report_infect_base_info inf
+INNER JOIN ods_yg.report_fill_main_info fm
+ON inf.fill_main_id = fm.id
+WHERE fm.visit_no = CAST(dm.encounter_id AS VARCHAR)
+)
+)
+),
+TMP_OPER_PLST_QCTAG_RPT_00_SURG AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    COALESCE(surg.operation_performed_at,
+     surg.operation_start_at) AS SURG_START_AT,
+    CAST(surg.is_del AS SMALLINT) AS IS_DEL,
+    COALESCE(surg.created_at,
+     ie.created_at) AS CREATED_AT,
+    CASE
+WHEN (
+surg.operation_name LIKE '%游离%皮瓣移植术%'
+OR surg.operation_name LIKE '%带蒂%皮瓣移植术%'
+OR surg.operation_no IN ('18.7900x009',
+     '86.700x0013',
+     '86.7300x004',
+     '27.5700x006',
+     '27.5703',
+     '86.7300x003',
+     '86.7400x026',
+     '86.7403')
+)
+THEN 1
+ELSE 0
+END AS GRP_F_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.mahp_dmts_icd_operation surg
+ON m.SOURCE_MAHP_DMTS_ID = surg.mahp_dmts_id
+AND m.SOURCE_SURG_ID_NUM = surg.mahp_dmts_icd_operation_id
+INNER JOIN ods_win60.mahp_dmts_main dm
+ON m.SOURCE_MAHP_DMTS_ID = dm.mahp_dmts_id
+AND m.SOURCE_HOSPITAL_SOID = dm.hospital_soid
+LEFT JOIN ods_win60.inpatient_encounter ie
+ON m.SOURCE_ENCOUNTER_ID = ie.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ie.hospital_soid
+),
+TMP_OPER_PLST_QCTAG_RPT_02_EMR AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    MAX(
+CASE
+WHEN ies.inp_emr_set_title = '皮瓣血管危象评估表'
+AND ec.inp_emr_content_plain_text LIKE '%皮瓣血管危象%'
+AND ec.inp_emr_content_plain_text NOT LIKE '%无%皮瓣血管危象%'
+AND ec.inp_emr_content_plain_text NOT LIKE '%未发生%皮瓣血管危象%'
+THEN 1
+ELSE 0
+END) AS VASC_EMR_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.inpatient_emr_set ies
+ON m.SOURCE_ENCOUNTER_ID = ies.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = ies.hospital_soid
+INNER JOIN ods_win60.inpatient_emr_content ec
+ON ies.inp_emr_set_id = ec.inp_emr_set_id
+AND ies.hospital_soid = ec.hospital_soid
+WHERE
+ies.is_del = 0
+AND ec.is_del = 0
+GROUP BY
+m.SOURCE_SURG_ID,
+m.SOURCE_ENCOUNTER_ID,
+m.SOURCE_HOSPITAL_SOID
+),
+TMP_OPER_PLST_QCTAG_RPT_03_DX AS (
+SELECT
+    m.SOURCE_SURG_ID AS SOURCE_SURG_ID,
+    m.SOURCE_HOSPITAL_SOID AS SOURCE_HOSPITAL_SOID,
+    MAX(
+CASE
+WHEN dx.diagnosis_no IN ('I73.903',
+     'T81.700x005')
+AND dx.admission_condition_code = 64642
+THEN 1
+ELSE 0
+END) AS VASC_DX_HIT
+FROM TMP_OPER_PLST_QCTAG_RPT_MAIN m
+INNER JOIN ods_win60.inp_patient_enc_diagnosis dx
+ON m.SOURCE_ENCOUNTER_ID = dx.encounter_id
+AND m.SOURCE_HOSPITAL_SOID = dx.hospital_soid
+WHERE
+dx.is_del = 0
+GROUP BY
+m.SOURCE_SURG_ID,
+m.SOURCE_ENCOUNTER_ID,
+m.SOURCE_HOSPITAL_SOID
+),
+TMP_OPER_PLST_QCTAG_RPT_99_FINAL AS (
+SELECT
+    COALESCE(s.SURG_START_AT,
+     s.CREATED_AT) AS SURG_START_AT,
+    CASE
+WHEN COALESCE(s.GRP_F_HIT,
+     0) = 1 
+THEN '98175'
+ELSE '98176'
+END AS FLAP_SURG_FLAG,
+    CASE
+WHEN COALESCE(s.GRP_F_HIT,
+     0) = 1 
+AND (COALESCE(e.VASC_EMR_HIT,
+     0) = 1 
+OR COALESCE(d.VASC_DX_HIT,
+     0) = 1) 
+THEN '98175'
+ELSE '98176'
+END AS FLAP_VASC_CRISIS_FLAG,
+    COALESCE(s.IS_DEL,
+     0) AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_00_SURG s
+LEFT JOIN TMP_OPER_PLST_QCTAG_RPT_02_EMR e
+ON s.SOURCE_SURG_ID = e.SOURCE_SURG_ID
+AND s.SOURCE_HOSPITAL_SOID = e.SOURCE_HOSPITAL_SOID
+LEFT JOIN TMP_OPER_PLST_QCTAG_RPT_03_DX d
+ON s.SOURCE_SURG_ID = d.SOURCE_SURG_ID
+AND s.SOURCE_HOSPITAL_SOID = d.SOURCE_HOSPITAL_SOID
+),
+TARGET_ROWS AS (
+SELECT
+    f.SURG_START_AT AS SURG_START_AT,
+    f.FLAP_SURG_FLAG AS FLAP_SURG_FLAG,
+    f.FLAP_VASC_CRISIS_FLAG AS FLAP_VASC_CRISIS_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_OPER_PLST_QCTAG_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.FLAP_SURG_FLAG = '98175' AND TARGET_ROWS.FLAP_VASC_CRISIS_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SURG_START_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-215706-1b58a9b0/sg/batch/sql/HSI03032689_1_four_end_sql.md

@@ -1,0 +1,4057 @@
+﻿画布名称,画布ID,screen_id,关联画布配置指标代码,关联画布配置指标名称,原子指标代码,原子指标名称,是否补录类,指标类型,事实表,度量值,ADS状态,ADS脚本信息,DWS状态,DWS脚本信息,HDW状态,HDW脚本信息,ODS状态,ODS脚本信息,错误信息,脚本文件
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI03032675_1,住院患者2期及以上院内压力性损伤发生率,HSI08080683_1,2期及以上院内压力性损伤不良事件上报例数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080683_1 (2期及以上院内压力性损伤不良事件上报例数)
+-- 表名：ads_nur_ae_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(pi_ge2_case_cnt) molecule_value from ads_nur_ae_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080683_1 (2期及以上院内压力性损伤不良事件上报例数)
+-- 表名：DWS_NUR_AE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_NUR_AE_D.PRESSURE_INJURY_GE_STAGE2_FLAG = 1 AND DWS_NUR_AE_D.HOSPITAL_ACQUIRED_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_NUR_AE_D DWS_NUR_AE_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_AE_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_AE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_AE_D.IS_DEL = 0
+  AND DWS_NUR_AE_D.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080683_1 (2期及以上院内压力性损伤不良事件上报例数)
+-- 数据来源：从 DWS 表 DWS_NUR_AE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_AE_REC.PRESSURE_INJURY_GE_STAGE2_FLAG = '98175' AND NIS_QCTAG_AE_REC.NEW_AE_FLG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM NIS_QCTAG_AE_REC NIS_QCTAG_AE_REC
+  WHERE NIS_QCTAG_AE_REC.IS_DEL = 0
+  AND NIS_QCTAG_AE_REC.AE_OCCURRED_AT BETWEEN @kssj AND @jssj",HDW源字段不可追溯，ODS层不生成：NIS_QCTAG_AE_REC.NEW_AE_FLG,,ODS: HDW源字段不可追溯，ODS层不生成：NIS_QCTAG_AE_REC.NEW_AE_FLG,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080683_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI03032675_1,住院患者2期及以上院内压力性损伤发生率,HSI03031618_1,出院人次,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03031618_1 (出院人次)
+-- 表名：ads_inp_discharge_cnt
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(discharge_qty) molecule_value from ads_inp_discharge_cnt a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03031618_1 (出院人次)
+-- 表名：DWS_INP_ENCOUNTER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_INP_ENCOUNTER_D.ENCOUNTER_ID) DWS_VALUE
+FROM ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+WHERE DWS_INP_ENCOUNTER_D.IS_DEL = 0
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND DWS_INP_ENCOUNTER_D.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03031618_1 (出院人次)
+-- 数据来源：从 DWS 表 DWS_INP_ENCOUNTER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT INP_ENCOUNTER.ENCOUNTER_ID) HDW_VALUE
+FROM INP_ENCOUNTER INP_ENCOUNTER
+LEFT JOIN LATERAL LATERAL (
+    SELECT INP_RECORD.*
+    FROM INP_RECORD INP_RECORD
+    WHERE INP_RECORD.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+      AND INP_RECORD.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+      AND INP_ENCOUNTER.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+      AND CAST(INP_RECORD.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+    ORDER BY INP_RECORD.LOCAL_TABLE_CREATED_AT DESC NULLS LAST,
+             INP_RECORD.HOSP_SCOPE_SOID DESC,
+             INP_RECORD.MODIFIED_AT DESC NULLS LAST
+    LIMIT 1
+) REC ON TRUE
+LEFT JOIN (
+SELECT
+        NIS_QCTAG_PAT_REC.ENCOUNTER_ID,
+        NIS_QCTAG_PAT_REC.PERSON_ID,
+        NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+        NIS_QCTAG_PAT_REC.SYS_SOID,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98176' THEN 0 ELSE NULL END) AS AGE_MONTH_LE6_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_AT_ADMISSION_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_MAINTAINED_FLAG
+    FROM NIS_QCTAG_PAT_REC NIS_QCTAG_PAT_REC
+    WHERE NIS_QCTAG_PAT_REC.IS_DEL = 0
+    GROUP BY NIS_QCTAG_PAT_REC.ENCOUNTER_ID, NIS_QCTAG_PAT_REC.PERSON_ID, NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID, NIS_QCTAG_PAT_REC.SYS_SOID
+) N ON N.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND N.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(N.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(N.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+LEFT JOIN (
+SELECT
+        INP_QCTAG_ENCOUNTER.ENCOUNTER_ID,
+        INP_QCTAG_ENCOUNTER.PERSON_ID,
+        INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID,
+        INP_QCTAG_ENCOUNTER.SYS_SOID,
+        MAX(INP_QCTAG_ENCOUNTER.ICU_FLAG) AS ICU_FLAG
+    FROM INP_QCTAG_ENCOUNTER INP_QCTAG_ENCOUNTER
+    WHERE INP_QCTAG_ENCOUNTER.IS_DEL = 0
+    GROUP BY INP_QCTAG_ENCOUNTER.ENCOUNTER_ID, INP_QCTAG_ENCOUNTER.PERSON_ID, INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID, INP_QCTAG_ENCOUNTER.SYS_SOID
+) Q ON Q.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND Q.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(Q.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(Q.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+  WHERE INP_ENCOUNTER.IS_DEL = 0
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT IS NOT NULL
+  AND INP_ENCOUNTER.DISCHARGED_FROM_WARD_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：HDW 表 INP_ENCOUNTER 缺少 source_sql，且 DataFactory SQL 中未找到对应子作业；实时获取失败：DF 作业清单未按子作业名找到 INP_ENCOUNTER 的父作业，请先刷新 source_sql/datafactory_job_relations.json，无法生成 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03031618_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080701_1,医疗机构床护比,HSI08080663_1,执业护士人数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080663_1 (执业护士人数)
+-- 表名：ads_nur_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT employee_id) molecule_value from ads_nur_hrc_d a WHERE time_key between @kssj and @jssj AND nurse_cert_flag in (1) AND nursing_post_flag in (1);
+",已生成,"-- 指标：HSI08080663_1 (执业护士人数)
+-- 表名：DWS_NUR_HRC_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_NUR_HRC_D.EMPLOYEE_ID) DWS_VALUE
+FROM ODR60.DWS_NUR_HRC_D DWS_NUR_HRC_D
+WHERE DWS_NUR_HRC_D.IS_DEL = 0
+  AND DWS_NUR_HRC_D.NURSE_CERT_FLAG in (1)
+  AND DWS_NUR_HRC_D.NURSING_POST_FLAG in (1)
+  AND DWS_NUR_HRC_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080663_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080701_1,医疗机构床护比,HSI03033165_1,开放床位数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033165_1 (开放床位数)
+-- 表名：ads_inp_bed_service_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT bed_service_id) molecule_value from ads_inp_bed_service_d a WHERE time_key between @kssj and @jssj AND open_bed_flag in (1);
+",已生成,"-- 指标：HSI03033165_1 (开放床位数)
+-- 表名：DWS_INP_BED_SERVICE_NEW_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_INP_BED_SERVICE_NEW_D.BED_SERVICE_ID) DWS_VALUE
+FROM DWS_INP_BED_SERVICE_NEW_D DWS_INP_BED_SERVICE_NEW_D
+WHERE DWS_INP_BED_SERVICE_NEW_D.IS_DEL = 0
+  AND DWS_INP_BED_SERVICE_NEW_D.OPEN_BED_FLAG in (1)
+  AND DWS_INP_BED_SERVICE_NEW_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03033165_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080702_1,病区床护比,HSI08080664_1,病区执业护士人数,,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080664_1 (病区执业护士人数)
+-- 表名：ads_nur_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT employee_id) molecule_value from ads_nur_hrc_d a WHERE time_key between @kssj and @jssj AND nurse_cert_flag in (1) AND nursing_post_flag in (1) AND ward_post_flag in (1);
+",已生成,"-- 指标：HSI08080664_1 (病区执业护士人数)
+-- 表名：DWS_NUR_HRC_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_NUR_HRC_D.EMPLOYEE_ID) DWS_VALUE
+FROM ODR60.DWS_NUR_HRC_D DWS_NUR_HRC_D
+WHERE DWS_NUR_HRC_D.IS_DEL = 0
+  AND DWS_NUR_HRC_D.NURSE_CERT_FLAG in (1)
+  AND DWS_NUR_HRC_D.NURSING_POST_FLAG in (1)
+  AND DWS_NUR_HRC_D.WARD_POST_FLAG in (1)
+  AND DWS_NUR_HRC_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080664_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080702_1,病区床护比,HSI03033165_1,开放床位数,,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03033165_1 (开放床位数)
+-- 表名：ads_inp_bed_service_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT bed_service_id) molecule_value from ads_inp_bed_service_d a WHERE time_key between @kssj and @jssj AND open_bed_flag in (1);
+",已生成,"-- 指标：HSI03033165_1 (开放床位数)
+-- 表名：DWS_INP_BED_SERVICE_NEW_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_INP_BED_SERVICE_NEW_D.BED_SERVICE_ID) DWS_VALUE
+FROM DWS_INP_BED_SERVICE_NEW_D DWS_INP_BED_SERVICE_NEW_D
+WHERE DWS_INP_BED_SERVICE_NEW_D.IS_DEL = 0
+  AND DWS_INP_BED_SERVICE_NEW_D.OPEN_BED_FLAG in (1)
+  AND DWS_INP_BED_SERVICE_NEW_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03033165_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080703_1,重症医学科床护比,HSI08080665_1,重症医学科执业护士人数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080665_1 (重症医学科执业护士人数)
+-- 表名：ads_nur_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT employee_id) molecule_value from ads_nur_hrc_d a WHERE time_key between @kssj and @jssj AND nurse_cert_flag in (1) AND nursing_post_flag in (1) AND icu_flag in (1);
+",已生成,"-- 指标：HSI08080665_1 (重症医学科执业护士人数)
+-- 表名：DWS_NUR_HRC_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_NUR_HRC_D.EMPLOYEE_ID) DWS_VALUE
+FROM ODR60.DWS_NUR_HRC_D DWS_NUR_HRC_D
+WHERE DWS_NUR_HRC_D.IS_DEL = 0
+  AND DWS_NUR_HRC_D.NURSE_CERT_FLAG in (1)
+  AND DWS_NUR_HRC_D.NURSING_POST_FLAG in (1)
+  AND DWS_NUR_HRC_D.ICU_FLAG in (1)
+  AND DWS_NUR_HRC_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080665_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080703_1,重症医学科床护比,HSI03034335_1,重症医学科开放床位数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03034335_1 (重症医学科开放床位数)
+-- 表名：ads_inp_bed_service_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT concat(bed_service_id)) molecule_value from ads_inp_bed_service_d a WHERE time_key between @kssj and @jssj AND intensive_medicine_bed_flag in (1);
+",已生成,"-- 指标：HSI03034335_1 (重症医学科开放床位数)
+-- 表名：DWS_INP_BED_SERVICE_NEW_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT concat(DWS_INP_BED_SERVICE_NEW_D.BED_SERVICE_ID)) DWS_VALUE
+FROM DWS_INP_BED_SERVICE_NEW_D DWS_INP_BED_SERVICE_NEW_D
+WHERE DWS_INP_BED_SERVICE_NEW_D.IS_DEL = 0
+  AND DWS_INP_BED_SERVICE_NEW_D.INTENSIVE_MEDICINE_BED_FLAG in (1)
+  AND DWS_INP_BED_SERVICE_NEW_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03034335_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080704_1,儿科病区床护比,HSI08080666_1,儿科病区执业护士人数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080666_1 (儿科病区执业护士人数)
+-- 表名：ads_nur_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT employee_id) molecule_value from ads_nur_hrc_d a WHERE time_key between @kssj and @jssj AND nurse_cert_flag in (1) AND nursing_post_flag in (1) AND pediatric_dept_flag in (1);
+",已生成,"-- 指标：HSI08080666_1 (儿科病区执业护士人数)
+-- 表名：DWS_NUR_HRC_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_NUR_HRC_D.EMPLOYEE_ID) DWS_VALUE
+FROM ODR60.DWS_NUR_HRC_D DWS_NUR_HRC_D
+WHERE DWS_NUR_HRC_D.IS_DEL = 0
+  AND DWS_NUR_HRC_D.NURSE_CERT_FLAG in (1)
+  AND DWS_NUR_HRC_D.NURSING_POST_FLAG in (1)
+  AND DWS_NUR_HRC_D.PEDIATRIC_DEPT_FLAG in (1)
+  AND DWS_NUR_HRC_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080666_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080704_1,儿科病区床护比,HSI08080667_1,儿科病区开放床位数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080667_1 (儿科病区开放床位数)
+-- 表名：ads_nur_bed_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT bed_id) molecule_value from ads_nur_bed_d a WHERE time_key between @kssj and @jssj AND open_bed_flag in (1) AND ped_bed_flag in (1);
+",已生成,"-- 指标：HSI08080667_1 (儿科病区开放床位数)
+-- 表名：DWS_INP_BED_SERVICE_NEW_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_INP_BED_SERVICE_NEW_D.BED_ID) DWS_VALUE
+FROM ODR60.DWS_INP_BED_SERVICE_NEW_D DWS_INP_BED_SERVICE_NEW_D
+WHERE DWS_INP_BED_SERVICE_NEW_D.IS_DEL = 0
+  AND DWS_INP_BED_SERVICE_NEW_D.OPEN_BED_FLAG in (1)
+  AND DWS_INP_BED_SERVICE_NEW_D.PED_BED_FLAG in (1)
+  AND DWS_INP_BED_SERVICE_NEW_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080667_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080709_1,住院患者跌倒伤害占比,HSI08080682_1,住院患者跌倒伤害总例次数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080682_1 (住院患者跌倒伤害总例次数)
+-- 表名：ads_nur_ae_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(fall_injury_case_cnt) molecule_value from ads_nur_ae_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080682_1 (住院患者跌倒伤害总例次数)
+-- 表名：DWS_NUR_AE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_AE_D.FALL_INJURY_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_AE_D DWS_NUR_AE_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_AE_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_AE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_AE_D.IS_DEL = 0
+  AND DWS_NUR_AE_D.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080682_1 (住院患者跌倒伤害总例次数)
+-- 数据来源：从 DWS 表 DWS_NUR_AE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_AE_REC.FALL_INJURY_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_AE_REC.FALL_INJURY_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_AE_REC NIS_QCTAG_AE_REC
+  WHERE NIS_QCTAG_AE_REC.IS_DEL = 0
+  AND NIS_QCTAG_AE_REC.AE_OCCURRED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080682_1 (住院患者跌倒伤害总例次数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_AE_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_AE_REC_MAIN AS (
+SELECT DISTINCT
+'A' || i.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_info i
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ps.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_pressure_sore ps
+WHERE
+COALESCE(ps.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ux.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_uex ux
+WHERE
+COALESCE(ux.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'U' || pu.pipe_out_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_pipe_unplaned pu
+WHERE
+COALESCE(pu.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_AE_REC_02_EV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(i.event_type AS VARCHAR) AS EVENT_TYPE,
+    i.happen_at AS HAPPEN_AT,
+    CAST(i.damage_grade AS VARCHAR) AS DAMAGE_GRADE
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_info i
+ON m.KEY_ID = 'A' || i.event_id
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_02_UX AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    COALESCE(ux.uex_at,
+     pu.pipe_out_at) AS PIPE_OUT_AT
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_uex ux
+ON m.KEY_ID = 'A' || ux.event_id
+LEFT JOIN ods_nms.nsqi_biz_patient_pipe_unplaned pu
+ON m.KEY_ID = 'U' || pu.pipe_out_id
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_01_BASE AS (
+SELECT
+    COALESCE(ev.HAPPEN_AT,
+     ux.PIPE_OUT_AT) AS AE_OCCURRED_AT,
+    CASE 
+WHEN ev.EVENT_TYPE = '1' 
+AND ev.DAMAGE_GRADE IS NOT NULL 
+THEN '98175' 
+ELSE '98176' 
+END AS FALL_INJURY_FLAG
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_EV ev
+ON ev.KEY_ID = m.KEY_ID
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_UX ux
+ON ux.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_99_FINAL AS (
+SELECT
+    b.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    b.FALL_INJURY_FLAG AS FALL_INJURY_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    f.FALL_INJURY_FLAG AS FALL_INJURY_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.FALL_INJURY_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.FALL_INJURY_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080682_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080709_1,住院患者跌倒伤害占比,HSI08080681_1,住院患者跌倒/坠床例次数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080681_1 (住院患者跌倒/坠床例次数)
+-- 表名：ads_nur_ae_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(fall_case_cnt) molecule_value from ads_nur_ae_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080681_1 (住院患者跌倒/坠床例次数)
+-- 表名：DWS_NUR_AE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_AE_D.FALL_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_AE_D DWS_NUR_AE_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_AE_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_AE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_AE_D.IS_DEL = 0
+  AND DWS_NUR_AE_D.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080681_1 (住院患者跌倒/坠床例次数)
+-- 数据来源：从 DWS 表 DWS_NUR_AE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_AE_REC.FALL_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_AE_REC.FALL_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_AE_REC NIS_QCTAG_AE_REC
+  WHERE NIS_QCTAG_AE_REC.IS_DEL = 0
+  AND NIS_QCTAG_AE_REC.AE_OCCURRED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080681_1 (住院患者跌倒/坠床例次数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_AE_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_AE_REC_MAIN AS (
+SELECT DISTINCT
+'A' || i.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_info i
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ps.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_pressure_sore ps
+WHERE
+COALESCE(ps.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ux.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_uex ux
+WHERE
+COALESCE(ux.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'U' || pu.pipe_out_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_pipe_unplaned pu
+WHERE
+COALESCE(pu.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_AE_REC_02_EV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(i.event_type AS VARCHAR) AS EVENT_TYPE,
+    i.happen_at AS HAPPEN_AT
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_info i
+ON m.KEY_ID = 'A' || i.event_id
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_02_UX AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    COALESCE(ux.uex_at,
+     pu.pipe_out_at) AS PIPE_OUT_AT
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_uex ux
+ON m.KEY_ID = 'A' || ux.event_id
+LEFT JOIN ods_nms.nsqi_biz_patient_pipe_unplaned pu
+ON m.KEY_ID = 'U' || pu.pipe_out_id
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_01_BASE AS (
+SELECT
+    COALESCE(ev.HAPPEN_AT,
+     ux.PIPE_OUT_AT) AS AE_OCCURRED_AT,
+    CASE 
+WHEN ev.EVENT_TYPE = '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS FALL_FLAG
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_EV ev
+ON ev.KEY_ID = m.KEY_ID
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_UX ux
+ON ux.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_99_FINAL AS (
+SELECT
+    b.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    b.FALL_FLAG AS FALL_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    f.FALL_FLAG AS FALL_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.FALL_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.FALL_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080681_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080710_1,气管导管非计划拔管率,HSI08080684_1,气管导管非计划拔管例次数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080684_1 (气管导管非计划拔管例次数)
+-- 表名：ads_nur_ae_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ett_upe_case_cnt) molecule_value from ads_nur_ae_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080684_1 (气管导管非计划拔管例次数)
+-- 表名：DWS_NUR_AE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_AE_D.UNPLANNED_EXTUB_TRACHEAL_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_AE_D DWS_NUR_AE_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_AE_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_AE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_AE_D.IS_DEL = 0
+  AND DWS_NUR_AE_D.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080684_1 (气管导管非计划拔管例次数)
+-- 数据来源：从 DWS 表 DWS_NUR_AE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_AE_REC.UNPLANNED_EXTUB_TRACHEAL_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_AE_REC.UNPLANNED_EXTUB_TRACHEAL_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_AE_REC NIS_QCTAG_AE_REC
+  WHERE NIS_QCTAG_AE_REC.IS_DEL = 0
+  AND NIS_QCTAG_AE_REC.AE_OCCURRED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080684_1 (气管导管非计划拔管例次数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_AE_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_AE_REC_MAIN AS (
+SELECT DISTINCT
+'A' || i.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_info i
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ps.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_pressure_sore ps
+WHERE
+COALESCE(ps.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ux.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_uex ux
+WHERE
+COALESCE(ux.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'U' || pu.pipe_out_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_pipe_unplaned pu
+WHERE
+COALESCE(pu.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_AE_REC_02_EV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    i.happen_at AS HAPPEN_AT
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_info i
+ON m.KEY_ID = 'A' || i.event_id
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_02_UX AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    COALESCE(ux.uex_at,
+     pu.pipe_out_at) AS PIPE_OUT_AT,
+    CASE 
+WHEN COALESCE(CAST(ux.pipe_type AS VARCHAR),
+     CAST(pu.pipe_type AS VARCHAR)) = '气管导管'
+THEN '98175' 
+ELSE '98176' 
+END AS TRACHEAL_FLAG
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_uex ux
+ON m.KEY_ID = 'A' || ux.event_id
+LEFT JOIN ods_nms.nsqi_biz_patient_pipe_unplaned pu
+ON m.KEY_ID = 'U' || pu.pipe_out_id
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_01_BASE AS (
+SELECT
+    COALESCE(ev.HAPPEN_AT,
+     ux.PIPE_OUT_AT) AS AE_OCCURRED_AT,
+    ux.TRACHEAL_FLAG AS UNPLANNED_EXTUB_TRACHEAL_FLAG
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_EV ev
+ON ev.KEY_ID = m.KEY_ID
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_UX ux
+ON ux.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_99_FINAL AS (
+SELECT
+    b.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    COALESCE(b.UNPLANNED_EXTUB_TRACHEAL_FLAG,
+     '98176') AS UNPLANNED_EXTUB_TRACHEAL_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    f.UNPLANNED_EXTUB_TRACHEAL_FLAG AS UNPLANNED_EXTUB_TRACHEAL_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.UNPLANNED_EXTUB_TRACHEAL_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.UNPLANNED_EXTUB_TRACHEAL_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080684_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080710_1,气管导管非计划拔管率,HSI08080685_1,气管导管留置总日数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080685_1 (气管导管留置总日数)
+-- 表名：ads_nur_inp_order_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(tracheal_tube_day_cnt) molecule_value from ads_nur_inp_order_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080685_1 (气管导管留置总日数)
+-- 表名：DWS_NUR_INP_ORDER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_INP_ORDER_D.TRACHEAL_TUBE_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_INP_ORDER_D DWS_NUR_INP_ORDER_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_INP_ORDER_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_INP_ORDER_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_INP_ORDER_D.IS_DEL = 0
+  AND DWS_NUR_INP_ORDER_D.ORDER_EXECUTE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080685_1 (气管导管留置总日数)
+-- 数据来源：从 DWS 表 DWS_NUR_INP_ORDER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_NURS_EXEC.TRACHEAL_TUBE_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_NURS_EXEC.TRACHEAL_TUBE_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_NURS_EXEC NIS_QCTAG_NURS_EXEC
+  WHERE NIS_QCTAG_NURS_EXEC.IS_DEL = 0
+  AND NIS_QCTAG_NURS_EXEC.EXECUTED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080685_1 (气管导管留置总日数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_NURS_EXEC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_NURS_EXEC_MAIN AS (
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = o.inpatient_id
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = o.audit_by
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_NURS_EXEC_02_ORD AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    o.diag_content AS ORDER_CONTENT
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.longterm_order_id = m.KEY_ID
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_01_BASE AS (
+SELECT
+    (NULL)::TIMESTAMP AS EXECUTED_AT,
+    CASE 
+WHEN o.ORDER_CONTENT LIKE '%气管插管%' 
+OR o.ORDER_CONTENT LIKE '%气管切开%'
+THEN '98175' 
+ELSE '98176' 
+END AS TRACHEAL_TUBE_FLAG
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN TMP_NIS_QCTAG_NURS_EXEC_02_ORD o
+ON o.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_99_FINAL AS (
+SELECT
+    b.EXECUTED_AT AS EXECUTED_AT,
+    b.TRACHEAL_TUBE_FLAG AS TRACHEAL_TUBE_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.EXECUTED_AT AS EXECUTED_AT,
+    f.TRACHEAL_TUBE_FLAG AS TRACHEAL_TUBE_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.TRACHEAL_TUBE_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.TRACHEAL_TUBE_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.EXECUTED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080685_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080712_1,CVC非计划拔管率,HSI08080689_1,CVC非计划拔管例次数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080689_1 (CVC非计划拔管例次数)
+-- 表名：ads_nur_ae_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(cvc_upe_case_cnt) molecule_value from ads_nur_ae_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080689_1 (CVC非计划拔管例次数)
+-- 表名：DWS_NUR_AE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_AE_D.UNPLANNED_EXTUB_CVC_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_AE_D DWS_NUR_AE_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_AE_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_AE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_AE_D.IS_DEL = 0
+  AND DWS_NUR_AE_D.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080689_1 (CVC非计划拔管例次数)
+-- 数据来源：从 DWS 表 DWS_NUR_AE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_AE_REC.UNPLANNED_EXTUB_CVC_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_AE_REC.UNPLANNED_EXTUB_CVC_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_AE_REC NIS_QCTAG_AE_REC
+  WHERE NIS_QCTAG_AE_REC.IS_DEL = 0
+  AND NIS_QCTAG_AE_REC.AE_OCCURRED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080689_1 (CVC非计划拔管例次数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_AE_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_AE_REC_MAIN AS (
+SELECT DISTINCT
+'A' || i.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_info i
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ps.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_pressure_sore ps
+WHERE
+COALESCE(ps.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ux.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_uex ux
+WHERE
+COALESCE(ux.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'U' || pu.pipe_out_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_pipe_unplaned pu
+WHERE
+COALESCE(pu.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_AE_REC_02_EV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    i.happen_at AS HAPPEN_AT
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_info i
+ON m.KEY_ID = 'A' || i.event_id
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_02_UX AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    COALESCE(ux.uex_at,
+     pu.pipe_out_at) AS PIPE_OUT_AT,
+    CASE 
+WHEN COALESCE(CAST(ux.pipe_type AS VARCHAR),
+     CAST(pu.pipe_type AS VARCHAR)) = 'CVC'
+THEN '98175' 
+ELSE '98176' 
+END AS CVC_FLAG
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_uex ux
+ON m.KEY_ID = 'A' || ux.event_id
+LEFT JOIN ods_nms.nsqi_biz_patient_pipe_unplaned pu
+ON m.KEY_ID = 'U' || pu.pipe_out_id
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_01_BASE AS (
+SELECT
+    COALESCE(ev.HAPPEN_AT,
+     ux.PIPE_OUT_AT) AS AE_OCCURRED_AT,
+    ux.CVC_FLAG AS UNPLANNED_EXTUB_CVC_FLAG
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_EV ev
+ON ev.KEY_ID = m.KEY_ID
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_UX ux
+ON ux.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_99_FINAL AS (
+SELECT
+    b.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    COALESCE(b.UNPLANNED_EXTUB_CVC_FLAG,
+     '98176') AS UNPLANNED_EXTUB_CVC_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    f.UNPLANNED_EXTUB_CVC_FLAG AS UNPLANNED_EXTUB_CVC_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.UNPLANNED_EXTUB_CVC_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.UNPLANNED_EXTUB_CVC_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080689_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080712_1,CVC非计划拔管率,HSI08080690_1,CVC留置总日数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080690_1 (CVC留置总日数)
+-- 表名：ads_nur_inp_order_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(cvc_day_cnt) molecule_value from ads_nur_inp_order_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080690_1 (CVC留置总日数)
+-- 表名：DWS_NUR_INP_ORDER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_INP_ORDER_D.CVC_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_INP_ORDER_D DWS_NUR_INP_ORDER_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_INP_ORDER_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_INP_ORDER_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_INP_ORDER_D.IS_DEL = 0
+  AND DWS_NUR_INP_ORDER_D.ORDER_EXECUTE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080690_1 (CVC留置总日数)
+-- 数据来源：从 DWS 表 DWS_NUR_INP_ORDER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_NURS_EXEC.CVC_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_NURS_EXEC.CVC_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_NURS_EXEC NIS_QCTAG_NURS_EXEC
+  WHERE NIS_QCTAG_NURS_EXEC.IS_DEL = 0
+  AND NIS_QCTAG_NURS_EXEC.EXECUTED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080690_1 (CVC留置总日数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_NURS_EXEC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_NURS_EXEC_MAIN AS (
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = o.inpatient_id
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = o.audit_by
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_NURS_EXEC_02_ORD AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    o.diag_content AS ORDER_CONTENT
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.longterm_order_id = m.KEY_ID
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_01_BASE AS (
+SELECT
+    (NULL)::TIMESTAMP AS EXECUTED_AT,
+    CASE 
+WHEN o.ORDER_CONTENT LIKE '%CVC%' 
+THEN '98175' 
+ELSE '98176' 
+END AS CVC_FLAG
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN TMP_NIS_QCTAG_NURS_EXEC_02_ORD o
+ON o.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_99_FINAL AS (
+SELECT
+    b.EXECUTED_AT AS EXECUTED_AT,
+    b.CVC_FLAG AS CVC_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.EXECUTED_AT AS EXECUTED_AT,
+    f.CVC_FLAG AS CVC_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.CVC_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.CVC_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.EXECUTED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080690_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080713_1,PICC非计划拔管率,HSI08080691_1,PICC非计划拔管例次数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080691_1 (PICC非计划拔管例次数)
+-- 表名：ads_nur_ae_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(picc_upe_case_cnt) molecule_value from ads_nur_ae_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080691_1 (PICC非计划拔管例次数)
+-- 表名：DWS_NUR_AE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_AE_D.UNPLANNED_EXTUB_PICC_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_AE_D DWS_NUR_AE_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_AE_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_AE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_AE_D.IS_DEL = 0
+  AND DWS_NUR_AE_D.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080691_1 (PICC非计划拔管例次数)
+-- 数据来源：从 DWS 表 DWS_NUR_AE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_AE_REC.UNPLANNED_EXTUB_PICC_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_AE_REC.UNPLANNED_EXTUB_PICC_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_AE_REC NIS_QCTAG_AE_REC
+  WHERE NIS_QCTAG_AE_REC.IS_DEL = 0
+  AND NIS_QCTAG_AE_REC.AE_OCCURRED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080691_1 (PICC非计划拔管例次数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_AE_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_AE_REC_MAIN AS (
+SELECT DISTINCT
+'A' || i.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_info i
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ps.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_pressure_sore ps
+WHERE
+COALESCE(ps.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ux.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_uex ux
+WHERE
+COALESCE(ux.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'U' || pu.pipe_out_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_pipe_unplaned pu
+WHERE
+COALESCE(pu.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_AE_REC_02_EV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    i.happen_at AS HAPPEN_AT
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_info i
+ON m.KEY_ID = 'A' || i.event_id
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_02_UX AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    COALESCE(ux.uex_at,
+     pu.pipe_out_at) AS PIPE_OUT_AT,
+    CASE 
+WHEN COALESCE(CAST(ux.pipe_type AS VARCHAR),
+     CAST(pu.pipe_type AS VARCHAR)) = 'PICC'
+THEN '98175' 
+ELSE '98176' 
+END AS PICC_FLAG
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_uex ux
+ON m.KEY_ID = 'A' || ux.event_id
+LEFT JOIN ods_nms.nsqi_biz_patient_pipe_unplaned pu
+ON m.KEY_ID = 'U' || pu.pipe_out_id
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_01_BASE AS (
+SELECT
+    COALESCE(ev.HAPPEN_AT,
+     ux.PIPE_OUT_AT) AS AE_OCCURRED_AT,
+    ux.PICC_FLAG AS UNPLANNED_EXTUB_PICC_FLAG
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_EV ev
+ON ev.KEY_ID = m.KEY_ID
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_UX ux
+ON ux.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_99_FINAL AS (
+SELECT
+    b.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    COALESCE(b.UNPLANNED_EXTUB_PICC_FLAG,
+     '98176') AS UNPLANNED_EXTUB_PICC_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    f.UNPLANNED_EXTUB_PICC_FLAG AS UNPLANNED_EXTUB_PICC_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.UNPLANNED_EXTUB_PICC_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.UNPLANNED_EXTUB_PICC_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080691_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080713_1,PICC非计划拔管率,HSI08080692_1,PICC留置总日数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080692_1 (PICC留置总日数)
+-- 表名：ads_nur_inp_order_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(picc_day_cnt) molecule_value from ads_nur_inp_order_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080692_1 (PICC留置总日数)
+-- 表名：DWS_NUR_INP_ORDER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_INP_ORDER_D.PICC_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_INP_ORDER_D DWS_NUR_INP_ORDER_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_INP_ORDER_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_INP_ORDER_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_INP_ORDER_D.IS_DEL = 0
+  AND DWS_NUR_INP_ORDER_D.ORDER_EXECUTE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080692_1 (PICC留置总日数)
+-- 数据来源：从 DWS 表 DWS_NUR_INP_ORDER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_NURS_EXEC.PICC_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_NURS_EXEC.PICC_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_NURS_EXEC NIS_QCTAG_NURS_EXEC
+  WHERE NIS_QCTAG_NURS_EXEC.IS_DEL = 0
+  AND NIS_QCTAG_NURS_EXEC.EXECUTED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080692_1 (PICC留置总日数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_NURS_EXEC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_NURS_EXEC_MAIN AS (
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = o.inpatient_id
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = o.audit_by
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_NURS_EXEC_02_ORD AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    o.diag_content AS ORDER_CONTENT
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.longterm_order_id = m.KEY_ID
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_01_BASE AS (
+SELECT
+    (NULL)::TIMESTAMP AS EXECUTED_AT,
+    CASE 
+WHEN o.ORDER_CONTENT LIKE '%PICC%' 
+THEN '98175' 
+ELSE '98176' 
+END AS PICC_FLAG
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN TMP_NIS_QCTAG_NURS_EXEC_02_ORD o
+ON o.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_99_FINAL AS (
+SELECT
+    b.EXECUTED_AT AS EXECUTED_AT,
+    b.PICC_FLAG AS PICC_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.EXECUTED_AT AS EXECUTED_AT,
+    f.PICC_FLAG AS PICC_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.PICC_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.PICC_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.EXECUTED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080692_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080714_1,CVC相关血流感染发生率,HSI08080693_1,CVC相关血流感染例次数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080693_1 (CVC相关血流感染例次数)
+-- 表名：ads_nur_hai_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(clabsi_cvc_case_cnt) molecule_value from ads_nur_hai_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080693_1 (CVC相关血流感染例次数)
+-- 表名：DWS_NUR_HAI_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_HAI_D.CLABSI_CVC_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_HAI_D DWS_NUR_HAI_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_HAI_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_HAI_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_HAI_D.IS_DEL = 0
+  AND DWS_NUR_HAI_D.INFECTION_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080693_1 (CVC相关血流感染例次数)
+-- 数据来源：从 DWS 表 DWS_NUR_HAI_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_HAI_REC.CLABSI_CVC_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_HAI_REC.CLABSI_CVC_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_HAI_REC NIS_QCTAG_HAI_REC
+  WHERE NIS_QCTAG_HAI_REC.IS_DEL = 0
+  AND NIS_QCTAG_HAI_REC.INFECTION_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080693_1 (CVC相关血流感染例次数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_HAI_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_HAI_REC_MAIN AS (
+SELECT DISTINCT
+ift.infect_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_infect_info ift
+WHERE
+COALESCE(ift.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+ift.infect_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_infect_info ift
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = ift.inpatient_id
+WHERE
+COALESCE(ift.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_HAI_REC_02_INF AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    ift.infect_at AS INFECT_AT,
+    CAST(ift.infect_type AS VARCHAR) AS INFECT_TYPE
+FROM TMP_NIS_QCTAG_HAI_REC_MAIN m
+INNER JOIN ods_nms.nsqi_biz_patient_infect_info ift
+ON ift.infect_id = m.KEY_ID
+WHERE
+COALESCE(ift.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_HAI_REC_01_BASE AS (
+SELECT
+    v.INFECT_AT AS INFECTION_AT,
+    CASE 
+WHEN v.INFECT_TYPE LIKE '%CVC%' 
+THEN '98175' 
+ELSE '98176' 
+END AS CLABSI_CVC_FLAG
+FROM TMP_NIS_QCTAG_HAI_REC_MAIN m
+INNER JOIN TMP_NIS_QCTAG_HAI_REC_02_INF v
+ON v.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_HAI_REC_99_FINAL AS (
+SELECT
+    b.INFECTION_AT AS INFECTION_AT,
+    b.CLABSI_CVC_FLAG AS CLABSI_CVC_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_HAI_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.INFECTION_AT AS INFECTION_AT,
+    f.CLABSI_CVC_FLAG AS CLABSI_CVC_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_HAI_REC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.CLABSI_CVC_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.CLABSI_CVC_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.INFECTION_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080693_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080714_1,CVC相关血流感染发生率,HSI08080690_1,CVC留置总日数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080690_1 (CVC留置总日数)
+-- 表名：ads_nur_inp_order_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(cvc_day_cnt) molecule_value from ads_nur_inp_order_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080690_1 (CVC留置总日数)
+-- 表名：DWS_NUR_INP_ORDER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_INP_ORDER_D.CVC_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_INP_ORDER_D DWS_NUR_INP_ORDER_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_INP_ORDER_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_INP_ORDER_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_INP_ORDER_D.IS_DEL = 0
+  AND DWS_NUR_INP_ORDER_D.ORDER_EXECUTE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080690_1 (CVC留置总日数)
+-- 数据来源：从 DWS 表 DWS_NUR_INP_ORDER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_NURS_EXEC.CVC_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_NURS_EXEC.CVC_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_NURS_EXEC NIS_QCTAG_NURS_EXEC
+  WHERE NIS_QCTAG_NURS_EXEC.IS_DEL = 0
+  AND NIS_QCTAG_NURS_EXEC.EXECUTED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080690_1 (CVC留置总日数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_NURS_EXEC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_NURS_EXEC_MAIN AS (
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = o.inpatient_id
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = o.audit_by
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_NURS_EXEC_02_ORD AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    o.diag_content AS ORDER_CONTENT
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.longterm_order_id = m.KEY_ID
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_01_BASE AS (
+SELECT
+    (NULL)::TIMESTAMP AS EXECUTED_AT,
+    CASE 
+WHEN o.ORDER_CONTENT LIKE '%CVC%' 
+THEN '98175' 
+ELSE '98176' 
+END AS CVC_FLAG
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN TMP_NIS_QCTAG_NURS_EXEC_02_ORD o
+ON o.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_99_FINAL AS (
+SELECT
+    b.EXECUTED_AT AS EXECUTED_AT,
+    b.CVC_FLAG AS CVC_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.EXECUTED_AT AS EXECUTED_AT,
+    f.CVC_FLAG AS CVC_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.CVC_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.CVC_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.EXECUTED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080690_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080716_1,白班平均护患比,HSI08080668_1,白班接班在院患者数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080668_1 (白班接班在院患者数)
+-- 表名：ads_nur_pat_sts_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT encounter_id) molecule_value from ads_nur_pat_sts_d a WHERE time_key between @kssj and @jssj AND shift_type_code in ('1');
+",已生成,"-- 指标：HSI08080668_1 (白班接班在院患者数)
+-- 表名：DWS_NUR_PAT_STS_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_NUR_PAT_STS_D.ENCOUNTER_ID) DWS_VALUE
+FROM ODR60.DWS_NUR_PAT_STS_D DWS_NUR_PAT_STS_D
+WHERE DWS_NUR_PAT_STS_D.IS_DEL = 0
+  AND DWS_NUR_PAT_STS_D.SHIFT_TYPE_CODE in ('1')
+  AND DWS_NUR_PAT_STS_D.SHIFT_DATE BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080668_1 (白班接班在院患者数)
+-- 数据来源：从 DWS 表 DWS_NUR_PAT_STS_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT COUNT(DISTINCT NIS_QCTAG_PAT_REC.ENCOUNTER_ID) HDW_VALUE
+FROM NIS_QCTAG_PAT_REC NIS_QCTAG_PAT_REC
+  WHERE NIS_QCTAG_PAT_REC.IS_DEL = 0
+  AND NIS_QCTAG_PAT_REC.SHIFT_TYPE_CODE in ('1')
+  AND NIS_QCTAG_PAT_REC.REC_DATE BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080668_1 (白班接班在院患者数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_PAT_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_PAT_REC_MAIN AS (
+SELECT DISTINCT
+p.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient p
+CROSS 
+JOIN LATERAL generate_series(
+CAST(p.in_ward_at AS DATE),
+CAST(COALESCE(p.out_ward_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(p.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+CAST(b.inpatient_id AS VARCHAR) AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_bed b
+CROSS 
+JOIN LATERAL generate_series(
+CAST(b.start_at AS DATE),
+CAST(COALESCE(b.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(b.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+nl.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_nurse_level nl
+CROSS 
+JOIN LATERAL generate_series(
+CAST(nl.start_at AS DATE),
+CAST(COALESCE(nl.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(nl.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+c.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_constraint c
+CROSS 
+JOIN LATERAL generate_series(
+CAST(c.start_at AS DATE),
+CAST(COALESCE(c.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(c.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+CROSS 
+JOIN LATERAL generate_series(
+CAST(o.start_at AS DATE),
+CAST(COALESCE(o.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+u.inpatient_id AS KEY_ID,
+CAST(u.pipe_out_at AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_pipe_unplaned u
+WHERE
+COALESCE(u.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_PAT_REC_01_BASE AS (
+SELECT
+    p.inpatient_id AS ENCOUNTER_ID,
+    m.CENSUS_DATE AS CENSUS_DATE
+FROM TMP_NIS_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_inpatient_bed bd
+ON bd.inpatient_id = m.KEY_ID
+WHERE
+COALESCE(p.lake_del_flag,
+     0) = 0
+AND (bd.inpatient_id IS NULL
+OR (COALESCE(bd.lake_del_flag,
+     0) = 0
+AND CAST(bd.start_at AS DATE) <= m.CENSUS_DATE
+AND m.CENSUS_DATE <= CAST(COALESCE(bd.end_at,
+     CURRENT_TIMESTAMP) AS DATE)))
+),
+TMP_NIS_QCTAG_PAT_REC_99_FINAL AS (
+SELECT
+    CAST(b.CENSUS_DATE AS timestamp) AS REC_DATE,
+    '0' AS SHIFT_TYPE_CODE,
+    b.ENCOUNTER_ID AS ENCOUNTER_ID,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_PAT_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REC_DATE AS REC_DATE,
+    f.SHIFT_TYPE_CODE AS SHIFT_TYPE_CODE,
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_PAT_REC_99_FINAL f
+)
+SELECT COUNT(DISTINCT TARGET_ROWS.ENCOUNTER_ID) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SHIFT_TYPE_CODE in ('1')
+  AND TARGET_ROWS.REC_DATE BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080668_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080716_1,白班平均护患比,HSI08080669_1,白班新入院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080669_1 (白班新入院人次)
+-- 表名：ads_nur_adm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(day_shift_adm_cnt) molecule_value from ads_nur_adm_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080669_1 (白班新入院人次)
+-- 表名：DWS_INP_ENCOUNTER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_ENCOUNTER_D.ADMIT_IN_DAY_SHIFT_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+WHERE DWS_INP_ENCOUNTER_D.IS_DEL = 0 AND DWS_INP_ENCOUNTER_D.HOSPITAL_SOID IS NOT NULL
+  AND DWS_INP_ENCOUNTER_D.ADMITTED_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080669_1 (白班新入院人次)
+-- 数据来源：从 DWS 表 DWS_INP_ENCOUNTER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN CASE
+        WHEN INP_ENCOUNTER.ADMITTED_AT IS NULL THEN NULL
+        WHEN EXTRACT(HOUR FROM INP_ENCOUNTER.ADMITTED_AT) >= 8 AND EXTRACT(HOUR FROM INP_ENCOUNTER.ADMITTED_AT) < 20 THEN 1
+        ELSE 0
+    END = 1 THEN 1 ELSE 0 END) HDW_VALUE
+FROM INP_ENCOUNTER INP_ENCOUNTER
+LEFT JOIN LATERAL LATERAL (
+    SELECT INP_RECORD.*
+    FROM INP_RECORD INP_RECORD
+    WHERE INP_RECORD.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+      AND INP_RECORD.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+      AND INP_ENCOUNTER.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+      AND CAST(INP_RECORD.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+    ORDER BY INP_RECORD.LOCAL_TABLE_CREATED_AT DESC NULLS LAST,
+             INP_RECORD.HOSP_SCOPE_SOID DESC,
+             INP_RECORD.MODIFIED_AT DESC NULLS LAST
+    LIMIT 1
+) REC ON TRUE
+LEFT JOIN (
+SELECT
+        NIS_QCTAG_PAT_REC.ENCOUNTER_ID,
+        NIS_QCTAG_PAT_REC.PERSON_ID,
+        NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+        NIS_QCTAG_PAT_REC.SYS_SOID,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98176' THEN 0 ELSE NULL END) AS AGE_MONTH_LE6_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_AT_ADMISSION_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_MAINTAINED_FLAG
+    FROM NIS_QCTAG_PAT_REC NIS_QCTAG_PAT_REC
+    WHERE NIS_QCTAG_PAT_REC.IS_DEL = 0
+    GROUP BY NIS_QCTAG_PAT_REC.ENCOUNTER_ID, NIS_QCTAG_PAT_REC.PERSON_ID, NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID, NIS_QCTAG_PAT_REC.SYS_SOID
+) N ON N.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND N.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(N.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(N.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+LEFT JOIN (
+SELECT
+        INP_QCTAG_ENCOUNTER.ENCOUNTER_ID,
+        INP_QCTAG_ENCOUNTER.PERSON_ID,
+        INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID,
+        INP_QCTAG_ENCOUNTER.SYS_SOID,
+        MAX(INP_QCTAG_ENCOUNTER.ICU_FLAG) AS ICU_FLAG
+    FROM INP_QCTAG_ENCOUNTER INP_QCTAG_ENCOUNTER
+    WHERE INP_QCTAG_ENCOUNTER.IS_DEL = 0
+    GROUP BY INP_QCTAG_ENCOUNTER.ENCOUNTER_ID, INP_QCTAG_ENCOUNTER.PERSON_ID, INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID, INP_QCTAG_ENCOUNTER.SYS_SOID
+) Q ON Q.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND Q.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(Q.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(Q.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+  WHERE INP_ENCOUNTER.IS_DEL = 0
+  AND INP_ENCOUNTER.HOSPITAL_SOID IS NOT NULL
+  AND INP_ENCOUNTER.ADMITTED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：HDW 表 INP_ENCOUNTER 缺少 source_sql，且 DataFactory SQL 中未找到对应子作业；实时获取失败：DF 作业清单未按子作业名找到 INP_ENCOUNTER 的父作业，请先刷新 source_sql/datafactory_job_relations.json，无法生成 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080669_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080716_1,白班平均护患比,HSI08080670_1,白班计划时长,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080670_1 (白班计划时长)
+-- 表名：ads_nur_shift_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(day_shift_plan_dur) molecule_value from ads_nur_shift_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080670_1 (白班计划时长)
+-- 表名：DWS_NUR_SHIFT_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_NUR_SHIFT_D.SHIFT_TYPE_NO = '1' THEN DWS_NUR_SHIFT_D.DAY_SHIFT_HOURS ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_NUR_SHIFT_D DWS_NUR_SHIFT_D
+WHERE DWS_NUR_SHIFT_D.IS_DEL = 0
+  AND DWS_NUR_SHIFT_D.SHIFT_DATE BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080670_1 (白班计划时长)
+-- 数据来源：从 DWS 表 DWS_NUR_SHIFT_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_SHIFT_REC.SHIFT_TYPE_NO = '1' THEN NIS_QCTAG_SHIFT_REC.DAY_SHIFT_HOURS ELSE 0 END) HDW_VALUE
+FROM NIS_QCTAG_SHIFT_REC NIS_QCTAG_SHIFT_REC
+  WHERE NIS_QCTAG_SHIFT_REC.IS_DEL = 0
+  AND NIS_QCTAG_SHIFT_REC.REC_DATE BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080670_1 (白班计划时长)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_SHIFT_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_SHIFT_REC_MAIN AS (
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_schedule_class sc
+ON sc.class_code = si.class_code
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_no = si.nurse_no
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_no = si.nurse_no
+INNER JOIN ods_nms.nsqi_org_structure_node osn
+ON osn.manage_unit_code = e.work_dept_code
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_SHIFT_REC_02_CLS AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(sc.class_type AS VARCHAR) AS CLASS_TYPE,
+    sc.working_hours AS PLAN_HOURS
+FROM TMP_NIS_QCTAG_SHIFT_REC_MAIN m
+INNER JOIN ods_nms.nsqi_schedule_info si
+ON si.schedule_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_schedule_class sc
+ON sc.class_code = si.class_code
+ORDER BY
+m.KEY_ID,
+sc.class_code
+),
+TMP_NIS_QCTAG_SHIFT_REC_01_BASE AS (
+SELECT
+    si.schedule_date AS REC_DATE,
+    CASE 
+WHEN c.CLASS_TYPE <> '白班' 
+THEN CAST(0 AS numeric(16,
+     4))
+ELSE COALESCE(c.PLAN_HOURS,
+     CAST(0 AS numeric(16,
+     4))) 
+END AS DAY_SHIFT_HOURS
+FROM TMP_NIS_QCTAG_SHIFT_REC_MAIN m
+INNER JOIN ods_nms.nsqi_schedule_info si
+ON si.schedule_id = m.KEY_ID
+LEFT JOIN TMP_NIS_QCTAG_SHIFT_REC_02_CLS c
+ON c.KEY_ID = m.KEY_ID
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+),
+TMP_NIS_QCTAG_SHIFT_REC_99_FINAL AS (
+SELECT
+    b.REC_DATE AS REC_DATE,
+    (NULL)::varchar(64) AS SHIFT_TYPE_NO,
+    b.DAY_SHIFT_HOURS AS DAY_SHIFT_HOURS,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_SHIFT_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REC_DATE AS REC_DATE,
+    f.SHIFT_TYPE_NO AS SHIFT_TYPE_NO,
+    f.DAY_SHIFT_HOURS AS DAY_SHIFT_HOURS,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_SHIFT_REC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.SHIFT_TYPE_NO = '1' THEN TARGET_ROWS.DAY_SHIFT_HOURS ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REC_DATE BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080670_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080716_1,白班平均护患比,HSI03020416_1,常量8小时,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03020416_1 (常量8小时)
+-- 表名：无事实表，使用 sql_middle 原始口径
+-- 生成方式：使用 sql_middle 原始口径
+
+select 8 fz ;
+",常量指标，无需生成,,常量指标，无需生成,,常量指标，无需生成,,DWS: 常量指标，无需生成; HDW: 常量指标，无需生成; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03020416_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080716_1,白班平均护患比,HSI08080671_1,白班责任护士工时,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080671_1 (白班责任护士工时)
+-- 表名：ads_nur_shift_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(day_resp_nurse_dur) molecule_value from ads_nur_shift_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080671_1 (白班责任护士工时)
+-- 表名：DWS_NUR_SHIFT_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_NUR_SHIFT_D.SHIFT_TYPE_NO = '1' AND DWS_NUR_SHIFT_D.RESPONSIBLE_NURSE_FLAG = 1 THEN DWS_NUR_SHIFT_D.DAY_SHIFT_HOURS ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_NUR_SHIFT_D DWS_NUR_SHIFT_D
+WHERE DWS_NUR_SHIFT_D.IS_DEL = 0
+  AND DWS_NUR_SHIFT_D.SHIFT_DATE BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080671_1 (白班责任护士工时)
+-- 数据来源：从 DWS 表 DWS_NUR_SHIFT_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_SHIFT_REC.SHIFT_TYPE_NO = '1' AND NIS_QCTAG_SHIFT_REC.RESPONSIBLE_NURSE_FLAG = '98175' THEN NIS_QCTAG_SHIFT_REC.DAY_SHIFT_HOURS ELSE 0 END) HDW_VALUE
+FROM NIS_QCTAG_SHIFT_REC NIS_QCTAG_SHIFT_REC
+  WHERE NIS_QCTAG_SHIFT_REC.IS_DEL = 0
+  AND NIS_QCTAG_SHIFT_REC.REC_DATE BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080671_1 (白班责任护士工时)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_SHIFT_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_SHIFT_REC_MAIN AS (
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_schedule_class sc
+ON sc.class_code = si.class_code
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_no = si.nurse_no
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_no = si.nurse_no
+INNER JOIN ods_nms.nsqi_org_structure_node osn
+ON osn.manage_unit_code = e.work_dept_code
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_SHIFT_REC_02_CLS AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(sc.class_type AS VARCHAR) AS CLASS_TYPE,
+    sc.working_hours AS PLAN_HOURS,
+    CASE 
+WHEN sc.is_respon = '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS IS_RESPON
+FROM TMP_NIS_QCTAG_SHIFT_REC_MAIN m
+INNER JOIN ods_nms.nsqi_schedule_info si
+ON si.schedule_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_schedule_class sc
+ON sc.class_code = si.class_code
+ORDER BY
+m.KEY_ID,
+sc.class_code
+),
+TMP_NIS_QCTAG_SHIFT_REC_01_BASE AS (
+SELECT
+    si.schedule_date AS REC_DATE,
+    CASE 
+WHEN c.CLASS_TYPE <> '白班' 
+THEN CAST(0 AS numeric(16,
+     4))
+ELSE COALESCE(c.PLAN_HOURS,
+     CAST(0 AS numeric(16,
+     4))) 
+END AS DAY_SHIFT_HOURS,
+    c.IS_RESPON AS RESPONSIBLE_NURSE_FLAG
+FROM TMP_NIS_QCTAG_SHIFT_REC_MAIN m
+INNER JOIN ods_nms.nsqi_schedule_info si
+ON si.schedule_id = m.KEY_ID
+LEFT JOIN TMP_NIS_QCTAG_SHIFT_REC_02_CLS c
+ON c.KEY_ID = m.KEY_ID
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+),
+TMP_NIS_QCTAG_SHIFT_REC_99_FINAL AS (
+SELECT
+    b.REC_DATE AS REC_DATE,
+    (NULL)::varchar(64) AS SHIFT_TYPE_NO,
+    b.DAY_SHIFT_HOURS AS DAY_SHIFT_HOURS,
+    b.RESPONSIBLE_NURSE_FLAG AS RESPONSIBLE_NURSE_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_SHIFT_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REC_DATE AS REC_DATE,
+    f.SHIFT_TYPE_NO AS SHIFT_TYPE_NO,
+    f.DAY_SHIFT_HOURS AS DAY_SHIFT_HOURS,
+    f.RESPONSIBLE_NURSE_FLAG AS RESPONSIBLE_NURSE_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_SHIFT_REC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.SHIFT_TYPE_NO = '1' AND TARGET_ROWS.RESPONSIBLE_NURSE_FLAG = '98175' THEN TARGET_ROWS.DAY_SHIFT_HOURS ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REC_DATE BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080671_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080718_1,夜班平均护患比,HSI08080672_1,夜班接班在院患者数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080672_1 (夜班接班在院患者数)
+-- 表名：ads_nur_pat_sts_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select count(encounter_id) molecule_value from ads_nur_pat_sts_d a WHERE time_key between @kssj and @jssj AND shift_type_code in ('1');
+",已生成,"-- 指标：HSI08080672_1 (夜班接班在院患者数)
+-- 表名：DWS_NUR_PAT_STS_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT count(DWS_NUR_PAT_STS_D.ENCOUNTER_ID) DWS_VALUE
+FROM ODR60.DWS_NUR_PAT_STS_D DWS_NUR_PAT_STS_D
+WHERE DWS_NUR_PAT_STS_D.IS_DEL = 0
+  AND DWS_NUR_PAT_STS_D.SHIFT_TYPE_CODE in ('1')
+  AND DWS_NUR_PAT_STS_D.SHIFT_DATE BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080672_1 (夜班接班在院患者数)
+-- 数据来源：从 DWS 表 DWS_NUR_PAT_STS_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT count(NIS_QCTAG_PAT_REC.ENCOUNTER_ID) HDW_VALUE
+FROM NIS_QCTAG_PAT_REC NIS_QCTAG_PAT_REC
+  WHERE NIS_QCTAG_PAT_REC.IS_DEL = 0
+  AND NIS_QCTAG_PAT_REC.SHIFT_TYPE_CODE in ('1')
+  AND NIS_QCTAG_PAT_REC.REC_DATE BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080672_1 (夜班接班在院患者数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_PAT_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_PAT_REC_MAIN AS (
+SELECT DISTINCT
+p.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient p
+CROSS 
+JOIN LATERAL generate_series(
+CAST(p.in_ward_at AS DATE),
+CAST(COALESCE(p.out_ward_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(p.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+CAST(b.inpatient_id AS VARCHAR) AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_bed b
+CROSS 
+JOIN LATERAL generate_series(
+CAST(b.start_at AS DATE),
+CAST(COALESCE(b.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(b.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+nl.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_nurse_level nl
+CROSS 
+JOIN LATERAL generate_series(
+CAST(nl.start_at AS DATE),
+CAST(COALESCE(nl.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(nl.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+c.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_constraint c
+CROSS 
+JOIN LATERAL generate_series(
+CAST(c.start_at AS DATE),
+CAST(COALESCE(c.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(c.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.inpatient_id AS KEY_ID,
+CAST(gs.census_date AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+CROSS 
+JOIN LATERAL generate_series(
+CAST(o.start_at AS DATE),
+CAST(COALESCE(o.end_at,
+     CURRENT_TIMESTAMP) AS DATE),
+INTERVAL '1 day'
+) gs(census_date)
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+u.inpatient_id AS KEY_ID,
+CAST(u.pipe_out_at AS DATE) AS CENSUS_DATE,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_pipe_unplaned u
+WHERE
+COALESCE(u.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_PAT_REC_01_BASE AS (
+SELECT
+    p.inpatient_id AS ENCOUNTER_ID,
+    m.CENSUS_DATE AS CENSUS_DATE
+FROM TMP_NIS_QCTAG_PAT_REC_MAIN m
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_inpatient_bed bd
+ON bd.inpatient_id = m.KEY_ID
+WHERE
+COALESCE(p.lake_del_flag,
+     0) = 0
+AND (bd.inpatient_id IS NULL
+OR (COALESCE(bd.lake_del_flag,
+     0) = 0
+AND CAST(bd.start_at AS DATE) <= m.CENSUS_DATE
+AND m.CENSUS_DATE <= CAST(COALESCE(bd.end_at,
+     CURRENT_TIMESTAMP) AS DATE)))
+),
+TMP_NIS_QCTAG_PAT_REC_99_FINAL AS (
+SELECT
+    CAST(b.CENSUS_DATE AS timestamp) AS REC_DATE,
+    '0' AS SHIFT_TYPE_CODE,
+    b.ENCOUNTER_ID AS ENCOUNTER_ID,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_PAT_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REC_DATE AS REC_DATE,
+    f.SHIFT_TYPE_CODE AS SHIFT_TYPE_CODE,
+    f.ENCOUNTER_ID AS ENCOUNTER_ID,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_PAT_REC_99_FINAL f
+)
+SELECT count(TARGET_ROWS.ENCOUNTER_ID) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.SHIFT_TYPE_CODE in ('1')
+  AND TARGET_ROWS.REC_DATE BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080672_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080718_1,夜班平均护患比,HSI08080673_1,夜班新入院人次,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080673_1 (夜班新入院人次)
+-- 表名：ads_nur_adm_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(night_shift_adm_cnt) molecule_value from ads_nur_adm_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080673_1 (夜班新入院人次)
+-- 表名：DWS_INP_ENCOUNTER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_INP_ENCOUNTER_D.ADMIT_IN_NIGHT_SHIFT_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+WHERE DWS_INP_ENCOUNTER_D.IS_DEL = 0 AND DWS_INP_ENCOUNTER_D.HOSPITAL_SOID IS NOT NULL
+  AND DWS_INP_ENCOUNTER_D.ADMITTED_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080673_1 (夜班新入院人次)
+-- 数据来源：从 DWS 表 DWS_INP_ENCOUNTER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN CASE
+        WHEN INP_ENCOUNTER.ADMITTED_AT IS NULL THEN NULL
+        WHEN EXTRACT(HOUR FROM INP_ENCOUNTER.ADMITTED_AT) >= 20 OR EXTRACT(HOUR FROM INP_ENCOUNTER.ADMITTED_AT) < 8 THEN 1
+        ELSE 0
+    END = 1 THEN 1 ELSE 0 END) HDW_VALUE
+FROM INP_ENCOUNTER INP_ENCOUNTER
+LEFT JOIN LATERAL LATERAL (
+    SELECT INP_RECORD.*
+    FROM INP_RECORD INP_RECORD
+    WHERE INP_RECORD.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+      AND INP_RECORD.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+      AND INP_ENCOUNTER.HOSP_SCOPE_SOID IN (INP_RECORD.HOSPITAL_SOID, INP_RECORD.HOSP_SCOPE_SOID)
+      AND CAST(INP_RECORD.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+    ORDER BY INP_RECORD.LOCAL_TABLE_CREATED_AT DESC NULLS LAST,
+             INP_RECORD.HOSP_SCOPE_SOID DESC,
+             INP_RECORD.MODIFIED_AT DESC NULLS LAST
+    LIMIT 1
+) REC ON TRUE
+LEFT JOIN (
+SELECT
+        NIS_QCTAG_PAT_REC.ENCOUNTER_ID,
+        NIS_QCTAG_PAT_REC.PERSON_ID,
+        NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+        NIS_QCTAG_PAT_REC.SYS_SOID,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.AGE_LE6M_FLAG = '98176' THEN 0 ELSE NULL END) AS AGE_MONTH_LE6_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.ADM_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_AT_ADMISSION_FLAG,
+        MAX(CASE WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_PAT_REC.HOSP_BREAST_FEED_FLAG = '98176' THEN 0 ELSE NULL END) AS BF_MAINTAINED_FLAG
+    FROM NIS_QCTAG_PAT_REC NIS_QCTAG_PAT_REC
+    WHERE NIS_QCTAG_PAT_REC.IS_DEL = 0
+    GROUP BY NIS_QCTAG_PAT_REC.ENCOUNTER_ID, NIS_QCTAG_PAT_REC.PERSON_ID, NIS_QCTAG_PAT_REC.HOSP_SCOPE_SOID, NIS_QCTAG_PAT_REC.SYS_SOID
+) N ON N.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND N.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(N.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(N.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+LEFT JOIN (
+SELECT
+        INP_QCTAG_ENCOUNTER.ENCOUNTER_ID,
+        INP_QCTAG_ENCOUNTER.PERSON_ID,
+        INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID,
+        INP_QCTAG_ENCOUNTER.SYS_SOID,
+        MAX(INP_QCTAG_ENCOUNTER.ICU_FLAG) AS ICU_FLAG
+    FROM INP_QCTAG_ENCOUNTER INP_QCTAG_ENCOUNTER
+    WHERE INP_QCTAG_ENCOUNTER.IS_DEL = 0
+    GROUP BY INP_QCTAG_ENCOUNTER.ENCOUNTER_ID, INP_QCTAG_ENCOUNTER.PERSON_ID, INP_QCTAG_ENCOUNTER.HOSP_SCOPE_SOID, INP_QCTAG_ENCOUNTER.SYS_SOID
+) Q ON Q.ENCOUNTER_ID = INP_ENCOUNTER.ENCOUNTER_ID
+    AND Q.PERSON_ID = INP_ENCOUNTER.PERSON_ID
+    AND CAST(Q.HOSP_SCOPE_SOID AS varchar) = CAST(INP_ENCOUNTER.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(Q.SYS_SOID AS varchar) = CAST(INP_ENCOUNTER.SYS_SOID AS varchar)
+  WHERE INP_ENCOUNTER.IS_DEL = 0
+  AND INP_ENCOUNTER.HOSPITAL_SOID IS NOT NULL
+  AND INP_ENCOUNTER.ADMITTED_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 生成失败：HDW 表 INP_ENCOUNTER 缺少 source_sql，且 DataFactory SQL 中未找到对应子作业；实时获取失败：DF 作业清单未按子作业名找到 INP_ENCOUNTER 的父作业，请先刷新 source_sql/datafactory_job_relations.json，无法生成 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080673_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080718_1,夜班平均护患比,HSI08080674_1,夜班计划时长,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080674_1 (夜班计划时长)
+-- 表名：ads_nur_shift_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(night_shift_plan_dur) molecule_value from ads_nur_shift_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080674_1 (夜班计划时长)
+-- 表名：DWS_NUR_SHIFT_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_NUR_SHIFT_D.SHIFT_TYPE_NO = '3' THEN DWS_NUR_SHIFT_D.NIGHT_SHIFT_HOURS ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_NUR_SHIFT_D DWS_NUR_SHIFT_D
+WHERE DWS_NUR_SHIFT_D.IS_DEL = 0
+  AND DWS_NUR_SHIFT_D.SHIFT_DATE BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080674_1 (夜班计划时长)
+-- 数据来源：从 DWS 表 DWS_NUR_SHIFT_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_SHIFT_REC.SHIFT_TYPE_NO = '3' THEN NIS_QCTAG_SHIFT_REC.NIGHT_SHIFT_HOURS ELSE 0 END) HDW_VALUE
+FROM NIS_QCTAG_SHIFT_REC NIS_QCTAG_SHIFT_REC
+  WHERE NIS_QCTAG_SHIFT_REC.IS_DEL = 0
+  AND NIS_QCTAG_SHIFT_REC.REC_DATE BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080674_1 (夜班计划时长)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_SHIFT_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_SHIFT_REC_MAIN AS (
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_schedule_class sc
+ON sc.class_code = si.class_code
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_no = si.nurse_no
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_no = si.nurse_no
+INNER JOIN ods_nms.nsqi_org_structure_node osn
+ON osn.manage_unit_code = e.work_dept_code
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_SHIFT_REC_02_CLS AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(sc.class_type AS VARCHAR) AS CLASS_TYPE,
+    sc.working_hours AS PLAN_HOURS
+FROM TMP_NIS_QCTAG_SHIFT_REC_MAIN m
+INNER JOIN ods_nms.nsqi_schedule_info si
+ON si.schedule_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_schedule_class sc
+ON sc.class_code = si.class_code
+ORDER BY
+m.KEY_ID,
+sc.class_code
+),
+TMP_NIS_QCTAG_SHIFT_REC_01_BASE AS (
+SELECT
+    si.schedule_date AS REC_DATE,
+    CASE 
+WHEN c.CLASS_TYPE = '白班' 
+THEN CAST(0 AS numeric(16,
+     4))
+ELSE COALESCE(c.PLAN_HOURS,
+     CAST(0 AS numeric(16,
+     4))) 
+END AS NIGHT_SHIFT_HOURS
+FROM TMP_NIS_QCTAG_SHIFT_REC_MAIN m
+INNER JOIN ods_nms.nsqi_schedule_info si
+ON si.schedule_id = m.KEY_ID
+LEFT JOIN TMP_NIS_QCTAG_SHIFT_REC_02_CLS c
+ON c.KEY_ID = m.KEY_ID
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+),
+TMP_NIS_QCTAG_SHIFT_REC_99_FINAL AS (
+SELECT
+    b.REC_DATE AS REC_DATE,
+    (NULL)::varchar(64) AS SHIFT_TYPE_NO,
+    b.NIGHT_SHIFT_HOURS AS NIGHT_SHIFT_HOURS,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_SHIFT_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REC_DATE AS REC_DATE,
+    f.SHIFT_TYPE_NO AS SHIFT_TYPE_NO,
+    f.NIGHT_SHIFT_HOURS AS NIGHT_SHIFT_HOURS,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_SHIFT_REC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.SHIFT_TYPE_NO = '3' THEN TARGET_ROWS.NIGHT_SHIFT_HOURS ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REC_DATE BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080674_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080718_1,夜班平均护患比,HSI03020416_1,常量8小时,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03020416_1 (常量8小时)
+-- 表名：无事实表，使用 sql_middle 原始口径
+-- 生成方式：使用 sql_middle 原始口径
+
+select 8 fz ;
+",常量指标，无需生成,,常量指标，无需生成,,常量指标，无需生成,,DWS: 常量指标，无需生成; HDW: 常量指标，无需生成; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03020416_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080718_1,夜班平均护患比,HSI08080675_1,夜班责任护士工时,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080675_1 (夜班责任护士工时)
+-- 表名：ads_nur_shift_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(night_resp_nurse_dur) molecule_value from ads_nur_shift_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080675_1 (夜班责任护士工时)
+-- 表名：DWS_NUR_SHIFT_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_NUR_SHIFT_D.SHIFT_TYPE_NO = '3' AND DWS_NUR_SHIFT_D.RESPONSIBLE_NURSE_FLAG = 1 THEN DWS_NUR_SHIFT_D.NIGHT_SHIFT_HOURS ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_NUR_SHIFT_D DWS_NUR_SHIFT_D
+WHERE DWS_NUR_SHIFT_D.IS_DEL = 0
+  AND DWS_NUR_SHIFT_D.SHIFT_DATE BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080675_1 (夜班责任护士工时)
+-- 数据来源：从 DWS 表 DWS_NUR_SHIFT_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_SHIFT_REC.SHIFT_TYPE_NO = '3' AND NIS_QCTAG_SHIFT_REC.RESPONSIBLE_NURSE_FLAG = '98175' THEN NIS_QCTAG_SHIFT_REC.NIGHT_SHIFT_HOURS ELSE 0 END) HDW_VALUE
+FROM NIS_QCTAG_SHIFT_REC NIS_QCTAG_SHIFT_REC
+  WHERE NIS_QCTAG_SHIFT_REC.IS_DEL = 0
+  AND NIS_QCTAG_SHIFT_REC.REC_DATE BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080675_1 (夜班责任护士工时)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_SHIFT_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_SHIFT_REC_MAIN AS (
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_schedule_class sc
+ON sc.class_code = si.class_code
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_no = si.nurse_no
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+si.schedule_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_schedule_info si
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_no = si.nurse_no
+INNER JOIN ods_nms.nsqi_org_structure_node osn
+ON osn.manage_unit_code = e.work_dept_code
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_SHIFT_REC_02_CLS AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    CAST(sc.class_type AS VARCHAR) AS CLASS_TYPE,
+    sc.working_hours AS PLAN_HOURS,
+    CASE 
+WHEN sc.is_respon = '1' 
+THEN '98175' 
+ELSE '98176' 
+END AS IS_RESPON
+FROM TMP_NIS_QCTAG_SHIFT_REC_MAIN m
+INNER JOIN ods_nms.nsqi_schedule_info si
+ON si.schedule_id = m.KEY_ID
+LEFT JOIN ods_nms.nsqi_schedule_class sc
+ON sc.class_code = si.class_code
+ORDER BY
+m.KEY_ID,
+sc.class_code
+),
+TMP_NIS_QCTAG_SHIFT_REC_01_BASE AS (
+SELECT
+    si.schedule_date AS REC_DATE,
+    CASE 
+WHEN c.CLASS_TYPE = '白班' 
+THEN CAST(0 AS numeric(16,
+     4))
+ELSE COALESCE(c.PLAN_HOURS,
+     CAST(0 AS numeric(16,
+     4))) 
+END AS NIGHT_SHIFT_HOURS,
+    c.IS_RESPON AS RESPONSIBLE_NURSE_FLAG
+FROM TMP_NIS_QCTAG_SHIFT_REC_MAIN m
+INNER JOIN ods_nms.nsqi_schedule_info si
+ON si.schedule_id = m.KEY_ID
+LEFT JOIN TMP_NIS_QCTAG_SHIFT_REC_02_CLS c
+ON c.KEY_ID = m.KEY_ID
+WHERE
+COALESCE(si.lake_del_flag,
+     0) = 0
+),
+TMP_NIS_QCTAG_SHIFT_REC_99_FINAL AS (
+SELECT
+    b.REC_DATE AS REC_DATE,
+    (NULL)::varchar(64) AS SHIFT_TYPE_NO,
+    b.NIGHT_SHIFT_HOURS AS NIGHT_SHIFT_HOURS,
+    b.RESPONSIBLE_NURSE_FLAG AS RESPONSIBLE_NURSE_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_SHIFT_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.REC_DATE AS REC_DATE,
+    f.SHIFT_TYPE_NO AS SHIFT_TYPE_NO,
+    f.NIGHT_SHIFT_HOURS AS NIGHT_SHIFT_HOURS,
+    f.RESPONSIBLE_NURSE_FLAG AS RESPONSIBLE_NURSE_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_SHIFT_REC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.SHIFT_TYPE_NO = '3' AND TARGET_ROWS.RESPONSIBLE_NURSE_FLAG = '98175' THEN TARGET_ROWS.NIGHT_SHIFT_HOURS ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.REC_DATE BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080675_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080719_1,每住院患者24小时平均护理时数,HSI08080676_1,病区执业护士实际上班小时数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080676_1 (病区执业护士实际上班小时数)
+-- 表名：ads_nur_shift_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(ward_nurse_work_dur) molecule_value from ads_nur_shift_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080676_1 (病区执业护士实际上班小时数)
+-- 表名：DWS_NUR_SHIFT_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_NUR_SHIFT_D.NURSE_LICENSE_FLAG = 1 AND DWS_NUR_SHIFT_D.WARD_POST_FLAG = 1 THEN DWS_NUR_SHIFT_D.DAY_SHIFT_HOURS + DWS_NUR_SHIFT_D.NIGHT_SHIFT_HOURS ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_NUR_SHIFT_D DWS_NUR_SHIFT_D
+WHERE DWS_NUR_SHIFT_D.IS_DEL = 0
+  AND DWS_NUR_SHIFT_D.SHIFT_DATE BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080676_1 (病区执业护士实际上班小时数)
+-- 数据来源：从 DWS 表 DWS_NUR_SHIFT_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_SHIFT_REC.REG_NURSE_FLAG = '98175' AND NULL = 1 THEN NIS_QCTAG_SHIFT_REC.DAY_SHIFT_HOURS + NIS_QCTAG_SHIFT_REC.NIGHT_SHIFT_HOURS ELSE 0 END) HDW_VALUE
+FROM NIS_QCTAG_SHIFT_REC NIS_QCTAG_SHIFT_REC
+  WHERE NIS_QCTAG_SHIFT_REC.IS_DEL = 0
+  AND NIS_QCTAG_SHIFT_REC.REC_DATE BETWEEN @kssj AND @jssj",HDW源字段不可追溯，ODS层不生成：NIS_QCTAG_SHIFT_REC.REG_NURSE_FLAG,,ODS: HDW源字段不可追溯，ODS层不生成：NIS_QCTAG_SHIFT_REC.REG_NURSE_FLAG,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080676_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080719_1,每住院患者24小时平均护理时数,HSI03034358_1,在院占用床日数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：ads_inp_bed_service_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(occupancy_qty) molecule_value from ads_inp_bed_service_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：DWS_INP_BED_SERVICE_NEW_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_INP_BED_SERVICE_NEW_D.OCCUPANCY_QTY) DWS_VALUE
+FROM DWS_INP_BED_SERVICE_NEW_D DWS_INP_BED_SERVICE_NEW_D
+WHERE DWS_INP_BED_SERVICE_NEW_D.IS_DEL = 0
+  AND DWS_INP_BED_SERVICE_NEW_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03034358_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080720_1,住院患者身体约束率,HSI08080696_1,住院患者身体约束日数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080696_1 (住院患者身体约束日数)
+-- 表名：ads_nur_inp_order_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(restraint_day_cnt) molecule_value from ads_nur_inp_order_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080696_1 (住院患者身体约束日数)
+-- 表名：DWS_NUR_INP_ORDER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_INP_ORDER_D.PHYSICAL_RESTRAINT_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_INP_ORDER_D DWS_NUR_INP_ORDER_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_INP_ORDER_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_INP_ORDER_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_INP_ORDER_D.IS_DEL = 0
+  AND DWS_NUR_INP_ORDER_D.ORDER_EXECUTE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080696_1 (住院患者身体约束日数)
+-- 数据来源：从 DWS 表 DWS_NUR_INP_ORDER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_NURS_EXEC.PHYSICAL_RESTRAINT_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_NURS_EXEC.PHYSICAL_RESTRAINT_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_NURS_EXEC NIS_QCTAG_NURS_EXEC
+  WHERE NIS_QCTAG_NURS_EXEC.IS_DEL = 0
+  AND NIS_QCTAG_NURS_EXEC.EXECUTED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080696_1 (住院患者身体约束日数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_NURS_EXEC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_NURS_EXEC_MAIN AS (
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = o.inpatient_id
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = o.audit_by
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_NURS_EXEC_02_ORD AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.longterm_order_id = m.KEY_ID
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_01_BASE AS (
+SELECT
+    (NULL)::TIMESTAMP AS EXECUTED_AT,
+    '98176' AS PHYSICAL_RESTRAINT_FLAG
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN TMP_NIS_QCTAG_NURS_EXEC_02_ORD o
+ON o.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_99_FINAL AS (
+SELECT
+    b.EXECUTED_AT AS EXECUTED_AT,
+    b.PHYSICAL_RESTRAINT_FLAG AS PHYSICAL_RESTRAINT_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.EXECUTED_AT AS EXECUTED_AT,
+    f.PHYSICAL_RESTRAINT_FLAG AS PHYSICAL_RESTRAINT_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.PHYSICAL_RESTRAINT_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.PHYSICAL_RESTRAINT_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.EXECUTED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080696_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080720_1,住院患者身体约束率,HSI03034358_1,在院占用床日数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：ads_inp_bed_service_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(occupancy_qty) molecule_value from ads_inp_bed_service_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：DWS_INP_BED_SERVICE_NEW_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_INP_BED_SERVICE_NEW_D.OCCUPANCY_QTY) DWS_VALUE
+FROM DWS_INP_BED_SERVICE_NEW_D DWS_INP_BED_SERVICE_NEW_D
+WHERE DWS_INP_BED_SERVICE_NEW_D.IS_DEL = 0
+  AND DWS_INP_BED_SERVICE_NEW_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03034358_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080722_1,特级护理占比,HSI08080697_1,特级护理患者占用床日数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080697_1 (特级护理患者占用床日数)
+-- 表名：ads_nur_inp_order_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(special_care_day_cnt) molecule_value from ads_nur_inp_order_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080697_1 (特级护理患者占用床日数)
+-- 表名：DWS_NUR_INP_ORDER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_INP_ORDER_D.SPECIAL_CARE_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_INP_ORDER_D DWS_NUR_INP_ORDER_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_INP_ORDER_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_INP_ORDER_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_INP_ORDER_D.IS_DEL = 0
+  AND DWS_NUR_INP_ORDER_D.ORDER_EXECUTE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080697_1 (特级护理患者占用床日数)
+-- 数据来源：从 DWS 表 DWS_NUR_INP_ORDER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_NURS_EXEC.SPECIAL_CARE_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_NURS_EXEC.SPECIAL_CARE_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_NURS_EXEC NIS_QCTAG_NURS_EXEC
+  WHERE NIS_QCTAG_NURS_EXEC.IS_DEL = 0
+  AND NIS_QCTAG_NURS_EXEC.EXECUTED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080697_1 (特级护理患者占用床日数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_NURS_EXEC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_NURS_EXEC_MAIN AS (
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = o.inpatient_id
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = o.audit_by
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_NURS_EXEC_02_ORD AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    o.diag_content AS ORDER_CONTENT
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.longterm_order_id = m.KEY_ID
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_01_BASE AS (
+SELECT
+    (NULL)::TIMESTAMP AS EXECUTED_AT,
+    CASE 
+WHEN o.ORDER_CONTENT LIKE '%特级护理%' 
+THEN '98175' 
+ELSE '98176' 
+END AS SPECIAL_CARE_FLAG
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN TMP_NIS_QCTAG_NURS_EXEC_02_ORD o
+ON o.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_99_FINAL AS (
+SELECT
+    b.EXECUTED_AT AS EXECUTED_AT,
+    b.SPECIAL_CARE_FLAG AS SPECIAL_CARE_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.EXECUTED_AT AS EXECUTED_AT,
+    f.SPECIAL_CARE_FLAG AS SPECIAL_CARE_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.SPECIAL_CARE_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.SPECIAL_CARE_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.EXECUTED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080697_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080722_1,特级护理占比,HSI03034358_1,在院占用床日数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：ads_inp_bed_service_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(occupancy_qty) molecule_value from ads_inp_bed_service_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：DWS_INP_BED_SERVICE_NEW_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_INP_BED_SERVICE_NEW_D.OCCUPANCY_QTY) DWS_VALUE
+FROM DWS_INP_BED_SERVICE_NEW_D DWS_INP_BED_SERVICE_NEW_D
+WHERE DWS_INP_BED_SERVICE_NEW_D.IS_DEL = 0
+  AND DWS_INP_BED_SERVICE_NEW_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03034358_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080723_1,一级护理占比,HSI08080698_1,一级护理患者占用床日数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080698_1 (一级护理患者占用床日数)
+-- 表名：ads_nur_inp_order_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(level1_care_day_cnt) molecule_value from ads_nur_inp_order_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080698_1 (一级护理患者占用床日数)
+-- 表名：DWS_NUR_INP_ORDER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_INP_ORDER_D.LEVEL1_CARE_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_INP_ORDER_D DWS_NUR_INP_ORDER_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_INP_ORDER_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_INP_ORDER_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_INP_ORDER_D.IS_DEL = 0
+  AND DWS_NUR_INP_ORDER_D.ORDER_EXECUTE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080698_1 (一级护理患者占用床日数)
+-- 数据来源：从 DWS 表 DWS_NUR_INP_ORDER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_NURS_EXEC.LEVEL1_CARE_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_NURS_EXEC.LEVEL1_CARE_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_NURS_EXEC NIS_QCTAG_NURS_EXEC
+  WHERE NIS_QCTAG_NURS_EXEC.IS_DEL = 0
+  AND NIS_QCTAG_NURS_EXEC.EXECUTED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080698_1 (一级护理患者占用床日数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_NURS_EXEC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_NURS_EXEC_MAIN AS (
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = o.inpatient_id
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = o.audit_by
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_NURS_EXEC_02_ORD AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    o.diag_content AS ORDER_CONTENT
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.longterm_order_id = m.KEY_ID
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_01_BASE AS (
+SELECT
+    (NULL)::TIMESTAMP AS EXECUTED_AT,
+    CASE 
+WHEN o.ORDER_CONTENT LIKE '%一级护理%' 
+THEN '98175' 
+ELSE '98176' 
+END AS LEVEL1_CARE_FLAG
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN TMP_NIS_QCTAG_NURS_EXEC_02_ORD o
+ON o.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_99_FINAL AS (
+SELECT
+    b.EXECUTED_AT AS EXECUTED_AT,
+    b.LEVEL1_CARE_FLAG AS LEVEL1_CARE_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.EXECUTED_AT AS EXECUTED_AT,
+    f.LEVEL1_CARE_FLAG AS LEVEL1_CARE_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.LEVEL1_CARE_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.LEVEL1_CARE_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.EXECUTED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080698_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080723_1,一级护理占比,HSI03034358_1,在院占用床日数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：ads_inp_bed_service_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(occupancy_qty) molecule_value from ads_inp_bed_service_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：DWS_INP_BED_SERVICE_NEW_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_INP_BED_SERVICE_NEW_D.OCCUPANCY_QTY) DWS_VALUE
+FROM DWS_INP_BED_SERVICE_NEW_D DWS_INP_BED_SERVICE_NEW_D
+WHERE DWS_INP_BED_SERVICE_NEW_D.IS_DEL = 0
+  AND DWS_INP_BED_SERVICE_NEW_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03034358_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080724_1,二级护理占比,HSI08080699_1,二级护理患者占用床日数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080699_1 (二级护理患者占用床日数)
+-- 表名：ads_nur_inp_order_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(level2_care_day_cnt) molecule_value from ads_nur_inp_order_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080699_1 (二级护理患者占用床日数)
+-- 表名：DWS_NUR_INP_ORDER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_INP_ORDER_D.LEVEL2_CARE_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_INP_ORDER_D DWS_NUR_INP_ORDER_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_INP_ORDER_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_INP_ORDER_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_INP_ORDER_D.IS_DEL = 0
+  AND DWS_NUR_INP_ORDER_D.ORDER_EXECUTE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080699_1 (二级护理患者占用床日数)
+-- 数据来源：从 DWS 表 DWS_NUR_INP_ORDER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_NURS_EXEC.LEVEL2_CARE_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_NURS_EXEC.LEVEL2_CARE_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_NURS_EXEC NIS_QCTAG_NURS_EXEC
+  WHERE NIS_QCTAG_NURS_EXEC.IS_DEL = 0
+  AND NIS_QCTAG_NURS_EXEC.EXECUTED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080699_1 (二级护理患者占用床日数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_NURS_EXEC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_NURS_EXEC_MAIN AS (
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = o.inpatient_id
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = o.audit_by
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_NURS_EXEC_02_ORD AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    o.diag_content AS ORDER_CONTENT
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.longterm_order_id = m.KEY_ID
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_01_BASE AS (
+SELECT
+    (NULL)::TIMESTAMP AS EXECUTED_AT,
+    CASE 
+WHEN o.ORDER_CONTENT LIKE '%二级护理%' 
+THEN '98175' 
+ELSE '98176' 
+END AS LEVEL2_CARE_FLAG
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN TMP_NIS_QCTAG_NURS_EXEC_02_ORD o
+ON o.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_99_FINAL AS (
+SELECT
+    b.EXECUTED_AT AS EXECUTED_AT,
+    b.LEVEL2_CARE_FLAG AS LEVEL2_CARE_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.EXECUTED_AT AS EXECUTED_AT,
+    f.LEVEL2_CARE_FLAG AS LEVEL2_CARE_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.LEVEL2_CARE_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.LEVEL2_CARE_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.EXECUTED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080699_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080724_1,二级护理占比,HSI03034358_1,在院占用床日数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：ads_inp_bed_service_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(occupancy_qty) molecule_value from ads_inp_bed_service_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：DWS_INP_BED_SERVICE_NEW_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_INP_BED_SERVICE_NEW_D.OCCUPANCY_QTY) DWS_VALUE
+FROM DWS_INP_BED_SERVICE_NEW_D DWS_INP_BED_SERVICE_NEW_D
+WHERE DWS_INP_BED_SERVICE_NEW_D.IS_DEL = 0
+  AND DWS_INP_BED_SERVICE_NEW_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03034358_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080725_1,三级护理占比,HSI08080700_1,三级护理患者占用床日数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080700_1 (三级护理患者占用床日数)
+-- 表名：ads_nur_inp_order_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(level3_care_day_cnt) molecule_value from ads_nur_inp_order_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080700_1 (三级护理患者占用床日数)
+-- 表名：DWS_NUR_INP_ORDER_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_INP_ORDER_D.LEVEL3_CARE_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_INP_ORDER_D DWS_NUR_INP_ORDER_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_INP_ORDER_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_INP_ORDER_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_INP_ORDER_D.IS_DEL = 0
+  AND DWS_NUR_INP_ORDER_D.ORDER_EXECUTE_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080700_1 (三级护理患者占用床日数)
+-- 数据来源：从 DWS 表 DWS_NUR_INP_ORDER_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_NURS_EXEC.LEVEL3_CARE_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_NURS_EXEC.LEVEL3_CARE_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_NURS_EXEC NIS_QCTAG_NURS_EXEC
+  WHERE NIS_QCTAG_NURS_EXEC.IS_DEL = 0
+  AND NIS_QCTAG_NURS_EXEC.EXECUTED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080700_1 (三级护理患者占用床日数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_NURS_EXEC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_NURS_EXEC_MAIN AS (
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_biz_patient p
+ON p.inpatient_id = o.inpatient_id
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+o.longterm_order_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_inpatient_longterm_order o
+INNER JOIN ods_nms.nsqi_nhrs_employee e
+ON e.emp_id = o.audit_by
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_NURS_EXEC_02_ORD AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    o.diag_content AS ORDER_CONTENT
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN ods_nms.nsqi_inpatient_longterm_order o
+ON o.longterm_order_id = m.KEY_ID
+WHERE
+COALESCE(o.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_01_BASE AS (
+SELECT
+    (NULL)::TIMESTAMP AS EXECUTED_AT,
+    CASE 
+WHEN o.ORDER_CONTENT LIKE '%三级护理%' 
+THEN '98175' 
+ELSE '98176' 
+END AS LEVEL3_CARE_FLAG
+FROM TMP_NIS_QCTAG_NURS_EXEC_MAIN m
+INNER JOIN TMP_NIS_QCTAG_NURS_EXEC_02_ORD o
+ON o.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_NURS_EXEC_99_FINAL AS (
+SELECT
+    b.EXECUTED_AT AS EXECUTED_AT,
+    b.LEVEL3_CARE_FLAG AS LEVEL3_CARE_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.EXECUTED_AT AS EXECUTED_AT,
+    f.LEVEL3_CARE_FLAG AS LEVEL3_CARE_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_NURS_EXEC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.LEVEL3_CARE_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.LEVEL3_CARE_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.EXECUTED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080700_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080725_1,三级护理占比,HSI03034358_1,在院占用床日数,否,原子指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：ads_inp_bed_service_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(occupancy_qty) molecule_value from ads_inp_bed_service_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03034358_1 (在院占用床日数)
+-- 表名：DWS_INP_BED_SERVICE_NEW_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_INP_BED_SERVICE_NEW_D.OCCUPANCY_QTY) DWS_VALUE
+FROM DWS_INP_BED_SERVICE_NEW_D DWS_INP_BED_SERVICE_NEW_D
+WHERE DWS_INP_BED_SERVICE_NEW_D.IS_DEL = 0
+  AND DWS_INP_BED_SERVICE_NEW_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03034358_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080727_1,病区5年以下护士占比,HSI08080677_1,病区5年以下护士数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080677_1 (病区5年以下护士数)
+-- 表名：ads_nur_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT employee_id) molecule_value from ads_nur_hrc_d a WHERE time_key between @kssj and @jssj AND nurse_cert_flag in (1) AND ward_post_flag in (1) AND work_year_lt_5_flag in (1);
+",已生成,"-- 指标：HSI08080677_1 (病区5年以下护士数)
+-- 表名：DWS_NUR_HRC_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_NUR_HRC_D.EMPLOYEE_ID) DWS_VALUE
+FROM ODR60.DWS_NUR_HRC_D DWS_NUR_HRC_D
+WHERE DWS_NUR_HRC_D.IS_DEL = 0
+  AND DWS_NUR_HRC_D.NURSE_CERT_FLAG in (1)
+  AND DWS_NUR_HRC_D.WARD_POST_FLAG in (1)
+  AND DWS_NUR_HRC_D.WORK_YEAR_LT_5_FLAG in (1)
+  AND DWS_NUR_HRC_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080677_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080727_1,病区5年以下护士占比,HSI08080664_1,病区执业护士人数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080664_1 (病区执业护士人数)
+-- 表名：ads_nur_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT employee_id) molecule_value from ads_nur_hrc_d a WHERE time_key between @kssj and @jssj AND nurse_cert_flag in (1) AND nursing_post_flag in (1) AND ward_post_flag in (1);
+",已生成,"-- 指标：HSI08080664_1 (病区执业护士人数)
+-- 表名：DWS_NUR_HRC_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_NUR_HRC_D.EMPLOYEE_ID) DWS_VALUE
+FROM ODR60.DWS_NUR_HRC_D DWS_NUR_HRC_D
+WHERE DWS_NUR_HRC_D.IS_DEL = 0
+  AND DWS_NUR_HRC_D.NURSE_CERT_FLAG in (1)
+  AND DWS_NUR_HRC_D.NURSING_POST_FLAG in (1)
+  AND DWS_NUR_HRC_D.WARD_POST_FLAG in (1)
+  AND DWS_NUR_HRC_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080664_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080728_1,病区20年及以上护士占比,HSI08080678_1,病区20年及以上护士数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080678_1 (病区20年及以上护士数)
+-- 表名：ads_nur_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT employee_id) molecule_value from ads_nur_hrc_d a WHERE time_key between @kssj and @jssj AND nurse_cert_flag in (1) AND ward_post_flag in (1) AND work_year_ge_20_flag in (1);
+",已生成,"-- 指标：HSI08080678_1 (病区20年及以上护士数)
+-- 表名：DWS_NUR_HRC_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_NUR_HRC_D.EMPLOYEE_ID) DWS_VALUE
+FROM ODR60.DWS_NUR_HRC_D DWS_NUR_HRC_D
+WHERE DWS_NUR_HRC_D.IS_DEL = 0
+  AND DWS_NUR_HRC_D.NURSE_CERT_FLAG in (1)
+  AND DWS_NUR_HRC_D.WARD_POST_FLAG in (1)
+  AND DWS_NUR_HRC_D.WORK_YEAR_GE_20_FLAG in (1)
+  AND DWS_NUR_HRC_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080678_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080728_1,病区20年及以上护士占比,HSI08080664_1,病区执业护士人数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080664_1 (病区执业护士人数)
+-- 表名：ads_nur_hrc_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select COUNT(DISTINCT employee_id) molecule_value from ads_nur_hrc_d a WHERE time_key between @kssj and @jssj AND nurse_cert_flag in (1) AND nursing_post_flag in (1) AND ward_post_flag in (1);
+",已生成,"-- 指标：HSI08080664_1 (病区执业护士人数)
+-- 表名：DWS_NUR_HRC_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT COUNT(DISTINCT DWS_NUR_HRC_D.EMPLOYEE_ID) DWS_VALUE
+FROM ODR60.DWS_NUR_HRC_D DWS_NUR_HRC_D
+WHERE DWS_NUR_HRC_D.IS_DEL = 0
+  AND DWS_NUR_HRC_D.NURSE_CERT_FLAG in (1)
+  AND DWS_NUR_HRC_D.NURSING_POST_FLAG in (1)
+  AND DWS_NUR_HRC_D.WARD_POST_FLAG in (1)
+  AND DWS_NUR_HRC_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",未生成,,未生成,,HDW: dws层时间字段SNAPSHOT_AT给的是CURRENT_DATE - 1，HDW层不可追溯。; ODS: 生成函数未返回 ODS SQL,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080664_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080731_1,导尿管非计划拔管率,HSI08080688_1,导尿管非计划拔管例次数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI08080688_1 (导尿管非计划拔管例次数)
+-- 表名：ads_nur_ae_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(uc_upe_case_cnt) molecule_value from ads_nur_ae_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI08080688_1 (导尿管非计划拔管例次数)
+-- 表名：DWS_NUR_AE_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(DWS_NUR_AE_D.UNPLANNED_EXTUB_URINARY_FLAG) DWS_VALUE
+FROM ODR60.DWS_NUR_AE_D DWS_NUR_AE_D
+INNER JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON DWS_NUR_AE_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND CAST(DWS_NUR_AE_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_NUR_AE_D.IS_DEL = 0
+  AND DWS_NUR_AE_D.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI08080688_1 (导尿管非计划拔管例次数)
+-- 数据来源：从 DWS 表 DWS_NUR_AE_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN NIS_QCTAG_AE_REC.UNPLANNED_EXTUB_URINARY_FLAG = '98175' THEN 1 WHEN NIS_QCTAG_AE_REC.UNPLANNED_EXTUB_URINARY_FLAG = '98176' THEN 0 ELSE NULL END) HDW_VALUE
+FROM NIS_QCTAG_AE_REC NIS_QCTAG_AE_REC
+  WHERE NIS_QCTAG_AE_REC.IS_DEL = 0
+  AND NIS_QCTAG_AE_REC.AE_OCCURRED_AT BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI08080688_1 (导尿管非计划拔管例次数)
+-- 数据来源：从旧 DataFactory 子作业 NIS_QCTAG_AE_REC 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_NIS_QCTAG_AE_REC_MAIN AS (
+SELECT DISTINCT
+'A' || i.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_info i
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ps.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_pressure_sore ps
+WHERE
+COALESCE(ps.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'A' || ux.event_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_aers_uex ux
+WHERE
+COALESCE(ux.lake_del_flag,
+     0) = 0
+
+UNION
+SELECT DISTINCT
+'U' || pu.pipe_out_id AS KEY_ID,
+'1' AS HOSPITAL_AREA_ID,
+'1' AS HOSPITAL_AREA_NO,
+'1' AS HOSP_SCOPE_SOID,
+'1' AS HOSPITAL_SOID,
+'WN60' AS SYS_SOID
+FROM ods_nms.nsqi_biz_patient_pipe_unplaned pu
+WHERE
+COALESCE(pu.lake_del_flag,
+     0) = 0
+
+),
+TMP_NIS_QCTAG_AE_REC_02_EV AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    i.happen_at AS HAPPEN_AT
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_info i
+ON m.KEY_ID = 'A' || i.event_id
+WHERE
+COALESCE(i.lake_del_flag,
+     0) = 0
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_02_UX AS (
+SELECT DISTINCT ON (m.KEY_ID)
+    m.KEY_ID AS KEY_ID,
+    COALESCE(ux.uex_at,
+     pu.pipe_out_at) AS PIPE_OUT_AT,
+    CASE 
+WHEN COALESCE(CAST(ux.pipe_type AS VARCHAR),
+     CAST(pu.pipe_type AS VARCHAR)) = '导尿管'
+THEN '98175' 
+ELSE '98176' 
+END AS URETER_FLAG
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN ods_nms.nsqi_aers_uex ux
+ON m.KEY_ID = 'A' || ux.event_id
+LEFT JOIN ods_nms.nsqi_biz_patient_pipe_unplaned pu
+ON m.KEY_ID = 'U' || pu.pipe_out_id
+ORDER BY
+m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_01_BASE AS (
+SELECT
+    COALESCE(ev.HAPPEN_AT,
+     ux.PIPE_OUT_AT) AS AE_OCCURRED_AT,
+    ux.URETER_FLAG AS UNPLANNED_EXTUB_URINARY_FLAG
+FROM TMP_NIS_QCTAG_AE_REC_MAIN m
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_EV ev
+ON ev.KEY_ID = m.KEY_ID
+LEFT JOIN TMP_NIS_QCTAG_AE_REC_02_UX ux
+ON ux.KEY_ID = m.KEY_ID
+),
+TMP_NIS_QCTAG_AE_REC_99_FINAL AS (
+SELECT
+    b.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    COALESCE(b.UNPLANNED_EXTUB_URINARY_FLAG,
+     '98176') AS UNPLANNED_EXTUB_URINARY_FLAG,
+    0 AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_01_BASE b
+),
+TARGET_ROWS AS (
+SELECT
+    f.AE_OCCURRED_AT AS AE_OCCURRED_AT,
+    f.UNPLANNED_EXTUB_URINARY_FLAG AS UNPLANNED_EXTUB_URINARY_FLAG,
+    f.IS_DEL AS IS_DEL
+FROM TMP_NIS_QCTAG_AE_REC_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.UNPLANNED_EXTUB_URINARY_FLAG = '98175' THEN 1 WHEN TARGET_ROWS.UNPLANNED_EXTUB_URINARY_FLAG = '98176' THEN 0 ELSE NULL END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.AE_OCCURRED_AT BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI08080688_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080731_1,导尿管非计划拔管率,HSI03032886_1,导尿管累计使用天数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032886_1 (导尿管累计使用天数)
+-- 表名：ads_hai_bed_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(inp_days) molecule_value from ads_hai_bed_d a WHERE time_key between @kssj and @jssj AND urinary_catheter_flag in (1);
+",已生成,"-- 指标：HSI03032886_1 (导尿管累计使用天数)
+-- 表名：DWS_HAI_BED_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(DWS_HAI_BED_D.INP_DAYS) DWS_VALUE
+FROM ODR60.DWS_HAI_BED_D DWS_HAI_BED_D
+WHERE DWS_HAI_BED_D.IS_DEL = 0
+  AND DWS_HAI_BED_D.URINARY_CATHETER_FLAG in (1)
+  AND DWS_HAI_BED_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032886_1 (导尿管累计使用天数)
+-- 数据来源：从 DWS 表 DWS_HAI_BED_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(T.INP_DAYS) HDW_VALUE
+FROM (
+SELECT
+    HOSP_SCOPE_SOID,
+    SYS_SOID,
+    HOSPITAL_NO,
+    SOURCE_ETL_TIME,
+    SYS_DATA_SOURCE,
+    IS_DEL,
+    CREATED_AT,
+    MODIFIED_AT,
+    DEPT_ID,
+    DEPT_NO,
+    DEPT_NAME,
+    SNAPSHOT_AT,
+    ENCOUNTER_ID,
+    PERSON_ID,
+    ENCOUNTER_TYPE_CODE,
+    ENCOUNTER_TYPE_NO,
+    ENCOUNTER_TYPE_NAME,
+    CENSUS_DATE,
+    INP_DAYS,
+    ACTUAL_BED_NO,
+    BED_WARD_NAME,
+    CVC_FLAG,
+    CVC_DEVICE_FLAG,
+    PICC_DEVICE_FLAG,
+    PORT_DEVICE_FLAG,
+    UMBILI_DEVICE_FLAG,
+    VENTILATOR_FLAG,
+    URINARY_CATHETER_FLAG,
+    TRACHEAL_TUBE_FLAG,
+    GASTRO_CATHETER_FLAG,
+    GI_TUBE_FLAG,
+    PHYSICAL_RESTRAINT_FLAG,
+    NEO_FLAG,
+    OPEN_BED_FLAG,
+    BED_DAY_COUNT,
+    CVC_DAY_COUNT,
+    VENTILATOR_DAY_COUNT,
+    URINARY_CATHETER_DAY_COUNT,
+    HAI_PREVALENCE_FLAG
+FROM (
+SELECT
+    HAI_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+    HAI_QCTAG_PAT_REC.SYS_SOID,
+    HAI_QCTAG_PAT_REC.HOSPITAL_SOID AS HOSPITAL_NO,
+    COALESCE(HAI_QCTAG_PAT_REC.LOCAL_MODIFIED_AT, HAI_QCTAG_PAT_REC.LOCAL_CREATED_AT) AS SOURCE_ETL_TIME,
+    HAI_QCTAG_PAT_REC.SYS_DATA_SOURCE,
+    CAST(HAI_QCTAG_PAT_REC.IS_DEL AS NUMERIC(4,0)) AS IS_DEL,
+    HAI_QCTAG_PAT_REC.CREATED_AT,
+    HAI_QCTAG_PAT_REC.MODIFIED_AT,
+    HAI_QCTAG_PAT_REC.DEPT_ID,
+    HAI_QCTAG_PAT_REC.DEPT_NO,
+    HAI_QCTAG_PAT_REC.DEPT_NAME,
+    HAI_QCTAG_PAT_REC.REC_DATE AS SNAPSHOT_AT,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_ID,
+    HAI_QCTAG_PAT_REC.PERSON_ID,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_TYPE_CODE,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_TYPE_NO,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_TYPE_NAME,
+    HAI_QCTAG_PAT_REC.CENSUS_DATE::DATE AS CENSUS_DATE,
+    HAI_QCTAG_PAT_REC.INP_DAYS,
+    HAI_QCTAG_PAT_REC.BED_NO AS ACTUAL_BED_NO,
+    HAI_QCTAG_PAT_REC.WARD_NAME AS BED_WARD_NAME,
+    CASE WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98176' THEN 0 ELSE NULL END AS CVC_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98176' THEN 0 ELSE NULL END AS CVC_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.PICC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.PICC_FLAG = '98176' THEN 0 ELSE NULL END AS PICC_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.PORT_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.PORT_FLAG = '98176' THEN 0 ELSE NULL END AS PORT_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.UVC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.UVC_FLAG = '98176' THEN 0 ELSE NULL END AS UMBILI_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98176' THEN 0 ELSE NULL END AS VENTILATOR_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98176' THEN 0 ELSE NULL END AS URINARY_CATHETER_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.TRACHEAL_TUBE_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.TRACHEAL_TUBE_FLAG = '98176' THEN 0 ELSE NULL END AS TRACHEAL_TUBE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.GASTRIC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.GASTRIC_FLAG = '98176' THEN 0 ELSE NULL END AS GASTRO_CATHETER_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.ENTERAL_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.ENTERAL_FLAG = '98176' THEN 0 ELSE NULL END AS GI_TUBE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.PHYSICAL_RESTRAINT_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.PHYSICAL_RESTRAINT_FLAG = '98176' THEN 0 ELSE NULL END AS PHYSICAL_RESTRAINT_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.NEWBORN_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.NEWBORN_FLAG = '98176' THEN 0 ELSE NULL END AS NEO_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.OPEN_BED_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.OPEN_BED_FLAG = '98176' THEN 0 ELSE NULL END AS OPEN_BED_FLAG,
+    CAST(1 AS NUMERIC(19,4)) AS BED_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98175' THEN CAST(1 AS NUMERIC(19,4)) WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98176' THEN CAST(0 AS NUMERIC(19,4)) ELSE NULL END AS CVC_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98175' THEN CAST(1 AS NUMERIC(19,4)) WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98176' THEN CAST(0 AS NUMERIC(19,4)) ELSE NULL END AS VENTILATOR_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98175' THEN CAST(1 AS NUMERIC(19,4)) WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98176' THEN CAST(0 AS NUMERIC(19,4)) ELSE NULL END AS URINARY_CATHETER_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.HAI_PREV_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.HAI_PREV_FLAG = '98176' THEN 0 ELSE NULL END AS HAI_PREVALENCE_FLAG,
+    ROW_NUMBER() OVER (PARTITION BY HAI_QCTAG_PAT_REC.ENCOUNTER_ID, HAI_QCTAG_PAT_REC.REC_DATE ORDER BY HAI_QCTAG_PAT_REC.MODIFIED_AT DESC) AS RN
+FROM HAI_QCTAG_PAT_REC HAI_QCTAG_PAT_REC
+) T
+WHERE T.RN = 1
+) T
+  WHERE T.IS_DEL = 0
+  AND T.URINARY_CATHETER_FLAG in (1)
+  AND T.SNAPSHOT_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 过滤条件字段映射失败：上一层 WHERE 条件引用的表 T 缺少 source_sql，无法投影到当前层字段，禁止猜测生成。条件：T.RN = 1,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03032886_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080732_1,导尿管相关尿路感染发生率,HSI03032885_1,导尿管相关尿路感染例次数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032885_1 (导尿管相关尿路感染例次数)
+-- 表名：ads_hai_ics_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(hai_ics_cauti_case_cnt) molecule_value from ads_hai_ics_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032885_1 (导尿管相关尿路感染例次数)
+-- 表名：DWS_HAI_ICS_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_HAI_ICS_D.CAUTI_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_HAI_ICS_D DWS_HAI_ICS_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON CAST(DWS_HAI_ICS_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_HAI_ICS_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_HAI_ICS_D.IS_DEL = 0
+  AND DWS_HAI_ICS_D.INFECTION_CONFIRM_TIME IS NOT NULL
+  AND DWS_HAI_ICS_D.INFECTION_CONFIRM_TIME BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032885_1 (导尿管相关尿路感染例次数)
+-- 数据来源：从 DWS 表 DWS_HAI_ICS_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN HAI_QCTAG_CASE_RPT.CAUTI_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM HAI_QCTAG_CASE_RPT HAI_QCTAG_CASE_RPT
+LEFT JOIN (
+SELECT
+        ENCOUNTER_ID,
+        HOSP_SCOPE_SOID,
+        SYS_SOID,
+        CASE
+            WHEN MAX(CASE WHEN PRE_ETIOLOGY_FLAG = '98175' THEN 1 ELSE 0 END) = 1 THEN '98175'
+            WHEN MAX(CASE WHEN PRE_ETIOLOGY_FLAG = '98176' THEN 1 ELSE 0 END) = 1 THEN '98176'
+            ELSE NULL
+        END AS PRE_ETIOLOGY_FLAG
+    FROM HAI_QCTAG_INP_ENC HAI_QCTAG_INP_ENC
+    WHERE COALESCE(IS_DEL, 0) = 0
+    GROUP BY ENCOUNTER_ID, HOSP_SCOPE_SOID, SYS_SOID
+) ENC ON ENC.ENCOUNTER_ID = HAI_QCTAG_CASE_RPT.ENCOUNTER_ID
+    AND CAST(ENC.HOSP_SCOPE_SOID AS varchar) = CAST(HAI_QCTAG_CASE_RPT.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(ENC.SYS_SOID AS varchar) = CAST(HAI_QCTAG_CASE_RPT.SYS_SOID AS varchar)
+  WHERE HAI_QCTAG_CASE_RPT.IS_DEL = 0
+  AND HAI_QCTAG_CASE_RPT.PAT_INFECT_CONFIRM_DATE IS NOT NULL
+  AND HAI_QCTAG_CASE_RPT.PAT_INFECT_CONFIRM_DATE BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032885_1 (导尿管相关尿路感染例次数)
+-- 数据来源：从旧 DataFactory 子作业 HAI_QCTAG_CASE_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_HAI_QCTAG_CASE_RPT_MAIN AS (
+SELECT DISTINCT
+    f.id AS REPORT_FILL_MAIN_ID
+FROM ods_yg.report_fill_main_info f
+
+WHERE f.card_code = 'YG001'
+AND f.card_status = 2
+AND COALESCE(f.has_delete,
+     0) = 0
+AND COALESCE(f.lake_del_flag,
+     0) = 0
+),
+TMP_HAI_QCTAG_CASE_RPT_02_CONFIRM AS (
+SELECT
+    CAST(f.id AS VARCHAR(64)) AS REPORT_FILL_MAIN_ID,
+    COALESCE(
+CAST(NULLIF(TRIM(MAX(d.value_name)),
+     '') AS TIMESTAMP),
+f.report_date
+) AS PAT_INFECT_CONFIRM_DATE
+FROM TMP_HAI_QCTAG_CASE_RPT_MAIN m
+INNER JOIN ods_yg.report_fill_main_info f
+ON f.id = m.report_fill_main_id
+LEFT JOIN ods_yg.report_fill_detail_info d
+ON d.fill_main_id = f.id
+AND d.column_name = 'PAT_INFECT_CONFIRM_DATE'
+GROUP BY f.id,
+     f.report_date
+),
+TMP_HAI_QCTAG_CASE_RPT_01_BASE AS (
+SELECT
+    CAST(f.id AS VARCHAR(64)) AS REPORT_FILL_MAIN_ID,
+    CAST(b.pat_infect_part_code AS VARCHAR(64)) AS INFECT_PART_CODE,
+    f.report_date AS REPORT_DATE
+FROM TMP_HAI_QCTAG_CASE_RPT_MAIN m
+INNER JOIN ods_yg.report_fill_main_info f
+ON f.id = m.report_fill_main_id
+INNER JOIN ods_yg.report_infect_base_info b
+ON b.fill_main_id = f.id
+WHERE COALESCE(b.lake_del_flag,
+     0) = 0
+),
+TMP_HAI_QCTAG_CASE_RPT_99_FINAL AS (
+SELECT
+    COALESCE(c.pat_infect_confirm_date,
+     b.report_date) AS PAT_INFECT_CONFIRM_DATE,
+    CAST(
+CASE 
+WHEN COALESCE(b.infect_part_code,
+     '') LIKE '%006001%' 
+THEN '98175' 
+ELSE '98176' 
+END AS VARCHAR(8)) AS CAUTI_FLAG,
+    CAST(0 AS SMALLINT) AS IS_DEL
+FROM TMP_HAI_QCTAG_CASE_RPT_01_BASE b
+LEFT JOIN TMP_HAI_QCTAG_CASE_RPT_02_CONFIRM c
+ON c.report_fill_main_id = b.report_fill_main_id
+),
+TARGET_ROWS AS (
+SELECT
+    f.pat_infect_confirm_date AS PAT_INFECT_CONFIRM_DATE,
+    f.cauti_flag AS CAUTI_FLAG,
+    f.is_del AS IS_DEL
+FROM TMP_HAI_QCTAG_CASE_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.CAUTI_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.PAT_INFECT_CONFIRM_DATE IS NOT NULL
+  AND TARGET_ROWS.PAT_INFECT_CONFIRM_DATE BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03032885_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080732_1,导尿管相关尿路感染发生率,HSI03032886_1,导尿管累计使用天数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032886_1 (导尿管累计使用天数)
+-- 表名：ads_hai_bed_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(inp_days) molecule_value from ads_hai_bed_d a WHERE time_key between @kssj and @jssj AND urinary_catheter_flag in (1);
+",已生成,"-- 指标：HSI03032886_1 (导尿管累计使用天数)
+-- 表名：DWS_HAI_BED_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(DWS_HAI_BED_D.INP_DAYS) DWS_VALUE
+FROM ODR60.DWS_HAI_BED_D DWS_HAI_BED_D
+WHERE DWS_HAI_BED_D.IS_DEL = 0
+  AND DWS_HAI_BED_D.URINARY_CATHETER_FLAG in (1)
+  AND DWS_HAI_BED_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032886_1 (导尿管累计使用天数)
+-- 数据来源：从 DWS 表 DWS_HAI_BED_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(T.INP_DAYS) HDW_VALUE
+FROM (
+SELECT
+    HOSP_SCOPE_SOID,
+    SYS_SOID,
+    HOSPITAL_NO,
+    SOURCE_ETL_TIME,
+    SYS_DATA_SOURCE,
+    IS_DEL,
+    CREATED_AT,
+    MODIFIED_AT,
+    DEPT_ID,
+    DEPT_NO,
+    DEPT_NAME,
+    SNAPSHOT_AT,
+    ENCOUNTER_ID,
+    PERSON_ID,
+    ENCOUNTER_TYPE_CODE,
+    ENCOUNTER_TYPE_NO,
+    ENCOUNTER_TYPE_NAME,
+    CENSUS_DATE,
+    INP_DAYS,
+    ACTUAL_BED_NO,
+    BED_WARD_NAME,
+    CVC_FLAG,
+    CVC_DEVICE_FLAG,
+    PICC_DEVICE_FLAG,
+    PORT_DEVICE_FLAG,
+    UMBILI_DEVICE_FLAG,
+    VENTILATOR_FLAG,
+    URINARY_CATHETER_FLAG,
+    TRACHEAL_TUBE_FLAG,
+    GASTRO_CATHETER_FLAG,
+    GI_TUBE_FLAG,
+    PHYSICAL_RESTRAINT_FLAG,
+    NEO_FLAG,
+    OPEN_BED_FLAG,
+    BED_DAY_COUNT,
+    CVC_DAY_COUNT,
+    VENTILATOR_DAY_COUNT,
+    URINARY_CATHETER_DAY_COUNT,
+    HAI_PREVALENCE_FLAG
+FROM (
+SELECT
+    HAI_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+    HAI_QCTAG_PAT_REC.SYS_SOID,
+    HAI_QCTAG_PAT_REC.HOSPITAL_SOID AS HOSPITAL_NO,
+    COALESCE(HAI_QCTAG_PAT_REC.LOCAL_MODIFIED_AT, HAI_QCTAG_PAT_REC.LOCAL_CREATED_AT) AS SOURCE_ETL_TIME,
+    HAI_QCTAG_PAT_REC.SYS_DATA_SOURCE,
+    CAST(HAI_QCTAG_PAT_REC.IS_DEL AS NUMERIC(4,0)) AS IS_DEL,
+    HAI_QCTAG_PAT_REC.CREATED_AT,
+    HAI_QCTAG_PAT_REC.MODIFIED_AT,
+    HAI_QCTAG_PAT_REC.DEPT_ID,
+    HAI_QCTAG_PAT_REC.DEPT_NO,
+    HAI_QCTAG_PAT_REC.DEPT_NAME,
+    HAI_QCTAG_PAT_REC.REC_DATE AS SNAPSHOT_AT,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_ID,
+    HAI_QCTAG_PAT_REC.PERSON_ID,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_TYPE_CODE,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_TYPE_NO,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_TYPE_NAME,
+    HAI_QCTAG_PAT_REC.CENSUS_DATE::DATE AS CENSUS_DATE,
+    HAI_QCTAG_PAT_REC.INP_DAYS,
+    HAI_QCTAG_PAT_REC.BED_NO AS ACTUAL_BED_NO,
+    HAI_QCTAG_PAT_REC.WARD_NAME AS BED_WARD_NAME,
+    CASE WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98176' THEN 0 ELSE NULL END AS CVC_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98176' THEN 0 ELSE NULL END AS CVC_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.PICC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.PICC_FLAG = '98176' THEN 0 ELSE NULL END AS PICC_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.PORT_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.PORT_FLAG = '98176' THEN 0 ELSE NULL END AS PORT_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.UVC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.UVC_FLAG = '98176' THEN 0 ELSE NULL END AS UMBILI_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98176' THEN 0 ELSE NULL END AS VENTILATOR_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98176' THEN 0 ELSE NULL END AS URINARY_CATHETER_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.TRACHEAL_TUBE_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.TRACHEAL_TUBE_FLAG = '98176' THEN 0 ELSE NULL END AS TRACHEAL_TUBE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.GASTRIC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.GASTRIC_FLAG = '98176' THEN 0 ELSE NULL END AS GASTRO_CATHETER_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.ENTERAL_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.ENTERAL_FLAG = '98176' THEN 0 ELSE NULL END AS GI_TUBE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.PHYSICAL_RESTRAINT_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.PHYSICAL_RESTRAINT_FLAG = '98176' THEN 0 ELSE NULL END AS PHYSICAL_RESTRAINT_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.NEWBORN_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.NEWBORN_FLAG = '98176' THEN 0 ELSE NULL END AS NEO_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.OPEN_BED_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.OPEN_BED_FLAG = '98176' THEN 0 ELSE NULL END AS OPEN_BED_FLAG,
+    CAST(1 AS NUMERIC(19,4)) AS BED_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98175' THEN CAST(1 AS NUMERIC(19,4)) WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98176' THEN CAST(0 AS NUMERIC(19,4)) ELSE NULL END AS CVC_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98175' THEN CAST(1 AS NUMERIC(19,4)) WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98176' THEN CAST(0 AS NUMERIC(19,4)) ELSE NULL END AS VENTILATOR_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98175' THEN CAST(1 AS NUMERIC(19,4)) WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98176' THEN CAST(0 AS NUMERIC(19,4)) ELSE NULL END AS URINARY_CATHETER_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.HAI_PREV_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.HAI_PREV_FLAG = '98176' THEN 0 ELSE NULL END AS HAI_PREVALENCE_FLAG,
+    ROW_NUMBER() OVER (PARTITION BY HAI_QCTAG_PAT_REC.ENCOUNTER_ID, HAI_QCTAG_PAT_REC.REC_DATE ORDER BY HAI_QCTAG_PAT_REC.MODIFIED_AT DESC) AS RN
+FROM HAI_QCTAG_PAT_REC HAI_QCTAG_PAT_REC
+) T
+WHERE T.RN = 1
+) T
+  WHERE T.IS_DEL = 0
+  AND T.URINARY_CATHETER_FLAG in (1)
+  AND T.SNAPSHOT_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 过滤条件字段映射失败：上一层 WHERE 条件引用的表 T 缺少 source_sql，无法投影到当前层字段，禁止猜测生成。条件：T.RN = 1,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03032886_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080733_1,呼吸机相关性肺炎发生率,HSI03032883_1,呼吸机相关性肺炎例次数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032883_1 (呼吸机相关肺炎例次数)
+-- 表名：ads_hai_ics_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(hai_ics_vap_case_cnt) molecule_value from ads_hai_ics_d a WHERE time_key between @kssj and @jssj;
+",已生成,"-- 指标：HSI03032883_1 (呼吸机相关性肺炎例次数)
+-- 表名：DWS_HAI_ICS_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT SUM(CASE WHEN DWS_HAI_ICS_D.VAP_FLAG = 1 THEN 1 ELSE 0 END) DWS_VALUE
+FROM ODR60.DWS_HAI_ICS_D DWS_HAI_ICS_D
+LEFT JOIN ODR60.DWS_INP_ENCOUNTER_D DWS_INP_ENCOUNTER_D
+    ON CAST(DWS_HAI_ICS_D.HOSP_SCOPE_SOID AS varchar) = CAST(DWS_INP_ENCOUNTER_D.HOSP_SCOPE_SOID AS varchar)
+   AND DWS_HAI_ICS_D.ENCOUNTER_ID = DWS_INP_ENCOUNTER_D.ENCOUNTER_ID
+   AND DWS_INP_ENCOUNTER_D.IS_DEL = 0
+WHERE DWS_HAI_ICS_D.IS_DEL = 0
+  AND DWS_HAI_ICS_D.INFECTION_CONFIRM_TIME IS NOT NULL
+  AND DWS_HAI_ICS_D.INFECTION_CONFIRM_TIME BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032883_1 (呼吸机相关性肺炎例次数)
+-- 数据来源：从 DWS 表 DWS_HAI_ICS_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT SUM(CASE WHEN HAI_QCTAG_CASE_RPT.VAP_FLAG = '98175' THEN 1 ELSE 0 END) HDW_VALUE
+FROM HAI_QCTAG_CASE_RPT HAI_QCTAG_CASE_RPT
+LEFT JOIN (
+SELECT
+        ENCOUNTER_ID,
+        HOSP_SCOPE_SOID,
+        SYS_SOID,
+        CASE
+            WHEN MAX(CASE WHEN PRE_ETIOLOGY_FLAG = '98175' THEN 1 ELSE 0 END) = 1 THEN '98175'
+            WHEN MAX(CASE WHEN PRE_ETIOLOGY_FLAG = '98176' THEN 1 ELSE 0 END) = 1 THEN '98176'
+            ELSE NULL
+        END AS PRE_ETIOLOGY_FLAG
+    FROM HAI_QCTAG_INP_ENC HAI_QCTAG_INP_ENC
+    WHERE COALESCE(IS_DEL, 0) = 0
+    GROUP BY ENCOUNTER_ID, HOSP_SCOPE_SOID, SYS_SOID
+) ENC ON ENC.ENCOUNTER_ID = HAI_QCTAG_CASE_RPT.ENCOUNTER_ID
+    AND CAST(ENC.HOSP_SCOPE_SOID AS varchar) = CAST(HAI_QCTAG_CASE_RPT.HOSP_SCOPE_SOID AS varchar)
+    AND CAST(ENC.SYS_SOID AS varchar) = CAST(HAI_QCTAG_CASE_RPT.SYS_SOID AS varchar)
+  WHERE HAI_QCTAG_CASE_RPT.IS_DEL = 0
+  AND HAI_QCTAG_CASE_RPT.PAT_INFECT_CONFIRM_DATE IS NOT NULL
+  AND HAI_QCTAG_CASE_RPT.PAT_INFECT_CONFIRM_DATE BETWEEN @kssj AND @jssj",已生成,"-- ===== ODS 层计算 SQL =====
+-- 指标：HSI03032883_1 (呼吸机相关性肺炎例次数)
+-- 数据来源：从旧 DataFactory 子作业 HAI_QCTAG_CASE_RPT 的 SQL 脚本反推
+-- 生成方式：复用 HDW source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+WITH TMP_HAI_QCTAG_CASE_RPT_MAIN AS (
+SELECT DISTINCT
+    f.id AS REPORT_FILL_MAIN_ID
+FROM ods_yg.report_fill_main_info f
+
+WHERE f.card_code = 'YG001'
+AND f.card_status = 2
+AND COALESCE(f.has_delete,
+     0) = 0
+AND COALESCE(f.lake_del_flag,
+     0) = 0
+),
+TMP_HAI_QCTAG_CASE_RPT_02_CONFIRM AS (
+SELECT
+    CAST(f.id AS VARCHAR(64)) AS REPORT_FILL_MAIN_ID,
+    COALESCE(
+CAST(NULLIF(TRIM(MAX(d.value_name)),
+     '') AS TIMESTAMP),
+f.report_date
+) AS PAT_INFECT_CONFIRM_DATE
+FROM TMP_HAI_QCTAG_CASE_RPT_MAIN m
+INNER JOIN ods_yg.report_fill_main_info f
+ON f.id = m.report_fill_main_id
+LEFT JOIN ods_yg.report_fill_detail_info d
+ON d.fill_main_id = f.id
+AND d.column_name = 'PAT_INFECT_CONFIRM_DATE'
+GROUP BY f.id,
+     f.report_date
+),
+TMP_HAI_QCTAG_CASE_RPT_01_BASE AS (
+SELECT
+    CAST(f.id AS VARCHAR(64)) AS REPORT_FILL_MAIN_ID,
+    CAST(b.pat_infect_part_code AS VARCHAR(64)) AS INFECT_PART_CODE,
+    f.report_date AS REPORT_DATE
+FROM TMP_HAI_QCTAG_CASE_RPT_MAIN m
+INNER JOIN ods_yg.report_fill_main_info f
+ON f.id = m.report_fill_main_id
+INNER JOIN ods_yg.report_infect_base_info b
+ON b.fill_main_id = f.id
+WHERE COALESCE(b.lake_del_flag,
+     0) = 0
+),
+TMP_HAI_QCTAG_CASE_RPT_99_FINAL AS (
+SELECT
+    COALESCE(c.pat_infect_confirm_date,
+     b.report_date) AS PAT_INFECT_CONFIRM_DATE,
+    CAST(
+CASE 
+WHEN COALESCE(b.infect_part_code,
+     '') LIKE '%001002%' 
+THEN '98175' 
+ELSE '98176' 
+END AS VARCHAR(8)) AS VAP_FLAG,
+    CAST(0 AS SMALLINT) AS IS_DEL
+FROM TMP_HAI_QCTAG_CASE_RPT_01_BASE b
+LEFT JOIN TMP_HAI_QCTAG_CASE_RPT_02_CONFIRM c
+ON c.report_fill_main_id = b.report_fill_main_id
+),
+TARGET_ROWS AS (
+SELECT
+    f.pat_infect_confirm_date AS PAT_INFECT_CONFIRM_DATE,
+    f.vap_flag AS VAP_FLAG,
+    f.is_del AS IS_DEL
+FROM TMP_HAI_QCTAG_CASE_RPT_99_FINAL f
+)
+SELECT SUM(CASE WHEN TARGET_ROWS.VAP_FLAG = '98175' THEN 1 ELSE 0 END) ODS_VALUE
+FROM TARGET_ROWS TARGET_ROWS
+  WHERE TARGET_ROWS.IS_DEL = 0
+  AND TARGET_ROWS.PAT_INFECT_CONFIRM_DATE IS NOT NULL
+  AND TARGET_ROWS.PAT_INFECT_CONFIRM_DATE BETWEEN @kssj AND @jssj;",,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03032883_1_four_end_sql.md
+护理专业医疗质量控制指标19（2605.08新）-skills,519865686858919976,519865686858919937,HSI08080733_1,呼吸机相关性肺炎发生率,HSI03032884_1,有创呼吸机累计使用天数,否,派生指标,,,已生成,"-- ===== ADS 层计算 SQL =====
+-- 指标：HSI03032884_1 (有创呼吸机累计使用天数)
+-- 表名：ads_hai_bed_d
+-- 生成方式：使用 sql_middle 原始口径
+
+select sum(inp_days) molecule_value from ads_hai_bed_d a WHERE time_key between @kssj and @jssj AND ventilator_flag in (1);
+",已生成,"-- 指标：HSI03032884_1 (有创呼吸机累计使用天数)
+-- 表名：DWS_HAI_BED_D
+-- 度量表达式：从 ADS 计算 SQL 和 ADS 表 source_sql 投影
+
+SELECT sum(DWS_HAI_BED_D.INP_DAYS) DWS_VALUE
+FROM ODR60.DWS_HAI_BED_D DWS_HAI_BED_D
+WHERE DWS_HAI_BED_D.IS_DEL = 0
+  AND DWS_HAI_BED_D.VENTILATOR_FLAG in (1)
+  AND DWS_HAI_BED_D.SNAPSHOT_AT BETWEEN @kssj AND @jssj;",已生成,"-- 指标：HSI03032884_1 (有创呼吸机累计使用天数)
+-- 数据来源：从 DWS 表 DWS_HAI_BED_D 的 source_sql 反推
+-- 生成方式：复用 DWS source_sql 的真实 FROM/JOIN/WHERE，仅替换 SELECT 指标表达式
+
+SELECT sum(T.INP_DAYS) HDW_VALUE
+FROM (
+SELECT
+    HOSP_SCOPE_SOID,
+    SYS_SOID,
+    HOSPITAL_NO,
+    SOURCE_ETL_TIME,
+    SYS_DATA_SOURCE,
+    IS_DEL,
+    CREATED_AT,
+    MODIFIED_AT,
+    DEPT_ID,
+    DEPT_NO,
+    DEPT_NAME,
+    SNAPSHOT_AT,
+    ENCOUNTER_ID,
+    PERSON_ID,
+    ENCOUNTER_TYPE_CODE,
+    ENCOUNTER_TYPE_NO,
+    ENCOUNTER_TYPE_NAME,
+    CENSUS_DATE,
+    INP_DAYS,
+    ACTUAL_BED_NO,
+    BED_WARD_NAME,
+    CVC_FLAG,
+    CVC_DEVICE_FLAG,
+    PICC_DEVICE_FLAG,
+    PORT_DEVICE_FLAG,
+    UMBILI_DEVICE_FLAG,
+    VENTILATOR_FLAG,
+    URINARY_CATHETER_FLAG,
+    TRACHEAL_TUBE_FLAG,
+    GASTRO_CATHETER_FLAG,
+    GI_TUBE_FLAG,
+    PHYSICAL_RESTRAINT_FLAG,
+    NEO_FLAG,
+    OPEN_BED_FLAG,
+    BED_DAY_COUNT,
+    CVC_DAY_COUNT,
+    VENTILATOR_DAY_COUNT,
+    URINARY_CATHETER_DAY_COUNT,
+    HAI_PREVALENCE_FLAG
+FROM (
+SELECT
+    HAI_QCTAG_PAT_REC.HOSP_SCOPE_SOID,
+    HAI_QCTAG_PAT_REC.SYS_SOID,
+    HAI_QCTAG_PAT_REC.HOSPITAL_SOID AS HOSPITAL_NO,
+    COALESCE(HAI_QCTAG_PAT_REC.LOCAL_MODIFIED_AT, HAI_QCTAG_PAT_REC.LOCAL_CREATED_AT) AS SOURCE_ETL_TIME,
+    HAI_QCTAG_PAT_REC.SYS_DATA_SOURCE,
+    CAST(HAI_QCTAG_PAT_REC.IS_DEL AS NUMERIC(4,0)) AS IS_DEL,
+    HAI_QCTAG_PAT_REC.CREATED_AT,
+    HAI_QCTAG_PAT_REC.MODIFIED_AT,
+    HAI_QCTAG_PAT_REC.DEPT_ID,
+    HAI_QCTAG_PAT_REC.DEPT_NO,
+    HAI_QCTAG_PAT_REC.DEPT_NAME,
+    HAI_QCTAG_PAT_REC.REC_DATE AS SNAPSHOT_AT,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_ID,
+    HAI_QCTAG_PAT_REC.PERSON_ID,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_TYPE_CODE,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_TYPE_NO,
+    HAI_QCTAG_PAT_REC.ENCOUNTER_TYPE_NAME,
+    HAI_QCTAG_PAT_REC.CENSUS_DATE::DATE AS CENSUS_DATE,
+    HAI_QCTAG_PAT_REC.INP_DAYS,
+    HAI_QCTAG_PAT_REC.BED_NO AS ACTUAL_BED_NO,
+    HAI_QCTAG_PAT_REC.WARD_NAME AS BED_WARD_NAME,
+    CASE WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98176' THEN 0 ELSE NULL END AS CVC_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98176' THEN 0 ELSE NULL END AS CVC_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.PICC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.PICC_FLAG = '98176' THEN 0 ELSE NULL END AS PICC_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.PORT_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.PORT_FLAG = '98176' THEN 0 ELSE NULL END AS PORT_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.UVC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.UVC_FLAG = '98176' THEN 0 ELSE NULL END AS UMBILI_DEVICE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98176' THEN 0 ELSE NULL END AS VENTILATOR_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98176' THEN 0 ELSE NULL END AS URINARY_CATHETER_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.TRACHEAL_TUBE_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.TRACHEAL_TUBE_FLAG = '98176' THEN 0 ELSE NULL END AS TRACHEAL_TUBE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.GASTRIC_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.GASTRIC_FLAG = '98176' THEN 0 ELSE NULL END AS GASTRO_CATHETER_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.ENTERAL_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.ENTERAL_FLAG = '98176' THEN 0 ELSE NULL END AS GI_TUBE_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.PHYSICAL_RESTRAINT_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.PHYSICAL_RESTRAINT_FLAG = '98176' THEN 0 ELSE NULL END AS PHYSICAL_RESTRAINT_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.NEWBORN_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.NEWBORN_FLAG = '98176' THEN 0 ELSE NULL END AS NEO_FLAG,
+    CASE WHEN HAI_QCTAG_PAT_REC.OPEN_BED_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.OPEN_BED_FLAG = '98176' THEN 0 ELSE NULL END AS OPEN_BED_FLAG,
+    CAST(1 AS NUMERIC(19,4)) AS BED_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98175' THEN CAST(1 AS NUMERIC(19,4)) WHEN HAI_QCTAG_PAT_REC.CVC_FLAG = '98176' THEN CAST(0 AS NUMERIC(19,4)) ELSE NULL END AS CVC_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98175' THEN CAST(1 AS NUMERIC(19,4)) WHEN HAI_QCTAG_PAT_REC.VENTILATOR_FLAG = '98176' THEN CAST(0 AS NUMERIC(19,4)) ELSE NULL END AS VENTILATOR_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98175' THEN CAST(1 AS NUMERIC(19,4)) WHEN HAI_QCTAG_PAT_REC.CATHETER_FLAG = '98176' THEN CAST(0 AS NUMERIC(19,4)) ELSE NULL END AS URINARY_CATHETER_DAY_COUNT,
+    CASE WHEN HAI_QCTAG_PAT_REC.HAI_PREV_FLAG = '98175' THEN 1 WHEN HAI_QCTAG_PAT_REC.HAI_PREV_FLAG = '98176' THEN 0 ELSE NULL END AS HAI_PREVALENCE_FLAG,
+    ROW_NUMBER() OVER (PARTITION BY HAI_QCTAG_PAT_REC.ENCOUNTER_ID, HAI_QCTAG_PAT_REC.REC_DATE ORDER BY HAI_QCTAG_PAT_REC.MODIFIED_AT DESC) AS RN
+FROM HAI_QCTAG_PAT_REC HAI_QCTAG_PAT_REC
+) T
+WHERE T.RN = 1
+) T
+  WHERE T.IS_DEL = 0
+  AND T.VENTILATOR_FLAG in (1)
+  AND T.SNAPSHOT_AT BETWEEN @kssj AND @jssj",未生成,,ODS: ODS 过滤条件字段映射失败：上一层 WHERE 条件引用的表 T 缺少 source_sql，无法投影到当前层字段，禁止猜测生成。条件：T.RN = 1,/Users/yuewang/myprojects/指标运维工具/runtime_data/env/env-4108/output/20261204-134317-0cc08c79/canvases/0023/sg/batch/sql/HSI03032884_1_four_end_sql.md

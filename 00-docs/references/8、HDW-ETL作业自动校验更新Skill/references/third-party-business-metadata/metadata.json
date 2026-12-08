@@ -1,0 +1,36 @@
+{
+  "source_file": "C:\\Users\\Administrator\\Desktop\\三方业务数据字典.xlsx",
+  "generated_at": "2026-06-13T20:00:16",
+  "format_version": 1,
+  "field_count": 13270,
+  "table_count": 280,
+  "schema_count": 1,
+  "result_table_count": 201,
+  "direct_relation_count": 0,
+  "commented_field_count": 8449,
+  "source_script_counts": {
+    "dbo.sql": 6214,
+    "dbo.sql; 24-HDW-HRP人力资源信息采集接口规范(三方)-V24_20260603.pdf": 691,
+    "dbo.sql; 08-HDW-血库数据采集接口规范(三方)-V24_20260422.pdf": 929,
+    "dbo.sql; 10-HDW-检查数据采集接口规范(三方)-V24_20260408.pdf": 993,
+    "dbo.sql; 25-HDW-急诊急救信息采集接口规范(三方)-V24_20250319.pdf": 919,
+    "dbo.sql; 20-HDW-医院感染综合接口规范(三方)-V24_20260513.pdf": 831,
+    "dbo.sql; 22-HDW-DRGS首页信息采集接口规范(三方)-V24_20260520.pdf": 528,
+    "dbo.sql; 40-HDW-患者随访信息采集接口规范(三方)-V24_20260520.pdf": 740,
+    "dbo.sql; 09 质量指标-消化内镜专项.pdf": 188,
+    "dbo.sql; 41 质量指标-超声检查专项.pdf": 101,
+    "dbo.sql; 05 质量指标-放射检查专项.pdf": 47,
+    "dbo.sql; 23 质量指标-营养学专项.pdf": 164,
+    "dbo.sql; 28-HDW-处方点评信息采集接口规范-V24_20260513.pdf": 580,
+    "dbo.sql; 31 质量指标-肾病专业.pdf": 345
+  },
+  "files": {
+    "fields_jsonl": "third_party_business_metadata.fields.jsonl",
+    "tables_jsonl": "third_party_business_metadata.tables.jsonl",
+    "table_index_json": "third_party_business_metadata.table_index.json",
+    "column_index_json": "third_party_business_metadata.column_index.json",
+    "relation_index_json": "third_party_business_metadata.relation_index.json",
+    "result_table_index_json": "third_party_business_metadata.result_table_index.json",
+    "readme_md": "README.md"
+  }
+}

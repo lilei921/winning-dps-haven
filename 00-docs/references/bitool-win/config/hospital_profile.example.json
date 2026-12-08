@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "hospital_key": "example",
+  "time_fields": {
+    "snapshot": "SNAPSHOT_AT",
+    "increment": "INCREMENTTIME"
+  },
+  "intermediate_library": {
+    "patterns": ["CIS56_TEST.", "WIN60_", "*_TEST"]
+  },
+  "source_sql": {
+    "optional_tables": ["DWS_EXAMPLE_OPTIONAL"],
+    "optional_patterns": ["*_TMP", "*_TEST"]
+  },
+  "dim_tables": {
+    "forbidden_patterns": ["DIM_*"]
+  }
+}

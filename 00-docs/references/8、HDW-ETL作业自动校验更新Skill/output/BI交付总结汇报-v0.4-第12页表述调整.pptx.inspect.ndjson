@@ -1,0 +1,1091 @@
+{"kind":"deck","id":"pr/cu522i","name":"Deck"}
+{"kind":"layout","layoutId":"/ppt/slideMasters/slideMaster1.xml","name":"","type":"master"}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout1.xml","name":"1_封面","placeholders":[{"name":"body","type":"body","textPreview":"项目汇报标题"},{"name":"body","type":"body","textPreview":"汇报人：卫宁健康"},{"name":"body","type":"body","textPreview":"2025年1月1日"},{"name":"body","type":"body","textPreview":"卫宁医院"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout2.xml","name":"四行文字","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout3.xml","name":"五行文字","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout4.xml","name":"内页","type":"title","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout5.xml","name":"封底","placeholders":[{"name":"body","type":"body","textPreview":"谢谢观看"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout6.xml","name":"1_封底","placeholders":[{"name":"body","type":"body","textPreview":"xxxxx"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout7.xml","name":"纯色过渡"}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout8.xml","name":"1行文字","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout9.xml","name":"2行文字","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout10.xml","name":"3行文字","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"}]}
+{"kind":"slide","id":"sl/y90nupkv","slide":1,"title":"BI交付总结汇报","textShapes":2}
+{"kind":"textbox","id":"sh/ipovexwn","slide":1,"name":"文本占位符 15","placeholder":"body","text":"BI交付总结汇报","textPreview":"BI交付总结汇报","textChars":8,"textLines":1,"bbox":[55,266.53,1169.93,140.87]}
+{"kind":"textbox","id":"sh/sfqdkrep","slide":1,"name":"文本占位符 17","placeholder":"body","text":"2026年9月30日","textPreview":"2026年9月30日","textChars":10,"textLines":1,"bbox":[0,0,0,0]}
+{"kind":"notes","id":"nt/y90nupkv","slide":1,"text":""}
+{"kind":"slide","id":"sl/hwbqtkby","slide":2,"title":"为什么要做治理前置","textShapes":11}
+{"kind":"textbox","id":"sh/9072xkry","slide":2,"name":"TextBox 1","text":"为什么要做治理前置","textPreview":"为什么要做治理前置","textChars":9,"textLines":1,"bbox":[42.24,9.6,1152,51.84]}
+{"kind":"shape","id":"sh/ozy1ofad","slide":2,"name":"Rounded Rectangle 2","bbox":[42.24,69.12,470.4,32.64]}
+{"kind":"textbox","id":"sh/b29kza94","slide":2,"name":"TextBox 3","text":"  现象 · 质量指标交付现状","textPreview":"现象 · 质量指标交付现状","textChars":15,"textLines":1,"bbox":[42.24,75.77,470.4,19.33]}
+{"kind":"shape","id":"sh/a10jqpsj","slide":2,"name":"Rectangle 4","bbox":[42.24,111.36,1195.2,71.04]}
+{"kind":"textbox","id":"sh/w3i1sfa9","slide":2,"name":"TextBox 6","text":"× 大量依赖补录 \n质量指标2025版本：共计2242个指标447个走补录实现。","textPreview":"× 大量依赖补录  | 质量指标2025版本：共计2242个指标447个走补录实现。","textChars":40,"textLines":2,"bbox":[59.52,126.78,1160.64,40.2]}
+{"kind":"shape","id":"sh/r65knqtk","slide":2,"name":"Rectangle 7","bbox":[42.24,190.08,1195.2,71.04]}
+{"kind":"textbox","id":"sh/ove9o7yd","slide":2,"name":"TextBox 9","text":"× 口径配置、调试复杂\n指标口径计算需现场调试配置、操作过于复杂：ODR的出数依赖公共口径配置、DWS解析、ADS解析三处配置，不能批量处理和复制。","textPreview":"× 口径配置、调试复杂 | 指标口径计算需现场调试配置、操作过于复杂：ODR的出数依赖公共口径配置、DWS解析、ADS解析三处配置，不能批量处理和复制。","textChars":74,"textLines":2,"bbox":[59.52,205.5,1160.64,40.2]}
+{"kind":"shape","id":"sh/9wnqhczy","slide":2,"name":"Rectangle 10","bbox":[42.24,268.8,1195.2,71.04]}
+{"kind":"textbox","id":"sh/nu58f2hs","slide":2,"name":"TextBox 12","text":"× 指标体系缺少派生层和标签定义\n指标体系仅包含原子、复合，缺少派生指标定义——指标定义、引用混乱：同一业务语义不同计算方式。","textPreview":"× 指标体系缺少派生层和标签定义 | 指标体系仅包含原子、复合，缺少派生指标定义——指标定义、引用混乱：同一业务语义不同计算方式。","textChars":63,"textLines":2,"bbox":[59.52,284.22,1160.64,40.2]}
+{"kind":"shape","id":"sh/wjy9sry9","slide":2,"name":"Rounded Rectangle 13","bbox":[42.24,353.28,681.6,32.64]}
+{"kind":"textbox","id":"sh/xk7qlczu","slide":2,"name":"TextBox 14","text":"  根因 · 指标过于复杂 —— 从业务本身看","textPreview":"根因 · 指标过于复杂 —— 从业务本身看","textChars":23,"textLines":1,"bbox":[42.24,359.93,681.6,19.33]}
+{"kind":"shape","id":"sh/ahwrqhgj","slide":2,"name":"Rectangle 15","bbox":[42.24,393.6,1195.2,201.6]}
+{"kind":"shape","id":"sh/bip8jmho","slide":2,"name":"Rectangle 16","bbox":[42.24,393.6,1195.2,34.56]}
+{"kind":"textbox","id":"sh/cnupgny5","slide":2,"name":"TextBox 17","text":"指标实例 · 转移性激素敏感性前列腺癌患者首次抗肿瘤药物治疗采用一线方案率 —— 一条指标，三重业务判定","textPreview":"指标实例 · 转移性激素敏感性前列腺癌患者首次抗肿瘤药物治疗采用一线方案率 —— 一条指标，三重业务判定","textChars":52,"textLines":1,"bbox":[57.6,402.01,1164.48,17.73]}
+{"kind":"shape","id":"sh/do3q9szq","slide":2,"name":"Rectangle 18","bbox":[53.76,437.76,578.11,97.92]}
+{"kind":"textbox","id":"sh/s72xofmh","slide":2,"name":"TextBox 20","text":"患者识别复杂（分母）\n谁算\"首次药物治疗的转移性激素敏感性前列腺癌患者\"？——病案首页诊断编码须按主诊断、其他诊断两组清单组合匹配（C61或C68.800x003 × Z51.1系列十余个编码），\"TNM分期=M1\"，启动首次ADT治疗后睾酮下降到50以下且PSA下降超过50%。同时\"首次药物治疗=是\"，还需考虑院外治疗的情况。一条分母定义，横跨病案首页、检验、EMR等多个系统。","textPreview":"患者识别复杂（分母） | 谁算\"首次药物治疗的转移性激素敏感性前列腺癌患者\"？——病案首页诊断编码须按主诊断、其他诊断两组清单组合匹配（C61或C68.800x003 × Z51.1系列十余个编码），\"TNM分期=M1\"，启动首次ADT治疗后睾酮下降到50以下且PSA下降超...","textChars":191,"textLines":2,"bbox":[73.98,448.11,537.67,77.21]}
+{"kind":"shape","id":"sh/76twva5c","slide":2,"name":"Rectangle 21","bbox":[647.81,437.76,578.11,97.92]}
+{"kind":"textbox","id":"sh/hcvy14ne","slide":2,"name":"TextBox 23","text":"治疗判定复杂（分子）\n什么算\"一线方案\"？——指南推荐以去势治疗（ADT）为基础，联合阿比特龙（+泼尼松）、恩扎卢胺、阿帕他胺等新型内分泌药，或联合多西他赛化疗——须从药物医嘱逐患者识别药物组合是否落在推荐方案内。","textPreview":"治疗判定复杂（分子） | 什么算\"一线方案\"？——指南推荐以去势治疗（ADT）为基础，联合阿比特龙（+泼尼松）、恩扎卢胺、阿帕他胺等新型内分泌药，或联合多西他赛化疗——须从药物医嘱逐患者识别药物组合是否落在推荐方案内。","textChars":107,"textLines":2,"bbox":[666.03,456.61,537.67,47.74]}
+{"kind":"shape","id":"sh/p0vy54na","slide":2,"name":"Rectangle 27","bbox":[53.76,543.36,1172.16,42.24]}
+{"kind":"textbox","id":"sh/4zmxwzmp","slide":2,"name":"TextBox 28","text":"复杂性来源：不是技术问题，而是临床业务规则本身——编码枚举与组合 × 指南方案界定 × 多源文本与医嘱判定多重叠加","textPreview":"复杂性来源：不是技术问题，而是临床业务规则本身——编码枚举与组合 × 指南方案界定 × 多源文本与医嘱判定多重叠加","textChars":57,"textLines":1,"bbox":[67.2,556.34,1145.28,16.28]}
+{"kind":"shape","id":"sh/onydsbmd","slide":2,"name":"Rectangle 31","bbox":[42.24,620.16,1195.2,48]}
+{"kind":"textbox","id":"sh/9o7ulg3y","slide":2,"name":"TextBox 32","text":"所以做标签前置：TAG 既是派生定义的统一载体、又是复杂判定的唯一实现——固化进公版，复杂只实现一次","textPreview":"所以做标签前置：TAG 既是派生定义的统一载体、又是复杂判定的唯一实现——固化进公版，复杂只实现一次","textChars":50,"textLines":1,"bbox":[61.44,634.19,1156.8,19.93]}
+{"kind":"notes","id":"nt/hwbqtkby","slide":2,"text":""}
+{"kind":"slide","id":"sl/ofy9wn61","slide":3,"title":"关键措施：业务标签前置","textShapes":23}
+{"kind":"textbox","id":"sh/cza94vmx","slide":3,"name":"TextBox 1","text":"关键措施：业务标签前置","textPreview":"关键措施：业务标签前置","textChars":11,"textLines":1,"bbox":[42.24,9.6,1152,51.84]}
+{"kind":"textbox","id":"sh/d0jax03i","slide":3,"name":"TextBox 2","text":"标签设计一举补齐两层：派生指标的统一定义载体 + 复杂判定的唯一实现载体——固化到 ODS→HDW 一段ETL、随公版发版，复杂只实现一次。","textPreview":"标签设计一举补齐两层：派生指标的统一定义载体 + 复杂判定的唯一实现载体——固化到 ODS→HDW 一段ETL、随公版发版，复杂只实现一次。","textChars":70,"textLines":1,"bbox":[42.24,92.52,1195.2,15.33]}
+{"kind":"shape","id":"sh/298ryl4v","slide":3,"name":"Rectangle 3","bbox":[42.24,138.91,589.92,259.2]}
+{"kind":"shape","id":"sh/3ah8rqlg","slide":3,"name":"Rectangle 4","bbox":[42.24,138.91,589.92,34.56]}
+{"kind":"textbox","id":"sh/obq90bml","slide":3,"name":"TextBox 5","text":"TAG 设计（复杂业务判定 → 标准标签+原子指标（出院人次）","textPreview":"TAG 设计（复杂业务判定 → 标准标签+原子指标（出院人次）","textChars":31,"textLines":1,"bbox":[57.6,147.32,559.2,17.73]}
+{"kind":"shape","id":"sh/pcjqtg36","slide":3,"name":"Rectangle 6","bbox":[55.68,183.07,563.04,82.56]}
+{"kind":"textbox","id":"sh/n6ls3alk","slide":3,"name":"TextBox 8","text":"TAG:转移性激素敏感性前列腺癌=是（分母构件）\n按业务规则翻译：病案首页诊断编码须按主诊断、其他诊断两组清单组合匹配（C61或C68.800x003 × Z51.1系列十余个编码），\"TNM分期=M1\"，启动首次ADT治疗后睾酮下降到50以下且PSA下降超过50%。同时\"首次药物治疗=是\" 。","textPreview":"TAG:转移性激素敏感性前列腺癌=是（分母构件） | 按业务规则翻译：病案首页诊断编码须按主诊断、其他诊断两组清单组合匹配（C61或C68.800x003 × Z51.1系列十余个编码），\"TNM分期=M1\"，启动首次ADT治疗后睾酮下降到50以下且PSA下降超过50%。同...","textChars":148,"textLines":2,"bbox":[71.04,190.02,536.16,68.66]}
+{"kind":"shape","id":"sh/n2l4fq98","slide":3,"name":"Rectangle 9","bbox":[55.68,273.31,563.04,82.56]}
+{"kind":"textbox","id":"sh/943mhgre","slide":3,"name":"TextBox 11","text":"TAG:采用一线方案=是（分子构件）\n按业务规则翻译：从药物医嘱识别药物组合——去势（ADT）基础联合阿比特龙（+泼尼松）/恩扎卢胺/阿帕他胺，或联合多西他赛化疗，落在《前列腺癌诊疗指南（2022年版）》一线推荐方案内才打标。","textPreview":"TAG:采用一线方案=是（分子构件） | 按业务规则翻译：从药物医嘱识别药物组合——去势（ADT）基础联合阿比特龙（+泼尼松）/恩扎卢胺/阿帕他胺，或联合多西他赛化疗，落在《前列腺癌诊疗指南（2022年版）》一线推荐方案内才打标。","textChars":113,"textLines":2,"bbox":[71.04,289.42,536.16,50.33]}
+{"kind":"textbox","id":"sh/83ulovat","slide":3,"name":"TextBox 12","text":"一线方案率 = Σ(TAG:采用一线方案) ÷ Σ(TAG:转移性激素敏感性前列腺癌)　","textPreview":"一线方案率 = Σ(TAG:采用一线方案) ÷ Σ(TAG:转移性激素敏感性前列腺癌)","textChars":44,"textLines":1,"bbox":[55.68,368.23,563.04,13.67]}
+{"kind":"shape","id":"sh/v6l4jq94","slide":3,"name":"Rectangle 13","bbox":[647.52,138.91,589.92,259.2]}
+{"kind":"shape","id":"sh/a5c3ql8z","slide":3,"name":"Rectangle 14","bbox":[647.52,138.91,589.92,34.56]}
+{"kind":"textbox","id":"sh/x8nml0ra","slide":3,"name":"TextBox 15","text":"前置固化（ODS→HDW 一段ETL · 随公版发版）","textPreview":"前置固化（ODS→HDW 一段ETL · 随公版发版）","textChars":27,"textLines":1,"bbox":[662.88,138.91,559.2,34.56]}
+{"kind":"shape","id":"sh/w7ulsvqp","slide":3,"name":"Rectangle 16","bbox":[660.96,183.07,563.04,61.44]}
+{"kind":"textbox","id":"sh/i9w3u58v","slide":3,"name":"TextBox 18","text":"判定归一处\n每个标签一个代码段——公版一处编写，全域复用。","textPreview":"判定归一处 | 每个标签一个代码段——公版一处编写，全域复用。","textChars":29,"textLines":2,"bbox":[676.32,196.56,536.16,34.46]}
+{"kind":"shape","id":"sh/e10f2twf","slide":3,"name":"Rectangle 19","bbox":[660.96,252.19,563.04,61.44]}
+{"kind":"textbox","id":"sh/03ix43e5","slide":3,"name":"TextBox 21","text":"链路归一\nDWS只负责明细数据下钻和维度关联、ADS只负责计算结果——多链路重复加工消除。","textPreview":"链路归一 | DWS只负责明细数据下钻和维度关联、ADS只负责计算结果——多链路重复加工消除。","textChars":45,"textLines":2,"bbox":[676.32,265.47,536.16,34.87]}
+{"kind":"shape","id":"sh/14ryd8fq","slide":3,"name":"Rectangle 22","bbox":[660.96,321.31,563.04,61.44]}
+{"kind":"textbox","id":"sh/re9g7yxo","slide":3,"name":"TextBox 24","text":"配置归一\n告别公共口径配置、DWS解析、ADS解析三处现场配置——所有配置在前置脚本里一处定义。","textPreview":"配置归一 | 告别公共口径配置、DWS解析、ADS解析三处现场配置——所有配置在前置脚本里一处定义。","textChars":48,"textLines":2,"bbox":[676.32,334.59,536.16,34.87]}
+{"kind":"shape","id":"sh/sfix03y9","slide":3,"name":"Rectangle 25","bbox":[42.24,407.71,589.92,51.84]}
+{"kind":"textbox","id":"sh/tgry9ofu","slide":3,"name":"TextBox 26","text":"× 旧　判定散落公共口径配置、DWS解析、ADS解析三处——逐项目拼装、逐现场调试、依赖补录。","textPreview":"× 旧　判定散落公共口径配置、DWS解析、ADS解析三处——逐项目拼装、逐现场调试、依赖补录。","textChars":47,"textLines":1,"bbox":[57.6,407.71,559.2,51.84]}
+{"kind":"shape","id":"sh/a9kfadwn","slide":3,"name":"Rectangle 27","bbox":[647.52,407.71,589.92,51.84]}
+{"kind":"textbox","id":"sh/batgjixs","slide":3,"name":"TextBox 28","text":"✓ 新　判定集中一段ETL进公版——一处定义、批量复制、100%可回溯。","textPreview":"✓ 新　判定集中一段ETL进公版——一处定义、批量复制、100%可回溯。","textChars":36,"textLines":1,"bbox":[662.88,407.71,559.2,51.84]}
+{"kind":"shape","id":"sh/l4fi9cza","slide":3,"name":"Rounded Rectangle 29","bbox":[42.2,470.4,402.33,32.64]}
+{"kind":"textbox","id":"sh/k3m1g7yp","slide":3,"name":"TextBox 30","text":"   未能消除业务复杂性，但是标签前置解决了什么","textPreview":"未能消除业务复杂性，但是标签前置解决了什么","textChars":24,"textLines":1,"bbox":[42.2,477.19,402.33,19.32]}
+{"kind":"shape","id":"sh/y14jehgj","slide":3,"name":"Rectangle 32","bbox":[42.24,504.96,390.72,124.8]}
+{"kind":"shape","id":"sh/x0vi5czy","slide":3,"name":"Rectangle 33","bbox":[42.24,504.96,390.72,24]}
+{"kind":"textbox","id":"sh/czmhc7id","slide":3,"name":"TextBox 34","text":"① 判定从缺口变成品　治\"大量补录·描述与计算不一致\"","textPreview":"① 判定从缺口变成品　治\"大量补录·描述与计算不一致\"","textChars":27,"textLines":1,"bbox":[50.88,504.96,373.44,24]}
+{"kind":"textbox","id":"sh/byd032h8","slide":3,"name":"TextBox 35","text":"× 前置前：大量复杂判定没有预先正确实现过——出数链路有空洞，只能人工补；业务描述写在文档、计算逻辑散在代码，没有唯一答案。","textPreview":"× 前置前：大量复杂判定没有预先正确实现过——出数链路有空洞，只能人工补；业务描述写在文档、计算逻辑散在代码，没有唯一答案。","textChars":62,"textLines":1,"bbox":[50.88,532.8,373.44,49.27]}
+{"kind":"textbox","id":"sh/ax4zax0n","slide":3,"name":"TextBox 36","text":"✓ 前置后：每个判定预先在公版实现、验证、随版下发——链路无空洞，补录消除；标签定义=业务描述与计算逻辑合一。","textPreview":"✓ 前置后：每个判定预先在公版实现、验证、随版下发——链路无空洞，补录消除；标签定义=业务描述与计算逻辑合一。","textChars":55,"textLines":1,"bbox":[50.88,581.76,373.44,32.8]}
+{"kind":"shape","id":"sh/hwzihwzi","slide":3,"name":"Rectangle 37","bbox":[444.48,504.96,390.72,124.8]}
+{"kind":"shape","id":"sh/wv61obyx","slide":3,"name":"Rectangle 38","bbox":[444.48,504.96,390.72,24]}
+{"kind":"textbox","id":"sh/4nuhs7uh","slide":3,"name":"TextBox 39","text":"② 判定从三处变一处　治\"口径配置复杂\"","textPreview":"② 判定从三处变一处　治\"口径配置复杂\"","textChars":20,"textLines":1,"bbox":[453.12,504.96,373.44,24]}
+{"kind":"textbox","id":"sh/po3ilcvm","slide":3,"name":"TextBox 40","text":"× 前置前：判定摊在公共口径配置、DWS解析、ADS解析三处现场——每个现场重新配、重新对，不能批量处理和复制。","textPreview":"× 前置前：判定摊在公共口径配置、DWS解析、ADS解析三处现场——每个现场重新配、重新对，不能批量处理和复制。","textChars":56,"textLines":1,"bbox":[453.12,532.8,373.44,32.8]}
+{"kind":"textbox","id":"sh/21szqxcb","slide":3,"name":"TextBox 41","text":"✓ 前置后：判定只在公版一处（ODS→HDW一段ETL）——现场零配置，随版本全域下发，可批量处理和复制。","textPreview":"✓ 前置后：判定只在公版一处（ODS→HDW一段ETL）——现场零配置，随版本全域下发，可批量处理和复制。","textChars":53,"textLines":1,"bbox":[453.12,581.76,373.44,32.8]}
+{"kind":"shape","id":"sh/32l0j2dw","slide":3,"name":"Rectangle 42","bbox":[846.72,504.96,390.72,124.8]}
+{"kind":"shape","id":"sh/cruhwrud","slide":3,"name":"Rectangle 43","bbox":[846.72,504.96,390.72,24]}
+{"kind":"textbox","id":"sh/ds3ipcvy","slide":3,"name":"TextBox 44","text":"③ 判定从隐式变有载体　治\"体系缺派生层·改口径全要动\"","textPreview":"③ 判定从隐式变有载体　治\"体系缺派生层·改口径全要动\"","textChars":28,"textLines":1,"bbox":[855.36,504.96,373.44,24]}
+{"kind":"textbox","id":"sh/qpczuhc7","slide":3,"name":"TextBox 45","text":"× 前置前：派生埋在原子指标的整段SQL里——没名字、没唯一定义，同一语义多种算法。","textPreview":"× 前置前：派生埋在原子指标的整段SQL里——没名字、没唯一定义，同一语义多种算法。","textChars":42,"textLines":1,"bbox":[855.36,532.8,373.44,32.8]}
+{"kind":"textbox","id":"sh/rql0nmds","slide":3,"name":"TextBox 46","text":"✓ 前置后：TAG=派生统一定义载体（前列腺癌患者数=出院人次×TAG:转移性激素敏感性前列腺癌）——一次定义、全域引用；改口径只动一处TAG，下游复合自动继承。","textPreview":"✓ 前置后：TAG=派生统一定义载体（前列腺癌患者数=出院人次×TAG:转移性激素敏感性前列腺癌）——一次定义、全域引用；改口径只动一处TAG，下游复合自动继承。","textChars":81,"textLines":1,"bbox":[855.36,581.76,373.44,49.27]}
+{"kind":"shape","id":"sh/0ve10ru9","slide":3,"name":"Rectangle 47","bbox":[42.24,633.6,1195.2,53.76]}
+{"kind":"textbox","id":"sh/1wnitwvu","slide":3,"name":"TextBox 48","text":"地基之上，要有效推广和降低交付时长，还要做什么——","textPreview":"地基之上，要有效推广和降低交付时长，还要做什么——","textChars":25,"textLines":1,"bbox":[57.6,652.81,1164.48,15.33]}
+{"kind":"notes","id":"nt/ofy9wn61","slide":3,"text":""}
+{"kind":"slide","id":"sl/jyx0ra1s","slide":4,"title":"尚需解决的5大问题","textShapes":12}
+{"kind":"textbox","id":"sh/1cj2d8b6","slide":4,"name":"标题 1","placeholder":"title","text":"尚需解决的5大问题","textPreview":"尚需解决的5大问题","textChars":9,"textLines":1,"bbox":[0,0,0,0]}
+{"kind":"textbox","id":"sh/0ba143al","slide":4,"name":"文本框 2","text":"2026年10月之前，质量指标治理前置完成2家试点，验证了前置功能的可落地性，但从批量推广角度尚有一定差距，影响批量推广关键因素主要有以下5个方面：","textPreview":"2026年10月之前，质量指标治理前置完成2家试点，验证了前置功能的可落地性，但从批量推广角度尚有一定差距，影响批量推广关键因素主要有以下5个方面：","textChars":74,"textLines":1,"bbox":[24.97,77.47,1185.82,35.35]}
+{"kind":"shape","id":"sh/ql8jytsj","slide":4,"name":"矩形 4","bbox":[-0.6,193,1280.6,393.93]}
+{"kind":"textbox","id":"sh/sna103ap","slide":4,"name":"矩形 6","text":"质量指标前置改动，未正式发布。研发质量尚在逐指标的验证和优化阶段。\n完成体系和链路的重构后，原有指标管理、交付工具等功能点待完善并优化。\n产品配套交付文档存在质量问题，需要进行补齐和内容优化","textPreview":"质量指标前置改动，未正式发布。研发质量尚在逐指标的验证和优化阶段。 | 完成体系和链路的重构后，原有指标管理、交付工具等功能点待完善并优化。 | 产品配套交付文档存在质量问题，需要进行补齐和内容优化","textChars":95,"textLines":3,"bbox":[91.91,232.58,518.82,166.66]}
+{"kind":"shape","id":"sh/ih8ju9sn","slide":4,"name":"任意多边形: 形状 14","bbox":[91.3,164.24,395.19,68.87]}
+{"kind":"textbox","id":"sh/kbm987y5","slide":4,"name":"文本框 9","text":"1、治理前移尚未达到发版质量","textPreview":"1、治理前移尚未达到发版质量","textChars":14,"textLines":1,"bbox":[102.98,186.44,375.88,28.93]}
+{"kind":"textbox","id":"sh/i94r6xgz","slide":4,"name":"矩形 11","text":"原有标准化产品体系中的运营决策、三级公立医院绩效考核仍在前置改动过程中\n地方版质量三级评审要求持续加码，地方版本新增指标仍需不断开发","textPreview":"原有标准化产品体系中的运营决策、三级公立医院绩效考核仍在前置改动过程中 | 地方版质量三级评审要求持续加码，地方版本新增指标仍需不断开发","textChars":66,"textLines":2,"bbox":[642.04,232.58,518.82,166.66]}
+{"kind":"shape","id":"sh/w72947yt","slide":4,"name":"任意多边形: 形状 14","bbox":[641.43,164.24,395.19,68.87]}
+{"kind":"textbox","id":"sh/x8vaxsfe","slide":4,"name":"文本框 14","text":"2、全量指标范围尚未完成适配改动","textPreview":"2、全量指标范围尚未完成适配改动","textChars":16,"textLines":1,"bbox":[653.11,186.44,375.88,28.93]}
+{"kind":"textbox","id":"sh/v6tsv2xo","slide":4,"name":"矩形 16","text":"AI全流程开发工具尚在验证打磨阶段\n现场需求→中心端开发机制及升级模式仍在研发\n多来源前置脚本管理和历史项目经验回流","textPreview":"AI全流程开发工具尚在验证打磨阶段 | 现场需求→中心端开发机制及升级模式仍在研发 | 多来源前置脚本管理和历史项目经验回流","textChars":58,"textLines":3,"bbox":[455.18,473.82,392.02,113.09]}
+{"kind":"shape","id":"sh/h4fa9wfy","slide":4,"name":"任意多边形: 形状 14","bbox":[454.72,427.45,335.81,46.73]}
+{"kind":"textbox","id":"sh/p0batw72","slide":4,"name":"文本框 19","text":"4、中心指标知识库尚在丰富和完善阶段","textPreview":"4、中心指标知识库尚在丰富和完善阶段","textChars":18,"textLines":1,"bbox":[463.54,437.78,347.56,29.08]}
+{"kind":"textbox","id":"sh/et0reh8f","slide":4,"name":"矩形 26","text":"已发布60版本的2604、2505小版本升级路径\n5x数据中心升级60版本升级路径\n未来升级模式的规划","textPreview":"已发布60版本的2604、2505小版本升级路径 | 5x数据中心升级60版本升级路径 | 未来升级模式的规划","textChars":51,"textLines":3,"bbox":[868.44,468.75,392.02,113.09]}
+{"kind":"shape","id":"sh/sri9s7q9","slide":4,"name":"任意多边形: 形状 14","bbox":[867.99,422.38,298.61,46.73]}
+{"kind":"textbox","id":"sh/ilwf69kv","slide":4,"name":"文本框 29","text":"5、老用户未形成标化升级模式","textPreview":"5、老用户未形成标化升级模式","textChars":14,"textLines":1,"bbox":[876.81,432.79,284.02,28.93]}
+{"kind":"textbox","id":"sh/3ytsrmpw","slide":4,"name":"矩形 21","text":"5X业务系统兼容适配改动刚刚启动，尚未形成一体化产品交付。\n核心三方的解析知识库需要基于标签知识库持续完善","textPreview":"5X业务系统兼容适配改动刚刚启动，尚未形成一体化产品交付。 | 核心三方的解析知识库需要基于标签知识库持续完善","textChars":53,"textLines":2,"bbox":[28.44,474.49,392.02,113.09]}
+{"kind":"shape","id":"sh/1wbapc7q","slide":4,"name":"任意多边形: 形状 14","bbox":[27.99,428.12,298.61,46.73]}
+{"kind":"textbox","id":"sh/gv29g7q5","slide":4,"name":"文本框 24","text":"3、系统集成仍在起步阶段","textPreview":"3、系统集成仍在起步阶段","textChars":12,"textLines":1,"bbox":[36.81,438.53,284.02,28.93]}
+{"kind":"notes","id":"nt/jyx0ra1s","slide":4,"text":"范围和生态系统集成分开讲，，主流三方"}
+{"kind":"slide","id":"sl/i107q5of","slide":5,"title":"指标类产品推广与交付考核指标及整体完成情况","textShapes":13}
+{"kind":"textbox","id":"sh/dgbulwnm","slide":5,"name":"标题 1","placeholder":"title","text":"指标类产品推广与交付考核指标及整体完成情况","textPreview":"指标类产品推广与交付考核指标及整体完成情况","textChars":21,"textLines":1,"bbox":[0,0,0,0]}
+{"kind":"textbox","id":"sh/yhkbe1o7","slide":5,"name":"文本框 4","text":"为支撑 质量指标从试点走向全面推广，针对影响批量推广的5个关键因素，设定 26~27 年为考核周期，逐一制定五大目标并系统推进落地。后续仍有诸多工作需持续推进、优化完善。","textPreview":"为支撑 质量指标从试点走向全面推广，针对影响批量推广的5个关键因素，设定 26~27 年为考核周期，逐一制定五大目标并系统推进落地。后续仍有诸多工作需持续推进、优化完善。","textChars":85,"textLines":1,"bbox":[24.97,77.47,1185.82,67.73]}
+{"kind":"shape","id":"sh/l4bupwny","slide":5,"name":"矩形: 圆角 22","bbox":[72.67,191.33,348.93,190.87]}
+{"kind":"shape","id":"sh/032tgr6d","slide":5,"name":"矩形: 圆角 33","bbox":[465.53,191.33,348.93,190.87]}
+{"kind":"shape","id":"sh/n6dcr65o","slide":5,"name":"矩形: 圆角 44","bbox":[858.4,191.33,348.93,190.87]}
+{"kind":"shape","id":"sh/m5kbi1oj","slide":5,"name":"矩形: 圆角 55","bbox":[661.93,428.53,348.93,190.87]}
+{"kind":"shape","id":"sh/x4vedgvm","slide":5,"name":"矩形: 圆角 2","bbox":[72.67,191.07,348.93,190.87]}
+{"kind":"textbox","id":"sh/ahkvi1cb","slide":5,"name":"任意多边形: 形状 28","text":"目标一：治理前移版本完整度","textPreview":"目标一：治理前移版本完整度","textChars":13,"textLines":1,"bbox":[114.67,178.73,264.94,51.44]}
+{"kind":"shape","id":"sh/v2twb6dw","slide":5,"name":"等腰三角形 12","bbox":[103.13,178.73,11.59,12.61]}
+{"kind":"shape","id":"sh/k7mxovud","slide":5,"name":"等腰三角形 13","bbox":[379.6,178.73,11.59,12.61]}
+{"kind":"shape","id":"sh/58vehgvy","slide":5,"name":"矩形: 圆角 14","bbox":[465.53,191.07,348.93,190.87]}
+{"kind":"textbox","id":"sh/i54fmlc7","slide":5,"name":"任意多边形: 形状 36","text":"目标二：产品内容覆盖度","textPreview":"目标二：产品内容覆盖度","textChars":11,"textLines":1,"bbox":[498.38,178.73,283.22,51.44]}
+{"kind":"shape","id":"sh/j6dwfqds","slide":5,"name":"等腰三角形 16","bbox":[486.79,178.73,11.59,12.61]}
+{"kind":"shape","id":"sh/sb6xsvu9","slide":5,"name":"等腰三角形 17","bbox":[781.61,178.73,11.59,12.61]}
+{"kind":"shape","id":"sh/tcfel0vu","slide":5,"name":"矩形: 圆角 18","bbox":[858.4,191.07,348.93,190.87]}
+{"kind":"textbox","id":"sh/hgrmpwj2","slide":5,"name":"任意多边形: 形状 43","text":"目标三：系统集成覆盖度","textPreview":"目标三：系统集成覆盖度","textChars":11,"textLines":1,"bbox":[900.4,178.73,264.94,51.44]}
+{"kind":"shape","id":"sh/gfi5grih","slide":5,"name":"等腰三角形 20","bbox":[888.8,178.73,11.59,12.61]}
+{"kind":"shape","id":"sh/fe94nm1w","slide":5,"name":"等腰三角形 21","bbox":[1165.33,178.73,11.59,12.61]}
+{"kind":"shape","id":"sh/ud0ne10b","slide":5,"name":"矩形: 圆角 22","bbox":[661.93,428.27,348.93,190.87]}
+{"kind":"textbox","id":"sh/pkr6tgjy","slide":5,"name":"任意多边形: 形状 58","text":"目标五：老用户快速升级能力","textPreview":"目标五：老用户快速升级能力","textChars":13,"textLines":1,"bbox":[694.78,415.93,283.23,51.44]}
+{"kind":"shape","id":"sh/4ji5kbid","slide":5,"name":"等腰三角形 24","bbox":[683.19,415.93,11.59,12.61]}
+{"kind":"shape","id":"sh/3i94r61s","slide":5,"name":"等腰三角形 25","bbox":[978.01,415.93,11.59,12.61]}
+{"kind":"textbox","id":"sh/vu5kbihc","slide":5,"name":"文本框 30","text":"完成质量指标前置改造验证优化，完善体系链路重构后的指标管理、交付工具能力，补齐并优化产品配套交付文档，保障质量指标60环境下的稳定落地。","textPreview":"完成质量指标前置改造验证优化，完善体系链路重构后的指标管理、交付工具能力，补齐并优化产品配套交付文档，保障质量指标60环境下的稳定落地。","textChars":68,"textLines":1,"bbox":[78.46,235.08,348.93,125.87]}
+{"kind":"textbox","id":"sh/wve1knyx","slide":5,"name":"文本框 31","text":"完成原有标准化产品体系（运营决策、三级公立医院绩效考核）前置改动\n持续完善地方版质量三级评审新增指标\n","textPreview":"完成原有标准化产品体系（运营决策、三级公立医院绩效考核）前置改动 | 持续完善地方版质量三级评审新增指标 |","textChars":51,"textLines":3,"bbox":[470.67,234.5,348.93,116.33]}
+{"kind":"textbox","id":"sh/ji5kf2ho","slide":5,"name":"文本框 34","text":"开展 5X 业务系统兼容适配改造，实现一体化产品交付\n调研子公司版本有无适配需求","textPreview":"开展 5X 业务系统兼容适配改造，实现一体化产品交付 | 调研子公司版本有无适配需求","textChars":40,"textLines":2,"bbox":[858.4,232.29,348.93,102.2]}
+{"kind":"textbox","id":"sh/e1sjatgz","slide":5,"name":"文本框 37","text":"梳理 60版本及 5X 数据中心向治理前置版本的升级路径，完成老用户标准化升级模式规划。\n\n","textPreview":"梳理 60版本及 5X 数据中心向治理前置版本的升级路径，完成老用户标准化升级模式规划。 |  |","textChars":46,"textLines":3,"bbox":[670.57,472.27,348.93,136.67]}
+{"kind":"textbox","id":"sh/fid07u98","slide":5,"name":"Rectangle 39","text":"五大目标逐一化解五大关键因素：产品就绪（目标一、二）→ 中心端赋能（目标三）→ 规模化交付（目标四五），支撑治理前置从试点走向批量推广。","textPreview":"五大目标逐一化解五大关键因素：产品就绪（目标一、二）→ 中心端赋能（目标三）→ 规模化交付（目标四五），支撑治理前置从试点走向批量推广。","textChars":68,"textLines":1,"bbox":[42.24,668.16,1194.24,40.32]}
+{"kind":"shape","id":"sh/cf2tcr61","slide":5,"name":"矩形: 圆角 44","bbox":[210.93,428.27,348.93,190.87]}
+{"kind":"shape","id":"sh/z2tcnm5s","slide":5,"name":"矩形: 圆角 18","bbox":[210.93,428,348.93,190.87]}
+{"kind":"textbox","id":"sh/w32dkbuh","slide":5,"name":"任意多边形: 形状 43","text":"目标四：中心端需求管理模式","textPreview":"目标四：中心端需求管理模式","textChars":13,"textLines":1,"bbox":[252.93,415.67,264.94,51.44]}
+{"kind":"shape","id":"sh/2h0ni107","slide":5,"name":"等腰三角形 26","bbox":[241.33,415.67,11.59,12.61]}
+{"kind":"shape","id":"sh/5o7mhcju","slide":5,"name":"等腰三角形 27","bbox":[517.87,415.67,11.59,12.61]}
+{"kind":"textbox","id":"sh/kny587i9","slide":5,"name":"文本框 28","text":"推进中心指标知识库建设，完成 AI 全流程开发工具效率打磨，落地现场需求到中心端开发与升级机制，搭建多来源前置脚本管理及经验回流机制。","textPreview":"推进中心指标知识库建设，完成 AI 全流程开发工具效率打磨，落地现场需求到中心端开发与升级机制，搭建多来源前置脚本管理及经验回流机制。","textChars":67,"textLines":1,"bbox":[210.93,469.38,348.93,125.87]}
+{"kind":"notes","id":"nt/i107q5of","slide":5,"text":""}
+{"kind":"slide","id":"sl/x8f69ofe","slide":6,"title":"交付考核达标总体计划","textShapes":41}
+{"kind":"textbox","id":"sh/yhg7epsj","slide":6,"name":"TextBox 1","text":"交付考核达标总体计划","textPreview":"交付考核达标总体计划","textChars":10,"textLines":1,"bbox":[42.24,17.01,1152,29.07]}
+{"kind":"shape","id":"sh/zi98nu94","slide":6,"name":"Rounded Rectangle 2","bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/87ipkzal","slide":6,"name":"TextBox 3","text":"总体计划 · 路线图","textPreview":"总体计划 · 路线图","textChars":10,"textLines":1,"bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"shape","id":"sh/ml07i9sv","slide":6,"name":"Rectangle 5","bbox":[42.24,94.08,1195.2,38.4]}
+{"kind":"textbox","id":"sh/7m98ru9g","slide":6,"name":"TextBox 6","text":"一个根问题，五步递进解法：产品就绪 → 覆盖全 → 配得齐 → 联得上 → 升得快——考核周期26~27年，五大目标对齐验收时点","textPreview":"一个根问题，五步递进解法：产品就绪 → 覆盖全 → 配得齐 → 联得上 → 升得快——考核周期26~27年，五大目标对齐验收时点","textChars":64,"textLines":1,"bbox":[57.6,105.21,1164.48,16.13]}
+{"kind":"shape","id":"sh/yxc72dwf","slide":6,"name":"Rectangle 78","bbox":[42.24,610.56,1195.2,74.88]}
+{"kind":"textbox","id":"sh/m9szm1kf","slide":6,"name":"TextBox 79","text":"2612本次发布，我们能解决什么：\n① 公版直接出数——2263个指标系统出数率100%、零补录（治“出数难、补录多”）；\n② 现场跑得通、干得快——部署出数率90%、工时1200h→300h（治“部署难、投入大”）；③ 标准产品全体系覆盖——质量指标国家版+运营决策+三级公立医院绩效考核","textPreview":"2612本次发布，我们能解决什么： | ① 公版直接出数——2263个指标系统出数率100%、零补录（治“出数难、补录多”）； | ② 现场跑得通、干得快——部署出数率90%、工时1200h→300h（治“部署难、投入大”）；③ 标准产品全体系覆盖——质量指标国家版+运营决...","textChars":145,"textLines":3,"bbox":[61.44,617.4,1156.8,61.2]}
+{"kind":"shape","id":"sh/na1gf610","slide":6,"name":"Rectangle 80","bbox":[42.24,144,229.82,316.8]}
+{"kind":"shape","id":"sh/8bahobil","slide":6,"name":"Rectangle 81","bbox":[42.24,144,229.82,53.76]}
+{"kind":"textbox","id":"sh/9cjyhgj6","slide":6,"name":"TextBox 82","text":"目标一 · 核心产品完整度","textPreview":"目标一 · 核心产品完整度","textChars":13,"textLines":1,"bbox":[48,144,218.3,53.76]}
+{"kind":"textbox","id":"sh/adszq10r","slide":6,"name":"TextBox 83","text":"“做出来”——治理前置产品就绪","textPreview":"“做出来”——治理前置产品就绪","textChars":15,"textLines":1,"bbox":[48,203.52,218.3,32.64]}
+{"kind":"shape","id":"sh/ve1gj61w","slide":6,"name":"Rectangle 84","bbox":[49.92,241.92,214.46,69.12]}
+{"kind":"textbox","id":"sh/wfahsbih","slide":6,"name":"TextBox 85","text":"1）公版2263个指标出数率100%、零补录","textPreview":"1）公版2263个指标出数率100%、零补录","textChars":22,"textLines":1,"bbox":[55.68,269.75,202.94,13.47]}
+{"kind":"shape","id":"sh/xg3ylgj2","slide":6,"name":"Rectangle 86","bbox":[49.92,318.72,214.46,69.12]}
+{"kind":"textbox","id":"sh/qh8fehk7","slide":6,"name":"TextBox 87","text":"2）60环境部署出数率90%，工时1200h→300h","textPreview":"2）60环境部署出数率90%，工时1200h→300h","textChars":27,"textLines":1,"bbox":[55.68,318.72,202.94,69.12]}
+{"kind":"shape","id":"sh/rihg7m1s","slide":6,"name":"Rectangle 88","bbox":[49.92,410.88,214.46,34.56]}
+{"kind":"textbox","id":"sh/tcn2dk3a","slide":6,"name":"TextBox 89","text":"● 本次发布验收 · 进行中","textPreview":"● 本次发布验收 · 进行中","textChars":14,"textLines":1,"bbox":[48,410.88,218.3,34.56]}
+{"kind":"shape","id":"sh/sbe1kf2p","slide":6,"name":"Rectangle 90","bbox":[283.58,144,229.82,316.8]}
+{"kind":"shape","id":"sh/7a50bal4","slide":6,"name":"Rectangle 91","bbox":[283.58,144,229.82,53.76]}
+{"kind":"textbox","id":"sh/69wji54z","slide":6,"name":"TextBox 92","text":"目标二 · 全产品体系治理前置改动","textPreview":"目标二 · 全产品体系治理前置改动","textChars":17,"textLines":1,"bbox":[289.34,144,218.3,53.76]}
+{"kind":"textbox","id":"sh/h072hk3m","slide":6,"name":"TextBox 93","text":"“覆盖全”——标准产品体系前置改动","textPreview":"“覆盖全”——标准产品体系前置改动","textChars":17,"textLines":1,"bbox":[289.34,213.01,218.3,13.67]}
+{"kind":"shape","id":"sh/gzy1oz21","slide":6,"name":"Rectangle 94","bbox":[291.26,241.92,214.46,69.12]}
+{"kind":"textbox","id":"sh/fy5kfulg","slide":6,"name":"TextBox 95","text":"1）运营决策前置改动（本次发布）\n2）三级公立医院绩效考核（增量发布）","textPreview":"1）运营决策前置改动（本次发布） | 2）三级公立医院绩效考核（增量发布）","textChars":35,"textLines":2,"bbox":[297.02,262.98,202.94,27]}
+{"kind":"shape","id":"sh/udwjmpkv","slide":6,"name":"Rectangle 96","bbox":[291.26,318.72,214.46,69.12]}
+{"kind":"textbox","id":"sh/x43i5032","slide":6,"name":"TextBox 97","text":"2）地方版质量指标增量发布","textPreview":"2）地方版质量指标增量发布","textChars":13,"textLines":1,"bbox":[297.02,346.55,202.94,13.47]}
+{"kind":"shape","id":"sh/w3u1cvmh","slide":6,"name":"Rectangle 98","bbox":[291.26,410.88,214.46,34.56]}
+{"kind":"textbox","id":"sh/5s721cfe","slide":6,"name":"TextBox 99","text":"● 本次发布验收 · 进行中","textPreview":"● 本次发布验收 · 进行中","textChars":14,"textLines":1,"bbox":[289.34,410.88,218.3,34.56]}
+{"kind":"shape","id":"sh/4ry187et","slide":6,"name":"Rectangle 100","bbox":[524.93,144,229.82,316.8]}
+{"kind":"shape","id":"sh/j65kz2x8","slide":6,"name":"Rectangle 101","bbox":[524.93,144,229.82,53.76]}
+{"kind":"textbox","id":"sh/i5wj6xwn","slide":6,"name":"TextBox 102","text":"目标三 · 生态产品覆盖度","textPreview":"目标三 · 生态产品覆盖度","textChars":13,"textLines":1,"bbox":[530.69,144,218.3,53.76]}
+{"kind":"textbox","id":"sh/tw725cfa","slide":6,"name":"TextBox 103","text":"“配得齐”——生态产品一体化交付","textPreview":"“配得齐”——生态产品一体化交付","textChars":16,"textLines":1,"bbox":[530.69,203.52,218.3,32.64]}
+{"kind":"shape","id":"sh/svylc7ep","slide":6,"name":"Rectangle 104","bbox":[532.61,241.92,214.46,69.12]}
+{"kind":"textbox","id":"sh/rupk3mxk","slide":6,"name":"TextBox 105","text":"1）公司5x系统适配","textPreview":"1）公司5x系统适配","textChars":10,"textLines":1,"bbox":[538.37,269.75,202.94,13.47]}
+{"kind":"shape","id":"sh/6tg3ahwz","slide":6,"name":"Rectangle 106","bbox":[532.61,318.72,214.46,69.12]}
+{"kind":"textbox","id":"sh/90n2tsf6","slide":6,"name":"TextBox 107","text":"2）子公司系统的适配调研","textPreview":"2）子公司系统的适配调研","textChars":12,"textLines":1,"bbox":[538.37,346.55,202.94,13.47]}
+{"kind":"shape","id":"sh/8zu10nel","slide":6,"name":"Rectangle 108","bbox":[532.61,410.88,214.46,34.56]}
+{"kind":"textbox","id":"sh/y5szatcj","slide":6,"name":"TextBox 109","text":"● 26~27年 · 按项目推进","textPreview":"● 26~27年 · 按项目推进","textChars":16,"textLines":1,"bbox":[530.69,410.88,218.3,34.56]}
+{"kind":"shape","id":"sh/z6103yd4","slide":6,"name":"Rectangle 110","bbox":[766.27,144,229.82,316.8]}
+{"kind":"shape","id":"sh/k7ahc3u9","slide":6,"name":"Rectangle 111","bbox":[766.27,144,229.82,53.76]}
+{"kind":"textbox","id":"sh/l83i5ovu","slide":6,"name":"TextBox 112","text":"目标四 · 中心端管理模式","textPreview":"目标四 · 中心端管理模式","textChars":13,"textLines":1,"bbox":[772.03,144,218.3,53.76]}
+{"kind":"textbox","id":"sh/m9czetcf","slide":6,"name":"TextBox 113","text":"“联得上”——指标需求经验向中心沉淀","textPreview":"“联得上”——指标需求经验向中心沉淀","textChars":18,"textLines":1,"bbox":[772.03,203.52,218.3,32.64]}
+{"kind":"shape","id":"sh/7al07yd0","slide":6,"name":"Rectangle 114","bbox":[773.95,241.92,214.46,49.92]}
+{"kind":"textbox","id":"sh/8buhg3ul","slide":6,"name":"TextBox 115","text":"1）中心指标知识库：查询下载命中率30%","textPreview":"1）中心指标知识库：查询下载命中率30%","textChars":20,"textLines":1,"bbox":[779.71,241.92,202.94,49.92]}
+{"kind":"shape","id":"sh/9c3i98v6","slide":6,"name":"Rectangle 116","bbox":[773.95,299.52,214.46,49.92]}
+{"kind":"textbox","id":"sh/2d8z29cb","slide":6,"name":"TextBox 117","text":"2）现场需求→中心端开发，AI效率提升70%","textPreview":"2）现场需求→中心端开发，AI效率提升70%","textChars":22,"textLines":1,"bbox":[779.71,299.52,202.94,49.92]}
+{"kind":"shape","id":"sh/nehgvedw","slide":6,"name":"Rectangle 118","bbox":[773.95,357.12,214.46,49.92]}
+{"kind":"textbox","id":"sh/rixw3ato","slide":6,"name":"TextBox 119","text":"3）经验回流：10个已交付现场口径回收","textPreview":"3）经验回流：10个已交付现场口径回收","textChars":19,"textLines":1,"bbox":[779.71,357.12,202.94,49.92]}
+{"kind":"shape","id":"sh/qhovu5s3","slide":6,"name":"Rectangle 120","bbox":[773.95,410.88,214.46,34.56]}
+{"kind":"textbox","id":"sh/dkfe50be","slide":6,"name":"TextBox 121","text":"● 26~27年验收 · 推进中","textPreview":"● 26~27年验收 · 推进中","textChars":16,"textLines":1,"bbox":[772.03,410.88,218.3,34.56]}
+{"kind":"shape","id":"sh/sj6xwfa9","slide":6,"name":"Rectangle 122","bbox":[1007.62,144,229.82,316.8]}
+{"kind":"shape","id":"sh/jedwzqtc","slide":6,"name":"Rectangle 123","bbox":[1007.62,144,229.82,53.76]}
+{"kind":"textbox","id":"sh/id4vqlsr","slide":6,"name":"TextBox 124","text":"目标五 · 老客户快速升级能力","textPreview":"目标五 · 老客户快速升级能力","textChars":15,"textLines":1,"bbox":[1013.38,144,218.3,53.76]}
+{"kind":"textbox","id":"sh/5gve10bi","slide":6,"name":"TextBox 125","text":"“升得快”——规模化交付","textPreview":"“升得快”——规模化交付","textChars":12,"textLines":1,"bbox":[1013.38,203.52,218.3,32.64]}
+{"kind":"shape","id":"sh/4fmdsvax","slide":6,"name":"Rectangle 126","bbox":[1015.3,241.92,214.46,49.92]}
+{"kind":"textbox","id":"sh/nahwbutw","slide":6,"name":"TextBox 127","text":"1）60数据中心小版本迭代升级","textPreview":"1）60数据中心小版本迭代升级","textChars":15,"textLines":1,"bbox":[1021.06,241.92,202.94,49.92]}
+{"kind":"shape","id":"sh/298f2psb","slide":6,"name":"Rectangle 128","bbox":[1015.3,299.52,214.46,49.92]}
+{"kind":"textbox","id":"sh/0jylgnmh","slide":6,"name":"TextBox 129","text":"2）5x数据中心大版本升级","textPreview":"2）5x数据中心大版本升级","textChars":13,"textLines":1,"bbox":[1021.06,299.52,202.94,49.92]}
+{"kind":"shape","id":"sh/lk729sn2","slide":6,"name":"Rectangle 130","bbox":[1015.3,357.12,214.46,49.92]}
+{"kind":"textbox","id":"sh/yhgjed4b","slide":6,"name":"TextBox 131","text":"3）升级效率较26年翻倍、投入降约50%","textPreview":"3）升级效率较26年翻倍、投入降约50%","textChars":20,"textLines":1,"bbox":[1021.06,357.12,202.94,49.92]}
+{"kind":"shape","id":"sh/zipk7i5w","slide":6,"name":"Rectangle 132","bbox":[1015.3,410.88,214.46,34.56]}
+{"kind":"textbox","id":"sh/87ilk7md","slide":6,"name":"TextBox 133","text":"● 27年验收 · 待启动","textPreview":"● 27年验收 · 待启动","textChars":13,"textLines":1,"bbox":[1013.38,410.88,218.3,34.56]}
+{"kind":"shape","id":"sh/98r2dcny","slide":6,"name":"Rectangle 134","bbox":[107.17,491,1137.6,4.32]}
+{"kind":"shape","id":"sh/ml03ix4n","slide":6,"name":"Oval 135","bbox":[180,485.76,9.6,9.6]}
+{"kind":"textbox","id":"sh/n69kb25s","slide":6,"name":"TextBox 136","text":"26年Q3-Q4","textPreview":"26年Q3-Q4","textChars":8,"textLines":1,"bbox":[74.88,503.04,219.84,26.88]}
+{"kind":"shape","id":"sh/wbilo7mp","slide":6,"name":"Rectangle 137","bbox":[74.88,531.84,219.84,59.52]}
+{"kind":"textbox","id":"sh/xcb2hcna","slide":6,"name":"TextBox 138","text":"本次发布收口（目标一、二）：国家版质量核对10/30前、运营决策提测","textPreview":"本次发布收口（目标一、二）：国家版质量核对10/30前、运营决策提测","textChars":34,"textLines":1,"bbox":[80.64,548.3,208.32,26.6]}
+{"kind":"shape","id":"sh/hkj2xsra","slide":6,"name":"Oval 139","bbox":[407.52,485.76,9.6,9.6]}
+{"kind":"textbox","id":"sh/gjal47qp","slide":6,"name":"TextBox 140","text":"2612发版","textPreview":"2612发版","textChars":6,"textLines":1,"bbox":[302.4,503.04,219.84,26.88]}
+{"kind":"shape","id":"sh/vi1kv294","slide":6,"name":"Rectangle 141","bbox":[302.4,531.84,219.84,59.52]}
+{"kind":"textbox","id":"sh/uhs32x8z","slide":6,"name":"TextBox 142","text":"首批指标公版标准发布：2263个出数、9项发布物随版下发","textPreview":"首批指标公版标准发布：2263个出数、9项发布物随版下发","textChars":28,"textLines":1,"bbox":[308.16,531.84,208.32,59.52]}
+{"kind":"shape","id":"sh/tgj2tsre","slide":6,"name":"Oval 143","bbox":[635.04,485.76,9.6,9.6]}
+{"kind":"textbox","id":"sh/8fal0nqt","slide":6,"name":"TextBox 144","text":"27年H1","textPreview":"27年H1","textChars":5,"textLines":1,"bbox":[529.92,509.21,219.84,14.53]}
+{"kind":"shape","id":"sh/7ehkri98","slide":6,"name":"Rectangle 145","bbox":[529.92,531.84,219.84,59.52]}
+{"kind":"textbox","id":"sh/6t83yd8n","slide":6,"name":"TextBox 146","text":"目标一、二验收：出数率、工时根据试点项目进行核定和验收","textPreview":"目标一、二验收：出数率、工时根据试点项目进行核定和验收","textChars":27,"textLines":1,"bbox":[535.68,548.3,208.32,26.6]}
+{"kind":"shape","id":"sh/dc3m5wri","slide":6,"name":"Oval 147","bbox":[862.56,485.76,9.6,9.6]}
+{"kind":"textbox","id":"sh/sbulcrqx","slide":6,"name":"TextBox 148","text":"27 H1","textPreview":"27 H1","textChars":5,"textLines":1,"bbox":[757.44,503.04,219.84,26.88]}
+{"kind":"shape","id":"sh/axoz69of","slide":6,"name":"Rectangle 149","bbox":[757.44,531.84,219.84,59.52]}
+{"kind":"textbox","id":"sh/byx0zep0","slide":6,"name":"TextBox 150","text":"中心端机制成型（目标四）：知识库、需求→中心端开发、经验回流","textPreview":"中心端机制成型（目标四）：知识库、需求→中心端开发、经验回流","textChars":30,"textLines":1,"bbox":[763.2,531.84,208.32,59.52]}
+{"kind":"shape","id":"sh/wz6h8j6l","slide":6,"name":"Oval 151","bbox":[1090.08,485.76,9.6,9.6]}
+{"kind":"textbox","id":"sh/xkfi1o76","slide":6,"name":"TextBox 152","text":"27 H1","textPreview":"27 H1","textChars":5,"textLines":1,"bbox":[984.96,509.21,219.84,14.54]}
+{"kind":"shape","id":"sh/mt4z29oj","slide":6,"name":"Rectangle 153","bbox":[984.96,531.84,219.84,59.52]}
+{"kind":"textbox","id":"sh/nud0vep4","slide":6,"name":"TextBox 154","text":"规模化交付验证（目标五）：升级效率翻倍、投入降约50%","textPreview":"规模化交付验证（目标五）：升级效率翻倍、投入降约50%","textChars":27,"textLines":1,"bbox":[990.72,531.84,208.32,59.52]}
+{"kind":"notes","id":"nt/x8f69ofe","slide":6,"text":""}
+{"kind":"slide","id":"sl/gnmp4jqx","slide":7,"title":"治理前移版本完整度","textShapes":3}
+{"kind":"textbox","id":"sh/dcbud0ra","slide":7,"name":"文本框 2","text":"治理前移版本完整度","textPreview":"治理前移版本完整度","textChars":9,"textLines":1,"bbox":[100.51,230.14,880.52,106.63]}
+{"kind":"textbox","id":"sh/ydkbm5sv","slide":7,"name":"文本框 3","text":"完成质量指标前置改造验证优化，完善体系链路重构后的指标管理、交付工具能力，补齐并优化产品配套交付文档，保障质量指标60环境下的稳定落地。\n指标：\n1）质量指标公版发布指标2263项，测试环境系统出数率达到100%，零补录\n2）全60现场环境，质量指标系统部署出数率达到90%，交付投入工时从1200h降低至300h","textPreview":"完成质量指标前置改造验证优化，完善体系链路重构后的指标管理、交付工具能力，补齐并优化产品配套交付文档，保障质量指标60环境下的稳定落地。 | 指标： | 1）质量指标公版发布指标2263项，测试环境系统出数率达到100%，零补录 | 2）全60现场环境，质量指标系统部署出数...","textChars":157,"textLines":4,"bbox":[100.51,336.77,1098.49,179.2]}
+{"kind":"textbox","id":"sh/kzmdova1","slide":7,"name":"矩形: 圆角 5","text":"目标一","textPreview":"目标一","textChars":3,"textLines":1,"bbox":[114.89,153.41,173.6,50.38]}
+{"kind":"notes","id":"nt/gnmp4jqx","slide":7,"text":""}
+{"kind":"slide","id":"sl/fu1gfa1s","slide":8,"title":"指标1：质量指标公版发布指标2263项，测试环境系统出数率达到100%，零补录","textShapes":14}
+{"kind":"textbox","id":"sh/18byd4zy","slide":8,"name":"TextBox 1","text":"指标1：质量指标公版发布指标2263项，测试环境系统出数率达到100%，零补录","textPreview":"指标1：质量指标公版发布指标2263项，测试环境系统出数率达到100%，零补录","textChars":39,"textLines":1,"bbox":[42.24,7.68,1152,29.07]}
+{"kind":"shape","id":"sh/g72x4zyd","slide":8,"name":"Rounded Rectangle 2","bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/ri9g7uhw","slide":8,"name":"TextBox 3","text":"目标一 · 产品完整度","textPreview":"目标一 · 产品完整度","textChars":11,"textLines":1,"bbox":[988.8,20.07,249.6,19.39]}
+{"kind":"shape","id":"sh/6twve1oz","slide":8,"name":"Rounded Rectangle 22","bbox":[42.24,606.69,124.8,32.64]}
+{"kind":"textbox","id":"sh/5sne5wne","slide":8,"name":"TextBox 23","text":"判定标准和衡量指标","textPreview":"判定标准和衡量指标","textChars":9,"textLines":1,"bbox":[42.24,606.69,124.8,32.64]}
+{"kind":"shape","id":"sh/kredcr6t","slide":8,"name":"Rectangle 24","bbox":[42.24,650.85,1195.2,53.76]}
+{"kind":"textbox","id":"sh/jq5w365o","slide":8,"name":"TextBox 25","text":"① 质量指标公版发布指标2263个系统出数率达到100%；② 零补录。","textPreview":"① 质量指标公版发布指标2263个系统出数率达到100%；② 零补录。","textChars":35,"textLines":1,"bbox":[61.47,660.47,1156.8,44.13]}
+{"kind":"shape","id":"sh/at4vq1kr","slide":8,"name":"Rounded Rectangle 2","bbox":[42.24,76.8,326.4,32.64]}
+{"kind":"textbox","id":"sh/budwj61c","slide":8,"name":"TextBox 3","text":"1、现存指标口径问题及脚本问题","textPreview":"1、现存指标口径问题及脚本问题","textChars":15,"textLines":1,"bbox":[42.24,76.8,326.4,32.64]}
+{"kind":"textbox","id":"sh/kjmdwbit","slide":8,"name":"TextBox 4","text":" 解析质量问题 —— 以肾活检患者术前检查完成率前置脚本为例","textPreview":"解析质量问题 —— 以肾活检患者术前检查完成率前置脚本为例","textChars":30,"textLines":1,"bbox":[384,84.65,853.44,16.93]}
+{"kind":"shape","id":"sh/lkvepgje","slide":8,"name":"Rectangle 5","bbox":[42.24,122.88,220.8,456.96]}
+{"kind":"textbox","id":"sh/yx4vu10n","slide":8,"name":"TextBox 6","text":"LINK BY LINK\n指标实例\n肾活检患者术前检查完成率\n复合 = 术前检查完成的肾活检患者数 ÷ 肾活检患者数（分子、分母均为出院人次的派生指标）\n判定锚点与全集（业务源头）\n· 活检日：手术、操作记录按编码和名称识别，记为锚点\n· 窗口：[活检日-14天, 活检日]\n· 记录：LIS 检验 + PACS 检查，按记录执行时间判定\n· 必需项目全集：血常规、尿常规、肝功能、肾功能、凝血、乙肝、丙肝、梅毒、艾滋、血型、补体C3、IgA、超声、24小时尿蛋白","textPreview":"LINK BY LINK | 指标实例 | 肾活检患者术前检查完成率 | 复合 = 术前检查完成的肾活检患者数 ÷ 肾活检患者数（分子、分母均为出院人次的派生指标） | 判定锚点与全集（业务源头） | · 活检日：手术、操作记录按编码和名称识别，记为锚点 | · 窗口：[活...","textChars":232,"textLines":9,"bbox":[57.6,138.24,190.08,426.24]}
+{"kind":"shape","id":"sh/0n2dkr2p","slide":8,"name":"Rectangle 7","bbox":[278.4,122.88,959.25,456.96]}
+{"kind":"shape","id":"sh/1obudcju","slide":8,"name":"Rectangle 8","bbox":[278.4,122.88,959.25,44.14]}
+{"kind":"textbox","id":"sh/hk3ah8by","slide":8,"name":"TextBox 9","text":"×  现存前置脚本 · 口径解读 + 脚本质量问题","textPreview":"×  现存前置脚本 · 口径解读 + 脚本质量问题","textChars":25,"textLines":1,"bbox":[307.53,135.28,901.14,19.33]}
+{"kind":"shape","id":"sh/gjuto3ud","slide":8,"name":"Rectangle 10","bbox":[307.53,180.48,901.14,82.54]}
+{"kind":"shape","id":"sh/filsfyts","slide":8,"name":"Rectangle 11","bbox":[307.53,180.48,9.37,82.54]}
+{"kind":"textbox","id":"sh/uhsbmtc7","slide":8,"name":"TextBox 12","text":"口径解读 · 非全集判定\n病历文书出现任一关键词（血常规、尿常规、肝功能、肾功能、凝血、乙肝、丙肝、梅毒、艾滋、超声、24小时尿蛋白）即算完成，并非全部必需项目完成才算。","textPreview":"口径解读 · 非全集判定 | 病历文书出现任一关键词（血常规、尿常规、肝功能、肾功能、凝血、乙肝、丙肝、梅毒、艾滋、超声、24小时尿蛋白）即算完成，并非全部必需项目完成才算。","textChars":85,"textLines":2,"bbox":[340.69,188.15,834.67,53.54]}
+{"kind":"shape","id":"sh/po3ulsbu","slide":8,"name":"Rectangle 13","bbox":[307.53,270.76,901.14,82.54]}
+{"kind":"shape","id":"sh/4nutsnu9","slide":8,"name":"Rectangle 14","bbox":[307.53,270.76,9.37,82.54]}
+{"kind":"textbox","id":"sh/3mlcjit4","slide":8,"name":"TextBox 15","text":"口径解读 · 关键词清单不全\n补体C3、IgA、血型不在关键词清单里，全集判定不可能完整。","textPreview":"口径解读 · 关键词清单不全 | 补体C3、IgA、血型不在关键词清单里，全集判定不可能完整。","textChars":45,"textLines":2,"bbox":[340.69,278.42,834.67,37]}
+{"kind":"shape","id":"sh/2lcbqdcj","slide":8,"name":"Rectangle 16","bbox":[307.53,360.96,901.14,82.54]}
+{"kind":"shape","id":"sh/dcnupsb6","slide":8,"name":"Rectangle 17","bbox":[307.53,360.96,9.37,82.54]}
+{"kind":"textbox","id":"sh/cbetwnul","slide":8,"name":"TextBox 18","text":"脚本质量 · 时间窗口失效\n没有按检验、检查记录的执行时间做[D-14, D]窗口判断，术前术后都不区分，记录时间取了没用上。","textPreview":"脚本质量 · 时间窗口失效 | 没有按检验、检查记录的执行时间做[D-14, D]窗口判断，术前术后都不区分，记录时间取了没用上。","textChars":63,"textLines":2,"bbox":[340.69,368.69,834.67,37]}
+{"kind":"shape","id":"sh/axo7qps3","slide":8,"name":"Rectangle 19","bbox":[307.53,451.23,901.14,82.54]}
+{"kind":"shape","id":"sh/vyx8ju9o","slide":8,"name":"Rectangle 20","bbox":[307.53,451.23,9.37,82.54]}
+{"kind":"textbox","id":"sh/wzq9szat","slide":8,"name":"TextBox 21","text":"脚本质量 · 数据源错位\n走病历文书纯文本 + 结构化元素名的正则匹配，没有按常规理解从LIS检验记录、PACS检查记录取数。","textPreview":"脚本质量 · 数据源错位 | 走病历文书纯文本 + 结构化元素名的正则匹配，没有按常规理解从LIS检验记录、PACS检查记录取数。","textChars":63,"textLines":2,"bbox":[340.69,458.9,834.67,37]}
+{"kind":"textbox","id":"sh/x0zql4re","slide":8,"name":"TextBox 22","text":"口径靠关键词猜 · 术前术后不分 · 完成与否无法追溯","textPreview":"口径靠关键词猜 · 术前术后不分 · 完成与否无法追溯","textChars":27,"textLines":1,"bbox":[307.53,548.24,901.14,15.33]}
+{"kind":"shape","id":"sh/i18ru9sz","slide":8,"name":"Rectangle 40","bbox":[42.24,587.51,1195.2,57.6]}
+{"kind":"shape","id":"sh/jmh8nu9k","slide":8,"name":"Rectangle 41","bbox":[42.24,587.51,5.76,57.6]}
+{"kind":"textbox","id":"sh/knq9wza5","slide":8,"name":"TextBox 42","text":"解决方案：逐一核对和细化公版当前内测版本脚本质量——追溯到业务源头，明确标签含义、抽取逻辑，对应业务系统基线版本、功能点、必要开启参数（10月30日前）","textPreview":"解决方案：逐一核对和细化公版当前内测版本脚本质量——追溯到业务源头，明确标签含义、抽取逻辑，对应业务系统基线版本、功能点、必要开启参数（10月30日前）","textChars":76,"textLines":1,"bbox":[65.28,607.44,1152,17.73]}
+{"kind":"shape","id":"sh/5ozqp4rq","slide":8,"name":"Rectangle 76","bbox":[42.24,53.76,1195.2,1.15]}
+{"kind":"notes","id":"nt/fu1gfa1s","slide":8,"text":""}
+{"kind":"slide","id":"sl/udsvah03","slide":9,"title":"指标2：全60现场环境部署出数率达到100%，交付投入工时从1200h降低至300h","textShapes":17}
+{"kind":"textbox","id":"sh/1cfmhgne","slide":9,"name":"TextBox 1","text":"指标2：全60现场环境部署出数率达到100%，交付投入工时从1200h降低至300h","textPreview":"指标2：全60现场环境部署出数率达到100%，交付投入工时从1200h降低至300h","textChars":42,"textLines":1,"bbox":[42.24,7.68,1152,29.07]}
+{"kind":"shape","id":"sh/0b65obm9","slide":9,"name":"Rounded Rectangle 2","bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/nex4jq5k","slide":9,"name":"TextBox 3","text":"目标一 · 产品完整度","textPreview":"目标一 · 产品完整度","textChars":11,"textLines":1,"bbox":[988.8,20.07,249.6,19.39]}
+{"kind":"textbox","id":"sh/mdonql4z","slide":9,"name":"TextBox 4","text":"出数率与交付工时是同一件事的两面：现场跑得通、出得了数是\"率\"，做法标准、现场自主是\"工时\"——合并为一个指标统筹推进","textPreview":"出数率与交付工时是同一件事的两面：现场跑得通、出得了数是\"率\"，做法标准、现场自主是\"工时\"——合并为一个指标统筹推进","textChars":59,"textLines":1,"bbox":[42.24,65.27,1195.2,30.72]}
+{"kind":"shape","id":"sh/9gzml0nq","slide":9,"name":"Rectangle 5","bbox":[42.24,105.6,465.6,96]}
+{"kind":"shape","id":"sh/ofq5svm5","slide":9,"name":"Rectangle 6","bbox":[42.24,105.6,4.8,96]}
+{"kind":"textbox","id":"sh/bih4na5w","slide":9,"name":"TextBox 7","text":"× 环境登记与作业导入靠人工\n要上线什么、依赖哪些业务系统、厂商/接入方式/版本全靠人工核对；全量部署重，作业报错反复调","textPreview":"× 环境登记与作业导入靠人工 | 要上线什么、依赖哪些业务系统、厂商/接入方式/版本全靠人工核对；全量部署重，作业报错反复调","textChars":60,"textLines":2,"bbox":[57.6,105.6,434.88,96]}
+{"kind":"textbox","id":"sh/ah8nu54b","slide":9,"name":"TextBox 8","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[509.76,105.6,24.96,96]}
+{"kind":"shape","id":"sh/oza1gfyh","slide":9,"name":"Rectangle 9","bbox":[536.64,105.6,700.8,96]}
+{"kind":"shape","id":"sh/p0ji9kf2","slide":9,"name":"Rectangle 10","bbox":[536.64,105.6,4.8,96]}
+{"kind":"textbox","id":"sh/2xsjepgb","slide":9,"name":"TextBox 11","text":"2.1  数据仓库作业初始化向导 + ODS构建优化\n勾选数据应用自动算出所需业务系统，最小量加载作业；ODS按公版标准建、建完核字段","textPreview":"2.1  数据仓库作业初始化向导 + ODS构建优化 | 勾选数据应用自动算出所需业务系统，最小量加载作业；ODS按公版标准建、建完核字段","textChars":67,"textLines":2,"bbox":[552,105.6,670.08,96]}
+{"kind":"shape","id":"sh/3y107axw","slide":9,"name":"Rectangle 12","bbox":[42.24,211.2,465.6,96]}
+{"kind":"shape","id":"sh/cnu1kzyd","slide":9,"name":"Rectangle 13","bbox":[42.24,211.2,4.8,96]}
+{"kind":"textbox","id":"sh/do3id4fy","slide":9,"name":"TextBox 14","text":"× 出数验证慢、问题定位难\n验证靠人工逐环节跑，出了问题不知道卡在哪一环、该找谁","textPreview":"× 出数验证慢、问题定位难 | 验证靠人工逐环节跑，出了问题不知道卡在哪一环、该找谁","textChars":40,"textLines":2,"bbox":[57.6,211.2,434.88,96]}
+{"kind":"textbox","id":"sh/qlcjipgn","slide":9,"name":"TextBox 15","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[509.76,211.2,24.96,96]}
+{"kind":"shape","id":"sh/bml0buxs","slide":9,"name":"Rectangle 16","bbox":[536.64,211.2,700.8,96]}
+{"kind":"shape","id":"sh/0ru1ozyp","slide":9,"name":"Rectangle 17","bbox":[536.64,211.2,4.8,96]}
+{"kind":"textbox","id":"sh/lsn2h4fa","slide":9,"name":"TextBox 18","text":"2.2  交付导引\n一键试算出数结果全量铺开；异常分类定位（调度异常、数据量异常），处理路径覆盖完整","textPreview":"2.2  交付导引 | 一键试算出数结果全量铺开；异常分类定位（调度异常、数据量异常），处理路径覆盖完整","textChars":50,"textLines":2,"bbox":[552,241.23,670.08,35.93]}
+{"kind":"shape","id":"sh/98ji147e","slide":9,"name":"Rectangle 19","bbox":[42.24,316.8,465.6,96]}
+{"kind":"shape","id":"sh/87a18zqt","slide":9,"name":"Rectangle 20","bbox":[42.24,316.8,4.8,96]}
+{"kind":"textbox","id":"sh/76h0zup8","slide":9,"name":"TextBox 21","text":"× 口径确认与修改难\n调研确认靠经验；口径改动要回产研排期，调试周期长","textPreview":"× 口径确认与修改难 | 调研确认靠经验；口径改动要回产研排期，调试周期长","textChars":35,"textLines":2,"bbox":[57.6,316.8,434.88,96]}
+{"kind":"textbox","id":"sh/ml8j6p8n","slide":9,"name":"TextBox 22","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[509.76,316.8,24.96,96]}
+{"kind":"shape","id":"sh/hcji5o7a","slide":9,"name":"Rectangle 23","bbox":[536.64,316.8,700.8,96]}
+{"kind":"shape","id":"sh/wba1cjqp","slide":9,"name":"Rectangle 24","bbox":[536.64,316.8,4.8,96]}
+{"kind":"textbox","id":"sh/va103ep4","slide":9,"name":"TextBox 25","text":"2.3  AI调试指标\n口径清单输出业务改造项；DF Skill按指标名/ID修复HDW-ETL，人工确认后生效、可批量","textPreview":"2.3  AI调试指标 | 口径清单输出业务改造项；DF Skill按指标名/ID修复HDW-ETL，人工确认后生效、可批量","textChars":60,"textLines":2,"bbox":[552,316.8,670.08,96]}
+{"kind":"shape","id":"sh/u9sja98z","slide":9,"name":"Rectangle 26","bbox":[42.24,422.4,465.6,96]}
+{"kind":"shape","id":"sh/xgzitk76","slide":9,"name":"Rectangle 27","bbox":[42.24,422.4,4.8,96]}
+{"kind":"textbox","id":"sh/cf6h0fql","slide":9,"name":"TextBox 28","text":"× 交付做法与现场能力都不足\n历史交付文档质量不高；本次产品实现改动较大，大区未经过版本培训","textPreview":"× 交付做法与现场能力都不足 | 历史交付文档质量不高；本次产品实现改动较大，大区未经过版本培训","textChars":46,"textLines":2,"bbox":[57.6,452.43,434.88,35.93]}
+{"kind":"textbox","id":"sh/2l4faloj","slide":9,"name":"TextBox 29","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[509.76,422.4,24.96,96]}
+{"kind":"shape","id":"sh/nmdg3q54","slide":9,"name":"Rectangle 30","bbox":[536.64,422.4,700.8,96]}
+{"kind":"shape","id":"sh/onmxcv69","slide":9,"name":"Rectangle 31","bbox":[536.64,422.4,4.8,96]}
+{"kind":"textbox","id":"sh/pofy50nu","slide":9,"name":"TextBox 32","text":"2.4  整体交付文档与培训带教\n9项发布物随版本节奏发布，现场照着做；培训考核上岗、以战代练带教，规模化自主承接","textPreview":"2.4  整体交付文档与培训带教 | 9项发布物随版本节奏发布，现场照着做；培训考核上岗、以战代练带教，规模化自主承接","textChars":57,"textLines":2,"bbox":[552,422.4,670.08,96]}
+{"kind":"shape","id":"sh/apofe5of","slide":9,"name":"Rounded Rectangle 33","bbox":[42.21,539.52,279.93,32.64]}
+{"kind":"textbox","id":"sh/bqxg7q50","slide":9,"name":"TextBox 34","text":"判定标准和衡量指标","textPreview":"判定标准和衡量指标","textChars":9,"textLines":1,"bbox":[42.21,546.18,279.93,19.32]}
+{"kind":"shape","id":"sh/cr6xgv6l","slide":9,"name":"Rectangle 35","bbox":[42.24,574.08,1195.2,99.84]}
+{"kind":"textbox","id":"sh/xcfy90n6","slide":9,"name":"TextBox 36","text":"① 全60业务系统交付环境，质量指标系统部署出数率达到100%；\n② 单项目交付投入工时从1200h降低至300h；\n③ 部署初始化向导、交付导引、AI调试指标、整体交付文档与培训带教全部落地并经试点验证。","textPreview":"① 全60业务系统交付环境，质量指标系统部署出数率达到100%； | ② 单项目交付投入工时从1200h降低至300h； | ③ 部署初始化向导、交付导引、AI调试指标、整体交付文档与培训带教全部落地并经试点验证。","textChars":103,"textLines":3,"bbox":[61.44,574.08,1156.8,71.07]}
+{"kind":"shape","id":"sh/rutwv65w","slide":9,"name":"Rectangle 38","bbox":[42.24,53.76,1195.2,1.15]}
+{"kind":"notes","id":"nt/udsvah03","slide":9,"text":""}
+{"kind":"slide","id":"sl/m90b6t0r","slide":10,"title":"指标2.1 部署阶段：数据仓库作业初始化向导 + ODS构建优化","textShapes":19}
+{"kind":"textbox","id":"sh/xc3mho32","slide":10,"name":"TextBox 1","text":"指标2.1 部署阶段：数据仓库作业初始化向导 + ODS构建优化","textPreview":"指标2.1 部署阶段：数据仓库作业初始化向导 + ODS构建优化","textChars":32,"textLines":1,"bbox":[42.24,7.68,1152,48]}
+{"kind":"shape","id":"sh/cbu58j2h","slide":10,"name":"Rounded Rectangle 2","bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/zelojyl8","slide":10,"name":"TextBox 3","text":"目标一 · 产品完整度","textPreview":"目标一 · 产品完整度","textChars":11,"textLines":1,"bbox":[988.8,20.07,249.6,19.39]}
+{"kind":"shape","id":"sh/l036l83y","slide":10,"name":"Rounded Rectangle 5","bbox":[42.24,94.08,124.8,32.64]}
+{"kind":"textbox","id":"sh/kzu5c32t","slide":10,"name":"TextBox 6","text":"背景 / 问题","textPreview":"背景 / 问题","textChars":7,"textLines":1,"bbox":[42.24,94.08,124.8,32.64]}
+{"kind":"shape","id":"sh/725onyl4","slide":10,"name":"Rectangle 7","bbox":[42.24,128.64,590.88,94.08]}
+{"kind":"shape","id":"sh/m1cnetkj","slide":10,"name":"Rectangle 8","bbox":[42.24,128.64,4.8,94.08]}
+{"kind":"textbox","id":"sh/s7yt4b21","slide":10,"name":"TextBox 9","text":"× 作业导入与初始化靠人工\n要上线哪些应用、依赖哪些业务系统、每家的厂商/接入方式/版本——全靠人工登记核对；全量部署组件重，作业导入后报错反复调。","textPreview":"× 作业导入与初始化靠人工 | 要上线哪些应用、依赖哪些业务系统、每家的厂商/接入方式/版本——全靠人工登记核对；全量部署组件重，作业导入后报错反复调。","textChars":74,"textLines":2,"bbox":[57.6,128.64,560.16,94.08]}
+{"kind":"shape","id":"sh/d87uxg3m","slide":10,"name":"Rectangle 10","bbox":[646.56,128.64,590.88,94.08]}
+{"kind":"shape","id":"sh/q5gb21kb","slide":10,"name":"Rectangle 11","bbox":[646.56,128.64,4.8,94.08]}
+{"kind":"textbox","id":"sh/r6pcv6lw","slide":10,"name":"TextBox 12","text":"× ODS建出来一个现场一个样，各现场编码不一致\nAI按现场原样构建，表结构、字段、字典和值域的规范随现场漂移——公版前置脚本要的字段经常缺，跑一批、报一批。","textPreview":"× ODS建出来一个现场一个样，各现场编码不一致 | AI按现场原样构建，表结构、字段、字典和值域的规范随现场漂移——公版前置脚本要的字段经常缺，跑一批、报一批。","textChars":79,"textLines":2,"bbox":[661.92,149.98,560.16,51.4]}
+{"kind":"shape","id":"sh/0bit8b2d","slide":10,"name":"Rounded Rectangle 13","bbox":[42.24,234.24,124.8,32.64]}
+{"kind":"textbox","id":"sh/1cru1g3y","slide":10,"name":"TextBox 14","text":"解决方案","textPreview":"解决方案","textChars":4,"textLines":1,"bbox":[42.24,234.24,124.8,32.64]}
+{"kind":"shape","id":"sh/e9gb61k7","slide":10,"name":"Rectangle 15","bbox":[42.24,268.8,1195.2,186.24]}
+{"kind":"shape","id":"sh/fapcz6ls","slide":10,"name":"Rectangle 16","bbox":[42.24,268.8,1195.2,28.8]}
+{"kind":"textbox","id":"sh/ozitcv29","slide":10,"name":"TextBox 17","text":"方案一 · 数据仓库作业初始化向导（最小量部署）","textPreview":"方案一 · 数据仓库作业初始化向导（最小量部署）","textChars":24,"textLines":1,"bbox":[55.68,268.8,1168.32,28.8]}
+{"kind":"shape","id":"sh/p0ru503u","slide":10,"name":"Rectangle 18","bbox":[59.52,309.12,185.44,40.32]}
+{"kind":"textbox","id":"sh/xwnupgvy","slide":10,"name":"TextBox 19","text":"① 环境信息登记","textPreview":"① 环境信息登记","textChars":8,"textLines":1,"bbox":[63.36,309.12,177.76,40.32]}
+{"kind":"shape","id":"sh/wvetgbud","slide":10,"name":"Rectangle 20","bbox":[254.56,309.12,185.44,40.32]}
+{"kind":"textbox","id":"sh/bu5cnqd8","slide":10,"name":"TextBox 21","text":"② 加载作业包","textPreview":"② 加载作业包","textChars":7,"textLines":1,"bbox":[258.4,309.12,177.76,40.32]}
+{"kind":"shape","id":"sh/atwbelcn","slide":10,"name":"Rectangle 22","bbox":[449.6,309.12,185.44,40.32]}
+{"kind":"textbox","id":"sh/lk7ut0va","slide":10,"name":"TextBox 23","text":"③ 数据源、集群、变量配置","textPreview":"③ 数据源、集群、变量配置","textChars":13,"textLines":1,"bbox":[453.44,322.85,177.76,12.87]}
+{"kind":"shape","id":"sh/kjytkvup","slide":10,"name":"Rectangle 24","bbox":[644.64,309.12,185.44,40.32]}
+{"kind":"textbox","id":"sh/jypcrqd4","slide":10,"name":"TextBox 25","text":"④ 作业自检","textPreview":"④ 作业自检","textChars":6,"textLines":1,"bbox":[648.48,309.12,177.76,40.32]}
+{"kind":"shape","id":"sh/yxgbilcj","slide":10,"name":"Rectangle 26","bbox":[839.68,309.12,185.44,40.32]}
+{"kind":"textbox","id":"sh/1o3ahwvq","slide":10,"name":"TextBox 27","text":"⑤ 调度任务配置","textPreview":"⑤ 调度任务配置","textChars":8,"textLines":1,"bbox":[843.52,309.12,177.76,40.32]}
+{"kind":"shape","id":"sh/0nut8rul","slide":10,"name":"Rectangle 28","bbox":[1034.72,309.12,185.44,40.32]}
+{"kind":"textbox","id":"sh/q9srixs3","slide":10,"name":"TextBox 29","text":"⑥ 质控规则配置","textPreview":"⑥ 质控规则配置","textChars":8,"textLines":1,"bbox":[1038.56,309.12,177.76,40.32]}
+{"kind":"textbox","id":"sh/ru18r2to","slide":10,"name":"TextBox 30","text":"· 勾选要上线的数据应用（质量指标管理 / 公立医院绩效考核 / 运营决策）→ 系统自动运算所需业务系统清单：厂商、接入方式（推送中间库/解析）、版本号；本院未建设的系统自动标出，业务系统情况支持调研文档Excel导入或手工登记\n· 上什么、装什么——按所选应用最小量加载作业包，环境信息、作业、调度、质控向导走完，不再全量部署、人工逐项配","textPreview":"· 勾选要上线的数据应用（质量指标管理 / 公立医院绩效考核 / 运营决策）→ 系统自动运算所需业务系统清单：厂商、接入方式（推送中间库/解析）、版本号；本院未建设的系统自动标出，业务系统情况支持调研文档Excel导入或手工登记 | · 上什么、装什么——按所选应用最小量加...","textChars":170,"textLines":2,"bbox":[59.52,360.96,1160.64,53.8]}
+{"kind":"shape","id":"sh/cva9k7a9","slide":10,"name":"Rectangle 31","bbox":[42.24,468.48,1195.2,126.72]}
+{"kind":"shape","id":"sh/dwjqtcbu","slide":10,"name":"Rectangle 32","bbox":[42.24,468.48,1195.2,28.8]}
+{"kind":"textbox","id":"sh/exsrmhsf","slide":10,"name":"TextBox 33","text":"方案二 · ODS构建优化：现场差异在构建中转换，脚本统一使用标准字典","textPreview":"方案二 · ODS构建优化：现场差异在构建中转换，脚本统一使用标准字典","textChars":35,"textLines":1,"bbox":[55.68,474.81,1168.32,16.13]}
+{"kind":"shape","id":"sh/wnyx0fit","slide":10,"name":"Rounded Rectangle 42","bbox":[42.22,610.56,224.58,32.64]}
+{"kind":"textbox","id":"sh/jq9gvuh4","slide":10,"name":"TextBox 43","text":"    判定标准和衡量指标","textPreview":"判定标准和衡量指标","textChars":13,"textLines":1,"bbox":[42.22,617.22,224.58,19.32]}
+{"kind":"textbox","id":"sh/5cryx4za","slide":10,"name":"TextBox 45","text":"① 试点环境向导六步跑通：选应用→核定业务系统环境→加载作业→自检→调度出数；② ODS构建后前置脚本\"缺字段报错\"全部消除，部署阶段投入工时显著下降。","textPreview":"① 试点环境向导六步跑通：选应用→核定业务系统环境→加载作业→自检→调度出数；② ODS构建后前置脚本\"缺字段报错\"全部消除，部署阶段投入工时显著下降。","textChars":76,"textLines":1,"bbox":[61.44,663.28,1156.8,17.44]}
+{"kind":"shape","id":"sh/algfy50n","slide":10,"name":"Rectangle 40","bbox":[57.56,509.75,568.67,74.88]}
+{"kind":"textbox","id":"sh/xo7ytkzy","slide":10,"name":"TextBox 41","text":"根据现场表结构用工具自动构建\n不再依赖公版表结构","textPreview":"根据现场表结构用工具自动构建 | 不再依赖公版表结构","textChars":24,"textLines":2,"bbox":[73.05,530.36,537.57,33.73]}
+{"kind":"shape","id":"sh/ydcnatkn","slide":10,"name":"Rectangle 34","bbox":[655.33,509.75,568.67,74.88]}
+{"kind":"textbox","id":"sh/kbix4zyp","slide":10,"name":"TextBox 35","text":"标准字典、动态映射\n采集现场字典（如检查项目、检验项目），每家不同的按现场动态配置","textPreview":"标准字典、动态映射 | 采集现场字典（如检查项目、检验项目），每家不同的按现场动态配置","textChars":41,"textLines":2,"bbox":[670.81,530.36,537.57,33.73]}
+{"kind":"shape","id":"sh/2hkfu9w3","slide":10,"name":"Rectangle 51","bbox":[42.24,53.76,1195.2,1.15]}
+{"kind":"notes","id":"nt/m90b6t0r","slide":10,"text":""}
+{"kind":"slide","id":"sl/jetc3ut0","slide":11,"title":"指标2.2 交付导引：快速验证出数结果、定位质控问题","textShapes":28}
+{"kind":"textbox","id":"sh/xcryxg7y","slide":11,"name":"TextBox 1","text":"指标2.2 交付导引：快速验证出数结果、定位质控问题","textPreview":"指标2.2 交付导引：快速验证出数结果、定位质控问题","textChars":26,"textLines":1,"bbox":[42.24,7.68,1152,48]}
+{"kind":"shape","id":"sh/wbih4b6d","slide":11,"name":"Rounded Rectangle 2","bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/n69grmpw","slide":11,"name":"TextBox 3","text":"目标一 · 产品完整度","textPreview":"目标一 · 产品完整度","textChars":11,"textLines":1,"bbox":[988.8,20.07,249.6,19.39]}
+{"kind":"shape","id":"sh/98rytw72","slide":11,"name":"Rectangle 5","bbox":[42.24,92.16,1195.2,42.24]}
+{"kind":"textbox","id":"sh/o7ih0r6h","slide":11,"name":"TextBox 6","text":"交付工作台主流程：① 交付范围确认 → ② 基础数据配置（历史数据处理） → ③ 指标结果验证及调研→ ④ 数据核对","textPreview":"交付工作台主流程：① 交付范围确认 → ② 基础数据配置（历史数据处理） → ③ 指标结果验证及调研→ ④ 数据核对","textChars":58,"textLines":1,"bbox":[57.6,106.01,1164.48,14.53]}
+{"kind":"shape","id":"sh/72t03qp0","slide":11,"name":"Rounded Rectangle 7","bbox":[42.23,149.76,184.71,32.64]}
+{"kind":"textbox","id":"sh/61kzalof","slide":11,"name":"TextBox 8","text":"快速验证出数结果","textPreview":"快速验证出数结果","textChars":8,"textLines":1,"bbox":[42.23,156.42,184.71,19.32]}
+{"kind":"shape","id":"sh/1cfa58zi","slide":11,"name":"Rectangle 14","bbox":[42.24,282.24,390.72,96]}
+{"kind":"shape","id":"sh/epobatgr","slide":11,"name":"Rectangle 15","bbox":[42.24,282.24,390.72,26.88]}
+{"kind":"textbox","id":"sh/zaxs3yhc","slide":11,"name":"TextBox 16","text":"调度异常","textPreview":"调度异常","textChars":4,"textLines":1,"bbox":[51.84,288.41,371.52,14.53]}
+{"kind":"textbox","id":"sh/cn6t83y1","slide":11,"name":"TextBox 17","text":"前置脚本报错直接导致调度作业失败或者数据量差异——按脚本段定位到具体环节，修复重跑。","textPreview":"前置脚本报错直接导致调度作业失败或者数据量差异——按脚本段定位到具体环节，修复重跑。","textChars":42,"textLines":1,"bbox":[55.68,328.08,363.84,31.2]}
+{"kind":"shape","id":"sh/dofa18z6","slide":11,"name":"Rectangle 18","bbox":[444.48,282.24,390.72,96]}
+{"kind":"shape","id":"sh/tsnip0ny","slide":11,"name":"Rectangle 19","bbox":[444.48,282.24,390.72,26.88]}
+{"kind":"textbox","id":"sh/87ehgv6d","slide":11,"name":"TextBox 20","text":"无渠道","textPreview":"无渠道","textChars":3,"textLines":1,"bbox":[454.08,282.24,371.52,26.88]}
+{"kind":"textbox","id":"sh/7650nq5s","slide":11,"name":"TextBox 21","text":"本院无对应数据来源——调研确认替代来源，或提需求回流处理。","textPreview":"本院无对应数据来源——调研确认替代来源，或提需求回流处理。","textChars":29,"textLines":1,"bbox":[457.92,312.96,363.84,61.44]}
+{"kind":"shape","id":"sh/65wzelo7","slide":11,"name":"Rectangle 22","bbox":[846.72,282.24,390.72,96]}
+{"kind":"shape","id":"sh/l43ilgn2","slide":11,"name":"Rectangle 23","bbox":[846.72,282.24,390.72,26.88]}
+{"kind":"textbox","id":"sh/k3uhcb6h","slide":11,"name":"TextBox 24","text":"三方待提供","textPreview":"三方待提供","textChars":5,"textLines":1,"bbox":[856.32,282.24,371.52,26.88]}
+{"kind":"textbox","id":"sh/j2lgjq5w","slide":11,"name":"TextBox 25","text":"数据在三方系统、待三方配合改造——列入落地分工跟进。","textPreview":"数据在三方系统、待三方配合改造——列入落地分工跟进。","textChars":26,"textLines":1,"bbox":[860.16,335.88,363.84,15.6]}
+{"kind":"textbox","id":"sh/g3qtkj6l","slide":11,"name":"TextBox 46","text":"待对接","textPreview":"待对接","textChars":3,"textLines":1,"bbox":[51.97,628.01,124.8,24.96]}
+{"kind":"shape","id":"sh/exsbudoz","slide":11,"name":"Rounded Rectangle 48","bbox":[42.36,635.21,184.57,32.64]}
+{"kind":"textbox","id":"sh/c3mpof6h","slide":11,"name":"TextBox 49","text":"判定标准和衡量指标","textPreview":"判定标准和衡量指标","textChars":9,"textLines":1,"bbox":[42.36,641.87,184.57,19.32]}
+{"kind":"shape","id":"sh/x4vqhknm","slide":11,"name":"Rectangle 50","bbox":[42.24,661.2,1195.2,42.24]}
+{"kind":"textbox","id":"sh/a147m5ob","slide":11,"name":"TextBox 51","text":"① 覆盖验证全流程，现场按导引自主推进，异常分类、处理路径清晰；② 出数验证与问题定位时长明显下降（版本随试点迭代完善）。","textPreview":"① 覆盖验证全流程，现场按导引自主推进，异常分类、处理路径清晰；② 出数验证与问题定位时长明显下降（版本随试点迭代完善）。","textChars":61,"textLines":1,"bbox":[61.44,661.2,1156.8,42.24]}
+{"kind":"shape","id":"sh/y547qp47","slide":11,"name":"Rectangle 55","bbox":[42.24,53.76,1195.2,1.15]}
+{"kind":"shape","id":"sh/nehs7iho","slide":11,"name":"Rounded Rectangle 12","bbox":[43.16,219.27,184.73,41.8]}
+{"kind":"textbox","id":"sh/0b6tc3yx","slide":11,"name":"TextBox 13","text":"② 快速定位质控问题","textPreview":"② 快速定位质控问题","textChars":10,"textLines":1,"bbox":[43.16,230.53,184.73,19.36]}
+{"kind":"shape","id":"sh/z6d8ju5s","slide":11,"name":"Rectangle 56","bbox":[43.2,199.65,1195.17,61.42]}
+{"kind":"textbox","id":"sh/twfqp4nu","slide":11,"name":"TextBox 58","text":"交付导引","textPreview":"交付导引","textChars":4,"textLines":1,"bbox":[58.53,210.06,124.8,41.2]}
+{"kind":"textbox","id":"sh/hgryt0b2","slide":11,"name":"TextBox 59","text":"逐指标\"问医院 → 记反馈 → 处理\"：反馈三态（一致/有差异/未开展）；有差异按落地方式分流处理，处理完回本步复跑。\n指标状态流转：调研 → 口径修改 → 验证出数 → 调试完成 → 数据核对","textPreview":"逐指标\"问医院 → 记反馈 → 处理\"：反馈三态（一致/有差异/未开展）；有差异按落地方式分流处理，处理完回本步复跑。 | 指标状态流转：调研 → 口径修改 → 验证出数 → 调试完成 → 数据核对","textChars":97,"textLines":2,"bbox":[137.6,214.24,1036.78,32.16]}
+{"kind":"shape","id":"sh/wfihkvah","slide":11,"name":"Rectangle 28","bbox":[42.24,442.56,1195.2,33.6]}
+{"kind":"shape","id":"sh/ve9grqtw","slide":11,"name":"Rectangle 29","bbox":[51.84,446.88,124.8,24.96]}
+{"kind":"textbox","id":"sh/ud0zi5sb","slide":11,"name":"TextBox 30","text":"系统直取","textPreview":"系统直取","textChars":4,"textLines":1,"bbox":[51.84,446.88,124.8,24.96]}
+{"kind":"textbox","id":"sh/5kbyxkby","slide":11,"name":"TextBox 31","text":"公版抽取逻辑可覆盖取数来源，直接取数和医院核对结果","textPreview":"公版抽取逻辑可覆盖取数来源，直接取数和医院核对结果","textChars":25,"textLines":1,"bbox":[192,452.53,1030.08,13.67]}
+{"kind":"shape","id":"sh/atwvmh87","slide":11,"name":"Rectangle 32","bbox":[42.24,479.52,1195.2,33.6]}
+{"kind":"shape","id":"sh/bu5wfm9s","slide":11,"name":"Rectangle 33","bbox":[51.84,483.84,124.8,24.96]}
+{"kind":"textbox","id":"sh/cfedorqx","slide":11,"name":"TextBox 34","text":"口径调整","textPreview":"口径调整","textChars":4,"textLines":1,"bbox":[51.84,483.84,124.8,24.96]}
+{"kind":"textbox","id":"sh/xgnehwri","slide":11,"name":"TextBox 35","text":"提需求（记录需求内容），固定化模板通过AI辅助处理前置脚本","textPreview":"提需求（记录需求内容），固定化模板通过AI辅助处理前置脚本","textChars":29,"textLines":1,"bbox":[192,489.49,1030.08,13.67]}
+{"kind":"shape","id":"sh/yhwvq183","slide":11,"name":"Rectangle 36","bbox":[42.24,516.48,1195.2,33.6]}
+{"kind":"shape","id":"sh/zipwjm9o","slide":11,"name":"Rectangle 37","bbox":[51.84,520.8,124.8,24.96]}
+{"kind":"textbox","id":"sh/kjyxsrq9","slide":11,"name":"TextBox 38","text":"编码调整","textPreview":"编码调整","textChars":4,"textLines":1,"bbox":[51.84,520.8,124.8,24.96]}
+{"kind":"textbox","id":"sh/lk7elwru","slide":11,"name":"TextBox 39","text":"值域质控和公版不符，通过基础数据配置改动字典配置与术语映射配置","textPreview":"值域质控和公版不符，通过基础数据配置改动字典配置与术语映射配置","textChars":31,"textLines":1,"bbox":[192,526.45,1030.08,13.67]}
+{"kind":"shape","id":"sh/elcvex8z","slide":11,"name":"Rectangle 40","bbox":[42.24,553.44,1195.2,33.6]}
+{"kind":"shape","id":"sh/fmlw729k","slide":11,"name":"Rectangle 41","bbox":[51.84,557.76,124.8,24.96]}
+{"kind":"textbox","id":"sh/jutoj2lk","slide":11,"name":"TextBox 42","text":"待结构化","textPreview":"待结构化","textChars":4,"textLines":1,"bbox":[51.84,557.76,124.8,24.96]}
+{"kind":"textbox","id":"sh/i90nax4f","slide":11,"name":"TextBox 43","text":"未开展该业务，医院确认/提供清单后实施改，或推动病历/系统改造","textPreview":"未开展该业务，医院确认/提供清单后实施改，或推动病历/系统改造","textChars":31,"textLines":1,"bbox":[192,563.41,1030.08,13.67]}
+{"kind":"shape","id":"sh/5wb6ls3q","slide":11,"name":"Rectangle 44","bbox":[42.24,590.4,1195.2,33.6]}
+{"kind":"shape","id":"sh/kv2pcnm5","slide":11,"name":"Rectangle 45","bbox":[51.84,594.72,124.8,24.96]}
+{"kind":"textbox","id":"sh/7yton2lw","slide":11,"name":"TextBox 46","text":"待对接","textPreview":"待对接","textChars":3,"textLines":1,"bbox":[51.84,594.72,124.8,24.96]}
+{"kind":"textbox","id":"sh/6xk7ex4b","slide":11,"name":"TextBox 47","text":"需要三方配合接口改动，待改动完成后重新调试","textPreview":"需要三方配合接口改动，待改动完成后重新调试","textChars":21,"textLines":1,"bbox":[192,600.37,1030.08,13.67]}
+{"kind":"shape","id":"sh/sz2pg7mh","slide":11,"name":"Rounded Rectangle 26","bbox":[42.23,393.6,184.57,32.64]}
+{"kind":"textbox","id":"sh/n2pobils","slide":11,"name":"TextBox 27","text":"     处理路径","textPreview":"处理路径","textChars":9,"textLines":1,"bbox":[42.23,400.26,184.57,19.32]}
+{"kind":"textbox","id":"sh/9gza9sze","slide":11,"name":"文本框 10","text":"一键试算——按选定周期跑一版数据，全部指标出数状态一次铺开，正常/异常一眼看全","textPreview":"一键试算——按选定周期跑一版数据，全部指标出数状态一次铺开，正常/异常一眼看全","textChars":39,"textLines":1,"bbox":[251.53,151.6,640,25.73]}
+{"kind":"notes","id":"nt/jetc3ut0","slide":11,"text":""}
+{"kind":"slide","id":"sl/8f2psfyx","slide":12,"title":"指标2.3 AI调试指标：口径清单 → 业务改造项 → HDW-ETL辅助修复","textShapes":26}
+{"kind":"textbox","id":"sh/1gbm9s3a","slide":12,"name":"TextBox 1","text":"指标2.3 AI调试指标：口径清单 → 业务改造项 → HDW-ETL辅助修复","textPreview":"指标2.3 AI调试指标：口径清单 → 业务改造项 → HDW-ETL辅助修复","textChars":39,"textLines":1,"bbox":[42.24,7.68,1152,48]}
+{"kind":"shape","id":"sh/0f2lgnmp","slide":12,"name":"Rounded Rectangle 2","bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/ra943il8","slide":12,"name":"TextBox 3","text":"目标一 · 产品完整度","textPreview":"目标一 · 产品完整度","textChars":11,"textLines":1,"bbox":[988.8,20.07,249.6,19.39]}
+{"kind":"textbox","id":"sh/q903ad4n","slide":12,"name":"TextBox 4","text":"AI用于\"口径已确认、落不了地\"的环节：医院侧确认业务改造项，产研侧按证据链生成修改点，人工确认后自动校验、回写并验证","textPreview":"AI用于\"口径已确认、落不了地\"的环节：医院侧确认业务改造项，产研侧按证据链生成修改点，人工确认后自动校验、回写并验证","textChars":59,"textLines":1,"bbox":[42.24,65.27,1195.2,30.72]}
+{"kind":"shape","id":"sh/dcbm583y","slide":12,"name":"Rounded Rectangle 5","bbox":[42.24,96,124.8,32.64]}
+{"kind":"textbox","id":"sh/sb2lcnmd","slide":12,"name":"TextBox 6","text":"背景 / 问题","textPreview":"背景 / 问题","textChars":7,"textLines":1,"bbox":[42.24,96,124.8,32.64]}
+{"kind":"shape","id":"sh/b6d4f2lc","slide":12,"name":"Rectangle 7","bbox":[42.24,130.56,1195.2,82.56]}
+{"kind":"textbox","id":"sh/wvupgz6t","slide":12,"name":"TextBox 9","text":"×  口径确认之后，落地两头慢\n医院侧：要从口径清单里重新调整解析逻辑或者人工梳理业务改造项——业务改哪些功能、病历加哪些模板节点、补哪些字典；产研侧：HDW-ETL逻辑修改逐条排期——两边都慢，调试周期长。","textPreview":"×  口径确认之后，落地两头慢 | 医院侧：要从口径清单里重新调整解析逻辑或者人工梳理业务改造项——业务改哪些功能、病历加哪些模板节点、补哪些字典；产研侧：HDW-ETL逻辑修改逐条排期——两边都慢，调试周期长。","textChars":104,"textLines":2,"bbox":[59.52,153.34,1160.64,37]}
+{"kind":"shape","id":"sh/xw3q94ne","slide":12,"name":"Rectangle 10","bbox":[42.24,224.64,1195.2,38.4]}
+{"kind":"textbox","id":"sh/atc7epon","slide":12,"name":"TextBox 11","text":"输入：已确认的指标口径清单，以及专业、指标编码、DF作业/子转换和现场数据证据","textPreview":"输入：已确认的指标口径清单，以及专业、指标编码、DF作业/子转换和现场数据证据","textChars":39,"textLines":1,"bbox":[57.6,224.64,1164.48,38.4]}
+{"kind":"shape","id":"sh/wnetkjat","slide":12,"name":"Rectangle 31","bbox":[42.17,394.11,1195.2,55.68]}
+{"kind":"textbox","id":"sh/mhcbe9sr","slide":12,"name":"TextBox 33","text":"修复逻辑","textPreview":"修复逻辑","textChars":4,"textLines":1,"bbox":[59.45,398.97,111.36,48]}
+{"kind":"textbox","id":"sh/nilsnetc","slide":12,"name":"TextBox 34","text":"口径差异转为SQL修改点：核对字段映射、时间窗口、边界条件和判定条件；修改点必须可追溯到指标定义、标签语义、ODS元数据和现场样本。证据不足只记录缺口，不生成可执行修复。","textPreview":"口径差异转为SQL修改点：核对字段映射、时间窗口、边界条件和判定条件；修改点必须可追溯到指标定义、标签语义、ODS元数据和现场样本。证据不足只记录缺口，不生成可执行修复。","textChars":85,"textLines":1,"bbox":[178.49,404.51,1041.6,34.87]}
+{"kind":"shape","id":"sh/r6l8vaxw","slide":12,"name":"Rectangle 39","bbox":[42.24,53.76,1195.2,1.15]}
+{"kind":"shape","id":"sh/l8b2dsje","slide":12,"name":"Rectangle 72","bbox":[42.17,646.61,1195.2,38.45]}
+{"kind":"textbox","id":"sh/69kjmxkz","slide":12,"name":"TextBox 73","text":"判定标准","textPreview":"判定标准","textChars":4,"textLines":1,"bbox":[59.44,657.78,129.6,16.11]}
+{"kind":"textbox","id":"sh/7atkf21k","slide":12,"name":"TextBox 74","text":"① 业务改造建议有明确依据并经业务部门确认；② 修复SQL通过静态、回滚、回写和回读校验；③ 批量处理全程可追溯，试点项目调试周期缩短。","textPreview":"① 业务改造建议有明确依据并经业务部门确认；② 修复SQL通过静态、回滚、回写和回读校验；③ 批量处理全程可追溯，试点项目调试周期缩短。","textChars":68,"textLines":1,"bbox":[187.11,656.69,1036.8,18.33]}
+{"kind":"shape","id":"sh/8bm1o725","slide":12,"name":"Rectangle 75","bbox":[42.24,274.55,384.93,98.29]}
+{"kind":"shape","id":"sh/tcv2hcjq","slide":12,"name":"Rectangle 76","bbox":[42.24,274.55,384.93,21.69]}
+{"kind":"textbox","id":"sh/md0jadkv","slide":12,"name":"TextBox 77","text":"① 口径清单 → 输出业务改造项","textPreview":"① 口径清单 → 输出业务改造项","textChars":16,"textLines":1,"bbox":[51.84,278.17,365.73,14.56]}
+{"kind":"textbox","id":"sh/ne903ylg","slide":12,"name":"TextBox 78","text":"AI根据已确认的指标口径生成业务改造建议：业务功能、病历模板节点、量表、术语/标签口径和手工补录项；由医院业务部门审核后实施。","textPreview":"AI根据已确认的指标口径生成业务改造建议：业务功能、病历模板节点、量表、术语/标签口径和手工补录项；由医院业务部门审核后实施。","textChars":63,"textLines":1,"bbox":[51.84,299.15,365.73,48.49]}
+{"kind":"shape","id":"sh/rmxcfyxg","slide":12,"name":"Rectangle 79","bbox":[447.31,274.55,384.93,98.29]}
+{"kind":"shape","id":"sh/6lob6twb","slide":12,"name":"Rectangle 80","bbox":[447.31,274.55,384.93,21.69]}
+{"kind":"textbox","id":"sh/tozuh8fm","slide":12,"name":"TextBox 81","text":"② DF Skill 辅助修复 HDW-ETL","textPreview":"② DF Skill 辅助修复 HDW-ETL","textChars":23,"textLines":1,"bbox":[456.91,278.17,365.73,14.56]}
+{"kind":"textbox","id":"sh/snqt83e1","slide":12,"name":"TextBox 82","text":"输入专业、指标编码及DF作业，Skill导出并校验当前SQL，结合口径、标签语义、ODS元数据和现场数据生成修改点；人工确认修复SQL后，自动执行静态校验、回滚校验、DF回写和回读验证，必要时触发testJob。","textPreview":"输入专业、指标编码及DF作业，Skill导出并校验当前SQL，结合口径、标签语义、ODS元数据和现场数据生成修改点；人工确认修复SQL后，自动执行静态校验、回滚校验、DF回写和回读验证，必要时触发testJob。","textChars":106,"textLines":1,"bbox":[456.91,299.15,365.73,64.6]}
+{"kind":"shape","id":"sh/fqhcjixs","slide":12,"name":"Rectangle 83","bbox":[852.44,274.55,384.93,98.29]}
+{"kind":"shape","id":"sh/ep8badw7","slide":12,"name":"Rectangle 84","bbox":[852.44,274.55,384.93,21.69]}
+{"kind":"textbox","id":"sh/1szul8fy","slide":12,"name":"TextBox 85","text":"③ 业务改造完成后复测迭代","textPreview":"③ 业务改造完成后复测迭代","textChars":13,"textLines":1,"bbox":[862.04,278.17,365.73,14.56]}
+{"kind":"textbox","id":"sh/grqtc3ed","slide":12,"name":"TextBox 86","text":"医院侧完成系统、模板或字典改造后，再按新数据复测指标并迭代HDW-ETL口径，形成持续闭环。","textPreview":"医院侧完成系统、模板或字典改造后，再按新数据复测指标并迭代HDW-ETL口径，形成持续闭环。","textChars":46,"textLines":1,"bbox":[862.04,299.15,365.73,32.28]}
+{"kind":"shape","id":"sh/vuds7exo","slide":12,"name":"Rectangle 87","bbox":[42.17,458.49,1195.2,32.64]}
+{"kind":"textbox","id":"sh/kz298ful","slide":12,"name":"TextBox 89","text":"用法要点","textPreview":"用法要点","textChars":4,"textLines":1,"bbox":[57.53,458.49,100.8,32.64]}
+{"kind":"textbox","id":"sh/l0bq1kv6","slide":12,"name":"TextBox 90","text":"输入专业、指标编码和DF作业/子转换 → 输出诊断与修改点 → 人工确认修复SQL → 自动校验、回写与回读验证；可按指定子转换批量处理。","textPreview":"输入专业、指标编码和DF作业/子转换 → 输出诊断与修改点 → 人工确认修复SQL → 自动校验、回写与回读验证；可按指定子转换批量处理。","textChars":69,"textLines":1,"bbox":[167,458.47,1056,28.8]}
+{"kind":"shape","id":"sh/gfulkvul","slide":12,"name":"Rectangle 105","bbox":[42.17,610.17,1195.2,19.2]}
+{"kind":"textbox","id":"sh/hg32d0vq","slide":12,"name":"TextBox 106","text":"运行前提｜1.内网可访问DF和现场数据库　2.模型侧可读取受控的指标、脚本与元数据证据　3.写回、调试和发布动作必须人工确认","textPreview":"运行前提｜1.内网可访问DF和现场数据库　2.模型侧可读取受控的指标、脚本与元数据证据　3.写回、调试和发布动作必须人工确认","textChars":62,"textLines":1,"bbox":[56.57,610.17,1166.4,19.2]}
+{"kind":"shape","id":"sh/a543mx4r","slide":12,"name":"Rectangle 108","bbox":[47,498.8,676.93,105.6]}
+{"kind":"textbox","id":"sh/bulo7u58","slide":12,"name":"TextBox 110","text":"运行环境：内网访问","textPreview":"运行环境：内网访问","textChars":9,"textLines":1,"bbox":[58.49,515.52,211.2,14.4]}
+{"kind":"textbox","id":"sh/orapcf6h","slide":12,"name":"Rectangle 117","text":"Nginx 代理","textPreview":"Nginx 代理","textChars":8,"textLines":1,"bbox":[351.93,556.41,139.2,28.8]}
+{"kind":"textbox","id":"sh/9sj65kn2","slide":12,"name":"Rectangle 119","text":"Skill / Web页","textPreview":"Skill / Web页","textChars":12,"textLines":1,"bbox":[58.45,556.41,158.4,28.8]}
+{"kind":"shape","id":"sh/mps7a5or","slide":12,"name":"Left Arrow 121","bbox":[497.53,563.13,72.07,15.33]}
+{"kind":"shape","id":"sh/nq1o3a5w","slide":12,"name":"Left Arrow 122","bbox":[226.49,563.13,105.6,15.36]}
+{"kind":"textbox","id":"sh/6dgbqdsv","slide":12,"name":"Rectangle 116","text":"DF / 现场库","textPreview":"DF / 现场库","textChars":8,"textLines":1,"bbox":[574.97,556.41,139.2,28.8]}
+{"kind":"shape","id":"sh/sfi58ryd","slide":12,"name":"Rectangle 107","bbox":[813.24,498.8,424.27,105.6]}
+{"kind":"textbox","id":"sh/7u94zmhs","slide":12,"name":"TextBox 109","text":"模型调用（按部署配置）","textPreview":"模型调用（按部署配置）","textChars":11,"textLines":1,"bbox":[820.4,515.53,145.46,12.87]}
+{"kind":"textbox","id":"sh/7epczitg","slide":12,"name":"Rectangle 114","text":"受控模型入口","textPreview":"受控模型入口","textChars":6,"textLines":1,"bbox":[820.42,556.4,162.23,28.8]}
+{"kind":"textbox","id":"sh/q5c7m5wb","slide":12,"name":"Rectangle 111","text":"AI 模型","textPreview":"AI 模型","textChars":5,"textLines":1,"bbox":[1086.19,556.4,139.17,28.8]}
+{"kind":"shape","id":"sh/j2lorqxk","slide":12,"name":"Left Arrow 121","bbox":[731.87,563.13,72.07,15.33]}
+{"kind":"shape","id":"sh/0nap8f6l","slide":12,"name":"Left Arrow 121","bbox":[988.8,563.13,72.07,15.33]}
+{"kind":"notes","id":"nt/8f2psfyx","slide":12,"text":""}
+{"kind":"slide","id":"sl/hgzapcr6","slide":13,"title":"指标2.4 整体交付文档与大区培训带教：推进规模化自主交付","textShapes":43}
+{"kind":"textbox","id":"sh/q50nydsj","slide":13,"name":"TextBox 1","text":"指标2.4 整体交付文档与大区培训带教：推进规模化自主交付","textPreview":"指标2.4 整体交付文档与大区培训带教：推进规模化自主交付","textChars":29,"textLines":1,"bbox":[42.24,7.68,1152,48]}
+{"kind":"shape","id":"sh/bq9orito","slide":13,"name":"Rounded Rectangle 2","bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/o3i5w3ad","slide":13,"name":"TextBox 3","text":"目标一 · 产品完整度","textPreview":"目标一 · 产品完整度","textChars":11,"textLines":1,"bbox":[988.8,20.07,249.6,19.39]}
+{"kind":"shape","id":"sh/21gnuts7","slide":13,"name":"Rounded Rectangle 5","bbox":[42.24,115.59,224.56,32.64]}
+{"kind":"textbox","id":"sh/32ponyts","slide":13,"name":"TextBox 6","text":"① 整体交付文档：9项发布物","textPreview":"① 整体交付文档：9项发布物","textChars":14,"textLines":1,"bbox":[42.24,122.25,224.56,19.32]}
+{"kind":"textbox","id":"sh/gzy5s3a1","slide":13,"name":"TextBox 7","text":"交付路径标准化的载体——随版本节奏发布","textPreview":"交付路径标准化的载体——随版本节奏发布","textChars":19,"textLines":1,"bbox":[271.68,115.59,476.16,32.64]}
+{"kind":"shape","id":"sh/1076lobm","slide":13,"name":"Rectangle 8","bbox":[42.24,155.91,700.8,26.88]}
+{"kind":"textbox","id":"sh/hcfy9k3u","slide":13,"name":"TextBox 9","text":"发布物","textPreview":"发布物","textChars":3,"textLines":1,"bbox":[51.84,155.91,155.52,26.88]}
+{"kind":"textbox","id":"sh/gb6x0zm9","slide":13,"name":"TextBox 10","text":"内容要点","textPreview":"内容要点","textChars":4,"textLines":1,"bbox":[213.12,155.91,414.72,26.88]}
+{"kind":"textbox","id":"sh/vaxg7ulo","slide":13,"name":"TextBox 11","text":"时间要求","textPreview":"时间要求","textChars":4,"textLines":1,"bbox":[631.68,155.91,111.36,26.88]}
+{"kind":"shape","id":"sh/u9ofyp43","slide":13,"name":"Rectangle 12","bbox":[42.24,182.79,700.8,36.96]}
+{"kind":"textbox","id":"sh/t8fy5k3i","slide":13,"name":"TextBox 13","text":"标准交付SOP","textPreview":"标准交付SOP","textChars":7,"textLines":1,"bbox":[51.84,182.79,151.68,38.4]}
+{"kind":"textbox","id":"sh/876xwfmx","slide":13,"name":"TextBox 14","text":"10个交付节点作业指导书：每节点前置条件、操作步骤、检查项","textPreview":"10个交付节点作业指导书：每节点前置条件、操作步骤、检查项","textChars":29,"textLines":1,"bbox":[213.12,182.79,412.8,38.4]}
+{"kind":"shape","id":"sh/7mdg3als","slide":13,"name":"Rectangle 15","bbox":[641.28,191.43,90.24,21.12]}
+{"kind":"textbox","id":"sh/6l4fu547","slide":13,"name":"TextBox 16","text":"试点完善","textPreview":"试点完善","textChars":4,"textLines":1,"bbox":[641.28,191.43,90.24,21.12]}
+{"kind":"shape","id":"sh/lkvy103m","slide":13,"name":"Rectangle 17","bbox":[42.24,221.19,700.8,36.96]}
+{"kind":"textbox","id":"sh/kjmxsfm1","slide":13,"name":"TextBox 18","text":"指标清单发布物","textPreview":"指标清单发布物","textChars":7,"textLines":1,"bbox":[51.84,221.19,151.68,38.4]}
+{"kind":"textbox","id":"sh/cnqh8fux","slide":13,"name":"TextBox 19","text":"每条指标：名称、口径定义、类型（原子/派生/复合）、数据来源、HDW标签依据","textPreview":"每条指标：名称、口径定义、类型（原子/派生/复合）、数据来源、HDW标签依据","textChars":38,"textLines":1,"bbox":[213.12,221.19,412.8,38.4]}
+{"kind":"shape","id":"sh/xozyhkbi","slide":13,"name":"Rectangle 20","bbox":[641.28,229.83,90.24,21.12]}
+{"kind":"textbox","id":"sh/q18f65cr","slide":13,"name":"TextBox 21","text":"提测前","textPreview":"提测前","textChars":3,"textLines":1,"bbox":[641.28,229.83,90.24,21.12]}
+{"kind":"shape","id":"sh/bmhgfatc","slide":13,"name":"Rectangle 22","bbox":[42.24,259.59,700.8,36.96]}
+{"kind":"textbox","id":"sh/oz6x4vul","slide":13,"name":"TextBox 23","text":"业务系统基线版本清单","textPreview":"业务系统基线版本清单","textChars":10,"textLines":1,"bbox":[51.84,259.59,151.68,38.4]}
+{"kind":"textbox","id":"sh/p0zyd0b6","slide":13,"name":"TextBox 24","text":"治理前置联调依赖的业务系统版本，明确指标版本依赖及对应功能点","textPreview":"治理前置联调依赖的业务系统版本，明确指标版本依赖及对应功能点","textChars":30,"textLines":1,"bbox":[213.12,259.59,412.8,38.4]}
+{"kind":"shape","id":"sh/2xof2lcv","slide":13,"name":"Rectangle 25","bbox":[641.28,268.23,90.24,21.12]}
+{"kind":"textbox","id":"sh/3yxgbqdg","slide":13,"name":"TextBox 26","text":"提测前","textPreview":"提测前","textChars":3,"textLines":1,"bbox":[641.28,268.23,90.24,21.12]}
+{"kind":"shape","id":"sh/8vahgzu5","slide":13,"name":"Rectangle 27","bbox":[42.24,297.99,700.8,36.96]}
+{"kind":"textbox","id":"sh/9wjyp4bq","slide":13,"name":"TextBox 28","text":"核心功能清单","textPreview":"核心功能清单","textChars":6,"textLines":1,"bbox":[51.84,297.99,151.68,38.4]}
+{"kind":"textbox","id":"sh/jqlkfyds","slide":13,"name":"TextBox 29","text":"本次迭代配套相关产品的核心功能清单、功能点说明、操作手册","textPreview":"本次迭代配套相关产品的核心功能清单、功能点说明、操作手册","textChars":28,"textLines":1,"bbox":[213.12,297.99,412.8,38.4]}
+{"kind":"shape","id":"sh/ipcjmtw7","slide":13,"name":"Rectangle 30","bbox":[641.28,306.63,90.24,21.12]}
+{"kind":"textbox","id":"sh/5cn2h8vy","slide":13,"name":"TextBox 31","text":"提测前","textPreview":"提测前","textChars":3,"textLines":1,"bbox":[641.28,306.63,90.24,21.12]}
+{"kind":"shape","id":"sh/4re1o3ed","slide":13,"name":"Rectangle 32","bbox":[42.24,336.39,700.8,36.96]}
+{"kind":"textbox","id":"sh/re5kjydo","slide":13,"name":"TextBox 33","text":"操作培训材料","textPreview":"操作培训材料","textChars":6,"textLines":1,"bbox":[51.84,336.39,151.68,38.4]}
+{"kind":"textbox","id":"sh/6dwjqtw3","slide":13,"name":"TextBox 34","text":"WXP提需求入口；画布复制→建分支→调整→下载的操作手册与录屏","textPreview":"WXP提需求入口；画布复制→建分支→调整→下载的操作手册与录屏","textChars":31,"textLines":1,"bbox":[213.12,336.39,412.8,38.4]}
+{"kind":"shape","id":"sh/tgn2l8vu","slide":13,"name":"Rectangle 35","bbox":[641.28,345.03,90.24,21.12]}
+{"kind":"textbox","id":"sh/sfe1s3e9","slide":13,"name":"TextBox 36","text":"发布前","textPreview":"发布前","textChars":3,"textLines":1,"bbox":[641.28,345.03,90.24,21.12]}
+{"kind":"shape","id":"sh/7i107edk","slide":13,"name":"Rectangle 37","bbox":[42.24,374.79,700.8,36.96]}
+{"kind":"textbox","id":"sh/mhsje9wz","slide":13,"name":"TextBox 38","text":"双周迭代Release Notes","textPreview":"双周迭代Release Notes","textChars":17,"textLines":1,"bbox":[51.84,374.79,151.68,38.4]}
+{"kind":"textbox","id":"sh/y1wju94v","slide":13,"name":"TextBox 39","text":"每期发布内容：指标新增、缺陷修复清单——现场同步更新的唯一依据","textPreview":"每期发布内容：指标新增、缺陷修复清单——现场同步更新的唯一依据","textChars":31,"textLines":1,"bbox":[213.12,374.79,412.8,38.4]}
+{"kind":"shape","id":"sh/z25kne5g","slide":13,"name":"Rectangle 40","bbox":[641.28,383.43,90.24,21.12]}
+{"kind":"textbox","id":"sh/03e1wjm1","slide":13,"name":"TextBox 41","text":"发布前","textPreview":"发布前","textChars":3,"textLines":1,"bbox":[641.28,383.43,90.24,21.12]}
+{"kind":"shape","id":"sh/l4n2po3m","slide":13,"name":"Rectangle 42","bbox":[42.24,413.19,700.8,36.96]}
+{"kind":"textbox","id":"sh/m5gjyt4r","slide":13,"name":"TextBox 43","text":"指标知识库管理规范","textPreview":"指标知识库管理规范","textChars":9,"textLines":1,"bbox":[51.84,413.19,151.68,38.4]}
+{"kind":"textbox","id":"sh/n6pkrelc","slide":13,"name":"TextBox 44","text":"权限、增删改流程、停用/失效标记规则","textPreview":"权限、增删改流程、停用/失效标记规则","textChars":18,"textLines":1,"bbox":[213.12,413.19,412.8,38.4]}
+{"kind":"shape","id":"sh/8ry10jmx","slide":13,"name":"Rectangle 45","bbox":[641.28,421.83,90.24,21.12]}
+{"kind":"textbox","id":"sh/9s72to3i","slide":13,"name":"TextBox 46","text":"发布前","textPreview":"发布前","textChars":3,"textLines":1,"bbox":[641.28,421.83,90.24,21.12]}
+{"kind":"shape","id":"sh/atgj2t43","slide":13,"name":"Rectangle 47","bbox":[42.24,451.59,700.8,36.96]}
+{"kind":"textbox","id":"sh/vupkvylo","slide":13,"name":"TextBox 48","text":"指标管理流程","textPreview":"指标管理流程","textChars":6,"textLines":1,"bbox":[51.84,451.59,151.68,38.4]}
+{"kind":"textbox","id":"sh/50behwr2","slide":13,"name":"TextBox 49","text":"项目需求及公版开发整体工作流，基于各类指标需求提供流程导引","textPreview":"项目需求及公版开发整体工作流，基于各类指标需求提供流程导引","textChars":29,"textLines":1,"bbox":[213.12,451.59,412.8,38.4]}
+{"kind":"shape","id":"sh/4z2d8rah","slide":13,"name":"Rectangle 50","bbox":[641.28,460.23,90.24,21.12]}
+{"kind":"textbox","id":"sh/jytcfmtw","slide":13,"name":"TextBox 51","text":"发布前","textPreview":"发布前","textChars":3,"textLines":1,"bbox":[641.28,460.23,90.24,21.12]}
+{"kind":"shape","id":"sh/ixkv6hsb","slide":13,"name":"Rectangle 52","bbox":[42.24,489.99,700.8,36.96]}
+{"kind":"textbox","id":"sh/t4velwry","slide":13,"name":"TextBox 53","text":"调研模板清单","textPreview":"调研模板清单","textChars":6,"textLines":1,"bbox":[51.84,489.99,151.68,38.4]}
+{"kind":"textbox","id":"sh/s3mdcrad","slide":13,"name":"TextBox 54","text":"上级发文/评审指标逐条拆解：指标定义、取数口径、数据来源、待确认事项","textPreview":"上级发文/评审指标逐条拆解：指标定义、取数口径、数据来源、待确认事项","textChars":34,"textLines":1,"bbox":[213.12,489.99,412.8,38.4]}
+{"kind":"shape","id":"sh/r2dwjm98","slide":13,"name":"Rectangle 55","bbox":[641.28,498.63,90.24,21.12]}
+{"kind":"textbox","id":"sh/614va1sn","slide":13,"name":"TextBox 56","text":"发布前","textPreview":"发布前","textChars":3,"textLines":1,"bbox":[641.28,498.63,90.24,21.12]}
+{"kind":"shape","id":"sh/1svepgra","slide":13,"name":"Rounded Rectangle 57","bbox":[758.4,115.59,211.2,32.64]}
+{"kind":"textbox","id":"sh/g7mdgbap","slide":13,"name":"TextBox 58","text":"② 大区培训与带教","textPreview":"② 大区培训与带教","textChars":9,"textLines":1,"bbox":[758.4,115.59,211.2,32.64]}
+{"kind":"textbox","id":"sh/0buxcfil","slide":13,"name":"TextBox 59","text":"培训→带教→自主：产研逐步退出驻场","textPreview":"培训→带教→自主：产研逐步退出驻场","textChars":17,"textLines":1,"bbox":[983.04,115.59,254.4,32.64]}
+{"kind":"shape","id":"sh/lc3ylkz6","slide":13,"name":"Rectangle 60","bbox":[758.4,155.91,479.04,69.12]}
+{"kind":"shape","id":"sh/y9cfa50v","slide":13,"name":"Rectangle 61","bbox":[758.4,155.91,4.8,69.12]}
+{"kind":"textbox","id":"sh/zalgjahg","slide":13,"name":"TextBox 62","text":"× ① 大区不熟悉新版本\n大区实施未经过质量指标新版本系统培训，不掌握交付路径与工具，无法独立承接项目。","textPreview":"× ① 大区不熟悉新版本 | 大区实施未经过质量指标新版本系统培训，不掌握交付路径与工具，无法独立承接项目。","textChars":52,"textLines":2,"bbox":[771.84,155.91,452.16,69.12]}
+{"kind":"shape","id":"sh/8zexgzix","slide":13,"name":"Rectangle 63","bbox":[758.4,230.79,479.04,69.12]}
+{"kind":"shape","id":"sh/90nypkzi","slide":13,"name":"Rectangle 64","bbox":[758.4,230.79,4.8,69.12]}
+{"kind":"textbox","id":"sh/mdwfep0r","slide":13,"name":"TextBox 65","text":"× ② 特殊项目反复占资源\n问题大区、特殊项目反复需要产研驻场支持，产研资源被交付占用，无法聚焦产品迭代。","textPreview":"× ② 特殊项目反复占资源 | 问题大区、特殊项目反复需要产研驻场支持，产研资源被交付占用，无法聚焦产品迭代。","textChars":53,"textLines":2,"bbox":[771.84,230.79,452.16,69.12]}
+{"kind":"shape","id":"sh/ne5gnuhc","slide":13,"name":"Rectangle 66","bbox":[758.4,315.27,479.04,69.12]}
+{"kind":"shape","id":"sh/43ax4vit","slide":13,"name":"Rectangle 67","bbox":[758.4,315.27,4.8,69.12]}
+{"kind":"textbox","id":"sh/p4jed0zy","slide":13,"name":"TextBox 68","text":"✓ ① 大区新版本培训\n版本能力、交付路径、工具使用（指标管理、交付导引、AI工具）成体系培训，考核上岗。","textPreview":"✓ ① 大区新版本培训 | 版本能力、交付路径、工具使用（指标管理、交付导引、AI工具）成体系培训，考核上岗。","textChars":53,"textLines":2,"bbox":[771.84,315.27,452.16,69.12]}
+{"kind":"shape","id":"sh/7y90jy1w","slide":13,"name":"Rectangle 69","bbox":[758.4,390.15,479.04,69.12]}
+{"kind":"shape","id":"sh/6x0jqtkb","slide":13,"name":"Rectangle 70","bbox":[758.4,390.15,4.8,69.12]}
+{"kind":"textbox","id":"sh/t0ril8jm","slide":13,"name":"TextBox 71","text":"✓ ② 问题大区及难验收项目带教\n以战代练：带教项目学员主导、导师把关；问题大区专项辅导，一次性补齐能力短板。","textPreview":"✓ ② 问题大区及难验收项目带教 | 以战代练：带教项目学员主导、导师把关；问题大区专项辅导，一次性补齐能力短板。","textChars":55,"textLines":2,"bbox":[771.84,409.01,452.16,31.4]}
+{"kind":"shape","id":"sh/szi1s321","slide":13,"name":"Rectangle 72","bbox":[758.4,472.71,479.04,63.36]}
+{"kind":"textbox","id":"sh/jup0fy1k","slide":13,"name":"TextBox 73","text":"③ 逐步规模化自主交付\n从试点验证→带教普及→大区自主，交付主体逐步从产研转移到实施大区。","textPreview":"③ 逐步规模化自主交付 | 从试点验证→带教普及→大区自主，交付主体逐步从产研转移到实施大区。","textChars":45,"textLines":2,"bbox":[771.84,472.71,452.16,63.36]}
+{"kind":"shape","id":"sh/5wrihojq","slide":13,"name":"Rounded Rectangle 75","bbox":[42.2,561.47,189.53,32.67]}
+{"kind":"textbox","id":"sh/kvy1o325","slide":13,"name":"TextBox 76","text":"判定标准和衡量指标","textPreview":"判定标准和衡量指标","textChars":9,"textLines":1,"bbox":[42.2,568.13,189.53,19.33]}
+{"kind":"shape","id":"sh/v6p0be1o","slide":13,"name":"Rectangle 77","bbox":[42.27,596.07,1195.2,63.27]}
+{"kind":"textbox","id":"sh/a5gzi9k3","slide":13,"name":"TextBox 78","text":"① 9项发布物按时间要求发布（提测前/发布前，SOP基于第三家试点完善），现场按发布物执行交付；\n② 大区培训覆盖目标大区并考核通过；③ 带教项目按计划完成，具备自主交付能力的大区逐步承接新项目。","textPreview":"① 9项发布物按时间要求发布（提测前/发布前，SOP基于第三家试点完善），现场按发布物执行交付； | ② 大区培训覆盖目标大区并考核通过；③ 带教项目按计划完成，具备自主交付能力的大区逐步承接新项目。","textChars":98,"textLines":2,"bbox":[61.47,606.2,1156.8,48.07]}
+{"kind":"shape","id":"sh/8nm9gne1","slide":13,"name":"Rectangle 81","bbox":[42.24,53.76,1195.2,1.15]}
+{"kind":"notes","id":"nt/hgzapcr6","slide":13,"text":""}
+{"kind":"slide","id":"sl/6lsnupw7","slide":14,"title":"产品内容覆盖度","textShapes":3}
+{"kind":"textbox","id":"sh/wbydknq1","slide":14,"name":"文本框 2","text":"产品内容覆盖度","textPreview":"产品内容覆盖度","textChars":7,"textLines":1,"bbox":[100.53,230.13,1044.73,105.6]}
+{"kind":"textbox","id":"sh/5grehs7i","slide":14,"name":"矩形: 圆角 5","text":"目标二","textPreview":"目标二","textChars":3,"textLines":1,"bbox":[114.89,153.41,173.6,50.38]}
+{"kind":"textbox","id":"sh/xc7eds76","slide":14,"name":"文本框 1","text":"指标：\n1）完成原有标准化产品体系（运营决策、三级公立医院绩效考核）前置改动及统一发布，测试环境系统出数率达到100%\n2）根据项目需求完成地方版本的增量发布，测试环境系统出数率达到100%","textPreview":"指标： | 1）完成原有标准化产品体系（运营决策、三级公立医院绩效考核）前置改动及统一发布，测试环境系统出数率达到100% | 2）根据项目需求完成地方版本的增量发布，测试环境系统出数率达到100%","textChars":95,"textLines":3,"bbox":[100.51,336.77,1121.89,107.48]}
+{"kind":"notes","id":"nt/6lsnupw7","slide":14,"text":""}
+{"kind":"slide","id":"sl/vaxsvy10","slide":15,"title":"指标1：标准产品覆盖——质量指标国家版 · 运营决策 （本次发布）","textShapes":21}
+{"kind":"textbox","id":"sh/547mhg3m","slide":15,"name":"TextBox 1","text":"指标1：标准产品覆盖——质量指标国家版 · 运营决策 （本次发布）","textPreview":"指标1：标准产品覆盖——质量指标国家版 · 运营决策 （本次发布）","textChars":33,"textLines":1,"bbox":[42.24,7.68,1152,25.8]}
+{"kind":"shape","id":"sh/k3y5ov21","slide":15,"name":"Rounded Rectangle 2","bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/76p4jqls","slide":15,"name":"TextBox 3","text":"目标二 · 产品内容覆盖度","textPreview":"目标二 · 产品内容覆盖度","textChars":13,"textLines":1,"bbox":[988.8,20.07,249.6,19.39]}
+{"kind":"shape","id":"sh/t87ml0ji","slide":15,"name":"Rectangle 5","bbox":[42.24,97.92,390.72,63.36]}
+{"kind":"textbox","id":"sh/s7y5sv2x","slide":15,"name":"TextBox 6","text":"质量指标国家版\n（本次发布 · 核心）","textPreview":"质量指标国家版 | （本次发布 · 核心）","textChars":19,"textLines":2,"bbox":[51.84,97.92,371.52,63.36]}
+{"kind":"shape","id":"sh/na5476l8","slide":15,"name":"Rectangle 7","bbox":[42.24,167.04,390.72,53.76]}
+{"kind":"textbox","id":"sh/m9c3e1kn","slide":15,"name":"TextBox 8","text":"2263个指标纳入公版发布，系统出数率100%、零补录","textPreview":"2263个指标纳入公版发布，系统出数率100%、零补录","textChars":27,"textLines":1,"bbox":[51.84,167.04,371.52,53.76]}
+{"kind":"shape","id":"sh/wrm9kvep","slide":15,"name":"Rectangle 9","bbox":[42.24,230.4,390.72,101.76]}
+{"kind":"shape","id":"sh/hsvat0fa","slide":15,"name":"Rectangle 10","bbox":[42.24,230.4,4.8,101.76]}
+{"kind":"textbox","id":"sh/upkrilwj","slide":15,"name":"TextBox 11","text":"解析核对（质量收口）\n剩余20个专业待核对，已完成部分复查——10/30前处理完，确保质量（核心）","textPreview":"解析核对（质量收口） | 剩余20个专业待核对，已完成部分复查——10/30前处理完，确保质量（核心）","textChars":49,"textLines":2,"bbox":[57.6,230.4,360,101.76]}
+{"kind":"shape","id":"sh/vqdsrqx4","slide":15,"name":"Rectangle 12","bbox":[42.24,339.84,390.72,101.76]}
+{"kind":"shape","id":"sh/4vm9ovel","slide":15,"name":"Rectangle 13","bbox":[42.24,339.84,4.8,101.76]}
+{"kind":"textbox","id":"sh/5wvax0f6","slide":15,"name":"TextBox 14","text":"指标清单发布物\n每条指标：名称、口径定义、类型（原子/派生/复合）、数据来源、HDW标签依据——随版发布","textPreview":"指标清单发布物 | 每条指标：名称、口径定义、类型（原子/派生/复合）、数据来源、HDW标签依据——随版发布","textChars":52,"textLines":2,"bbox":[57.6,339.84,360,101.76]}
+{"kind":"shape","id":"sh/it4rm5wv","slide":15,"name":"Rectangle 15","bbox":[42.24,449.28,390.72,101.76]}
+{"kind":"shape","id":"sh/judsvqxg","slide":15,"name":"Rectangle 16","bbox":[42.24,449.28,4.8,101.76]}
+{"kind":"textbox","id":"sh/0z29cbyh","slide":15,"name":"TextBox 17","text":"版本节奏\n双周迭代Release Notes，指标新增、缺陷修复清单——现场同步更新的唯一依据","textPreview":"版本节奏 | 双周迭代Release Notes，指标新增、缺陷修复清单——现场同步更新的唯一依据","textChars":47,"textLines":2,"bbox":[57.6,449.28,360,101.76]}
+{"kind":"shape","id":"sh/l0bqlgf2","slide":15,"name":"Rectangle 18","bbox":[444.48,97.92,390.72,63.36]}
+{"kind":"textbox","id":"sh/1kjyt83e","slide":15,"name":"TextBox 19","text":"运营决策\n（本次发布）","textPreview":"运营决策 | （本次发布）","textChars":11,"textLines":2,"bbox":[454.08,97.92,371.52,63.36]}
+{"kind":"shape","id":"sh/gjax03m9","slide":15,"name":"Rectangle 20","bbox":[444.48,167.04,390.72,53.76]}
+{"kind":"textbox","id":"sh/fi1grylo","slide":15,"name":"TextBox 21","text":"运营决策指标开发完成，纳入公版标准产品体系","textPreview":"运营决策指标开发完成，纳入公版标准产品体系","textChars":21,"textLines":1,"bbox":[454.08,167.04,371.52,53.76]}
+{"kind":"shape","id":"sh/ehsfyt43","slide":15,"name":"Rectangle 22","bbox":[444.48,230.4,390.72,101.76]}
+{"kind":"shape","id":"sh/p8jyx83q","slide":15,"name":"Rectangle 23","bbox":[444.48,230.4,4.8,101.76]}
+{"kind":"textbox","id":"sh/o7ah4nm5","slide":15,"name":"TextBox 24","text":"开发完成\n运营决策指标开发完成——待测试及试点验证后纳入发布","textPreview":"开发完成 | 运营决策指标开发完成——待测试及试点验证后纳入发布","textChars":30,"textLines":2,"bbox":[459.84,230.4,360,101.76]}
+{"kind":"shape","id":"sh/361gvilk","slide":15,"name":"Rectangle 25","bbox":[444.48,339.84,390.72,101.76]}
+{"kind":"shape","id":"sh/25sf2d4z","slide":15,"name":"Rectangle 26","bbox":[444.48,339.84,4.8,101.76]}
+{"kind":"textbox","id":"sh/dc3y1s3m","slide":15,"name":"TextBox 27","text":"质量核对\n运营决策质量核对与国家版一并收口——10/30前（核心）","textPreview":"质量核对 | 运营决策质量核对与国家版一并收口——10/30前（核心）","textChars":33,"textLines":2,"bbox":[459.84,339.84,360,101.76]}
+{"kind":"shape","id":"sh/cbuh8nmh","slide":15,"name":"Rectangle 28","bbox":[444.48,449.28,390.72,101.76]}
+{"kind":"shape","id":"sh/uh4v2pkj","slide":15,"name":"Rectangle 29","bbox":[444.48,449.28,4.8,101.76]}
+{"kind":"textbox","id":"sh/vixcvu14","slide":15,"name":"TextBox 30","text":"发布策略\n提测前优先集中资源保障国家版质量和运营决策质量","textPreview":"发布策略 | 提测前优先集中资源保障国家版质量和运营决策质量","textChars":28,"textLines":2,"bbox":[459.84,449.28,360,101.76]}
+{"kind":"shape","id":"sh/wj6d4z2p","slide":15,"name":"Rectangle 31","bbox":[846.72,97.92,390.72,63.36]}
+{"kind":"textbox","id":"sh/hkfexkja","slide":15,"name":"TextBox 32","text":"三级公立医院绩效考核\n（按需迭代）","textPreview":"三级公立医院绩效考核 | （按需迭代）","textChars":17,"textLines":2,"bbox":[856.32,112.1,371.52,35]}
+{"kind":"shape","id":"sh/ilov6pkv","slide":15,"name":"Rectangle 33","bbox":[846.72,167.04,390.72,53.76]}
+{"kind":"textbox","id":"sh/jmxwzu1g","slide":15,"name":"TextBox 34","text":"前置开发完成，绩效考核能力与质量指标一体化交付","textPreview":"前置开发完成，绩效考核能力与质量指标一体化交付","textChars":23,"textLines":1,"bbox":[856.32,167.04,371.52,53.76]}
+{"kind":"shape","id":"sh/4n6d8z21","slide":15,"name":"Rectangle 35","bbox":[846.72,230.4,390.72,101.76]}
+{"kind":"shape","id":"sh/5ofe14j6","slide":15,"name":"Rectangle 36","bbox":[846.72,230.4,4.8,101.76]}
+{"kind":"textbox","id":"sh/6p8va9kr","slide":15,"name":"TextBox 37","text":"前置开发\n三级公立医院绩效考核前置开发——根据资源情况安排，11月底前阶段性提测","textPreview":"前置开发 | 三级公立医院绩效考核前置开发——根据资源情况安排，11月底前阶段性提测","textChars":40,"textLines":2,"bbox":[862.08,230.4,360,101.76]}
+{"kind":"shape","id":"sh/rqhw3e1c","slide":15,"name":"Rectangle 38","bbox":[846.72,339.84,390.72,101.76]}
+{"kind":"shape","id":"sh/f6dcnetg","slide":15,"name":"Rectangle 39","bbox":[846.72,339.84,4.8,101.76]}
+{"kind":"textbox","id":"sh/e54ve9cv","slide":15,"name":"TextBox 40","text":"一体化交付\n与质量指标共用前置标签与口径体系，一次部署同时覆盖","textPreview":"一体化交付 | 与质量指标共用前置标签与口径体系，一次部署同时覆盖","textChars":31,"textLines":2,"bbox":[862.08,339.84,360,101.76]}
+{"kind":"shape","id":"sh/18vup4bm","slide":15,"name":"Rectangle 41","bbox":[846.72,449.28,390.72,101.76]}
+{"kind":"shape","id":"sh/07mdgzu1","slide":15,"name":"Rectangle 42","bbox":[846.72,449.28,4.8,101.76]}
+{"kind":"textbox","id":"sh/nadwrets","slide":15,"name":"TextBox 43","text":"发布节奏\n按资源排期完成前置开发，验证后纳入版本发布","textPreview":"发布节奏 | 按资源排期完成前置开发，验证后纳入版本发布","textChars":26,"textLines":2,"bbox":[862.08,449.28,360,101.76]}
+{"kind":"shape","id":"sh/294vi9c7","slide":15,"name":"Rectangle 44","bbox":[42.24,560.64,1195.2,28.8]}
+{"kind":"textbox","id":"sh/pwfetobi","slide":15,"name":"TextBox 45","text":"发布节奏与待闭环事项","textPreview":"发布节奏与待闭环事项","textChars":10,"textLines":1,"bbox":[55.68,560.64,1168.32,28.8]}
+{"kind":"shape","id":"sh/ovmdkjud","slide":15,"name":"Rectangle 46","bbox":[42.27,597.13,388.09,76.8]}
+{"kind":"textbox","id":"sh/3etcfut8","slide":15,"name":"TextBox 47","text":"国家版质量核对　10/30前\n剩余20个专业+已完成复查（核心）","textPreview":"国家版质量核对　10/30前 | 剩余20个专业+已完成复查（核心）","textChars":32,"textLines":2,"bbox":[52.52,620.67,367.58,29.73]}
+{"kind":"shape","id":"sh/idkv6pc3","slide":15,"name":"Rectangle 48","bbox":[445.78,597.13,388.09,76.8]}
+{"kind":"textbox","id":"sh/87e10r6p","slide":15,"name":"TextBox 49","text":"运营决策质量核对　10/30前\n随国家版一并收口（核心）","textPreview":"运营决策质量核对　10/30前 | 随国家版一并收口（核心）","textChars":28,"textLines":2,"bbox":[456.03,620.67,367.58,29.73]}
+{"kind":"shape","id":"sh/987itwnu","slide":15,"name":"Rectangle 50","bbox":[849.29,597.13,388.09,76.8]}
+{"kind":"textbox","id":"sh/m5wjyhoj","slide":15,"name":"TextBox 51","text":"三级公绩前置开发　26H1前按需迭代增量发布\n按资源情况安排（阶段性提测）","textPreview":"三级公绩前置开发　26H1前按需迭代增量发布 | 按资源情况安排（阶段性提测）","textChars":37,"textLines":2,"bbox":[859.55,621.27,367.58,28.53]}
+{"kind":"shape","id":"sh/l4nipcny","slide":15,"name":"Rectangle 54","bbox":[42.24,53.76,1195.2,1.15]}
+{"kind":"notes","id":"nt/vaxsvy10","slide":15,"text":""}
+{"kind":"slide","id":"sl/gny5sjyp","slide":16,"title":"指标2：根据项目需求完成地方版本的增量发布","textShapes":7}
+{"kind":"textbox","id":"sh/8z2h8bq1","slide":16,"name":"Title 1","placeholder":"title","text":"指标2：根据项目需求完成地方版本的增量发布","textPreview":"指标2：根据项目需求完成地方版本的增量发布","textChars":21,"textLines":1,"bbox":[0,0,0,0]}
+{"kind":"textbox","id":"sh/ytkf2h8j","slide":16,"name":"purpose","text":"核心观点：2个项目已交付，3个计划Q4上线，2个中医版项目需先明确指标细则。","textPreview":"核心观点：2个项目已交付，3个计划Q4上线，2个中医版项目需先明确指标细则。","textChars":38,"textLines":1,"bbox":[48,85,1184,32]}
+{"kind":"textbox","id":"sh/lwbyxwra","slide":16,"name":"scope","text":"Q4计划节点：石家庄五院10/31、云阳11/15、周口骨科及绵阳404医院12/31。","textPreview":"Q4计划节点：石家庄五院10/31、云阳11/15、周口骨科及绵阳404医院12/31。","textChars":44,"textLines":1,"bbox":[48,123,1184,26]}
+{"kind":"textbox","id":"sh/ip4zel83","slide":16,"name":"grain","text":"当前8个项目：已交付2个、开发中1个、已排期2个、需求核实2个。","textPreview":"当前8个项目：已交付2个、开发中1个、已排期2个、需求核实2个。","textChars":32,"textLines":1,"bbox":[48,161,1184,28]}
+{"kind":"textbox","id":"sh/fm1gzq5o","slide":16,"name":"progress","text":"推进重点：河南、四川2个项目已列入排期计划，持续需落实开发安排，支撑表内Q4上线计划。","textPreview":"推进重点：河南、四川2个项目已列入排期计划，持续需落实开发安排，支撑表内Q4上线计划。","textChars":43,"textLines":1,"bbox":[48,550,1184,29]}
+{"kind":"textbox","id":"sh/e1sf65o3","slide":16,"name":"condition","text":"前置条件依赖：2个中医版项目处于询价与需求核实阶段，指标定义细则明确后，再确认交付日期。","textPreview":"前置条件依赖：2个中医版项目处于询价与需求核实阶段，指标定义细则明确后，再确认交付日期。","textChars":44,"textLines":1,"bbox":[48,586,1184,29]}
+{"kind":"shape","id":"sh/zutgvm94","slide":16,"name":"Rounded Rectangle 2","bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/kv2h4rqp","slide":16,"name":"TextBox 3","text":"目标二 · 产品内容覆盖度","textPreview":"目标二 · 产品内容覆盖度","textChars":13,"textLines":1,"bbox":[988.8,20.07,249.6,19.39]}
+{"kind":"table","id":"tb/m9wvqt4z","slide":16,"name":"表格 2","rows":8,"cols":9,"preview":"序号 | 所属大区 | 项目／医院名称 | 地方版本类型 | 当前进度 | 计划交付时间 | 计划上线时间 | 项目经理／ 大区对接人 | 备注：依据与风险","bbox":[48,195,1184,329.33]}
+{"kind":"notes","id":"nt/gny5sjyp","slide":16,"text":""}
+{"kind":"slide","id":"sl/14bup87q","slide":17,"title":"系统集成覆盖度","textShapes":3}
+{"kind":"textbox","id":"sh/gbedwfmx","slide":17,"name":"文本框 2","text":"系统集成覆盖度","textPreview":"系统集成覆盖度","textChars":7,"textLines":1,"bbox":[100.51,230.14,880.52,106.53]}
+{"kind":"textbox","id":"sh/t8ne10n6","slide":17,"name":"矩形: 圆角 5","text":"目标三","textPreview":"目标三","textChars":3,"textLines":1,"bbox":[114.89,153.41,173.6,50.38]}
+{"kind":"textbox","id":"sh/1c7e50ni","slide":17,"name":"文本框 1","text":"指标：\n推进 公司5X 系统适配改造与存量标准化产品迭代，实现一体化产品交付\n1）10月底之前完成公司5x系统适配，测试环境系统出数率达到100%\n2）根据项目需求完成集团LIS、PACS、手麻、病案等老版本适配，测试环境系统出数率达到100%","textPreview":"指标： | 推进 公司5X 系统适配改造与存量标准化产品迭代，实现一体化产品交付 | 1）10月底之前完成公司5x系统适配，测试环境系统出数率达到100% | 2）根据项目需求完成集团LIS、PACS、手麻、病案等老版本适配，测试环境系统出数率达到100%","textChars":122,"textLines":4,"bbox":[100.51,336.77,1121.89,141.41]}
+{"kind":"notes","id":"nt/14bup87q","slide":17,"text":""}
+{"kind":"slide","id":"sl/y5wne50z","slide":18,"title":"指标1：公司5x系统适配计划","textShapes":13}
+{"kind":"textbox","id":"sh/itw3upcf","slide":18,"name":"标题 3","placeholder":"title","text":"指标1：公司5x系统适配计划","textPreview":"指标1：公司5x系统适配计划","textChars":14,"textLines":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/4felwzu5","slide":18,"name":"Rectangle 5","bbox":[42.24,82.56,1195.2,42.24]}
+{"kind":"shape","id":"sh/5gnmp4bq","slide":18,"name":"Rectangle 6","bbox":[42.24,82.56,6.72,42.24]}
+{"kind":"textbox","id":"sh/6hw3y9sb","slide":18,"name":"TextBox 7","text":"核心观点：石家庄二院推进5X适配，另4个存量（子公司）老项目无适配需求。","textPreview":"核心观点：石家庄二院推进5X适配，另4个存量（子公司）老项目无适配需求。","textChars":36,"textLines":1,"bbox":[63.36,82.56,1156.8,42.24]}
+{"kind":"shape","id":"sh/rip4retw","slide":18,"name":"Rounded Rectangle 8","bbox":[42.24,155.52,105.6,32.64]}
+{"kind":"textbox","id":"sh/fapkr6pw","slide":18,"name":"TextBox 9","text":"调研总结","textPreview":"调研总结","textChars":4,"textLines":1,"bbox":[42.24,155.52,105.6,32.64]}
+{"kind":"textbox","id":"sh/upg3i18r","slide":18,"name":"TextBox 10","text":"本次覆盖4个大区共5个存量医院项目的调研，仅石家庄二院1个项目存在明确的集团5X版本标签表业务系统接入适配需求，计划2026年10月31日上线；山西导通 HIS、天津 HIS（2 家）、东联 HIS 均无对应版本适配需求，暂不启动适配工作，当前以存量版本稳定运行。","textPreview":"本次覆盖4个大区共5个存量医院项目的调研，仅石家庄二院1个项目存在明确的集团5X版本标签表业务系统接入适配需求，计划2026年10月31日上线；山西导通 HIS、天津 HIS（2 家）、东联 HIS 均无对应版本适配需求，暂不启动适配工作，当前以存量版本稳定运行。","textChars":132,"textLines":1,"bbox":[167.04,154.59,1070.4,38.33]}
+{"kind":"textbox","id":"sh/1cr2tg72","slide":18,"name":"TextBox 11","text":"存量项目 5X 适配需求台账","textPreview":"存量项目 5X 适配需求台账","textChars":14,"textLines":1,"bbox":[42.24,216.96,576,23.04]}
+{"kind":"shape","id":"sh/7mpknmp0","slide":18,"name":"Rounded Rectangle 13","bbox":[42.24,382.08,105.6,32.64]}
+{"kind":"textbox","id":"sh/6lg3e18f","slide":18,"name":"TextBox 14","text":"对接策略","textPreview":"对接策略","textChars":4,"textLines":1,"bbox":[42.24,382.08,105.6,32.64]}
+{"kind":"textbox","id":"sh/to72pw76","slide":18,"name":"TextBox 15","text":"按照「单点攻坚、存量维稳、按需响应」的原则推进：","textPreview":"按照「单点攻坚、存量维稳、按需响应」的原则推进：","textChars":24,"textLines":1,"bbox":[167.04,386.68,1070.4,26.88]}
+{"kind":"shape","id":"sh/snylgrql","slide":18,"name":"Rectangle 16","bbox":[42.24,422.4,590.88,170.88]}
+{"kind":"shape","id":"sh/bi94zqp4","slide":18,"name":"Rectangle 17","bbox":[42.24,422.4,590.88,32.64]}
+{"kind":"textbox","id":"sh/qh03ql8j","slide":18,"name":"TextBox 18","text":"① 重点攻坚项目（石家庄二院）","textPreview":"① 重点攻坚项目（石家庄二院）","textChars":15,"textLines":1,"bbox":[55.68,422.4,564,32.64]}
+{"kind":"textbox","id":"sh/md4nipsr","slide":18,"name":"TextBox 19","text":"集中资源保障节点交付，按计划完成5X标签表接入适配开发，同步推进现场验证、补齐验证结论，确保2026-10-31按期上线。","textPreview":"集中资源保障节点交付，按计划完成5X标签表接入适配开发，同步推进现场验证、补齐验证结论，确保2026-10-31按期上线。","textChars":61,"textLines":1,"bbox":[55.68,504.26,564,39.8]}
+{"kind":"shape","id":"sh/nedoru9c","slide":18,"name":"Rectangle 20","bbox":[646.56,422.4,590.88,170.88]}
+{"kind":"shape","id":"sh/8zm5kzax","slide":18,"name":"Rectangle 21","bbox":[646.56,422.4,590.88,32.64]}
+{"kind":"textbox","id":"sh/90v6t4ri","slide":18,"name":"TextBox 22","text":"② 历史存量维稳项目","textPreview":"② 历史存量维稳项目","textChars":10,"textLines":1,"bbox":[660,430.25,564,16.93]}
+{"kind":"textbox","id":"sh/a14nm9s3","slide":18,"name":"TextBox 23","text":"暂不投入适配开发与版本升级资源，维持现有系统稳定运行；建立按需触发机制，仅在院方提出明确的对接、升级需求后，再启动需求评估与对接流程，持续跟进客户动态、同步需求变化。","textPreview":"暂不投入适配开发与版本升级资源，维持现有系统稳定运行；建立按需触发机制，仅在院方提出明确的对接、升级需求后，再启动需求评估与对接流程，持续跟进客户动态、同步需求变化。","textChars":83,"textLines":1,"bbox":[660,504.26,564,39.8]}
+{"kind":"shape","id":"sh/v2xovu9o","slide":18,"name":"Rectangle 24","bbox":[42.24,622.08,1195.2,42.24]}
+{"kind":"textbox","id":"sh/w36poza9","slide":18,"name":"TextBox 25","text":"关键节点：2026-10-31　石家庄二院 5X 标签表接入适配上线　—— 集中资源保障、同步现场验证、补齐验证结论","textPreview":"关键节点：2026-10-31　石家庄二院 5X 标签表接入适配上线　—— 集中资源保障、同步现场验证、补齐验证结论","textChars":58,"textLines":1,"bbox":[61.44,622.08,1156.8,42.24]}
+{"kind":"shape","id":"sh/wrelszu9","slide":18,"name":"Rounded Rectangle 2","bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/hsn2l4bu","slide":18,"name":"TextBox 3","text":"目标二 · 系统集成覆盖度","textPreview":"目标二 · 系统集成覆盖度","textChars":13,"textLines":1,"bbox":[988.8,20.07,249.6,19.39]}
+{"kind":"table","id":"tb/ypsvy5c3","slide":18,"name":"Table 12","rows":2,"cols":8,"preview":"序号 | 所属大区/实施主体 | 项目/医院名称 | 底层系统类型及版本 | 需适配内容 | 适配状态/验证结论 | 计划上线时间 | 备注","bbox":[42.27,245.73,1195.13,109.44]}
+{"kind":"notes","id":"nt/y5wne50z","slide":18,"text":""}
+{"kind":"slide","id":"sl/nid43ytk","slide":19,"title":"中心端管理模式","textShapes":3}
+{"kind":"textbox","id":"sh/8v2pobax","slide":19,"name":"文本框 2","text":"中心端管理模式","textPreview":"中心端管理模式","textChars":7,"textLines":1,"bbox":[100.51,230.14,880.52,106.53]}
+{"kind":"textbox","id":"sh/xkbq10be","slide":19,"name":"矩形: 圆角 5","text":"目标四","textPreview":"目标四","textChars":3,"textLines":1,"bbox":[114.89,153.41,173.6,50.38]}
+{"kind":"textbox","id":"sh/9gb6xgbi","slide":19,"name":"文本框 1","text":"目标：构建中心端管理模式。\n完成中心指标知识库建设，建立\"现场需求→中心端开发\"机制及升级模式，形成多来源经验回流及管理模式，实现指标、需求、经验向中心端沉淀、向项目侧赋能。\n指标：\n1）完成中心指标知识库建设，实现项目指标需求的统一查询与下载命中率30%\n2）建立\"现场需求→中心端开发\"机制，实现项目需求的中心端开发与下载，AI开发效率提升70% \n3）建立多来源经验回流机制，形成既往项目经验的管理模式--完成10个已交付现场的口径回收","textPreview":"目标：构建中心端管理模式。 | 完成中心指标知识库建设，建立\"现场需求→中心端开发\"机制及升级模式，形成多来源经验回流及管理模式，实现指标、需求、经验向中心端沉淀、向项目侧赋能。 | 指标： | 1）完成中心指标知识库建设，实现项目指标需求的统一查询与下载命中率30% | ...","textChars":221,"textLines":6,"bbox":[100.51,336.77,1121.89,179.2]}
+{"kind":"notes","id":"nt/nid43ytk","slide":19,"text":""}
+{"kind":"slide","id":"sl/zyxsni5k","slide":20,"title":"指标1：完成中心指标知识库建设，2027年H2查询下载命中率 ≥30%","textShapes":45}
+{"kind":"textbox","id":"sh/qpwjmh8n","slide":20,"name":"Title 1","placeholder":"title","text":"指标1：完成中心指标知识库建设，2027年H2查询下载命中率 ≥30%","textPreview":"指标1：完成中心指标知识库建设，2027年H2查询下载命中率 ≥30%","textChars":35,"textLines":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/rq50vmp8","slide":20,"name":"Rounded Rectangle 2","bbox":[1047.36,20.16,190.08,28.8]}
+{"kind":"textbox","id":"sh/4nu1krqh","slide":20,"name":"TextBox 3","text":"目标四 · 指标体系构建","textPreview":"目标四 · 指标体系构建","textChars":12,"textLines":1,"bbox":[1047.36,20.16,190.08,28.8]}
+{"kind":"shape","id":"sh/po3itc72","slide":20,"name":"Rounded Rectangle 4","bbox":[42.24,92.16,267.84,367.68]}
+{"kind":"shape","id":"sh/2lczih8r","slide":20,"name":"Rounded Rectangle 5","bbox":[324.48,92.16,612.48,367.68]}
+{"kind":"shape","id":"sh/3ml0rmpw","slide":20,"name":"Rounded Rectangle 6","bbox":[951.36,92.16,284.16,367.68]}
+{"kind":"shape","id":"sh/gjuhg7ql","slide":20,"name":"Rectangle 7","bbox":[55.68,105.6,110.4,22.08]}
+{"kind":"textbox","id":"sh/hk3ipcr6","slide":20,"name":"TextBox 8","text":"背景 / 问题","textPreview":"背景 / 问题","textChars":7,"textLines":1,"bbox":[55.68,105.6,110.4,22.08]}
+{"kind":"textbox","id":"sh/dkfmp4zy","slide":20,"name":"TextBox 9","text":"指标“找不到、拿不全、跟不上”\n造成重复建设与交付效率损耗","textPreview":"指标“找不到、拿不全、跟不上” | 造成重复建设与交付效率损耗","textChars":29,"textLines":2,"bbox":[55.68,140.16,240.96,59.52]}
+{"kind":"shape","id":"sh/cj65wzyd","slide":20,"name":"Oval 10","bbox":[55.68,215.04,21.12,21.12]}
+{"kind":"textbox","id":"sh/rid4nuhs","slide":20,"name":"TextBox 11","text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[55.68,215.04,21.12,21.12]}
+{"kind":"textbox","id":"sh/qh4nupg7","slide":20,"name":"TextBox 12","text":"查找难\n资产分散，难判断是否已有","textPreview":"查找难 | 资产分散，难判断是否已有","textChars":16,"textLines":2,"bbox":[84.48,212.16,212.16,51.84]}
+{"kind":"shape","id":"sh/pwvmlkzm","slide":20,"name":"Oval 13","bbox":[55.68,272.64,21.12,21.12]}
+{"kind":"textbox","id":"sh/4vm5sfy1","slide":20,"name":"TextBox 14","text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[55.68,272.64,21.12,21.12]}
+{"kind":"textbox","id":"sh/3ud4juhg","slide":20,"name":"TextBox 15","text":"拿不全\n指标依赖的脚本、模型、画布管理分散","textPreview":"拿不全 | 指标依赖的脚本、模型、画布管理分散","textChars":21,"textLines":2,"bbox":[84.48,269.76,212.16,33.6]}
+{"kind":"shape","id":"sh/2t4nqpgb","slide":20,"name":"Oval 16","bbox":[55.68,330.24,21.12,21.12]}
+{"kind":"textbox","id":"sh/hsvmhkzq","slide":20,"name":"TextBox 17","text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[55.68,330.24,21.12,21.12]}
+{"kind":"textbox","id":"sh/grm5ofy5","slide":20,"name":"TextBox 18","text":"更新散\n新增指标内容缺少固定发布节奏","textPreview":"更新散 | 新增指标内容缺少固定发布节奏","textChars":18,"textLines":2,"bbox":[84.48,327.36,212.16,33.6]}
+{"kind":"textbox","id":"sh/8b654f61","slide":20,"name":"Rounded Rectangle 19","text":"目标｜项目先查询，再复用","textPreview":"目标｜项目先查询，再复用","textChars":12,"textLines":1,"bbox":[55.68,401.28,240.96,38.4]}
+{"kind":"shape","id":"sh/tcz6dk7m","slide":20,"name":"Rectangle 20","bbox":[337.92,105.6,100.8,22.08]}
+{"kind":"textbox","id":"sh/69on25ov","slide":20,"name":"TextBox 21","text":"解决方案","textPreview":"解决方案","textChars":4,"textLines":1,"bbox":[337.92,105.6,100.8,22.08]}
+{"kind":"textbox","id":"sh/7ax4bapg","slide":20,"name":"Rounded Rectangle 22","text":"共同底座｜中心指标知识库","textPreview":"共同底座｜中心指标知识库","textChars":12,"textLines":1,"bbox":[337.92,140.16,585.6,34.56]}
+{"kind":"shape","id":"sh/k7650f6p","slide":20,"name":"Rounded Rectangle 23","bbox":[337.92,186.24,287.04,88.32]}
+{"kind":"textbox","id":"sh/l8fm907a","slide":20,"name":"TextBox 24","text":"路径 A｜项目按需自助复用\n检索 → 多选 → 下载\nAI 辅助 / 精确检索","textPreview":"路径 A｜项目按需自助复用 | 检索 → 多选 → 下载 | AI 辅助 / 精确检索","textChars":39,"textLines":3,"bbox":[349.44,193.92,264,76.8]}
+{"kind":"shape","id":"sh/y5ony58z","slide":20,"name":"Rounded Rectangle 25","bbox":[636.48,186.24,287.04,88.32]}
+{"kind":"textbox","id":"sh/j6x47ap4","slide":20,"name":"TextBox 26","text":"路径 B｜平台双周主动发布\n汇总 → 版本化 → 发布\n同步知识库","textPreview":"路径 B｜平台双周主动发布 | 汇总 → 版本化 → 发布 | 同步知识库","textChars":33,"textLines":3,"bbox":[648,193.92,264,76.8]}
+{"kind":"textbox","id":"sh/43q5cz69","slide":20,"name":"Rounded Rectangle 27","text":"路径A 解决 查找难 · 拿不全　｜　路径B 解决 更新散\n两条路径，共享同一交付标准","textPreview":"路径A 解决 查找难 · 拿不全　｜　路径B 解决 更新散 | 两条路径，共享同一交付标准","textChars":43,"textLines":2,"bbox":[337.92,286.08,585.6,38.4]}
+{"kind":"textbox","id":"sh/54j6l47e","slide":20,"name":"Rounded Rectangle 28","text":"共同交付物｜标准升级包\n指标配置｜ETL（ODR+HDW）｜调度｜模型 DDL｜画布（适用时）","textPreview":"共同交付物｜标准升级包 | 指标配置｜ETL（ODR+HDW）｜调度｜模型 DDL｜画布（适用时）","textChars":47,"textLines":2,"bbox":[337.92,336,585.6,53.76]}
+{"kind":"shape","id":"sh/za50r2ds","slide":20,"name":"Rounded Rectangle 29","bbox":[337.92,401.28,585.6,38.4]}
+{"kind":"shape","id":"sh/e9wzyxcn","slide":20,"name":"Rectangle 30","bbox":[337.92,401.28,4.8,38.4]}
+{"kind":"textbox","id":"sh/1cnitsvy","slide":20,"name":"TextBox 31","text":"安全约束　DDL 按依赖表生成，仅允许新增，不破坏现场表结构","textPreview":"安全约束　DDL 按依赖表生成，仅允许新增，不破坏现场表结构","textChars":30,"textLines":1,"bbox":[355.2,412.01,561.6,16.93]}
+{"kind":"shape","id":"sh/0beh07ud","slide":20,"name":"Rectangle 32","bbox":[964.8,105.6,100.8,22.08]}
+{"kind":"textbox","id":"sh/ny50v2d4","slide":20,"name":"TextBox 33","text":"判定标准","textPreview":"判定标准","textChars":4,"textLines":1,"bbox":[964.8,105.6,100.8,22.08]}
+{"kind":"textbox","id":"sh/mdwz2xcj","slide":20,"name":"TextBox 34","text":"≥30%","textPreview":"≥30%","textChars":4,"textLines":1,"bbox":[964.8,151.2,257.28,49.92]}
+{"kind":"textbox","id":"sh/907ixcva","slide":20,"name":"TextBox 35","text":"季度查询下载命中率\n命中并下载的需求数 ÷ 当季查询需求数","textPreview":"季度查询下载命中率 | 命中并下载的需求数 ÷ 当季查询需求数","textChars":29,"textLines":2,"bbox":[964.8,210.72,257.28,44.16]}
+{"kind":"textbox","id":"sh/8zeh47up","slide":20,"name":"Rounded Rectangle 36","text":"✓  可查可下","textPreview":"✓  可查可下","textChars":7,"textLines":1,"bbox":[964.8,263.6,257.28,38.4]}
+{"kind":"textbox","id":"sh/32lgjid0","slide":20,"name":"Rounded Rectangle 37","text":"✓  双周发布可追溯","textPreview":"✓  双周发布可追溯","textChars":10,"textLines":1,"bbox":[964.8,307.76,257.28,38.4]}
+{"kind":"textbox","id":"sh/2hczqdwf","slide":20,"name":"Rounded Rectangle 38","text":"✓  升级包可使用","textPreview":"✓  升级包可使用","textChars":9,"textLines":1,"bbox":[964.8,351.92,257.28,38.4]}
+{"kind":"textbox","id":"sh/ulwz6d4b","slide":20,"name":"Rounded Rectangle 39","text":"✓  DDL 仅新增","textPreview":"✓  DDL 仅新增","textChars":10,"textLines":1,"bbox":[964.8,396.08,257.28,38.4]}
+{"kind":"textbox","id":"sh/vmp0zilg","slide":20,"name":"TextBox 40","text":"路径 A · 实施流程","textPreview":"路径 A · 实施流程","textChars":11,"textLines":1,"bbox":[42.24,474.24,307.2,24.96]}
+{"kind":"textbox","id":"sh/gnyh8nm1","slide":20,"name":"TextBox 41","text":"实施侧操作路径：访问 → 检索 → 下载","textPreview":"实施侧操作路径：访问 → 检索 → 下载","textChars":20,"textLines":1,"bbox":[355.2,479.04,480,19.2]}
+{"kind":"shape","id":"sh/ho7i1s3m","slide":20,"name":"Rounded Rectangle 42","bbox":[42.24,506.88,422.4,84.48]}
+{"kind":"textbox","id":"sh/ipgzadk7","slide":20,"name":"TextBox 43","text":"① 访问","textPreview":"① 访问","textChars":4,"textLines":1,"bbox":[55.68,514.56,144,17.28]}
+{"kind":"textbox","id":"sh/3qp03ils","slide":20,"name":"Rounded Rectangle 44","text":"实施访问","textPreview":"实施访问","textChars":4,"textLines":1,"bbox":[57.6,545.28,105.6,34.56]}
+{"kind":"shape","id":"sh/4ryhcn2d","slide":20,"name":"Right Arrow 45","bbox":[168.96,552.96,26.88,19.2]}
+{"kind":"textbox","id":"sh/5s7i5s3y","slide":20,"name":"Rounded Rectangle 46","text":"WXP","textPreview":"WXP","textChars":3,"textLines":1,"bbox":[203.52,545.28,67.2,34.56]}
+{"kind":"shape","id":"sh/qdgzexk3","slide":20,"name":"Right Arrow 47","bbox":[276.48,552.96,26.88,19.2]}
+{"kind":"textbox","id":"sh/re9072lo","slide":20,"name":"Rounded Rectangle 48","text":"指标管理界面","textPreview":"指标管理界面","textChars":6,"textLines":1,"bbox":[311.04,545.28,134.4,34.56]}
+{"kind":"shape","id":"sh/18b2xwn6","slide":20,"name":"Right Arrow 49","bbox":[470.4,539.52,17.28,21.12]}
+{"kind":"shape","id":"sh/07214r6l","slide":20,"name":"Rounded Rectangle 50","bbox":[493.44,506.88,453.12,84.48]}
+{"kind":"textbox","id":"sh/fmtkvm50","slide":20,"name":"TextBox 51","text":"② 检索","textPreview":"② 检索","textChars":4,"textLines":1,"bbox":[506.88,514.56,144,17.28]}
+{"kind":"textbox","id":"sh/el0j2hof","slide":20,"name":"Rounded Rectangle 52","text":"查询指标需求","textPreview":"查询指标需求","textChars":6,"textLines":1,"bbox":[512.64,539.52,155.52,34.56]}
+{"kind":"shape","id":"sh/9cb21gn2","slide":20,"name":"Right Arrow 53","bbox":[673.92,547.2,26.88,19.2]}
+{"kind":"textbox","id":"sh/ob2l8bmh","slide":20,"name":"Rounded Rectangle 54","text":"查询到已有指标","textPreview":"查询到已有指标","textChars":7,"textLines":1,"bbox":[708.48,539.52,155.52,34.56]}
+{"kind":"textbox","id":"sh/natkz65w","slide":20,"name":"TextBox 55","text":"AI辅助检索 · 精确检索","textPreview":"AI辅助检索 · 精确检索","textChars":13,"textLines":1,"bbox":[512.64,577.92,155.52,13.44]}
+{"kind":"textbox","id":"sh/m9k3614b","slide":20,"name":"TextBox 56","text":"支持多选","textPreview":"支持多选","textChars":4,"textLines":1,"bbox":[708.48,577.92,155.52,13.44]}
+{"kind":"shape","id":"sh/xgv25gne","slide":20,"name":"Right Arrow 57","bbox":[952.32,539.52,17.28,21.12]}
+{"kind":"shape","id":"sh/wfmlcbmt","slide":20,"name":"Rounded Rectangle 58","bbox":[975.36,506.88,262.08,84.48]}
+{"kind":"textbox","id":"sh/gvedojy1","slide":20,"name":"TextBox 59","text":"③ 下载","textPreview":"③ 下载","textChars":4,"textLines":1,"bbox":[988.8,514.56,144,17.28]}
+{"kind":"textbox","id":"sh/hwnexozm","slide":20,"name":"Rounded Rectangle 60","text":"下载指标内容升级包","textPreview":"下载指标内容升级包","textChars":9,"textLines":1,"bbox":[994.56,545.28,223.68,34.56]}
+{"kind":"shape","id":"sh/utcvm9gv","slide":20,"name":"Rounded Rectangle 61","bbox":[42.24,604.8,1195.2,74.88]}
+{"kind":"textbox","id":"sh/vu5wvehg","slide":20,"name":"Rounded Rectangle 62","text":"ZIP 交付包\n下载即所得","textPreview":"ZIP 交付包 | 下载即所得","textChars":13,"textLines":2,"bbox":[57.6,616.32,94.08,51.84]}
+{"kind":"textbox","id":"sh/4zedsjyd","slide":20,"name":"Rounded Rectangle 63","text":"指标配置信息","textPreview":"指标配置信息","textChars":6,"textLines":1,"bbox":[165.12,616.32,122.88,51.84]}
+{"kind":"textbox","id":"sh/50ne1ozi","slide":20,"name":"Rounded Rectangle 64","text":"ETL（ODR+HDW）","textPreview":"ETL（ODR+HDW）","textChars":12,"textLines":1,"bbox":[295.68,616.32,136.32,51.84]}
+{"kind":"textbox","id":"sh/ixwvqtg7","slide":20,"name":"Rounded Rectangle 65","text":"调度任务信息","textPreview":"调度任务信息","textChars":6,"textLines":1,"bbox":[439.68,616.32,120.96,51.84]}
+{"kind":"textbox","id":"sh/3y5wzyhs","slide":20,"name":"Rounded Rectangle 66","text":"模型 DDL ※\n知识库自动生成","textPreview":"模型 DDL ※ | 知识库自动生成","textChars":16,"textLines":2,"bbox":[568.32,616.32,117.12,51.84]}
+{"kind":"textbox","id":"sh/k3udgzyt","slide":20,"name":"Rounded Rectangle 67","text":"画布配置文件\n公版新增画布时包含","textPreview":"画布配置文件 | 公版新增画布时包含","textChars":16,"textLines":2,"bbox":[693.12,616.32,126.72,51.84]}
+{"kind":"textbox","id":"sh/l43up4ze","slide":20,"name":"Rounded Rectangle 68","text":"※ DDL 生成规则：基于知识库自动生成\n按依赖表级生成 · 脚本约束仅新增","textPreview":"※ DDL 生成规则：基于知识库自动生成 | 按依赖表级生成 · 脚本约束仅新增","textChars":38,"textLines":2,"bbox":[831.36,616.32,391.68,51.84]}
+{"kind":"notes","id":"nt/zyxsni5k","slide":20,"text":""}
+{"kind":"slide","id":"sl/m1wvqtk3","slide":21,"title":"指标2：建立现场需求→中心端开发机制，实现项目需求中心端开发与下载","textShapes":30}
+{"kind":"textbox","id":"sh/1gbmxs7a","slide":21,"name":"Title 1","placeholder":"title","text":"指标2：建立现场需求→中心端开发机制，实现项目需求中心端开发与下载","textPreview":"指标2：建立现场需求→中心端开发机制，实现项目需求中心端开发与下载","textChars":33,"textLines":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/qp03yt8n","slide":21,"name":"Rectangle 4","bbox":[42.24,70.08,4.8,17.28]}
+{"kind":"textbox","id":"sh/dcb2t87y","slide":21,"name":"TextBox 5","text":"中心端怎么开发：TFS 需求 → 解析查重 → Skill 开发 → 质检交付——开发质量与效率的来源","textPreview":"中心端怎么开发：TFS 需求 → 解析查重 → Skill 开发 → 质检交付——开发质量与效率的来源","textChars":51,"textLines":1,"bbox":[55.69,70.4,1180.8,16.93]}
+{"kind":"shape","id":"sh/sb2lk36t","slide":21,"name":"Rounded Rectangle 6","bbox":[42.24,96,1195.2,38.4]}
+{"kind":"shape","id":"sh/b6d432pc","slide":21,"name":"Rectangle 7","bbox":[42.24,96,4.8,38.4]}
+{"kind":"textbox","id":"sh/al43uxor","slide":21,"name":"TextBox 8","text":"现场指标开发逐项依赖产研排期；同类指标反复从零开发——口径靠人理解、质量靠人把关，效率与质量都不可控","textPreview":"现场指标开发逐项依赖产研排期；同类指标反复从零开发——口径靠人理解、质量靠人把关，效率与质量都不可控","textChars":50,"textLines":1,"bbox":[59.52,96,1166.4,38.4]}
+{"kind":"shape","id":"sh/4jax4nqd","slide":21,"name":"Rounded Rectangle 9","bbox":[42.27,147.87,1195.2,212.07]}
+{"kind":"textbox","id":"sh/5kjydsri","slide":21,"name":"TextBox 10","text":"TFS → 中心端开发 全链路","textPreview":"TFS → 中心端开发 全链路","textChars":15,"textLines":1,"bbox":[59.52,157.44,384,19.2]}
+{"kind":"textbox","id":"sh/ixsf2d87","slide":21,"name":"Rounded Rectangle 11","text":"TFS 需求平台\n需求冻结","textPreview":"TFS 需求平台 | 需求冻结","textChars":13,"textLines":2,"bbox":[67.2,184.33,175.28,51.87]}
+{"kind":"shape","id":"sh/jy1gbi9s","slide":21,"name":"Right Arrow 12","bbox":[250.61,200.67,28.52,19.2]}
+{"kind":"textbox","id":"sh/wvax03q1","slide":21,"name":"Rounded Rectangle 13","text":"解析查重\n先查知识库 · 已有不重做","textPreview":"解析查重 | 先查知识库 · 已有不重做","textChars":18,"textLines":2,"bbox":[287.27,184.33,189.5,51.87]}
+{"kind":"shape","id":"sh/hwjy98rm","slide":21,"name":"Right Arrow 14","bbox":[484.97,200.67,28.52,19.2]}
+{"kind":"textbox","id":"sh/utsfyt8v","slide":21,"name":"Rounded Rectangle 15","text":"中心端 Skill 开发\n四条路径 ↓","textPreview":"中心端 Skill 开发 | 四条路径 ↓","textChars":19,"textLines":2,"bbox":[521.63,184.33,201.74,51.87]}
+{"kind":"shape","id":"sh/vu1w7y9g","slide":21,"name":"Right Arrow 16","bbox":[731.58,200.67,28.52,19.2]}
+{"kind":"textbox","id":"sh/8rqxw3q5","slide":21,"name":"Rounded Rectangle 17","text":"人工质检确认\n修改点先审核","textPreview":"人工质检确认 | 修改点先审核","textChars":13,"textLines":2,"bbox":[768.23,184.33,175.28,51.87]}
+{"kind":"shape","id":"sh/9sze58rq","slide":21,"name":"Right Arrow 18","bbox":[951.64,200.67,28.52,19.2]}
+{"kind":"textbox","id":"sh/porutkje","slide":21,"name":"Rounded Rectangle 19","text":"标准交付包\n配置 · ETL · 调度 · DDL · 画布","textPreview":"标准交付包 | 配置 · ETL · 调度 · DDL · 画布","textChars":30,"textLines":2,"bbox":[988.37,184.33,216.03,51.87]}
+{"kind":"textbox","id":"sh/onid0f2t","slide":21,"name":"Rounded Rectangle 20","text":"从头开发 × 单指标\n新指标全量生成：结构 · ETL · 调度 · 画布","textPreview":"从头开发 × 单指标 | 新指标全量生成：结构 · ETL · 调度 · 画布","textChars":37,"textLines":2,"bbox":[67.2,292.67,275.22,53.73]}
+{"kind":"textbox","id":"sh/nm9cru18","slide":21,"name":"Rounded Rectangle 21","text":"从头开发 × 批量\n一批指标批量生成，人工抽检","textPreview":"从头开发 × 批量 | 一批指标批量生成，人工抽检","textChars":23,"textLines":2,"bbox":[354.46,292.67,275.22,53.73]}
+{"kind":"textbox","id":"sh/2l0vypkn","slide":21,"name":"Rounded Rectangle 22","text":"逻辑修正 × 单指标\n口径变更定位修改点，确认后落库","textPreview":"逻辑修正 × 单指标 | 口径变更定位修改点，确认后落库","textChars":26,"textLines":2,"bbox":[641.79,292.67,275.22,53.73]}
+{"kind":"textbox","id":"sh/1kru5kj2","slide":21,"name":"Rounded Rectangle 23","text":"逻辑修正 × 批量\n修改点清单逐项确认，批量落库","textPreview":"逻辑修正 × 批量 | 修改点清单逐项确认，批量落库","textChars":24,"textLines":2,"bbox":[929.05,292.67,275.22,53.73]}
+{"kind":"shape","id":"sh/ho3idcvm","slide":21,"name":"Rounded Rectangle 36","bbox":[42.24,480,584.64,144]}
+{"kind":"textbox","id":"sh/fi5kn6d0","slide":21,"name":"TextBox 38","text":"开发质量从哪来","textPreview":"开发质量从哪来","textChars":7,"textLines":1,"bbox":[55.68,491.52,288,24.96]}
+{"kind":"textbox","id":"sh/zalgjyhg","slide":21,"name":"TextBox 39","text":"✓ 口径一致——基于公版口径证据生成，不靠个人理解","textPreview":"✓ 口径一致——基于公版口径证据生成，不靠个人理解","textChars":25,"textLines":1,"bbox":[55.68,526.08,561.6,28.8]}
+{"kind":"textbox","id":"sh/y9cfatgv","slide":21,"name":"TextBox 40","text":"✓ 质检门禁——修改点先人工审核，确认后落库","textPreview":"✓ 质检门禁——修改点先人工审核，确认后落库","textChars":22,"textLines":1,"bbox":[55.68,557.76,561.6,28.8]}
+{"kind":"textbox","id":"sh/lc3yl8z6","slide":21,"name":"TextBox 41","text":"✓ 产物标准——交付包齐全、DDL 可执行（仅新增）","textPreview":"✓ 产物标准——交付包齐全、DDL 可执行（仅新增）","textChars":26,"textLines":1,"bbox":[55.68,589.44,561.6,28.8]}
+{"kind":"shape","id":"sh/0buxc3y1","slide":21,"name":"Rounded Rectangle 42","bbox":[652.8,480,584.64,144]}
+{"kind":"shape","id":"sh/0jidwf2x","slide":21,"name":"Rounded Rectangle 24","bbox":[42.27,378.27,381.13,93.39]}
+{"kind":"shape","id":"sh/fi9c3a1c","slide":21,"name":"Rectangle 25","bbox":[42.27,378.27,381.13,2.32]}
+{"kind":"textbox","id":"sh/ehgvu5kr","slide":21,"name":"TextBox 26","text":"开发前 · 解析查重","textPreview":"开发前 · 解析查重","textChars":10,"textLines":1,"bbox":[55.67,387.62,354.27,18.53]}
+{"kind":"textbox","id":"sh/lgbe14jm","slide":21,"name":"TextBox 27","text":"需求解析后先查知识库：已有类似资产提示复用或重新评估指标定义，需开发的进入四条路径——不重复开发","textPreview":"需求解析后先查知识库：已有类似资产提示复用或重新评估指标定义，需开发的进入四条路径——不重复开发","textChars":48,"textLines":1,"bbox":[55.67,407.64,354.27,39.79]}
+{"kind":"shape","id":"sh/kf2d8zi1","slide":21,"name":"Rounded Rectangle 28","bbox":[449.27,378.27,381.13,93.39]}
+{"kind":"shape","id":"sh/ipcjmhw7","slide":21,"name":"Rectangle 29","bbox":[449.27,378.27,381.13,2.32]}
+{"kind":"textbox","id":"sh/jqlkfmds","slide":21,"name":"TextBox 30","text":"开发中 · 有据生成","textPreview":"开发中 · 有据生成","textChars":10,"textLines":1,"bbox":[462.73,387.62,354.27,18.53]}
+{"kind":"textbox","id":"sh/4ru1o7ed","slide":21,"name":"TextBox 31","text":"Skill 基于知识库口径证据与依赖表生成指标血缘：结构、ETL、调度、画布——有据可依，不靠个人理解和事后整理","textPreview":"Skill 基于知识库口径证据与依赖表生成指标血缘：结构、ETL、调度、画布——有据可依，不靠个人理解和事后整理","textChars":56,"textLines":1,"bbox":[462.73,407.64,354.27,39.79]}
+{"kind":"shape","id":"sh/5c32hcvy","slide":21,"name":"Rounded Rectangle 32","bbox":[856.33,378.27,381.13,93.39]}
+{"kind":"shape","id":"sh/ulcjixwb","slide":21,"name":"Rectangle 33","bbox":[856.33,378.27,381.13,2.32]}
+{"kind":"textbox","id":"sh/vml0b2dw","slide":21,"name":"TextBox 34","text":"开发后 · 质检回流","textPreview":"开发后 · 质检回流","textChars":10,"textLines":1,"bbox":[869.73,387.62,354.27,18.53]}
+{"kind":"textbox","id":"sh/wnu1k7e1","slide":21,"name":"TextBox 35","text":"TFS 修订、与工件关联入库，供下次任务追溯。衡量指标：交付归档、复现人时和工件可追溯率","textPreview":"TFS 修订、与工件关联入库，供下次任务追溯。衡量指标：交付归档、复现人时和工件可追溯率","textChars":44,"textLines":1,"bbox":[869.73,407.64,354.27,39.79]}
+{"kind":"shape","id":"sh/ehwje1cf","slide":21,"name":"Rectangle 37","bbox":[42.27,481.02,584.67,2.32]}
+{"kind":"shape","id":"sh/b61gfeh4","slide":21,"name":"Rectangle 43","bbox":[652.8,481.02,584.67,2.32]}
+{"kind":"textbox","id":"sh/q5sf6tgj","slide":21,"name":"TextBox 44","text":"开发效率从哪来","textPreview":"开发效率从哪来","textChars":7,"textLines":1,"bbox":[666.24,491.52,288,24.96]}
+{"kind":"textbox","id":"sh/d83yhoza","slide":21,"name":"Rounded Rectangle 45","text":"效率提升 70%","textPreview":"效率提升 70%","textChars":8,"textLines":1,"bbox":[1046.4,489.6,177.6,28.8]}
+{"kind":"textbox","id":"sh/c7ux8jyp","slide":21,"name":"TextBox 46","text":"✓ 重复开发消除——查重后已有资产不重做","textPreview":"✓ 重复开发消除——查重后已有资产不重做","textChars":20,"textLines":1,"bbox":[666.24,526.08,561.6,28.8]}
+{"kind":"textbox","id":"sh/v25griho","slide":21,"name":"TextBox 47","text":"✓ 批量自动化——批量路径一次生成、人工确认","textPreview":"✓ 批量自动化——批量路径一次生成、人工确认","textChars":22,"textLines":1,"bbox":[666.24,557.76,561.6,16.13]}
+{"kind":"textbox","id":"sh/a1wfidg3","slide":21,"name":"TextBox 48","text":"✓ 有据少返工——一次通过率提升，返工人时下降","textPreview":"✓ 有据少返工——一次通过率提升，返工人时下降","textChars":23,"textLines":1,"bbox":[666.24,589.44,561.6,28.8]}
+{"kind":"shape","id":"sh/sn6dcfel","slide":21,"name":"Rounded Rectangle 49","bbox":[42.24,637.44,1195.2,55.68]}
+{"kind":"shape","id":"sh/tozulkf6","slide":21,"name":"Rectangle 50","bbox":[42.24,637.44,4.8,55.68]}
+{"kind":"textbox","id":"sh/6lova5gf","slide":21,"name":"TextBox 51","text":"判定标准：四条开发路径（从头开发／逻辑修正 × 单指标／批量）端到端通过，产物与人工确认记录留存；交付包内容齐全、DDL 可执行；效率提升 70% 按同类需求投入人时实测","textPreview":"判定标准：四条开发路径（从头开发／逻辑修正 × 单指标／批量）端到端通过，产物与人工确认记录留存；交付包内容齐全、DDL 可执行；效率提升 70% 按同类需求投入人时实测","textChars":85,"textLines":1,"bbox":[59.52,637.44,1166.4,55.68]}
+{"kind":"textbox","id":"sh/gbqdgfeh","slide":21,"name":"TextBox 10","text":"四类开发场景全覆盖","textPreview":"四类开发场景全覆盖","textChars":9,"textLines":1,"bbox":[59.52,261.24,384,16.13]}
+{"kind":"notes","id":"nt/m1wvqtk3","slide":21,"text":""}
+{"kind":"slide","id":"sl/5onypobq","slide":22,"title":"指标3：建立多来源经验回流机制，形成既往项目经验管理模式","textShapes":49}
+{"kind":"textbox","id":"sh/6987itcr","slide":22,"name":"Title 1","placeholder":"title","text":"指标3：建立多来源经验回流机制，形成既往项目经验管理模式","textPreview":"指标3：建立多来源经验回流机制，形成既往项目经验管理模式","textChars":28,"textLines":1,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/7a18rydc","slide":22,"name":"Rounded Rectangle 2","bbox":[39.69,70.3,1200.76,57.45]}
+{"kind":"textbox","id":"sh/il87etcv","slide":22,"name":"TextBox 3","text":"目标：按版本逐步明确指标做法，形成公版多来源知识管控、解析内容的回流、依赖业务的改造清单\n路径：先形成可用公版——按国家标准讲清业务含义与取数路径，各院验证的做法统一回收到中心指标知识库。","textPreview":"目标：按版本逐步明确指标做法，形成公版多来源知识管控、解析内容的回流、依赖业务的改造清单 | 路径：先形成可用公版——按国家标准讲清业务含义与取数路径，各院验证的做法统一回收到中心指标知识库。","textChars":94,"textLines":2,"bbox":[60.47,76,1159.18,47]}
+{"kind":"shape","id":"sh/jmh8nyd0","slide":22,"name":"Rounded Rectangle 4","bbox":[39.67,133.07,1200.73,326.47]}
+{"kind":"shape","id":"sh/43u9snu5","slide":22,"name":"Rounded Rectangle 5","bbox":[39.69,133.04,1200.76,41.57]}
+{"kind":"textbox","id":"sh/p43q1sva","slide":22,"name":"TextBox 6","text":"经验回流：多来源回收、知识库管理、随版本复用","textPreview":"经验回流：多来源回收、知识库管理、随版本复用","textChars":22,"textLines":1,"bbox":[60.47,133.04,755.91,41.57]}
+{"kind":"textbox","id":"sh/p4z6tcri","slide":22,"name":"TextBox 7","text":"依托中心指标知识库，管理权限、维护责任与停用规则","textPreview":"依托中心指标知识库，管理权限、维护责任与停用规则","textChars":24,"textLines":1,"bbox":[579.02,133.04,642.52,41.57]}
+{"kind":"shape","id":"sh/436507qx","slide":22,"name":"Rounded Rectangle 8","bbox":[60.47,186.71,265.7,30.99]}
+{"kind":"textbox","id":"sh/3ixor29c","slide":22,"name":"TextBox 9","text":"①  多来源","textPreview":"①  多来源","textChars":6,"textLines":1,"bbox":[60.47,186.71,265.7,30.99]}
+{"kind":"shape","id":"sh/2honyx8r","slide":22,"name":"Rounded Rectangle 10","bbox":[60.47,226.75,265.7,47.84]}
+{"kind":"textbox","id":"sh/hgf6pcr6","slide":22,"name":"TextBox 11","text":"已交付历史项目（10 家口径回收）","textPreview":"已交付历史项目（10 家口径回收）","textChars":17,"textLines":1,"bbox":[71.8,239.74,242.97,21.65]}
+{"kind":"shape","id":"sh/gf65w7ql","slide":22,"name":"Rounded Rectangle 12","bbox":[60.47,283.36,265.7,47.84]}
+{"kind":"textbox","id":"sh/fexon290","slide":22,"name":"TextBox 13","text":"在交付与试点项目","textPreview":"在交付与试点项目","textChars":8,"textLines":1,"bbox":[71.8,296.46,242.97,21.65]}
+{"kind":"shape","id":"sh/0bap8rq5","slide":22,"name":"Rounded Rectangle 16","bbox":[60.47,339.97,265.7,47.84]}
+{"kind":"textbox","id":"sh/krihkz2d","slide":22,"name":"TextBox 17","text":"不同厂商与数据来源","textPreview":"不同厂商与数据来源","textChars":9,"textLines":1,"bbox":[71.8,339.97,242.97,47.84]}
+{"kind":"shape","id":"sh/jq90ru1s","slide":22,"name":"Rounded Rectangle 20","bbox":[358.3,186.71,265.7,30.99]}
+{"kind":"textbox","id":"sh/wnihgf2h","slide":22,"name":"TextBox 21","text":"②  项目回流","textPreview":"②  项目回流","textChars":7,"textLines":1,"bbox":[358.3,189.3,265.7,25.8]}
+{"kind":"shape","id":"sh/xoripkj2","slide":22,"name":"Rounded Rectangle 22","bbox":[358.3,226.77,265.7,50.65]}
+{"kind":"shape","id":"sh/al0zepkb","slide":22,"name":"Rounded Rectangle 23","bbox":[369.64,237.35,23.43,23.43]}
+{"kind":"textbox","id":"sh/bm9gnu1w","slide":22,"name":"TextBox 24","text":"收","textPreview":"收","textChars":1,"textLines":1,"bbox":[369.64,237.35,23.43,23.43]}
+{"kind":"textbox","id":"sh/ozyhcf25","slide":22,"name":"TextBox 25","text":"统一模板回收\n调研与交付同步补充","textPreview":"统一模板回收 | 调研与交付同步补充","textChars":16,"textLines":2,"bbox":[398.36,232.82,212.79,38.55]}
+{"kind":"shape","id":"sh/907ylkjq","slide":22,"name":"Rounded Rectangle 26","bbox":[358.3,284.22,265.7,50.65]}
+{"kind":"shape","id":"sh/rup0va5s","slide":22,"name":"Rounded Rectangle 27","bbox":[369.64,294.8,23.43,23.43]}
+{"kind":"textbox","id":"sh/qtwz2547","slide":22,"name":"TextBox 28","text":"判","textPreview":"判","textChars":1,"textLines":1,"bbox":[369.64,294.8,23.43,23.43]}
+{"kind":"textbox","id":"sh/dw7ixkni","slide":22,"name":"TextBox 29","text":"中心与现场确认适用范围\n公版、地方版或本院专用","textPreview":"中心与现场确认适用范围 | 公版、地方版或本院专用","textChars":23,"textLines":2,"bbox":[398.36,290.27,212.79,38.55]}
+{"kind":"shape","id":"sh/cvy14fmx","slide":22,"name":"Rounded Rectangle 30","bbox":[358.3,341.67,265.7,50.65]}
+{"kind":"shape","id":"sh/zyp0za5o","slide":22,"name":"Rounded Rectangle 31","bbox":[369.64,352.25,23.43,23.43]}
+{"kind":"textbox","id":"sh/exgj6p43","slide":22,"name":"TextBox 32","text":"入","textPreview":"入","textChars":1,"textLines":1,"bbox":[369.64,352.25,23.43,23.43]}
+{"kind":"textbox","id":"sh/1k7i1knu","slide":22,"name":"TextBox 33","text":"确认后入库，明确维护人\n保留适用条件与验证结果","textPreview":"确认后入库，明确维护人 | 保留适用条件与验证结果","textChars":23,"textLines":2,"bbox":[398.36,347.72,212.79,38.55]}
+{"kind":"shape","id":"sh/0jy18fm9","slide":22,"name":"Rounded Rectangle 34","bbox":[656.13,186.71,265.7,30.99]}
+{"kind":"textbox","id":"sh/nm903u5k","slide":22,"name":"TextBox 35","text":"③  归集入库　中心指标知识库","textPreview":"③  归集入库　中心指标知识库","textChars":15,"textLines":1,"bbox":[656.13,186.71,265.7,30.99]}
+{"kind":"shape","id":"sh/ml0jap4f","slide":22,"name":"Rounded Rectangle 36","bbox":[656.13,226.77,265.7,35.53]}
+{"kind":"textbox","id":"sh/65836tcb","slide":22,"name":"TextBox 37","text":"第一步","textPreview":"第一步","textChars":3,"textLines":1,"bbox":[668.22,226.77,67.28,35.53]}
+{"kind":"textbox","id":"sh/7qhkzytw","slide":22,"name":"TextBox 38","text":"结构化取数来源","textPreview":"结构化取数来源","textChars":7,"textLines":1,"bbox":[732.47,226.77,176.88,35.53]}
+{"kind":"shape","id":"sh/8rql83uh","slide":22,"name":"Rounded Rectangle 39","bbox":[656.13,268.35,265.7,35.53]}
+{"kind":"textbox","id":"sh/tsz218b2","slide":22,"name":"TextBox 40","text":"第二步","textPreview":"第二步","textChars":3,"textLines":1,"bbox":[668.22,268.35,67.28,35.53]}
+{"kind":"textbox","id":"sh/ut83adcn","slide":22,"name":"TextBox 41","text":"非结构化取数来源","textPreview":"非结构化取数来源","textChars":8,"textLines":1,"bbox":[732.47,274.54,176.88,23.13]}
+{"kind":"shape","id":"sh/vuhk3it8","slide":22,"name":"Rounded Rectangle 42","bbox":[656.13,309.92,265.7,35.53]}
+{"kind":"textbox","id":"sh/gvqlcnud","slide":22,"name":"TextBox 43","text":"第三步","textPreview":"第三步","textChars":3,"textLines":1,"bbox":[668.22,309.92,67.28,35.53]}
+{"kind":"textbox","id":"sh/hwz258by","slide":22,"name":"TextBox 44","text":"业务系统改造清单","textPreview":"业务系统改造清单","textChars":8,"textLines":1,"bbox":[732.47,316.12,176.88,23.13]}
+{"kind":"shape","id":"sh/ax4jy9c3","slide":22,"name":"Rounded Rectangle 45","bbox":[656.13,351.5,265.7,35.53]}
+{"kind":"textbox","id":"sh/byxkreto","slide":22,"name":"TextBox 46","text":"第四步","textPreview":"第四步","textChars":3,"textLines":1,"bbox":[668.22,351.5,67.28,35.53]}
+{"kind":"textbox","id":"sh/ds36xcv6","slide":22,"name":"TextBox 47","text":"解析知识库建设","textPreview":"解析知识库建设","textChars":7,"textLines":1,"bbox":[732.47,357.69,176.88,23.13]}
+{"kind":"shape","id":"sh/rqlovmdg","slide":22,"name":"Rounded Rectangle 49","bbox":[953.95,186.71,265.7,30.99]}
+{"kind":"textbox","id":"sh/qpcn2hwv","slide":22,"name":"TextBox 50","text":"④  下发与复用","textPreview":"④  下发与复用","textChars":8,"textLines":1,"bbox":[953.95,186.71,265.7,30.99]}
+{"kind":"shape","id":"sh/1gn61wvi","slide":22,"name":"Rounded Rectangle 51","bbox":[953.95,226.77,265.7,35.53]}
+{"kind":"textbox","id":"sh/0vu58rex","slide":22,"name":"TextBox 52","text":"随迭代版本发布，项目侧检索取用","textPreview":"随迭代版本发布，项目侧检索取用","textChars":15,"textLines":1,"bbox":[967.18,233.2,239.24,22.67]}
+{"kind":"shape","id":"sh/fulozmdc","slide":22,"name":"Rounded Rectangle 53","bbox":[953.95,272.12,265.7,34.61]}
+{"kind":"textbox","id":"sh/etcn6hwr","slide":22,"name":"TextBox 54","text":"调研","textPreview":"调研","textChars":2,"textLines":1,"bbox":[966.82,278.6,49.86,21.65]}
+{"kind":"textbox","id":"sh/hkjmpsvy","slide":22,"name":"TextBox 55","text":"多来源的选择和试算","textPreview":"多来源的选择和试算","textChars":9,"textLines":1,"bbox":[1015.21,278.3,191.98,22.26]}
+{"kind":"shape","id":"sh/gza5wnet","slide":22,"name":"Rounded Rectangle 56","bbox":[953.95,311.84,265.7,34.61]}
+{"kind":"textbox","id":"sh/8fyxsrql","slide":22,"name":"TextBox 57","text":"确认","textPreview":"确认","textChars":2,"textLines":1,"bbox":[966.82,318.32,49.86,21.65]}
+{"kind":"textbox","id":"sh/tg7e1w76","slide":22,"name":"TextBox 58","text":"提供适合本院的取数做法","textPreview":"提供适合本院的取数做法","textChars":11,"textLines":1,"bbox":[1015.21,311.84,191.98,34.61]}
+{"kind":"shape","id":"sh/6dwfqh8v","slide":22,"name":"Rounded Rectangle 59","bbox":[953.95,351.63,265.7,34.61]}
+{"kind":"textbox","id":"sh/7e5wzm90","slide":22,"name":"TextBox 60","text":"改造","textPreview":"改造","textChars":2,"textLines":1,"bbox":[966.82,358.11,49.86,21.65]}
+{"kind":"textbox","id":"sh/gjyxwbqx","slide":22,"name":"TextBox 61","text":"提供业务改造功能清单","textPreview":"提供业务改造功能清单","textChars":10,"textLines":1,"bbox":[1015.21,357.8,191.98,22.26]}
+{"kind":"textbox","id":"sh/47ix0bqt","slide":22,"name":"TextBox 65","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[326.17,226.77,32.13,173.86]}
+{"kind":"textbox","id":"sh/58re9g7e","slide":22,"name":"TextBox 66","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[624,226.77,32.13,173.86]}
+{"kind":"textbox","id":"sh/f2t0za9g","slide":22,"name":"TextBox 67","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[921.83,226.77,32.13,173.86]}
+{"kind":"shape","id":"sh/e1kz65sv","slide":22,"name":"Rounded Rectangle 68","bbox":[60.47,411.46,1159.18,32.5]}
+{"kind":"textbox","id":"sh/14bi1krm","slide":22,"name":"TextBox 69","text":"←  项目使用反馈：回收新场景、新来源、新做法，更新知识库，随版本持续复用 ←  ","textPreview":"←  项目使用反馈：回收新场景、新来源、新做法，更新知识库，随版本持续复用 ←","textChars":41,"textLines":1,"bbox":[60.47,411.46,1159.18,32.5]}
+{"kind":"shape","id":"sh/032h8fa1","slide":22,"name":"Rounded Rectangle 70","bbox":[39.69,475.46,1200.76,52.91]}
+{"kind":"textbox","id":"sh/re90va9k","slide":22,"name":"TextBox 71","text":"产品能级","textPreview":"产品能级","textChars":4,"textLines":1,"bbox":[60.47,475.46,166.3,52.91]}
+{"kind":"shape","id":"sh/qd0z25sz","slide":22,"name":"Rounded Rectangle 72","bbox":[224.88,483.78,327.18,36.28]}
+{"kind":"textbox","id":"sh/d0bixkrq","slide":22,"name":"TextBox 73","text":"交付人员按方法与客户说得清楚","textPreview":"交付人员按方法与客户说得清楚","textChars":14,"textLines":1,"bbox":[236.22,483.78,304.5,36.28]}
+{"kind":"shape","id":"sh/sf2h4fa5","slide":22,"name":"Rounded Rectangle 74","bbox":[567.18,483.78,327.18,36.28]}
+{"kind":"textbox","id":"sh/bad07u9o","slide":22,"name":"TextBox 75","text":"产品落地有明确的交付路径","textPreview":"产品落地有明确的交付路径","textChars":12,"textLines":1,"bbox":[578.52,483.78,304.5,36.28]}
+{"kind":"shape","id":"sh/a94zeps3","slide":22,"name":"Rounded Rectangle 76","bbox":[909.48,483.78,327.18,36.28]}
+{"kind":"textbox","id":"sh/ml07qhcb","slide":22,"name":"TextBox 77","text":"专家依据经验，为客户提供清晰指导","textPreview":"专家依据经验，为客户提供清晰指导","textChars":16,"textLines":1,"bbox":[920.82,483.78,304.5,36.28]}
+{"kind":"shape","id":"sh/76tojmdw","slide":22,"name":"Rounded Rectangle 78","bbox":[39.69,539.72,1200.76,103.56]}
+{"kind":"textbox","id":"sh/872psruh","slide":22,"name":"TextBox 79","text":"随版本迭代推进","textPreview":"随版本迭代推进","textChars":7,"textLines":1,"bbox":[60.47,572.43,226.77,27.87]}
+{"kind":"shape","id":"sh/yh07mhcz","slide":22,"name":"Rounded Rectangle 81","bbox":[300.47,557.1,299.46,69.54]}
+{"kind":"shape","id":"sh/zi9ofmdk","slide":22,"name":"Rectangle 82","bbox":[300.47,557.1,299.46,4.54]}
+{"kind":"textbox","id":"sh/kjiporu5","slide":22,"name":"TextBox 83","text":"202612 公版　指标标准路径","textPreview":"202612 公版　指标标准路径","textChars":16,"textLines":1,"bbox":[315.59,566.93,269.23,21.17]}
+{"kind":"textbox","id":"sh/lkr6hwvq","slide":22,"name":"TextBox 84","text":"讲清业务含义，明确标准取数路径","textPreview":"讲清业务含义，明确标准取数路径","textChars":15,"textLines":1,"bbox":[315.59,591.12,269.23,29.48]}
+{"kind":"textbox","id":"sh/adg7ixc3","slide":22,"name":"TextBox 85","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[599.94,557.1,18.9,69.54]}
+{"kind":"shape","id":"sh/be9ob2do","slide":22,"name":"Rounded Rectangle 86","bbox":[618.83,557.1,299.46,69.54]}
+{"kind":"shape","id":"sh/t8fah0f6","slide":22,"name":"Rectangle 87","bbox":[618.83,557.1,299.46,4.54]}
+{"kind":"textbox","id":"sh/s769ofel","slide":22,"name":"TextBox 88","text":"202706 公版　形成项目知识积累","textPreview":"202706 公版　形成项目知识积累","textChars":18,"textLines":1,"bbox":[633.95,566.93,269.23,21.17]}
+{"kind":"textbox","id":"sh/r6xsfax0","slide":22,"name":"TextBox 89","text":"10家项目回收入库，可查可用","textPreview":"10家项目回收入库，可查可用","textChars":14,"textLines":1,"bbox":[633.95,591.12,269.23,29.48]}
+{"kind":"textbox","id":"sh/65orm5wf","slide":22,"name":"TextBox 90","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[918.3,557.1,18.9,69.54]}
+{"kind":"shape","id":"sh/54vad0fu","slide":22,"name":"Rounded Rectangle 91","bbox":[937.2,557.1,299.46,69.54]}
+{"kind":"shape","id":"sh/43m9kvep","slide":22,"name":"Rectangle 92","bbox":[937.2,557.1,299.46,4.54]}
+{"kind":"textbox","id":"sh/j2dsbqx4","slide":22,"name":"TextBox 93","text":"202712 公版　整体达成","textPreview":"202712 公版　整体达成","textChars":14,"textLines":1,"bbox":[952.31,566.93,269.23,21.17]}
+{"kind":"textbox","id":"sh/i14rilwj","slide":22,"name":"TextBox 94","text":"成果随版更新，并经项目验证","textPreview":"成果随版更新，并经项目验证","textChars":13,"textLines":1,"bbox":[952.31,591.12,269.23,29.48]}
+{"kind":"notes","id":"nt/5onypobq","slide":22,"text":""}
+{"kind":"slide","id":"sl/c7uhcr6t","slide":23,"title":"老客户快速升级","textShapes":3}
+{"kind":"textbox","id":"sh/8zm9k7y5","slide":23,"name":"文本框 2","text":"老客户快速升级","textPreview":"老客户快速升级","textChars":7,"textLines":1,"bbox":[100.51,230.14,880.52,106.63]}
+{"kind":"textbox","id":"sh/xovqhcz2","slide":23,"name":"矩形: 圆角 5","text":"目标五","textPreview":"目标五","textChars":3,"textLines":1,"bbox":[114.89,153.41,173.6,50.38]}
+{"kind":"textbox","id":"sh/90vqdczq","slide":23,"name":"文本框 1","text":"目标：梳理 60版本及 5X 数据中心向治理前置版本的升级路径，完成老用户标准化升级模式规划。\n指标：\n1）通过标化升级路径实现60数据中心小版本迭代升级。 \n2）通过标化升级路径实现5x数据中心大版本升级。 \n3）老客户升级效率较26年翻倍，升级交付投入同比下降约50%。 ","textPreview":"目标：梳理 60版本及 5X 数据中心向治理前置版本的升级路径，完成老用户标准化升级模式规划。 | 指标： | 1）通过标化升级路径实现60数据中心小版本迭代升级。  | 2）通过标化升级路径实现5x数据中心大版本升级。  | 3）老客户升级效率较26年翻倍，升级交付投入同...","textChars":138,"textLines":5,"bbox":[100.51,336.77,1121.89,179.2]}
+{"kind":"notes","id":"nt/c7uhcr6t","slide":23,"text":""}
+{"kind":"slide","id":"sl/7qto7e10","slide":24,"title":"指标1：通过标化升级路径实现60数据中心小版本迭代升级","textShapes":38}
+{"kind":"textbox","id":"sh/1sfqxsv6","slide":24,"name":"Title 1","placeholder":"title","text":"指标1：通过标化升级路径实现60数据中心小版本迭代升级","textPreview":"指标1：通过标化升级路径实现60数据中心小版本迭代升级","textChars":27,"textLines":1,"bbox":[0,0,0,0]}
+{"kind":"textbox","id":"sh/0r6p4nul","slide":24,"name":"背景问题","text":"2410、2505与治理前置版本并存，项目进度不同，工具和指标内容也需要分别更新。","textPreview":"2410、2505与治理前置版本并存，项目进度不同，工具和指标内容也需要分别更新。","textChars":41,"textLines":1,"bbox":[40,84,1200,27]}
+{"kind":"textbox","id":"sh/nux8zidc","slide":24,"name":"升级形态","text":"升级形态：数据中心 + 工具 + 内容，配套SOP，覆盖ODR、质量指标与ETL。","textPreview":"升级形态：数据中心 + 工具 + 内容，配套SOP，覆盖ODR、质量指标与ETL。","textChars":41,"textLines":1,"bbox":[40,112,1200,28]}
+{"kind":"shape","id":"sh/2to76dcr","slide":24,"name":"版本策略标题底","bbox":[40,157,344,35]}
+{"kind":"textbox","id":"sh/9wzq1svi","slide":24,"name":"版本策略标题","text":"① 按项目阶段确定版本","textPreview":"① 按项目阶段确定版本","textChars":11,"textLines":1,"bbox":[55,160,314,29]}
+{"kind":"shape","id":"sh/ov6p8nux","slide":24,"name":"升级内容标题底","bbox":[412,157,828,35]}
+{"kind":"textbox","id":"sh/3ydonyd8","slide":24,"name":"升级内容标题","text":"② 工具、内容与SOP配套升级","textPreview":"② 工具、内容与SOP配套升级","textChars":15,"textLines":1,"bbox":[428,160,796,29]}
+{"kind":"shape","id":"sh/ix47utcn","slide":24,"name":"早期版本策略","bbox":[40,205,344,100]}
+{"kind":"textbox","id":"sh/8veh8ril","slide":24,"name":"早期版本标题","text":"验收中的早期版本","textPreview":"验收中的早期版本","textChars":8,"textLines":1,"bbox":[56,214,312,29]}
+{"kind":"textbox","id":"sh/9wni1wjq","slide":24,"name":"早期版本范围","text":"2410 / 2505 等（2604以前）","textPreview":"2410 / 2505 等（2604以前）","textChars":21,"textLines":1,"bbox":[56,245,312,24]}
+{"kind":"textbox","id":"sh/mtwz6h0f","slide":24,"name":"早期版本处理","text":"沿用当前做法，支持到验收","textPreview":"沿用当前做法，支持到验收","textChars":12,"textLines":1,"bbox":[56,274,312,25]}
+{"kind":"shape","id":"sh/nu50zm10","slide":24,"name":"新项目版本策略","bbox":[40,318,344,105]}
+{"kind":"textbox","id":"sh/wzyhcrih","slide":24,"name":"新项目标题","text":"刚启动的项目","textPreview":"刚启动的项目","textChars":6,"textLines":1,"bbox":[56,327,312,29]}
+{"kind":"textbox","id":"sh/x07i5wj2","slide":24,"name":"新项目处理","text":"统一采用治理前置公版","textPreview":"统一采用治理前置公版","textChars":10,"textLines":1,"bbox":[56,360,312,24]}
+{"kind":"textbox","id":"sh/axgza10b","slide":24,"name":"新项目目标版本","text":"2604，或2612（发布后）","textPreview":"2604，或2612（发布后）","textChars":15,"textLines":1,"bbox":[56,390,312,25]}
+{"kind":"shape","id":"sh/vyp03m1w","slide":24,"name":"升级内容0","bbox":[412,205,350,68]}
+{"kind":"shape","id":"sh/c3uh07id","slide":24,"name":"升级方式0","bbox":[803,205,437,68]}
+{"kind":"textbox","id":"sh/d43itcjy","slide":24,"name":"升级分类0","text":"工具升级","textPreview":"工具升级","textChars":4,"textLines":1,"bbox":[428,212,318,25]}
+{"kind":"textbox","id":"sh/t8v6h47a","slide":24,"name":"升级条目0","text":"数据工厂、数据应用","textPreview":"数据工厂、数据应用","textChars":9,"textLines":1,"bbox":[428,243,318,24]}
+{"kind":"textbox","id":"sh/s72p8z6p","slide":24,"name":"升级方法0","text":"通过WxP升级","textPreview":"通过WxP升级","textChars":7,"textLines":1,"bbox":[820,212,403,25]}
+{"kind":"textbox","id":"sh/rmtofup4","slide":24,"name":"升级方法说明0","text":"更新工具工程及配套数据库","textPreview":"更新工具工程及配套数据库","textChars":12,"textLines":1,"bbox":[820,243,403,24]}
+{"kind":"shape","id":"sh/n69o3uhk","slide":24,"name":"直接箭头连接符 78","bbox":[762,239,41,0]}
+{"kind":"shape","id":"sh/1cv6l47m","slide":24,"name":"升级内容1","bbox":[412,280,350,68]}
+{"kind":"shape","id":"sh/gbmpcz61","slide":24,"name":"升级方式1","bbox":[803,280,437,68]}
+{"kind":"textbox","id":"sh/fadojepg","slide":24,"name":"升级分类1","text":"内容升级","textPreview":"内容升级","textChars":4,"textLines":1,"bbox":[428,287,318,25]}
+{"kind":"textbox","id":"sh/e947a9ov","slide":24,"name":"升级条目1","text":"抽取脚本、表结构、指标内容","textPreview":"抽取脚本、表结构、指标内容","textChars":13,"textLines":1,"bbox":[428,318,318,24]}
+{"kind":"textbox","id":"sh/pgf6po7i","slide":24,"name":"升级方法1","text":"中心端与院端联动","textPreview":"中心端与院端联动","textChars":8,"textLines":1,"bbox":[820,287,403,25]}
+{"kind":"textbox","id":"sh/of6pgj6x","slide":24,"name":"升级方法说明1","text":"通过知识库选择、下发并验证","textPreview":"通过知识库选择、下发并验证","textChars":13,"textLines":1,"bbox":[820,318,403,24]}
+{"kind":"shape","id":"sh/5sbypcfm","slide":24,"name":"直接箭头连接符 85","bbox":[762,314,41,0]}
+{"kind":"shape","id":"sh/nmp4jq50","slide":24,"name":"升级内容2","bbox":[412,355,350,68]}
+{"kind":"shape","id":"sh/8nylcvml","slide":24,"name":"升级方式2","bbox":[803,355,437,68]}
+{"kind":"textbox","id":"sh/9o7mlgn6","slide":24,"name":"升级分类2","text":"SOP配套","textPreview":"SOP配套","textChars":5,"textLines":1,"bbox":[428,362,318,25]}
+{"kind":"textbox","id":"sh/ap03el4r","slide":24,"name":"升级条目2","text":"升级步骤、现场操作与检查清单","textPreview":"升级步骤、现场操作与检查清单","textChars":14,"textLines":1,"bbox":[428,393,318,24]}
+{"kind":"textbox","id":"sh/vq94nq5w","slide":24,"name":"升级方法2","text":"随版本同步提供","textPreview":"随版本同步提供","textChars":7,"textLines":1,"bbox":[820,362,403,25]}
+{"kind":"textbox","id":"sh/wrilgvmh","slide":24,"name":"升级方法说明2","text":"按统一步骤执行与验收","textPreview":"按统一步骤执行与验收","textChars":10,"textLines":1,"bbox":[820,393,403,24]}
+{"kind":"shape","id":"sh/j6pwbydw","slide":24,"name":"直接箭头连接符 92","bbox":[762,389,41,0]}
+{"kind":"textbox","id":"sh/it03i54n","slide":24,"name":"流程标题","text":"③ 一套标准升级流程，全程按SOP执行","textPreview":"③ 一套标准升级流程，全程按SOP执行","textChars":19,"textLines":1,"bbox":[40,438,1200,28]}
+{"kind":"shape","id":"sh/je94ra58","slide":24,"name":"升级流程0","bbox":[40,477,362,75]}
+{"kind":"textbox","id":"sh/ra54bqxc","slide":24,"name":"流程名称0","text":"升级前确认","textPreview":"升级前确认","textChars":5,"textLines":1,"bbox":[55,484,332,28]}
+{"kind":"textbox","id":"sh/q9w325wr","slide":24,"name":"流程说明0","text":"版本、项目阶段与现场差异","textPreview":"版本、项目阶段与现场差异","textChars":12,"textLines":1,"bbox":[55,520,332,24]}
+{"kind":"shape","id":"sh/dc7md0fi","slide":24,"name":"升级流程1","bbox":[459,477,362,75]}
+{"kind":"textbox","id":"sh/sbyl4vex","slide":24,"name":"流程名称1","text":"按方案升级","textPreview":"按方案升级","textChars":5,"textLines":1,"bbox":[474,484,332,28]}
+{"kind":"textbox","id":"sh/fyp4fax8","slide":24,"name":"流程说明1","text":"WxP升应用，知识库升内容","textPreview":"WxP升应用，知识库升内容","textChars":13,"textLines":1,"bbox":[474,520,332,24]}
+{"kind":"shape","id":"sh/edg365w3","slide":24,"name":"升级流程2","bbox":[878,477,362,75]}
+{"kind":"textbox","id":"sh/107mhkfe","slide":24,"name":"流程名称2","text":"现场核验","textPreview":"现场核验","textChars":4,"textLines":1,"bbox":[893,484,332,28]}
+{"kind":"textbox","id":"sh/0zyl8fet","slide":24,"name":"流程说明2","text":"工具可用、内容正确、指标对账","textPreview":"工具可用、内容正确、指标对账","textChars":14,"textLines":1,"bbox":[893,520,332,24]}
+{"kind":"shape","id":"sh/e9cz6x0b","slide":24,"name":"直接箭头连接符 103","bbox":[402,514.5,57,0]}
+{"kind":"shape","id":"sh/fal0z2hw","slide":24,"name":"直接箭头连接符 104","bbox":[821,514.5,57,0]}
+{"kind":"textbox","id":"sh/0bq9onq5","slide":24,"name":"验收标题","text":"判定标准与衡量指标","textPreview":"判定标准与衡量指标","textChars":9,"textLines":1,"bbox":[40,572,1200,28]}
+{"kind":"textbox","id":"sh/lczahsrq","slide":24,"name":"衡量值0","text":"① 2类项目","textPreview":"① 2类项目","textChars":6,"textLines":1,"bbox":[40,612,362,33]}
+{"kind":"textbox","id":"sh/y98rmd8z","slide":24,"name":"衡量说明0","text":"验收中、刚启动，均有明确版本策略","textPreview":"验收中、刚启动，均有明确版本策略","textChars":16,"textLines":1,"bbox":[40,653,362,27]}
+{"kind":"textbox","id":"sh/zahsfi9k","slide":24,"name":"衡量值1","text":"② 3项配套","textPreview":"② 3项配套","textChars":6,"textLines":1,"bbox":[459,612,362,33]}
+{"kind":"textbox","id":"sh/c7q9k3q9","slide":24,"name":"衡量说明1","text":"工具、内容、SOP齐全并对应同一版本","textPreview":"工具、内容、SOP齐全并对应同一版本","textChars":18,"textLines":1,"bbox":[459,653,362,27]}
+{"kind":"textbox","id":"sh/d8zad8ru","slide":24,"name":"衡量值2","text":"③ ≥1个项目","textPreview":"③ ≥1个项目","textChars":7,"textLines":1,"bbox":[878,612,362,33]}
+{"kind":"textbox","id":"sh/q5orid83","slide":24,"name":"衡量说明2","text":"完成升级验证，指标对账通过","textPreview":"完成升级验证，指标对账通过","textChars":13,"textLines":1,"bbox":[878,653,362,27]}
+{"kind":"textbox","id":"sh/b6xsbi9o","slide":24,"name":"验收证据","text":"验收依据：版本策略与升级清单、工具及内容发布记录、现场升级与指标对账记录。","textPreview":"验收依据：版本策略与升级清单、工具及内容发布记录、现场升级与指标对账记录。","textChars":37,"textLines":1,"bbox":[40,695,1200,18]}
+{"kind":"notes","id":"nt/7qto7e10","slide":24,"text":""}
+{"kind":"slide","id":"sl/69wfm9o7","slide":25,"title":"指标2：通过标化升级路径实现5x数据中心大版本升级","textShapes":40}
+{"kind":"textbox","id":"sh/xg7axgf2","slide":25,"name":"Title 1","placeholder":"title","text":"指标2：通过标化升级路径实现5x数据中心大版本升级","textPreview":"指标2：通过标化升级路径实现5x数据中心大版本升级","textChars":25,"textLines":1,"bbox":[0,0,0,0]}
+{"kind":"textbox","id":"sh/cfyt4beh","slide":25,"name":"背景问题","text":"5x ODR升级到60治理前置版本，需承接历史结果、现场指标及既有口径，保持业务连续。","textPreview":"5x ODR升级到60治理前置版本，需承接历史结果、现场指标及既有口径，保持业务连续。","textChars":43,"textLines":1,"bbox":[40,84,1200,27]}
+{"kind":"textbox","id":"sh/napsr6x0","slide":25,"name":"升级原则","text":"迁移历史资产，按上线时间衔接新旧口径，形成可复用的标准升级路径。","textPreview":"迁移历史资产，按上线时间衔接新旧口径，形成可复用的标准升级路径。","textChars":32,"textLines":1,"bbox":[40,112,1200,28]}
+{"kind":"shape","id":"sh/29wby1wf","slide":25,"name":"来源标题底","bbox":[40,158,166,35]}
+{"kind":"textbox","id":"sh/pc7atgf6","slide":25,"name":"来源标题","text":"5x ODR","textPreview":"5x ODR","textChars":6,"textLines":1,"bbox":[52,160,142,30]}
+{"kind":"shape","id":"sh/obyt0bel","slide":25,"name":"迁移标题底","bbox":[235,158,763,35]}
+{"kind":"textbox","id":"sh/fm5snmx4","slide":25,"name":"迁移标题","text":"四类资产的迁移方法","textPreview":"四类资产的迁移方法","textChars":9,"textLines":1,"bbox":[251,160,731,30]}
+{"kind":"shape","id":"sh/elwbu1wj","slide":25,"name":"目标标题底","bbox":[1027,158,213,35]}
+{"kind":"textbox","id":"sh/wza9cbqp","slide":25,"name":"目标标题","text":"60 ODR · 治理前置","textPreview":"60 ODR · 治理前置","textChars":13,"textLines":1,"bbox":[1037,160,193,30]}
+{"kind":"shape","id":"sh/h0jalgra","slide":25,"name":"迁移来源0","bbox":[40,203,166,57]}
+{"kind":"shape","id":"sh/uxsra18j","slide":25,"name":"迁移方法0","bbox":[235,203,763,57]}
+{"kind":"shape","id":"sh/vy1sj694","slide":25,"name":"迁移结果0","bbox":[1027,203,213,57]}
+{"kind":"textbox","id":"sh/8ba98bqt","slide":25,"name":"资产名称0","text":"① 历史数据","textPreview":"① 历史数据","textChars":6,"textLines":1,"bbox":[51,213,144,36]}
+{"kind":"textbox","id":"sh/9cjahgry","slide":25,"name":"处理方法0","text":"明细迁至DWS，汇总迁至ADS，维度对比后补齐","textPreview":"明细迁至DWS，汇总迁至ADS，维度对比后补齐","textChars":23,"textLines":1,"bbox":[251,206,731,27]}
+{"kind":"textbox","id":"sh/m98r618n","slide":25,"name":"处理说明0","text":"保留历史明细与汇总，迁入60后继续查询展示","textPreview":"保留历史明细与汇总，迁入60后继续查询展示","textChars":21,"textLines":1,"bbox":[251,233,731,23]}
+{"kind":"textbox","id":"sh/7a1sf698","slide":25,"name":"目标说明0","text":"历史结果可查","textPreview":"历史结果可查","textChars":6,"textLines":1,"bbox":[1037,215,193,32]}
+{"kind":"shape","id":"sh/0zy9obmh","slide":25,"name":"直接箭头连接符 82","bbox":[206,231.5,29,0]}
+{"kind":"shape","id":"sh/n29sz65s","slide":25,"name":"直接箭头连接符 83","bbox":[998,231.5,29,0]}
+{"kind":"shape","id":"sh/1czihwva","slide":25,"name":"迁移来源1","bbox":[40,270,166,57]}
+{"kind":"shape","id":"sh/gbq1obep","slide":25,"name":"迁移方法1","bbox":[235,270,763,57]}
+{"kind":"shape","id":"sh/fax0f6d4","slide":25,"name":"迁移结果1","bbox":[1027,270,213,57]}
+{"kind":"textbox","id":"sh/e9ojm1wj","slide":25,"name":"资产名称1","text":"② 现场指标","textPreview":"② 现场指标","textChars":6,"textLines":1,"bbox":[51,280,144,36]}
+{"kind":"textbox","id":"sh/t8fidwfe","slide":25,"name":"处理方法1","text":"对比5x公版、现场指标与60公版","textPreview":"对比5x公版、现场指标与60公版","textChars":16,"textLines":1,"bbox":[251,273,731,27]}
+{"kind":"textbox","id":"sh/s761kret","slide":25,"name":"处理说明1","text":"60已有的复用，现场新增且60缺失的迁移或补建","textPreview":"60已有的复用，现场新增且60缺失的迁移或补建","textChars":23,"textLines":1,"bbox":[251,300,731,23]}
+{"kind":"textbox","id":"sh/r6x0bmx8","slide":25,"name":"目标说明1","text":"现场指标有去向","textPreview":"现场指标有去向","textChars":7,"textLines":1,"bbox":[1037,282,193,32]}
+{"kind":"shape","id":"sh/6tkrilkr","slide":25,"name":"直接箭头连接符 91","bbox":[206,298.5,29,0]}
+{"kind":"shape","id":"sh/7ut8rq1w","slide":25,"name":"直接箭头连接符 92","bbox":[998,298.5,29,0]}
+{"kind":"shape","id":"sh/4j61g7eh","slide":25,"name":"迁移来源2","bbox":[40,337,166,57]}
+{"kind":"shape","id":"sh/upkfqdcf","slide":25,"name":"迁移方法2","bbox":[235,337,763,57]}
+{"kind":"shape","id":"sh/vqtgjid0","slide":25,"name":"迁移结果2","bbox":[1027,337,213,57]}
+{"kind":"textbox","id":"sh/wr2xsnul","slide":25,"name":"资产名称2","text":"③ 统计口径","textPreview":"③ 统计口径","textChars":6,"textLines":1,"bbox":[51,347,144,36]}
+{"kind":"textbox","id":"sh/hcvylsb6","slide":25,"name":"处理方法2","text":"同一指标按上线时间，分别配置新旧口径","textPreview":"同一指标按上线时间，分别配置新旧口径","textChars":18,"textLines":1,"bbox":[251,340,731,27]}
+{"kind":"textbox","id":"sh/mlkfmdcj","slide":25,"name":"处理说明2","text":"历史期间沿用旧口径，或者使用确认后的新口径","textPreview":"历史期间沿用旧口径，或者使用确认后的新口径","textChars":21,"textLines":1,"bbox":[251,367,731,23]}
+{"kind":"textbox","id":"sh/7mtgfido","slide":25,"name":"目标说明2","text":"新旧口径可衔接","textPreview":"新旧口径可衔接","textChars":7,"textLines":1,"bbox":[1037,349,193,32]}
+{"kind":"shape","id":"sh/vqxo3qd0","slide":25,"name":"直接箭头连接符 100","bbox":[206,365.5,29,0]}
+{"kind":"shape","id":"sh/gr6pcvul","slide":25,"name":"直接箭头连接符 101","bbox":[998,365.5,29,0]}
+{"kind":"shape","id":"sh/yh0fitc7","slide":25,"name":"迁移来源3","bbox":[40,404,166,57]}
+{"kind":"shape","id":"sh/zi9gbyds","slide":25,"name":"迁移方法3","bbox":[235,404,763,57]}
+{"kind":"shape","id":"sh/batcnexo","slide":25,"name":"迁移结果3","bbox":[1027,404,213,57]}
+{"kind":"textbox","id":"sh/q9kve9g3","slide":25,"name":"资产名称3","text":"④ 历史脚本","textPreview":"④ 历史脚本","textChars":6,"textLines":1,"bbox":[51,414,144,36]}
+{"kind":"textbox","id":"sh/dcbup4fe","slide":25,"name":"处理方法3","text":"AI分析数据来源、模型映射及标签计算方法","textPreview":"AI分析数据来源、模型映射及标签计算方法","textChars":20,"textLines":1,"bbox":[251,407,731,27]}
+{"kind":"textbox","id":"sh/cb2dgjy9","slide":25,"name":"处理说明3","text":"作为60脚本编写参考，人工确认并验证后使用","textPreview":"作为60脚本编写参考，人工确认并验证后使用","textChars":21,"textLines":1,"bbox":[251,434,731,23]}
+{"kind":"textbox","id":"sh/36tcjuxc","slide":25,"name":"目标说明3","text":"已有经验可复用","textPreview":"已有经验可复用","textChars":7,"textLines":1,"bbox":[1037,416,193,32]}
+{"kind":"shape","id":"sh/1cja1ofa","slide":25,"name":"直接箭头连接符 109","bbox":[206,432.5,29,0]}
+{"kind":"shape","id":"sh/0ra98jep","slide":25,"name":"直接箭头连接符 110","bbox":[998,432.5,29,0]}
+{"kind":"shape","id":"sh/o72tczyx","slide":25,"name":"时间原则底","bbox":[40,479,1200,63]}
+{"kind":"textbox","id":"sh/fi9cfuxg","slide":25,"name":"时间原则标题","text":"口径切分","textPreview":"口径切分","textChars":4,"textLines":1,"bbox":[55,493,127,30]}
+{"kind":"textbox","id":"sh/uh0b6pgv","slide":25,"name":"上线前","text":"上线前：历史数据 + 历史口径","textPreview":"上线前：历史数据 + 历史口径","textChars":15,"textLines":1,"bbox":[196,488,411,27]}
+{"kind":"textbox","id":"sh/kny9gvet","slide":25,"name":"旧结果不动","text":"保留历史结果","textPreview":"保留历史结果","textChars":6,"textLines":1,"bbox":[196,516,411,21]}
+{"kind":"shape","id":"sh/5o7apgve","slide":25,"name":"上线时间底","bbox":[613,489,141,40]}
+{"kind":"textbox","id":"sh/ilwrelwn","slide":25,"name":"上线时间","text":"上线时间","textPreview":"上线时间","textChars":4,"textLines":1,"bbox":[625,493,117,30]}
+{"kind":"textbox","id":"sh/jmpsnqd8","slide":25,"name":"上线后","text":"上线后：新数据 + 确认后的新口径","textPreview":"上线后：新数据 + 确认后的新口径","textChars":17,"textLines":1,"bbox":[770,488,451,27]}
+{"kind":"textbox","id":"sh/sby9kvep","slide":25,"name":"新口径生效","text":"新口径不影响历史结果","textPreview":"新口径不影响历史结果","textChars":10,"textLines":1,"bbox":[770,516,451,21]}
+{"kind":"textbox","id":"sh/tc7at0va","slide":25,"name":"配套标题","text":"配套建设","textPreview":"配套建设","textChars":4,"textLines":1,"bbox":[40,556,125,28]}
+{"kind":"textbox","id":"sh/6pgrilwj","slide":25,"name":"配套建设清单","text":"DF迁移与维度维护工具　　公版与现场指标比对　　AI分析及脚本转换Skill　　标准交付手册","textPreview":"DF迁移与维度维护工具　　公版与现场指标比对　　AI分析及脚本转换Skill　　标准交付手册","textChars":46,"textLines":1,"bbox":[179,555,1061,31]}
+{"kind":"textbox","id":"sh/7apsrqd4","slide":25,"name":"验收标题","text":"判定标准与衡量指标","textPreview":"判定标准与衡量指标","textChars":9,"textLines":1,"bbox":[40,598,520,29]}
+{"kind":"textbox","id":"sh/8fe98bel","slide":25,"name":"验收范围","text":"按确认的迁移范围逐项验收","textPreview":"按确认的迁移范围逐项验收","textChars":12,"textLines":1,"bbox":[780,600,460,26]}
+{"kind":"textbox","id":"sh/9gnqhwf6","slide":25,"name":"验收要求0","text":"① 历史结果一致","textPreview":"① 历史结果一致","textChars":8,"textLines":1,"bbox":[40,636,282,29]}
+{"kind":"textbox","id":"sh/p0vyp83i","slide":25,"name":"衡量口径0","text":"历史核对通过率","textPreview":"历史核对通过率","textChars":7,"textLines":1,"bbox":[40,672,282,24]}
+{"kind":"textbox","id":"sh/ozmxw32x","slide":25,"name":"验收要求1","text":"② 现场指标全部承接","textPreview":"② 现场指标全部承接","textChars":10,"textLines":1,"bbox":[346,636,282,29]}
+{"kind":"textbox","id":"sh/3ydgnylc","slide":25,"name":"衡量口径1","text":"指标迁移覆盖率","textPreview":"指标迁移覆盖率","textChars":7,"textLines":1,"bbox":[346,672,282,24]}
+{"kind":"textbox","id":"sh/2xkfutk7","slide":25,"name":"验收要求2","text":"③ 新旧口径切分正确","textPreview":"③ 新旧口径切分正确","textChars":10,"textLines":1,"bbox":[652,636,282,29]}
+{"kind":"textbox","id":"sh/d4vyt83u","slide":25,"name":"衡量口径2","text":"口径验证通过率","textPreview":"口径验证通过率","textChars":7,"textLines":1,"bbox":[652,672,282,24]}
+{"kind":"textbox","id":"sh/c3mh0329","slide":25,"name":"验收要求3","text":"④ 迁移脚本验证通过","textPreview":"④ 迁移脚本验证通过","textChars":10,"textLines":1,"bbox":[958,636,282,29]}
+{"kind":"textbox","id":"sh/b2dgrylo","slide":25,"name":"衡量口径3","text":"脚本验证通过率","textPreview":"脚本验证通过率","textChars":7,"textLines":1,"bbox":[958,672,282,24]}
+{"kind":"notes","id":"nt/69wfm9o7","slide":25,"text":""}
+{"kind":"slide","id":"sl/l0bepsfm","slide":26,"title":"指标3：老客户升级效率较26年翻倍，升级交付投入同比下降约50%","textShapes":37}
+{"kind":"textbox","id":"sh/uhk36lk7","slide":26,"name":"Title 1","placeholder":"title","text":"指标3：老客户升级效率较26年翻倍，升级交付投入同比下降约50%","textPreview":"指标3：老客户升级效率较26年翻倍，升级交付投入同比下降约50%","textChars":32,"textLines":1,"bbox":[0,0,0,0]}
+{"kind":"textbox","id":"sh/vitkzqlc","slide":26,"name":"背景问题","text":"版本与现场差异多，口径确认、脚本适配和对账反复投入，已有项目经验还需充分复用。","textPreview":"版本与现场差异多，口径确认、脚本适配和对账反复投入，已有项目经验还需充分复用。","textChars":39,"textLines":1,"bbox":[40,84,1200,27]}
+{"kind":"textbox","id":"sh/8fil4b21","slide":26,"name":"提效路径","text":"公版与知识库减少重复工作，标准工具与流程减少操作和返工，随项目复用逐步提效。","textPreview":"公版与知识库减少重复工作，标准工具与流程减少操作和返工，随项目复用逐步提效。","textChars":38,"textLines":1,"bbox":[40,112,1200,28]}
+{"kind":"textbox","id":"sh/tgr2xg3m","slide":26,"name":"流程标题","text":"四个交付环节，逐步减少重复投入","textPreview":"四个交付环节，逐步减少重复投入","textChars":15,"textLines":1,"bbox":[40,158,1200,31]}
+{"kind":"shape","id":"sh/md0321kv","slide":26,"name":"交付环节0","bbox":[40,201,276,137]}
+{"kind":"textbox","id":"sh/7e9kv6lg","slide":26,"name":"环节名称0","text":"调研确认","textPreview":"调研确认","textChars":4,"textLines":1,"bbox":[56,208,244,31]}
+{"kind":"textbox","id":"sh/kbil0r2p","slide":26,"name":"具体做法一0","text":"公版口径与来源先说明","textPreview":"公版口径与来源先说明","textChars":10,"textLines":1,"bbox":[56,249,244,26]}
+{"kind":"textbox","id":"sh/lcr2tw3a","slide":26,"name":"具体做法二0","text":"本院差异再确认","textPreview":"本院差异再确认","textChars":7,"textLines":1,"bbox":[56,276,244,26]}
+{"kind":"textbox","id":"sh/lsja143i","slide":26,"name":"减少投入0","text":"少重复确认","textPreview":"少重复确认","textChars":5,"textLines":1,"bbox":[56,310,244,24]}
+{"kind":"shape","id":"sh/krat8z2x","slide":26,"name":"交付环节1","bbox":[348,201,276,137]}
+{"kind":"textbox","id":"sh/z61szulc","slide":26,"name":"环节名称1","text":"内容准备","textPreview":"内容准备","textChars":4,"textLines":1,"bbox":[364,208,244,31]}
+{"kind":"textbox","id":"sh/y5sr69kr","slide":26,"name":"具体做法一1","text":"已有指标与脚本直接复用","textPreview":"已有指标与脚本直接复用","textChars":11,"textLines":1,"bbox":[364,249,244,26]}
+{"kind":"textbox","id":"sh/x4jax436","slide":26,"name":"具体做法二1","text":"中心结合AI补齐差异","textPreview":"中心结合AI补齐差异","textChars":10,"textLines":1,"bbox":[364,276,244,26]}
+{"kind":"textbox","id":"sh/c3a94z21","slide":26,"name":"减少投入1","text":"少重复开发","textPreview":"少重复开发","textChars":5,"textLines":1,"bbox":[364,310,244,24]}
+{"kind":"shape","id":"sh/b21svulg","slide":26,"name":"交付环节2","bbox":[656,201,276,137]}
+{"kind":"textbox","id":"sh/a18r2pkv","slide":26,"name":"环节名称2","text":"升级实施","textPreview":"升级实施","textChars":4,"textLines":1,"bbox":[672,208,244,31]}
+{"kind":"textbox","id":"sh/p0zatk3a","slide":26,"name":"具体做法一2","text":"60标准包／5x四类迁移","textPreview":"60标准包／5x四类迁移","textChars":12,"textLines":1,"bbox":[672,249,244,26]}
+{"kind":"textbox","id":"sh/ozq90f2p","slide":26,"name":"具体做法二2","text":"按工具与SOP统一执行","textPreview":"按工具与SOP统一执行","textChars":11,"textLines":1,"bbox":[672,276,244,26]}
+{"kind":"textbox","id":"sh/0ve1wjex","slide":26,"name":"减少投入2","text":"少手工操作","textPreview":"少手工操作","textChars":5,"textLines":1,"bbox":[672,310,244,24]}
+{"kind":"shape","id":"sh/1wn25ofi","slide":26,"name":"交付环节3","bbox":[964,201,276,137]}
+{"kind":"textbox","id":"sh/etwju9wr","slide":26,"name":"环节名称3","text":"核验交付","textPreview":"核验交付","textChars":4,"textLines":1,"bbox":[980,208,244,31]}
+{"kind":"textbox","id":"sh/fu5k3exc","slide":26,"name":"具体做法一3","text":"统一清单，工具辅助对账","textPreview":"统一清单，工具辅助对账","textChars":11,"textLines":1,"bbox":[980,249,244,26]}
+{"kind":"textbox","id":"sh/sru1szel","slide":26,"name":"具体做法二3","text":"按来源与口径定位问题","textPreview":"按来源与口径定位问题","textChars":10,"textLines":1,"bbox":[980,276,244,26]}
+{"kind":"textbox","id":"sh/ds3i14f6","slide":26,"name":"减少投入3","text":"少排查返工","textPreview":"少排查返工","textChars":5,"textLines":1,"bbox":[980,310,244,24]}
+{"kind":"shape","id":"sh/94vm5c3q","slide":26,"name":"直接箭头连接符 75","bbox":[316,269.5,32,0]}
+{"kind":"shape","id":"sh/83mlw7m5","slide":26,"name":"直接箭头连接符 76","bbox":[624,269.5,32,0]}
+{"kind":"shape","id":"sh/zydkzi5o","slide":26,"name":"直接箭头连接符 77","bbox":[932,269.5,32,0]}
+{"kind":"shape","id":"sh/xo72d8fq","slide":26,"name":"经验回流底","bbox":[40,353,1200,39]}
+{"kind":"textbox","id":"sh/7i9432hs","slide":26,"name":"经验回流","text":"←  项目差异与处理经验，经确认回收到中心指标知识库（衔接目标四），更新公版与升级包，供下一项目复用","textPreview":"←  项目差异与处理经验，经确认回收到中心指标知识库（衔接目标四），更新公版与升级包，供下一项目复用","textChars":50,"textLines":1,"bbox":[56,358,1168,29]}
+{"kind":"textbox","id":"sh/mh0nuxg7","slide":26,"name":"目标标题","text":"2027年目标：对比2026年同类项目","textPreview":"2027年目标：对比2026年同类项目","textChars":19,"textLines":1,"bbox":[40,411,1200,31]}
+{"kind":"textbox","id":"sh/9kbm5czy","slide":26,"name":"效率目标数字","text":"2倍","textPreview":"2倍","textChars":2,"textLines":1,"bbox":[40,453,165,70]}
+{"kind":"textbox","id":"sh/8ji5w7yd","slide":26,"name":"效率目标名称","text":"实施/研发人均升级交付效率","textPreview":"实施/研发人均升级交付效率","textChars":13,"textLines":1,"bbox":[216,456,394,32]}
+{"kind":"textbox","id":"sh/vmt47mho","slide":26,"name":"效率目标口径","text":"每人月完成并验收的同等范围升级量","textPreview":"每人月完成并验收的同等范围升级量","textChars":16,"textLines":1,"bbox":[216,498,394,27]}
+{"kind":"textbox","id":"sh/ulknyhg3","slide":26,"name":"投入目标数字","text":"↓约50%","textPreview":"↓约50%","textChars":5,"textLines":1,"bbox":[654,453,231,70]}
+{"kind":"textbox","id":"sh/h8bm9czu","slide":26,"name":"投入目标名称","text":"单项目总投入","textPreview":"单项目总投入","textChars":6,"textLines":1,"bbox":[910,456,330,32]}
+{"kind":"textbox","id":"sh/wn2507y9","slide":26,"name":"投入目标口径","text":"现场、中心支持及返工的总人天","textPreview":"现场、中心支持及返工的总人天","textChars":14,"textLines":1,"bbox":[910,498,330,27]}
+{"kind":"textbox","id":"sh/bqp4vihk","slide":26,"name":"可比口径","text":"同类可比：60小版本与5x大版本分别统计；升级范围、复杂度与验收要求相当。","textPreview":"同类可比：60小版本与5x大版本分别统计；升级范围、复杂度与验收要求相当。","textChars":37,"textLines":1,"bbox":[40,543,1200,25]}
+{"kind":"textbox","id":"sh/apg3mdgz","slide":26,"name":"质量前提","text":"考核机制：约定范围完成，历史对账与新旧口径验证通过，依据实际工时和验收记录核算。","textPreview":"考核机制：约定范围完成，历史对账与新旧口径验证通过，依据实际工时和验收记录核算。","textChars":40,"textLines":1,"bbox":[40,574,1200,25]}
+{"kind":"textbox","id":"sh/2tknidov","slide":26,"name":"推进节奏","text":"推进节奏","textPreview":"推进节奏","textChars":4,"textLines":1,"bbox":[42.07,636.8,212,29]}
+{"kind":"shape","id":"sh/3ut4bipg","slide":26,"name":"里程碑0","bbox":[171.07,619,312.17,70]}
+{"kind":"textbox","id":"sh/ov25kn61","slide":26,"name":"里程碑时间0","text":"202612","textPreview":"202612","textChars":6,"textLines":1,"bbox":[187.67,622,278.96,30]}
+{"kind":"textbox","id":"sh/pwbmds7m","slide":26,"name":"里程碑内容0","text":"建基线、固化升级路径","textPreview":"建基线、固化升级路径","textChars":10,"textLines":1,"bbox":[187.67,657,278.96,24]}
+{"kind":"shape","id":"sh/qxknmxor","slide":26,"name":"里程碑1","bbox":[531.95,619,312.17,70]}
+{"kind":"textbox","id":"sh/byd4f2pc","slide":26,"name":"里程碑时间1","text":"202706","textPreview":"202706","textChars":6,"textLines":1,"bbox":[548.55,622,278.96,30]}
+{"kind":"textbox","id":"sh/czm5o76x","slide":26,"name":"里程碑内容1","text":"升级试点项目验证","textPreview":"升级试点项目验证","textChars":8,"textLines":1,"bbox":[548.55,657,278.96,24]}
+{"kind":"shape","id":"sh/d0vmhs7i","slide":26,"name":"里程碑2","bbox":[892.83,619,312.17,70]}
+{"kind":"textbox","id":"sh/y14nqxo3","slide":26,"name":"里程碑时间2","text":"202712","textPreview":"202712","textChars":6,"textLines":1,"bbox":[909.43,622,278.96,30]}
+{"kind":"textbox","id":"sh/z2d4j2po","slide":26,"name":"里程碑内容2","text":"对比基线、验证目标","textPreview":"对比基线、验证目标","textChars":9,"textLines":1,"bbox":[909.43,657,278.96,24]}
+{"kind":"shape","id":"sh/1s3q9gv6","slide":26,"name":"直接箭头连接符 99","bbox":[483.24,654,48.71,0]}
+{"kind":"shape","id":"sh/0rup0bul","slide":26,"name":"直接箭头连接符 100","bbox":[844.12,654,48.71,0]}
+{"kind":"notes","id":"nt/l0bepsfm","slide":26,"text":"和1和2融合下，实现指标3（拆解为两种情况）"}
+{"kind":"slide","id":"sl/4vyxknqp","slide":27,"title":"未来发展方向规划","textShapes":30}
+{"kind":"textbox","id":"sh/kn694nmx","slide":27,"name":"TextBox 1","text":"未来发展方向规划","textPreview":"未来发展方向规划","textChars":8,"textLines":1,"bbox":[42.24,7.68,1152,48]}
+{"kind":"shape","id":"sh/lofadsni","slide":27,"name":"Rounded Rectangle 2","bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/mpor6x43","slide":27,"name":"TextBox 3","text":"未来发展方向规划","textPreview":"未来发展方向规划","textChars":8,"textLines":1,"bbox":[988.8,13.44,249.6,32.64]}
+{"kind":"textbox","id":"sh/7qxsfi5o","slide":27,"name":"TextBox 4","text":"从\"指标出数\"走向\"持续运营\"：三个延伸方向——把出数后的质量盯起来（运营闭环）、把问题拦在源头（规则中台）、把复杂指标沉淀为资产（专病标签体系）","textPreview":"从\"指标出数\"走向\"持续运营\"：三个延伸方向——把出数后的质量盯起来（运营闭环）、把问题拦在源头（规则中台）、把复杂指标沉淀为资产（专病标签体系）","textChars":73,"textLines":1,"bbox":[42.24,55.68,1195.2,30.72]}
+{"kind":"shape","id":"sh/8r698nm9","slide":27,"name":"Rectangle 5","bbox":[42.24,96,390.72,59.52]}
+{"kind":"textbox","id":"sh/9sfahsnu","slide":27,"name":"TextBox 6","text":"方向一　从\"指标出数\"到\"质量运营闭环\"","textPreview":"方向一　从\"指标出数\"到\"质量运营闭环\"","textChars":20,"textLines":1,"bbox":[49.92,96,375.36,59.52]}
+{"kind":"shape","id":"sh/utobax4f","slide":27,"name":"Rectangle 7","bbox":[42.24,165.12,390.72,57.6]}
+{"kind":"shape","id":"sh/vuxsj250","slide":27,"name":"Rectangle 8","bbox":[42.24,165.12,4.8,57.6]}
+{"kind":"textbox","id":"sh/ju5gv294","slide":27,"name":"TextBox 9","text":"× 出数即终点\n出数之后指标值波动、数据质量退化缺乏持续盯防","textPreview":"× 出数即终点 | 出数之后指标值波动、数据质量退化缺乏持续盯防","textChars":30,"textLines":2,"bbox":[53.76,165.12,367.68,57.6]}
+{"kind":"shape","id":"sh/ytwfmx8j","slide":27,"name":"Rectangle 10","bbox":[42.24,228.48,390.72,57.6]}
+{"kind":"shape","id":"sh/lw7yxcra","slide":27,"name":"Rectangle 11","bbox":[42.24,228.48,4.8,57.6]}
+{"kind":"textbox","id":"sh/kvyxo7qp","slide":27,"name":"TextBox 12","text":"× 问题暴露滞后\n到评审、上级检查才暴露，错过改进窗口","textPreview":"× 问题暴露滞后 | 到评审、上级检查才暴露，错过改进窗口","textChars":27,"textLines":2,"bbox":[53.76,228.48,367.68,57.6]}
+{"kind":"shape","id":"sh/bq5gr298","slide":27,"name":"Rectangle 13","bbox":[42.24,293.76,390.72,57.6]}
+{"kind":"textbox","id":"sh/apwfix8n","slide":27,"name":"TextBox 14","text":"✓ 从一次性交付转向持续运营：监测 → 预警 → 改进 → 再监测","textPreview":"✓ 从一次性交付转向持续运营：监测 → 预警 → 改进 → 再监测","textChars":33,"textLines":1,"bbox":[53.76,293.76,367.68,57.6]}
+{"kind":"shape","id":"sh/xsnytcry","slide":27,"name":"Rectangle 15","bbox":[42.24,360.96,390.72,57.6]}
+{"kind":"textbox","id":"sh/wrexk7qt","slide":27,"name":"TextBox 16","text":"1 监测：指标值波动（环比/阈值）+数据质量双线持续监测","textPreview":"1 监测：指标值波动（环比/阈值）+数据质量双线持续监测","textChars":28,"textLines":1,"bbox":[53.76,360.96,367.68,57.6]}
+{"kind":"shape","id":"sh/vmpg3m9c","slide":27,"name":"Rectangle 17","bbox":[42.24,422.4,390.72,57.6]}
+{"kind":"textbox","id":"sh/ulgzuh8r","slide":27,"name":"TextBox 18","text":"2 预警：规则触发分级预警，按责任推送院方/实施/产研","textPreview":"2 预警：规则触发分级预警，按责任推送院方/实施/产研","textChars":27,"textLines":1,"bbox":[53.76,422.4,367.68,57.6]}
+{"kind":"shape","id":"sh/qhkj2lsz","slide":27,"name":"Rectangle 19","bbox":[42.24,483.84,390.72,57.6]}
+{"kind":"textbox","id":"sh/rit0vqtk","slide":27,"name":"TextBox 20","text":"3 改进：预警转改进任务，定责限时：源头/口径/流程修正","textPreview":"3 改进：预警转改进任务，定责限时：源头/口径/流程修正","textChars":28,"textLines":1,"bbox":[53.76,483.84,367.68,57.6]}
+{"kind":"shape","id":"sh/sj214va5","slide":27,"name":"Rectangle 21","bbox":[42.24,545.28,390.72,57.6]}
+{"kind":"textbox","id":"sh/dkb2x0bq","slide":27,"name":"TextBox 22","text":"4 再监测：改进后自动复测，达标关闭、未达标升级","textPreview":"4 再监测：改进后自动复测，达标关闭、未达标升级","textChars":24,"textLines":1,"bbox":[53.76,545.28,367.68,57.6]}
+{"kind":"shape","id":"sh/elkj65sb","slide":27,"name":"Rectangle 23","bbox":[42.24,606.72,390.72,48]}
+{"kind":"textbox","id":"sh/fmdkzatw","slide":27,"name":"TextBox 24","text":"阶段目标：试点医院跑通闭环，沉淀为产品化的质量运营服务","textPreview":"阶段目标：试点医院跑通闭环，沉淀为产品化的质量运营服务","textChars":27,"textLines":1,"bbox":[53.76,606.72,367.68,48]}
+{"kind":"shape","id":"sh/0nm18fa1","slide":27,"name":"Rectangle 25","bbox":[444.48,96,390.72,59.52]}
+{"kind":"textbox","id":"sh/1ov210bm","slide":27,"name":"TextBox 26","text":"方向二　质控前置服务（规则中台）","textPreview":"方向二　质控前置服务（规则中台）","textChars":16,"textLines":1,"bbox":[452.16,96,375.36,59.52]}
+{"kind":"shape","id":"sh/up0ju1sr","slide":27,"name":"Rectangle 27","bbox":[444.48,165.12,390.72,57.6]}
+{"kind":"shape","id":"sh/vq90n6tc","slide":27,"name":"Rectangle 28","bbox":[444.48,165.12,4.8,57.6]}
+{"kind":"textbox","id":"sh/x4fmt4vu","slide":27,"name":"TextBox 29","text":"× 事后补救成本高\n问题到ODS解析、出数阶段才暴露，回溯修正成本高","textPreview":"× 事后补救成本高 | 问题到ODS解析、出数阶段才暴露，回溯修正成本高","textChars":34,"textLines":2,"bbox":[456,165.12,367.68,57.6]}
+{"kind":"shape","id":"sh/w36l0ju9","slide":27,"name":"Rectangle 30","bbox":[444.48,228.48,390.72,57.6]}
+{"kind":"shape","id":"sh/bix4red4","slide":27,"name":"Rectangle 31","bbox":[444.48,228.48,4.8,57.6]}
+{"kind":"textbox","id":"sh/aho3y9cj","slide":27,"name":"TextBox 32","text":"× 同一问题重复触发\n同一源头问题在不同指标重复触发，逐指标浪费","textPreview":"× 同一问题重复触发 | 同一源头问题在不同指标重复触发，逐指标浪费","textChars":32,"textLines":2,"bbox":[456,228.48,367.68,57.6]}
+{"kind":"shape","id":"sh/l8zmxov6","slide":27,"name":"Rectangle 33","bbox":[444.48,293.76,390.72,57.6]}
+{"kind":"textbox","id":"sh/k7q54jul","slide":27,"name":"TextBox 34","text":"✓ 解析知识库中的ODS解析逻辑，规则化形成质控规则库，ODS对业务系统提供服务——源头防错、事前拦截","textPreview":"✓ 解析知识库中的ODS解析逻辑，规则化形成质控规则库，ODS对业务系统提供服务——源头防错、事前拦截","textChars":51,"textLines":1,"bbox":[456,293.76,367.68,57.6]}
+{"kind":"shape","id":"sh/j6h4ved0","slide":27,"name":"Rectangle 35","bbox":[444.48,360.96,390.72,57.6]}
+{"kind":"textbox","id":"sh/y58329cf","slide":27,"name":"TextBox 36","text":"1 规则抽取：从ODS解析逻辑抽取隐含数据要求，显性化为质控规则","textPreview":"1 规则抽取：从ODS解析逻辑抽取隐含数据要求，显性化为质控规则","textChars":32,"textLines":1,"bbox":[456,360.96,367.68,57.6]}
+{"kind":"shape","id":"sh/1cvmlkvm","slide":27,"name":"Rectangle 37","bbox":[444.48,422.4,390.72,57.6]}
+{"kind":"textbox","id":"sh/0bmlsfu1","slide":27,"name":"TextBox 38","text":"2 规则库：字典有效性、术语映射、必填完整、值域、时间逻辑","textPreview":"2 规则库：字典有效性、术语映射、必填完整、值域、时间逻辑","textChars":29,"textLines":1,"bbox":[456,422.4,367.68,57.6]}
+{"kind":"shape","id":"sh/47up0nep","slide":27,"name":"Rectangle 39","bbox":[444.48,483.84,390.72,57.6]}
+{"kind":"textbox","id":"sh/5836tsfa","slide":27,"name":"TextBox 40","text":"3 服务化：业务录入/改造环节实时调用规则校验","textPreview":"3 服务化：业务录入/改造环节实时调用规则校验","textChars":23,"textLines":1,"bbox":[456,483.84,367.68,57.6]}
+{"kind":"shape","id":"sh/i5c7yxwz","slide":27,"name":"Rectangle 41","bbox":[444.48,545.28,390.72,57.6]}
+{"kind":"textbox","id":"sh/36lor2x4","slide":27,"name":"TextBox 42","text":"4 前置预警：源头数据不符合规则即前置预警，拦截在产生时点","textPreview":"4 前置预警：源头数据不符合规则即前置预警，拦截在产生时点","textChars":29,"textLines":1,"bbox":[456,545.28,367.68,57.6]}
+{"kind":"shape","id":"sh/g3apwnet","slide":27,"name":"Rectangle 43","bbox":[444.48,606.72,390.72,48]}
+{"kind":"textbox","id":"sh/h4j6psfe","slide":27,"name":"TextBox 44","text":"阶段目标：规则中台产品立项，首批高频规则在试点业务系统验证","textPreview":"阶段目标：规则中台产品立项，首批高频规则在试点业务系统验证","textChars":29,"textLines":1,"bbox":[456,606.72,367.68,48]}
+{"kind":"shape","id":"sh/u1s7udwn","slide":27,"name":"Rectangle 45","bbox":[846.72,96,390.72,59.52]}
+{"kind":"textbox","id":"sh/v21onix8","slide":27,"name":"TextBox 46","text":"方向三　专病数据库与中心标签体系","textPreview":"方向三　专病数据库与中心标签体系","textChars":16,"textLines":1,"bbox":[854.4,96,375.36,59.52]}
+{"kind":"shape","id":"sh/8zaps3eh","slide":27,"name":"Rectangle 47","bbox":[846.72,165.12,390.72,57.6]}
+{"kind":"shape","id":"sh/t0j6l8f2","slide":27,"name":"Rectangle 48","bbox":[846.72,165.12,4.8,57.6]}
+{"kind":"textbox","id":"sh/bah8byh4","slide":27,"name":"TextBox 49","text":"× 复杂指标投入大、复用低\n多源数据关联，为出数而开发，场景单一","textPreview":"× 复杂指标投入大、复用低 | 多源数据关联，为出数而开发，场景单一","textChars":32,"textLines":2,"bbox":[858.24,165.12,367.68,57.6]}
+{"kind":"shape","id":"sh/a9872d0j","slide":27,"name":"Rectangle 50","bbox":[846.72,228.48,390.72,57.6]}
+{"kind":"shape","id":"sh/xwzqd8zu","slide":27,"name":"Rectangle 51","bbox":[846.72,228.48,4.8,57.6]}
+{"kind":"textbox","id":"sh/wbqp43ip","slide":27,"name":"TextBox 52","text":"× 标签沉淀不成体系\n各指标标签分散管理，未形成可复用资产","textPreview":"× 标签沉淀不成体系 | 各指标标签分散管理，未形成可复用资产","textChars":29,"textLines":2,"bbox":[858.24,228.48,367.68,57.6]}
+{"kind":"shape","id":"sh/jy18fih0","slide":27,"name":"Rectangle 53","bbox":[846.72,293.76,390.72,57.6]}
+{"kind":"textbox","id":"sh/yxs76dgf","slide":27,"name":"TextBox 54","text":"✓ 配合专科数据库规划，复杂指标开发标签化沉淀，标签体系逐步形成知识体系和固有资产","textPreview":"✓ 配合专科数据库规划，复杂指标开发标签化沉淀，标签体系逐步形成知识体系和固有资产","textChars":41,"textLines":1,"bbox":[858.24,293.76,367.68,57.6]}
+{"kind":"shape","id":"sh/l0jqhsz6","slide":27,"name":"Rectangle 55","bbox":[846.72,360.96,390.72,57.6]}
+{"kind":"textbox","id":"sh/kzap8nyl","slide":27,"name":"TextBox 56","text":"1 专病库规划：统一数据模型（如肾病学——衔接肾活检指标实例）","textPreview":"1 专病库规划：统一数据模型（如肾病学——衔接肾活检指标实例）","textChars":31,"textLines":1,"bbox":[858.24,360.96,367.68,57.6]}
+{"kind":"shape","id":"sh/7218jihc","slide":27,"name":"Rectangle 57","bbox":[846.72,422.4,390.72,57.6]}
+{"kind":"textbox","id":"sh/61sraxgr","slide":27,"name":"TextBox 58","text":"2 标签沉淀：复杂指标开发同步标签化，沉淀至中心标签体系","textPreview":"2 标签沉淀：复杂指标开发同步标签化，沉淀至中心标签体系","textChars":28,"textLines":1,"bbox":[858.24,444.23,367.68,13.93]}
+{"kind":"shape","id":"sh/29wjyl4b","slide":27,"name":"Rectangle 59","bbox":[846.72,483.84,390.72,57.6]}
+{"kind":"textbox","id":"sh/3apkrq5g","slide":27,"name":"TextBox 60","text":"3 体系反哺：标签供专病库取数，专病库反哺更完整数据底座","textPreview":"3 体系反哺：标签供专病库取数，专病库反哺更完整数据底座","textChars":28,"textLines":1,"bbox":[858.24,483.84,367.68,57.6]}
+{"kind":"shape","id":"sh/4by10vm1","slide":27,"name":"Rectangle 61","bbox":[846.72,545.28,390.72,57.6]}
+{"kind":"textbox","id":"sh/pc72t0nm","slide":27,"name":"TextBox 62","text":"4 资产化：跨指标、跨产品线复用，成为固有资产","textPreview":"4 资产化：跨指标、跨产品线复用，成为固有资产","textChars":23,"textLines":1,"bbox":[858.24,545.28,367.68,57.6]}
+{"kind":"shape","id":"sh/u5wju1oz","slide":27,"name":"Rectangle 63","bbox":[846.72,606.72,390.72,48]}
+{"kind":"textbox","id":"sh/f65kn65k","slide":27,"name":"TextBox 64","text":"阶段目标：完成专病库选点与首批专病标签清单规划，管理机制立项","textPreview":"阶段目标：完成专病库选点与首批专病标签清单规划，管理机制立项","textChars":30,"textLines":1,"bbox":[858.24,606.72,367.68,48]}
+{"kind":"notes","id":"nt/4vyxknqp","slide":27,"text":""}
+{"kind":"slide","id":"sl/3mdove10","slide":28,"title":"突破 创绩","textShapes":1}
+{"kind":"textbox","id":"sh/kfu5gfe5","slide":28,"name":"文本占位符 15","placeholder":"body","text":"突破 创绩","textPreview":"突破 创绩","textChars":5,"textLines":1,"bbox":[55.03,289.57,1169.93,140.87]}
+{"kind":"notes","id":"nt/3mdove10","slide":28,"text":""}

@@ -1,0 +1,16 @@
+{
+  "default_connection": "ODR",
+  "connections": {
+    "ODR": {
+      "description": "ODR PostgreSQL validation database.",
+      "host": "172.16.252.248",
+      "port": 6888,
+      "database": "HOSPITAL_CUBEDB",
+      "user": "winning",
+      "password": "K%mi2c%oe5l",
+      "schemas": "odr60",
+      "connect_timeout": 10,
+      "statement_timeout_seconds": 60
+    }
+  }
+}
