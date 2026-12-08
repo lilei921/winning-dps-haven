@@ -27,7 +27,7 @@
 | 实际环境 | [10-config](../10-config/) |
 | 现场经验与诊断 | [implementations](../08-knowledge/implementations/)、[troubleshooting](../08-knowledge/troubleshooting/) |
 
-按当前 Job、Task 和变更范围选择上下文；具体作业的特殊知识在对应目录按需维护。优先复用 DF 原生研发、调试、验证和配置回流能力，按上表获取 DF 产品知识。现场选型、独立验证及发布见 [实施可信业务交付](../00-docs/design/06-implementation-delivery.md)，增量治理见 [可复用知识与工程增量回流](../00-docs/design/07-asset-feedback-and-reuse.md)。目录入口不是全量阅读清单。
+按当前 Job、Task 和变更范围选择上下文；具体作业的特殊知识在对应目录按需维护。优先复用 DF 原生研发、调试、验证和配置回流能力，按上表获取 DF 产品知识。目录入口不是全量阅读清单。
 
 ## 作业与模型关联
 
