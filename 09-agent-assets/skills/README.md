@@ -38,7 +38,7 @@
 
 ## 配套 MCP
 
-- `df-96`：DataFactory HTTP MCP（数据源、元数据、作业、调度、监控等 144 个工具），工具清单见 `../mcp/df-96-tool-list.md`。
+- DataFactory HTTP MCP：支持数据源、元数据、作业、调度和监控等功能，具体工具以现场服务为准；使用指南见 `../../08-knowledge/df/mcp/df-mcp-user-guide.md`。
 - `wxp-mcp` / `tfs-mcp` / `winning-tfs-2018-mcp`：分别用于 WXP 模型元数据与 TFS 操作；`2-data-platform-mcp` 自带独立 MCP Server 实现，按实际安装方式选择其一。
 
 ## 使用与维护

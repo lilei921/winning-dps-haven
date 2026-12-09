@@ -242,7 +242,7 @@ flowchart TD
 
 | 现有资产 | 用途 |
 |---|---|
-| [DF MCP 工具清单](https://github.com/lilei921/winning-dps-haven/blob/main/08-knowledge/df/mcp/df-96-tool-list.md) | 原生工具发现及能力分析 |
+| [DF MCP 工具清单](https://github.com/lilei921/winning-dps-haven/blob/main/08-knowledge/df/mcp/df-mcp-user-guide.md) | 原生工具发现及能力分析 |
 | [df-job-auto-config Skill](https://github.com/lilei921/winning-dps-haven/blob/main/09-agent-assets/skills/6-df-job-auto-config/SKILL.md) | 作业配置、研发及修复 |
 | [df-job-export Skill](https://github.com/lilei921/winning-dps-haven/blob/main/09-agent-assets/skills/7-df-job-export/SKILL.md) | 原生作业导出及校验 |
 | [DF 作业配置存储规范](https://github.com/lilei921/winning-dps-haven/blob/main/08-knowledge/df/configuration-schema.md) | JSON 转换与版本化存储 |
