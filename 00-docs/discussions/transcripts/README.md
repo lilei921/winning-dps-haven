@@ -45,3 +45,4 @@
 | 40 | 五大还是六大建设目标 | — | [HTML](40-2026-12-08-five-or-six-construction-goals.html)（原问答 HTML 归档） | 2 | 3 |
 | 41 | 六大建设目标与工程建设边界 | — | [HTML](41-2026-12-08-six-construction-goals-and-platform-boundaries.html)（原问答 HTML 归档） | 3 | 4 |
 | 42 | 场景驱动需求与现场适配 | — | [HTML](42-2026-12-09-scenario-driven-demand-and-site-adaptation.html)（原问答 HTML 归档；卡片静态还原，原 SVG 保留） | 1 | 4 |
+| 43 | Haven Agent 自主执行：上下文准备、资产检索与持续回流 | — | [HTML](43-2026-12-09-agent-context-and-asset-lifecycle.html)（原问答 HTML 归档；卡片静态还原，原 SVG 坐标及文字保留） | 6 | 14 |
