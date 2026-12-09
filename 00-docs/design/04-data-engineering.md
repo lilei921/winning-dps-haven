@@ -157,7 +157,7 @@ flowchart LR
  B --> R["Review / Commit"]
 ```
 
-优先定位真实环境、机构、Job / Task / Node，应用最小变更，读取实际保存配置，运行必要测试。资产同步、非 SQL Task 及迭代期间的构建要求见第 7 节。完整 Job、上下游及增量测试按实际依赖及变更范围决定；多个 Task 单独通过不等同于完整 Job 通过。历史 df-job-auto-config / df-job-export Skill 提供参考方法；[DF ETL Maintenance 设计](../../09-agent-assets/skills/df-etl-maintenance/DESIGN.md) 面向原生 MCP，尚待实现与验证。具体操作、参数和格式引用现行产品知识，不在此重写。
+优先定位真实环境、机构、Job / Task / Node，应用最小变更，读取实际保存配置，运行必要测试。资产同步、非 SQL Task 及迭代期间的构建要求见第 7 节。完整 Job、上下游及增量测试按实际依赖及变更范围决定；多个 Task 单独通过不等同于完整 Job 通过。历史 df-job-auto-config / df-job-export Skill 提供参考方法；[DF ETL Development 设计](../../09-agent-assets/skills/df-etl-development/DESIGN.md) 提供基于 DF 原生能力的创建、复用、修改、校验、测试、诊断与构建方法，尚待实现与验证。具体操作、参数和格式引用现行产品知识，不在此重写。
 
 | 实际反馈 | 诊断与迭代方向 |
 | --- | --- |
