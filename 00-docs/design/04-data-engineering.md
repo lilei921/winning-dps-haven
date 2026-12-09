@@ -287,9 +287,11 @@ quality-indicators 的业务分类与 02-indicators/quality-indicators 的七个
 
 DIM 是模型类别，不自动建立 ETL 层；实际维表加工归真实 Job 所属场景。不为了目录对称性创建空目录。
 
-#### 6.1.3 HDW 与 Lake 公版资产
+#### 6.1.3 HDW、Lake 与共用 ODS 工程资产
 
 HDW 工程资产优先按稳定的实施选型条件组织：现场 HDW 目标数据库已确定，先选 gp/（Greenplum）或 mssql/（SQL Server），再选 5x、5x-winex、winex、upload 或确有资产的 non-standard，最后按实际 Job / Task 检索和复用。两种数据库是平等工程实现；业务定义、源系统知识和目标模型仍分别由原专业归属维护，不重复定义，不预设继承、方言转换或代码生成。原业务分类可保留在清单中，不强制增加目录层级。
+
+质量指标共用 ODS 同步按目标数据库 → 目标 schema → 实际 DF Job 组织（如 `quality-indicators/ods/gp/ods_win60/winex_batch1/`）。每种目标数据库维护一份 `catalog.md`，记录真实 Job 名称、ID、源目标 schema 和原生导出入口；不按 HDW 公版组合或指标专业复制 ODS Job。目标 schema 是物理模型边界，不证明源系统兼容性或作业可替代性。现场根据实际表依赖、系统版本及环境选择最小必要的 Job / Task；只建立实际存在的数据库实现。原生 Excel、结构化配置及依赖按采集版本一致性管理，未核实的新旧快照不得混同。当前入口见 [质量指标 ODS](../../05-etl/quality-indicators/ods/README.md)。
 
 Lake 管理业务系统入湖，按 5x、winex 公版体系优先，按实际来源系统及 Job 组织；当前 WiNEX 只有一个入湖 Job，直接归档，实际拆分后再按系统细分。湖 → HDW 仍属 HDW，入湖与标签前置 ODS 不混同。
 

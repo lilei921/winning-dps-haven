@@ -2,7 +2,7 @@
 
 Greenplum / ods_win60，WiNEX 原始同步层，与 HDW、ODR 平级维护。与 HDW 共用数据库不代表模型归属 HDW。按 schema 单独组织，不按 Job 复制。
 
-来源：[winex_batch1](../../05-etl/quality-indicators/ods/winex_batch1.json)。共 15 张表、926 个已观察字段。均为 DF 作业快照，待核实。
+来源：[winex_batch1](../../05-etl/quality-indicators/ods/gp/ods_win60/winex_batch1/winex_batch1_20261201.json)。共 15 张表、926 个已观察字段。均为 DF 作业快照，待核实。
 
 | 表 | 字段数 | 导出表说明 |
 | --- | ---: | --- |
