@@ -3,7 +3,7 @@
 - 采集环境：`df-150`（机构 `531834332663808`）
 - DF 主题：ODS定时同步（Topic ID `501702474240849920`）
 - 目标数据源：`331555549422239744`（Greenplum，数据库 `HOSPITAL_HDW_GA2604`）
-- 采集日期：2026-12-09；28 个 Job、13 个目标 schema。
+- 采集日期：2026-12-09。
 - 来源：[原始 schema 清单](../../../../00-docs/references/quality-indicators/ods/schema清单.md) · [原始导出目录](../../../../00-docs/references/quality-indicators/ods/)；原始 Excel 按 Git Blob 原样归集。
 
 此清单是环境采集事实，不是正式发版或部署验证结果；源 schema 不是厂商、产品或版本的证明，现场数据源由 Environment Profile 确定。所有 2026-12-09 Excel 的 Task 配置尚待解析、验证。
@@ -40,24 +40,5 @@
 | ods_ygjck | [院感基座库_batch](ods_ygjck/院感基座库_batch/) | 501733486052210691 | dbo | [院感基座库_batch_20261209.xlsx](ods_ygjck/院感基座库_batch/院感基座库_batch_20261209.xlsx) |
 | ods_ys | [药事合理用药_batch](ods_ys/药事合理用药_batch/) | 512125490137364486 | dbo | [药事合理用药_batch_20261209.xlsx](ods_ys/药事合理用药_batch/药事合理用药_batch_20261209.xlsx) |
 | ods_ys | [药事处方点评_batch](ods_ys/药事处方点评_batch/) | 512125490137364483 | dbo | [药事处方点评_batch_20261209.xlsx](ods_ys/药事处方点评_batch/药事处方点评_batch_20261209.xlsx) |
-
-## 目标 schema 汇总
-
-| 目标 schema | 作业数 |
-| --- | ---: |
-| [ods_blsj](ods_blsj/) | 1 |
-| [ods_nms](ods_nms/) | 1 |
-| [ods_recis](ods_recis/) | 1 |
-| [ods_sf](ods_sf/) | 1 |
-| [ods_vte](ods_vte/) | 1 |
-| [ods_win60](ods_win60/) | 13 |
-| [ods_wn_icu](ods_wn_icu/) | 1 |
-| [ods_wn_lis](ods_wn_lis/) | 2 |
-| [ods_wn_ris](ods_wn_ris/) | 2 |
-| [ods_wn_sm](ods_wn_sm/) | 1 |
-| [ods_yg](ods_yg/) | 1 |
-| [ods_ygjck](ods_ygjck/) | 1 |
-| [ods_ys](ods_ys/) | 2 |
-| 合计 | 28 |
 
 `康复_batch` 的 Job 头目标 schema 已在采集环境修正为 `ods_recis`（与 Task 级一致），以本次原始清单及导出文件为据。`winex_batch1` 的 2026-12-01 解析证据与本次导出分开标识，不能用旧依赖替代新配置的核实。
