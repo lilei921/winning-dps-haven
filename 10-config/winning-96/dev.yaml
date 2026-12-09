@@ -1,12 +1,12 @@
-# dev-96 环境配置
+# winning-96 / dev 环境配置
 # MCP 字段按本地 .mcp.json 原子展开；DF 数据源经 df-96 MCP 列表 + 详情核实（2026-12-01）
 # 安全约定：Token / 密码不写入仓库，统一用 ${...} 占位符，由使用者在本地环境注入
-id: dev-96
+id: dev
 type: dev
 
 # === MCP Server：与 .mcp.json 的 mcpServers 一一对应 ===
 mcpServers:
-  df-96:
+  df-mcp:
     type: http
     url: http://172.17.1.96:8888/dataintegration/mcp
     headers:
@@ -86,7 +86,7 @@ dataSources:
 # === 逻辑资源引用：把服务、数据源与领域知识关联起来 ===
 resources:
   df:
-    mcp_ref: df-96
+    mcp_ref: df-mcp
   hdw:
     mcp_ref: hdw-163
     datasource_ref: hdw

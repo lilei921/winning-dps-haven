@@ -10,14 +10,16 @@
 ├── environment.template.yaml  # 统一 Environment Profile 模板
 ├── systems.template.md        # 统一业务系统清单模板
 ├── winning-96/
-│   └── dev-96.yaml             # 现有研发环境
+│   └── dev.yaml             # 现有研发环境
+├── winning-150/
+│   └── uat.yaml             # 现有测试环境
 └── <organization>/            # 其他真实获准机构（逻辑示意）
     ├── systems.md              # 按需维护业务系统清单
     ├── uat.yaml                # 按需维护实际环境
     └── prod.yaml
 ```
 
-机构目录以明确的机构标识命名；环境文件以实际环境标识命名。同一机构可有多个相同用途的环境。只有真实需要时创建机构目录、环境配置或清单，不为假设机构建目录。真实医院配置在获准私有环境维护。
+机构目录以明确的机构标识命名；环境文件以机构内环境标识命名，常用环境使用 dev.yaml、uat.yaml、prod.yaml；文件名（不含扩展名）与 Profile 的 id 一致，type 表达实际环境用途。机构标识与环境标识共同定位环境。同一机构可有多个相同用途的环境。只有真实需要时创建机构目录、环境配置或清单，不为假设机构建目录。真实医院配置在获准私有环境维护。
 
 ## 资产归属与关联
 
@@ -36,7 +38,7 @@
 
 ### Environment Profile
 
-使用统一 [environment.template.yaml](environment.template.yaml)，现有 [winning-96/dev-96.yaml](winning-96/dev-96.yaml) 为实际研发环境配置。沿用 mcpServers、dataSources、resources 三层职责：
+使用统一 [environment.template.yaml](environment.template.yaml)，现有 [winning-96/dev.yaml](winning-96/dev.yaml) 为现有研发环境配置，[winning-150/uat.yaml](winning-150/uat.yaml) 为现有测试环境配置。沿用 mcpServers、dataSources、resources 三层职责：
 
 | 层次 | 职责 |
 | --- | --- |
@@ -56,13 +58,13 @@ Markdown 便于维护系统清单，YAML 便于结构化读取环境。若以后
 
 ```yaml
 organization: winning-96
-environment: dev-96
+environment: dev
 ```
 
-对应 `10-config/winning-96/dev-96.yaml`。四个场景统一采用 `10-config/<organization>/<environment>.yaml` 定位环境，可引用需求级明确绑定，任务有差异时显式指定；目标环境与执行环境不同时分别明确引用。离线设计可仅明确 Workspace 和必要知识访问。示例是语义表达，不强制新 TFS 字段或 YAML 协议。
+对应 `10-config/winning-96/dev.yaml`。四个场景统一采用 `10-config/<organization>/<environment>.yaml` 定位环境，可引用需求级明确绑定，任务有差异时显式指定；目标环境与执行环境不同时分别明确引用。离线设计可仅明确 Workspace 和必要知识访问。示例是语义表达，不强制新 TFS 字段或 YAML 协议。
 
 任务启动机制优先使用已授权原生配置准备实际连接、工具及 Workspace；环境责任人维护 Profile，Agent 按 [05 Entry Gate](../00-docs/design/05-roles-and-collaboration.md#82-entry-gate准入门禁) 核实专业准备及资源身份。绑定无法解析、有冲突、工具不可用或权限不足时，不猜测或自动切换环境；反馈受影响条件。Profile 本身不授予权限。固定已配置环境也可承接，不预设 Runtime 动态加载能力。
 
 ## 安全与实施边界
 
-真实医院清单、可识别部署信息、网络地址、账号、凭据及患者明细在获准私有环境或原生系统维护；连接权限与认证由实际工具控制。共享仓库仅维护非敏感模板、示意及获准配置引用。系统变化时更新获准记录，核实受影响资产，已完成任务保留当时的清单引用和证据。现有研发配置仅按机构迁移，不修改实际连接资源；不建设环境注册中心、配置管理平台或配置代理。
+真实医院清单、可识别部署信息、网络地址、账号、凭据及患者明细在获准私有环境或原生系统维护；连接权限与认证由实际工具控制。共享仓库仅维护非敏感模板、示意及获准配置引用。系统变化时更新获准记录，核实受影响资产，已完成任务保留当时的清单引用和证据。现有环境的连接资源由环境责任人核实及维护；不建设环境注册中心、配置管理平台或配置代理。

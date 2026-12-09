@@ -228,7 +228,7 @@ flowchart TD
 task: "<TFS Work Item ID>"
 scope: 神经系统专业某指标的技术实现
 organization: winning-96  # 示例，机构标识
-environment: dev-96  # 引用获准 Profile
+environment: dev  # 引用获准 Profile
 input:
   indicator: "<指标编码>"
   commit: "<已审批的 Git Commit SHA>"

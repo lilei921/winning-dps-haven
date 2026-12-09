@@ -1,8 +1,8 @@
-# dev 环境配置
-# MCP 字段按本地 .mcp.json 原子展开；DF 数据源经 df-96 MCP 列表 + 详情核实（2026-12-01）
+# winning-150 / uat 环境配置
+# MCP 字段按本地 .mcp.json 原子展开；本环境实际数据源身份及连接待核实
 # 安全约定：Token / 密码不写入仓库，统一用 ${...} 占位符，由使用者在本地环境注入
-id: dev
-type: dev
+id: uat
+type: uat
 
 # === MCP Server：与 .mcp.json 的 mcpServers 一一对应 ===
 mcpServers:
@@ -28,7 +28,7 @@ mcpServers:
     env:
       WXP_TENANTSESSION: "${WXP_TENANTSESSION}"
 
-# === DF 数据源：字段来自 df-96 datasource_getDetail，不含密码 ===
+# === DF 数据源：现有配置保留，须核实本环境实际数据源；不含密码 ===
 dataSources:
   winex:
     datasourceId: "331582246938951681"        # 源端（WiNEX-患者信息作业）
@@ -86,7 +86,7 @@ dataSources:
 # === 逻辑资源引用：把服务、数据源与领域知识关联起来 ===
 resources:
   df:
-    mcp_ref: df-96
+    mcp_ref: df-mcp
   hdw:
     mcp_ref: hdw-163
     datasource_ref: hdw

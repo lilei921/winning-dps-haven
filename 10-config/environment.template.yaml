@@ -3,7 +3,7 @@
 # 复制到 <organization>/<environment>.yaml，按实际原生契约填写。
 # 空白模板不可直接运行；不在共享 Git 填写真实地址、凭据或敏感连接信息。
 
-id: ""
+id: ""   # 与文件名（不含扩展名）一致，机构内唯一
 type: "" # dev / uat / prod
 
 # 原生 MCP 接入配置；按实际 Runtime 支持的字段填写。
