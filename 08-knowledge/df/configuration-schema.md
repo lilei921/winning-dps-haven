@@ -24,11 +24,11 @@
 
 ## 转换与使用
 
-[normalize_export.mjs](../../09-agent-assets/skills/6-df-job-auto-config/scripts/normalize_export.mjs) 使用 Node.js 内置模块，将已识别的完整旧版 sheet JSON 规范化；restore 恢复同列序的 sheet JSON（数值按新类型规范，不承诺旧 JSON 字面格式或 Excel 文件字节一致）。输出使用新路径，避免误覆盖输入。
+[normalize_export.mjs](../../00-docs/references/skills/6-df-job-auto-config/scripts/normalize_export.mjs) （历史参考实现）使用 Node.js 内置模块，将已识别的完整旧版 sheet JSON 规范化；restore 恢复同列序的 sheet JSON（数值按新类型规范，不承诺旧 JSON 字面格式或 Excel 文件字节一致）。输出使用新路径，避免误覆盖输入。
 
 ```bash
-node 09-agent-assets/skills/6-df-job-auto-config/scripts/normalize_export.mjs normalize old.json normalized.json
-node 09-agent-assets/skills/6-df-job-auto-config/scripts/normalize_export.mjs restore normalized.json sheets.json
+node 00-docs/references/skills/6-df-job-auto-config/scripts/normalize_export.mjs normalize old.json normalized.json
+node 00-docs/references/skills/6-df-job-auto-config/scripts/normalize_export.mjs restore normalized.json sheets.json
 ```
 
 首个试点：[WINEX 患者信息](../../05-etl/hdw/winex/WiNEX-患者信息/WiNEX-患者信息.json)。旧版 sheet JSON 样例（如 upload、5x、5x-winex）暂保留原格式；未核实其完整列序和结构前不批量迁移。神经系统专业样例中第二个重复“步骤代码”（`步骤代码_2`）有值，格式为 `ExecuteScript_dxx_...`；结合 `etl_task_step.step_code` 模型和 `new_page_job_runner.py` 构造的 `stepCode`（组件类型前缀加唯一标识），将第二列映射为 `step_code`。第一个重复表头、集群展示字段、systemDefault 仍未确认，出现非空应核实产品源码。第二列映射基于模型、API 调用样例及导出值交叉印证，尚未直接核实后端 Excel 导出实现。标签前置 ExecuteScript 的独立 SQL 按任务名去除版本后缀、转小写命名，逐字保留 `etl_task_step.sql_script`，作为便于审阅的副本；模型 JSON 保留原 SQL，避免破坏 v1 的完整配置语义。DF 源码和真实 Excel 导入回放尚未完成，不能宣称已验证跨环境部署或原生 Excel 回写。
