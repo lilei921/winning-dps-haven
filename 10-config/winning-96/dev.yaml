@@ -14,7 +14,7 @@ mcpServers:
       Accept-system-org: "1"
   hdw-163:
     type: stdio
-    command: C:/Users/lilei/.dbx/bin/dbx-mcp.exe
+    command: dbx-mcp
     args:
       - --stdio
     env:
