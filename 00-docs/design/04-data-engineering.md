@@ -51,7 +51,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  T["TFS · 研发任务 / 已确认业务依据"] --> E{"Entry Gate"}
+  T["TFS · 已触发研发任务 / 业务依据 / 环境引用"] --> E{"Entry Gate · Task Readiness"}
   E -->|满足| A["理解业务定义 / 检索资产 / 影响分析"]
   E -->|缺失| X["阻塞 / 反馈责任人"]
   R["Haven · 知识及固定版本资产"] -.-> A
@@ -71,7 +71,7 @@ flowchart TD
   S --> J["ETL Job / Task 配置（按需）"]
   J --> B["BI / 数据服务及应用对接（按需）"]
   B --> V["实际调试 / 开发自测"]
-  F["获准环境 · DEV / UAT 等"] -.-> V
+  F["已准备的获准环境 · DEV / UAT 等"] -.-> V
   V --> Q{"自测通过？"}
   Q -->|否| D["定位并修复"]
   D --> A
@@ -80,13 +80,13 @@ flowchart TD
   G -->|失败或缺失| D
   G -->|满足| C["Git Commit & Push"]
   C --> H["核实远程版本 / 更新 TFS 交付引用"]
-  H --> I["实施验证（按实际交付目标）"]
+  H -.固定资产与证据.-> I["独立部署应用 / 实施验证（明确触发时）"]
   H --> R
   classDef gate fill:#fff4df,stroke:#d97706,color:#78350f
   class E,SM,SQ,M,Q,G gate
 ```
 
-图为典型路径，不是固定串行状态机。模型、ETL、BI 按实际缺口跳过、复用或并行，实际依赖决定先后。首次查询、配置或调试实际环境前先选择 Environment Profile，核实连接身份及权限；离线设计不代表实际运行通过。
+图为典型路径，不是固定串行状态机。设计研发由 TFS 任务明确触发和流转，模型、ETL、BI 按实际缺口跳过、复用或并行。正式执行前按 [05 Entry Gate](05-roles-and-collaboration.md#82-entry-gate准入门禁) 核实任务、上游固定输入及已准备的执行环境；涉及原生工具时由启动机制提供获准资源，专业 Agent 核实真实连接、对象及权限。环境绑定按 [10-config](../../10-config/README.md) 管理；离线设计不代表实际运行通过。研发成果按正常交付契约提交，后续部署或知识回流按各自显式任务开展。
 
 Source Discovery 与 Target Model 设计可按实际依赖并行，最终确认源目标映射可行性。源知识充分时复用并核实必要差异；不足时按 [11](11-source-system-knowledge.md#源系统探索source-discovery) 从获准数据源探索，不要求已有完整 Source Model。目标模型设计仍是对应专业责任；数据开发人员或 Agent 可在明确职责与授权下兼任。业务语义问题反馈产品或对应业务责任人，模型不足反馈模型设计，平台能力不足反馈工具研发。不得将缺少数据或不明确的业务规则自行转化为默认值。
 

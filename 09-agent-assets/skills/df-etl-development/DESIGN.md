@@ -86,6 +86,8 @@ flowchart TD
 
 ### 4.1 Prepare · 研发准备
 
+本 Skill 接收已明确触发的研发任务及 [05 Entry Gate](../../../00-docs/design/05-roles-and-collaboration.md#82-entry-gate准入门禁) 所需业务、模型、基线及执行环境；环境绑定由任务与获准启动机制按 [10-config](../../../10-config/README.md) 提前准备。Skill 的 Prepare 聚焦实际 DF 研发对象、数据源、测试范围与安全条件，不负责配置 Runtime、现场资产检索编排、部署或回流触发。必要环境不可用则在正式变更前反馈；允许获准只读分析。部署应用出现 ETL 研发缺口时可在明确任务范围内复用本 Skill。
+
 根据任务选择最小必要路径。先核实已有实现能否直接复用；需要研发时，明确固定 Git 基线（新建任务可无既有作业基线）、实际环境、机构、对象身份、源目标数据源、必要依赖及权限。源模型知识缺失时按 [11 Source Discovery](../../../00-docs/design/11-source-system-knowledge.md#源系统探索source-discovery) 探索，不将缺少既有模型文档直接视为阻塞。
 
 | 实际情况 | 准备方法 |
