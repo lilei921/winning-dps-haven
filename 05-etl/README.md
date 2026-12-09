@@ -8,7 +8,8 @@
 
 | 分类 | 入口 |
 | --- | --- |
-| HDW 集成 | [hdw/](hdw/) |
+| 业务系统入湖 | [lake/](lake/README.md) |
+| HDW 集成（GP / MSSQL） | [hdw/](hdw/README.md) |
 | 质量指标专用加工 | [quality-indicators/](quality-indicators/README.md) |
 | 通用及共享 ODR 加工 | [odr/](odr/) |
 | 独立调度流 | [schedules/](schedules/) |

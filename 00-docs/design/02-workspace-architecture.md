@@ -281,7 +281,7 @@ Data Use Case 是可跨现场复用的业务解决方案，回答谁在何种场
 | [02-indicators](../../02-indicators/README.md) | 指标定义、共享语义、标签及业务规则 | 产品 |
 | [03-sources](../../03-sources/README.md) | 源系统、厂商产品兼容族、源模型及取数知识 | 数据开发主维护，模型及产品协作 |
 | [04-models](../../04-models/) | ODS、HDW、ODR 模型及数据契约 | 模型设计 |
-| [05-etl](../../05-etl/README.md) | 映射、Job / Task、SQL、原生配置及调度 | 数据开发 |
+| [05-etl](../../05-etl/README.md) | 入湖、HDW 基础集成、共享及业务专用加工的映射、Job / Task、SQL、原生配置及调度 | 数据开发 |
 | [06-bi](../../06-bi/README.md) | 技术口径、画布及页面工程资产 | 数据开发 |
 | [07-use-cases](../../07-use-cases/) | 跨现场数据应用、适用条件和价值证据 | 相关角色 |
 | [08-knowledge](../../08-knowledge/README.md) | 产品知识、技术规范、参考资料和实施诊断经验 | 各专业角色 |
@@ -299,7 +299,8 @@ DF、BI、WxP 专有知识分别归 `08-knowledge/df/`、`08-knowledge/bi/`、`0
 | 模型或路径 | 架构关系 |
 | --- | --- |
 | ODS | 标签前置源数据同步的独立模型（如 `ods_win60`），与 HDW 共库、独立 schema，不属于 HDW |
-| HDW | 医院数据中心；业务系统 → HDW，湖仓场景为业务系统 → 湖 → HDW；HDW 自身不设 ODS 层 |
+| Lake | 业务系统 → 数据湖；入湖工程资产归 05-etl/lake，按 5X / WiNEX 公版体系组织 |
+| HDW | 医院数据中心；业务系统 → HDW，湖仓场景为业务系统 → 湖 → HDW；HDW 自身不设 ODS 层；工程资产先按目标数据库 GP / MSSQL，再按公版类别组织 |
 | 标签前置 | 业务系统 → 独立 ODS → HDW 标签前置表；已有 HDW 数据可直接供标签前置 |
 | ODR | 临床数据仓库；DWS / ADS 按实际依赖使用 HDW，DIM 为维度表类别而非独立加工层 |
 | 数据消费 | HDW / ODR 支撑 BI；HDW 可经开放数据服务支撑患者 360 等实际用数 |

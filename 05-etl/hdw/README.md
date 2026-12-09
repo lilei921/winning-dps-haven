@@ -9,47 +9,50 @@
 ```mermaid
 flowchart LR
     S["医院业务系统"] --> H["HDW 基础数据集成"]
-    S --> L["数据湖"]
+    S --> L["数据湖 · lake/"]
     L --> H
     H --> O["ODR · DWS / ADS"]
     H --> B["BI / 数据服务 / 患者 360"]
     O --> B
 ```
 
-- HDW 基础集成包括业务系统直接集成至 HDW，以及从数据湖集成至 HDW；HDW 模型自身不设 ODS 层。
+- 业务系统入湖独立归 [lake/](../lake/README.md)。HDW 基础集成包括业务系统直接集成至 HDW，以及从数据湖集成至 HDW；HDW 模型自身不设 ODS 层。
 - 患者、就诊、医嘱等通用基础数据集成归本目录；通用及跨业务板块共享 ODR 加工归 [odr/](../odr/)。
 - 质量指标专用标签前置 ODS、专科质控标签及专用加工归 [quality-indicators/](../quality-indicators/README.md)，即使其输出表物理上位于 HDW，也不归本目录。
 - 源系统知识归 [03-sources/](../../03-sources/)，标准 HDW 模型归 [04-models/hdw/](../../04-models/hdw/README.md)。不同集成实现共享统一目标模型，不按源系统组合重复维护 HDW 模型。
 
-## 2. 当前目录与适用场景
+## 2. 目录、清单与发版版本
 
-### 2.1 公版及非公版
+现场每家医院的 HDW 目标数据库先确定，工程资产按目标数据库 → 公版集成类别 → 实际 Job / Task 组织。GP 和 MSSQL 是平等、独立的工程实现，共享业务定义及标准模型，不建立方言转换或配置继承机制。
 
-| 目录 | 集成类别 | 当前代表性资产 |
+| 公版类别 | Greenplum | SQL Server |
 | --- | --- | --- |
-| [5x/](5x/) | 卫宁 5X 系统公版集成 | [5X-患者域](5x/5X-患者域/) |
-| [5x-winex/](5x-winex/) | 5X + WiNEX 系统组合公版集成 | [5X-患者域](5x-winex/5X-患者域/) |
-| [winex/](winex/) | WiNEX 公版集成 | [WiNEX-患者信息](winex/WiNEX-患者信息/README.md) |
-| [upload/](upload/) | 通过数据上传／第三方中间库提供数据的公版集成 | [WN_DataUpLoad-患者域](upload/WN_DataUpLoad-患者域/) |
-| [non-standard/](non-standard/) | 公版无法直接覆盖、确需独立维护的非公版集成 | 当前仅有占位文件，尚无作业资产 |
+| 5x | [gp/5x/catalog.md](gp/5x/catalog.md)（94 份） | [mssql/5x/catalog.md](mssql/5x/catalog.md)（94 份） |
+| winex | [gp/winex/catalog.md](gp/winex/catalog.md)（54 份） | [mssql/winex/catalog.md](mssql/winex/catalog.md)（54 份） |
+| 5x-winex | [gp/5x-winex/catalog.md](gp/5x-winex/catalog.md)（24 份） | [mssql/5x-winex/catalog.md](mssql/5x-winex/catalog.md)（24 份） |
+| upload | [gp/upload/catalog.md](gp/upload/catalog.md)（50 份） | [mssql/upload/catalog.md](mssql/upload/catalog.md)（50 份） |
 
-上述四种公版与一种非公版是 HDW 集成实现类别，不是 HDW 模型版本，也不是单一源系统的产品版本或专科质控系统兼容族。目录名称提供检索线索，实际适用条件以 Job / Task 依赖、现场系统及已核实的配置为准。同名 Job 不代表配置、映射或适用条件相同。
+各数据库的非公版作业按真实资产在对应 `non-standard/` 建立，不预建空目录。公版类别不是模型版本或单一源系统版本。目录只用于缩小检索范围；具体适用性由真实依赖和证据判断。
 
-### 2.2 公版发版清单
+### 2.1 发版范围与来源
 
-[release-catalog/](release-catalog/README.md) 将原始《HDW公版作业表清单.xlsx》按四类公版转换为 Markdown，记录作业、目标表、来源表及待核实的发版版本，供资产检索、采集和部署对照。清单不替代实际 Job / Task 资产或正式发布证据。原始 Excel 保留。
+V6.0.2612 原始发版包：GP 222 份（原 05 公版作业）、MSSQL 222 份（原 07 公版作业（MSSQL））、入湖 7 份（原 06 入湖作业，已归 [lake/](../lake/README.md)）。迁移前固定 [Git 快照](https://github.com/lilei921/winning-dps-haven/tree/d68e2fbe92162759e145a4cf0c97303ce5524925/05-etl/hdw/V6.0.2612) 保留原目录；原始文件字节不变，原业务分类见各公版清单。四个 2026-12-01 患者域样例目标数据源 ID 均为 331555549422239744、schema public，与 WiNEX 样例已记录的 Greenplum 目标一致，按该配置证据归 GP。样例与发版导出分别保留，未比较内部配置，不将样例视为发版基线或用其覆盖原件。
 
-### 2.3 现有版本批次
+正式发布由发布范围记录和固定 Git Tag / Commit 表达，不为每次发布复制目录；仓库快照本身不证明全部资产已正式发布或实际部署。当前未创建正式 Tag，也未执行 DF 部署或验证。
 
-[V6.0.2612/](V6.0.2612/) 保留现有版本批次的原始组织和导出文件。
+### 2.2 原发版清单（待确认归属）
 
-| 子目录 | 当前内容 |
-| --- | --- |
-| [05 公版作业](V6.0.2612/05%20公版作业/) | 5xHIS+WiNEX、WiNEX、三方中间库、卫宁5X 四类 |
-| [06 入湖作业](V6.0.2612/06%20入湖作业/) | 5X HIS、手术麻醉、检查、急诊、LIS、院感及 WiNEX 入湖导出文件 |
-| [07 公版作业（MSSQL）](V6.0.2612/07%20公版作业（MSSQL）/) | 5xHIS+WiNEX、WiNEX、三方中间库、卫宁5X 四类 |
+原件：[HDW公版作业表清单.xlsx](HDW公版作业表清单.xlsx)，原件 Blob SHA `385e97e0b90137f4e6bf894630abc25302ad682b`。按 Sheet 拆为四份 Markdown，暂就近保留于 HDW 根目录，因为原件没有标注数据库类型及发版版本。确认后将实际关系归入对应数据库/公版类别的 catalog.md，不建立独立 release-catalog/ 或未经核实的重复清单。
 
-该批次与上面的四类公版样例同时存在。尚未逐个核实两者的 Job 对应关系、版本差异、执行方言及复用范围，不应仅凭名称合并、覆盖或认定兼容。目录名不等同于已核实的 Git 正式发布 Tag 或现场部署状态。入湖作业暂保留原组织，不将其误认作 HDW 自身的 ODS 层；后续按实际资产和独立维护需求评估归属。
+| Sheet | 作业名称数 | 目标表条目数 | 来源关系数 |
+| --- | ---: | ---: | ---: |
+| [卫宁5x](catalog-5x.md) | 150 | 664 | 2527 |
+| [winex](catalog-winex.md) | 55 | 252 | 1494 |
+| [5xhis+winex](catalog-5x-winex.md) | 24 | 112 | 766 |
+| [三方中间库](catalog-upload.md) | 50 | 379 | 444 |
+| 合计（类别相加） | 279 | 1407 | 5231 |
+
+原声明与 V6.0.2612 导出范围并不等同；清单及实际导出均不以文件名直接判定覆盖或内部 Job 对应。UAT 采集及实施选型时核对清单、实际 Job、目标表、来源表及差异；未确认的信息不作为已验证依赖。
 
 ## 3. Job / Task 与工程资产
 
@@ -64,7 +67,7 @@ flowchart LR
 
 映射型、同步型等非 SQL Task 优先维护实际 DF 原生映射、节点及配置，不强制拆出 SQL。独立 SQL 与原生配置中的脚本不得作为两个独立权威版本维护。源、目标和辅助输入表按真实归属关联模型；作业内嵌表结构仅为配置快照，不能直接当作已核实的标准模型。
 
-现有案例：[WiNEX-患者信息](winex/WiNEX-患者信息/README.md)，包含原始 Excel、JSON、五个 Task 的源目标模型引用，以及待验证问题。其他现有患者域样例按实际需要逐步补充依赖和适用条件，不推断未核实信息。
+现有案例：[WiNEX-患者信息](gp/winex/WiNEX-患者信息/README.md)，包含原始 Excel、JSON、五个 Task 的源目标模型引用，以及待验证问题。其他现有患者域样例按实际需要逐步补充依赖和适用条件，不推断未核实信息。
 
 ## 4. 研发、测试及回流
 
@@ -86,7 +89,7 @@ Human 优先通过 DF GUI，Agent 优先使用已核实的 DF API / MCP，在获
 
 ## 5. 现场选型与复用
 
-新医院实施时，依据现场业务系统清单、实际数据提供方式、源系统厂商及版本、数据库方言、HDW 目标模型及 DF 能力检索候选作业。先核实实际依赖与兼容性，再选择满足要求且改动、验证成本最低的基线；不默认最新批次最适用。
+新医院实施时，先由现场 Environment Profile 确定 HDW 目标数据库（GP 或 MSSQL），再依据现场业务系统清单、实际数据提供方式、源系统厂商及版本、HDW 目标模型及 DF 能力检索对应公版类别候选作业。先核实实际依赖与兼容性，再选择满足要求且改动、验证成本最低的基线；不默认最新批次最适用。
 
 源模型缺失时，从获准数据源按需进行 Source Discovery，补充实际表字段及语义知识后再确认选型。可按实际依赖复用 Job 或 Task，组合后须验证必要的完整 Job 及上下游结果。
 

@@ -204,12 +204,22 @@ flowchart LR
 ```text
 05-etl/
 ├── README.md
+├── lake/
+│   ├── 5x/                  # 来源系统 → Job
+│   └── winex/               # 当前单一 Job，实际拆分后再按系统组织
 ├── hdw/
-│   ├── 5x/
-│   ├── 5x-winex/
-│   ├── winex/
-│   ├── upload/
-│   └── non-standard/
+│   ├── gp/
+│   │   ├── 5x/
+│   │   ├── 5x-winex/
+│   │   ├── winex/
+│   │   ├── upload/
+│   │   └── non-standard/    # 有实际资产时建立
+│   └── mssql/
+│       ├── 5x/
+│       ├── 5x-winex/
+│       ├── winex/
+│       ├── upload/
+│       └── non-standard/    # 有实际资产时建立
 ├── odr/
 │   ├── dws/
 │   └── ads/
@@ -231,7 +241,8 @@ flowchart LR
 
 | 路径 | 数据路径与资产 |
 | --- | --- |
-| hdw/ | 基础数据集成：业务系统 → HDW，或湖 → HDW；四种既有公版集成类别与非公版；按实际 Job 归档 |
+| lake/ | 业务系统 → 数据湖；公版体系 → 实际来源系统（按需）→ Job |
+| hdw/ | 业务系统或湖 → HDW；目标数据库（GP / MSSQL）→ 公版集成类别 → Job |
 | odr/dws/、odr/ads/ | HDW 及真实依赖 → 通用或跨业务板块共享 ODR 加工；只维护一份 |
 | quality-indicators/ods/ | 质量指标共用源数据准备：业务系统 → 独立标签前置 ODS；保留原生同步 Job 或实际导出批次 |
 | quality-indicators/<业务领域>/<专题>/ | 质量指标专用加工，包括标签前置、DWS、ADS 等实际实现；按稳定业务专题组织 |
@@ -245,7 +256,9 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  S["医院业务系统 / 数据湖"] --> H["HDW 基础集成"]
+  S["医院业务系统"] --> H["HDW 基础集成 · GP / MSSQL"]
+  S --> L["Lake · 业务系统入湖"]
+  L --> H
   H --> O["共享 ODR · DWS / ADS / DIM"]
   S --> P["质量指标共用 ODS 同步"]
   H --> Q["质量指标 · 专用标签前置 / DWS / ADS"]
@@ -272,12 +285,20 @@ quality-indicators 的业务分类与 02-indicators/quality-indicators 的七个
 
 国家基线与地方 Overlay 的业务适用规则仍由设计 08、09 维护。完全沿用国家口径时复用 ETL；仅改变评价阈值通常不修改 ETL；仅修改 BI 统计范围且下游能满足时在 BI 配置处理；新增标签或真实计算语义差异按需增加 Task、扩展或维护并行实现。政策来源、业务语义差异与源系统兼容差异分别表达，不按国家/省份复制全套作业。
 
-DIM 是模型类别，不自动建立 ETL 层；实际维表加工归真实 Job 所属场景。业务系统到湖的独立作业有实际资产且需要独立管理时再建立 lake/。不为了目录对称性创建空目录。HDW 的 5x、5x-winex、winex、upload、non-standard 是现有集成类别，不是专科质控系统兼容族，也不等同 03-sources 的单系统产品版本。当前 hdw/V6.0.2612/ 下还有真实的版本批次目录（公版、入湖、MSSQL），暂保留原件及原组织，先核实是否为发布快照、不同执行方言或可复用独立作业，再逐步归集；不按名称直接覆盖既有四类样例。
+DIM 是模型类别，不自动建立 ETL 层；实际维表加工归真实 Job 所属场景。不为了目录对称性创建空目录。
+
+#### 6.1.3 HDW 与 Lake 公版资产
+
+HDW 工程资产优先按稳定的实施选型条件组织：现场 HDW 目标数据库已确定，先选 gp/（Greenplum）或 mssql/（SQL Server），再选 5x、5x-winex、winex、upload 或确有资产的 non-standard，最后按实际 Job / Task 检索和复用。两种数据库是平等工程实现；业务定义、源系统知识和目标模型仍分别由原专业归属维护，不重复定义，不预设继承、方言转换或代码生成。原业务分类可保留在清单中，不强制增加目录层级。
+
+Lake 管理业务系统入湖，按 5x、winex 公版体系优先，按实际来源系统及 Job 组织；当前 WiNEX 只有一个入湖 Job，直接归档，实际拆分后再按系统细分。湖 → HDW 仍属 HDW，入湖与标签前置 ODS 不混同。
+
+公版类别下 catalog.md 就近记录实际工程资产和发版范围、源目标关系（以核实事实为准）；原始发版声明未确认版本或方言时保留原件及文本，不复制为未经核实的多个实现清单。Job 是原生配置交付单元、Task 是细粒度研发单元。发版版本通过 06 的固定 Git Tag / Commit 与实际发布范围记录表达，不为每次发版复制目录。迁移时保留原件、真实名称及 ID，不按同名覆盖不同快照；归档不等同于部署、测试或发布通过。当前资产及清单入口见 [HDW](../../05-etl/hdw/README.md) 与 [Lake](../../05-etl/lake/README.md)。
 
 普通 Job 继续使用平级文件及按需子目录：
 
 ```text
-hdw/winex/WiNEX-患者信息/
+hdw/gp/winex/WiNEX-患者信息/
 ├── README.md
 ├── WiNEX-患者信息_20261201094934.xlsx
 └── WiNEX-患者信息.json
