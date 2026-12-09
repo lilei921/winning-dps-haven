@@ -25,4 +25,4 @@
 | 原国家基线（归档） | [validation.md](validation.md) | 校验报告_V1.2.md |
 | 指标标签解析落地 | [急诊医学_调研落地清单_V2.1.xlsx](%E6%80%A5%E8%AF%8A%E5%8C%BB%E5%AD%A6_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx) | 急诊医学_调研落地清单_V2.1.xlsx |
 
-[指标知识导航](../../../README.md)；[旧路径映射](../../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../../README.md)。

@@ -62,4 +62,4 @@
 
 子目录：[chongqing](chongqing/) · [第一章_资源配置与运行](../resource-operation/) · [第二章_医疗服务能力与医院质量安全](../service-quality-safety/)
 
-[指标知识导航](../../README.md)；[旧路径映射](../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../README.md)。

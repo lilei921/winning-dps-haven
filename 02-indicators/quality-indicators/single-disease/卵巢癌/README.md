@@ -24,4 +24,4 @@
 | 红房子病种 | [tag-requirements.csv](tag-requirements.csv) | 标签需求清单_V1.4.csv |
 
 
-[指标知识导航](../../../README.md)；[旧路径映射](../../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../../README.md)。

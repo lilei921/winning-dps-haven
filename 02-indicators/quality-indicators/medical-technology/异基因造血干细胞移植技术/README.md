@@ -25,4 +25,4 @@
 | 原国家基线（归档） | [validation.md](validation.md) | 校验报告_V1.2.md |
 | 指标标签解析落地 | [异基因造血干细胞移植技术_调研落地清单_V2.1.xlsx](%E5%BC%82%E5%9F%BA%E5%9B%A0%E9%80%A0%E8%A1%80%E5%B9%B2%E7%BB%86%E8%83%9E%E7%A7%BB%E6%A4%8D%E6%8A%80%E6%9C%AF_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx) | 异基因造血干细胞移植技术_调研落地清单_V2.1.xlsx |
 
-[指标知识导航](../../../README.md)；[旧路径映射](../../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../../README.md)。

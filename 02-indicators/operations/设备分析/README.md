@@ -15,4 +15,4 @@
 | 运营决策 | [设备分析_维保与完好指标清单.csv](%E8%AE%BE%E5%A4%87%E5%88%86%E6%9E%90_%E7%BB%B4%E4%BF%9D%E4%B8%8E%E5%AE%8C%E5%A5%BD%E6%8C%87%E6%A0%87%E6%B8%85%E5%8D%95.csv) | 设备分析_维保与完好指标清单.csv |
 | 运营决策 | [设备分析_规模与利用指标清单.csv](%E8%AE%BE%E5%A4%87%E5%88%86%E6%9E%90_%E8%A7%84%E6%A8%A1%E4%B8%8E%E5%88%A9%E7%94%A8%E6%8C%87%E6%A0%87%E6%B8%85%E5%8D%95.csv) | 设备分析_规模与利用指标清单.csv |
 
-[指标知识导航](../../README.md)；[旧路径映射](../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../README.md)。

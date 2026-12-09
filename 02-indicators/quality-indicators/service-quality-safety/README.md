@@ -25,4 +25,4 @@
 | 原国家基线（归档） | [validation.md](validation.md) | 校验报告_V1.2.md |
 | 指标标签解析落地 | [医疗服务能力与医院质量安全指标_调研落地清单_V2.1.xlsx](%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E8%83%BD%E5%8A%9B%E4%B8%8E%E5%8C%BB%E9%99%A2%E8%B4%A8%E9%87%8F%E5%AE%89%E5%85%A8%E6%8C%87%E6%A0%87_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx) | 医疗服务能力与医院质量安全指标_调研落地清单_V2.1.xlsx |
 
-[指标知识导航](../../README.md)；[旧路径映射](../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../README.md)。

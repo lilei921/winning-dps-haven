@@ -8,7 +8,7 @@
 | --- | --- |
 | [lake/](lake/README.md) | 业务系统入湖作业，分为 [5x/](lake/5x/) 和 [winex/](lake/winex/) |
 | [hdw/](hdw/README.md) | HDW 集成作业，按目标数据库分为 [gp/](hdw/gp/)（Greenplum）和 [mssql/](hdw/mssql/)（SQL Server） |
-| [quality-indicators/](quality-indicators/README.md) | 质量指标专用加工作业，包括标签前置和专科质控 |
+| [quality-indicators/](quality-indicators/README.md) | 质量指标专用加工，包括 [共用 ODS](quality-indicators/ods/README.md) 和 [专科质控](quality-indicators/specialty-qc/README.md) |
 | [odr/](odr/) | 通用及共享 ODR 加工作业 |
 | [schedules/](schedules/) | 独立调度流 |
 
@@ -24,19 +24,6 @@
 | 第三方中间库 | [gp/upload](hdw/gp/upload/catalog.md) | [mssql/upload](hdw/mssql/upload/catalog.md) |
 
 非公版作业按实际资产在对应数据库目录下维护。具体适用条件、作业清单及发版信息见 [HDW 目录](hdw/README.md)。
-
-### HDW 作业检索
-
-先按现场 HDW 目标数据库类型选择对应目录，再按公版集成类别检索作业清单。
-
-| 公版类别 | Greenplum（GP） | SQL Server（MSSQL） |
-| --- | --- | --- |
-| 5x | [gp/5x](hdw/gp/5x/catalog.md) | [mssql/5x](hdw/mssql/5x/catalog.md) |
-| winex | [gp/winex](hdw/gp/winex/catalog.md) | [mssql/winex](hdw/mssql/winex/catalog.md) |
-| 5x-winex | [gp/5x-winex](hdw/gp/5x-winex/catalog.md) | [mssql/5x-winex](hdw/mssql/5x-winex/catalog.md) |
-| upload | [gp/upload](hdw/gp/upload/catalog.md) | [mssql/upload](hdw/mssql/upload/catalog.md) |
-
-具体适用条件及资产说明见 [HDW 入口](hdw/README.md)。
 
 ## 资产组织
 

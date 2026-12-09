@@ -20,4 +20,4 @@
 | 天津质量指标 | [天津口腔单病种指标清单.xlsx](%E5%A4%A9%E6%B4%A5%E5%8F%A3%E8%85%94%E5%8D%95%E7%97%85%E7%A7%8D%E6%8C%87%E6%A0%87%E6%B8%85%E5%8D%95.xlsx) | 天津口腔单病种指标清单.xlsx |
 
 
-[指标知识导航](../../../README.md)；[旧路径映射](../../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../../README.md)。

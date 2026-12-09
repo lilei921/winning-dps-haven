@@ -1,6 +1,6 @@
 # 指标知识导航
 
-业务定义与 BI 技术口径分离。原国家基线、地方、NCIS、医院及运营完整成果保留，本次不改变业务口径或审批状态。
+本目录维护指标业务定义、解析规范及共享语义。业务定义与 BI 技术口径分离。
 
 ## 建设及解析规范
 
@@ -42,4 +42,8 @@
 
 年度改进目标作为指标应用关系，见 [质量指标总览](quality-indicators/README.md#年度医疗质量安全改进目标)，不单列业务目录。
 
-[指标知识与解析](../00-docs/design/09-indicator-knowledge-and-analysis.md)；[质量指标目录与导航](../00-docs/design/10-quality-indicator-directory-design.md)；[旧路径映射](../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。历史报告、CSV、Excel 中的旧文件名及路径保留；查找实际文件请使用映射及[后续目录调整记录](../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/README.md)。现行解析和校验规范的主要路径已调整；历史版本引用、缺失脚本、原始政策及审批依据待核实。
+[指标知识与解析](../00-docs/design/09-indicator-knowledge-and-analysis.md)；[质量指标目录与导航](../00-docs/design/10-quality-indicator-directory-design.md)。
+
+## 历史来源
+
+[旧路径映射](../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。历史报告、CSV、Excel 中的旧文件名及路径保留；查找实际文件请使用映射及[后续目录调整记录](../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/README.md)。现行解析和校验规范的主要路径已调整；历史版本引用、缺失脚本、原始政策及审批依据待核实。

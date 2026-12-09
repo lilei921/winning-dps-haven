@@ -33,4 +33,4 @@
 
 原天津校验报告记载 7 个发文指标复用国家版；保留完整天津输出，未重新确认复用关系。
 
-[指标知识导航](../../../README.md)；[旧路径映射](../../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../../README.md)。

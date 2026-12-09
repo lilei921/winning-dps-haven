@@ -5,8 +5,8 @@
 | 实际资产 | 入口 |
 | --- | --- |
 | 共用标签前置 ODS | [ods/](ods/README.md) |
-| 专科质控 | [specialty-qc/](specialty-qc/README.md) |
+| 专科质控 | [specialty-qc/](specialty-qc/README.md)：[神经系统专业](specialty-qc/神经系统专业/README.md)、[门诊管理专业](specialty-qc/门诊管理专业/README.md)、[门诊专项](specialty-qc/门诊专项/README.md)、[住院专项](specialty-qc/住院专项/README.md) |
 
-医院评审、医疗技术、单病种、核心制度、医院管理等按真实业务专用作业增量建立；共享实现引用唯一维护位置，不为未出现资产预建目录。政策和业务定义分别参见 [政策](../../01-policies/quality-indicators/README.md)、[指标](../../02-indicators/quality-indicators/README.md)；源系统及模型见 [03-sources](../../03-sources/README.md)、[04-models](../../04-models/)；[ETL 研发入口](../README.md)。
+医院评审、医疗技术、单病种、核心制度、医院管理等按真实业务专用作业增量建立；共享实现引用唯一维护位置，不为未出现资产预建目录。
 
-2026-12-04 从旧 label-prep 目录迁移现有资产，保留原始配置、脚本、依赖清单和历史证据；不代表实际部署或业务验收通过。
+各专题维护原始配置、脚本、依赖清单及实际验证状态。

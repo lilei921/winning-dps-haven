@@ -30,4 +30,4 @@
 | 红房子病种 | [剖宫产指标复用对照表_V1.4.csv](%E5%89%96%E5%AE%AB%E4%BA%A7%E6%8C%87%E6%A0%87%E5%A4%8D%E7%94%A8%E5%AF%B9%E7%85%A7%E8%A1%A8_V1.4.csv) | 剖宫产指标复用对照表_V1.4.csv |
 
 
-[指标知识导航](../../../README.md)；[旧路径映射](../../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../../README.md)。

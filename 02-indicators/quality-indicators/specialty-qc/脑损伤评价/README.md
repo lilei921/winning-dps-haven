@@ -25,4 +25,4 @@
 | 原国家基线（归档） | [validation.md](validation.md) | 校验报告_V1.2.md |
 | 指标标签解析落地 | [脑损伤评价_调研落地清单_V2.1.xlsx](%E8%84%91%E6%8D%9F%E4%BC%A4%E8%AF%84%E4%BB%B7_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx) | 脑损伤评价_调研落地清单_V2.1.xlsx |
 
-[指标知识导航](../../../README.md)；[旧路径映射](../../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../../README.md)。

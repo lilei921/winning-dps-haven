@@ -25,4 +25,4 @@
 | 原国家基线（归档） | [validation.md](validation.md) | 校验报告_V1.2.md |
 | 指标标签解析落地 | [肿瘤消融治疗技术_调研落地清单_V2.1.xlsx](%E8%82%BF%E7%98%A4%E6%B6%88%E8%9E%8D%E6%B2%BB%E7%96%97%E6%8A%80%E6%9C%AF_%E8%B0%83%E7%A0%94%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95_V2.1.xlsx) | 肿瘤消融治疗技术_调研落地清单_V2.1.xlsx |
 
-[指标知识导航](../../../README.md)；[旧路径映射](../../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../../README.md)。

@@ -4,22 +4,11 @@
 
 上级入口：[ETL 作业资产](../README.md)。
 
-## 1. 数据链路与职责边界
+## 1. 集成范围
 
-```mermaid
-flowchart LR
-    S["医院业务系统"] --> H["HDW 基础数据集成"]
-    S --> L["数据湖 · lake/"]
-    L --> H
-    H --> O["ODR · DWS / ADS"]
-    H --> B["BI / 数据服务 / 患者 360"]
-    O --> B
-```
+本目录包括业务系统直接集成至 HDW、数据湖至 HDW 两类基础集成；患者、就诊、医嘱等通用基础数据归此。共享统一 [HDW 目标模型](../../04-models/hdw/README.md)，不按源系统组合重复维护模型。
 
-- 业务系统入湖独立归 [lake/](../lake/README.md)。HDW 基础集成包括业务系统直接集成至 HDW，以及从数据湖集成至 HDW；HDW 模型自身不设 ODS 层。
-- 患者、就诊、医嘱等通用基础数据集成归本目录；通用及跨业务板块共享 ODR 加工归 [odr/](../odr/)。
-- 质量指标专用标签前置 ODS、专科质控标签及专用加工归 [quality-indicators/](../quality-indicators/README.md)，即使其输出表物理上位于 HDW，也不归本目录。
-- 源系统知识归 [03-sources/](../../03-sources/)，标准 HDW 模型归 [04-models/hdw/](../../04-models/hdw/README.md)。不同集成实现共享统一目标模型，不按源系统组合重复维护 HDW 模型。
+业务系统入湖、质量指标专用加工及共享 ODR 加工由 ETL 上级入口导航，不归本目录。
 
 ## 2. 目录、清单与发版版本
 
@@ -69,42 +58,8 @@ V6.0.2612 原始发版包：GP 222 份（原 05 公版作业）、MSSQL 222 份�
 
 现有案例：[WiNEX-患者信息](gp/winex/WiNEX-患者信息/README.md)，包含原始 Excel、JSON、五个 Task 的源目标模型引用，以及待验证问题。其他现有患者域样例按实际需要逐步补充依赖和适用条件，不推断未核实信息。
 
-## 4. 研发、测试及回流
+## 4. 现场选型与适用条件
 
-```mermaid
-flowchart LR
-    C["确定源系统 / 目标模型 / Job 基线"] --> E["Edit · 映射 / SQL / 原生配置"]
-    E --> T["Validate / Test · DF 原生校验与测试"]
-    T --> G{"必要测试通过？"}
-    G -->|否 · 诊断修复| E
-    G -->|是| B["Build · 导出 / 转换 / 同步"]
-    B --> R["Review / Commit"]
-```
+先根据现场 Environment Profile 确定 HDW 目标数据库（GP 或 MSSQL），再按业务系统组合、供数方式选择公版类别；核实实际源系统厂商与版本、源目标模型及 Job / Task 依赖后选用。目录类别不证明兼容性，不默认最新批次最适用。源模型缺失、清单不一致或适用性未确认时，应保留待核实状态；不同实现组合后验证必要的完整 Job 及上下游结果。现场差异按实际可复用实现维护，不按医院复制整套公版。
 
-Human 优先通过 DF GUI，Agent 优先使用已核实的 DF API / MCP，在获准环境内修改、调试和测试实际 Job / Task / Node。
-
-重点核实受影响的源目标字段及映射、数据类型、主键与粒度、编码及值域转换、关联基数、增量水位、重复与删除处理、必要上下游数据结果。按实际加工逻辑和变更风险选择测试范围，不以配置保存成功或单个 Task 成功代替必要的完整 Job 验证。
-
-必要测试通过后导出同一已测试配置，保留原始 Excel，转换 JSON 并同步实际变更的 SQL、依赖及模型引用；Review 后提交 Git。具体操作和证据要求见 [数据研发工程化](../../00-docs/design/04-data-engineering.md)。缺少环境、权限或运行证据时记录实际限制，不宣称测试、部署或发布通过。
-
-## 5. 现场选型与复用
-
-新医院实施时，先由现场 Environment Profile 确定 HDW 目标数据库（GP 或 MSSQL），再依据现场业务系统清单、实际数据提供方式、源系统厂商及版本、HDW 目标模型及 DF 能力检索对应公版类别候选作业。先核实实际依赖与兼容性，再选择满足要求且改动、验证成本最低的基线；不默认最新批次最适用。
-
-源模型缺失时，从获准数据源按需进行 Source Discovery，补充实际表字段及语义知识后再确认选型。可按实际依赖复用 Job 或 Task，组合后须验证必要的完整 Job 及上下游结果。
-
-现场适配与验证完成后，将通用修复和有复用价值的增量回流对应资产，保留确需并行维护的实现及适用条件，不按每家医院复制整套公版。现场选型、独立验证及发布见 [实施交付](../../00-docs/design/06-implementation-delivery.md)，增量回流见 [资产回流与复用](../../00-docs/design/07-asset-feedback-and-reuse.md)。
-
-## 6. 按任务获取研发上下文
-
-| 需要了解 | 知识入口 |
-| --- | --- |
-| 源系统、厂商、版本及源模型 | [源系统知识导航](../../03-sources/README.md) |
-| HDW 目标模型 | [04-models/hdw](../../04-models/hdw/README.md) |
-| DF 产品、配置、API / MCP | [08-knowledge/df](../../08-knowledge/df/README.md) |
-| 通用 ETL 研发规范 | [08-knowledge/technical/etl](../../08-knowledge/technical/etl/README.md) |
-| 字段映射与 SQL 研发 | [etl-mapping-flow](../../09-agent-assets/skills/3-etl-mapping-flow/)、[sql-mapping](../../09-agent-assets/skills/5-sql-mapping/) |
-| DF 作业配置与导出 | [df-job-auto-config](../../09-agent-assets/skills/6-df-job-auto-config/)、[df-job-export](../../09-agent-assets/skills/7-df-job-export/SKILL.md) |
-| 环境与现场配置 | [10-config](../../10-config/README.md) |
-
-本 README 是 HDW 集成资产的导航入口，不是全量阅读清单或独立研发规范。按当前任务读取必要上下文；通用知识由对应专项维护，作业独有的依赖、例外及验证事实就近记录。
+通用研发及交付要求见 [ETL 工程设计](../../00-docs/design/04-data-engineering.md)；具体作业的依赖、差异及验证证据在对应作业目录维护。

@@ -1,23 +1,13 @@
-# BI 研发入口
+# BI 工程资产
 
-本目录管理 BI 实际指标技术口径、画布、页面及相关可版本化配置，不重复保存 BI 产品内部元数据或通用 API/MCP 知识。
+本目录管理 BI 实际指标技术口径、画布、页面及相关可版本化配置。按业务板块及实际业务对象组织资产，具体实现的输入、依赖、适用范围和验证证据在对应资产目录维护。
 
 ## 业务板块
 
-- [运营决策](operations/)
-- [质量指标](quality-indicators/)
-- [公立医院绩效考核](performance-assessment/)
-
-## 按任务获取研发上下文
-
-| 需要了解 | 唯一知识入口 |
+| 目录 | 内容 |
 | --- | --- |
-| BI 对象、产品元数据及配置规则 | [BI 产品知识](../08-knowledge/bi/README.md)、[models](../08-knowledge/bi/models/) |
-| BI API 与 MCP | [API 知识](../08-knowledge/bi/api/)、[MCP 知识](../08-knowledge/bi/mcp/) |
-| 政策、业务指标与标签需求 | [政策](../01-policies/)、[指标](../02-indicators/) |
-| 数据仓库模型与上游加工 | [模型](../04-models/)、[ETL 研发入口](../05-etl/README.md) |
-| 研发方法与工具 | [Agent Skills](../09-agent-assets/skills/)、[MCP 接入资产](../09-agent-assets/mcp/) |
-| 实际环境 | [10-config](../10-config/) |
-| 现场经验与诊断 | [implementations](../08-knowledge/implementations/)、[troubleshooting](../08-knowledge/troubleshooting/) |
+| [operations/](operations/) | 运营决策 |
+| [quality-indicators/](quality-indicators/) | 医疗质量指标 |
+| [performance-assessment/](performance-assessment/) | 公立医院绩效考核 |
 
-从具体指标、画布或页面出发按需加载上下文；独有实现约束随资产维护。优先复用 BI 原生能力开展研发与验证，见 [平台原生能力](../00-docs/design/03-platform-capabilities.md)。产品接口与元数据尚待核实，不能依据目录存在推断能力已开放。
+业务定义通过实际指标引用关联，产品专有元数据及接口知识不在本目录重复维护。目录存在不代表 BI 原生能力已核实或资产已交付。

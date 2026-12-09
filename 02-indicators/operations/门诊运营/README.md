@@ -16,4 +16,4 @@
 | 运营决策 | [门诊运营_门诊收入与费用指标清单.csv](%E9%97%A8%E8%AF%8A%E8%BF%90%E8%90%A5_%E9%97%A8%E8%AF%8A%E6%94%B6%E5%85%A5%E4%B8%8E%E8%B4%B9%E7%94%A8%E6%8C%87%E6%A0%87%E6%B8%85%E5%8D%95.csv) | 门诊运营_门诊收入与费用指标清单.csv |
 | 运营决策 | [门诊运营_预约与候诊指标清单.csv](%E9%97%A8%E8%AF%8A%E8%BF%90%E8%90%A5_%E9%A2%84%E7%BA%A6%E4%B8%8E%E5%80%99%E8%AF%8A%E6%8C%87%E6%A0%87%E6%B8%85%E5%8D%95.csv) | 门诊运营_预约与候诊指标清单.csv |
 
-[指标知识导航](../../README.md)；[旧路径映射](../../../00-docs/discussions/assets/2026-12-02-policy-indicator-migration/path-map.csv)。
+[指标知识导航](../../README.md)。
