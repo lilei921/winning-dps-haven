@@ -1,35 +1,17 @@
-# ETL 研发入口
+# ETL 作业资产
 
-本目录管理实际 ETL 作业、任务、映射、SQL 与调度配置，以实际 Job 为原生配置归档和交付单元；同一稳定 Task 的并行 SQL 实现可集中维护。DF 产品内部元数据与接口知识不在此重复维护。
+本目录管理实际 ETL 作业、任务、映射、SQL 与调度配置，按加工目的组织作业资产。
 
-## 作业资产
+## 目录结构
 
-按加工目的组织基础及共享数据加工与业务专用加工。现有标签前置 ODS 和专科质控资产已归入 quality-indicators/；运营决策、绩效考核专用加工按实际资产建立，不预建空目录。模型归属仍由 04-models 维护。
-
-| 分类 | 入口 |
+| 目录 | 内容 |
 | --- | --- |
-| 业务系统入湖 | [lake/](lake/README.md) |
-| HDW 集成（GP / MSSQL） | [hdw/](hdw/README.md) |
-| 质量指标专用加工 | [quality-indicators/](quality-indicators/README.md) |
-| 通用及共享 ODR 加工 | [odr/](odr/) |
-| 独立调度流 | [schedules/](schedules/) |
+| [lake/](lake/README.md) | 业务系统入湖作业 |
+| [hdw/](hdw/README.md) | HDW 集成作业（GP / MSSQL） |
+| [quality-indicators/](quality-indicators/README.md) | 质量指标专用加工作业，包括标签前置和专科质控 |
+| [odr/](odr/) | 通用及共享 ODR 加工作业 |
+| [schedules/](schedules/) | 独立调度流 |
 
-目录组织、系统组合语义命名、Job/Task 边界、SQL 与配置快照一致性、迁移及工程交付契约见 [数据研发工程化](../00-docs/design/04-data-engineering.md)。专科质控目标结构采用业务专题优先，同一 Task 的公版和混合系统实现集中维护；现有四个专题、六套 Job 已完成 Task 优先目录迁移，见 [专科质控入口](quality-indicators/specialty-qc/README.md)。
+## 资产组织
 
-## 按任务获取研发上下文
-
-| 需要了解 | 唯一知识入口 |
-| --- | --- |
-| DF 对象、产品元数据及配置结构 | [DF 产品知识](../08-knowledge/df/README.md)、[models](../08-knowledge/df/models/)、[导出结构](../08-knowledge/df/configuration-schema.md) |
-| DF API 与 MCP | [API 知识](../08-knowledge/df/api/)、[MCP 知识](../08-knowledge/df/mcp/)、[DF 现有资料与方法](../08-knowledge/df/README.md#当前入口) |
-| ETL 场景研发与验证 | [ETL 知识](../08-knowledge/technical/etl/README.md) |
-| 业务定义、源系统与目标模型 | [指标](../02-indicators/)、[源系统](../03-sources/)、[数据仓库模型](../04-models/) |
-| 研发方法与工具 | [Agent Skills](../09-agent-assets/skills/)、[MCP 接入资产](../09-agent-assets/mcp/) |
-| 实际环境 | [10-config](../10-config/) |
-| 现场经验与诊断 | [implementations](../08-knowledge/implementations/)、[troubleshooting](../08-knowledge/troubleshooting/) |
-
-按当前 Job、Task 和变更范围选择上下文；具体作业的特殊知识在对应目录按需维护。优先复用 DF 原生研发、调试、验证和配置回流能力，按上表获取 DF 产品知识。目录入口不是全量阅读清单。
-
-## 作业与模型关联
-
-Job README 按需引用实际使用的源系统及数据仓库表模型。作业内的表和字段结构作为配置快照完整保留；从中沉淀独立模型时按真实系统归属分类，而非 SOURCE/TARGET 标记，先记录快照及差异，核实后再确认。详见 [源系统知识](../03-sources/README.md)及[数据仓库模型](../04-models/README.md)中的表级模型契约。
+以实际 Job 为原生配置归档和交付单元，完整保留作业配置及其中的表、字段结构快照；同一稳定 Task 的并行 SQL 实现可集中维护。具体作业的组织方式和说明在对应子目录维护。新增业务专用加工目录以实际作业资产为依据。
