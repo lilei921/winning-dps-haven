@@ -47,3 +47,4 @@
 | 42 | 场景驱动需求与现场适配 | — | [HTML](42-2026-12-09-scenario-driven-demand-and-site-adaptation.html)（原问答 HTML 归档；卡片静态还原，原 SVG 保留） | 1 | 4 |
 | 43 | Haven Agent 自主执行：上下文准备、资产检索与持续回流 | — | [HTML](43-2026-12-09-agent-context-and-asset-lifecycle.html)（原问答 HTML 归档；卡片静态还原，原 SVG 坐标及文字保留） | 6 | 14 |
 | 44 | 任务就绪、显式触发与知识回流暂存区 | — | [HTML](44-2026-12-09-task-readiness-and-feedback-staging.html)（原问答 HTML 归档；卡片静态还原，原 SVG 坐标及文字保留） | 5 | 11 |
+| 45 | 四个核心执行场景与资产双向流动 | — | [HTML](45-2026-12-09-asset-deployment-and-feedback.html)（原问答 HTML 归档；卡片静态还原，原 SVG 坐标及文字保留） | 5 | 6 |
