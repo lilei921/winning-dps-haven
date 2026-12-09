@@ -10,7 +10,7 @@ mcpServers:
     type: http
     url: http://172.17.1.96:8888/dataintegration/mcp
     headers:
-      Authorization: "${DF96_TOKEN}"          # 本地 .mcp.json 中的真实 Token
+      Authorization: "${DF_TOKEN}"          # 本地 .mcp.json 中的真实 Token
       Accept-system-org: "1"
   hdw-163:
     type: stdio
