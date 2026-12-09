@@ -2,7 +2,7 @@
 
 原始 Sheet：winex；原件、版本及数据库归属见 [HDW 入口](README.md)。本文件保留原声明的作业、目标表、来源表关系，原 Excel 未明确数据库类型及发版版本，暂不作为 GP 或 MSSQL 已核实清单。
 
-共 55 个不同作业名称、247 个不同目标表名称、252 个作业—目标表条目、1494 条来源表关系（保留原有重复关系）。同一目标表条目中的来源表按原顺序逐项列示。
+同一目标表条目中的来源表按原顺序逐项列示，保留原有重复关系。
 | 作业 | 目标表 | 来源表 |
 | --- | --- | --- |
 | WiNEX-临床路径 | cp_exec | CLI_PATH_EXECUTION<br>INPATIENT_ENCOUNTER<br>CLINICAL_PATHWAY<br>ORGANIZATION<br>VALUE_SET<br>EMPLOYEE_INFO<br>basedata_organization |
