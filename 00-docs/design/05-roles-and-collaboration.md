@@ -178,7 +178,7 @@ flowchart TD
 | 07-use-cases/ | 对应业务责任人 | 场景目标、业务规则、数据需求、验收契约及可复用价值证据（见 [02](02-workspace-architecture.md#数据应用场景data-use-case)） |
 | 08-knowledge/ | 各领域责任人 | 专业知识、验证方法和经验 |
 | 09-agent-assets/ | 各领域责任人 | 专业 Agent、Skill 及 MCP 接入资产 |
-| 10-config/ | 实施及环境责任人（具体维护权限待定） | 通用环境与现场上下文（系统清单、专属 Profile、资源引用） |
+| 10-config/ | 实施及环境责任人（具体维护权限待定） | 机构与环境上下文（系统清单、Environment Profile、资源引用） |
 | DF、BI 产品源码 | 工具研发 | 平台能力、原生 API、产品缺陷 |
 
 责任归属首先是专业决策权，不等于目录读写权限。获准的角色可读取其他领域资产、提出变更建议及准备候选修订，但不能未经对应责任人确认改变正式专业定义。
@@ -227,7 +227,8 @@ flowchart TD
 ```yaml
 task: "<TFS Work Item ID>"
 scope: 神经系统专业某指标的技术实现
-environment: dev-96  # 示例，引用获准 Profile
+organization: winning-96  # 示例，机构标识
+environment: dev-96  # 引用获准 Profile
 input:
   indicator: "<指标编码>"
   commit: "<已审批的 Git Commit SHA>"

@@ -100,7 +100,7 @@ AI-Native 是以 Human 与 AI Agent 共同参与业务与工程活动为基本�
 
 Agent 技能与参考入口：[Skill 资产](09-agent-assets/skills/README.md)、[参考资料](00-docs/references/README.md)。
 
-现场与环境上下文入口：[10-config](10-config/README.md)。通用环境归 env，现场系统清单及专属 Environment Profile 就近组织于 [sites](10-config/sites/README.md)；真实现场上下文在获准私有环境维护。已有 Source Model 是可选输入，数据开发与实施验证共享 [Source Discovery](00-docs/design/11-source-system-knowledge.md#源系统探索source-discovery)，按需从获准数据源积累源模型知识。
+现场与环境上下文入口：[10-config](10-config/README.md)。研发机构与医院现场平级，业务系统清单及 Environment Profile 按机构聚合；现有研发配置归 `10-config/winning-96/`，真实医院上下文在获准私有环境维护。已有 Source Model 是可选输入，数据开发与实施验证共享 [Source Discovery](00-docs/design/11-source-system-knowledge.md#源系统探索source-discovery)，按需从获准数据源积累源模型知识。
 
 ## 当前阶段
 

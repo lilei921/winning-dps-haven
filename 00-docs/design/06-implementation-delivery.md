@@ -131,9 +131,9 @@ DF、BI 发布与 Git 版本之间应有可核实的关联。Git Tag 不代表�
 | LIS | 实验室信息系统 | Winning | LIS | 5.2 | winning-5x（候选） | 待核实 |
 | FOLLOW | 随访系统 | 待核实 | 待核实 | 待核实 | 待核实 | 待核实 |
 
-逻辑位置为 10-config/sites/<site-id>/systems.md，同一现场多个环境仅在实际部署事实及适用范围相同的情况下共享；若不同则明确区分适用范围或按需保存各自清单。公共仓库只保留 [模板](../../10-config/sites/systems.template.md) 与示意，不提交真实医院可识别信息、实际部署清单、地址、凭据或敏感证据。真实清单由获准私有记录维护，引用固定版本或可追溯核实记录，不要求复制到 Git。
+逻辑位置为 `10-config/<organization>/systems.md`，同一机构多个环境仅在实际部署事实及适用范围相同的情况下共享；若不同则明确区分适用范围或按需保存各自清单。公共仓库只保留 [模板](../../10-config/systems.template.md) 与示意，不提交真实医院可识别信息、实际部署清单、地址、凭据或敏感证据。真实清单由获准私有记录维护，引用固定版本或可追溯核实记录，不要求复制到 Git。
 
-Environment Profile 描述如何访问实际系统、HDW、ODR、DF、BI。通用 Profile 逻辑归 10-config/env；现场专属 Profile 与 systems.md 就近平铺于 10-config/sites/<site-id>/（真实配置在获准私有环境）。Profile 的 dataSources 和 resources 维护实际数据源及实例映射，按需引用现场清单及实例标识，不重复维护厂商、产品和版本。具体组织规则及示例见 [10-config](../../10-config/README.md)。已有原生环境配置可复用，不强制新字段 Schema。系统升级、新增、停用、迁移或发现现场差异时更新清单，并依据实际依赖重新选型及复验受影响范围。已完成任务保留当时的清单引用和证据，不用最新清单覆盖历史事实。
+Environment Profile 描述如何访问实际系统、HDW、ODR、DF、BI。研发机构与医院现场平级，Environment Profile 与适用系统清单就近组织于 `10-config/<organization>/`（真实医院配置在获准私有环境）。Profile 的 dataSources 和 resources 维护实际数据源及实例映射，按需引用现场清单及实例标识，不重复维护厂商、产品和版本。具体组织规则及示例见 [10-config](../../10-config/README.md)。已有原生环境配置可复用，不强制新字段 Schema。系统升级、新增、停用、迁移或发现现场差异时更新清单，并依据实际依赖重新选型及复验受影响范围。已完成任务保留当时的清单引用和证据，不用最新清单覆盖历史事实。
 
 ## 5. 实施工作流程
 
@@ -220,11 +220,11 @@ flowchart TD
 | --- | --- | --- |
 | 输入 | 实施任务、范围、验收条件及必要审批 | TFS |
 | 输入 | 已确认业务定义与数据需求；政策组合、指标、标签、统计粒度或场景规则、服务验收契约按实际适用 | 01-policies / 02-indicators / 07-use-cases / TFS 或其他获准业务依据的固定引用 |
-| 输入 | 现场业务系统清单（Site System Inventory）：实际系统、厂商、产品、版本、实例及核实依据 | 现场授权记录；10-config/sites 模板；03-sources 通用知识 |
+| 输入 | 现场业务系统清单（Site System Inventory）：实际系统、厂商、产品、版本、实例及核实依据 | 现场授权记录；10-config/systems.template.md；03-sources 通用知识 |
 | 输入（按需） | Job / Task 业务系统依赖及适用条件 | 05-etl 就近资产（见 04） |
 | 输入（可选） | 已有 Source Model 及取数知识 | 03-sources |
 | 输入（可选） | 现有目标模型、Job、Task、SQL、BI 及历史验证证据 | 04-models / 05-etl / 06-bi / 08-knowledge |
-| 输入 | Environment Profile、获准 Data Source 及工具资源引用 | 10-config/env（通用）或 10-config/sites/<site-id>/（现场专属）逻辑位置 / 实际平台 |
+| 输入 | Environment Profile、获准 Data Source 及工具资源引用 | `10-config/<organization>/<environment>.yaml` / 实际平台 |
 | 检索输出 / 部署输入（按需） | 资产选型清单（Asset Selection List）：候选、选定基线、依赖、差异、缺口及待核实项；已有固定资产可等价引用 | TFS 或获准任务记录，引用现场清单及固定版本 |
 | 输出 | 适配后的实际配置及候选工程增量 | DF / BI / 获准 Workspace 或 Git |
 | 输出 | 检出表（适用时）、预期实际明细或服务结果、差异及验证结果 | 获准的实际验证环境 |
@@ -238,7 +238,7 @@ flowchart TD
 
 | 步骤 | 必要操作与证据 |
 | --- | --- |
-| 环境核实 | 使用本次已绑定并准备的通用或现场专属 Environment Profile，核实实际清单、实例、身份、权限及资源映射；已核实且未变化的事实直接复用 |
+| 环境核实 | 使用本次已绑定并准备的机构 Environment Profile，核实实际清单、实例、身份、权限及资源映射；已核实且未变化的事实直接复用 |
 | 复核选型 | 查询必要源目标表、字段、编码、模型和平台能力；发现现场清单差异则更新获准记录及选型清单，不适用时重新选型 |
 | 作业配置 | 使用已验证的原生 GUI/API/MCP 导入或配置 Job/Task，检查节点、依赖、参数、连接、调度 |
 | 差异适配 | 在授权内仅修改实际差异；标准资产变更由对应专业角色确认 |
@@ -307,7 +307,7 @@ Job / Task 依赖表达由 [04](04-data-engineering.md#721-job--task-业务系�
 
 | 清单 | 类型及生命周期 | 权威记录 |
 | --- | --- | --- |
-| Site System Inventory | 输入；持续维护，实际系统变化时更新 | 获准现场清单（10-config/sites 提供模板） |
+| Site System Inventory | 输入；持续维护，实际系统变化时更新 | 获准现场清单（10-config 提供统一模板） |
 | Asset Selection List（Job/Task 视图为 Job Selection List） | 资产检索输出；部署按需引用；现场或基线变化时更新受影响范围 | TFS 或获准任务记录，引用现场清单和固定资产版本 |
 | Verification Table | 输出；每次数据验证按需生成 | 获准实际验证环境，TFS 引用结论及证据 |
 

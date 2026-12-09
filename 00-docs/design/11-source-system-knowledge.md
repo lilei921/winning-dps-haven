@@ -127,7 +127,7 @@ flowchart TD
 
 ### 输入、执行及输出
 
-必要输入是已确认业务需求、实际系统身份与获准数据源引用（来自通用环境或 Site Context 中的 Environment Profile）；可选输入是已有 Source Model、授权厂商字典及接口资料、已有 SQL/Job 和可靠业务证据。离线可信资料可先形成候选知识，但不能替代本次所需实际验证。
+必要输入是已确认业务需求、实际系统身份与获准数据源引用（来自相应机构的 Environment Profile）；可选输入是已有 Source Model、授权厂商字典及接口资料、已有 SQL/Job 和可靠业务证据。离线可信资料可先形成候选知识，但不能替代本次所需实际验证。
 
 | 步骤 | 工作内容 |
 | --- | --- |
@@ -161,7 +161,7 @@ Source Discovery 纳入共享 source-system-analysis 候选能力；Agent 负责
 
 ## 现场业务系统清单边界
 
-03-sources 维护可复用的系统分类、产品兼容族、源模型及取数语义；Site System Inventory 维护某现场在明确环境、院区及时间范围内实际部署的系统、厂商、产品、版本、核实证据和差异，逻辑归 10-config/sites/，实际清单在获准私有环境维护。现场清单的字段与使用契约由 [06](06-implementation-delivery.md) 维护，模板见 [10-config/sites](../../10-config/sites/README.md)。
+03-sources 维护可复用的系统分类、产品兼容族、源模型及取数语义；Site System Inventory 维护某现场在明确环境、院区及时间范围内实际部署的系统、厂商、产品、版本、核实证据和差异，逻辑归 `10-config/<organization>/`，实际医院清单在获准私有环境维护。现场清单的字段与使用契约由 [06](06-implementation-delivery.md) 维护，模板见 [统一系统清单模板](../../10-config/systems.template.md)。
 
 清单 system 使用 [医院系统字典](../../03-sources/医院系统字典.md) 的受控系统代码（如 HIS、EMR、MR、LIS、FOLLOW）；目录路径如 medical-records、follow-up 是知识组织标识，不是新的系统代码。字典未覆盖的独立系统需保留实际名称、待映射状态及证据，由产品协作确认分类，不强行归入近似类别或私造正式代码。兼容族及知识引用属于选型线索，不因现场已核实厂商和版本就视为已验证兼容。现场部署差异经核实具有复用价值时回流对应知识，不将现场清单复制到 03-sources。
 
@@ -216,7 +216,7 @@ Source Discovery 纳入共享 source-system-analysis 候选能力；Agent 负责
 
 数据开发主维护源系统知识，模型设计人员核实标准模型所需的源语义，产品人员裁决业务口径问题，工具研发提供必要元数据与数据验证能力。通过实际数据库元数据、获准的厂商资料、接口定义、测试结果及业务确认积累知识，区分已核实事实和待确认推断。源系统升级或发现差异时，更新知识、核实受影响的映射及下游指标。
 
-不额外建设独立源系统 Registry、通用适配器框架、自动血缘平台或医院实例配置中心；有真实需求再演进。实际连接配置、部署身份和凭据由现有系统管理，不放入共享 Git；经授权的非敏感环境资源引用可按候选 Environment Profile 管理，详见[环境配置与连接](../discussions/04-2026-11-28-environment-profiles-and-connections.md)。03-sources/ 记录可复用的产品及版本知识，不记录每个现场的连接参数；通用环境与现场专属 Profile、数据源的组织规则见 [10-config](../../10-config/README.md)。
+不额外建设独立源系统 Registry、通用适配器框架、自动血缘平台或医院实例配置中心；有真实需求再演进。实际连接配置、部署身份和凭据由现有系统管理，不放入共享 Git；经授权的非敏感环境资源引用可按候选 Environment Profile 管理，详见[环境配置与连接](../discussions/04-2026-11-28-environment-profiles-and-connections.md)。03-sources/ 记录可复用的产品及版本知识，不记录每个现场的连接参数；机构级 Environment Profile、数据源的组织规则见 [10-config](../../10-config/README.md)。
 
 ## 讨论与关联设计
 

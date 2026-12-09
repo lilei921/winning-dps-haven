@@ -286,7 +286,7 @@ Data Use Case 是可跨现场复用的业务解决方案，回答谁在何种场
 | [07-use-cases](../../07-use-cases/) | 跨现场数据应用、适用条件和价值证据 | 相关角色 |
 | [08-knowledge](../../08-knowledge/README.md) | 产品知识、技术规范、参考资料和实施诊断经验 | 各专业角色 |
 | [09-agent-assets](../../09-agent-assets/) | Agent Instructions、Skill、MCP 接入资产（按需） | 各专业角色 |
-| [10-config](../../10-config/README.md) | 通用环境、现场清单及环境资源引用 | 实施验证、环境责任人 |
+| [10-config](../../10-config/README.md) | 机构级系统清单、Environment Profile 及资源引用 | 实施验证、环境责任人 |
 
 一级两位数字编号仅导航，不代表执行顺序；二级及以下不强制编号，政策原有章节编号按 08 保留。细粒度目录和实际资产状态由各领域 README 与专项设计维护，不预建空目录。01、02 采用扁平优先的文件与目录混合方式。原生配置、导出和真实 ID 保真；不强制所有资产使用统一格式。
 
@@ -415,7 +415,7 @@ flowchart TD
 
 ### 现场上下文与独立验证
 
-Site System Inventory 记录现场业务系统、厂商、产品、版本及数据提供方式；Environment Profile 提供实际数据源、工具与资源引用。通用 DEV / UAT 归 `10-config/env/`，现场上下文入口归 `10-config/sites/`；真实现场信息和凭据在获准私有环境或原生平台维护，公共仓库仅保留非敏感模板和授权引用。详细组织由 [10-config](../../10-config/README.md) 维护。
+System Inventory 记录机构实际业务系统、厂商、产品、版本及数据提供方式；Environment Profile 提供实际数据源、工具与资源引用。研发机构与医院现场平级，清单及 Profile 按 `10-config/<organization>/` 聚合，任务按 `10-config/<organization>/<environment>.yaml` 引用环境；真实现场信息和凭据在获准私有环境或原生平台维护，公共仓库仅保留非敏感模板和授权引用。详细组织由 [10-config](../../10-config/README.md) 维护。
 
 现场清单、资产选型清单及检出表贯穿准备、检索、部署及独立业务核对。选型清单是检索的交付和部署的输入；已有等价固定资产可直接引用。部署按需复用独立 Workspace 隔离参数和适配，不重复复制共享资产。以已确认口径、独立预期、实际运行结果及真实数据验证，定位差异、按专业责任修复并复验；授权交付后核实实际部署。缺少独立证据或必要授权时不能宣称 PASS。
 

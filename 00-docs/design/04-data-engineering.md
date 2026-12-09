@@ -36,7 +36,7 @@ flowchart TD
 | 输入 | 实际系统、厂商、产品版本及获准 Data Source 引用（按任务需要） | Site Context / 通用 Environment Profile / 实际源端 |
 | 输入（可选） | 已有 Source Model、业务语义、编码及取数知识 | 03-sources |
 | 输入（可选） | 现有 Target Model（ODS、HDW、ODR）和工程实现 | 04-models / 05-etl / 06-bi |
-| 输入 | DF、BI、SQL 研发知识、工具及环境引用 | 08-knowledge / 09-agent-assets / 10-config/env |
+| 输入 | DF、BI、SQL 研发知识、工具及环境引用 | 08-knowledge / 09-agent-assets / 10-config（按机构定位环境） |
 | 输出 | 经确认的模型增量 | 04-models |
 | 输出 | SQL、源目标映射、完整 Job 配置及必要调度 | 05-etl |
 | 输出 | BI 技术口径、画布等实际变更（按需） | 06-bi |

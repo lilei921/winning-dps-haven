@@ -1,0 +1,31 @@
+# Environment Profile Template
+# 通用研发、测试和现场环境共享此模板。
+# 复制到 <organization>/<environment>.yaml，按实际原生契约填写。
+# 空白模板不可直接运行；不在共享 Git 填写真实地址、凭据或敏感连接信息。
+
+id: ""
+type: "" # dev / uat / prod
+
+# 原生 MCP 接入配置；按实际 Runtime 支持的字段填写。
+# 现有配置使用 type、url、headers 或 command、args、env 等原生字段。
+mcpServers: {}
+
+# 原生数据源定义或获准引用；按实际工具契约填写。
+# 现有配置包含 datasourceId、name、type、dbName、schemas 等字段（按需）。
+dataSources: {}
+
+# 逻辑资源绑定；下列注释仅示意实际已有字段。
+resources: {}
+# resources:
+#   df:
+#     mcp_ref: <mcp-server-key>
+#   hdw:
+#     mcp_ref: <mcp-server-key>
+#     datasource_ref: <datasource-key>
+#   his:
+#     system: HIS
+#     datasource_ref: <datasource-key>
+#     knowledge_ref: <knowledge-path>
+
+# 同一机构不同环境的系统清单有差异时，任务明确引用适用清单。
+# 不假定 Runtime 支持额外字段、动态装配或自定义凭据解析。
