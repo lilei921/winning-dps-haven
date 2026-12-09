@@ -26,7 +26,7 @@
 | winex_batch13 | 531749414055936 | WINDBA | ods_win60 |
 | winex_检查batch | 531339789119488 | dbo | ods_wn_ris |
 | 不良事件_batch | 504337793159231490 | dbo | ods_blsj |
-| 康复_batch | 501753528517097474 | dbo | ods |
+| 康复_batch | 501753528517097474 | dbo | ods_recis |
 | 手麻_batch | 503922680275105794 | dbo | ods_wn_sm |
 | 护理管理_batch | 504145743696590851 | dbo | ods_nms |
 | 检查_batch | 501785291947735042 | dbo | ods_wn_ris |
@@ -44,12 +44,12 @@
 | 目标 schema | 作业数 | 作业 |
 |---|---|---|
 | ods_win60 | 13 | winex_batch1 ~ winex_batch13 |
+| ods_recis | 1 | 康复_batch |
 | ods_wn_ris | 2 | winex_检查batch、检查_batch |
 | ods_wn_lis | 2 | 检验_batch1、检验_batch2 |
 | ods_ys | 2 | 药事合理用药_batch、药事处方点评_batch |
 | ods_vte | 1 | VTE_batch |
 | ods_blsj | 1 | 不良事件_batch |
-| ods | 1 | 康复_batch |
 | ods_wn_sm | 1 | 手麻_batch |
 | ods_nms | 1 | 护理管理_batch |
 | ods_wn_icu | 1 | 重症_batch |
@@ -57,4 +57,4 @@
 | ods_ygjck | 1 | 院感基座库_batch |
 | ods_sf | 1 | 随访系统_batch |
 
-> 注意：`康复_batch` 的目标 schema 为裸 `ods`，与其他按业务分子库的作业不同，建议核实是否为预期配置。
+> 2026-12-09：`康复_batch` 作业头目标 schema 已由 `ods` 更正为 `ods_recis`（与任务级一致），导出快照同步更新。
