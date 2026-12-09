@@ -2,9 +2,9 @@
 
 ## 作业资产
 
-本说明对应 2026-12-01 采集样例及其 JSON；同目录发版导出（如有）与该样例独立保留，尚未比较配置，不以样例覆盖发版基线。
+本说明对应 2026-12-01 采集样例及其 JSON；样例 Excel 通过固定历史 Git 引用追溯；当前目录保留样例 JSON 与 V6.0.2612 发版 Excel，两者尚未比较配置，不将样例 JSON 视为发版配置或覆盖发版基线。
 
-- [模型化 JSON](WiNEX-患者信息.json)；[原始 Excel](WiNEX-患者信息_20261201094934.xlsx)。
+- [模型化 JSON](WiNEX-患者信息.json)；[历史样例 Excel](https://github.com/lilei921/winning-dps-haven/blob/8f5f5267ec193ff80f483d0516c148b9aeff59cd/05-etl/hdw/gp/winex/WiNEX-患者信息/WiNEX-患者信息_20261201094934.xlsx)。
 - DF 作业 ID：`268835506336847873`。源系统版本登记 V1.0（原登记值；源模型已统一归入 WiNEX v6.0），源端 Oracle / WINDBA，目标 HDW Greenplum / public。
 - 共 5 个 Task、28 条表记录、841 条字段记录、234 条映射记录、8 条 Join、28 条步骤连线。去重后 16 张独立表、553 个字段。
 
