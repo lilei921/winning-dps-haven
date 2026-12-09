@@ -10,10 +10,7 @@
 
 | 文档 | 用途 |
 |---|---|
-| [query-playbook.md](query-playbook.md) | 查询逻辑：命名空间区分、工具选择决策、踩坑纠正记录、完整实战链路 |
-| [tool-reference.md](tool-reference.md) | 本次用过的工具速查：参数、返回结构、大结果处理 |
-| [canvas-directory-design.md](canvas-directory-design.md) | 基于本次实证的模型目录设计思考（建议方案，未实施） |
-| [module-inventory.md](module-inventory.md) | WiNEX 模块清单（模型设计器一级节点）核验记录：34 个 UI 模块的 MCP 侧确认状态、名称不一致项、核验方法 |
+| [wxp-mcp-user-guide.md](wxp-mcp-user-guide.md) | 使用指南：查询流程、工具参数、模块核验与画布目录设计建议 |
 | [winex-his-canvas-table-count.md](winex-his-canvas-table-count.md) | WiNEX HIS 全部 129 个画布的目录、ID 和表数量，采集于 2026-12-07 |
 | [winex-medical-records-canvas-table-count.md](winex-medical-records-canvas-table-count.md) | 病案管理全部 14 个画布的目录、ID 和表数量，含 browser 采集方法与 MCP 交叉验证，采集于 2026-12-07 |
 | [winex-nursing-doc-canvas-table-count.md](winex-nursing-doc-canvas-table-count.md) | WiNEX护理文书 26 个画布的目录、ID 和表数量，含 browser 采集方法，采集于 2026-12-07 |
@@ -35,6 +32,6 @@
 
 同日读取 WiNEX电子病历 模块，包含 38 个画布，逐画布表数量之和为 654，跨画布按表名不区分大小写去重后为 643。统计口径和画布明细见 [电子病历清单](winex-emr-canvas-table-count.md)。
 
-wxp-mcp 没有"模块 → 画布列表"的枚举接口，上述病案管理、护理文书和电子病历模块的画布通过 ego-browser 读取模型设计器目录树并逐画布解析实体节点得到，方法见 [tool-reference.md](tool-reference.md) §14。
+wxp-mcp 没有"模块 → 画布列表"的枚举接口，上述病案管理、护理文书和电子病历模块的画布通过 ego-browser 读取模型设计器目录树并逐画布解析实体节点得到，方法见 [使用指南的画布枚举方法](wxp-mcp-user-guide.md#14-模块画布枚举与逐画布表计数2026-12-07-新增ego-browser)。
 
 2026-12-07 递归采集 WiNEX病区护士站：22 个画布，逐画布表数之和 395，跨画布按表名去重 391。详见 [病区护士站清单](winex-ward-canvas-table-count.md)及[表名数据](winex-ward-canvas-tables.json)。
