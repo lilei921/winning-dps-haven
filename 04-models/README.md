@@ -6,6 +6,6 @@
 | --- | --- |
 | HDW | [hdw/](hdw/README.md)：已观察表模型及核实状态 |
 | 独立 ODS · ods_win60 | [ods_win60/](ods_win60/README.md)：WiNEX 同步层表模型及证据 |
-| ODR | [DWS](odr/dws/)、[ADS](odr/ads/)、[DIM](odr/dim/)（当前为目录占位） |
+| ODR | [DWS](odr/dws/README.md)、[ADS](odr/ads/README.md)、[DIM](odr/dim/README.md)：odr60 分层表模型（catalog 直读） |
 
 表级模型组织、提取和核实契约见[源系统知识与模型设计](../00-docs/design/11-source-system-knowledge.md#表级模型资产)。
