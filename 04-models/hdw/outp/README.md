@@ -1,6 +1,6 @@
 # outp · HDW 表模型
 
-由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 71 张表。
+由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 60 张表。
 
 | 表 | 字段数 | 表注释 |
 | --- | ---: | --- |
@@ -42,17 +42,6 @@
 | [outp_number](outp_number.md) | 27 | 门诊号源 |
 | [outp_number_pool](outp_number_pool.md) | 42 | 门诊号源池 |
 | [outp_provide_ess_doctor](outp_provide_ess_doctor.md) | 17 | 门诊号源池关联的医生 |
-| [outp_qctag_ae_rpt](outp_qctag_ae_rpt.md) | 71 | 不良事件报告(非护理专业) |
-| [outp_qctag_chemo_rec](outp_qctag_chemo_rec.md) | 47 | 门诊专项_化疗业务记录 |
-| [outp_qctag_enc](outp_qctag_enc.md) | 56 | 门诊专项_就诊登记 |
-| [outp_qctag_enc_app](outp_qctag_enc_app.md) | 36 | 门诊专项_就诊登记预约 |
-| [outp_qctag_enc_reg](outp_qctag_enc_reg.md) | 47 | 门诊专项_就诊登记挂号 |
-| [outp_qctag_lis_spec](outp_qctag_lis_spec.md) | 39 | 门诊专项_检验标本业务表 |
-| [outp_qctag_oper_rec](outp_qctag_oper_rec.md) | 42 | 门诊专项_手术操作记录 |
-| [outp_qctag_rx_dtl](outp_qctag_rx_dtl.md) | 77 | 门诊专项_处方明细 |
-| [outp_qctag_settlement](outp_qctag_settlement.md) | 60 | 门诊专项_就诊结算 |
-| [outp_qctag_settlement_dtl](outp_qctag_settlement_dtl.md) | 75 | 门诊专项_就诊结算明细 |
-| [outp_qctag_shift_rec](outp_qctag_shift_rec.md) | 35 | 门诊专项_排班出班记录 |
 | [outp_record](outp_record.md) | 101 | 门诊就诊基本档案 |
 | [outp_referral](outp_referral.md) | 58 | 门诊就诊-院内转诊 |
 | [outp_register](outp_register.md) | 53 | 门诊就诊-登记 |

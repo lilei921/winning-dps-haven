@@ -1,6 +1,6 @@
 # inp · HDW 表模型
 
-由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 89 张表。
+由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 77 张表。
 
 | 表 | 字段数 | 表注释 |
 | --- | ---: | --- |
@@ -72,18 +72,6 @@
 | [inp_obs_nb_enc](inp_obs_nb_enc.md) | 27 | 住院产科新生儿就诊 |
 | [inp_obs_newborn_d](inp_obs_newborn_d.md) | 30 | — |
 | [inp_participant](inp_participant.md) | 26 | 住院业务参与者 |
-| [inp_qctag_bill_dtl](inp_qctag_bill_dtl.md) | 72 | 住院就诊账单明细记录表 |
-| [inp_qctag_bill_sum](inp_qctag_bill_sum.md) | 63 | 住院就诊账单汇总记录表 |
-| [inp_qctag_clinic_order](inp_qctag_clinic_order.md) | 61 | 住院医嘱事实记录表 |
-| [inp_qctag_consult](inp_qctag_consult.md) | 50 | 住院会诊事实记录表 |
-| [inp_qctag_cp](inp_qctag_cp.md) | 43 | 住院临床路径事实记录表 |
-| [inp_qctag_dx](inp_qctag_dx.md) | 93 | 住院诊断事实记录表 |
-| [inp_qctag_dx_type_rec](inp_qctag_dx_type_rec.md) | 22 | 住院病种快照记录表 |
-| [inp_qctag_encounter](inp_qctag_encounter.md) | 113 | 住院就诊事实记录表 |
-| [inp_qctag_onc](inp_qctag_onc.md) | 37 | 住院肿瘤专科事实记录表 |
-| [inp_qctag_sg_dise_enc](inp_qctag_sg_dise_enc.md) | 70 | 住院就诊单病种就诊标签表 |
-| [inp_qctag_sg_dise_surg](inp_qctag_sg_dise_surg.md) | 61 | 住院就诊单病种手术标签表 |
-| [inp_qctag_vte_prev](inp_qctag_vte_prev.md) | 30 | 住院VTE风险评估与预防事实表 |
 | [inp_record](inp_record.md) | 96 | 住院就诊基本档案 |
 | [inp_register](inp_register.md) | 56 | 住院登记 |
 | [inp_settlement](inp_settlement.md) | 68 | 住院结算单 |

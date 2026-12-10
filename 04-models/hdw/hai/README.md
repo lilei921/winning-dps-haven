@@ -1,6 +1,6 @@
 # hai · HDW 表模型
 
-由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 40 张表。
+由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 33 张表。
 
 | 表 | 字段数 | 表注释 |
 | --- | ---: | --- |
@@ -26,13 +26,6 @@
 | [hai_inp_resis_mchan](hai_inp_resis_mchan.md) | 25 | 住院多重耐药菌结果表 |
 | [hai_inp_resis_mchan_record](hai_inp_resis_mchan_record.md) | 35 | 住院多重耐药菌结果标记表 |
 | [hai_inp_surgery_final](hai_inp_surgery_final.md) | 69 | 住院患者最终手术信息表 |
-| [hai_qctag_case_rpt](hai_qctag_case_rpt.md) | 61 | 院感专项_院内感染报病卡 |
-| [hai_qctag_dial_rec](hai_qctag_dial_rec.md) | 48 | 院感专项_院内透析记录 |
-| [hai_qctag_hhm_check](hai_qctag_hhm_check.md) | 36 | 院感专项_手卫生调查表 |
-| [hai_qctag_hrc](hai_qctag_hrc.md) | 35 | 院感专项_人员配置统计 |
-| [hai_qctag_inp_enc](hai_qctag_inp_enc.md) | 52 | 院感专项_住院就诊记录表 |
-| [hai_qctag_inp_oper](hai_qctag_inp_oper.md) | 51 | 院感专项_手术操作业务表 |
-| [hai_qctag_pat_rec](hai_qctag_pat_rec.md) | 52 | 院感专项_患者在院台账记录 |
 | [hai_report_antibiosis](hai_report_antibiosis.md) | 30 | 院感报告卡抗菌药物信息 |
 | [hai_report_base](hai_report_base.md) | 51 | 院感报告卡填报信息 |
 | [hai_report_lis](hai_report_lis.md) | 32 | 院感报告卡检验信息表 |

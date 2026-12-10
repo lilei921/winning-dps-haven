@@ -1,6 +1,6 @@
 # pe · HDW 表模型
 
-由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 34 张表。
+由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 30 张表。
 
 | 表 | 字段数 | 表注释 |
 | --- | ---: | --- |
@@ -28,10 +28,6 @@
 | [pe_package](pe_package.md) | 37 | 体检套餐 |
 | [pe_package_item](pe_package_item.md) | 20 | 体检套餐项 |
 | [pe_package_x_category](pe_package_x_category.md) | 15 | 体检套餐关联体检类型 |
-| [pe_qctag_encounter](pe_qctag_encounter.md) | 37 | 健康体检专项_体检就诊 |
-| [pe_qctag_hrc](pe_qctag_hrc.md) | 30 | 健康体检专项_人员配置统计 |
-| [pe_qctag_report](pe_qctag_report.md) | 35 | 健康体检专项_体检报告 |
-| [pe_qctag_rpt_ris](pe_qctag_rpt_ris.md) | 28 | 健康体检专项_检查报告 |
 | [pe_report](pe_report.md) | 68 | 体检报告 |
 | [pe_report_disease](pe_report_disease.md) | 38 | 体检报告异常疾病 |
 | [pe_report_ris](pe_report_ris.md) | 37 | 体检报告(检查) |

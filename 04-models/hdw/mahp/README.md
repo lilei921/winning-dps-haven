@@ -1,6 +1,6 @@
 # mahp · HDW 表模型
 
-由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 26 张表。
+由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 24 张表。
 
 | 表 | 字段数 | 表注释 |
 | --- | ---: | --- |
@@ -23,8 +23,6 @@
 | [mahp_qc](mahp_qc.md) | 131 | 首页质量管理信息 |
 | [mahp_qc_problem](mahp_qc_problem.md) | 33 | 首页质控问题 |
 | [mahp_qc_result](mahp_qc_result.md) | 38 | 首页质控结果 |
-| [mahp_qctag_archive](mahp_qctag_archive.md) | 126 | 病案管理_首页归档汇总 |
-| [mahp_qctag_hrc](mahp_qctag_hrc.md) | 34 | 病案管理_人员配置统计 |
 | [mahp_referral](mahp_referral.md) | 26 | 首页转科列表 |
 | [mahp_stat_report](mahp_stat_report.md) | 51 | 病案综合统计表 |
 | [mahp_transfusion](mahp_transfusion.md) | 30 | 首页输血记录 |

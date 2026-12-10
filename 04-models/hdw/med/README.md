@@ -1,12 +1,9 @@
 # med · HDW 表模型
 
-由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 20 张表。
+由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 17 张表。
 
 | 表 | 字段数 | 表注释 |
 | --- | ---: | --- |
-| [med_beau_inp_qctag_enc](med_beau_inp_qctag_enc.md) | 50 | 烧伤医美_医美住院就诊事实表 |
-| [med_beau_outp_qctag_enc](med_beau_outp_qctag_enc.md) | 44 | 烧伤医美_医美门诊就诊事实表 |
-| [med_beau_qctag_hrc](med_beau_qctag_hrc.md) | 39 | 烧伤医美_人员配置统计 |
 | [med_disp_req_order_item](med_disp_req_order_item.md) | 54 | 药品发药申请医嘱项信息 |
 | [med_pur_stock_in_bill](med_pur_stock_in_bill.md) | 95 | 药品库存-采购入库账单 |
 | [med_pur_stock_in_bill_dtl](med_pur_stock_in_bill_dtl.md) | 87 | 药品库存-采购入库账单明细 |

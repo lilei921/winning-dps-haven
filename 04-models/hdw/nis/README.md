@@ -1,6 +1,6 @@
 # nis · HDW 表模型
 
-由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 14 张表。
+由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 7 张表。
 
 | 表 | 字段数 | 表注释 |
 | --- | ---: | --- |
@@ -11,10 +11,3 @@
 | [nis_nurs_press_injury](nis_nurs_press_injury.md) | 42 | 护理压疮 |
 | [nis_nurs_restraint](nis_nurs_restraint.md) | 38 | 护理约束带使用记录 |
 | [nis_nurs_schedule](nis_nurs_schedule.md) | 35 | 护理护士排班 |
-| [nis_qctag_ae_rec](nis_qctag_ae_rec.md) | 57 | — |
-| [nis_qctag_hai_rec](nis_qctag_hai_rec.md) | 36 | — |
-| [nis_qctag_hrc](nis_qctag_hrc.md) | 47 | — |
-| [nis_qctag_hrc_turnover](nis_qctag_hrc_turnover.md) | 26 | — |
-| [nis_qctag_nurs_exec](nis_qctag_nurs_exec.md) | 63 | — |
-| [nis_qctag_pat_rec](nis_qctag_pat_rec.md) | 53 | — |
-| [nis_qctag_shift_rec](nis_qctag_shift_rec.md) | 35 | — |

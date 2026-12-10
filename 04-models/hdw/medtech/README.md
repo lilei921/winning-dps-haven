@@ -1,6 +1,6 @@
 # medtech · HDW 表模型
 
-由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 74 张表。
+由 hdw-163 MCP 直读 `HOSPITAL_HDW_GA2604` / schema `public` catalog 生成，共 56 张表。
 
 | 表 | 字段数 | 表注释 |
 | --- | ---: | --- |
@@ -28,9 +28,6 @@
 | [medtech_lis_item_meas_abn_rpt](medtech_lis_item_meas_abn_rpt.md) | 34 | 检验质量标签表_项目测量异常报告 |
 | [medtech_lis_item_measured](medtech_lis_item_measured.md) | 32 | 检验质量标签表_项目测量记录 |
 | [medtech_lis_qc](medtech_lis_qc.md) | 45 | 检验质控 |
-| [medtech_lis_qctag_panic](medtech_lis_qctag_panic.md) | 120 | 检验质量标签表_临床处置闭环 |
-| [medtech_lis_qctag_rpt](medtech_lis_qctag_rpt.md) | 98 | 检验质量标签表_检验报告 |
-| [medtech_lis_qctag_sample](medtech_lis_qctag_sample.md) | 122 | 检验质量标签表_检验标本 |
 | [medtech_lis_report](medtech_lis_report.md) | 107 | 检验医技报告 |
 | [medtech_lis_report_ext](medtech_lis_report_ext.md) | 28 | 检验报告扩展信息 |
 | [medtech_lis_report_result](medtech_lis_report_result.md) | 47 | 检验医技报告结果 |
@@ -43,14 +40,7 @@
 | [medtech_mis_report_ext](medtech_mis_report_ext.md) | 22 | 微生物报告扩展信息 |
 | [medtech_mis_report_result](medtech_mis_report_result.md) | 28 | 微生物医技报告结果 |
 | [medtech_nm_dict_item](medtech_nm_dict_item.md) | 33 | 核医学质量标签_检查项目 |
-| [medtech_pis_qctag](medtech_pis_qctag.md) | 48 | 病理质量标签表_抽查质控统计 |
-| [medtech_pis_qctag_hrc](medtech_pis_qctag_hrc.md) | 31 | 病理质量标签表_专职人力统计 |
-| [medtech_pis_qctag_rpt](medtech_pis_qctag_rpt.md) | 42 | 病理质量标签表_病理报告统计 |
-| [medtech_pis_qctag_sample](medtech_pis_qctag_sample.md) | 37 | 病理质量标签表_病理标本统计 |
-| [medtech_pis_qctag_slice](medtech_pis_qctag_slice.md) | 36 | 病理质量标签表_病理切片统计 |
 | [medtech_pis_report_ext](medtech_pis_report_ext.md) | 22 | 病理报告扩展信息 |
-| [medtech_qctag_inp_nm](medtech_qctag_inp_nm.md) | 34 | 核医学质量标签_住院治疗 |
-| [medtech_qctag_rpt_nm](medtech_qctag_rpt_nm.md) | 61 | 核医学质量标签_检查报告 |
 | [medtech_ris_appt](medtech_ris_appt.md) | 56 | 医技检查预约 |
 | [medtech_ris_dict_exam_type](medtech_ris_dict_exam_type.md) | 27 | 医技检查类别字典表 |
 | [medtech_ris_dict_fix_method](medtech_ris_dict_fix_method.md) | 15 | 病理标本固定方式字典表 |
@@ -59,14 +49,6 @@
 | [medtech_ris_dict_speci_type](medtech_ris_dict_speci_type.md) | 15 | 病理标本类别字典表 |
 | [medtech_ris_dict_stain_method](medtech_ris_dict_stain_method.md) | 15 | 病理标本染色方式字典表 |
 | [medtech_ris_pathol_exam](medtech_ris_pathol_exam.md) | 108 | 病理检查报告 |
-| [medtech_ris_qctag_equ_uss](medtech_ris_qctag_equ_uss.md) | 26 | 检查质量标签表_超声设备统计 |
-| [medtech_ris_qctag_hrc_gie](medtech_ris_qctag_hrc_gie.md) | 30 | 检查质量标签表_人员配置统计 |
-| [medtech_ris_qctag_hrc_uss](medtech_ris_qctag_hrc_uss.md) | 30 | 检查质量标签表_超声人力统计 |
-| [medtech_ris_qctag_req_uss](medtech_ris_qctag_req_uss.md) | 39 | 检查质量标签表_超声申请记录 |
-| [medtech_ris_qctag_rpt_gie](medtech_ris_qctag_rpt_gie.md) | 60 | 检查质量标签表_消化内镜检查 |
-| [medtech_ris_qctag_rpt_ri](medtech_ris_qctag_rpt_ri.md) | 47 | 检查质量标签表_放射报告记录 |
-| [medtech_ris_qctag_rpt_uss](medtech_ris_qctag_rpt_uss.md) | 54 | 检查质量标签表_超声报告记录 |
-| [medtech_ris_qctag_treat_gie](medtech_ris_qctag_treat_gie.md) | 47 | 检查质量标签表_消化内镜治疗 |
 | [medtech_ris_report](medtech_ris_report.md) | 127 | 检查医技报告 |
 | [medtech_ris_report_ext](medtech_ris_report_ext.md) | 28 | 检查报告扩展信息 |
 | [medtech_ris_report_index](medtech_ris_report_index.md) | 31 | 检查报告指标信息 |
