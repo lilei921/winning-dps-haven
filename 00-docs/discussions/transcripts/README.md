@@ -49,3 +49,4 @@
 | 44 | 任务就绪、显式触发与知识回流暂存区 | — | [HTML](44-2026-12-09-task-readiness-and-feedback-staging.html)（原问答 HTML 归档；卡片静态还原，原 SVG 坐标及文字保留） | 5 | 11 |
 | 45 | 四个核心执行场景与资产双向流动 | — | [HTML](45-2026-12-09-asset-deployment-and-feedback.html)（原问答 HTML 归档；卡片静态还原，原 SVG 坐标及文字保留） | 5 | 6 |
 | 46 | ODR 作业拆解与工程资产规划 | — | [HTML](46-2026-12-10-odr-job-decomposition-and-etl-assets.html)（原问答 HTML 归档；卡片及条形图静态还原，原 SVG 坐标及文字保留） | 5 | 11 |
+| 47 | ETL 资产 AI-Native 化与数据研发工程化设计 | — | [HTML](47-2026-12-10-etl-as-code-and-ai-native-engineering.html)（原问答 HTML 归档；卡片及条形图静态还原，原 SVG 坐标及文字保留，Mermaid 原定义保留） | 2 | 14 |

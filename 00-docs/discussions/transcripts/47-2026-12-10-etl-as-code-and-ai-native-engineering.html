@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="archive-source" content="2026-12-10 current conversation; question and answer transcribed without editorial changes; original SVG coordinates and labels retained; cards and bar chart reconstructed in static HTML/CSS, Mermaid definition retained and rendered as static SVG; original browser DOM and screenshot unavailable"><title>47 · ETL 资产 AI-Native 化与数据研发工程化设计</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel,.item{border:1px solid var(--border);border-radius:10px;padding:12px}.panel .item{margin:8px 0;text-align:center}.panel .item .small{margin-top:4px}.goal-list{display:grid;gap:0}.goal-list>div{display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border)}.goal-list>div:last-child{border:0}.blue{color:#3974b9}.olive{color:#398568}@media(max-width:530px){.comparison{grid-template-columns:1fr}}
+.node{border:1px solid var(--border);border-radius:9px;padding:12px;text-align:center}.node.shade,.iconbox{background:var(--surface)}.subtext{font-size:13px;color:var(--muted)}.down{text-align:center;color:var(--muted);font-size:22px;line-height:1.3;margin:6px 0}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three .node{font-size:14px;padding:10px}.features{margin:20px 0}.feature{display:flex;gap:12px;align-items:flex-start}.feature p{margin:0 0 12px}.iconbox{width:44px;height:44px;flex:0 0 44px;border-radius:8px;display:grid;place-items:center;color:var(--ink)}@media(max-width:520px){.three .node{font-size:12px;padding:6px}.three{gap:4px}}
+
+article h3{font-size:17px;line-height:1.5;margin:22px 0 12px}pre{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;line-height:1.6}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{border-left:3px solid var(--border);margin:16px 0;padding:4px 16px;color:var(--ink)}ul,ol{padding-left:25px;margin:12px 0 18px}li{margin:5px 0}.steps li{padding:3px 0}.cardrow{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}.cardrow svg{width:16px;height:16px;flex:none}.question{white-space:pre-wrap;overflow-wrap:anywhere}.diagram svg{font-family:inherit}figure.diagram>.feature{font-size:15px;line-height:1.65}
+.steps{margin:0}.feature p:last-child{margin:0}figure.diagram .iconbox{flex-shrink:0}
+.legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}.legend span{display:flex;gap:5px;align-items:center}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%}.workspace .subtext{margin:4px 0 10px}.workspace .node p{margin:0 0 8px}.workspace .node p:last-child{margin:0}.workspace .down svg{height:20px;width:20px}.workspace .node{font-size:14px}.comparison{margin:16px 0 22px}.capabilities .panel p{margin:6px 0 0}.capabilities .panel svg{width:28px;height:28px;display:block;margin-bottom:4px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--border);border-radius:10px;padding:12px}.metric strong{display:block;font-size:30px;line-height:1.4}.bar{display:flex;height:30px;border-radius:5px;overflow:hidden}.bar span{display:flex;align-items:center;justify-content:center;color:white;font-size:13px;font-weight:600}.barlabel{display:flex;justify-content:space-between;margin-top:10px}.legend{justify-content:flex-start}.flowrow{display:grid;grid-template-columns:108px 25px 1fr;gap:8px;align-items:center}.flowrow .node{padding:8px}.steps{padding-left:26px}.steps li{margin-bottom:12px}.steps li p{margin:6px 0}.diagram .panel{min-width:0}.diagram .panel p{margin:6px 0}.diagram .feature{align-items:center}.diagram .feature>div:last-child{flex:1}.diagram .feature+ .feature{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}.diagram .iconbox svg{width:26px;height:26px}@media(max-width:520px){.metrics{gap:5px}.metric{padding:7px}.metric strong{font-size:24px}.diagram .comparison{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin:8px 0}.cols .node{margin:0}.node h3,figure h3{margin:0 0 10px}.node{margin:5px 0}.flowrow2{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:8px}.flowrow2>span{text-align:center;color:var(--muted)}.indent{padding-left:20px}.task{border:1px solid #91a5bf;border-radius:6px;padding:7px;text-align:center;margin:6px 0}.task.adapt{border-color:#bc8d45}.task small{color:var(--muted)}.task.adapt small{color:#bc8d45}.metric{border:0}.feature p{margin:8px 0}.barlabel{gap:10px;align-items:baseline;flex-wrap:wrap}.legend{margin-top:14px}details{margin-top:12px;color:var(--muted);font-size:12px}a{color:#3974b9}@media(max-width:500px){.cols{gap:5px}.cols .node{padding:7px;font-size:13px}.cols .subtext{font-size:11px}}</style></head><body><main><header><h1>47 · ETL 资产 AI-Native 化与数据研发工程化设计</h1></header><div class="role">用户提问</div><div class="question">05-etl\quality-indicators、05-etl\lake、05-etl\hdw
+目前这三块业务和抽取逻辑，目前保存的都是excel，在以往以human中心的业务场景下，导出excel 方便导入和在多个现场复用。目前设计以ai native为核心，且支持数据开发工程化的思路，这块该如何规划呢？</div><div class="role">助手回答</div><article><h1>ETL 资产 AI-Native 化与数据研发工程化设计</h1>
+<h2>一、核心判断：Excel 应从研发资产转变为交付产物</h2>
+<p>目前 <code>05-etl</code> 下的三类业务资产：</p>
+<div class="table-scroll"><table><thead><tr><th>业务</th><th>主要职责</th></tr></thead><tbody><tr><td><code>quality-indicators</code></td><td>质量指标专用 ODS、标签前置及指标加工</td></tr><tr><td><code>lake</code></td><td>医院业务系统向数据湖抽取</td></tr><tr><td><code>hdw</code></td><td>医院业务系统、数据湖向 HDW 集成</td></tr></tbody></table></div>
+<p>在过去以 Human 为中心的业务模式下，Excel 是合理的资产载体，解决了 DF 作业导出、传递、导入、发版及多现场复用的问题。</p>
+<p>但是，在以 AI-Native 为核心、数据研发工程化为目标的新体系下，需要重新审视 Excel 的定位。</p>
+<p><strong>核心问题不是 Excel 能不能被 Agent 读取，而是 ETL 作业能否像软件工程中的代码一样被理解、修改、比较、测试、构建、版本管理和复用。</strong></p>
+<p>我倾向于保留 Excel 的原生交付能力，同时逐步建立以结构化 Job 配置和 SQL 为核心的工程资产体系。</p>
+<figure class="diagram"><div class="cols" style="--n:2"><div class="panel"><strong>Human-Centric</strong><div class="subtext">以文件交付为中心</div><div class="node "><strong>DF GUI 开发</strong></div><div class="down">↓</div><div class="node "><strong>Excel 导出</strong></div><div class="down">↓</div><div class="node "><strong>文件存储与发版</strong></div><div class="down">↓</div><div class="node "><strong>现场导入、人工调整</strong></div></div><div class="panel"><strong>AI-Native</strong><div class="subtext">以工程资产和反馈闭环为中心</div><div class="node "><strong>Git · JSON / SQL</strong></div><div class="down">↕</div><div class="node "><strong>Agent · 研发与适配</strong></div><div class="down">↕</div><div class="node "><strong>DF MCP · 校验与测试</strong></div><div class="down">↓</div><div class="node "><strong>Build · 原生交付产物</strong></div></div></div></figure>
+<p>这不是简单的 Excel 转 JSON，而是从 <strong>File-based Delivery（文件式交付）向 ETL as Code（ETL 工程资产代码化）</strong> 转型。</p>
+<h2>二、现有设计存在什么不足？</h2>
+<p>我重新阅读了 GitHub 仓库当前的设计和资产说明，重点包括：</p>
+<ul><li><a href="https://github.com/lilei921/winning-dps-haven/blob/main/00-docs/design/04-data-engineering.md">04-data-engineering.md</a></li><li><a href="https://github.com/lilei921/winning-dps-haven/blob/main/00-docs/design/06-implementation-delivery.md">06-implementation-delivery.md</a></li><li><a href="https://github.com/lilei921/winning-dps-haven/blob/main/09-agent-assets/skills/df-etl-development/DESIGN.md">DF ETL Development Skill 设计</a></li><li><a href="https://github.com/lilei921/winning-dps-haven/blob/main/08-knowledge/df/configuration-schema.md">DF 作业配置存储规范</a></li><li><a href="https://github.com/lilei921/winning-dps-haven/blob/main/08-knowledge/df/mcp/df-mcp-user-guide.md">DF MCP 使用指南</a></li></ul>
+<p>目前的设计实际上已经具备一定基础，但还没有彻底完成从交付文件向工程源码的转型。</p>
+<div class="table-scroll"><table><thead><tr><th>维度</th><th>当前设计</th><th>目标设计</th></tr></thead><tbody><tr><td>Excel</td><td>原生配置及交付基线</td><td>Build Artifact、历史交付证据</td></tr><tr><td>JSON</td><td>Excel 的结构化配置快照</td><td>可维护、可应用的工程配置源码</td></tr><tr><td>SQL</td><td>部分 Task 已独立提取</td><td>SQL 型 Task 的研发源码</td></tr><tr><td>Git</td><td>文件及版本管理</td><td>工程源码、变更、发布基线管理</td></tr><tr><td>DF</td><td>作业配置、研发及执行平台</td><td>面向 Human / Agent 的原生研发运行时</td></tr><tr><td>Build</td><td>导出 Excel、同步 JSON</td><td>从已验证工程实现形成交付产物</td></tr><tr><td>Deploy</td><td>导入 Excel</td><td>根据固定版本资产，通过原生能力部署</td></tr><tr><td>现场复用</td><td>以完整 Job 为主</td><td>支持 Job、Task、SQL 多粒度复用</td></tr></tbody></table></div>
+<p>这里存在一个关键问题：</p>
+<p><strong>当前 JSON 仍然是 Excel 的附属产物，而不是能够独立支撑研发和部署的工程资产。</strong></p>
+<p>如果未来 Agent 仍然必须先寻找 Excel，然后解析 Excel，再理解 Task 和 SQL，实际上只是把原来 Human 的操作流程自动化，并没有真正建立 AI-Native 的工程体系。</p>
+<h2>三、从第一性原理重新定义 ETL 资产</h2>
+<p>一个 ETL 作业，本质上包含五类信息。</p>
+<figure class="diagram"><div class="node"><h3>ETL Job</h3><div class="subtext">完整工程实现及交付边界</div><div class="cols" style="--n:2"><div class="node shade"><strong>业务语义</strong><div class="subtext">加工目的、指标及模型契约</div></div><div class="node shade"><strong>执行逻辑</strong><div class="subtext">SQL、Mapping、Transformation</div></div><div class="node shade"><strong>结构配置</strong><div class="subtext">Job、Task、Node、Hop</div></div><div class="node shade"><strong>执行依赖</strong><div class="subtext">变量、增量、顺序、调度</div></div></div><div class="node "><strong>环境绑定</strong><div class="subtext">Data Source、Schema、机构及运行环境</div></div></div><div class="down">↓</div><div class="cols" style="--n:3"><div class="node "><strong>Markdown</strong><div class="subtext">业务知识</div></div><div class="node "><strong>JSON</strong><div class="subtext">工程配置</div></div><div class="node "><strong>SQL</strong><div class="subtext">加工逻辑</div></div></div><figcaption>环境绑定由 10-config 与 DF 实际环境共同提供，不固化为共享工程资产中的现场配置。</figcaption></figure>
+<p>Excel 只是将上述信息序列化为一种文件格式。</p>
+<p>因此，不应该围绕 Excel 设计研发体系，而应该围绕 Job、Task、Node、Mapping、SQL 等实际研发对象设计工程资产。</p>
+<h3>3.1 ETL 资产分为四类</h3>
+<div class="table-scroll"><table><thead><tr><th>资产类型</th><th>文件形式</th><th>定位</th></tr></thead><tbody><tr><td>Source Code</td><td><code>.sql</code>、<code>.json</code></td><td>可维护的工程源码</td></tr><tr><td>Knowledge</td><td><code>README.md</code>、模型及指标引用</td><td>Agent 理解业务、依赖和适用条件的知识</td></tr><tr><td>Build Artifact</td><td><code>.xlsx</code> 等 DF 原生格式</td><td>已构建的可交付产物</td></tr><tr><td>Environment Configuration</td><td><code>10-config</code>、DF Data Source</td><td>工程实现与实际运行环境的绑定</td></tr></tbody></table></div>
+<p>这与传统软件工程中的源码、项目配置、构建产物、环境配置具有类似的职责划分。</p>
+<p>但不需要因此引入一整套新的 ETL DSL、编译器或者构建平台。</p>
+<h2>四、ETL 工程资产的目标架构</h2>
+<figure class="diagram"><div class="node"><h3>Haven · Git Workspace</h3><div class="cols" style="--n:3"><div class="node shade"><strong>📖 Knowledge</strong><div class="subtext">政策 / 指标 / 模型</div></div><div class="node shade"><strong>JSON</strong><div class="subtext">Job / Task 配置</div></div><div class="node shade"><strong>SQL</strong><div class="subtext">数据加工逻辑</div></div></div></div><div class="down">↕</div><div class="node "><strong>Data Engineer Agent</strong><div class="subtext">Inspect · Edit · Validate · Test · Diagnose · Build<br>df-etl-development Skill</div></div><div class="down">↕</div><div class="node "><strong>DF Native MCP</strong><div class="subtext">查询、保存、映射、校验、调试、导出</div></div><div class="down">↕</div><div class="node"><h3>DataFactory Runtime</h3><div class="cols" style="--n:3"><div class="node shade"><strong>DEV 研发</strong><div class="subtext">Job / Task</div></div><div class="node shade"><strong>UAT 验证</strong><div class="subtext">Job / Task</div></div><div class="node shade"><strong>SITE 现场</strong><div class="subtext">Job / Task</div></div></div></div><div class="down">↓</div><div class="node "><strong>Release Artifact</strong><div class="subtext">Excel / 原生交付包 / Git Tag / 验证证据</div></div></figure>
+<p>整个体系中：</p>
+<ul><li><strong>Haven</strong> 是知识和工程源码的维护空间。</li><li><strong>Agent</strong> 是专业研发与语义决策主体。</li><li><strong>Skill</strong> 是可复用的研发执行方法。</li><li><strong>DF MCP</strong> 是面向 Agent 的原生研发工具入口。</li><li><strong>DF</strong> 是实际配置、执行、调试与构建平台。</li><li><strong>Git</strong> 是工程资产的版本管理机制。</li></ul>
+<p>不需要在 Haven 内重新实现一个 DataFactory。</p>
+<h2>五、如何设计工程源码</h2>
+<p>这是本次规划中最关键的部分。</p>
+<h3>5.1 JSON 应该采用什么结构？</h3>
+<p>目前仓库已经存在 Model-oriented JSON 试点，是基于 DF Excel 导出的关系表结构进行转换的，例如：</p>
+<pre><code>{
+  "schemaVersion": 1,
+  "tables": {
+    "etl_job": [],
+    "etl_task": [],
+    "etl_task_step": []
+  }
+}</code></pre>
+<p>这个方向适合现阶段的资产解析，但从长期研发工程化来看，需要重新判断是否应继续作为工程源码格式。</p>
+<div class="table-scroll"><table><thead><tr><th>方案</th><th>优点</th><th>不足</th></tr></thead><tbody><tr><td>Excel 转 Sheet JSON</td><td>转换简单，保留原始结构</td><td>不符合 Job / Task 的语义结构</td></tr><tr><td>Model-oriented JSON</td><td>与 DF 数据库关系模型对齐，适合完整归档</td><td>与 MCP 的读写对象不直接对应</td></tr><tr><td>DF 原生 Job / Task DTO JSON</td><td>与 MCP 查询、保存及研发对象接近</td><td>需要核实完整性、可移植性及跨版本兼容</td></tr><tr><td>自定义 ETL DSL</td><td>理论上可实现更强抽象</td><td>建设和维护成本高，与 DF 形成重复能力</td></tr></tbody></table></div>
+<p><strong>建议长期优先选择 DF 原生 Job / Task 语义模型，而不是自行设计 ETL DSL。</strong></p>
+<p>当前的 MCP 使用指南已经登记以下能力：</p>
+<div class="table-scroll"><table><thead><tr><th>工具</th><th>用途</th></tr></thead><tbody><tr><td><code>job_getDetail</code></td><td>获取完整 JobDetail</td></tr><tr><td><code>job_save</code></td><td>保存 Job 配置</td></tr><tr><td><code>task_getTaskDetail</code></td><td>获取完整 TaskDetail</td></tr><tr><td><code>task_saveDf</code></td><td>保存 DF 型 Task</td></tr><tr><td><code>task_saveDatax</code></td><td>保存 DataX 型 Task</td></tr><tr><td><code>task_saveSql</code></td><td>保存 SQL 型 Task</td></tr><tr><td><code>task_generateMapping</code></td><td>生成字段映射</td></tr><tr><td><code>task_stepTemplate</code></td><td>获取节点模板</td></tr><tr><td><code>job_export</code></td><td>导出原生 Excel</td></tr></tbody></table></div>
+<p>这意味着未来存在一条非常自然的研发路径：</p>
+<figure class="diagram"><svg viewBox="0 0 680 155" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8795a6"/></marker></defs><rect x="5" y="22" width="101" height="50" rx="6" fill="#6389b5" fill-opacity=".12" stroke="#6389b5"/><text x="55.5" y="51" text-anchor="middle" fill="currentColor" font-size="12">DF 原生对象</text><path d="M106 47h10" stroke="#8795a6" marker-end="url(#m1)"/><rect x="117" y="22" width="101" height="50" rx="6" fill="#6389b5" fill-opacity=".12" stroke="#6389b5"/><text x="167.5" y="51" text-anchor="middle" fill="currentColor" font-size="12">结构化工程源码</text><path d="M218 47h10" stroke="#8795a6" marker-end="url(#m1)"/><rect x="229" y="22" width="101" height="50" rx="6" fill="#6389b5" fill-opacity=".12" stroke="#6389b5"/><text x="279.5" y="51" text-anchor="middle" fill="currentColor" font-size="12">Agent 修改</text><path d="M330 47h10" stroke="#8795a6" marker-end="url(#m1)"/><rect x="341" y="22" width="101" height="50" rx="6" fill="#6389b5" fill-opacity=".12" stroke="#6389b5"/><text x="391.5" y="51" text-anchor="middle" fill="currentColor" font-size="12">DF MCP 保存</text><path d="M442 47h10" stroke="#8795a6" marker-end="url(#m1)"/><rect x="453" y="22" width="101" height="50" rx="6" fill="#6389b5" fill-opacity=".12" stroke="#6389b5"/><text x="503.5" y="51" text-anchor="middle" fill="currentColor" font-size="12">DF 原生测试</text><path d="M554 47h10" stroke="#8795a6" marker-end="url(#m1)"/><rect x="565" y="22" width="101" height="50" rx="6" fill="#6389b5" fill-opacity=".12" stroke="#6389b5"/><text x="615.5" y="51" text-anchor="middle" fill="currentColor" font-size="12">Build</text><path d="M615 72V116H168V73" fill="none" stroke="#8795a6" marker-end="url(#m1)"/></svg><details><summary>原始 Mermaid 定义</summary><pre><code>flowchart LR
+ A[DF 原生对象] --&gt; B[结构化工程源码]
+ B --&gt; C[Agent 修改]
+ C --&gt; D[DF MCP 保存]
+ D --&gt; E[DF 原生测试]
+ E --&gt; F[Build]
+ F --&gt; B</code></pre></details></figure>
+<p>但要注意，现有 JobDetail 和 TaskDetail DTO 是否能完整恢复一个 Job，是否包含所有必要调度、变量及关联配置，目前仍然没有经过完整验证。</p>
+<p>因此建议：</p>
+<p><strong>短期继续使用现有 Model-oriented JSON 进行资产采集和解读；同时验证 DF 原生对象能否作为长期工程源码的基础。验证完成后再统一正式格式。</strong></p>
+<p>不要长期维护两套 JSON 配置格式。</p>
+<h3>5.2 SQL 型 Task：SQL First</h3>
+<p>对于质量指标标签前置等以 SQL 为主要加工逻辑的任务，独立 SQL 应成为日常研发的唯一源码入口。</p>
+<p>例如：</p>
+<pre><code>neu_qctag_inp_ci/
+├── winning-5x.sql
+└── winning-60.sql</code></pre>
+<p>Agent 进行研发时，直接读取、理解和修改 SQL。</p>
+<p>修改完成后，将 SQL 应用到 DF 对应 Task / Node，通过原生能力测试。</p>
+<p>JSON 中可以保留 SQL 内容作为原生配置的一部分，但该内容应通过同步产生，而不是独立手工维护。</p>
+<figure class="diagram"><div class="flowrow2"><div class="node "><strong>SQL 源码</strong><div class="subtext">唯一逻辑维护入口</div></div><span>→</span><div class="node "><strong>DF Task / Node</strong><div class="subtext">应用、调试、测试</div></div></div><div style="text-align:right;padding-right:20%;color:var(--muted)">↓</div><div class="flowrow2"><div class="node shade"><strong>Excel</strong><div class="subtext">原生交付产物</div></div><span>←</span><div class="node shade"><strong>已同步 JSON</strong><div class="subtext">完整配置及脚本快照</div></div></div></figure>
+<h3>5.3 映射型、同步型 Task：Configuration First</h3>
+<p>HDW、Lake、ODS 作业中，有大量并不是以完整 SQL 脚本为核心的抽取任务。</p>
+<p>它们主要由以下内容组成：</p>
+<div class="table-scroll"><table><thead><tr><th>研发对象</th><th>示例</th></tr></thead><tbody><tr><td>输入节点</td><td>TableInput</td></tr><tr><td>输出节点</td><td>TableOutput</td></tr><tr><td>字段映射</td><td>Source Column → Target Column</td></tr><tr><td>数据转换</td><td>Join、常量、函数、值域映射</td></tr><tr><td>增量机制</td><td>时间字段、增量区间</td></tr><tr><td>节点连接</td><td>Hop、Step</td></tr><tr><td>参数配置</td><td>Variables、执行参数</td></tr></tbody></table></div>
+<p>对于这类 Task，不应该为了实现代码化而强制转换成 SQL。</p>
+<p><strong>JSON 配置本身就是源码。</strong></p>
+<p>类似于 Infrastructure as Code，结构化配置同样可以进行研发、Git Diff、测试和部署。</p>
+<div class="table-scroll"><table><thead><tr><th>Task 类型</th><th>核心研发资产</th></tr></thead><tbody><tr><td>SQL 型</td><td>SQL</td></tr><tr><td>映射型</td><td>JSON</td></tr><tr><td>DataX 同步型</td><td>JSON</td></tr><tr><td>SQL 与映射混合型</td><td>SQL + JSON</td></tr><tr><td>调度型</td><td>原生调度配置 JSON</td></tr></tbody></table></div>
+<p>AI-Native 不等同于 SQL 化，而是工程资产能够被 Agent 理解和操作。</p>
+<h2>六、三类 ETL 业务分别如何规划</h2>
+<p>现有业务目录分类总体合理，不建议因为工程源码格式变化重新调整一级业务结构。</p>
+<p>应该在现有目录基础上改变资产的内部组织和维护方式。</p>
+<h3>6.1 HDW：以 Job 为工程单元</h3>
+<p>现有 HDW 公版包含 Greenplum 和 SQL Server 两套独立实现，每套 222 份原始作业导出，共 444 份。</p>
+<p>继续沿用现有分类。</p>
+<figure class="diagram"><div class="tree"><strong>📂 05-etl/hdw/</strong><div class="indent"><strong>📁 gp/</strong><div class="indent">📁 5x/</div><div class="indent">📁 winex/</div><div class="indent">📁 5x-winex/</div><div class="indent">📁 upload/</div></div><div class="indent"><strong>📁 mssql/</strong><div class="indent">📁 5x/</div><div class="indent">📁 winex/</div><div class="indent">📁 5x-winex/</div><div class="indent">📁 upload/</div></div></div></figure>
+<p>以 WiNEX 患者信息作业为例，未来目标结构可以是：</p>
+<pre><code>hdw/gp/winex/WiNEX-患者信息/
+├── README.md
+├── job.json
+└── tasks/
+    ├── person.json
+    ├── person_address.json
+    ├── person_contact.json
+    ├── person_identification.json
+    └── person_identity.json</code></pre>
+<p>这里的 <code>job.json</code> 和 Task JSON 拆分是目标结构示例，具体格式需基于 DF 原生对象契约验证。</p>
+<p>对于普通小型 Job，如果一个 JSON 已经足够清晰，则完全可以采用：</p>
+<pre><code>WiNEX-患者信息/
+├── README.md
+└── job.json</code></pre>
+<p>不需要所有 Job 都强制拆分。</p>
+<p>对于包含几十甚至上百个 Task、映射关系复杂的 Job，再按 Task 拆解配置。</p>
+<p><strong>Job 是构建和交付单元，Task 是研发和复用单元，Node 是精确修改单元。</strong></p>
+<p>这一原则比统一文件数量更重要。</p>
+<h3>6.2 Lake：以业务系统和实际 Job 为单元</h3>
+<p>Lake 当前已有 5X 的 6 份原始 Job 和 WiNEX 的 1 份原始 Job。</p>
+<p>继续保持已有的公版体系及业务系统组织方式。</p>
+<pre><code>05-etl/lake/
+├── README.md
+├── 5x/
+│   ├── catalog.md
+│   └── &lt;实际系统&gt;/
+│       └── &lt;实际Job&gt;/
+│           ├── job.json
+│           └── tasks/
+└── winex/
+    ├── catalog.md
+    └── &lt;实际Job&gt;/
+        ├── job.json
+        └── tasks/</code></pre>
+<p>Lake 的研发重点不是业务指标计算，而是：</p>
+<div class="table-scroll"><table><thead><tr><th>研发关注点</th><th>对应工程资产</th></tr></thead><tbody><tr><td>源表抽取</td><td>输入节点配置</td></tr><tr><td>全量与增量</td><td>Task、变量及增量策略</td></tr><tr><td>数据同步</td><td>DataX 或 DF 配置</td></tr><tr><td>源目标字段一致性</td><td>Mapping</td></tr><tr><td>入湖完整性</td><td>测试与验证证据</td></tr></tbody></table></div>
+<p>对于 WiNEX 当前只有一个完整入湖 Job 的情况，可以先在源码层按 Task 拆分，<strong>不必为了方便 Agent 阅读而立即拆分 DF 实际 Job。</strong></p>
+<p>源码的组织粒度和平台的运行粒度是两个不同的问题。</p>
+<h3>6.3 Quality Indicators：ODS 与业务加工区别对待</h3>
+<p>质量指标业务最特殊，因为它同时存在：</p>
+<ul><li>共用 ODS 数据同步；</li><li>多业务系统适配；</li><li>复杂的 SQL 加工逻辑；</li><li>同一目标 Task 的多套现场兼容实现。</li></ul>
+<p>因此，不适合全部使用相同的工程源码组织模式。</p>
+<pre><code>05-etl/quality-indicators/
+└── gp/
+    ├── ods/
+    │   └── ods_win60/
+    │       └── winex_batch1/
+    │           ├── job.json
+    │           └── tasks/
+    └── specialty-qc/
+        └── 神经系统专业/
+            ├── README.md
+            ├── jobs/
+            │   ├── winning-5x/
+            │   │   └── job.json
+            │   └── winning-60/
+            │       └── job.json
+            ├── neu_qctag_inp_ci/
+            │   ├── winning-5x.sql
+            │   └── winning-60.sql
+            └── neu_qctag_inp_ep_cse/
+                ├── winning-5x.sql
+                └── winning-60.sql</code></pre>
+<p>ODS 和 HDW、Lake 相似，优先采用 Configuration First。</p>
+<p>专科质控等业务加工则优先采用 SQL First，并延续当前 Task 优先的多版本实现组织方式。</p>
+<figure class="diagram"><div class="barlabel"><strong>Lake</strong><span class="subtext">数据同步、抽取与字段映射</span></div><div class="bar" style="height:14px"><span style="width:85%;background:#537fae"></span><span style="width:15%;background:#45a18a"></span></div><div class="barlabel"><strong>HDW</strong><span class="subtext">数据集成、映射与转换</span></div><div class="bar" style="height:14px"><span style="width:75%;background:#537fae"></span><span style="width:25%;background:#45a18a"></span></div><div class="barlabel"><strong>Quality Indicators · ODS</strong><span class="subtext">共用源数据准备</span></div><div class="bar" style="height:14px"><span style="width:85%;background:#537fae"></span><span style="width:15%;background:#45a18a"></span></div><div class="barlabel"><strong>Quality Indicators · 业务加工</strong><span class="subtext">标签前置、复杂指标加工</span></div><div class="bar" style="height:14px"><span style="width:20%;background:#537fae"></span><span style="width:80%;background:#45a18a"></span></div><div class="legend"><span><i style="background:#537fae"></i>Configuration First</span><span><i style="background:#45a18a"></i>SQL First</span></div><figcaption>示意各业务的主要研发方式，比例仅用于表达设计倾向，并非实际作业数量统计。</figcaption></figure>
+<h2>七、数据研发工程化如何落地</h2>
+<p>假设 TFS 中有一个研发任务：修改 HDW 的患者信息抽取逻辑。</p>
+<h3>7.1 完整研发闭环</h3>
+<figure class="diagram"><div class="feature"><div class="number">01</div><div><strong>Context</strong><div class="small">获取 TFS 任务、源模型、目标模型及研发环境</div></div></div><div class="subtext" style="padding-left:15px">↓</div><div class="feature"><div class="number">02</div><div><strong>Checkout</strong><div class="small">从 Git 获取固定版本的 Job / Task 工程资产</div></div></div><div class="subtext" style="padding-left:15px">↓</div><div class="feature"><div class="number">03</div><div><strong>Prepare</strong><div class="small">在 DEV 环境定位或恢复对应 Job，核实数据源</div></div></div><div class="subtext" style="padding-left:15px">↓</div><div class="feature"><div class="number">04</div><div><strong>Edit</strong><div class="small">修改 SQL、字段映射或 Task 配置</div></div></div><div class="subtext" style="padding-left:15px">↓</div><div class="feature"><div class="number">05</div><div><strong>Validate / Apply</strong><div class="small">DF 原生校验、保存及配置回读</div></div></div><div class="subtext" style="padding-left:15px">↓</div><div class="feature"><div class="number">06</div><div><strong>Test</strong><div class="small">执行 Task 测试及必要 Job 集成测试</div></div></div><div class="subtext" style="padding-left:48px">↻ 测试失败 → Diagnose → Edit → 重新测试</div><div class="feature"><div class="number">07</div><div><strong>Build</strong><div class="small">同步已测试配置，生成原生交付产物</div></div></div><div class="subtext" style="padding-left:15px">↓</div><div class="feature"><div class="number">08</div><div><strong>Review</strong><div class="small">审查源码 Diff、依赖、测试结果和配置一致性</div></div></div><div class="subtext" style="padding-left:15px">↓</div><div class="feature"><div class="number">09</div><div><strong>Commit</strong><div class="small">Git Commit & Push，TFS 引用固定交付版本</div></div></div></figure>
+<h3>7.2 与传统软件工程的对应关系</h3>
+<div class="table-scroll"><table><thead><tr><th>软件研发工程化</th><th>ETL 研发工程化</th></tr></thead><tbody><tr><td>Java / Python 源码</td><td>SQL / JSON</td></tr><tr><td>Class / Module</td><td>Task</td></tr><tr><td>Project</td><td>Job</td></tr><tr><td>IDE</td><td>Agent + DF GUI / MCP</td></tr><tr><td>Compile</td><td>SQL、配置、映射校验</td></tr><tr><td>Unit Test</td><td>Task 原生测试及数据验证</td></tr><tr><td>Integration Test</td><td>完整 Job 及上下游验证</td></tr><tr><td>Debug</td><td>DF 日志、DB 查询、数据诊断</td></tr><tr><td>Build</td><td>形成已测试配置及 Excel 交付产物</td></tr><tr><td>Release</td><td>Git Tag + 发布范围</td></tr><tr><td>Deploy</td><td>DF 原生导入或配置应用</td></tr></tbody></table></div>
+<p>这里的 Compile 是工程抽象，不代表需要额外开发一个 ETL 编译器。</p>
+<p>同样，Build 也不一定意味着在 Haven 内开发 Excel 生成工具，优先使用 DF 原生导出能力即可。</p>
+<h2>八、未来 Excel 应该保存在哪里？</h2>
+<p>这一点需要区分过渡阶段和目标阶段。</p>
+<p>传统软件项目通常不会将每次 Build 产生的 JAR 文件都与源码一起提交 Git。</p>
+<p>ETL Excel 也应该逐步采用相同的思路。</p>
+<div class="table-scroll"><table><thead><tr><th>场景</th><th>Excel 处理方式</th></tr></thead><tbody><tr><td>历史公版资产</td><td>保留原件，作为可信迁移基线</td></tr><tr><td>日常研发</td><td>可生成临时构建产物，不强制每次提交</td></tr><tr><td>正式发版</td><td>保存经验证的原生交付包</td></tr><tr><td>现场部署</td><td>优先使用已验证的原生部署方式</td></tr><tr><td>现场知识回流</td><td>原生导出作为采集证据，解析成工程资产</td></tr></tbody></table></div>
+<p>目标阶段可以采用 Git Tag 固定源码，通过 Git Release 附件保存实际发布的 Excel 包。</p>
+<figure class="diagram"><div class="node "><strong>⑂ main</strong><div class="subtext">持续研发<br>SQL + JSON + Knowledge</div></div><div class="down">↓</div><div class="node "><strong>◇ Tag · V6.0.2612</strong><div class="subtext">固定工程源码、模型、依赖及知识版本（示例）</div></div><div class="down">↓</div><div class="panel"><strong>▣ Git Release</strong><div>▤ HDW 原生交付包</div><div>▤ Lake 原生交付包</div><div>▤ Quality Indicators 原生交付包</div><div>▤ 发布范围及验证说明</div></div></figure>
+<p>这样做有几个价值：</p>
+<p>第一，日常研发的 Git Diff 更加干净，不会被带时间戳的 Excel 文件变化淹没。</p>
+<p>第二，Agent 可以直接比较两个版本的 SQL、配置及映射变化。</p>
+<p>第三，正式发版仍然兼容现有的人工交付和现场实施方式。</p>
+<p>第四，每次发布的工程源码与实际交付产物能够建立明确的版本关联。</p>
+<p>不过，<strong>现阶段不建议删除任何现有发版 Excel</strong>。在 JSON 工程源码尚未具备完整的恢复和部署能力之前，Excel 仍然承担着不可替代的原生配置基线职责。</p>
+<h2>九、AI-Native 对现场实施复用的提升</h2>
+<p>Excel 时代主要以完整 Job 作为复用对象。</p>
+<p>未来可以实现更细粒度的复用。</p>
+<figure class="diagram"><strong>不同医院的 Task 适配示例</strong><div class="cols" style="--n:2"><div><strong>公版 Job</strong><div class="task">Task A</div><div class="task">Task B</div><div class="task">Task C</div><div class="task">Task D</div><div class="task">Task E</div><div class="task">Task F</div></div><div><strong>医院现场 Job</strong><div class="task ">Task A <small>复用</small></div><div class="task ">Task B <small>复用</small></div><div class="task adapt">Task C <small>适配</small></div><div class="task ">Task D <small>复用</small></div><div class="task adapt">Task E <small>适配</small></div><div class="task ">Task F <small>复用</small></div></div></div><hr><div class="cols" style="--n:2"><div class="metric"><span class="subtext">直接复用</span><strong class="green">4 / 6</strong></div><div class="metric"><span class="subtext">增量适配</span><strong>2 / 6</strong></div></div><figcaption>示意：仅调整实际存在系统差异的 Task，之后验证完整 Job。</figcaption></figure>
+<p>Agent 可以根据现场实际情况，读取：</p>
+<div class="table-scroll"><table><thead><tr><th>上下文</th><th>来源</th></tr></thead><tbody><tr><td>现场数据库及业务系统版本</td><td>10-config</td></tr><tr><td>源系统表结构及业务语义</td><td>03-sources</td></tr><tr><td>目标模型</td><td>04-models</td></tr><tr><td>公版及其他兼容实现</td><td>05-etl</td></tr><tr><td>指标业务定义</td><td>02-indicators</td></tr></tbody></table></div>
+<p>然后选择最小改动的实现方案。</p>
+<p>这才真正发挥出工程源码化的价值，而不仅仅是将 Excel 文件转换为 Agent 能阅读的 JSON。</p>
+<h2>十、形成研发与实施两个工程闭环</h2>
+<figure class="diagram"><svg viewBox="0 0 340 350" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="etlArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#8795a6"/></marker></defs><rect x="8" y="12" width="324" height="88" rx="8" fill="#6389b5" fill-opacity=".10" stroke="#6389b5"/><text x="170" y="34" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">Haven · 共享工程资产</text><rect x="18" y="49" width="98" height="33" rx="5" fill="#6389b5" fill-opacity=".13"/><text x="67" y="69" text-anchor="middle" font-size="10.5" fill="currentColor">SQL / JSON</text><rect x="121" y="49" width="98" height="33" rx="5" fill="#6389b5" fill-opacity=".13"/><text x="170" y="69" text-anchor="middle" font-size="10.5" fill="currentColor">业务与模型</text><rect x="224" y="49" width="98" height="33" rx="5" fill="#6389b5" fill-opacity=".13"/><text x="273" y="69" text-anchor="middle" font-size="10.5" fill="currentColor">版本基线</text><path d="M70 100 V138" stroke="#8795a6" fill="none" marker-end="url(#etlArrow)"/><path d="M139 138 V100" stroke="#8795a6" fill="none" marker-end="url(#etlArrow)"/><path d="M204 100 V138" stroke="#8795a6" fill="none" marker-end="url(#etlArrow)"/><path d="M275 138 V100" stroke="#8795a6" fill="none" marker-end="url(#etlArrow)"/><text x="63" y="122" text-anchor="end" font-size="10" fill="currentColor">检出</text><text x="132" y="122" text-anchor="middle" font-size="10" fill="currentColor">提交</text><text x="198" y="122" text-anchor="end" font-size="10" fill="currentColor">选型</text><text x="281" y="122" font-size="10" fill="currentColor">回流</text><rect x="8" y="139" width="157" height="170" rx="8" stroke="#6389b5" fill="#6389b5" fill-opacity=".04"/><rect x="175" y="139" width="157" height="170" rx="8" stroke="#459a87" fill="#459a87" fill-opacity=".04"/><text x="86.5" y="159" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">研发工程闭环</text><text x="253.5" y="159" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle">实施复用闭环</text><rect x="26" y="174" width="121" height="25" rx="4" fill="#6389b5" fill-opacity=".16"/><text x="86.5" y="190" fill="currentColor" font-size="10.5" text-anchor="middle">Edit · 修改</text><path d="M86.5 199 v7" stroke="#8795a6" marker-end="url(#etlArrow)"/><rect x="26" y="206" width="121" height="25" rx="4" fill="#6389b5" fill-opacity=".16"/><text x="86.5" y="222" fill="currentColor" font-size="10.5" text-anchor="middle">Test · 测试</text><path d="M86.5 231 v7" stroke="#8795a6" marker-end="url(#etlArrow)"/><rect x="26" y="238" width="121" height="25" rx="4" fill="#6389b5" fill-opacity=".16"/><text x="86.5" y="254" fill="currentColor" font-size="10.5" text-anchor="middle">Build · 构建</text><path d="M86.5 263 v7" stroke="#8795a6" marker-end="url(#etlArrow)"/><rect x="26" y="270" width="121" height="25" rx="4" fill="#6389b5" fill-opacity=".16"/><text x="86.5" y="286" fill="currentColor" font-size="10.5" text-anchor="middle">Review · 审查</text><rect x="186" y="174" width="135" height="25" rx="4" fill="#459a87" fill-opacity=".16"/><text x="253.5" y="190" fill="currentColor" font-size="10.5" text-anchor="middle">Selection · 资产选型</text><path d="M253.5 199 v7" stroke="#8795a6" marker-end="url(#etlArrow)"/><rect x="186" y="206" width="135" height="25" rx="4" fill="#459a87" fill-opacity=".16"/><text x="253.5" y="222" fill="currentColor" font-size="10.5" text-anchor="middle">Deploy · 部署适配</text><path d="M253.5 231 v7" stroke="#8795a6" marker-end="url(#etlArrow)"/><rect x="186" y="238" width="135" height="25" rx="4" fill="#459a87" fill-opacity=".16"/><text x="253.5" y="254" fill="currentColor" font-size="10.5" text-anchor="middle">Verify · 独立验证</text><path d="M253.5 263 v7" stroke="#8795a6" marker-end="url(#etlArrow)"/><rect x="186" y="270" width="135" height="25" rx="4" fill="#459a87" fill-opacity=".16"/><text x="253.5" y="286" fill="currentColor" font-size="10.5" text-anchor="middle">Feedback · 知识回流</text><text x="86" y="333" font-size="11" fill="currentColor" text-anchor="middle">DEV / UAT</text><text x="253" y="333" font-size="11" fill="currentColor" text-anchor="middle">医院现场</text></svg><figcaption>两个闭环共享同一套工程资产和原生平台能力，但各自独立触发、执行和验收。</figcaption></figure>
+<p>研发闭环产生新的可信工程资产。</p>
+<p>实施闭环消费已有工程资产，同时通过真实现场实践形成可复用的增量。</p>
+<p>二者都以同一套 SQL / JSON 工程资产为基础。</p>
+<h2>十一、DF 产品需要补充哪些 AI-Native 能力？</h2>
+<p>本次分析还涉及一个关键问题：不能只改 Haven，DF 产品本身也需要具备相应的工程化能力。</p>
+<p>当前 MCP 指南已经提供较丰富的查询、编辑、测试及导出能力，但是面向源码化的完整研发闭环，还需要重点验证以下能力。</p>
+<div class="table-scroll"><table><thead><tr><th>优先级</th><th>能力</th><th>目标</th></tr></thead><tbody><tr><td>P0</td><td>Job / Task 完整结构化读取</td><td>能采集完整工程配置</td></tr><tr><td>P0</td><td>Job / Task 结构化恢复</td><td>能从固定工程资产恢复研发对象</td></tr><tr><td>P0</td><td>数据源及环境重新绑定</td><td>支持跨 DEV、UAT、医院现场部署</td></tr><tr><td>P0</td><td>Task 精确修改</td><td>最小范围修改 SQL、Node、Mapping</td></tr><tr><td>P0</td><td>原生调试及执行结果查询</td><td>支持 Agent 自主研发反馈循环</td></tr><tr><td>P0</td><td>完整原生导出</td><td>形成可信交付产物</td></tr><tr><td>P1</td><td>稳定配置序列化</td><td>减少时间戳、运行状态等无意义 Diff</td></tr><tr><td>P1</td><td>独立 Task 复用</td><td>支持跨 Job 的细粒度资产应用</td></tr><tr><td>P1</td><td>调度配置采集与恢复</td><td>支持复杂 Job 及跨 Job 调度关系</td></tr></tbody></table></div>
+<p>其中，<strong>结构化恢复能力是最需要优先验证的。</strong></p>
+<p>目前仓库记录的 MCP 工具已经有 <code>job_getDetail</code>、<code>job_save</code>、<code>task_saveDf</code> 等能力，但没有确认这些能力是否足以完整地将一个 UAT Job 恢复到 DEV 或其他机构，也没有确认现有关系模型 JSON 是否能直接被原生工具应用。</p>
+<p>这个问题应该由 DF 原生产品能力解决，而不是在 Haven 中直接操作 DF 元数据库，或者建设独立的配置恢复引擎。</p>
+<h2>十二、具体实施路径</h2>
+<p>不建议立即将几百份 Excel 全部转换成新的工程源码。</p>
+<p>应该先验证工程闭环，再规模化迁移。</p>
+<figure class="diagram"><div class="feature"><div class="number">01</div><div><strong>资产采集与解析</strong><p>从 UAT 稳定作业出发，获取 Excel、JobDetail、TaskDetail，比较三者的完整性，明确源码格式。</p><div class="subtext">目标：确定工程资产表示方式。</div></div></div><hr><div class="feature"><div class="number">02</div><div><strong>跨环境恢复验证</strong><p>将固定版本的 UAT 工程资产应用到 DEV，重新绑定数据源，验证 Job、Task、Mapping、变量及执行关系。</p><div class="subtext">目标：证明工程资产可恢复、可执行。</div></div></div><hr><div class="feature"><div class="number">03</div><div><strong>研发小闭环</strong><p>Agent 修改 SQL 或映射，调用 DF MCP 调试，修复错误，完成 Build、Review 和 Commit。</p><div class="subtext">目标：证明工程资产可研发。</div></div></div><hr><div class="feature"><div class="number">04</div><div><strong>规模化资产迁移</strong><p>对 Lake、HDW、Quality Indicators 的已有资产进行确定性解析、转换和完整性核对。</p><div class="subtext">目标：建立工程资产基线，不改变原有业务逻辑。</div></div></div><hr><div class="feature"><div class="number">05</div><div><strong>标准发版与现场复用</strong><p>通过固定工程源码和原生交付产物完成发布、选型、部署、验证与回流。</p><div class="subtext">目标：完成 AI-Native 工程体系。</div></div></div></figure>
+<h3>首批建议验证三个案例</h3>
+<div class="table-scroll"><table><thead><tr><th>案例</th><th>验证重点</th></tr></thead><tbody><tr><td>HDW · WiNEX-患者信息</td><td>多 Task、字段映射、Join、值域映射、增量抽取</td></tr><tr><td>Quality Indicators · 神经系统专业</td><td>复杂 SQL、5X/60 并行实现、SQL 与配置同步</td></tr><tr><td>Lake · 选取一个现有入湖 Job</td><td>数据同步配置、数据源绑定、跨环境恢复</td></tr></tbody></table></div>
+<p>这三个案例能够覆盖当前三类业务的主要工程研发模式。</p>
+<p>同时，继续沿用此前规划的 UAT → Haven → DEV → 研发测试 → Haven 小闭环，不需要额外建设新的工作流。</p>
+<h2>十三、对当前设计文档的调整建议</h2>
+<p>本次不需要新增一个独立的架构设计体系，只需要完善现有设计的相关章节。</p>
+<div class="table-scroll"><table><thead><tr><th>现有文档</th><th>优化内容</th></tr></thead><tbody><tr><td><code>01-design-principles.md</code></td><td>明确工程源码与构建产物分离原则</td></tr><tr><td><code>03-platform-capabilities.md</code></td><td>明确 DF 面向 Agent 的结构化资产采集、应用及恢复能力</td></tr><tr><td><code>04-data-engineering.md</code></td><td>完善 ETL as Code、SQL First、Configuration First、Build 机制</td></tr><tr><td><code>06-implementation-delivery.md</code></td><td>明确源码版本、交付产物和部署关系</td></tr><tr><td><code>08-knowledge/df/configuration-schema.md</code></td><td>基于实际验证确定长期原生配置源码格式</td></tr><tr><td><code>df-etl-development/DESIGN.md</code></td><td>完善工程源码的读取、应用、调试及构建方法</td></tr><tr><td><code>05-etl</code></td><td>待验证后逐步迁移实际工程资产</td></tr></tbody></table></div>
+<p>遵循 One Rule One Owner，各目录 README 只描述对应业务资产及使用方式，不重复维护整个工程化设计。</p>
+<h2>十四、最终建议</h2>
+<p>我建议将本次设计的核心思路定义为 <strong>ETL as Code（ETL 工程资产代码化）</strong>。</p>
+<figure class="diagram"><h3 style="text-align:center">ETL as Code</h3><div class="cols" style="--n:2"><div class="node "><strong>SQL First</strong><div class="subtext">SQL 型任务</div></div><div class="node "><strong>Configuration First</strong><div class="subtext">映射、同步型任务</div></div><div class="node "><strong>Git-based</strong><div class="subtext">源码及版本管理</div></div><div class="node "><strong>Native Execution</strong><div class="subtext">DF 原生调试与测试</div></div><div class="node "><strong>Artifact-based</strong><div class="subtext">构建、发布与交付</div></div><div class="node "><strong>Fine-grained Reuse</strong><div class="subtext">Job / Task / SQL 复用</div></div></div></figure>
+<p>最终需要坚持的三个核心原则是：</p>
+<p><strong>第一，研发源码与交付产物分离。</strong> JSON、SQL 面向研发，Excel 面向原生构建与交付。</p>
+<p><strong>第二，研发粒度与交付粒度分离。</strong> Agent 可以研发和复用 Task，而 DF 仍然以完整 Job 作为必要的构建和交付边界。</p>
+<p><strong>第三，工程资产与运行环境分离。</strong> 同一工程实现可以应用于不同环境，通过原生能力进行必要的环境绑定、适配和验证。</p>
+<p>当前最大的建设优先级，不是将 444 份 HDW Excel 和其他作业批量转换为 JSON，而是先证明一份工程资产可以完成：</p>
+<p><strong>采集 → 源码化 → 跨环境恢复 → 修改 → 测试 → 构建 → 版本管理 → 再部署。</strong></p>
+<p>这个闭环一旦成立，后续资产迁移主要就是规模化工程工作。</p>
+<p>本次已核对仓库当前设计与 MCP 能力文档，但尚未进行真实 DF 环境测试，也未修改仓库。上述 JSON 源码格式、Task 拆分方式及 Git Release 产物存储属于建议的目标设计，不是已经验证通过的产品能力。</p>
+</article></main></body></html>
