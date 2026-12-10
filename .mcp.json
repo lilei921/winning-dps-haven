@@ -4,16 +4,16 @@
       "type": "http",
       "url": "http://172.17.1.96:8888/dataintegration/mcp",
       "headers": {
-        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2Nzc4MzgyMTE2LCJleHAiOjE3OTY4NjQ3ODJ9.HdCt8z0v1_2166U84WGufxiiyFxTSSoXzxwEPY_v8rBrHL035_70x6ZG6IbQQfhJouNfTReUg1UTEYTRQ_bMrA",
-        "Accept-system-org": "1"
+        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2ODg1MzU0MDI5LCJleHAiOjE3OTY5NzE3NTR9.dNoU5g2tRnTyeaFqR9uAsdIwyYEh8SBr0JXtUuvT1p4nAHQSQuMmMtajB3TBYyogLVr86O8BpsV7Nh4tOmtWLg",
+        "Accept-system-org": "490029647110144"
       }
     },
     "df-150": {
       "type": "http",
       "url": "http://172.17.0.150/dataintegration/mcp",
       "headers": {
-        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2ODA4NjgzMjQzLCJleHAiOjE3OTY4OTUwODN9.5EmVLJ_krY5jLtE-YISu1MkBkv-7ZdJmZE2V7eNcMJlX78raX84HU65gDP5xAQjzgHtWJ9XwlTE5_H-hoBHM4w",
-        "Accept-system-org": "531834332663808"
+        "Authorization": "datafactory@eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ3aW5uaW5nQWRtaW4iLCJjcmVhdGVkIjoxNzk2ODgyNjEzNjMwLCJleHAiOjE3OTY5NjkwMTN9.jQvx9RtxTf47bfrwuqoGtTFa65MoZGwEQNXTbKfflQgK26CmnECU9Cp2RjCG-c8dG0HCc612oEwIitpoJkRFAQ",
+        "Accept-system-org": "490029647110144"
       }
     }
     ,
