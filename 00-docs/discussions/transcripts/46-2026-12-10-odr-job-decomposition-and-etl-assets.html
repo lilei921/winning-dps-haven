@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="archive-source" content="2026-12-10 current conversation; question and answer transcribed without editorial changes; authored SVG geometry and labels retained with repeated elements expanded; cards and charts reproduced as static HTML/CSS/SVG; original browser DOM and screenshot unavailable"><title>46 · ODR 作业拆解与工程资产规划</title><style>:root{color-scheme:light dark;--bg:#fff;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:900px;padding:32px 40px 64px;margin:auto}header{border-bottom:1px solid var(--border);margin-bottom:24px;padding-bottom:12px}header h1{font-size:24px;margin:0;color:var(--ink);font-weight:650}.role{font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.03em;margin:20px 0 10px}.question{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px 20px;margin:0 0 26px}.question p{margin:0}article h1{font-size:24px;line-height:1.4;margin:32px 0 16px}article h2{font-size:19px;line-height:1.5;margin:26px 0 14px}p{margin:0 0 16px}strong{font-weight:700}code{font-family:Consolas,monospace;font-size:.9em;background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--border);margin:23px 0}.table-scroll{overflow-x:auto;margin:18px 0 22px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--head);font-weight:650}figure.diagram{margin:20px auto 24px;border:1px solid var(--border);border-radius:12px;padding:16px;max-width:700px;color:var(--ink);break-inside:avoid}figure.diagram>svg{display:block;height:auto;max-width:100%}figure hr{margin:12px 0}figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.diagram-label{font-weight:600;font-size:14px;margin-bottom:8px}.muted{color:var(--muted)}.green{color:var(--green)}.feature{display:flex;align-items:flex-start;gap:12px;padding:3px 0}.number{flex:0 0 42px;display:grid;place-items:center;height:42px;background:var(--surface);color:var(--muted);border-radius:8px;font-weight:600;font-size:18px}.small{font-size:14px;line-height:1.65}.story{background:var(--surface);border-radius:8px;padding:12px}.down{display:flex;justify-content:center;color:var(--muted);padding:5px 0}@media(prefers-color-scheme:dark){:root{--bg:#171717;--ink:#e5e7eb;--muted:#a1a1aa;--border:#404040;--surface:#262626;--head:#292929;--green:#5eead4}}@media(max-width:600px){main{padding:20px 16px 36px}article h1{font-size:21px}article h2{font-size:18px}figure.diagram{padding:10px}th,td{padding:8px}}@media print{:root{color-scheme:light;--bg:white;--ink:#1f2937;--muted:#64748b;--border:#dce3e9;--surface:#f3f5f7;--head:#f4f6f8;--green:#0d9488}main{padding:0;max-width:none}figure,table{break-inside:avoid}h1,h2{break-after:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel,.item{border:1px solid var(--border);border-radius:10px;padding:12px}.panel .item{margin:8px 0;text-align:center}.panel .item .small{margin-top:4px}.goal-list{display:grid;gap:0}.goal-list>div{display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border)}.goal-list>div:last-child{border:0}.blue{color:#3974b9}.olive{color:#398568}@media(max-width:530px){.comparison{grid-template-columns:1fr}}
+.node{border:1px solid var(--border);border-radius:9px;padding:12px;text-align:center}.node.shade,.iconbox{background:var(--surface)}.subtext{font-size:13px;color:var(--muted)}.down{text-align:center;color:var(--muted);font-size:22px;line-height:1.3;margin:6px 0}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three .node{font-size:14px;padding:10px}.features{margin:20px 0}.feature{display:flex;gap:12px;align-items:flex-start}.feature p{margin:0 0 12px}.iconbox{width:44px;height:44px;flex:0 0 44px;border-radius:8px;display:grid;place-items:center;color:var(--ink)}@media(max-width:520px){.three .node{font-size:12px;padding:6px}.three{gap:4px}}
+
+article h3{font-size:17px;line-height:1.5;margin:22px 0 12px}pre{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;line-height:1.6}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}blockquote{border-left:3px solid var(--border);margin:16px 0;padding:4px 16px;color:var(--ink)}ul,ol{padding-left:25px;margin:12px 0 18px}li{margin:5px 0}.steps li{padding:3px 0}.cardrow{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}.cardrow svg{width:16px;height:16px;flex:none}.question{white-space:pre-wrap;overflow-wrap:anywhere}.diagram svg{font-family:inherit}figure.diagram>.feature{font-size:15px;line-height:1.65}
+.steps{margin:0}.feature p:last-child{margin:0}figure.diagram .iconbox{flex-shrink:0}
+.legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}.legend span{display:flex;gap:5px;align-items:center}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%}.workspace .subtext{margin:4px 0 10px}.workspace .node p{margin:0 0 8px}.workspace .node p:last-child{margin:0}.workspace .down svg{height:20px;width:20px}.workspace .node{font-size:14px}.comparison{margin:16px 0 22px}.capabilities .panel p{margin:6px 0 0}.capabilities .panel svg{width:28px;height:28px;display:block;margin-bottom:4px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--border);border-radius:10px;padding:12px}.metric strong{display:block;font-size:30px;line-height:1.4}.bar{display:flex;height:30px;border-radius:5px;overflow:hidden}.bar span{display:flex;align-items:center;justify-content:center;color:white;font-size:13px;font-weight:600}.barlabel{display:flex;justify-content:space-between;margin-top:10px}.legend{justify-content:flex-start}.flowrow{display:grid;grid-template-columns:108px 25px 1fr;gap:8px;align-items:center}.flowrow .node{padding:8px}.steps{padding-left:26px}.steps li{margin-bottom:12px}.steps li p{margin:6px 0}.diagram .panel{min-width:0}.diagram .panel p{margin:6px 0}.diagram .feature{align-items:center}.diagram .feature>div:last-child{flex:1}.diagram .feature+ .feature{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}.diagram .iconbox svg{width:26px;height:26px}@media(max-width:520px){.metrics{gap:5px}.metric{padding:7px}.metric strong{font-size:24px}.diagram .comparison{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body><main><header><h1>46 · ODR 作业拆解与工程资产规划</h1><div class="muted">2026-12-10 · 历史对话归档</div></header><div class="role">用户</div><div class="question">00-docs\references\odr
+目录下是odr 的作业，有三个，这三个每个里面有数百张表，调度的画布比较复杂。深入分析该如何拆解和规划到 05-etl</div><div class="role">助手</div><article><h1>ODR 作业拆解与工程资产规划</h1>
+<h1>一、首先明确拆解目标</h1>
+<p>ODR 的作业组织方式不能简单照搬 HDW。</p>
+<p>HDW 目前已经按照目标数据库、来源系统组合、业务作业进行组织，单个 Job 本身具有相对明确的业务边界。而 ODR 的三个大型 Job，分别承载大量数据加工任务，还包含复杂的调度依赖。</p>
+<p>本次设计需要区分三个粒度：</p>
+<div class="table-scroll"><table><thead><tr><th>粒度</th><th>主要用途</th><th>建议</th></tr></thead><tbody><tr><td>Job</td><td>DF 原生配置、部署、交付</td><td>保留完整性</td></tr><tr><td>Task / Node</td><td>SQL 研发、调试、测试、差异维护</td><td>细粒度拆解</td></tr><tr><td>业务专题</td><td>Agent 检索、知识复用、实施选型</td><td>按稳定业务语义组织</td></tr></tbody></table></div>
+<p><strong>拆解 Git 中的工程资产，不等于拆解 DF 中的实际运行作业。</strong></p>
+<p>这是本次设计最重要的前提。不能因为一个 Job 包含数百张表、难以阅读，就直接改变其生产运行边界和调度机制。</p>
+<h1>二、三个 ODR 作业的实际分析</h1>
+<p>已直接读取 GitHub 仓库中 <a href="https://github.com/lilei921/winning-dps-haven/tree/main/00-docs/references/odr">00-docs/references/odr</a> 下的三个原生 Excel 文件，并解析其中的任务、调度节点、调度关系、任务类型和目标表信息。</p>
+<h2>2.1 作业规模</h2>
+<div class="metrics"><div class="metric"><div class="muted small">原生 Job</div><strong>3</strong></div><div class="metric"><div class="muted small">Task 总数</div><strong>726</strong></div><div class="metric"><div class="muted small">调度关系记录</div><strong>882</strong></div></div>
+<div class="table-scroll"><table><thead><tr><th>作业</th><th>Task</th><th>调度节点</th><th>调度关系</th></tr></thead><tbody><tr><td>DIM_GA2604_ALL_口径前置</td><td>117</td><td>117</td><td>124</td></tr><tr><td>质量指标_口径前置</td><td>513</td><td>513</td><td>645</td></tr><tr><td>运营决策_GA2612</td><td>96</td><td>96</td><td>113</td></tr><tr><td><strong>合计</strong></td><td><strong>726</strong></td><td><strong>726</strong></td><td><strong>882</strong></td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-label">各作业的 Task 构成</div><div class="legend"><span><i style="background:#8B95A5"></i>DIM</span><span><i style="background:#5285C5"></i>DWS</span><span><i style="background:#319A85"></i>ADS</span><span><i style="background:#C4C4C4"></i>控制任务</span></div><div class="barlabel"><span>DIM 口径前置</span><span>117</span></div><div class="bar"><span style="width:22.612085769980506%;background:#8B95A5">116</span><span style="width:0.1949317738791423%;background:#C4C4C4"></span></div><div class="barlabel"><span>质量指标</span><span>513</span></div><div class="bar"><span style="width:46.783625730994146%;background:#5285C5">240</span><span style="width:53.216374269005854%;background:#319A85">273</span></div><div class="barlabel"><span>运营决策</span><span>96</span></div><div class="bar"><span style="width:8.57699805068226%;background:#5285C5">44</span><span style="width:10.1364522417154%;background:#319A85">52</span></div></figure>
+<p>DIM 作业中还有一个名为 <code>DIM任务开始</code> 的控制任务，因此不能直接将 726 个 Task 理解为 726 张物理表。</p>
+<h2>2.2 一个重要发现：质量指标与运营决策存在大量重叠</h2>
+<p>对两个作业的目标表名称进行逐一比对后发现：</p>
+<ul><li>质量指标作业：513 个目标表名称。</li><li>运营决策作业：96 个目标表名称。</li><li>重叠目标表名称：92 个。</li><li>运营决策作业与质量指标作业的重叠比例达到 <strong>95.83%</strong>。</li></ul>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 200" width="100%" role="img"><rect x="10" y="15" width="320" height="172" rx="10" fill="#5285C5" fill-opacity="0.09" stroke="#5285C5" stroke-opacity="0.8"/>
+<text x="24" y="39" font-size="12" fill="currentColor" font-weight="600">质量指标 · 513</text>
+<text x="97" y="94" font-size="30" font-weight="600" fill="#5285C5" text-anchor="middle">421</text>
+<text x="97" y="114" font-size="11" fill="currentColor" text-anchor="middle">独有目标表名</text>
+<rect x="187" y="50" width="143" height="122" fill="#319A85" fill-opacity="0.17" stroke="#319A85" rx="8"/>
+<text x="247" y="77" font-size="11" text-anchor="middle" fill="currentColor">共同目标表名</text>
+<text x="247" y="117" font-size="32" font-weight="600" text-anchor="middle" fill="#319A85">92</text>
+<rect x="304" y="50" width="26" height="122" fill="#319A85" fill-opacity="0.30" rx="4"/>
+<text x="317" y="119" font-size="14" font-weight="600" text-anchor="middle" fill="#319A85">4</text>
+<text x="258" y="162" font-size="11" text-anchor="middle" fill="currentColor">运营决策 · 96</text></svg><figcaption>目标表名称重叠示意图，非面积比例图。相同表名不代表已验证为相同加工实现。</figcaption><hr><div class="barlabel"><span class="muted small">运营决策目标表名重叠率</span><strong style="color:#319A85;font-size:19px">95.83%</strong></div><div class="bar" style="height:9px;background:var(--surface)"><span style="width:95.83%;background:#319A85"></span></div></figure>
+<p>部分实际重叠的表：</p>
+<div class="table-scroll"><table><thead><tr><th>目标表</th><th>业务语义</th></tr></thead><tbody><tr><td><code>dws_od_eqp_asset_d</code></td><td>设备资产</td></tr><tr><td><code>dws_od_eqp_inspection_d</code></td><td>设备巡检</td></tr><tr><td><code>dws_od_eqp_maint_d</code></td><td>设备维护</td></tr><tr><td><code>dws_od_inp_admitted_d</code></td><td>住院入院</td></tr><tr><td><code>dws_od_inp_bill_detail_d</code></td><td>住院费用明细</td></tr><tr><td><code>dws_od_outp_appointment_d</code></td><td>门诊预约</td></tr><tr><td><code>dws_od_oper_schedule_d</code></td><td>手术排程</td></tr><tr><td><code>ads_od_eqp_asset_cur_d</code></td><td>设备资产汇总</td></tr></tbody></table></div>
+<p>这说明现有 Job 名称并不能准确表达内部全部 Task 的业务归属。</p>
+<p>如果直接按照 Job 名称把这两个作业完全独立地维护在 <code>quality-indicators</code> 和 <code>operations</code>，很可能造成大量共享加工逻辑的重复维护。</p>
+<p>不过，<strong>92 个同名目标表是否可以合并，还需要核实实际脚本、参数、模型和增量逻辑，不能现在就去重。</strong></p>
+<h2>2.3 更重要的发现：实际 ETL 逻辑不在 DF 作业内部</h2>
+<p>三个作业的 726 个 Task，任务类型全部为 <code>REMOTESHELL</code>。</p>
+<p>实际任务内容类似：</p>
+<pre><code>perl /home/odr/etl/01_common/dim_custom_caliber_type.pl ${dt} ${flag} dim_discharge_type</code></pre>
+<pre><code>perl /home/odr/etl/01_common/dws_custom_caliber_type.pl ${dt} ${flag} dws_inp_endocr_d</code></pre>
+<pre><code>perl /home/odr/etl/01_common/ads_custom_caliber_type.pl ${dt} ${flag} ads_endo_inp_d</code></pre>
+<p>其主要调用链路为：</p>
+<figure class="diagram"><div class="node shade"><strong>DF 调度画布</strong><div class="subtext">任务依赖、并发、重试、运行参数</div></div><div class="down">↓</div><div class="node "><strong>DF REMOTESHELL Task</strong><div class="subtext">调用命令、目标表、dt、flag</div></div><div class="down">↓</div><div class="three"><div class="node "><strong>DIM</strong><div class="subtext">Perl 执行入口</div></div><div class="node "><strong>DWS</strong><div class="subtext">Perl 执行入口</div></div><div class="node "><strong>ADS</strong><div class="subtext">Perl 执行入口</div></div></div><div class="down">↓</div><div class="node" style="border:1px dashed #C08A46"><strong>实际加工实现</strong><div class="subtext">Perl / SQL / 口径配置，尚待采集核实</div></div><div class="down">↓</div><div class="node shade"><strong>odr60 目标表</strong></div></figure>
+<p>目前这三个 Excel 的 <code>SQL任务配置</code>、<code>Shell任务配置</code>、<code>任务节点</code> Sheet 均没有实际数据行，调用命令主要存储在 <code>任务</code> Sheet 中。</p>
+<p>因此当前能够采集到的是：</p>
+<div class="table-scroll"><table><thead><tr><th>资产</th><th>当前是否具备</th></tr></thead><tbody><tr><td>原生 Job 配置</td><td>有</td></tr><tr><td>Task 配置</td><td>有</td></tr><tr><td>调度画布及依赖</td><td>有</td></tr><tr><td>Remote Shell 调用命令</td><td>有</td></tr><tr><td>完整源目标表关系</td><td>不完整</td></tr><tr><td>实际加工 SQL</td><td>未取得</td></tr><tr><td>Perl 执行程序</td><td>未取得</td></tr><tr><td>完整目标模型</td><td>不完整</td></tr></tbody></table></div>
+<p>这与 HDW 作业存在本质区别。</p>
+<p><strong>如果仅将 Excel 转成 JSON、拆解 Task 并存储到 Git，实际上只是实现了 ODR 调度与调用配置的资产化，并没有实现完整的数据加工逻辑资产化。</strong></p>
+<h2>2.4 调度画布没有视觉上那么复杂</h2>
+<p>进一步解析调度连线，并排除 ID 为 <code>0</code> 的起始节点关系，得到以下结果：</p>
+<div class="table-scroll"><table><thead><tr><th>作业</th><th>Task 之间的连线</th><th>最长任务链节点数</th><th>内部是否为 DAG</th></tr></thead><tbody><tr><td>DIM</td><td>122</td><td>6</td><td>是</td></tr><tr><td>质量指标</td><td>405</td><td>2</td><td>是</td></tr><tr><td>运营决策</td><td>67</td><td>2</td><td>是</td></tr></tbody></table></div>
+<p>质量指标和运营决策的调度关系主要表现为 DWS 到 ADS 的两级依赖。</p>
+<figure class="diagram"><div class="diagram-label">质量指标作业中的实际依赖示例</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" width="100%" role="img"><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#84909F"/></marker></defs>
+<text x="81" y="17" text-anchor="middle" font-size="12" fill="currentColor" font-weight="600">DWS 加工</text><text x="258" y="17" text-anchor="middle" font-size="12" fill="currentColor" font-weight="600">ADS 加工</text><rect x="3" y="30" width="151" height="29" rx="5" fill="#5285C5" fill-opacity="0.12" stroke="#5285C5" stroke-opacity=".6"/><rect x="185" y="30" width="152" height="29" rx="5" fill="#319A85" fill-opacity="0.12" stroke="#319A85" stroke-opacity=".6"/><text x="78.5" y="48" text-anchor="middle" font-size="10" fill="currentColor">dws_inp_endocr_d</text><text x="261" y="48" text-anchor="middle" font-size="10" fill="currentColor">ads_endo_inp_d</text><path d="M154 44.5 H182" fill="none" stroke="#84909F" marker-end="url(#arr)"/><rect x="3" y="69" width="151" height="29" rx="5" fill="#5285C5" fill-opacity="0.12" stroke="#5285C5" stroke-opacity=".6"/><rect x="185" y="69" width="152" height="29" rx="5" fill="#319A85" fill-opacity="0.12" stroke="#319A85" stroke-opacity=".6"/><text x="78.5" y="87" text-anchor="middle" font-size="10" fill="currentColor">dws_endocr_hrc_d</text><text x="261" y="87" text-anchor="middle" font-size="10" fill="currentColor">ads_endo_hrc_d</text><path d="M154 83.5 H182" fill="none" stroke="#84909F" marker-end="url(#arr)"/><rect x="3" y="108" width="151" height="29" rx="5" fill="#5285C5" fill-opacity="0.12" stroke="#5285C5" stroke-opacity=".6"/><rect x="185" y="108" width="152" height="29" rx="5" fill="#319A85" fill-opacity="0.12" stroke="#319A85" stroke-opacity=".6"/><text x="78.5" y="126" text-anchor="middle" font-size="10" fill="currentColor">dws_outp_immu_d</text><text x="261" y="126" text-anchor="middle" font-size="10" fill="currentColor">ads_immu_outp_d</text><path d="M154 122.5 H182" fill="none" stroke="#84909F" marker-end="url(#arr)"/><rect x="3" y="147" width="151" height="29" rx="5" fill="#5285C5" fill-opacity="0.12" stroke="#5285C5" stroke-opacity=".6"/><rect x="185" y="147" width="152" height="29" rx="5" fill="#319A85" fill-opacity="0.12" stroke="#319A85" stroke-opacity=".6"/><text x="78.5" y="165" text-anchor="middle" font-size="10" fill="currentColor">dws_inp_immu_d</text><text x="261" y="165" text-anchor="middle" font-size="10" fill="currentColor">ads_immu_inp_d</text><path d="M154 161.5 H182" fill="none" stroke="#84909F" marker-end="url(#arr)"/><rect x="3" y="186" width="151" height="29" rx="5" fill="#5285C5" fill-opacity="0.12" stroke="#5285C5" stroke-opacity=".6"/><rect x="185" y="186" width="152" height="29" rx="5" fill="#319A85" fill-opacity="0.12" stroke="#319A85" stroke-opacity=".6"/><text x="78.5" y="204" text-anchor="middle" font-size="10" fill="currentColor">dws_et_triage_d</text><text x="261" y="204" text-anchor="middle" font-size="10" fill="currentColor">ads_et_triage_d</text><path d="M154 200.5 H182" fill="none" stroke="#84909F" marker-end="url(#arr)"/></svg><figcaption>取自 Excel 中的真实调度关系，展示局部依赖，不代表完整画布。</figcaption></figure>
+<p>DIM 作业的依赖层级相对更深，其中存在大量跨维度类型的依赖。</p>
+<p>从 Agent 的角度来说，没有必要每次读取几百个节点的完整画布，只需要能够检索当前目标 Task 及其前驱、后继关系即可。</p>
+<h1>三、从第一性原理出发，重新思考拆解维度</h1>
+<p>ODR 工程资产实际上包含四类相对独立的对象。</p>
+<div class="table-scroll"><table><thead><tr><th>对象</th><th>最小维护粒度</th><th>组织依据</th></tr></thead><tbody><tr><td>加工实现</td><td>Task 对应的加工逻辑</td><td>业务语义、目标表</td></tr><tr><td>原生 Job</td><td>完整 Job</td><td>DF 真实配置</td></tr><tr><td>调度编排</td><td>调度流程</td><td>实际执行依赖</td></tr><tr><td>数据模型</td><td>表</td><td><code>04-models</code> 现有模型体系</td></tr></tbody></table></div>
+<p>这四类对象不应该被强制绑定到同一个目录层级。</p>
+<p>例如，一个内分泌科 ADS 加工 Task：</p>
+<ul><li>研发时，需要找到该 Task 对应的实际加工 SQL。</li><li>模型设计时，需要找到其目标模型。</li><li>测试时，需要找到 DF Task 和前置任务。</li><li>实施时，需要确定其所属原生 Job 和调度流程。</li></ul>
+<p>目录设计的目标，是让 Agent 可以快速找到这些关联资产，而不是把所有信息放在一个巨大的文件中。</p>
+<h1>四、三种目录规划方案</h1>
+<h2>方案 A：按照原生 Job 组织</h2>
+<pre><code>05-etl/
+└── odr/
+    ├── dim-ga2604/
+    ├── quality-indicators/
+    └── operations-ga2612/</code></pre>
+<p>每个目录内保存完整 Excel、JSON、Task 及调度配置。</p>
+<p>优点是简单，完全对应当前 DF 作业，部署方便。</p>
+<p>缺点是无法很好解决 92 个同名目标表的共享维护问题，也不利于 Agent 按照业务专题进行检索。</p>
+<h2>方案 B：完全按照模型层次拆解</h2>
+<pre><code>05-etl/
+└── odr/
+    ├── dim/
+    │   └── ...
+    ├── dws/
+    │   └── ...
+    └── ads/
+        └── ...</code></pre>
+<p>所有 Task 按照 DIM、DWS、ADS 拆分。</p>
+<p>优点是目标表容易定位，符合数据仓库模型习惯。</p>
+<p>缺点是原生 Job 与调度完整性难以表达。同一业务专题的 DWS、ADS 被人为分开，也不符合当前 ETL 设计中 Business First 的原则。</p>
+<h2>方案 C：原生 Job 与业务加工资产分离（推荐）</h2>
+<p>原生 Job 保持完整，加工实现按照业务语义进行细粒度维护，两者通过真实 Job ID、Task ID、目标表关联。</p>
+<figure class="diagram"><div style="text-align:center"><strong style="font-size:19px">05-etl</strong><div class="subtext">统一工程资产</div></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 28" width="100%" role="img"><path d="M160 0 V12 H80 V28 M160 12 H240 V28" stroke="currentColor" stroke-opacity=".35" fill="none"/></svg><div class="comparison"><div class="panel"><strong>原生执行资产</strong><hr><p class="small">完整 Job</p><p class="small">DF 配置快照</p><p class="small">调度节点和关系</p><p class="small">调用参数</p><div class="subtext">面向部署与运行</div></div><div class="panel"><strong>细粒度加工资产</strong><hr><p class="small">DIM 加工</p><p class="small">共享 DWS / ADS</p><p class="small">质量指标专用加工</p><p class="small">运营决策专用加工</p><div class="subtext">面向研发与复用</div></div></div><div class="node shade small">通过 Job ID / Task ID / 目标表建立关联</div></figure>
+<div class="table-scroll"><table><thead><tr><th>对比维度</th><th>A：Job 优先</th><th>B：模型层优先</th><th>C：分离组织</th></tr></thead><tbody><tr><td>原生配置完整性</td><td>好</td><td>较差</td><td>好</td></tr><tr><td>部署便利性</td><td>好</td><td>较差</td><td>好</td></tr><tr><td>Agent 检索</td><td>一般</td><td>较好</td><td>好</td></tr><tr><td>细粒度研发</td><td>一般</td><td>好</td><td>好</td></tr><tr><td>共享资产复用</td><td>较差</td><td>较好</td><td>好</td></tr><tr><td>调度维护</td><td>好</td><td>较差</td><td>好</td></tr><tr><td>初期实施成本</td><td>低</td><td>中</td><td>中</td></tr><tr><td>长期适用性</td><td>一般</td><td>一般</td><td>好</td></tr></tbody></table></div>
+<p>方案 C 更符合 Haven 同时服务于数据研发、现场实施及知识复用的建设目标。</p>
+<h1>五、推荐的 05-etl 目录结构</h1>
+<h2>5.1 总体规划</h2>
+<pre><code>05-etl/
+├── hdw/
+├── lake/
+│
+├── odr/
+│   ├── README.md
+│   │
+│   ├── jobs/
+│   │   ├── catalog.md
+│   │   ├── dim-ga2604/
+│   │   ├── quality-indicators/
+│   │   └── operations-ga2612/
+│   │
+│   ├── dim/
+│   ├── dws/
+│   └── ads/
+│
+├── quality-indicators/
+│   ├── ods/
+│   ├── specialty-qc/
+│   └── ...
+│
+├── operations/
+│   └── ...
+│
+└── schedules/</code></pre>
+<div class="table-scroll"><table><thead><tr><th>目录</th><th>职责</th></tr></thead><tbody><tr><td><code>odr/jobs/</code></td><td>三个大型原生 Job 及其内部调度</td></tr><tr><td><code>odr/dim/</code></td><td>维度表加工实现</td></tr><tr><td><code>odr/dws/</code></td><td>已核实的共享 DWS 加工实现</td></tr><tr><td><code>odr/ads/</code></td><td>已核实的共享 ADS 加工实现</td></tr><tr><td><code>quality-indicators/</code></td><td>质量指标专用加工实现</td></tr><tr><td><code>operations/</code></td><td>运营决策专用加工实现</td></tr><tr><td><code>schedules/</code></td><td>独立或跨 Job 调度流程</td></tr></tbody></table></div>
+<p>这里的 <code>odr/jobs/</code> 是针对当前大型混合业务 Job 增加的原生资产归档入口。</p>
+<p>它并不改变原来按照业务目的组织加工逻辑的设计原则。现有 <code>odr/dws</code>、<code>odr/ads</code> 也不需要推翻。</p>
+<p>以上是目标结构，不需要提前创建没有实际资产的空目录。</p>
+<h2>5.2 单个大型 Job 的内部组织</h2>
+<p>以质量指标口径前置作业为例：</p>
+<pre><code>05-etl/odr/jobs/quality-indicators/
+├── README.md
+├── 质量指标_口径前置_20261209.xlsx
+├── job.json
+├── catalog.md
+└── schedule.json</code></pre>
+<div class="table-scroll"><table><thead><tr><th>文件</th><th>职责</th></tr></thead><tbody><tr><td><code>README.md</code></td><td>作业用途、执行机制、适用条件及必要限制</td></tr><tr><td><code>*.xlsx</code></td><td>DF 原生导出配置，经敏感信息检查</td></tr><tr><td><code>job.json</code></td><td>完整结构化作业配置快照</td></tr><tr><td><code>catalog.md</code></td><td>Task 检索入口</td></tr><tr><td><code>schedule.json</code></td><td>从原生配置提取的可机器读取调度视图</td></tr></tbody></table></div>
+<p>如果现有 <code>job.json</code> 格式已经包含完整调度，<code>schedule.json</code> 应当是派生视图，而不是另一份需要独立人工维护的配置；也可以直接使用工具查询 Job JSON，不必强制生成单独文件。</p>
+<p>同样，暂时不建议将 726 个 Task 全部强制拆成 726 个 JSON 文件。</p>
+<h2>5.3 catalog.md 如何设计</h2>
+<p>目录清单的主要使用者是 Agent，因此只记录能够帮助定位、研发、测试和实施的内容。</p>
+<p>例如质量指标作业的部分内容：</p>
+<div class="table-scroll"><table><thead><tr><th>Task</th><th>目标表</th><th>类型</th><th>业务语义</th><th>前置 Task</th></tr></thead><tbody><tr><td><code>ads_endo_inp_d</code></td><td><code>odr60.ads_endo_inp_d</code></td><td>ADS</td><td>内分泌科住院汇总</td><td><code>dws_inp_endocr_d</code></td></tr><tr><td><code>ads_endo_hrc_d</code></td><td><code>odr60.ads_endo_hrc_d</code></td><td>ADS</td><td>内分泌科人力资源</td><td><code>dws_endocr_hrc_d</code></td></tr><tr><td><code>dws_inp_endocr_d</code></td><td><code>odr60.dws_inp_endocr_d</code></td><td>DWS</td><td>内分泌科住院出院</td><td>—</td></tr><tr><td><code>dws_endocr_hrc_d</code></td><td><code>odr60.dws_endocr_hrc_d</code></td><td>DWS</td><td>内分泌科人力资本</td><td>—</td></tr></tbody></table></div>
+<p>正式清单还应保留真实 Task ID，待实际加工脚本采集完成后增加相应文件链接。</p>
+<p>表中的无前置关系，仅指当前作业画布内部没有相应前驱，不代表没有外部数据依赖。</p>
+<p>不需要在 catalog 中增加目标 schema 汇总、任务类型占比、节点数量排名等统计信息。这些不是 Agent 执行任务所需的知识。</p>
+<h1>六、实际加工逻辑如何拆解</h1>
+<p>这是整个 ODR 规划中最有价值的部分。</p>
+<h2>6.1 DIM 加工</h2>
+<p>DIM 属于相对稳定的基础维度加工，可以按业务语义组织。</p>
+<p>根据现有 Task 名称，可以识别出医院、科室、手术、检验、医技、不良事件、医保、药品等维度类别。</p>
+<p>候选目录：</p>
+<pre><code>05-etl/odr/dim/
+├── hospital/
+├── department/
+├── medical/
+├── laboratory/
+├── operation/
+├── medicine/
+├── medical-insurance/
+└── ...</code></pre>
+<p>获得实际加工脚本后，例如：</p>
+<pre><code>05-etl/odr/dim/department/
+├── dim_dept.sql
+├── dim_dept_lvl1.sql
+├── dim_dept_lvl2.sql
+└── dim_dept_x_ward.sql</code></pre>
+<p>这里的 SQL 文件是目标设计示例，并非已从现有 Excel 中取得的脚本。</p>
+<p>如果实际加工实现不是单独 SQL，而是依赖 Perl 程序与口径配置共同完成，应保留其真实实现形式，不强行转换为 SQL。</p>
+<h2>6.2 DWS 和 ADS 共享加工</h2>
+<p>对已经核实可共享的加工逻辑，按照稳定业务域进行组织。</p>
+<pre><code>05-etl/odr/
+├── dws/
+│   ├── inpatient/
+│   ├── outpatient/
+│   ├── operation/
+│   ├── medical-technology/
+│   └── ...
+└── ads/
+    ├── inpatient/
+    ├── outpatient/
+    ├── operation/
+    └── ...</code></pre>
+<p>例如在运营决策与质量指标两个 Job 中都出现的 <code>dws_inp_encounter_d</code>，如果后续核实两者加工逻辑和参数语义一致，就只维护一份实际实现。</p>
+<figure class="diagram"><div class="comparison" style="margin:0"><div class="node "><strong>质量指标 Job</strong><div class="subtext">保留原生 Task ID</div></div><div class="node "><strong>运营决策 Job</strong><div class="subtext">保留原生 Task ID</div></div></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 42" width="100%" role="img"><path d="M80 0 V15 H240 V0 M160 15 V38 M155 32 L160 39 L165 32" stroke="#319A85" stroke-width="1.7" fill="none"/></svg><div class="node"><strong>共享加工实现</strong><div class="small">dws_inp_encounter_d</div><div class="subtext">仅在实际实现等价性核实后合并维护</div></div></figure>
+<p>两个 Job 可以分别引用同一份工程资产，但这不意味着现场必须同时执行两个写入相同目标表的 Task。实施时还应核实是否存在重复加工、覆盖及增量水位冲突。</p>
+<h2>6.3 质量指标专用加工</h2>
+<p>质量指标专用加工继续沿用当前业务领域优先的设计。</p>
+<p>以内分泌科为例：</p>
+<pre><code>05-etl/quality-indicators/
+└── specialty-qc/
+    └── 内分泌专业/
+        ├── dws_inp_endocr_d.sql
+        ├── dws_endocr_hrc_d.sql
+        ├── ads_endo_inp_d.sql
+        └── ads_endo_hrc_d.sql</code></pre>
+<p>同一专题的 DWS 和 ADS 可以放在一起，不需要强制再拆出 <code>dws/</code> 和 <code>ads/</code> 两级子目录。</p>
+<p>这样 Agent 研发某个专科指标时，可以在同一个业务语义目录下找到对应的加工实现。</p>
+<figure class="diagram"><div class="subtext">以某个专科指标的研发为例</div><div class="flowrow"><div class="node shade small">01-policies</div><div class="muted">→</div><div class="node small" style="text-align:left">政策原文与要求</div></div><div class="down" style="width:108px">↓</div><div class="flowrow"><div class="node shade small">02-indicators</div><div class="muted">→</div><div class="node small" style="text-align:left">指标定义及业务规则</div></div><div class="down" style="width:108px">↓</div><div class="flowrow"><div class="node shade small">04-models</div><div class="muted">→</div><div class="node small" style="text-align:left">相关 DWS / ADS 模型</div></div><div class="down" style="width:108px">↓</div><div class="flowrow"><div class="node shade small">05-etl</div><div class="muted">→</div><div class="node small" style="text-align:left">专科加工 SQL 及 DF Task</div></div><div class="down" style="width:108px">↓</div><div class="flowrow"><div class="node shade small">06-bi</div><div class="muted">→</div><div class="node small" style="text-align:left">指标技术口径及画布</div></div></figure>
+<p>这与整个 Workspace 的业务知识资产化设计保持一致。</p>
+<h1>七、复杂调度画布该如何处理</h1>
+<h2>7.1 不应直接拆成多个独立调度 Job</h2>
+<p>例如质量指标作业虽然有 513 个 Task，但现阶段不建议直接拆为内分泌科 Job、急诊 Job、重症医学 Job 等几十个独立 Job。</p>
+<p>原因在于这种拆分已经不是文件组织优化，而是运行架构改造，会涉及任务依赖、跨 Job 调度、并发控制、变量作用域、失败重试、数据水位及现场升级兼容。</p>
+<p>这些都需要有真实工程收益和运行验证后才能调整。</p>
+<h2>7.2 将调度画布转化为结构化依赖</h2>
+<p>Agent 真正需要理解的是调度节点和依赖关系，而不是所有节点在画布上的坐标。</p>
+<p>完整画布坐标应继续保存在原生配置中；Agent 使用的依赖关系可以从原生配置中提取。</p>
+<p>例如：</p>
+<pre><code>{
+  "task": "ads_endo_inp_d",
+  "job_id": "2236910476771200",
+  "schedule_id": "530700480200704",
+  "depends_on": [
+    "dws_inp_endocr_d"
+  ]
+}</code></pre>
+<p>这是便于说明的简化视图，正式数据还需要保留真实调度节点 ID、Task ID 和原生依赖类型。</p>
+<p>值得注意的是，本次分析已经发现部分调度任务存在与集成 Task 不同的脚本覆盖内容。因此不能仅保留 Task 的原始调用命令，而忽略调度侧的实际执行配置。</p>
+<h2>7.3 Agent 按照实际任务检索局部依赖</h2>
+<p>例如需要修改 <code>ads_inp_admission_d</code>，可以根据现有运营决策作业的调度关系，取得以下局部画布：</p>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 175" width="100%" role="img"><rect x="4" y="10" width="158" height="48" rx="7" fill="#5285C5" fill-opacity=".12" stroke="#5285C5" stroke-opacity=".6"/><rect x="178" y="10" width="158" height="48" rx="7" fill="#5285C5" fill-opacity=".12" stroke="#5285C5" stroke-opacity=".6"/><text x="83" y="29" font-size="10.5" text-anchor="middle" fill="currentColor">dws_inp_encounter_d</text><text x="83" y="44" font-size="10" text-anchor="middle" fill="currentColor">住院就诊</text><text x="257" y="29" font-size="10.5" text-anchor="middle" fill="currentColor">dws_inp_record_d</text><text x="257" y="44" font-size="10" text-anchor="middle" fill="currentColor">住院记录</text><path d="M83 58 V81 H257 V58 M170 81 V103 M165 97 L170 104 L175 97" stroke="#84909F" stroke-width="1.5" fill="none"/><rect x="82" y="107" width="176" height="57" rx="7" fill="#319A85" fill-opacity=".13" stroke="#319A85"/><text x="170" y="128" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">ads_inp_admission_d</text><text x="170" y="147" font-size="11" text-anchor="middle" fill="currentColor">待研发 Task</text></svg><figcaption>真实调度依赖示例：Agent 按影响范围读取局部子图。</figcaption></figure>
+<p>不需要将整个 513 节点的画布放入 Agent Context。</p>
+<p>从 AI-Native 的角度来看，画布是可视化视图，节点、依赖和实际加工实现才是需要检索的核心工程资产。</p>
+<h1>八、对现有研发工作流的影响</h1>
+<p>对于 HDW 和 ODR，需要允许不同类型的实际研发机制。</p>
+<figure class="diagram"><div class="comparison" style="margin:0"><div style="text-align:center"><strong>HDW 研发</strong><div style="height:8px"></div><div class="node small">定位 DF Task</div><div class="down">↓</div><div class="node small">修改 SQL / Mapping</div><div class="down">↓</div><div class="node small">DF 原生应用</div><div class="down">↓</div><div class="node small">Task 测试</div><div class="down">↓</div><div class="node small">原生 Job 导出</div><div class="down">↓</div><div class="node small">Git Commit</div></div><div style="text-align:center"><strong>ODR 研发</strong><div style="height:8px"></div><div class="node small">定位 DF Task</div><div class="down">↓</div><div class="node small">定位实际 Perl / SQL</div><div class="down">↓</div><div class="node small">修改加工实现</div><div class="down">↓</div><div class="node small">应用并执行测试</div><div class="down">↓</div><div class="node small">同步受影响配置</div><div class="down">↓</div><div class="node small">Git Commit</div></div></div></figure>
+<p>两者应该共用研发工程化的总体流程，而不是分别建设两套 Agent。</p>
+<p>不过，ODR 的实际加工逻辑不完全受 DF 管理，因此现有 <code>df-etl-development</code> Skill 是否能够覆盖完整 ODR 研发，需要通过实际执行机制验证。</p>
+<p>目前不建议提前设计新的 ODR Agent 或复杂的脚本管理平台。</p>
+<h1>九、建议实施步骤</h1>
+<ol class="steps"><li><strong>第一阶段：原生作业资产化</strong><p>将三个 Job 归档到 <code>05-etl/odr/jobs/</code>，保留 references 原始文件，提取 Job ID、Task ID、目标表、调用命令及调度依赖。</p><p>不改变现有 DF 作业和调度。</p></li>
+<li><strong>第二阶段：采集实际加工实现</strong><p>核实 <code>/home/odr/etl/</code> 下的实际程序、SQL、配置，以及 Perl 如何根据目标表名称定位加工逻辑。</p><p>这是当前最重要的工程缺口。</p></li>
+<li><strong>第三阶段：加工资产语义化拆解</strong><p>根据真实实现，将 DIM、共享 DWS / ADS、质量指标专用加工、运营决策专用加工归入相应目录。</p><p>核实 92 个同名目标表的实现是否等价，再决定是否共享维护。</p></li>
+<li><strong>第四阶段：验证 ODR 研发小闭环</strong><p>选择一个真实的 DWS → ADS 加工链路，验证检索、修改、应用、执行、结果检查、配置同步和 Git 提交的完整流程。</p></li>
+<li><strong>第五阶段：按实际需求优化物理调度</strong><p>只有确实出现运行效率、实施选型、故障隔离等问题时，才考虑将大型 Job 拆成多个独立运行 Job。</p></li></ol>
+<h1>十、需要注意的现有问题</h1>
+<p>本次实际读取 Excel 还发现以下问题，需要在迁移前处理或明确状态。</p>
+<div class="table-scroll"><table><thead><tr><th>问题</th><th>建议</th></tr></thead><tbody><tr><td>原生导出包含环境地址、账户及疑似明文凭据</td><td>不继续复制传播，检查并脱敏；如为真实有效凭据，应轮换</td></tr><tr><td>92 个同名目标表</td><td>核实共享实现及重复执行风险</td></tr><tr><td>DIM 的任务表信息只有 1 条</td><td>不能据此认定 DIM 模型完整</td></tr><tr><td>质量指标的任务表信息只有 4 条</td><td>需要补充实际目标模型及血缘</td></tr><tr><td>三个 Job 的实际加工 SQL 均未取得</td><td>补充外部程序及脚本采集</td></tr><tr><td>调度导出状态均为未上线</td><td>不代表现场实际运行状态，需要核实</td></tr><tr><td>运营决策调度 Cron 为空</td><td>需要核实实际触发方式</td></tr></tbody></table></div>
+<p>本次分析已核实三个 Excel 的配置数据及内部依赖，但未连接实际 DF 运行环境，也未读取服务器上的 Perl 和 SQL 实现，因此不能认定共享逻辑已经等价，或者当前作业可以直接部署。</p>
+<h1>十一、最终建议</h1>
+<p>我认为本次最应该解决的不是将三个大型 ODR 作业拆成几十个小作业，而是建立三个相互独立的资产组织粒度。</p>
+<figure class="diagram"><div class="feature"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5v8l-9 5-9-5V8Z M3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"/></svg></div><div><strong>Job 完整化</strong><div class="muted small">原生配置、部署、发版完整保留。</div></div></div><div class="feature"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6 M10 12l-3 3 3 3m4-6 3 3-3 3"/></svg></div><div><strong>Task 细粒度化</strong><div class="muted small">实际加工实现可以独立检索、研发、测试和复用。</div></div></div><div class="feature"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h7.5V14M6.5 10v7.5H14"/></svg></div><div><strong>调度结构化</strong><div class="muted small">完整保留原生画布，支持 Agent 检索局部依赖。</div></div></div></figure>
+<p>从 KISS、YAGNI 原则出发，当前可以先实施第一阶段，暂不进行物理调度拆分、不增加 Registry、不建设新的编排引擎、不强制生成数百个独立配置文件。</p>
+<p><strong>本次仅完成分析与设计，没有修改 GitHub 仓库。</strong> 建议下一步先完成三个原生 Job 的资产归档和实际加工脚本采集，再根据真实资产确定最终的细粒度目录，而不是现在就一次性规划所有业务子目录。</p></article></main></body></html>
