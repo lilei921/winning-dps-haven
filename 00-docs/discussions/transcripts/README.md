@@ -50,3 +50,4 @@
 | 45 | 四个核心执行场景与资产双向流动 | — | [HTML](45-2026-12-09-asset-deployment-and-feedback.html)（原问答 HTML 归档；卡片静态还原，原 SVG 坐标及文字保留） | 5 | 6 |
 | 46 | ODR 作业拆解与工程资产规划 | — | [HTML](46-2026-12-10-odr-job-decomposition-and-etl-assets.html)（原问答 HTML 归档；卡片及条形图静态还原，原 SVG 坐标及文字保留） | 5 | 11 |
 | 47 | ETL 资产 AI-Native 化与数据研发工程化设计 | — | [HTML](47-2026-12-10-etl-as-code-and-ai-native-engineering.html)（原问答 HTML 归档；卡片及条形图静态还原，原 SVG 坐标及文字保留，Mermaid 原定义保留） | 2 | 14 |
+| 48 | DF Native DTO JSON 作为 ETL 工程源码 | — | [HTML](48-2026-12-10-df-native-dto-etl-source.html)（原问答 HTML 归档；卡片、目录树及条形图静态还原，原 SVG 坐标及文字保留，文件引用保留来源及行号） | 3 | 9 |
