@@ -8,7 +8,7 @@
 | --- | --- |
 | [lake/](lake/README.md) | 业务系统入湖作业，分为 [5x/](lake/5x/) 和 [winex/](lake/winex/) |
 | [hdw/](hdw/README.md) | HDW 集成作业，按目标数据库分为 [gp/](hdw/gp/)（Greenplum）和 [mssql/](hdw/mssql/)（SQL Server） |
-| [quality-indicators/](quality-indicators/README.md) | 质量指标专用加工，包括 [共用 ODS](quality-indicators/ods/README.md) 和 [专科质控](quality-indicators/specialty-qc/README.md) |
+| [quality-indicators/](quality-indicators/README.md) | 质量指标专用加工，按目标数据库组织；[gp/ods/](quality-indicators/gp/ods/README.md) 共用 ODS、[gp/specialty-qc/](quality-indicators/gp/specialty-qc/README.md) 专科质控 |
 | [odr/](odr/) | 通用及共享 ODR 加工作业 |
 | [schedules/](schedules/) | 独立调度流 |
 

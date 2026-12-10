@@ -194,7 +194,7 @@
 
 来源：
 - DF 作业快照（WiNEX-患者信息，原登记 V1.0）：[WiNEX-患者信息作业](../../../../../05-etl/hdw/gp/winex/WiNEX-患者信息/README.md)，提取基线 Commit `d09b5b4`。
-- DF 作业快照（原 unknown 批次）：[winex_batch1](../../../../../05-etl/quality-indicators/ods/gp/ods_win60/winex_batch1/winex_batch1_20261201.json)，提取基线 Commit `9354b49`，原始 Excel `winex_batch1_20261201174934.xlsx`。
+- DF 作业快照（原 unknown 批次）：[winex_batch1](../../../../../05-etl/quality-indicators/gp/ods/ods_win60/winex_batch1/winex_batch1_20261201.json)，提取基线 Commit `9354b49`，原始 Excel `winex_batch1_20261201174934.xlsx`。
 - WxP 模型设计器元数据（早期单表查询）：2026-12-01 经 wxp-mcp 查询，含 PERSON_MERGE_FILE、ENIS_PATIENT_INFO。
 - WxP 模型设计器元数据（模块采集）：2026-12-07 经 wxp-mcp `table_analysis` 采集 WiNEX HIS 模块 2 个画布；画布与模块归属由 `model_analyze.context` 确认。
 

@@ -500,7 +500,7 @@ flowchart TD
 | 4 · 多现场复用验证 | 多系统、厂商、版本的选型、适配、独立验证及持续回流；图谱承接能力与授权验证后，验证受控写入、知识服务及实际后续复用 |
 | 5 · 规模化推广 | 按实际业务需求扩大专题、应用场景及自动化覆盖 |
 
-建设重点可交叉推进，不是固定流水线。知识体系先独立设计与验证，再以真实需求驱动 BI 知识图谱平台能力承接；不以正式对接完成作为当前研发和实施的前置条件，也不预设资产迁移或具体接口。代表性案例见 [12 最小闭环](12-policy-indicator-lifecycle.md#6-最小闭环神经系统专业)、[政策](../../01-policies/quality-indicators/national/03-specialty-qc/README.md)、[指标](../../02-indicators/quality-indicators/specialty-qc/神经系统专业/README.md)、[ETL](../../05-etl/quality-indicators/specialty-qc/神经系统专业/)。实际审批、运行验证及效能数据仍待实证；汇报示例不作为医院真实证据。
+建设重点可交叉推进，不是固定流水线。知识体系先独立设计与验证，再以真实需求驱动 BI 知识图谱平台能力承接；不以正式对接完成作为当前研发和实施的前置条件，也不预设资产迁移或具体接口。代表性案例见 [12 最小闭环](12-policy-indicator-lifecycle.md#6-最小闭环神经系统专业)、[政策](../../01-policies/quality-indicators/national/03-specialty-qc/README.md)、[指标](../../02-indicators/quality-indicators/specialty-qc/神经系统专业/README.md)、[ETL](../../05-etl/quality-indicators/gp/specialty-qc/神经系统专业/)。实际审批、运行验证及效能数据仍待实证；汇报示例不作为医院真实证据。
 
 ## 十一、专项设计索引
 

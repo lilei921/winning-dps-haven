@@ -34,7 +34,7 @@ winning-5x：Sheet JSON；winning-60：Sheet JSON。保留原有格式、真实�
 
 ## 适配与验证
 
-物理读写表、模型补充范围及未核实项以各 Job 表依赖清单为准。业务定义见 [02-indicators](../../../../02-indicators/)，源系统知识见 [03-sources](../../../../03-sources/)，仓库模型见 [04-models](../../../../04-models/)。
+物理读写表、模型补充范围及未核实项以各 Job 表依赖清单为准。业务定义见 [02-indicators](../../../../../02-indicators/)，源系统知识见 [03-sources](../../../../../03-sources/)，仓库模型见 [04-models](../../../../../04-models/)。
 
 迁移基线：`4bc09f9236fea62e78533c10927d7fe99f430364`。原始目录：[门诊管理专业_5X](https://github.com/lilei921/winning-dps-reef/tree/4bc09f9236fea62e78533c10927d7fe99f430364/05-etl/label-prep/specialty-qc/%E9%97%A8%E8%AF%8A%E7%AE%A1%E7%90%86%E4%B8%93%E4%B8%9A_5X)、[门诊管理_60](https://github.com/lilei921/winning-dps-reef/tree/4bc09f9236fea62e78533c10927d7fe99f430364/05-etl/label-prep/specialty-qc/%E9%97%A8%E8%AF%8A%E7%AE%A1%E7%90%86_60)。原 Excel、JSON、SQL 按原 Blob 移动；迁移前逐一核对 SQL 与 JSON 内嵌脚本文本完全一致。未执行 SQL、未连接 DF 或数据库，不代表兼容性、业务口径和实际部署已验收。日常 SQL 研发以独立脚本为入口，应用到 DF 验证后重新导出并核对配置快照。
 

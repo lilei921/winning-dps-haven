@@ -12,4 +12,4 @@
 | [癫痫政策影响分析](../癫痫政策影响分析.md) | 20 项政策条款与复合、分子、分母编码映射及 NEU-EPI-06 静态追溯，非审批结论 |
 | [历史专业校验](../validation.md)、[拆分静态校验](validation.md) | 历史报告及本次结构验证分别表达 |
 
-下游：[标签前置 ETL](../../../../../05-etl/quality-indicators/specialty-qc/神经系统专业/neu_qctag_inp_ep_cse/)；[专业入口](../README.md)；[共享语义](../../../../semantics/)；[解析规范](../../../../standards/)。实际模型契约、源系统适用条件、业务审批及真实数据验证仍需按任务完成。
+下游：[标签前置 ETL](../../../../../05-etl/quality-indicators/gp/specialty-qc/神经系统专业/neu_qctag_inp_ep_cse/)；[专业入口](../README.md)；[共享语义](../../../../semantics/)；[解析规范](../../../../standards/)。实际模型契约、源系统适用条件、业务审批及真实数据验证仍需按任务完成。

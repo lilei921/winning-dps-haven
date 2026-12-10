@@ -225,15 +225,9 @@ flowchart LR
 │   └── ads/
 ├── quality-indicators/
 │   ├── README.md
-│   ├── ods/
-│   ├── resource-operation/    # 按实际资产建立
-│   ├── service-quality-safety/ # 按实际资产建立
-│   ├── hospital-assessment/   # 仅评审专用加工（如确有需要）
-│   ├── specialty-qc/
-│   ├── medical-technology/
-│   ├── single-disease/
-│   ├── core-systems/
-│   └── hospital-management/
+│   └── gp/                  # MSSQL 有实际资产时建立
+│       ├── ods/
+│       └── specialty-qc/    # 其他业务领域按实际资产建立
 ├── operations/
 ├── performance-assessment/
 └── schedules/
@@ -244,15 +238,15 @@ flowchart LR
 | lake/ | 业务系统 → 数据湖；公版体系 → 实际来源系统（按需）→ Job |
 | hdw/ | 业务系统或湖 → HDW；目标数据库（GP / MSSQL）→ 公版集成类别 → Job |
 | odr/dws/、odr/ads/ | HDW 及真实依赖 → 通用或跨业务板块共享 ODR 加工；只维护一份 |
-| quality-indicators/ods/ | 质量指标共用源数据准备：业务系统 → 独立标签前置 ODS；保留原生同步 Job 或实际导出批次 |
-| quality-indicators/<业务领域>/<专题>/ | 质量指标专用加工，包括标签前置、DWS、ADS 等实际实现；按稳定业务专题组织 |
+| quality-indicators/<目标数据库>/ods/ | 质量指标共用源数据准备：业务系统 → 独立标签前置 ODS；保留原生同步 Job 或实际导出批次 |
+| quality-indicators/<目标数据库>/<业务领域>/<专题>/ | 质量指标专用加工，包括标签前置、DWS、ADS 等实际实现；按稳定业务专题组织 |
 | operations/ | 运营决策专用加工 |
 | performance-assessment/ | 公立医院绩效考核专用加工 |
 | schedules/ | 独立或跨 Job / 领域的 DF 调度定义，引用实际 Job |
 
 #### 6.1.1 归属与业务链路
 
-按作业为何存在、所服务的稳定业务目标决定归属，不因目标表写入 HDW 或 ODR 就归入同名 ETL 目录。患者、就诊、医嘱等基础集成仍归 hdw；通用住院就诊宽表等共享加工归 odr；神经系统质控专用 ADS 归 quality-indicators/specialty-qc/神经系统专业/；运营成本分析专用 ADS 和国考专用 ADS 分别归 operations 与 performance-assessment。共享加工只维护一次，下游引用；真实跨板块复用后再评估提升为公共能力，不因潜在复用提前抽象。暂不增加 shared/ 包装层。
+按作业为何存在、所服务的稳定业务目标决定归属，不因目标表写入 HDW 或 ODR 就归入同名 ETL 目录。患者、就诊、医嘱等基础集成仍归 hdw；通用住院就诊宽表等共享加工归 odr；神经系统质控专用 ADS 归 quality-indicators/gp/specialty-qc/神经系统专业/；运营成本分析专用 ADS 和国考专用 ADS 分别归 operations 与 performance-assessment。共享加工只维护一次，下游引用；真实跨板块复用后再评估提升为公共能力，不因潜在复用提前抽象。暂不增加 shared/ 包装层。
 
 ```mermaid
 flowchart TD
@@ -279,19 +273,21 @@ flowchart TD
 
 #### 6.1.2 质量指标业务域
 
-quality-indicators 的业务分类与 02-indicators/quality-indicators 的七个业务知识领域保持语义协同；医院评审是跨领域应用入口。ETL 按实际加工契约组织，不强制镜像指标目录或预建空目录。共用标签前置 ODS 放在 quality-indicators/ods/，由各专题引用，不在每个专业重复同步；如果经核实变为跨板块通用同步再调整公共归属。标签前置是加工类型，按实际业务归属组织，不单设全局一级目录或统一 label-prep/ 包装层。
+quality-indicators 的业务分类与 02-indicators/quality-indicators 的七个业务知识领域保持语义协同；医院评审是跨领域应用入口。ETL 按实际加工契约组织，不强制镜像指标目录或预建空目录。共用标签前置 ODS 放在 quality-indicators/<目标数据库>/ods/，由各专题引用，不在每个专业重复同步；如果经核实变为跨板块通用同步再调整公共归属。标签前置是加工类型，按实际业务归属组织，不单设全局一级目录或统一 label-prep/ 包装层。
 
-专题仅有一种实际加工资产时直接维护 Job、Task；出现多种成组加工资产且有组织收益时，再在专题内按 label-prep/、dws/、ads/ 等实际加工类型细分。业务板块 → 业务领域 → 业务专题 → 加工类型（按需）→ Task / Job / SQL。保留第 3 节 Task 优先方案及 Job 原生边界。未出现真实资产的领域或加工类型不预建空目录。
+专题仅有一种实际加工资产时直接维护 Job、Task；出现多种成组加工资产且有组织收益时，再在专题内按 label-prep/、dws/、ads/ 等实际加工类型细分。业务板块 → 目标数据库 → 业务领域 → 业务专题 → 加工类型（按需）→ Task / Job / SQL。保留第 3 节 Task 优先方案及 Job 原生边界。未出现真实资产的领域或加工类型不预建空目录。
 
 国家基线与地方 Overlay 的业务适用规则仍由设计 08、09 维护。完全沿用国家口径时复用 ETL；仅改变评价阈值通常不修改 ETL；仅修改 BI 统计范围且下游能满足时在 BI 配置处理；新增标签或真实计算语义差异按需增加 Task、扩展或维护并行实现。政策来源、业务语义差异与源系统兼容差异分别表达，不按国家/省份复制全套作业。
 
 DIM 是模型类别，不自动建立 ETL 层；实际维表加工归真实 Job 所属场景。不为了目录对称性创建空目录。
 
-#### 6.1.3 HDW、Lake 与共用 ODS 工程资产
+#### 6.1.3 HDW、Lake 与质量指标工程资产
+
+ETL 工程资产先按稳定的加工目的与业务领域确定归属。当目标数据库构成明确的实现、研发验证和现场实施边界时，优先按目标数据库组织，再按实际业务专题、集成类别及 Job / Task 组织；业务语义、模型契约与共享知识仍由各专业统一维护。
 
 HDW 工程资产优先按稳定的实施选型条件组织：现场 HDW 目标数据库已确定，先选 gp/（Greenplum）或 mssql/（SQL Server），再选 5x、5x-winex、winex、upload 或确有资产的 non-standard，最后按实际 Job / Task 检索和复用。两种数据库是平等工程实现；业务定义、源系统知识和目标模型仍分别由原专业归属维护，不重复定义，不预设继承、方言转换或代码生成。原业务分类可保留在清单中，不强制增加目录层级。
 
-质量指标共用 ODS 同步按目标数据库 → 目标 schema → 实际 DF Job 组织（如 `quality-indicators/ods/gp/ods_win60/winex_batch1/`）。每种目标数据库维护一份 `catalog.md`，记录真实 Job 名称、ID、源目标 schema 和原生导出入口；不按 HDW 公版组合或指标专业复制 ODS Job。目标 schema 是物理模型边界，不证明源系统兼容性或作业可替代性。现场根据实际表依赖、系统版本及环境选择最小必要的 Job / Task；只建立实际存在的数据库实现。原生 Excel、结构化配置及依赖按采集版本一致性管理，未核实的新旧快照不得混同。当前入口见 [质量指标 ODS](../../05-etl/quality-indicators/ods/README.md)。
+质量指标工程资产先按目标数据库组织（GP / MSSQL，仅建立真实实现），再按共用 ODS 与实际业务领域组织；同一数据库下的共用 ODS 只维护一次，专科质控保留 Task 优先的来源系统适配。共用 ODS 同步按目标数据库 → ods → 目标 schema → 实际 DF Job 组织（如 `quality-indicators/gp/ods/ods_win60/winex_batch1/`）。每种目标数据库维护一份 `catalog.md`，记录真实 Job 名称、ID、源目标 schema 和原生导出入口；不按 HDW 公版组合或指标专业复制 ODS Job。目标 schema 是物理模型边界，不证明源系统兼容性或作业可替代性。现场根据实际表依赖、系统版本及环境选择最小必要的 Job / Task；只建立实际存在的数据库实现。原生 Excel、结构化配置及依赖按采集版本一致性管理，未核实的新旧快照不得混同。当前入口见 [质量指标 ODS](../../05-etl/quality-indicators/gp/ods/README.md)。
 
 Lake 管理业务系统入湖，按 5x、winex 公版体系优先，按实际来源系统及 Job 组织；当前 WiNEX 只有一个入湖 Job，直接归档，实际拆分后再按系统细分。湖 → HDW 仍属 HDW，入湖与标签前置 ODS 不混同。
 
@@ -308,7 +304,7 @@ hdw/gp/winex/WiNEX-患者信息/
 
 原文件名、真实 Job 名称和 ID 保留，不以目录名修改 DF 配置。已有 SQL、映射及依赖说明按需就近保存。独立调度引用实际执行的 Job，按输入就绪和真实前驱组织，不预设所有任务必须经过 ODS 或 HDW。
 
-### 6.2 专科质控：业务优先、Task 集中
+### 6.2 专科质控：同数据库内按专题、Task 集中
 
 #### 6.2.1 多源系统组合
 
@@ -318,12 +314,12 @@ Winning 5X、60 在专科质控中是公司级系统组合基线，涵盖多个�
 
 #### 6.2.2 专题内部组织
 
-简单专题仍可按单 Job 直接保存完整配置与 SQL；存在多个兼容实现且需要横向 Review 时，采用 **业务专题 → Task / 目标加工逻辑 → 系统组合 SQL**，同时保留原生 Job 配置的归档边界。
+简单专题仍可按单 Job 直接保存完整配置与 SQL；存在多个兼容实现且需要横向 Review 时，采用 **目标数据库内的业务专题 → Task / 目标加工逻辑 → 系统组合 SQL**，同时保留原生 Job 配置的归档边界。
 
 以仓库已有神经系统专业 5X、60 两份 Job、五个同名 SQL 为例，目标结构：
 
 ```text
-05-etl/quality-indicators/specialty-qc/
+05-etl/quality-indicators/gp/specialty-qc/
 ├── README.md
 └── 神经系统专业/
     ├── README.md

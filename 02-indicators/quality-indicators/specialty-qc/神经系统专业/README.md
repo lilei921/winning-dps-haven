@@ -14,11 +14,11 @@
 
 | 子专题 | 复合指标 | 派生指标 | 已有标签前置加工入口 |
 | --- | ---: | ---: | --- |
-| [癫痫与惊厥性癫痫持续状态](癫痫与惊厥性癫痫持续状态/README.md) | 20 | 40 | [neu_qctag_inp_ep_cse](../../../../05-etl/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_ep_cse/) |
-| 脑梗死 | 31 | 62 | [neu_qctag_inp_ci](../../../../05-etl/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_ci/) |
-| 帕金森病 | 11 | 22 | [neu_qctag_inp_pd](../../../../05-etl/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_pd/) |
-| 颈动脉支架置入术 | 19 | 38 | [neu_qctag_inp_cas](../../../../05-etl/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_cas/) |
-| 脑血管造影术 | 7 | 14 | [neu_qctag_inp_cag](../../../../05-etl/quality-indicators/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_cag/) |
+| [癫痫与惊厥性癫痫持续状态](癫痫与惊厥性癫痫持续状态/README.md) | 20 | 40 | [neu_qctag_inp_ep_cse](../../../../05-etl/quality-indicators/gp/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_ep_cse/) |
+| 脑梗死 | 31 | 62 | [neu_qctag_inp_ci](../../../../05-etl/quality-indicators/gp/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_ci/) |
+| 帕金森病 | 11 | 22 | [neu_qctag_inp_pd](../../../../05-etl/quality-indicators/gp/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_pd/) |
+| 颈动脉支架置入术 | 19 | 38 | [neu_qctag_inp_cas](../../../../05-etl/quality-indicators/gp/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_cas/) |
+| 脑血管造影术 | 7 | 14 | [neu_qctag_inp_cag](../../../../05-etl/quality-indicators/gp/specialty-qc/%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E4%B8%93%E4%B8%9A/neu_qctag_inp_cag/) |
 
 业务数据检索涉及诊断、诊疗事件、手术操作、检查检验、药物、评估及随访。按实际标签定义确认数据粒度及可获得性，不以现有 SQL 倒推指标口径。现有 ETL 仅表示资产存在，不代表业务验收。
 
