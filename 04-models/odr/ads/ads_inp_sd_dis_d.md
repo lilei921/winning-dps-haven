@@ -1,0 +1,322 @@
+# ads_inp_sd_dis_d
+
+> 核实状态：由 odr-139 MCP 直读数据库 catalog（PostgreSQL 13.4）生成；字段、类型、非空、默认值、主键与注释已核实。未推断业务语义、外键约束与实际分区。
+
+## 基本信息
+
+| 属性 | 内容 |
+| --- | --- |
+| 模型归属 | ODR（运营决策库） |
+| 分层 | ADS |
+| 数据库 | `HOSPITAL_CUBEDB_2606_BASE` |
+| 数据库类型 | PostgreSQL 13.4 |
+| Schema | `odr60` |
+| 表名 | `ads_inp_sd_dis_d` |
+| 对象类型 | TABLE |
+| 表注释 | ADS_住院(inp)_单病种出院维度汇总（与 DWS_INP_SD_DIS_D 对齐，含出院/收费/手术派生度量） |
+| 字段数 | 293 |
+| 主键 | 无 |
+
+## 字段定义
+
+| 位置 | 字段 | 数据类型 | 长度 | precision | scale | 主键 | 非空 | 默认值 | 注释 |
+| ---: | --- | --- | ---: | ---: | ---: | --- | --- | --- | --- |
+| 1 | `etl_time` | timestamp without time zone | — | — | — | 否 | 否 | — | ETL执行时间 |
+| 2 | `hospital_key` | numeric | — | 19 | 0 | 否 | 否 | — | 医院维度键 |
+| 3 | `time_key` | timestamp without time zone | — | — | — | 否 | 否 | — | 时间代理键（出院（手术类指标 time_key 同出院，待 DWS 补 oper_end_at 后可切换）） |
+| 4 | `dept_key` | numeric | — | 19 | 0 | 否 | 否 | — | 科室维度键（对应分析维度：出院科室） |
+| 5 | `hospital_soid` | character varying | 64 | — | — | 否 | 否 | — | 医院范围标识 |
+| 6 | `sys_soid` | character varying | 64 | — | — | 否 | 否 | — | 系统标识 |
+| 7 | `doctor_key` | numeric | — | 19 | 0 | 否 | 否 | — | 医生代理键 |
+| 8 | `gender_key` | numeric | — | 19 | 0 | 否 | 否 | — | 性别维度键 |
+| 9 | `addr_province_key` | numeric | — | 19 | 0 | 否 | 否 | — | 地址-省代理键 |
+| 10 | `addr_city_key` | numeric | — | 19 | 0 | 否 | 否 | — | 地址-市代理键 |
+| 11 | `addr_county_key` | numeric | — | 19 | 0 | 否 | 否 | — | 地址-县代理键 |
+| 12 | `encounter_type_key` | numeric | — | 19 | 0 | 否 | 否 | — | 就诊类型代理键 |
+| 13 | `current_medical_group_key` | numeric | — | 19 | 0 | 否 | 否 | — | 医疗组代理键 |
+| 14 | `ward_key` | numeric | — | 19 | 0 | 否 | 否 | — | 病区代理键 |
+| 15 | `discharge_outcome_key` | numeric | — | 19 | 0 | 否 | 否 | — | 出院情况代理键 |
+| 16 | `discharge_diag_key` | numeric | — | 19 | 0 | 否 | 否 | — | 出院诊断代理键 |
+| 17 | `medinsur_category_key` | numeric | — | 19 | 0 | 否 | 否 | — | medinsur_category代理键 |
+| 18 | `ip_wdo_chg_inc_amt_aecopd` | numeric | — | 19 | 0 | 否 | 否 | — | 慢性阻塞性肺疾病（急性发作，住院）出院结算金额 |
+| 19 | `ip_wdo_chg_inc_amt_af` | numeric | — | 19 | 0 | 否 | 否 | — | 房颤出院结算金额 |
+| 20 | `ip_wdo_chg_inc_amt_all` | numeric | — | 19 | 0 | 否 | 否 | — | 儿童急性淋巴细胞白血病（初始诱导化疗）出院结算金额 |
+| 21 | `ip_wdo_chg_inc_amt_ami` | numeric | — | 19 | 0 | 否 | 否 | — | 急性心肌梗死（ST段抬高型，首次住院）出院结算金额 |
+| 22 | `ip_wdo_chg_inc_amt_apl` | numeric | — | 19 | 0 | 否 | 否 | — | 儿童急性早幼粒细胞白血病（初始化疗）出院结算金额 |
+| 23 | `ip_wdo_chg_inc_amt_apte` | numeric | — | 19 | 0 | 否 | 否 | — | 急性肺血栓栓塞症出院结算金额 |
+| 24 | `ip_wdo_chg_inc_amt_ards` | numeric | — | 19 | 0 | 否 | 否 | — | 急性呼吸窘迫综合征出院结算金额 |
+| 25 | `ip_wdo_chg_inc_amt_asah` | numeric | — | 19 | 0 | 否 | 否 | — | 急性动脉瘤性蛛网膜下腔出血（初发，手术治疗）出院结算金额 |
+| 26 | `ip_wdo_chg_inc_amt_asd` | numeric | — | 19 | 0 | 否 | 否 | — | 房间隔缺损手术出院结算金额 |
+| 27 | `ip_wdo_chg_inc_amt_asthma_a` | numeric | — | 19 | 0 | 否 | 否 | — | 哮喘（成人，急性发作，住院）出院结算金额 |
+| 28 | `ip_wdo_chg_inc_amt_asthma_c` | numeric | — | 19 | 0 | 否 | 否 | — | 哮喘（儿童，住院）出院结算金额 |
+| 29 | `ip_wdo_chg_inc_amt_avr` | numeric | — | 19 | 0 | 否 | 否 | — | 主动脉瓣置换术出院结算金额 |
+| 30 | `ip_wdo_chg_inc_amt_bc` | numeric | — | 19 | 0 | 否 | 否 | — | 乳腺癌（手术治疗）出院结算金额 |
+| 31 | `ip_wdo_chg_inc_amt_cabg` | numeric | — | 19 | 0 | 否 | 否 | — | 冠状动脉旁路移植术出院结算金额 |
+| 32 | `ip_wdo_chg_inc_amt_capa` | numeric | — | 19 | 0 | 否 | 否 | — | 社区获得性肺炎（成人，首次住院）出院结算金额 |
+| 33 | `ip_wdo_chg_inc_amt_capc` | numeric | — | 19 | 0 | 否 | 否 | — | 社区获得性肺炎（儿童，首次住院）出院结算金额 |
+| 34 | `ip_wdo_chg_inc_amt_cc` | numeric | — | 19 | 0 | 否 | 否 | — | 结肠癌（手术治疗）出院结算金额 |
+| 35 | `ip_wdo_chg_inc_amt_cifst` | numeric | — | 19 | 0 | 否 | 否 | — | 脑梗死（首次住院）出院结算金额 |
+| 36 | `ip_wdo_chg_inc_amt_crd` | numeric | — | 19 | 0 | 否 | 否 | — | 复杂性视网膜脱离（手术治疗）出院结算金额 |
+| 37 | `ip_wdo_chg_inc_amt_cs` | numeric | — | 19 | 0 | 否 | 否 | — | 剖宫产出院结算金额 |
+| 38 | `ip_wdo_chg_inc_amt_cse` | numeric | — | 19 | 0 | 否 | 否 | — | 惊厥性癫痫持续状态出院结算金额 |
+| 39 | `ip_wdo_chg_inc_amt_cvc` | numeric | — | 19 | 0 | 否 | 否 | — | 宫颈癌（手术治疗）出院结算金额 |
+| 40 | `ip_wdo_chg_inc_amt_ddh` | numeric | — | 19 | 0 | 否 | 否 | — | 发育性髋关节发育不良（手术治疗）出院结算金额 |
+| 41 | `ip_wdo_chg_inc_amt_dentimp` | numeric | — | 19 | 0 | 否 | 否 | — | 口腔种植术出院结算金额 |
+| 42 | `ip_wdo_chg_inc_amt_dkd` | numeric | — | 19 | 0 | 否 | 否 | — | 糖尿病肾病出院结算金额 |
+| 43 | `ip_wdo_chg_inc_amt_ectop` | numeric | — | 19 | 0 | 否 | 否 | — | 异位妊娠（手术治疗）出院结算金额 |
+| 44 | `ip_wdo_chg_inc_amt_esrdhd` | numeric | — | 19 | 0 | 否 | 否 | — | 终末期肾病血液透析出院结算金额 |
+| 45 | `ip_wdo_chg_inc_amt_esrdpd` | numeric | — | 19 | 0 | 否 | 否 | — | 终末期肾病腹膜透析出院结算金额 |
+| 46 | `ip_wdo_chg_inc_amt_evar` | numeric | — | 19 | 0 | 否 | 否 | — | 主动脉腔内修复术出院结算金额 |
+| 47 | `ip_wdo_chg_inc_amt_gc` | numeric | — | 19 | 0 | 否 | 否 | — | 胃癌（手术治疗）出院结算金额 |
+| 48 | `ip_wdo_chg_inc_amt_glioma` | numeric | — | 19 | 0 | 否 | 否 | — | 胶质瘤（初发，手术治疗）出院结算金额 |
+| 49 | `ip_wdo_chg_inc_amt_hbvmtct` | numeric | — | 19 | 0 | 否 | 否 | — | HBV感染分娩母婴阻断出院结算金额 |
+| 50 | `ip_wdo_chg_inc_amt_hemo` | numeric | — | 19 | 0 | 否 | 否 | — | 脑出血出院结算金额 |
+| 51 | `ip_wdo_chg_inc_amt_hf` | numeric | — | 19 | 0 | 否 | 否 | — | 心力衰竭出院结算金额 |
+| 52 | `ip_wdo_chg_inc_amt_icuvte` | numeric | — | 19 | 0 | 否 | 否 | — | 中高危风险患者预防静脉血栓栓塞症出院结算金额 |
+| 53 | `ip_wdo_chg_inc_amt_lc` | numeric | — | 19 | 0 | 否 | 否 | — | 肺癌（手术治疗）出院结算金额 |
+| 54 | `ip_wdo_chg_inc_amt_mng` | numeric | — | 19 | 0 | 否 | 否 | — | 脑膜瘤（初发，手术治疗）出院结算金额 |
+| 55 | `ip_wdo_chg_inc_amt_mvr` | numeric | — | 19 | 0 | 否 | 否 | — | 二尖瓣置换术出院结算金额 |
+| 56 | `ip_wdo_chg_inc_amt_pacg` | numeric | — | 19 | 0 | 否 | 否 | — | 原发性急性闭角型青光眼（手术治疗）出院结算金额 |
+| 57 | `ip_wdo_chg_inc_amt_pd` | numeric | — | 19 | 0 | 否 | 否 | — | 帕金森病出院结算金额 |
+| 58 | `ip_wdo_chg_inc_amt_periopinf` | numeric | — | 19 | 0 | 否 | 否 | — | 围手术期预防感染出院结算金额 |
+| 59 | `ip_wdo_chg_inc_amt_periopvte` | numeric | — | 19 | 0 | 否 | 否 | — | 围手术期预防深静脉血栓栓塞出院结算金额 |
+| 60 | `ip_wdo_chg_inc_amt_pgt` | numeric | — | 19 | 0 | 否 | 否 | — | 腮腺肿瘤（手术治疗）出院结算金额 |
+| 61 | `ip_wdo_chg_inc_amt_pitaden` | numeric | — | 19 | 0 | 否 | 否 | — | 垂体腺瘤（初发，手术治疗）出院结算金额 |
+| 62 | `ip_wdo_chg_inc_amt_psych` | numeric | — | 19 | 0 | 否 | 否 | — | 住院精神疾病出院结算金额 |
+| 63 | `ip_wdo_chg_inc_amt_sap` | numeric | — | 19 | 0 | 否 | 否 | — | 重症急性胰腺炎（初始治疗）出院结算金额 |
+| 64 | `ip_wdo_chg_inc_amt_shock` | numeric | — | 19 | 0 | 否 | 否 | — | 感染性休克（脓毒症）早期治疗出院结算金额 |
+| 65 | `ip_wdo_chg_inc_amt_tc` | numeric | — | 19 | 0 | 否 | 否 | — | 甲状腺癌（手术治疗）出院结算金额 |
+| 66 | `ip_wdo_chg_inc_amt_tha` | numeric | — | 19 | 0 | 否 | 否 | — | 髋关节置换术出院结算金额 |
+| 67 | `ip_wdo_chg_inc_amt_tia` | numeric | — | 19 | 0 | 否 | 否 | — | 短暂性脑缺血发作出院结算金额 |
+| 68 | `ip_wdo_chg_inc_amt_tka` | numeric | — | 19 | 0 | 否 | 否 | — | 膝关节置换术出院结算金额 |
+| 69 | `ip_wdo_chg_inc_amt_tn` | numeric | — | 19 | 0 | 否 | 否 | — | 甲状腺结节（手术治疗）出院结算金额 |
+| 70 | `ip_wdo_chg_inc_amt_tscc` | numeric | — | 19 | 0 | 否 | 否 | — | 舌鳞状细胞癌（手术治疗）出院结算金额 |
+| 71 | `ip_wdo_chg_inc_amt_um` | numeric | — | 19 | 0 | 否 | 否 | — | 子宫肌瘤（手术治疗）出院结算金额 |
+| 72 | `ip_wdo_chg_inc_amt_vsd` | numeric | — | 19 | 0 | 否 | 否 | — | 室间隔缺损手术出院结算金额 |
+| 73 | `ip_wdo_dis_pat_cnt_aecopd` | numeric | — | 19 | 0 | 否 | 否 | — | 慢阻肺急性加重出院人次 |
+| 74 | `ip_wdo_dis_pat_cnt_aecopd_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 住院死亡的慢阻肺急性加重出院人次 |
+| 75 | `ip_wdo_dis_pat_cnt_af` | numeric | — | 19 | 0 | 否 | 否 | — | 房颤出院人次 |
+| 76 | `ip_wdo_dis_pat_cnt_af_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 房颤住院死亡人数 |
+| 77 | `ip_wdo_dis_pat_cnt_all` | numeric | — | 19 | 0 | 否 | 否 | — | 儿童急性淋巴细胞白血病（初始诱导化疗）出院人次 |
+| 78 | `ip_wdo_dis_pat_cnt_all_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 儿童急性淋巴细胞白血病（初始诱导化疗）住院死亡人数 |
+| 79 | `ip_wdo_dis_pat_cnt_ami` | numeric | — | 19 | 0 | 否 | 否 | — | 急性心肌梗死（ST段抬高型，首次住院）出院人次 |
+| 80 | `ip_wdo_dis_pat_cnt_ami_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 急性心肌梗死（ST段抬高型，首次住院）住院死亡人数 |
+| 81 | `ip_wdo_dis_pat_cnt_apl` | numeric | — | 19 | 0 | 否 | 否 | — | 儿童急性早幼粒细胞白血病（初始化疗）出院人次 |
+| 82 | `ip_wdo_dis_pat_cnt_apl_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 儿童急性早幼粒细胞白血病（初始化疗）住院死亡人数 |
+| 83 | `ip_wdo_dis_pat_cnt_apte` | numeric | — | 19 | 0 | 否 | 否 | — | 急性肺血栓栓塞症出院人次 |
+| 84 | `ip_wdo_dis_pat_cnt_apte_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 急性肺血栓栓塞症住院死亡人数 |
+| 85 | `ip_wdo_dis_pat_cnt_ards` | numeric | — | 19 | 0 | 否 | 否 | — | 急性呼吸窘迫综合征出院人次 |
+| 86 | `ip_wdo_dis_pat_cnt_ards_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 急性呼吸窘迫综合征住院死亡人数 |
+| 87 | `ip_wdo_dis_pat_cnt_asah` | numeric | — | 19 | 0 | 否 | 否 | — | 急性动脉瘤性蛛网膜下腔出血（初发，手术治疗）出院人次 |
+| 88 | `ip_wdo_dis_pat_cnt_asah_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 急性动脉瘤性蛛网膜下腔出血（初发，手术治疗）住院死亡人数 |
+| 89 | `ip_wdo_dis_pat_cnt_asd` | numeric | — | 19 | 0 | 否 | 否 | — | 房间隔缺损手术出院人次 |
+| 90 | `ip_wdo_dis_pat_cnt_asd_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 房间隔缺损手术住院死亡人数 |
+| 91 | `ip_wdo_dis_pat_cnt_asthma_a` | numeric | — | 19 | 0 | 否 | 否 | — | 哮喘（成人，急性发作，住院）出院人次 |
+| 92 | `ip_wdo_dis_pat_cnt_asthma_a_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 哮喘（成人，急性发作，住院）住院死亡人数 |
+| 93 | `ip_wdo_dis_pat_cnt_asthma_c` | numeric | — | 19 | 0 | 否 | 否 | — | 哮喘（儿童，住院）出院人次 |
+| 94 | `ip_wdo_dis_pat_cnt_asthma_c_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 哮喘（儿童，住院）住院死亡人数 |
+| 95 | `ip_wdo_dis_pat_cnt_avr` | numeric | — | 19 | 0 | 否 | 否 | — | 行主动脉瓣置换术出院人次 |
+| 96 | `ip_wdo_dis_pat_cnt_avr_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 主动脉瓣置换术住院死亡人数 |
+| 97 | `ip_wdo_dis_pat_cnt_bc` | numeric | — | 19 | 0 | 否 | 否 | — | 乳腺癌（手术治疗）出院人次 |
+| 98 | `ip_wdo_dis_pat_cnt_bc_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 乳腺癌（手术治疗）住院死亡人数 |
+| 99 | `ip_wdo_dis_pat_cnt_cabg` | numeric | — | 19 | 0 | 否 | 否 | — | 行单纯冠状动脉旁路移植术出院人次 |
+| 100 | `ip_wdo_dis_pat_cnt_cabg_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 行单纯冠状动脉旁路移植术住院死亡出院人次 |
+| 101 | `ip_wdo_dis_pat_cnt_capa` | numeric | — | 19 | 0 | 否 | 否 | — | 社区获得性肺炎（成人，首次住院）出院人次 |
+| 102 | `ip_wdo_dis_pat_cnt_capa_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 社区获得性肺炎（成人，首次住院）住院死亡人数 |
+| 103 | `ip_wdo_dis_pat_cnt_capc` | numeric | — | 19 | 0 | 否 | 否 | — | 社区获得性肺炎（儿童，首次住院）出院人次 |
+| 104 | `ip_wdo_dis_pat_cnt_capc_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 社区获得性肺炎（儿童，首次住院）住院死亡人数 |
+| 105 | `ip_wdo_dis_pat_cnt_cc` | numeric | — | 19 | 0 | 否 | 否 | — | 结肠癌（手术治疗）出院人次 |
+| 106 | `ip_wdo_dis_pat_cnt_cc_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 结肠癌（手术治疗）住院死亡人数 |
+| 107 | `ip_wdo_dis_pat_cnt_cifst` | numeric | — | 19 | 0 | 否 | 否 | — | 脑梗死（首次住院）出院人次 |
+| 108 | `ip_wdo_dis_pat_cnt_cifst_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 脑梗死（首次住院）住院死亡人数 |
+| 109 | `ip_wdo_dis_pat_cnt_crd` | numeric | — | 19 | 0 | 否 | 否 | — | 复杂性视网膜脱离（手术治疗）出院人次 |
+| 110 | `ip_wdo_dis_pat_cnt_crd_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 复杂性视网膜脱离（手术治疗）住院死亡人数 |
+| 111 | `ip_wdo_dis_pat_cnt_cs` | numeric | — | 19 | 0 | 否 | 否 | — | 剖宫产出院人次 |
+| 112 | `ip_wdo_dis_pat_cnt_cse` | numeric | — | 19 | 0 | 否 | 否 | — | 住院惊厥性癫痫持续状态患者出院人次 |
+| 113 | `ip_wdo_dis_pat_cnt_cse_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 惊厥性癫痫持续状态住院死亡人数 |
+| 114 | `ip_wdo_dis_pat_cnt_cs_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 剖宫产住院死亡人数 |
+| 115 | `ip_wdo_dis_pat_cnt_cvc` | numeric | — | 19 | 0 | 否 | 否 | — | 宫颈癌（手术治疗）出院人次 |
+| 116 | `ip_wdo_dis_pat_cnt_cvc_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 宫颈癌（手术治疗）住院死亡人数 |
+| 117 | `ip_wdo_dis_pat_cnt_ddh` | numeric | — | 19 | 0 | 否 | 否 | — | 发育性髋关节发育不良（手术治疗）出院人次 |
+| 118 | `ip_wdo_dis_pat_cnt_ddh_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 发育性髋关节发育不良（手术治疗）住院死亡人数 |
+| 119 | `ip_wdo_dis_pat_cnt_dentimp` | numeric | — | 19 | 0 | 否 | 否 | — | 口腔种植术出院人次 |
+| 120 | `ip_wdo_dis_pat_cnt_dentimp_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 口腔种植术住院死亡人数 |
+| 121 | `ip_wdo_dis_pat_cnt_dkd` | numeric | — | 19 | 0 | 否 | 否 | — | 糖尿病肾病出院人次 |
+| 122 | `ip_wdo_dis_pat_cnt_dkd_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 糖尿病肾病住院死亡人数 |
+| 123 | `ip_wdo_dis_pat_cnt_ectop` | numeric | — | 19 | 0 | 否 | 否 | — | 异位妊娠（手术治疗）出院人次 |
+| 124 | `ip_wdo_dis_pat_cnt_ectop_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 异位妊娠（手术治疗）住院死亡人数 |
+| 125 | `ip_wdo_dis_pat_cnt_esrdhd` | numeric | — | 19 | 0 | 否 | 否 | — | 终末期肾病血液透析出院人次 |
+| 126 | `ip_wdo_dis_pat_cnt_esrdhd_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 终末期肾病血液透析住院死亡人数 |
+| 127 | `ip_wdo_dis_pat_cnt_esrdpd` | numeric | — | 19 | 0 | 否 | 否 | — | 终末期肾病腹膜透析出院人次 |
+| 128 | `ip_wdo_dis_pat_cnt_esrdpd_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 终末期肾病腹膜透析住院死亡人数 |
+| 129 | `ip_wdo_dis_pat_cnt_evar` | numeric | — | 19 | 0 | 否 | 否 | — | 行主动脉腔内修复术出院人次 |
+| 130 | `ip_wdo_dis_pat_cnt_evar_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 行主动脉腔内修复术住院死亡出院人次 |
+| 131 | `ip_wdo_dis_pat_cnt_gc` | numeric | — | 19 | 0 | 否 | 否 | — | 胃癌（手术治疗）出院人次 |
+| 132 | `ip_wdo_dis_pat_cnt_gc_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 胃癌（手术治疗）住院死亡人数 |
+| 133 | `ip_wdo_dis_pat_cnt_glioma` | numeric | — | 19 | 0 | 否 | 否 | — | 胶质瘤（初发，手术治疗）出院人次 |
+| 134 | `ip_wdo_dis_pat_cnt_glioma_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 胶质瘤（初发，手术治疗）住院死亡人数 |
+| 135 | `ip_wdo_dis_pat_cnt_hbvmtct` | numeric | — | 19 | 0 | 否 | 否 | — | HBV感染分娩母婴阻断出院人次 |
+| 136 | `ip_wdo_dis_pat_cnt_hbvmtct_dth` | numeric | — | 19 | 0 | 否 | 否 | — | HBV感染分娩母婴阻断住院死亡人数 |
+| 137 | `ip_wdo_dis_pat_cnt_hemo` | numeric | — | 19 | 0 | 否 | 否 | — | 脑出血出院人次 |
+| 138 | `ip_wdo_dis_pat_cnt_hemo_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 脑出血住院死亡人数 |
+| 139 | `ip_wdo_dis_pat_cnt_hf` | numeric | — | 19 | 0 | 否 | 否 | — | 心力衰竭出院人次 |
+| 140 | `ip_wdo_dis_pat_cnt_hf_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 住院期间死亡的心力衰竭出院人次 |
+| 141 | `ip_wdo_dis_pat_cnt_icuvte` | numeric | — | 19 | 0 | 否 | 否 | — | 中高危风险患者预防静脉血栓栓塞症出院人次 |
+| 142 | `ip_wdo_dis_pat_cnt_icuvte_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 中高危风险患者预防静脉血栓栓塞症住院死亡人数 |
+| 143 | `ip_wdo_dis_pat_cnt_lc` | numeric | — | 19 | 0 | 否 | 否 | — | 肺癌（手术治疗）出院人次 |
+| 144 | `ip_wdo_dis_pat_cnt_lc_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 肺癌（手术治疗）住院死亡人数 |
+| 145 | `ip_wdo_dis_pat_cnt_mng` | numeric | — | 19 | 0 | 否 | 否 | — | 脑膜瘤（初发，手术治疗）出院人次 |
+| 146 | `ip_wdo_dis_pat_cnt_mng_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 脑膜瘤（初发，手术治疗）住院死亡人数 |
+| 147 | `ip_wdo_dis_pat_cnt_mvr` | numeric | — | 19 | 0 | 否 | 否 | — | 二尖瓣置换术出院人次 |
+| 148 | `ip_wdo_dis_pat_cnt_mvr_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 二尖瓣置换术住院死亡人数 |
+| 149 | `ip_wdo_dis_pat_cnt_pacg` | numeric | — | 19 | 0 | 否 | 否 | — | 原发性急性闭角型青光眼（手术治疗）出院人次 |
+| 150 | `ip_wdo_dis_pat_cnt_pacg_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 原发性急性闭角型青光眼（手术治疗）住院死亡人数 |
+| 151 | `ip_wdo_dis_pat_cnt_pd` | numeric | — | 19 | 0 | 否 | 否 | — | 住院帕金森病患者出院人次 |
+| 152 | `ip_wdo_dis_pat_cnt_pd_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 帕金森病住院死亡人数 |
+| 153 | `ip_wdo_dis_pat_cnt_periopinf` | numeric | — | 19 | 0 | 否 | 否 | — | 围手术期预防感染出院人次 |
+| 154 | `ip_wdo_dis_pat_cnt_periopinf_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 围手术期预防感染住院死亡人数 |
+| 155 | `ip_wdo_dis_pat_cnt_periopvte` | numeric | — | 19 | 0 | 否 | 否 | — | 围手术期预防深静脉血栓栓塞出院人次 |
+| 156 | `ip_wdo_dis_pat_cnt_periopvte_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 围手术期预防深静脉血栓栓塞住院死亡人数 |
+| 157 | `ip_wdo_dis_pat_cnt_pgt` | numeric | — | 19 | 0 | 否 | 否 | — | 腮腺肿瘤（手术治疗）出院人次 |
+| 158 | `ip_wdo_dis_pat_cnt_pgt_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 腮腺肿瘤（手术治疗）住院死亡人数 |
+| 159 | `ip_wdo_dis_pat_cnt_pitaden` | numeric | — | 19 | 0 | 否 | 否 | — | 垂体腺瘤（初发，手术治疗）出院人次 |
+| 160 | `ip_wdo_dis_pat_cnt_pitaden_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 垂体腺瘤（初发，手术治疗）住院死亡人数 |
+| 161 | `ip_wdo_dis_pat_cnt_psych` | numeric | — | 19 | 0 | 否 | 否 | — | 住院精神疾病出院人次 |
+| 162 | `ip_wdo_dis_pat_cnt_psych_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 住院精神疾病住院死亡人数 |
+| 163 | `ip_wdo_dis_pat_cnt_sap` | numeric | — | 19 | 0 | 否 | 否 | — | 重症急性胰腺炎（初始治疗）出院人次 |
+| 164 | `ip_wdo_dis_pat_cnt_sap_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 重症急性胰腺炎（初始治疗）住院死亡人数 |
+| 165 | `ip_wdo_dis_pat_cnt_shock` | numeric | — | 19 | 0 | 否 | 否 | — | 感染性休克（脓毒症）早期治疗出院人次 |
+| 166 | `ip_wdo_dis_pat_cnt_shock_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 感染性休克（脓毒症）早期治疗住院死亡人数 |
+| 167 | `ip_wdo_dis_pat_cnt_tc` | numeric | — | 19 | 0 | 否 | 否 | — | 甲状腺癌（手术治疗）出院人次 |
+| 168 | `ip_wdo_dis_pat_cnt_tc_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 甲状腺癌（手术治疗）住院死亡人数 |
+| 169 | `ip_wdo_dis_pat_cnt_tha` | numeric | — | 19 | 0 | 否 | 否 | — | 髋关节置换术出院人次 |
+| 170 | `ip_wdo_dis_pat_cnt_tha_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 髋关节置换术住院死亡人数 |
+| 171 | `ip_wdo_dis_pat_cnt_tia` | numeric | — | 19 | 0 | 否 | 否 | — | 短暂性脑缺血发作出院人次 |
+| 172 | `ip_wdo_dis_pat_cnt_tia_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 短暂性脑缺血发作住院死亡人数 |
+| 173 | `ip_wdo_dis_pat_cnt_tka` | numeric | — | 19 | 0 | 否 | 否 | — | 膝关节置换术出院人次 |
+| 174 | `ip_wdo_dis_pat_cnt_tka_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 膝关节置换术住院死亡人数 |
+| 175 | `ip_wdo_dis_pat_cnt_tn` | numeric | — | 19 | 0 | 否 | 否 | — | 甲状腺结节（手术治疗）出院人次 |
+| 176 | `ip_wdo_dis_pat_cnt_tn_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 甲状腺结节（手术治疗）住院死亡人数 |
+| 177 | `ip_wdo_dis_pat_cnt_tscc` | numeric | — | 19 | 0 | 否 | 否 | — | 舌鳞状细胞癌（手术治疗）出院人次 |
+| 178 | `ip_wdo_dis_pat_cnt_tscc_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 舌鳞状细胞癌（手术治疗）住院死亡人数 |
+| 179 | `ip_wdo_dis_pat_cnt_um` | numeric | — | 19 | 0 | 否 | 否 | — | 子宫肌瘤（手术治疗）出院人次 |
+| 180 | `ip_wdo_dis_pat_cnt_um_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 子宫肌瘤（手术治疗）住院死亡人数 |
+| 181 | `ip_wdo_dis_pat_cnt_vsd` | numeric | — | 19 | 0 | 否 | 否 | — | 室间隔缺损手术出院人次 |
+| 182 | `ip_wdo_dis_pat_cnt_vsd_dth` | numeric | — | 19 | 0 | 否 | 否 | — | 室间隔缺损手术住院死亡人数 |
+| 183 | `ip_wdo_dis_pat_day_aecopd` | numeric | — | 19 | 0 | 否 | 否 | — | 慢性阻塞性肺疾病（急性发作，住院）出院占用总床日数 |
+| 184 | `ip_wdo_dis_pat_day_af` | numeric | — | 19 | 0 | 否 | 否 | — | 房颤出院占用总床日数 |
+| 185 | `ip_wdo_dis_pat_day_all` | numeric | — | 19 | 0 | 否 | 否 | — | 儿童急性淋巴细胞白血病（初始诱导化疗）出院占用总床日数 |
+| 186 | `ip_wdo_dis_pat_day_ami` | numeric | — | 19 | 0 | 否 | 否 | — | 急性心肌梗死（ST段抬高型，首次住院）出院占用总床日数 |
+| 187 | `ip_wdo_dis_pat_day_apl` | numeric | — | 19 | 0 | 否 | 否 | — | 儿童急性早幼粒细胞白血病（初始化疗）出院占用总床日数 |
+| 188 | `ip_wdo_dis_pat_day_apte` | numeric | — | 19 | 0 | 否 | 否 | — | 急性肺血栓栓塞症出院占用总床日数 |
+| 189 | `ip_wdo_dis_pat_day_ards` | numeric | — | 19 | 0 | 否 | 否 | — | 急性呼吸窘迫综合征出院占用总床日数 |
+| 190 | `ip_wdo_dis_pat_day_asah` | numeric | — | 19 | 0 | 否 | 否 | — | 急性动脉瘤性蛛网膜下腔出血（初发，手术治疗）出院占用总床日数 |
+| 191 | `ip_wdo_dis_pat_day_asd` | numeric | — | 19 | 0 | 否 | 否 | — | 房间隔缺损手术出院占用总床日数 |
+| 192 | `ip_wdo_dis_pat_day_asthma_a` | numeric | — | 19 | 0 | 否 | 否 | — | 哮喘（成人，急性发作，住院）出院占用总床日数 |
+| 193 | `ip_wdo_dis_pat_day_asthma_c` | numeric | — | 19 | 0 | 否 | 否 | — | 哮喘（儿童，住院）出院占用总床日数 |
+| 194 | `ip_wdo_dis_pat_day_avr` | numeric | — | 19 | 0 | 否 | 否 | — | 主动脉瓣置换术出院占用总床日数 |
+| 195 | `ip_wdo_dis_pat_day_bc` | numeric | — | 19 | 0 | 否 | 否 | — | 乳腺癌（手术治疗）出院占用总床日数 |
+| 196 | `ip_wdo_dis_pat_day_cabg` | numeric | — | 19 | 0 | 否 | 否 | — | 冠状动脉旁路移植术出院占用总床日数 |
+| 197 | `ip_wdo_dis_pat_day_capa` | numeric | — | 19 | 0 | 否 | 否 | — | 社区获得性肺炎（成人，首次住院）出院占用总床日数 |
+| 198 | `ip_wdo_dis_pat_day_capc` | numeric | — | 19 | 0 | 否 | 否 | — | 社区获得性肺炎（儿童，首次住院）出院占用总床日数 |
+| 199 | `ip_wdo_dis_pat_day_cc` | numeric | — | 19 | 0 | 否 | 否 | — | 结肠癌（手术治疗）出院占用总床日数 |
+| 200 | `ip_wdo_dis_pat_day_cifst` | numeric | — | 19 | 0 | 否 | 否 | — | 脑梗死（首次住院）出院占用总床日数 |
+| 201 | `ip_wdo_dis_pat_day_crd` | numeric | — | 19 | 0 | 否 | 否 | — | 复杂性视网膜脱离（手术治疗）出院占用总床日数 |
+| 202 | `ip_wdo_dis_pat_day_cs` | numeric | — | 19 | 0 | 否 | 否 | — | 剖宫产出院占用总床日数 |
+| 203 | `ip_wdo_dis_pat_day_cse` | numeric | — | 19 | 0 | 否 | 否 | — | 惊厥性癫痫持续状态出院占用总床日数 |
+| 204 | `ip_wdo_dis_pat_day_cvc` | numeric | — | 19 | 0 | 否 | 否 | — | 宫颈癌（手术治疗）出院占用总床日数 |
+| 205 | `ip_wdo_dis_pat_day_ddh` | numeric | — | 19 | 0 | 否 | 否 | — | 发育性髋关节发育不良（手术治疗）出院占用总床日数 |
+| 206 | `ip_wdo_dis_pat_day_dentimp` | numeric | — | 19 | 0 | 否 | 否 | — | 口腔种植术出院占用总床日数 |
+| 207 | `ip_wdo_dis_pat_day_dkd` | numeric | — | 19 | 0 | 否 | 否 | — | 糖尿病肾病出院占用总床日数 |
+| 208 | `ip_wdo_dis_pat_day_ectop` | numeric | — | 19 | 0 | 否 | 否 | — | 异位妊娠（手术治疗）出院占用总床日数 |
+| 209 | `ip_wdo_dis_pat_day_esrdhd` | numeric | — | 19 | 0 | 否 | 否 | — | 终末期肾病血液透析出院占用总床日数 |
+| 210 | `ip_wdo_dis_pat_day_esrdpd` | numeric | — | 19 | 0 | 否 | 否 | — | 终末期肾病腹膜透析出院占用总床日数 |
+| 211 | `ip_wdo_dis_pat_day_evar` | numeric | — | 19 | 0 | 否 | 否 | — | 主动脉腔内修复术出院占用总床日数 |
+| 212 | `ip_wdo_dis_pat_day_gc` | numeric | — | 19 | 0 | 否 | 否 | — | 胃癌（手术治疗）出院占用总床日数 |
+| 213 | `ip_wdo_dis_pat_day_glioma` | numeric | — | 19 | 0 | 否 | 否 | — | 胶质瘤（初发，手术治疗）出院占用总床日数 |
+| 214 | `ip_wdo_dis_pat_day_hbvmtct` | numeric | — | 19 | 0 | 否 | 否 | — | HBV感染分娩母婴阻断出院占用总床日数 |
+| 215 | `ip_wdo_dis_pat_day_hemo` | numeric | — | 19 | 0 | 否 | 否 | — | 脑出血出院占用总床日数 |
+| 216 | `ip_wdo_dis_pat_day_hf` | numeric | — | 19 | 0 | 否 | 否 | — | 心力衰竭出院占用总床日数 |
+| 217 | `ip_wdo_dis_pat_day_icuvte` | numeric | — | 19 | 0 | 否 | 否 | — | 中高危风险患者预防静脉血栓栓塞症出院占用总床日数 |
+| 218 | `ip_wdo_dis_pat_day_lc` | numeric | — | 19 | 0 | 否 | 否 | — | 肺癌（手术治疗）出院占用总床日数 |
+| 219 | `ip_wdo_dis_pat_day_mng` | numeric | — | 19 | 0 | 否 | 否 | — | 脑膜瘤（初发，手术治疗）出院占用总床日数 |
+| 220 | `ip_wdo_dis_pat_day_mvr` | numeric | — | 19 | 0 | 否 | 否 | — | 二尖瓣置换术出院占用总床日数 |
+| 221 | `ip_wdo_dis_pat_day_pacg` | numeric | — | 19 | 0 | 否 | 否 | — | 原发性急性闭角型青光眼（手术治疗）出院占用总床日数 |
+| 222 | `ip_wdo_dis_pat_day_pd` | numeric | — | 19 | 0 | 否 | 否 | — | 帕金森病出院占用总床日数 |
+| 223 | `ip_wdo_dis_pat_day_periopinf` | numeric | — | 19 | 0 | 否 | 否 | — | 围手术期预防感染出院占用总床日数 |
+| 224 | `ip_wdo_dis_pat_day_periopvte` | numeric | — | 19 | 0 | 否 | 否 | — | 围手术期预防深静脉血栓栓塞出院占用总床日数 |
+| 225 | `ip_wdo_dis_pat_day_pgt` | numeric | — | 19 | 0 | 否 | 否 | — | 腮腺肿瘤（手术治疗）出院占用总床日数 |
+| 226 | `ip_wdo_dis_pat_day_pitaden` | numeric | — | 19 | 0 | 否 | 否 | — | 垂体腺瘤（初发，手术治疗）出院占用总床日数 |
+| 227 | `ip_wdo_dis_pat_day_psych` | numeric | — | 19 | 0 | 否 | 否 | — | 住院精神疾病出院占用总床日数 |
+| 228 | `ip_wdo_dis_pat_day_sap` | numeric | — | 19 | 0 | 否 | 否 | — | 重症急性胰腺炎（初始治疗）出院占用总床日数 |
+| 229 | `ip_wdo_dis_pat_day_shock` | numeric | — | 19 | 0 | 否 | 否 | — | 感染性休克（脓毒症）早期治疗出院占用总床日数 |
+| 230 | `ip_wdo_dis_pat_day_tc` | numeric | — | 19 | 0 | 否 | 否 | — | 甲状腺癌（手术治疗）出院占用总床日数 |
+| 231 | `ip_wdo_dis_pat_day_tha` | numeric | — | 19 | 0 | 否 | 否 | — | 髋关节置换术出院占用总床日数 |
+| 232 | `ip_wdo_dis_pat_day_tia` | numeric | — | 19 | 0 | 否 | 否 | — | 短暂性脑缺血发作出院占用总床日数 |
+| 233 | `ip_wdo_dis_pat_day_tka` | numeric | — | 19 | 0 | 否 | 否 | — | 膝关节置换术出院占用总床日数 |
+| 234 | `ip_wdo_dis_pat_day_tn` | numeric | — | 19 | 0 | 否 | 否 | — | 甲状腺结节（手术治疗）出院占用总床日数 |
+| 235 | `ip_wdo_dis_pat_day_tscc` | numeric | — | 19 | 0 | 否 | 否 | — | 舌鳞状细胞癌（手术治疗）出院占用总床日数 |
+| 236 | `ip_wdo_dis_pat_day_um` | numeric | — | 19 | 0 | 否 | 否 | — | 子宫肌瘤（手术治疗）出院占用总床日数 |
+| 237 | `ip_wdo_dis_pat_day_vsd` | numeric | — | 19 | 0 | 否 | 否 | — | 室间隔缺损手术出院占用总床日数 |
+| 238 | `sur_iop_opr_pat_cnt_asah_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 急性动脉瘤性蛛网膜下腔出血（初发，手术治疗）择期手术患者例数 |
+| 239 | `sur_iop_opr_pat_cnt_asah_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 急性动脉瘤性蛛网膜下腔出血（初发，手术治疗）择期手术并发症患者例数 |
+| 240 | `sur_iop_opr_pat_cnt_asd_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 房间隔缺损手术择期手术患者例数 |
+| 241 | `sur_iop_opr_pat_cnt_asd_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 房间隔缺损手术择期手术并发症患者例数 |
+| 242 | `sur_iop_opr_pat_cnt_avr_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 主动脉瓣置换术择期手术患者例数 |
+| 243 | `sur_iop_opr_pat_cnt_avr_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 主动脉瓣置换术择期手术并发症患者例数 |
+| 244 | `sur_iop_opr_pat_cnt_bc_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 乳腺癌（手术治疗）择期手术患者例数 |
+| 245 | `sur_iop_opr_pat_cnt_bc_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 乳腺癌（手术治疗）择期手术并发症患者例数 |
+| 246 | `sur_iop_opr_pat_cnt_cabg_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 冠状动脉旁路移植术择期手术患者例数 |
+| 247 | `sur_iop_opr_pat_cnt_cabg_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 冠状动脉旁路移植术择期手术并发症患者例数 |
+| 248 | `sur_iop_opr_pat_cnt_cc_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 结肠癌（手术治疗）择期手术患者例数 |
+| 249 | `sur_iop_opr_pat_cnt_cc_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 结肠癌（手术治疗）择期手术并发症患者例数 |
+| 250 | `sur_iop_opr_pat_cnt_crd_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 复杂性视网膜脱离（手术治疗）择期手术患者例数 |
+| 251 | `sur_iop_opr_pat_cnt_crd_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 复杂性视网膜脱离（手术治疗）择期手术并发症患者例数 |
+| 252 | `sur_iop_opr_pat_cnt_cs_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 剖宫产择期手术患者例数 |
+| 253 | `sur_iop_opr_pat_cnt_cs_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 剖宫产择期手术并发症患者例数 |
+| 254 | `sur_iop_opr_pat_cnt_cvc_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 宫颈癌（手术治疗）择期手术患者例数 |
+| 255 | `sur_iop_opr_pat_cnt_cvc_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 宫颈癌（手术治疗）择期手术并发症患者例数 |
+| 256 | `sur_iop_opr_pat_cnt_ddh_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 发育性髋关节发育不良（手术治疗）择期手术患者例数 |
+| 257 | `sur_iop_opr_pat_cnt_ddh_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 发育性髋关节发育不良（手术治疗）择期手术并发症患者例数 |
+| 258 | `sur_iop_opr_pat_cnt_dentimp_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 口腔种植术择期手术患者例数 |
+| 259 | `sur_iop_opr_pat_cnt_dentimp_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 口腔种植术择期手术并发症患者例数 |
+| 260 | `sur_iop_opr_pat_cnt_ep_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 异位妊娠（手术治疗）择期手术患者例数 |
+| 261 | `sur_iop_opr_pat_cnt_ep_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 异位妊娠（手术治疗）择期手术并发症患者例数 |
+| 262 | `sur_iop_opr_pat_cnt_evar_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 主动脉腔内修复术择期手术患者例数 |
+| 263 | `sur_iop_opr_pat_cnt_evar_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 主动脉腔内修复术择期手术并发症患者例数 |
+| 264 | `sur_iop_opr_pat_cnt_gc_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 胃癌（手术治疗）择期手术患者例数 |
+| 265 | `sur_iop_opr_pat_cnt_gc_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 胃癌（手术治疗）择期手术并发症患者例数 |
+| 266 | `sur_iop_opr_pat_cnt_glioma_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 胶质瘤（初发，手术治疗）择期手术患者例数 |
+| 267 | `sur_iop_opr_pat_cnt_glioma_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 胶质瘤（初发，手术治疗）择期手术并发症患者例数 |
+| 268 | `sur_iop_opr_pat_cnt_lc_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 肺癌（手术治疗）择期手术患者例数 |
+| 269 | `sur_iop_opr_pat_cnt_lc_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 肺癌（手术治疗）择期手术并发症患者例数 |
+| 270 | `sur_iop_opr_pat_cnt_mng_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 脑膜瘤（初发，手术治疗）择期手术患者例数 |
+| 271 | `sur_iop_opr_pat_cnt_mng_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 脑膜瘤（初发，手术治疗）择期手术并发症患者例数 |
+| 272 | `sur_iop_opr_pat_cnt_mvr_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 二尖瓣置换术择期手术患者例数 |
+| 273 | `sur_iop_opr_pat_cnt_mvr_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 二尖瓣置换术择期手术并发症患者例数 |
+| 274 | `sur_iop_opr_pat_cnt_pacg_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 原发性急性闭角型青光眼（手术治疗）择期手术患者例数 |
+| 275 | `sur_iop_opr_pat_cnt_pacg_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 原发性急性闭角型青光眼（手术治疗）择期手术并发症患者例数 |
+| 276 | `sur_iop_opr_pat_cnt_periopinf_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 围手术期预防感染择期手术患者例数 |
+| 277 | `sur_iop_opr_pat_cnt_periopinf_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 围手术期预防感染择期手术并发症患者例数 |
+| 278 | `sur_iop_opr_pat_cnt_pgt_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 腮腺肿瘤（手术治疗）择期手术患者例数 |
+| 279 | `sur_iop_opr_pat_cnt_pgt_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 腮腺肿瘤（手术治疗）择期手术并发症患者例数 |
+| 280 | `sur_iop_opr_pat_cnt_pitaden_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 垂体腺瘤（初发，手术治疗）择期手术患者例数 |
+| 281 | `sur_iop_opr_pat_cnt_pitaden_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 垂体腺瘤（初发，手术治疗）择期手术并发症患者例数 |
+| 282 | `sur_iop_opr_pat_cnt_tc_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 甲状腺癌（手术治疗）择期手术患者例数 |
+| 283 | `sur_iop_opr_pat_cnt_tc_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 甲状腺癌（手术治疗）择期手术并发症患者例数 |
+| 284 | `sur_iop_opr_pat_cnt_tha_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 髋关节置换术择期手术患者例数 |
+| 285 | `sur_iop_opr_pat_cnt_tha_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 髋关节置换术择期手术并发症患者例数 |
+| 286 | `sur_iop_opr_pat_cnt_tka_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 膝关节置换术择期手术患者例数 |
+| 287 | `sur_iop_opr_pat_cnt_tka_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 膝关节置换术择期手术并发症患者例数 |
+| 288 | `sur_iop_opr_pat_cnt_tscc_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 舌鳞状细胞癌（手术治疗）择期手术患者例数 |
+| 289 | `sur_iop_opr_pat_cnt_tscc_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 舌鳞状细胞癌（手术治疗）择期手术并发症患者例数 |
+| 290 | `sur_iop_opr_pat_cnt_um_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 子宫肌瘤（手术治疗）择期手术患者例数 |
+| 291 | `sur_iop_opr_pat_cnt_um_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 子宫肌瘤（手术治疗）择期手术并发症患者例数 |
+| 292 | `sur_iop_opr_pat_cnt_vsd_elec` | numeric | — | 19 | 0 | 否 | 否 | — | 室间隔缺损手术择期手术患者例数 |
+| 293 | `sur_iop_opr_pat_cnt_vsd_elec_comp` | numeric | — | 19 | 0 | 否 | 否 | — | 室间隔缺损手术择期手术并发症患者例数 |
+
+## 来源与核实
+
+- 来源：odr-139 MCP（DBX），数据库 `HOSPITAL_CUBEDB_2606_BASE` / schema `odr60` 的 `pg_catalog` + `information_schema`。
+- 查询时间：2026-12-10 16:59；293 列，无主键。
+- 未核实项：业务语义、外键/唯一约束、默认值变更历史、分区与物理存储属性。
