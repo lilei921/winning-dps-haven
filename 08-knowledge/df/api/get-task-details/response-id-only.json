@@ -1,0 +1,20 @@
+{
+  "success": false,
+  "errorDetail": {
+    "code": "jobId and orgId is null!",
+    "message": "jobId and orgId is null!:内部错误",
+    "detailMsg": "$core{jobId and orgId is null!:内部错误}core$jobId and orgId is null!",
+    "ipAddress": "172.17.1.96",
+    "port": "6810",
+    "original": null,
+    "fixMsg": null
+  },
+  "data": null,
+  "appid": "6810",
+  "traceid": null,
+  "hostip": "172.17.1.96",
+  "hostport": "6810",
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

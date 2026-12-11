@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": {
+    "lineNum": 1,
+    "message": "[INFO] 2026-12-11 13:59:00.583 +0800 - FINALIZE_SESSION\r\n"
+  },
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

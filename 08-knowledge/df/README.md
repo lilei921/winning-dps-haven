@@ -13,6 +13,7 @@ DF 是 Haven 核心支撑平台。本目录维护产品专有知识，包括功�
 
 ## 当前入口
 
+- [集成调度 API 契约快照](api/integration-openapi/README.md)：基于 Swagger OpenAPI 整理的全量接口索引、请求响应及模型结构；具体运行行为和目标版本仍须核实。
 - [DF 作业配置的导出结构](configuration-schema.md)：Model-oriented JSON 试点规范及导出映射；不是 DF API Schema。
 - [DF 表结构清单](models/df-tables.md)：2026-12-01 从 `winning_datafactory_dev` 实测采集的 36 张正式表 + 6 张 Excel 导出涉及的表字段、主键与注释，以及 DF 作业导出 JSON 的 sheet 与表模型对应关系。
 - [DataFactory MCP 使用指南](mcp/df-mcp-user-guide.md)：基于工具描述整理的功能清单、操作链路和参数示例；现场调用以实际注册工具及 schema 为准。

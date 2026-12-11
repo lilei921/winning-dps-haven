@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": {
+    "lineNum": 0,
+    "message": ""
+  },
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

@@ -1,0 +1,28 @@
+{
+  "success": false,
+  "errorDetail": {
+    "code": "10001",
+    "message": "10001:内部错误",
+    "detailMsg": "$core{10001:内部错误}core$10001",
+    "ipAddress": "172.17.1.96",
+    "port": "6810",
+    "original": {
+      "code": "10000",
+      "message": "后台异常",
+      "detailMsg": null,
+      "ipAddress": null,
+      "port": null,
+      "original": null,
+      "fixMsg": null
+    },
+    "fixMsg": null
+  },
+  "data": null,
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}
