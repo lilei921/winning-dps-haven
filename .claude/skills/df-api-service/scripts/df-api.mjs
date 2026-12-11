@@ -1,6 +1,7 @@
 import { createCipheriv } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const command = args.shift();
@@ -150,10 +151,12 @@ async function getToken(config, configPath) {
   return login(config, configPath);
 }
 async function main() {
-  if (!['login', 'logout', 'hospitals', 'request'].includes(command)) throw Error('用法: df-api.mjs <login|logout|hospitals|request> --config 文件 [--request 文件] [--allow-write] [--show-response] [--output 文件] [--meta-out 文件]');
-  const configPath = option('--config');
-  if (!configPath) throw Error('必须指定 --config');
-  const config = await jsonFile(configPath);
+  if (!['login', 'logout', 'hospitals', 'request'].includes(command)) throw Error('用法: df-api.mjs <login|logout|hospitals|request> [--config 文件] [--request 文件] [--allow-write] [--show-response] [--output 文件] [--meta-out 文件]');
+  const configPath = option('--config') ?? fileURLToPath(new URL('../../../../.agents/skills/df-api-service/assets/config.json', import.meta.url));
+  const config = await jsonFile(configPath).catch(error => {
+    if (error.code === 'ENOENT') throw Error('配置文件不存在：' + configPath + '；请参考 assets/config.example.json 创建配置');
+    throw error;
+  });
   if (typeof config.baseUrl !== 'string') throw Error('配置必须包含 baseUrl');
   const base = new URL(config.baseUrl);
   if (!['http:', 'https:'].includes(base.protocol) || base.username || base.password || base.pathname !== '/' || base.search || base.hash) throw Error('baseUrl 必须是无路径和凭据的 HTTP(S) 服务地址');

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { createDecipheriv } from 'node:crypto';
-import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, rm, mkdir, copyFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -295,4 +295,33 @@ test('通用 API：原始字节、可选断言、文件上传、非 JSON、空�
     r = await run({ method: 'GET', path: '/json' }, '--output', config);
     assert.equal(r.code, 1); assert.equal(calls, before);
   } finally { await new Promise(resolve => server.close(resolve)); await rm(dir, { recursive: true, force: true }); }
+});
+
+
+test('默认使用 .agents Skill 的配置，独立于当前工作目录', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'df-api-config-'));
+  const source = fileURLToPath(new URL('./df-api.mjs', import.meta.url));
+  const root = path.join(dir, '.agents', 'skills', 'df-api-service');
+  const config = path.join(root, 'assets', 'config.json');
+  const run = script => new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [script, 'logout'], { cwd: tmpdir() });
+    let output = '';
+    child.stdout.on('data', s => output += s); child.stderr.on('data', s => output += s);
+    child.on('error', reject); child.on('close', code => resolve({ code, output }));
+  });
+  try {
+    await mkdir(path.dirname(config), { recursive: true });
+    for (const prefix of ['.agents', '.claude']) {
+      const script = path.join(dir, prefix, 'skills', 'df-api-service', 'scripts', 'df-api.mjs');
+      await mkdir(path.dirname(script), { recursive: true });
+      await copyFile(source, script);
+      const missing = await run(script);
+      assert.equal(missing.code, 1); assert.match(missing.output, /配置文件不存在/);
+      await writeFile(config, JSON.stringify({ baseUrl: 'http://localhost:8888', auth: { token: 'test' } }));
+      const result = await run(script);
+      assert.equal(result.code, 0, result.output);
+      assert.deepEqual(JSON.parse(await readFile(config, 'utf8')), { baseUrl: 'http://localhost:8888' });
+      await rm(config);
+    }
+  } finally { await rm(dir, { recursive: true, force: true }); }
 });

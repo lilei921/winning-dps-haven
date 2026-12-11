@@ -16,17 +16,19 @@ description: 调用 DataFactory 原生 API，支持认证、HTTP 请求、原生
 
 ## 执行方法
 
-1. 复制 assets/config.example.json 为仓库外的本地配置，填写目标服务 origin（baseUrl）、userId、字符串 orgId、passwordEnv（或 password）。使用 hospitals 查询机构时可暂不填 orgId。
+1. 配置统一维护在 `.agents/skills/df-api-service/assets/config.json`（已被 Git 忽略）。首次使用时复制同目录的 `config.example.json` 并填写目标服务 origin（baseUrl）、userId、字符串 orgId、passwordEnv（或 password）。使用 hospitals 查询机构时可暂不填 orgId。`.agents` 与 `.claude` 的 Skill 共用该配置，无需重复维护。
 2. 根据 assets/request.example.json、assets/request.get.example.json 构造请求。普通调用不需要 expect；按需添加断言。
 3. 执行以下命令（仓库根目录）：
 
 ~~~powershell
-node .agents/skills/df-api-service/scripts/df-api.mjs hospitals --config C:/temp/df.local.json
-node .agents/skills/df-api-service/scripts/df-api.mjs login --config C:/temp/df.local.json
-node .agents/skills/df-api-service/scripts/df-api.mjs request --config C:/temp/df.local.json --request request.json --output response.json
-node .agents/skills/df-api-service/scripts/df-api.mjs request --config C:/temp/df.local.json --request request.json --show-response --meta-out meta.json
-node .agents/skills/df-api-service/scripts/df-api.mjs logout --config C:/temp/df.local.json
+node .agents/skills/df-api-service/scripts/df-api.mjs hospitals
+node .agents/skills/df-api-service/scripts/df-api.mjs login
+node .agents/skills/df-api-service/scripts/df-api.mjs request --request request.json --output response.json
+node .agents/skills/df-api-service/scripts/df-api.mjs request --request request.json --show-response --meta-out meta.json
+node .agents/skills/df-api-service/scripts/df-api.mjs logout
 ~~~
+
+默认配置路径相对于脚本所在仓库定位，与当前工作目录无关。特殊环境或测试可通过 `--config` 显式指定其他本地配置。
 
 ## 请求与响应
 
