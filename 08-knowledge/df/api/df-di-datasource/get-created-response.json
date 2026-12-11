@@ -1,0 +1,217 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": {
+    "createBy": null,
+    "createTime": "2026-12-11 16:29:03",
+    "updateBy": null,
+    "updateTime": null,
+    "remark": "AI API 临时数据源，验证后删除",
+    "isDel": 0,
+    "isEnable": 0,
+    "datasourceId": "538293710112210945",
+    "orgId": "490029647110144",
+    "type": "greenplum",
+    "ip": "172.16.7.163",
+    "port": 5436,
+    "dbName": "HOSPITAL_HDW_GA2604",
+    "name": "AI_API_TEST_greenplum_20261211",
+    "alias": null,
+    "username": "hdw60",
+    "password": "<已脱敏>",
+    "seqNo": null,
+    "serviceType": "serviceName",
+    "clusterId": "1",
+    "orgName": null,
+    "dbClass": "BUSINESS",
+    "clusterName": null,
+    "confirmDuplicate": null,
+    "readonly": null,
+    "pdbName": null,
+    "schemaJson": "[{\"schemaCode\":\"gpload\",\"schemaName\":\"gpload\"},{\"schemaCode\":\"gp_toolkit\",\"schemaName\":\"gp_toolkit\"},{\"schemaCode\":\"hdw_etl_cfg\",\"schemaName\":\"hdw_etl_cfg\"},{\"schemaCode\":\"mig_config\",\"schemaName\":\"mig_config\"},{\"schemaCode\":\"migp_hdw_portable_demo\",\"schemaName\":\"migp_hdw_portable_demo\"},{\"schemaCode\":\"mig_pk_manifest\",\"schemaName\":\"mig_pk_manifest\"},{\"schemaCode\":\"migp_portable_accept\",\"schemaName\":\"migp_portable_accept\"},{\"schemaCode\":\"migp_portable_deployed\",\"schemaName\":\"migp_portable_deployed\"},{\"schemaCode\":\"migp_precision_fixed\",\"schemaName\":\"migp_precision_fixed\"},{\"schemaCode\":\"migp_visual_accept_261211_101625\",\"schemaName\":\"migp_visual_accept_261211_101625\"},{\"schemaCode\":\"migp_visual_accept_261211_133848\",\"schemaName\":\"migp_visual_accept_261211_133848\"},{\"schemaCode\":\"migp_visual_accept_261211_150627\",\"schemaName\":\"migp_visual_accept_261211_150627\"},{\"schemaCode\":\"migp_visual_accept_261211_153516\",\"schemaName\":\"migp_visual_accept_261211_153516\"},{\"schemaCode\":\"migp_visual_fixture_261211_101625\",\"schemaName\":\"migp_visual_fixture_261211_101625\"},{\"schemaCode\":\"migp_visual_fixture_261211_133848\",\"schemaName\":\"migp_visual_fixture_261211_133848\"},{\"schemaCode\":\"migp_visual_fixture_261211_150627\",\"schemaName\":\"migp_visual_fixture_261211_150627\"},{\"schemaCode\":\"migp_visual_fixture_261211_153516\",\"schemaName\":\"migp_visual_fixture_261211_153516\"},{\"schemaCode\":\"ods_blsj\",\"schemaName\":\"ods_blsj\"},{\"schemaCode\":\"ods_cis56\",\"schemaName\":\"ods_cis56\"},{\"schemaCode\":\"ods_his\",\"schemaName\":\"ods_his\"},{\"schemaCode\":\"ods_nis50\",\"schemaName\":\"ods_nis50\"},{\"schemaCode\":\"ods_nms\",\"schemaName\":\"ods_nms\"},{\"schemaCode\":\"ods_recis\",\"schemaName\":\"ods_recis\"},{\"schemaCode\":\"ods_sf\",\"schemaName\":\"ods_sf\"},{\"schemaCode\":\"ods_tjgl\",\"schemaName\":\"ods_tjgl\"},{\"schemaCode\":\"ods_vte\",\"schemaName\":\"ods_vte\"},{\"schemaCode\":\"ods_win60\",\"schemaName\":\"ods_win60\"},{\"schemaCode\":\"ods_wjz\",\"schemaName\":\"ods_wjz\"},{\"schemaCode\":\"ods_wn_icu\",\"schemaName\":\"ods_wn_icu\"},{\"schemaCode\":\"ods_wn_lis\",\"schemaName\":\"ods_wn_lis\"},{\"schemaCode\":\"ods_wn_ris\",\"schemaName\":\"ods_wn_ris\"},{\"schemaCode\":\"ods_wn_sm\",\"schemaName\":\"ods_wn_sm\"},{\"schemaCode\":\"ods_wxp\",\"schemaName\":\"ods_wxp\"},{\"schemaCode\":\"ods_wz\",\"schemaName\":\"ods_wz\"},{\"schemaCode\":\"ods_yg\",\"schemaName\":\"ods_yg\"},{\"schemaCode\":\"ods_ygjck\",\"schemaName\":\"ods_ygjck\"},{\"schemaCode\":\"ods_ys\",\"schemaName\":\"ods_ys\"},{\"schemaCode\":\"ods_ztba\",\"schemaName\":\"ods_ztba\"},{\"schemaCode\":\"pg_aoseg\",\"schemaName\":\"pg_aoseg\"},{\"schemaCode\":\"pg_bitmapindex\",\"schemaName\":\"pg_bitmapindex\"},{\"schemaCode\":\"public\",\"schemaName\":\"public\"},{\"schemaCode\":\"tmp\",\"schemaName\":\"tmp\"},{\"schemaCode\":\"windba\",\"schemaName\":\"windba\"}]",
+    "firmId": null,
+    "sysId": "335479274865948700",
+    "propertyKey": "",
+    "schemas": [
+      {
+        "schemaCode": "gpload",
+        "schemaName": "gpload"
+      },
+      {
+        "schemaCode": "gp_toolkit",
+        "schemaName": "gp_toolkit"
+      },
+      {
+        "schemaCode": "hdw_etl_cfg",
+        "schemaName": "hdw_etl_cfg"
+      },
+      {
+        "schemaCode": "mig_config",
+        "schemaName": "mig_config"
+      },
+      {
+        "schemaCode": "migp_hdw_portable_demo",
+        "schemaName": "migp_hdw_portable_demo"
+      },
+      {
+        "schemaCode": "mig_pk_manifest",
+        "schemaName": "mig_pk_manifest"
+      },
+      {
+        "schemaCode": "migp_portable_accept",
+        "schemaName": "migp_portable_accept"
+      },
+      {
+        "schemaCode": "migp_portable_deployed",
+        "schemaName": "migp_portable_deployed"
+      },
+      {
+        "schemaCode": "migp_precision_fixed",
+        "schemaName": "migp_precision_fixed"
+      },
+      {
+        "schemaCode": "migp_visual_accept_261211_101625",
+        "schemaName": "migp_visual_accept_261211_101625"
+      },
+      {
+        "schemaCode": "migp_visual_accept_261211_133848",
+        "schemaName": "migp_visual_accept_261211_133848"
+      },
+      {
+        "schemaCode": "migp_visual_accept_261211_150627",
+        "schemaName": "migp_visual_accept_261211_150627"
+      },
+      {
+        "schemaCode": "migp_visual_accept_261211_153516",
+        "schemaName": "migp_visual_accept_261211_153516"
+      },
+      {
+        "schemaCode": "migp_visual_fixture_261211_101625",
+        "schemaName": "migp_visual_fixture_261211_101625"
+      },
+      {
+        "schemaCode": "migp_visual_fixture_261211_133848",
+        "schemaName": "migp_visual_fixture_261211_133848"
+      },
+      {
+        "schemaCode": "migp_visual_fixture_261211_150627",
+        "schemaName": "migp_visual_fixture_261211_150627"
+      },
+      {
+        "schemaCode": "migp_visual_fixture_261211_153516",
+        "schemaName": "migp_visual_fixture_261211_153516"
+      },
+      {
+        "schemaCode": "ods_blsj",
+        "schemaName": "ods_blsj"
+      },
+      {
+        "schemaCode": "ods_cis56",
+        "schemaName": "ods_cis56"
+      },
+      {
+        "schemaCode": "ods_his",
+        "schemaName": "ods_his"
+      },
+      {
+        "schemaCode": "ods_nis50",
+        "schemaName": "ods_nis50"
+      },
+      {
+        "schemaCode": "ods_nms",
+        "schemaName": "ods_nms"
+      },
+      {
+        "schemaCode": "ods_recis",
+        "schemaName": "ods_recis"
+      },
+      {
+        "schemaCode": "ods_sf",
+        "schemaName": "ods_sf"
+      },
+      {
+        "schemaCode": "ods_tjgl",
+        "schemaName": "ods_tjgl"
+      },
+      {
+        "schemaCode": "ods_vte",
+        "schemaName": "ods_vte"
+      },
+      {
+        "schemaCode": "ods_win60",
+        "schemaName": "ods_win60"
+      },
+      {
+        "schemaCode": "ods_wjz",
+        "schemaName": "ods_wjz"
+      },
+      {
+        "schemaCode": "ods_wn_icu",
+        "schemaName": "ods_wn_icu"
+      },
+      {
+        "schemaCode": "ods_wn_lis",
+        "schemaName": "ods_wn_lis"
+      },
+      {
+        "schemaCode": "ods_wn_ris",
+        "schemaName": "ods_wn_ris"
+      },
+      {
+        "schemaCode": "ods_wn_sm",
+        "schemaName": "ods_wn_sm"
+      },
+      {
+        "schemaCode": "ods_wxp",
+        "schemaName": "ods_wxp"
+      },
+      {
+        "schemaCode": "ods_wz",
+        "schemaName": "ods_wz"
+      },
+      {
+        "schemaCode": "ods_yg",
+        "schemaName": "ods_yg"
+      },
+      {
+        "schemaCode": "ods_ygjck",
+        "schemaName": "ods_ygjck"
+      },
+      {
+        "schemaCode": "ods_ys",
+        "schemaName": "ods_ys"
+      },
+      {
+        "schemaCode": "ods_ztba",
+        "schemaName": "ods_ztba"
+      },
+      {
+        "schemaCode": "pg_aoseg",
+        "schemaName": "pg_aoseg"
+      },
+      {
+        "schemaCode": "pg_bitmapindex",
+        "schemaName": "pg_bitmapindex"
+      },
+      {
+        "schemaCode": "public",
+        "schemaName": "public"
+      },
+      {
+        "schemaCode": "tmp",
+        "schemaName": "tmp"
+      },
+      {
+        "schemaCode": "windba",
+        "schemaName": "windba"
+      }
+    ]
+  },
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

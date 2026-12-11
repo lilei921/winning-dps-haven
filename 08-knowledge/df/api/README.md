@@ -62,10 +62,33 @@ saveJob：保存作业及任务
 
 其他调度接口的逐项实测及报文见[调度接口补充实测](schedule-remaining/README.md)。用户停止实例后，测试调度已下线；现场 Cron 来源及各实例与请求的对应关系未确认。队列强制启动和优先级接口的实测请求均因权限提示失败。
 
+## 数据源维护
+
+[dfDiDatasource 数据源接口](df-di-datasource/README.md)已按 Frame OpenAPI 的 8 个操作逐项实测：列表、集群、三种详情、连通性测试、保存和删除的成功路径均已完成。本次以 `HDW_greenplum` 为参考创建临时 Greenplum 数据源，保存后回查取得新 ID，随后仅删除该测试记录并确认列表不再返回。
+
+`testConnection` 和 `save` 的密码需使用前端 AES-256-CBC Base64 格式；明文及详情返回的 `<WNSM4>` 密文直接提交均在本次测试中失败。`list` 请求中的 `model.name` 未产生筛选效果，保存和删除后的结果需在客户端按名称或 ID 回查。
+
+## 认证与登录
+
+```text
+getHospitalInfo：查询当前用户可见的机构列表
+    ↓ 选择目标机构的 dataId 作为 orgId
+userLogin：使用前端加密后的密码登录
+    ↓ 获得 portal_accessToken（HS512 JWT，约 24 小时）
+业务接口：Authorization: datafactory@<token>，Accept-system-org: <orgId>
+```
+
+1. 登录前调用 [portal/login/getHospitalInfo](get-hospital-info/README.md)，从响应 `data` 数组选择机构 `dataId`。本次返回 23 项；未知 `userId` 返回空数组，不需要认证头。
+2. 调用 [portal/login/userLogin](user-login/README.md)，密码按前端 AES-256-CBC 加密后提交。本次登录成功；`orgId` 为空或缺省仍成功，但业务接口的 `Accept-system-org` 仍需机构 ID。
+3. 将返回的 `portal_accessToken` 放入 `Authorization: datafactory@<token>`，可重复调用业务接口；本次用其调用 `task/queryOrg` 返回 14 个组织。真实凭据不存入仓库，样本中的 token 已脱敏。
+
 ## 接口资料
 
 | 接口 | 文档 | 用途 |
 |---|---|---|
+| `portal/login/getHospitalInfo` | [获取院区信息](get-hospital-info/README.md) | 登录前查询机构列表，本次返回 23 项 |
+| `portal/login/userLogin` | [用户登录](user-login/README.md) | 加密密码登录，返回约 24 小时有效的 JWT |
+| `dfDiDatasource/*` | [数据源维护](df-di-datasource/README.md) | 8 个操作成功实测；临时数据源已创建、回查并删除 |
 | `job/checkBigDataJob` | [校验大数据作业](check-big-data-job/README.md) | 校验作业，本次返回空列表 |
 | `job/getJobShares` | [查询作业共享](get-job-shares/README.md) | 查询指定作业共享记录 |
 | `task/queryOrg` | [查询组织](query-org/README.md) | 查询组织列表 |
@@ -96,10 +119,10 @@ saveJob：保存作业及任务
 | `task/saveTaskDatax` | [保存 DataX 任务](save-task-datax/README.md) | 补全表名后创建成功；保留原失败样本 |
 | `task/nlpRuleTest` | [NLP 正则规则测试](nlp-rule-test/README.md) | 正则样本成功 |
 | `task/nlpSqlDebug` | [NLP SQL 调试](nlp-sql-debug/README.md) | 表输入和常量 SQL 样本成功 |
-| `task/previewExecute` | [预览执行](preview-execute/README.md) | 无输出 DF 样本返回内部错误 |
+| `task/previewExecute` | [预览执行](preview-execute/README.md) | 完整 5X 任务预览完成并返回 100 行 |
 | `task/stopTask` | [停止任务](stop-task/README.md) | Shell 测试实例停止后为 KILL |
 | `task/testDataXTask` | [DataX 任务调试](test-datax-task/README.md) | 无业务库的测试配置返回内部错误 |
-| `task/testDfTask` | [DF 任务调试](test-df-task/README.md) | 无输出 DF 样本返回内部错误 |
+| `task/testDfTask` | [DF 任务调试](test-df-task/README.md) | 完整 5X 任务调试实例 SUCCESS |
 | `task/testShellTask` | [Shell 任务调试](test-shell-task/README.md) | 提交后用于停止测试 |
 | `task/testSqlTask` | [SQL 任务调试](test-sql-task/README.md) | 只读常量查询实例 SUCCESS |
 | `job/pageEtlJob` | [分页查询作业](page-etl-job/README.md) | 按条件查询作业列表 |
@@ -131,4 +154,4 @@ saveJob：保存作业及任务
 
 按 [OpenAPI 接口索引](../integration-openapi/api-index.md) 的 `job` 15 项和 `Task` 34 项核对，现均有调用记录。部分接口仅有失败、前置条件不满足或受限输入的样本，不能视为功能成功。
 
-新建 SQL、Shell、Procedure、DataX 的原请求均缺少目标 `tableName`；在新建隔离作业中补上已有表名后四种类型均成功创建。随后在同一隔离作业中移除表名并变更任务名，四种类型均再次返回 `10001`；服务端堆栈不可见，原错误的具体抛出点尚不能确定。SQL 调试实例最终 `SUCCESS`；Shell 测试实例经停止后 `KILL`；DataX、无输出 DF 调试及无输出 DF 预览返回内部错误。
+新建 SQL、Shell、Procedure、DataX 的原请求均缺少目标 `tableName`；在新建隔离作业中补上已有表名后四种类型均成功创建。随后在同一隔离作业中移除表名并变更任务名，四种类型均再次返回 `10001`；服务端堆栈不可见，原错误的具体抛出点尚不能确定。SQL 调试实例最终 `SUCCESS`；Shell 测试实例经停止后 `KILL`；DataX、无输出 DF 调试及无输出 DF 预览返回内部错误；完整 5X 任务的后续 DF 调试实例为 SUCCESS，预览完成并返回 100 行。

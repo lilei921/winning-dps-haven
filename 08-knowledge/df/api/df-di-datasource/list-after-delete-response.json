@@ -1,0 +1,1243 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "createBy": null,
+      "createTime": null,
+      "updateBy": null,
+      "updateTime": "2026-09-04 14:47:12",
+      "remark": "<已脱敏：备注可能包含数据库凭据>",
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "363136042461609984",
+      "orgId": "490029647110144",
+      "type": "sqlserver",
+      "ip": "172.17.1.133",
+      "port": 12133,
+      "dbName": "HOSPITAL_HDW_GA2604",
+      "name": "hdw_sqlserver",
+      "alias": null,
+      "username": "ptsa",
+      "password": null,
+      "seqNo": null,
+      "serviceType": "serviceName",
+      "clusterId": "1",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "采集集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": null,
+      "firmId": null,
+      "sysId": null,
+      "propertyKey": null,
+      "schemas": []
+    },
+    {
+      "createBy": null,
+      "createTime": null,
+      "updateBy": null,
+      "updateTime": "2026-12-04 14:16:33",
+      "remark": "<已脱敏：备注可能包含数据库凭据>",
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "453827742954995713",
+      "orgId": "490029647110144",
+      "type": "sqlserver",
+      "ip": "172.16.9.204",
+      "port": 1433,
+      "dbName": "winex_pacs_84",
+      "name": "WiNEX检查",
+      "alias": null,
+      "username": "readuser",
+      "password": "<已脱敏>",
+      "seqNo": null,
+      "serviceType": "serviceName",
+      "clusterId": "1",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "采集集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": "[{\"schemaCode\":\"dbo\",\"schemaName\":\"dbo\"}]",
+      "firmId": null,
+      "sysId": null,
+      "propertyKey": "",
+      "schemas": [
+        {
+          "schemaCode": "dbo",
+          "schemaName": "dbo"
+        }
+      ]
+    },
+    {
+      "createBy": null,
+      "createTime": null,
+      "updateBy": null,
+      "updateTime": "2026-11-03 21:26:40",
+      "remark": null,
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "440317571138807809",
+      "orgId": "490029647110144",
+      "type": "postgres",
+      "ip": "172.17.1.139",
+      "port": 5432,
+      "dbName": "HOSPITAL_CUBEDB_2601",
+      "name": "ODR",
+      "alias": null,
+      "username": "postgres",
+      "password": "<已脱敏>",
+      "seqNo": null,
+      "serviceType": "serviceName",
+      "clusterId": "1",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "采集集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": "[{\"schemaCode\":\"odr60\",\"schemaName\":\"odr60\"},{\"schemaCode\":\"ods\",\"schemaName\":\"ods\"},{\"schemaCode\":\"public\",\"schemaName\":\"public\"},{\"schemaCode\":\"tmp\",\"schemaName\":\"tmp\"}]",
+      "firmId": null,
+      "sysId": null,
+      "propertyKey": "",
+      "schemas": [
+        {
+          "schemaCode": "odr60",
+          "schemaName": "odr60"
+        },
+        {
+          "schemaCode": "ods",
+          "schemaName": "ods"
+        },
+        {
+          "schemaCode": "public",
+          "schemaName": "public"
+        },
+        {
+          "schemaCode": "tmp",
+          "schemaName": "tmp"
+        }
+      ]
+    },
+    {
+      "createBy": "超级管理员",
+      "createTime": null,
+      "updateBy": "超级管理员",
+      "updateTime": "2026-12-11 16:21:24",
+      "remark": "<已脱敏：备注可能包含数据库凭据>",
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "331555549422239744",
+      "orgId": "490029647110144",
+      "type": "greenplum",
+      "ip": "172.16.7.163",
+      "port": 5436,
+      "dbName": "HOSPITAL_HDW_GA2604",
+      "name": "HDW_greenplum",
+      "alias": null,
+      "username": "hdw60",
+      "password": "<已脱敏>",
+      "seqNo": null,
+      "serviceType": "serviceName",
+      "clusterId": "1",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "采集集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": "[{\"schemaCode\":\"gpload\",\"schemaName\":\"gpload\"},{\"schemaCode\":\"gp_toolkit\",\"schemaName\":\"gp_toolkit\"},{\"schemaCode\":\"hdw_etl_cfg\",\"schemaName\":\"hdw_etl_cfg\"},{\"schemaCode\":\"mig_config\",\"schemaName\":\"mig_config\"},{\"schemaCode\":\"migp_hdw_portable_demo\",\"schemaName\":\"migp_hdw_portable_demo\"},{\"schemaCode\":\"mig_pk_manifest\",\"schemaName\":\"mig_pk_manifest\"},{\"schemaCode\":\"migp_portable_accept\",\"schemaName\":\"migp_portable_accept\"},{\"schemaCode\":\"migp_portable_deployed\",\"schemaName\":\"migp_portable_deployed\"},{\"schemaCode\":\"migp_precision_fixed\",\"schemaName\":\"migp_precision_fixed\"},{\"schemaCode\":\"migp_visual_accept_261211_101625\",\"schemaName\":\"migp_visual_accept_261211_101625\"},{\"schemaCode\":\"migp_visual_accept_261211_133848\",\"schemaName\":\"migp_visual_accept_261211_133848\"},{\"schemaCode\":\"migp_visual_accept_261211_150627\",\"schemaName\":\"migp_visual_accept_261211_150627\"},{\"schemaCode\":\"migp_visual_accept_261211_153516\",\"schemaName\":\"migp_visual_accept_261211_153516\"},{\"schemaCode\":\"migp_visual_fixture_261211_101625\",\"schemaName\":\"migp_visual_fixture_261211_101625\"},{\"schemaCode\":\"migp_visual_fixture_261211_133848\",\"schemaName\":\"migp_visual_fixture_261211_133848\"},{\"schemaCode\":\"migp_visual_fixture_261211_150627\",\"schemaName\":\"migp_visual_fixture_261211_150627\"},{\"schemaCode\":\"migp_visual_fixture_261211_153516\",\"schemaName\":\"migp_visual_fixture_261211_153516\"},{\"schemaCode\":\"ods_blsj\",\"schemaName\":\"ods_blsj\"},{\"schemaCode\":\"ods_cis56\",\"schemaName\":\"ods_cis56\"},{\"schemaCode\":\"ods_his\",\"schemaName\":\"ods_his\"},{\"schemaCode\":\"ods_nis50\",\"schemaName\":\"ods_nis50\"},{\"schemaCode\":\"ods_nms\",\"schemaName\":\"ods_nms\"},{\"schemaCode\":\"ods_recis\",\"schemaName\":\"ods_recis\"},{\"schemaCode\":\"ods_sf\",\"schemaName\":\"ods_sf\"},{\"schemaCode\":\"ods_tjgl\",\"schemaName\":\"ods_tjgl\"},{\"schemaCode\":\"ods_vte\",\"schemaName\":\"ods_vte\"},{\"schemaCode\":\"ods_win60\",\"schemaName\":\"ods_win60\"},{\"schemaCode\":\"ods_wjz\",\"schemaName\":\"ods_wjz\"},{\"schemaCode\":\"ods_wn_icu\",\"schemaName\":\"ods_wn_icu\"},{\"schemaCode\":\"ods_wn_lis\",\"schemaName\":\"ods_wn_lis\"},{\"schemaCode\":\"ods_wn_ris\",\"schemaName\":\"ods_wn_ris\"},{\"schemaCode\":\"ods_wn_sm\",\"schemaName\":\"ods_wn_sm\"},{\"schemaCode\":\"ods_wxp\",\"schemaName\":\"ods_wxp\"},{\"schemaCode\":\"ods_wz\",\"schemaName\":\"ods_wz\"},{\"schemaCode\":\"ods_yg\",\"schemaName\":\"ods_yg\"},{\"schemaCode\":\"ods_ygjck\",\"schemaName\":\"ods_ygjck\"},{\"schemaCode\":\"ods_ys\",\"schemaName\":\"ods_ys\"},{\"schemaCode\":\"ods_ztba\",\"schemaName\":\"ods_ztba\"},{\"schemaCode\":\"pg_aoseg\",\"schemaName\":\"pg_aoseg\"},{\"schemaCode\":\"pg_bitmapindex\",\"schemaName\":\"pg_bitmapindex\"},{\"schemaCode\":\"public\",\"schemaName\":\"public\"},{\"schemaCode\":\"tmp\",\"schemaName\":\"tmp\"},{\"schemaCode\":\"windba\",\"schemaName\":\"windba\"}]",
+      "firmId": null,
+      "sysId": "335479274865948700",
+      "propertyKey": "",
+      "schemas": [
+        {
+          "schemaCode": "gpload",
+          "schemaName": "gpload"
+        },
+        {
+          "schemaCode": "gp_toolkit",
+          "schemaName": "gp_toolkit"
+        },
+        {
+          "schemaCode": "hdw_etl_cfg",
+          "schemaName": "hdw_etl_cfg"
+        },
+        {
+          "schemaCode": "mig_config",
+          "schemaName": "mig_config"
+        },
+        {
+          "schemaCode": "migp_hdw_portable_demo",
+          "schemaName": "migp_hdw_portable_demo"
+        },
+        {
+          "schemaCode": "mig_pk_manifest",
+          "schemaName": "mig_pk_manifest"
+        },
+        {
+          "schemaCode": "migp_portable_accept",
+          "schemaName": "migp_portable_accept"
+        },
+        {
+          "schemaCode": "migp_portable_deployed",
+          "schemaName": "migp_portable_deployed"
+        },
+        {
+          "schemaCode": "migp_precision_fixed",
+          "schemaName": "migp_precision_fixed"
+        },
+        {
+          "schemaCode": "migp_visual_accept_261211_101625",
+          "schemaName": "migp_visual_accept_261211_101625"
+        },
+        {
+          "schemaCode": "migp_visual_accept_261211_133848",
+          "schemaName": "migp_visual_accept_261211_133848"
+        },
+        {
+          "schemaCode": "migp_visual_accept_261211_150627",
+          "schemaName": "migp_visual_accept_261211_150627"
+        },
+        {
+          "schemaCode": "migp_visual_accept_261211_153516",
+          "schemaName": "migp_visual_accept_261211_153516"
+        },
+        {
+          "schemaCode": "migp_visual_fixture_261211_101625",
+          "schemaName": "migp_visual_fixture_261211_101625"
+        },
+        {
+          "schemaCode": "migp_visual_fixture_261211_133848",
+          "schemaName": "migp_visual_fixture_261211_133848"
+        },
+        {
+          "schemaCode": "migp_visual_fixture_261211_150627",
+          "schemaName": "migp_visual_fixture_261211_150627"
+        },
+        {
+          "schemaCode": "migp_visual_fixture_261211_153516",
+          "schemaName": "migp_visual_fixture_261211_153516"
+        },
+        {
+          "schemaCode": "ods_blsj",
+          "schemaName": "ods_blsj"
+        },
+        {
+          "schemaCode": "ods_cis56",
+          "schemaName": "ods_cis56"
+        },
+        {
+          "schemaCode": "ods_his",
+          "schemaName": "ods_his"
+        },
+        {
+          "schemaCode": "ods_nis50",
+          "schemaName": "ods_nis50"
+        },
+        {
+          "schemaCode": "ods_nms",
+          "schemaName": "ods_nms"
+        },
+        {
+          "schemaCode": "ods_recis",
+          "schemaName": "ods_recis"
+        },
+        {
+          "schemaCode": "ods_sf",
+          "schemaName": "ods_sf"
+        },
+        {
+          "schemaCode": "ods_tjgl",
+          "schemaName": "ods_tjgl"
+        },
+        {
+          "schemaCode": "ods_vte",
+          "schemaName": "ods_vte"
+        },
+        {
+          "schemaCode": "ods_win60",
+          "schemaName": "ods_win60"
+        },
+        {
+          "schemaCode": "ods_wjz",
+          "schemaName": "ods_wjz"
+        },
+        {
+          "schemaCode": "ods_wn_icu",
+          "schemaName": "ods_wn_icu"
+        },
+        {
+          "schemaCode": "ods_wn_lis",
+          "schemaName": "ods_wn_lis"
+        },
+        {
+          "schemaCode": "ods_wn_ris",
+          "schemaName": "ods_wn_ris"
+        },
+        {
+          "schemaCode": "ods_wn_sm",
+          "schemaName": "ods_wn_sm"
+        },
+        {
+          "schemaCode": "ods_wxp",
+          "schemaName": "ods_wxp"
+        },
+        {
+          "schemaCode": "ods_wz",
+          "schemaName": "ods_wz"
+        },
+        {
+          "schemaCode": "ods_yg",
+          "schemaName": "ods_yg"
+        },
+        {
+          "schemaCode": "ods_ygjck",
+          "schemaName": "ods_ygjck"
+        },
+        {
+          "schemaCode": "ods_ys",
+          "schemaName": "ods_ys"
+        },
+        {
+          "schemaCode": "ods_ztba",
+          "schemaName": "ods_ztba"
+        },
+        {
+          "schemaCode": "pg_aoseg",
+          "schemaName": "pg_aoseg"
+        },
+        {
+          "schemaCode": "pg_bitmapindex",
+          "schemaName": "pg_bitmapindex"
+        },
+        {
+          "schemaCode": "public",
+          "schemaName": "public"
+        },
+        {
+          "schemaCode": "tmp",
+          "schemaName": "tmp"
+        },
+        {
+          "schemaCode": "windba",
+          "schemaName": "windba"
+        }
+      ]
+    },
+    {
+      "createBy": null,
+      "createTime": "2026-11-13 09:02:12",
+      "updateBy": null,
+      "updateTime": "2026-11-13 09:23:26",
+      "remark": null,
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "533040943634366465",
+      "orgId": "490029647110144",
+      "type": "dameng",
+      "ip": "172.17.1.87",
+      "port": 5236,
+      "dbName": "DF_META_TEST",
+      "name": "达梦测试2",
+      "alias": null,
+      "username": "DF_META_READER",
+      "password": "<已脱敏>",
+      "seqNo": null,
+      "serviceType": "serviceName",
+      "clusterId": "1",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "采集集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": "[{\"schemaCode\":\"CAPTAIN\",\"schemaName\":\"CAPTAIN\"},{\"schemaCode\":\"CTISYS\",\"schemaName\":\"CTISYS\"},{\"schemaCode\":\"DF_META_READER\",\"schemaName\":\"DF_META_READER\"},{\"schemaCode\":\"DF_META_TEST\",\"schemaName\":\"DF_META_TEST\"},{\"schemaCode\":\"EMPI\",\"schemaName\":\"EMPI\"},{\"schemaCode\":\"EMPI60\",\"schemaName\":\"EMPI60\"},{\"schemaCode\":\"ESB60\",\"schemaName\":\"ESB60\"},{\"schemaCode\":\"ESBAIO\",\"schemaName\":\"ESBAIO\"},{\"schemaCode\":\"HLHTDB\",\"schemaName\":\"HLHTDB\"},{\"schemaCode\":\"IPM\",\"schemaName\":\"IPM\"},{\"schemaCode\":\"NEW_DATA_VISUAL\",\"schemaName\":\"NEW_DATA_VISUAL\"},{\"schemaCode\":\"NEW_DATA_VISUAL_YYJC\",\"schemaName\":\"NEW_DATA_VISUAL_YYJC\"},{\"schemaCode\":\"ODR\",\"schemaName\":\"ODR\"},{\"schemaCode\":\"ODR60\",\"schemaName\":\"ODR60\"},{\"schemaCode\":\"ODS\",\"schemaName\":\"ODS\"},{\"schemaCode\":\"PT_DTS\",\"schemaName\":\"PT_DTS\"},{\"schemaCode\":\"SSRP\",\"schemaName\":\"SSRP\"},{\"schemaCode\":\"SYS\",\"schemaName\":\"SYS\"},{\"schemaCode\":\"SYSAUDITOR\",\"schemaName\":\"SYSAUDITOR\"},{\"schemaCode\":\"SYSDBA\",\"schemaName\":\"SYSDBA\"},{\"schemaCode\":\"SYSSSO\",\"schemaName\":\"SYSSSO\"},{\"schemaCode\":\"T20261022_WINCDR_AUTH\",\"schemaName\":\"T20261022_WINCDR_AUTH\"},{\"schemaCode\":\"TEST01\",\"schemaName\":\"TEST01\"},{\"schemaCode\":\"TMP\",\"schemaName\":\"TMP\"},{\"schemaCode\":\"WINCDR_AUTH\",\"schemaName\":\"WINCDR_AUTH\"},{\"schemaCode\":\"WINCDR_AUTH_2025\",\"schemaName\":\"WINCDR_AUTH_2025\"},{\"schemaCode\":\"WINCDR_AUTH_20261010\",\"schemaName\":\"WINCDR_AUTH_20261010\"},{\"schemaCode\":\"WINNING_CDR\",\"schemaName\":\"WINNING_CDR\"},{\"schemaCode\":\"WINNING_DATAFACTORY\",\"schemaName\":\"WINNING_DATAFACTORY\"},{\"schemaCode\":\"WINNING_DATAFACTORY_0706\",\"schemaName\":\"WINNING_DATAFACTORY_0706\"},{\"schemaCode\":\"WINNING_EMR_DATAQUALITY\",\"schemaName\":\"WINNING_EMR_DATAQUALITY\"}]",
+      "firmId": null,
+      "sysId": null,
+      "propertyKey": "",
+      "schemas": [
+        {
+          "schemaCode": "CAPTAIN",
+          "schemaName": "CAPTAIN"
+        },
+        {
+          "schemaCode": "CTISYS",
+          "schemaName": "CTISYS"
+        },
+        {
+          "schemaCode": "DF_META_READER",
+          "schemaName": "DF_META_READER"
+        },
+        {
+          "schemaCode": "DF_META_TEST",
+          "schemaName": "DF_META_TEST"
+        },
+        {
+          "schemaCode": "EMPI",
+          "schemaName": "EMPI"
+        },
+        {
+          "schemaCode": "EMPI60",
+          "schemaName": "EMPI60"
+        },
+        {
+          "schemaCode": "ESB60",
+          "schemaName": "ESB60"
+        },
+        {
+          "schemaCode": "ESBAIO",
+          "schemaName": "ESBAIO"
+        },
+        {
+          "schemaCode": "HLHTDB",
+          "schemaName": "HLHTDB"
+        },
+        {
+          "schemaCode": "IPM",
+          "schemaName": "IPM"
+        },
+        {
+          "schemaCode": "NEW_DATA_VISUAL",
+          "schemaName": "NEW_DATA_VISUAL"
+        },
+        {
+          "schemaCode": "NEW_DATA_VISUAL_YYJC",
+          "schemaName": "NEW_DATA_VISUAL_YYJC"
+        },
+        {
+          "schemaCode": "ODR",
+          "schemaName": "ODR"
+        },
+        {
+          "schemaCode": "ODR60",
+          "schemaName": "ODR60"
+        },
+        {
+          "schemaCode": "ODS",
+          "schemaName": "ODS"
+        },
+        {
+          "schemaCode": "PT_DTS",
+          "schemaName": "PT_DTS"
+        },
+        {
+          "schemaCode": "SSRP",
+          "schemaName": "SSRP"
+        },
+        {
+          "schemaCode": "SYS",
+          "schemaName": "SYS"
+        },
+        {
+          "schemaCode": "SYSAUDITOR",
+          "schemaName": "SYSAUDITOR"
+        },
+        {
+          "schemaCode": "SYSDBA",
+          "schemaName": "SYSDBA"
+        },
+        {
+          "schemaCode": "SYSSSO",
+          "schemaName": "SYSSSO"
+        },
+        {
+          "schemaCode": "T20261022_WINCDR_AUTH",
+          "schemaName": "T20261022_WINCDR_AUTH"
+        },
+        {
+          "schemaCode": "TEST01",
+          "schemaName": "TEST01"
+        },
+        {
+          "schemaCode": "TMP",
+          "schemaName": "TMP"
+        },
+        {
+          "schemaCode": "WINCDR_AUTH",
+          "schemaName": "WINCDR_AUTH"
+        },
+        {
+          "schemaCode": "WINCDR_AUTH_2025",
+          "schemaName": "WINCDR_AUTH_2025"
+        },
+        {
+          "schemaCode": "WINCDR_AUTH_20261010",
+          "schemaName": "WINCDR_AUTH_20261010"
+        },
+        {
+          "schemaCode": "WINNING_CDR",
+          "schemaName": "WINNING_CDR"
+        },
+        {
+          "schemaCode": "WINNING_DATAFACTORY",
+          "schemaName": "WINNING_DATAFACTORY"
+        },
+        {
+          "schemaCode": "WINNING_DATAFACTORY_0706",
+          "schemaName": "WINNING_DATAFACTORY_0706"
+        },
+        {
+          "schemaCode": "WINNING_EMR_DATAQUALITY",
+          "schemaName": "WINNING_EMR_DATAQUALITY"
+        }
+      ]
+    },
+    {
+      "createBy": null,
+      "createTime": "2026-11-11 09:52:39",
+      "updateBy": null,
+      "updateTime": "2026-11-11 09:52:42",
+      "remark": null,
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "532676356745510914",
+      "orgId": "490029647110144",
+      "type": "dameng",
+      "ip": "172.17.1.87",
+      "port": 5236,
+      "dbName": "SYSDBA",
+      "name": "达梦测试",
+      "alias": null,
+      "username": "SYSDBA",
+      "password": "<已脱敏>",
+      "seqNo": null,
+      "serviceType": null,
+      "clusterId": "1",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "采集集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": "[{\"schemaCode\":\"CAPTAIN\",\"schemaName\":\"CAPTAIN\"},{\"schemaCode\":\"CTISYS\",\"schemaName\":\"CTISYS\"},{\"schemaCode\":\"EMPI\",\"schemaName\":\"EMPI\"},{\"schemaCode\":\"EMPI60\",\"schemaName\":\"EMPI60\"},{\"schemaCode\":\"ESB60\",\"schemaName\":\"ESB60\"},{\"schemaCode\":\"ESBAIO\",\"schemaName\":\"ESBAIO\"},{\"schemaCode\":\"HLHTDB\",\"schemaName\":\"HLHTDB\"},{\"schemaCode\":\"IPM\",\"schemaName\":\"IPM\"},{\"schemaCode\":\"NEW_DATA_VISUAL\",\"schemaName\":\"NEW_DATA_VISUAL\"},{\"schemaCode\":\"NEW_DATA_VISUAL_YYJC\",\"schemaName\":\"NEW_DATA_VISUAL_YYJC\"},{\"schemaCode\":\"ODR\",\"schemaName\":\"ODR\"},{\"schemaCode\":\"ODR60\",\"schemaName\":\"ODR60\"},{\"schemaCode\":\"ODS\",\"schemaName\":\"ODS\"},{\"schemaCode\":\"PT_DTS\",\"schemaName\":\"PT_DTS\"},{\"schemaCode\":\"SSRP\",\"schemaName\":\"SSRP\"},{\"schemaCode\":\"SYS\",\"schemaName\":\"SYS\"},{\"schemaCode\":\"SYSAUDITOR\",\"schemaName\":\"SYSAUDITOR\"},{\"schemaCode\":\"SYSDBA\",\"schemaName\":\"SYSDBA\"},{\"schemaCode\":\"SYSSSO\",\"schemaName\":\"SYSSSO\"},{\"schemaCode\":\"T20261022_WINCDR_AUTH\",\"schemaName\":\"T20261022_WINCDR_AUTH\"},{\"schemaCode\":\"TEST01\",\"schemaName\":\"TEST01\"},{\"schemaCode\":\"TMP\",\"schemaName\":\"TMP\"},{\"schemaCode\":\"WINCDR_AUTH\",\"schemaName\":\"WINCDR_AUTH\"},{\"schemaCode\":\"WINCDR_AUTH_2025\",\"schemaName\":\"WINCDR_AUTH_2025\"},{\"schemaCode\":\"WINCDR_AUTH_20261010\",\"schemaName\":\"WINCDR_AUTH_20261010\"},{\"schemaCode\":\"WINNING_CDR\",\"schemaName\":\"WINNING_CDR\"},{\"schemaCode\":\"WINNING_DATAFACTORY\",\"schemaName\":\"WINNING_DATAFACTORY\"},{\"schemaCode\":\"WINNING_DATAFACTORY_0706\",\"schemaName\":\"WINNING_DATAFACTORY_0706\"},{\"schemaCode\":\"WINNING_EMR_DATAQUALITY\",\"schemaName\":\"WINNING_EMR_DATAQUALITY\"}]",
+      "firmId": null,
+      "sysId": null,
+      "propertyKey": "",
+      "schemas": [
+        {
+          "schemaCode": "CAPTAIN",
+          "schemaName": "CAPTAIN"
+        },
+        {
+          "schemaCode": "CTISYS",
+          "schemaName": "CTISYS"
+        },
+        {
+          "schemaCode": "EMPI",
+          "schemaName": "EMPI"
+        },
+        {
+          "schemaCode": "EMPI60",
+          "schemaName": "EMPI60"
+        },
+        {
+          "schemaCode": "ESB60",
+          "schemaName": "ESB60"
+        },
+        {
+          "schemaCode": "ESBAIO",
+          "schemaName": "ESBAIO"
+        },
+        {
+          "schemaCode": "HLHTDB",
+          "schemaName": "HLHTDB"
+        },
+        {
+          "schemaCode": "IPM",
+          "schemaName": "IPM"
+        },
+        {
+          "schemaCode": "NEW_DATA_VISUAL",
+          "schemaName": "NEW_DATA_VISUAL"
+        },
+        {
+          "schemaCode": "NEW_DATA_VISUAL_YYJC",
+          "schemaName": "NEW_DATA_VISUAL_YYJC"
+        },
+        {
+          "schemaCode": "ODR",
+          "schemaName": "ODR"
+        },
+        {
+          "schemaCode": "ODR60",
+          "schemaName": "ODR60"
+        },
+        {
+          "schemaCode": "ODS",
+          "schemaName": "ODS"
+        },
+        {
+          "schemaCode": "PT_DTS",
+          "schemaName": "PT_DTS"
+        },
+        {
+          "schemaCode": "SSRP",
+          "schemaName": "SSRP"
+        },
+        {
+          "schemaCode": "SYS",
+          "schemaName": "SYS"
+        },
+        {
+          "schemaCode": "SYSAUDITOR",
+          "schemaName": "SYSAUDITOR"
+        },
+        {
+          "schemaCode": "SYSDBA",
+          "schemaName": "SYSDBA"
+        },
+        {
+          "schemaCode": "SYSSSO",
+          "schemaName": "SYSSSO"
+        },
+        {
+          "schemaCode": "T20261022_WINCDR_AUTH",
+          "schemaName": "T20261022_WINCDR_AUTH"
+        },
+        {
+          "schemaCode": "TEST01",
+          "schemaName": "TEST01"
+        },
+        {
+          "schemaCode": "TMP",
+          "schemaName": "TMP"
+        },
+        {
+          "schemaCode": "WINCDR_AUTH",
+          "schemaName": "WINCDR_AUTH"
+        },
+        {
+          "schemaCode": "WINCDR_AUTH_2025",
+          "schemaName": "WINCDR_AUTH_2025"
+        },
+        {
+          "schemaCode": "WINCDR_AUTH_20261010",
+          "schemaName": "WINCDR_AUTH_20261010"
+        },
+        {
+          "schemaCode": "WINNING_CDR",
+          "schemaName": "WINNING_CDR"
+        },
+        {
+          "schemaCode": "WINNING_DATAFACTORY",
+          "schemaName": "WINNING_DATAFACTORY"
+        },
+        {
+          "schemaCode": "WINNING_DATAFACTORY_0706",
+          "schemaName": "WINNING_DATAFACTORY_0706"
+        },
+        {
+          "schemaCode": "WINNING_EMR_DATAQUALITY",
+          "schemaName": "WINNING_EMR_DATAQUALITY"
+        }
+      ]
+    },
+    {
+      "createBy": "超级管理员",
+      "createTime": "2026-09-29 16:54:02",
+      "updateBy": null,
+      "updateTime": "2026-10-16 09:41:03",
+      "remark": "<已脱敏：备注可能包含数据库凭据>",
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "331546995994869761",
+      "orgId": "490029647110144",
+      "type": "sqlserver",
+      "ip": "172.16.9.191\\sit",
+      "port": 0,
+      "dbName": "THIS4",
+      "name": "5XHIS",
+      "alias": null,
+      "username": "opuser",
+      "password": "<已脱敏>",
+      "seqNo": null,
+      "serviceType": "serviceName",
+      "clusterId": "1",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "采集集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": "[{\"schemaCode\":\"cdc\",\"schemaName\":\"cdc\"},{\"schemaCode\":\"dbo\",\"schemaName\":\"dbo\"}]",
+      "firmId": null,
+      "sysId": null,
+      "propertyKey": "",
+      "schemas": [
+        {
+          "schemaCode": "cdc",
+          "schemaName": "cdc"
+        },
+        {
+          "schemaCode": "dbo",
+          "schemaName": "dbo"
+        }
+      ]
+    },
+    {
+      "createBy": null,
+      "createTime": "2026-09-20 16:33:02",
+      "updateBy": null,
+      "updateTime": "2026-10-12 10:10:39",
+      "remark": "<已脱敏：备注可能包含数据库凭据>",
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "523079731211452417",
+      "orgId": "490029647110144",
+      "type": "paimon",
+      "ip": "172.17.0.183",
+      "port": 23491,
+      "dbName": "wn-bigdatatest",
+      "name": "数据湖(paimon_s3)",
+      "alias": null,
+      "username": "minio",
+      "password": "<已脱敏>",
+      "seqNo": null,
+      "serviceType": "S3",
+      "clusterId": "1",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "采集集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": "[{\"schemaCode\":\"172.17.0.67\",\"schemaName\":\"172.17.0.67\"},{\"schemaCode\":\"5xhis\",\"schemaName\":\"5xhis\"},{\"schemaCode\":\"BAGL2012\",\"schemaName\":\"BAGL2012\"},{\"schemaCode\":\"BQHS\",\"schemaName\":\"BQHS\"},{\"schemaCode\":\"CDR\",\"schemaName\":\"CDR\"},{\"schemaCode\":\"CISDB\",\"schemaName\":\"CISDB\"},{\"schemaCode\":\"CISDB_202312_DATA\",\"schemaName\":\"CISDB_202312_DATA\"},{\"schemaCode\":\"EDSS\",\"schemaName\":\"EDSS\"},{\"schemaCode\":\"EMPI60\",\"schemaName\":\"EMPI60\"},{\"schemaCode\":\"LIANGJIANYE\",\"schemaName\":\"LIANGJIANYE\"},{\"schemaCode\":\"LIS6.0_2021FB_test\",\"schemaName\":\"LIS6.0_2021FB_test\"},{\"schemaCode\":\"REPORT\",\"schemaName\":\"REPORT\"},{\"schemaCode\":\"THIS0922\",\"schemaName\":\"THIS0922\"},{\"schemaCode\":\"THIS4\",\"schemaName\":\"THIS4\"},{\"schemaCode\":\"THIS4_202212\",\"schemaName\":\"THIS4_202212\"},{\"schemaCode\":\"TJGL_TEST\",\"schemaName\":\"TJGL_TEST\"},{\"schemaCode\":\"WINDBA\",\"schemaName\":\"WINDBA\"},{\"schemaCode\":\"WINEX\",\"schemaName\":\"WINEX\"},{\"schemaCode\":\"bagl_java\",\"schemaName\":\"bagl_java\"},{\"schemaCode\":\"cdc_demo\",\"schemaName\":\"cdc_demo\"},{\"schemaCode\":\"dbo\",\"schemaName\":\"dbo\"},{\"schemaCode\":\"default\",\"schemaName\":\"default\"},{\"schemaCode\":\"files\",\"schemaName\":\"files\"},{\"schemaCode\":\"hrpdb_tx_hm\",\"schemaName\":\"hrpdb_tx_hm\"},{\"schemaCode\":\"paimon\",\"schemaName\":\"paimon\"},{\"schemaCode\":\"test-lbs\",\"schemaName\":\"test-lbs\"},{\"schemaCode\":\"test\",\"schemaName\":\"test\"},{\"schemaCode\":\"test_cdc\",\"schemaName\":\"test_cdc\"},{\"schemaCode\":\"test_db\",\"schemaName\":\"test_db\"},{\"schemaCode\":\"user-center\",\"schemaName\":\"user-center\"},{\"schemaCode\":\"windba2025\",\"schemaName\":\"windba2025\"},{\"schemaCode\":\"winex_baseline_v0_240415\",\"schemaName\":\"winex_baseline_v0_240415\"},{\"schemaCode\":\"winex_rc_991827\",\"schemaName\":\"winex_rc_991827\"},{\"schemaCode\":\"wn-bigdatatest\",\"schemaName\":\"wn-bigdatatest\"},{\"schemaCode\":\"ydx\",\"schemaName\":\"ydx\"}]",
+      "firmId": null,
+      "sysId": null,
+      "propertyKey": "",
+      "schemas": [
+        {
+          "schemaCode": "172.17.0.67",
+          "schemaName": "172.17.0.67"
+        },
+        {
+          "schemaCode": "5xhis",
+          "schemaName": "5xhis"
+        },
+        {
+          "schemaCode": "BAGL2012",
+          "schemaName": "BAGL2012"
+        },
+        {
+          "schemaCode": "BQHS",
+          "schemaName": "BQHS"
+        },
+        {
+          "schemaCode": "CDR",
+          "schemaName": "CDR"
+        },
+        {
+          "schemaCode": "CISDB",
+          "schemaName": "CISDB"
+        },
+        {
+          "schemaCode": "CISDB_202312_DATA",
+          "schemaName": "CISDB_202312_DATA"
+        },
+        {
+          "schemaCode": "EDSS",
+          "schemaName": "EDSS"
+        },
+        {
+          "schemaCode": "EMPI60",
+          "schemaName": "EMPI60"
+        },
+        {
+          "schemaCode": "LIANGJIANYE",
+          "schemaName": "LIANGJIANYE"
+        },
+        {
+          "schemaCode": "LIS6.0_2021FB_test",
+          "schemaName": "LIS6.0_2021FB_test"
+        },
+        {
+          "schemaCode": "REPORT",
+          "schemaName": "REPORT"
+        },
+        {
+          "schemaCode": "THIS0922",
+          "schemaName": "THIS0922"
+        },
+        {
+          "schemaCode": "THIS4",
+          "schemaName": "THIS4"
+        },
+        {
+          "schemaCode": "THIS4_202212",
+          "schemaName": "THIS4_202212"
+        },
+        {
+          "schemaCode": "TJGL_TEST",
+          "schemaName": "TJGL_TEST"
+        },
+        {
+          "schemaCode": "WINDBA",
+          "schemaName": "WINDBA"
+        },
+        {
+          "schemaCode": "WINEX",
+          "schemaName": "WINEX"
+        },
+        {
+          "schemaCode": "bagl_java",
+          "schemaName": "bagl_java"
+        },
+        {
+          "schemaCode": "cdc_demo",
+          "schemaName": "cdc_demo"
+        },
+        {
+          "schemaCode": "dbo",
+          "schemaName": "dbo"
+        },
+        {
+          "schemaCode": "default",
+          "schemaName": "default"
+        },
+        {
+          "schemaCode": "files",
+          "schemaName": "files"
+        },
+        {
+          "schemaCode": "hrpdb_tx_hm",
+          "schemaName": "hrpdb_tx_hm"
+        },
+        {
+          "schemaCode": "paimon",
+          "schemaName": "paimon"
+        },
+        {
+          "schemaCode": "test-lbs",
+          "schemaName": "test-lbs"
+        },
+        {
+          "schemaCode": "test",
+          "schemaName": "test"
+        },
+        {
+          "schemaCode": "test_cdc",
+          "schemaName": "test_cdc"
+        },
+        {
+          "schemaCode": "test_db",
+          "schemaName": "test_db"
+        },
+        {
+          "schemaCode": "user-center",
+          "schemaName": "user-center"
+        },
+        {
+          "schemaCode": "windba2025",
+          "schemaName": "windba2025"
+        },
+        {
+          "schemaCode": "winex_baseline_v0_240415",
+          "schemaName": "winex_baseline_v0_240415"
+        },
+        {
+          "schemaCode": "winex_rc_991827",
+          "schemaName": "winex_rc_991827"
+        },
+        {
+          "schemaCode": "wn-bigdatatest",
+          "schemaName": "wn-bigdatatest"
+        },
+        {
+          "schemaCode": "ydx",
+          "schemaName": "ydx"
+        }
+      ]
+    },
+    {
+      "createBy": null,
+      "createTime": "2026-09-10 11:02:25",
+      "updateBy": null,
+      "updateTime": "2026-09-10 11:02:34",
+      "remark": null,
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "521181705706455040",
+      "orgId": "490029647110144",
+      "type": "mysql",
+      "ip": "172.16.7.130",
+      "port": 9030,
+      "dbName": "HDW",
+      "name": "HDW_DORIS",
+      "alias": null,
+      "username": "gpadmin",
+      "password": "<已脱敏>",
+      "seqNo": null,
+      "serviceType": null,
+      "clusterId": "1",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "采集集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": "[{\"schemaCode\":\"TMP\",\"schemaName\":\"TMP\"},{\"schemaCode\":\"information_schema\",\"schemaName\":\"information_schema\"},{\"schemaCode\":\"catalog_db\",\"schemaName\":\"catalog_db\"},{\"schemaCode\":\"HDW\",\"schemaName\":\"HDW\"},{\"schemaCode\":\"indicator\",\"schemaName\":\"indicator\"},{\"schemaCode\":\"odr60\",\"schemaName\":\"odr60\"},{\"schemaCode\":\"hdw_v24_2607\",\"schemaName\":\"hdw_v24_2607\"},{\"schemaCode\":\"test_mv\",\"schemaName\":\"test_mv\"},{\"schemaCode\":\"test\",\"schemaName\":\"test\"},{\"schemaCode\":\"gpload\",\"schemaName\":\"gpload\"},{\"schemaCode\":\"dolphinscheduler\",\"schemaName\":\"dolphinscheduler\"},{\"schemaCode\":\"tmp\",\"schemaName\":\"tmp\"},{\"schemaCode\":\"mysql\",\"schemaName\":\"mysql\"},{\"schemaCode\":\"__internal_schema\",\"schemaName\":\"__internal_schema\"},{\"schemaCode\":\"HOSPITAL_HDW\",\"schemaName\":\"HOSPITAL_HDW\"}]",
+      "firmId": null,
+      "sysId": null,
+      "propertyKey": "",
+      "schemas": [
+        {
+          "schemaCode": "TMP",
+          "schemaName": "TMP"
+        },
+        {
+          "schemaCode": "information_schema",
+          "schemaName": "information_schema"
+        },
+        {
+          "schemaCode": "catalog_db",
+          "schemaName": "catalog_db"
+        },
+        {
+          "schemaCode": "HDW",
+          "schemaName": "HDW"
+        },
+        {
+          "schemaCode": "indicator",
+          "schemaName": "indicator"
+        },
+        {
+          "schemaCode": "odr60",
+          "schemaName": "odr60"
+        },
+        {
+          "schemaCode": "hdw_v24_2607",
+          "schemaName": "hdw_v24_2607"
+        },
+        {
+          "schemaCode": "test_mv",
+          "schemaName": "test_mv"
+        },
+        {
+          "schemaCode": "test",
+          "schemaName": "test"
+        },
+        {
+          "schemaCode": "gpload",
+          "schemaName": "gpload"
+        },
+        {
+          "schemaCode": "dolphinscheduler",
+          "schemaName": "dolphinscheduler"
+        },
+        {
+          "schemaCode": "tmp",
+          "schemaName": "tmp"
+        },
+        {
+          "schemaCode": "mysql",
+          "schemaName": "mysql"
+        },
+        {
+          "schemaCode": "__internal_schema",
+          "schemaName": "__internal_schema"
+        },
+        {
+          "schemaCode": "HOSPITAL_HDW",
+          "schemaName": "HOSPITAL_HDW"
+        }
+      ]
+    },
+    {
+      "createBy": null,
+      "createTime": "2026-08-10 16:22:20",
+      "updateBy": null,
+      "updateTime": "2026-09-15 14:44:24",
+      "remark": null,
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "515471106451251201",
+      "orgId": "490029647110144",
+      "type": "paimon",
+      "ip": "cos.ap-beijing.myqcloud.com",
+      "port": 80,
+      "dbName": "dp-prod-1258389917",
+      "name": "数据湖",
+      "alias": null,
+      "username": "<已脱敏>",
+      "password": null,
+      "seqNo": null,
+      "serviceType": "S3",
+      "clusterId": "332892727380215808",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "GP数仓集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": null,
+      "firmId": null,
+      "sysId": null,
+      "propertyKey": null,
+      "schemas": []
+    },
+    {
+      "createBy": null,
+      "createTime": "2025-02-20 16:39:46",
+      "updateBy": null,
+      "updateTime": "2026-07-13 17:13:34",
+      "remark": "<已脱敏：备注可能包含数据库凭据>",
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "416022525986754561",
+      "orgId": "490029647110144",
+      "type": "paimon",
+      "ip": "10.10.12.190",
+      "port": 9000,
+      "dbName": "dp-prod",
+      "name": "S3数据湖",
+      "alias": null,
+      "username": "admin",
+      "password": null,
+      "seqNo": null,
+      "serviceType": "S3",
+      "clusterId": "1",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "采集集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": null,
+      "firmId": "102914335293440",
+      "sysId": null,
+      "propertyKey": null,
+      "schemas": []
+    },
+    {
+      "createBy": "超级管理员",
+      "createTime": "2023-11-23 14:16:55",
+      "updateBy": "超级管理员",
+      "updateTime": "2026-11-03 20:43:24",
+      "remark": "<已脱敏：备注可能包含数据库凭据>",
+      "isDel": 0,
+      "isEnable": 0,
+      "datasourceId": "331582246938951681",
+      "orgId": "490029647110144",
+      "type": "oracle",
+      "ip": "172.16.9.192",
+      "port": 1521,
+      "dbName": "winex_rc_991827",
+      "name": "WINEX",
+      "alias": null,
+      "username": "readonly",
+      "password": "<已脱敏>",
+      "seqNo": null,
+      "serviceType": "serviceName",
+      "clusterId": "1",
+      "orgName": "2604-winex",
+      "dbClass": "BUSINESS",
+      "clusterName": "采集集群",
+      "confirmDuplicate": null,
+      "readonly": null,
+      "pdbName": null,
+      "schemaJson": "[{\"schemaCode\":\"SYS\",\"schemaName\":\"SYS\"},{\"schemaCode\":\"AUDSYS\",\"schemaName\":\"AUDSYS\"},{\"schemaCode\":\"SYSTEM\",\"schemaName\":\"SYSTEM\"},{\"schemaCode\":\"SYSBACKUP\",\"schemaName\":\"SYSBACKUP\"},{\"schemaCode\":\"SYSDG\",\"schemaName\":\"SYSDG\"},{\"schemaCode\":\"SYSKM\",\"schemaName\":\"SYSKM\"},{\"schemaCode\":\"SYSRAC\",\"schemaName\":\"SYSRAC\"},{\"schemaCode\":\"OUTLN\",\"schemaName\":\"OUTLN\"},{\"schemaCode\":\"DBSFWUSER\",\"schemaName\":\"DBSFWUSER\"},{\"schemaCode\":\"XS$NULL\",\"schemaName\":\"XS$NULL\"},{\"schemaCode\":\"GSMADMIN_INTERNAL\",\"schemaName\":\"GSMADMIN_INTERNAL\"},{\"schemaCode\":\"GSMUSER\",\"schemaName\":\"GSMUSER\"},{\"schemaCode\":\"DIP\",\"schemaName\":\"DIP\"},{\"schemaCode\":\"REMOTE_SCHEDULER_AGENT\",\"schemaName\":\"REMOTE_SCHEDULER_AGENT\"},{\"schemaCode\":\"DBSNMP\",\"schemaName\":\"DBSNMP\"},{\"schemaCode\":\"ORACLE_OCM\",\"schemaName\":\"ORACLE_OCM\"},{\"schemaCode\":\"SYS$UMF\",\"schemaName\":\"SYS$UMF\"},{\"schemaCode\":\"APPQOSSYS\",\"schemaName\":\"APPQOSSYS\"},{\"schemaCode\":\"GSMCATUSER\",\"schemaName\":\"GSMCATUSER\"},{\"schemaCode\":\"GGSYS\",\"schemaName\":\"GGSYS\"},{\"schemaCode\":\"XDB\",\"schemaName\":\"XDB\"},{\"schemaCode\":\"ANONYMOUS\",\"schemaName\":\"ANONYMOUS\"},{\"schemaCode\":\"WMSYS\",\"schemaName\":\"WMSYS\"},{\"schemaCode\":\"OJVMSYS\",\"schemaName\":\"OJVMSYS\"},{\"schemaCode\":\"CTXSYS\",\"schemaName\":\"CTXSYS\"},{\"schemaCode\":\"ORDSYS\",\"schemaName\":\"ORDSYS\"},{\"schemaCode\":\"ORDDATA\",\"schemaName\":\"ORDDATA\"},{\"schemaCode\":\"ORDPLUGINS\",\"schemaName\":\"ORDPLUGINS\"},{\"schemaCode\":\"SI_INFORMTN_SCHEMA\",\"schemaName\":\"SI_INFORMTN_SCHEMA\"},{\"schemaCode\":\"MDSYS\",\"schemaName\":\"MDSYS\"},{\"schemaCode\":\"OLAPSYS\",\"schemaName\":\"OLAPSYS\"},{\"schemaCode\":\"MDDATA\",\"schemaName\":\"MDDATA\"},{\"schemaCode\":\"DVSYS\",\"schemaName\":\"DVSYS\"},{\"schemaCode\":\"LBACSYS\",\"schemaName\":\"LBACSYS\"},{\"schemaCode\":\"DVF\",\"schemaName\":\"DVF\"},{\"schemaCode\":\"WINDBA\",\"schemaName\":\"WINDBA\"},{\"schemaCode\":\"READUSER\",\"schemaName\":\"READUSER\"},{\"schemaCode\":\"READONLY\",\"schemaName\":\"READONLY\"},{\"schemaCode\":\"C##CLONE_USER\",\"schemaName\":\"C##CLONE_USER\"},{\"schemaCode\":\"AUTOTEST\",\"schemaName\":\"AUTOTEST\"},{\"schemaCode\":\"C##FLINKUSER\",\"schemaName\":\"C##FLINKUSER\"},{\"schemaCode\":\"WINEX_CDR\",\"schemaName\":\"WINEX_CDR\"},{\"schemaCode\":\"WINNING_MONITOR\",\"schemaName\":\"WINNING_MONITOR\"},{\"schemaCode\":\"C##WINEX_MONITOR\",\"schemaName\":\"C##WINEX_MONITOR\"},{\"schemaCode\":\"EDITOR\",\"schemaName\":\"EDITOR\"},{\"schemaCode\":\"WINEX_CDR_NEW\",\"schemaName\":\"WINEX_CDR_NEW\"}]",
+      "firmId": "952448",
+      "sysId": "335479324258072600",
+      "propertyKey": "",
+      "schemas": [
+        {
+          "schemaCode": "SYS",
+          "schemaName": "SYS"
+        },
+        {
+          "schemaCode": "AUDSYS",
+          "schemaName": "AUDSYS"
+        },
+        {
+          "schemaCode": "SYSTEM",
+          "schemaName": "SYSTEM"
+        },
+        {
+          "schemaCode": "SYSBACKUP",
+          "schemaName": "SYSBACKUP"
+        },
+        {
+          "schemaCode": "SYSDG",
+          "schemaName": "SYSDG"
+        },
+        {
+          "schemaCode": "SYSKM",
+          "schemaName": "SYSKM"
+        },
+        {
+          "schemaCode": "SYSRAC",
+          "schemaName": "SYSRAC"
+        },
+        {
+          "schemaCode": "OUTLN",
+          "schemaName": "OUTLN"
+        },
+        {
+          "schemaCode": "DBSFWUSER",
+          "schemaName": "DBSFWUSER"
+        },
+        {
+          "schemaCode": "XS$NULL",
+          "schemaName": "XS$NULL"
+        },
+        {
+          "schemaCode": "GSMADMIN_INTERNAL",
+          "schemaName": "GSMADMIN_INTERNAL"
+        },
+        {
+          "schemaCode": "GSMUSER",
+          "schemaName": "GSMUSER"
+        },
+        {
+          "schemaCode": "DIP",
+          "schemaName": "DIP"
+        },
+        {
+          "schemaCode": "REMOTE_SCHEDULER_AGENT",
+          "schemaName": "REMOTE_SCHEDULER_AGENT"
+        },
+        {
+          "schemaCode": "DBSNMP",
+          "schemaName": "DBSNMP"
+        },
+        {
+          "schemaCode": "ORACLE_OCM",
+          "schemaName": "ORACLE_OCM"
+        },
+        {
+          "schemaCode": "SYS$UMF",
+          "schemaName": "SYS$UMF"
+        },
+        {
+          "schemaCode": "APPQOSSYS",
+          "schemaName": "APPQOSSYS"
+        },
+        {
+          "schemaCode": "GSMCATUSER",
+          "schemaName": "GSMCATUSER"
+        },
+        {
+          "schemaCode": "GGSYS",
+          "schemaName": "GGSYS"
+        },
+        {
+          "schemaCode": "XDB",
+          "schemaName": "XDB"
+        },
+        {
+          "schemaCode": "ANONYMOUS",
+          "schemaName": "ANONYMOUS"
+        },
+        {
+          "schemaCode": "WMSYS",
+          "schemaName": "WMSYS"
+        },
+        {
+          "schemaCode": "OJVMSYS",
+          "schemaName": "OJVMSYS"
+        },
+        {
+          "schemaCode": "CTXSYS",
+          "schemaName": "CTXSYS"
+        },
+        {
+          "schemaCode": "ORDSYS",
+          "schemaName": "ORDSYS"
+        },
+        {
+          "schemaCode": "ORDDATA",
+          "schemaName": "ORDDATA"
+        },
+        {
+          "schemaCode": "ORDPLUGINS",
+          "schemaName": "ORDPLUGINS"
+        },
+        {
+          "schemaCode": "SI_INFORMTN_SCHEMA",
+          "schemaName": "SI_INFORMTN_SCHEMA"
+        },
+        {
+          "schemaCode": "MDSYS",
+          "schemaName": "MDSYS"
+        },
+        {
+          "schemaCode": "OLAPSYS",
+          "schemaName": "OLAPSYS"
+        },
+        {
+          "schemaCode": "MDDATA",
+          "schemaName": "MDDATA"
+        },
+        {
+          "schemaCode": "DVSYS",
+          "schemaName": "DVSYS"
+        },
+        {
+          "schemaCode": "LBACSYS",
+          "schemaName": "LBACSYS"
+        },
+        {
+          "schemaCode": "DVF",
+          "schemaName": "DVF"
+        },
+        {
+          "schemaCode": "WINDBA",
+          "schemaName": "WINDBA"
+        },
+        {
+          "schemaCode": "READUSER",
+          "schemaName": "READUSER"
+        },
+        {
+          "schemaCode": "READONLY",
+          "schemaName": "READONLY"
+        },
+        {
+          "schemaCode": "C##CLONE_USER",
+          "schemaName": "C##CLONE_USER"
+        },
+        {
+          "schemaCode": "AUTOTEST",
+          "schemaName": "AUTOTEST"
+        },
+        {
+          "schemaCode": "C##FLINKUSER",
+          "schemaName": "C##FLINKUSER"
+        },
+        {
+          "schemaCode": "WINEX_CDR",
+          "schemaName": "WINEX_CDR"
+        },
+        {
+          "schemaCode": "WINNING_MONITOR",
+          "schemaName": "WINNING_MONITOR"
+        },
+        {
+          "schemaCode": "C##WINEX_MONITOR",
+          "schemaName": "C##WINEX_MONITOR"
+        },
+        {
+          "schemaCode": "EDITOR",
+          "schemaName": "EDITOR"
+        },
+        {
+          "schemaCode": "WINEX_CDR_NEW",
+          "schemaName": "WINEX_CDR_NEW"
+        }
+      ]
+    }
+  ],
+  "count": "12",
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

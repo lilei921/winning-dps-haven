@@ -1,0 +1,7 @@
+{
+  "pageNum": 1,
+  "pageSize": 100,
+  "model": {
+    "name": "HDW_greenplum"
+  }
+}
