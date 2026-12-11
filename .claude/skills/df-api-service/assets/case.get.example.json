@@ -1,0 +1,8 @@
+{
+  "name": "GET 示例：查询数据源集群列表",
+  "effect": "read",
+  "method": "GET",
+  "path": "/portalService/dfDiDatasource/getClusterList",
+  "query": { "orgId": "${orgId}" },
+  "expect": { "status": 200, "success": true, "fields": { "data": "array" } }
+}

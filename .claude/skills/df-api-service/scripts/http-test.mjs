@@ -55,6 +55,20 @@ async function request(config, method, endpoint, query, body, token, responseTyp
   try { return { status: response.status, body: JSON.parse(text) }; }
   catch { throw Error(`HTTP ${response.status}：响应不是有效 JSON`); }
 }
+// 打印响应正文：JSON 格式化输出，二进制响应只输出长度，避免把大文件写进终端。
+function printResponse(result) {
+  if (result.body === undefined) { console.log(`HTTP ${result.status}：响应无正文`); return; }
+  if (result.body instanceof ArrayBuffer) { console.log(`HTTP ${result.status}：二进制响应，${result.body.byteLength} 字节`); return; }
+  console.log(JSON.stringify(result.body, null, 2));
+}
+// 保存响应正文到文件：自动创建父目录；二进制按原始字节写入，JSON 按格式化文本写入。
+async function saveResponse(file, result) {
+  if (result.body === undefined) return;
+  const target = path.resolve(file);
+  await mkdir(path.dirname(target), { recursive: true });
+  if (result.body instanceof ArrayBuffer) await writeFile(target, Buffer.from(result.body));
+  else await writeFile(target, `${JSON.stringify(result.body, null, 2)}\n`, 'utf8');
+}
 function cacheFile(config) {
   const key = createHash('sha256').update(JSON.stringify([new URL(config.baseUrl).origin, config.userId, String(config.orgId)])).digest('hex');
   return path.join(tmpdir(), 'haven-http-test', `${key}.json`);
@@ -80,7 +94,7 @@ async function getToken(config) {
   return login(config);
 }
 async function main() {
-  if (!['login', 'logout', 'hospitals', 'run'].includes(command)) throw Error('用法: http-test.mjs <login|logout|hospitals|run> --config 文件 [--case 文件] [--allow-write]');
+  if (!['login', 'logout', 'hospitals', 'run'].includes(command)) throw Error('用法: http-test.mjs <login|logout|hospitals|run> --config 文件 [--case 文件] [--allow-write] [--show-response] [--response-out 文件]');
   const configPath = option('--config');
   if (!configPath) throw Error('必须指定 --config');
   const config = await jsonFile(configPath);
@@ -111,6 +125,11 @@ async function main() {
   let token = await getToken(config);
   let result = await request(config, method, c.path, c.query, c.body, token, c.responseType, c.effect === 'read');
   if (result.status === 401 && c.effect === 'read') { token = await login(config); result = await request(config, method, c.path, c.query, c.body, token, c.responseType); }
+  // 可选返回响应：--show-response 打印正文，--response-out 保存正文；断言失败时也会输出，便于排查。
+  const showResponse = args.includes('--show-response');
+  const responseOut = option('--response-out');
+  if (showResponse) printResponse(result);
+  if (responseOut) await saveResponse(responseOut, result);
   const errors = [];
   if (result.status !== c.expect.status) errors.push(`HTTP 状态：期望 ${c.expect.status}，实际 ${result.status}`);
   if (c.expect.success !== undefined && result.body?.success !== c.expect.success) errors.push('业务 success 与预期不符');
