@@ -3,6 +3,7 @@
   "effect": "read",
   "method": "GET",
   "path": "/portalService/dfDiDatasource/getClusterList",
-  "query": { "orgId": "${orgId}" },
-  "expect": { "status": 200, "success": true, "fields": { "data": "array" } }
+  "query": {
+    "orgId": "${orgId}"
+  }
 }

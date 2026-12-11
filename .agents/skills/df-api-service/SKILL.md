@@ -1,28 +1,56 @@
 ---
 name: df-api-service
-description: 根据 Haven 中 08-knowledge/df/api 的接口文档，登录 DataFactory 并以可配置用例验证指定 HTTP 请求和响应；适用于接口复测、入参及返回结构核对。
+description: 调用 DataFactory 原生 API，支持认证、HTTP 请求、原生响应、文件上传下载和可选断言；适用于 DF 研发、资产采集、部署、运行诊断和接口测试。
 ---
 
-# DataFactory HTTP 接口测试
+# DF API Service
 
-使用 Node.js 18+ 和 `scripts/http-test.mjs`，无需安装依赖。仓库内 Skill 为候选资产，不代表已安装或现场验证。
+使用 Node.js 18+ 和 scripts/df-api.mjs，无需额外依赖。
 
-1. 先读目标 `08-knowledge/df/api/` 中的 README、请求和响应样本，确定方法、完整网关路径、query、请求体、认证、预期结果和副作用。历史样本中的 ID、密码、脱敏值和业务数据不能直接当作当前环境有效值。
-2. 将 `assets/config.example.json` 复制为仓库外的本地配置文件（下例以 `C:/temp/df-api-service.local.json` 为例），填写 `baseUrl`、`userId`、`orgId`，通过 `password` 或 `passwordEnv` 提供密码。`baseUrl` 必须是无路径的 HTTP(S) 服务地址。不要将含凭据的配置提交到仓库。可先运行 `hospitals` 查询机构；配置中的 `orgId` 必填，未知时可先填占位值，查询后替换。
-3. 根据 `assets/case.example.json` 创建用例，声明 `effect: "read"` 或 `effect: "write"`，填写实际请求、可选的请求结构样本 `requestSample` 和响应结构样本 `responseSample`（相对用例文件路径），以及期望 HTTP 状态、业务 success 和字段类型。样本只验证字段的存在性和非 null 值的类型，不代表完整接口契约；空数组不验证元素，null 不限制类型。对二进制响应使用 `responseType: "binary"`。GET 用例可参考 `assets/case.get.example.json`：用 `query` 传参、不设 `body`。
-4. 在仓库根目录执行：
+## 接口知识
 
-```powershell
-node .agents/skills/df-api-service/scripts/http-test.mjs hospitals --config C:/temp/df-api-service.local.json
-node .agents/skills/df-api-service/scripts/http-test.mjs login --config C:/temp/df-api-service.local.json
-node .agents/skills/df-api-service/scripts/http-test.mjs run --config C:/temp/df-api-service.local.json --case path/to/case.json
-node .agents/skills/df-api-service/scripts/http-test.mjs run --config C:/temp/df-api-service.local.json --case path/to/case.json --show-response --response-out C:/temp/response.json
-```
+- [OpenAPI 契约](../../../08-knowledge/df/integration-openapi/README.md)：接口索引、请求响应和模型。
+- [API 实测知识](../../../08-knowledge/df/api/README.md)：网关路径、认证、真实报文、调用顺序和副作用。
 
-`run` 支持任意 HTTP 方法：GET/HEAD 通过 `query` 传参且不能带 `body`，POST 等在 `body` 中传 JSON。`--show-response` 打印响应正文；`--response-out <文件>` 保存响应正文（JSON 格式化，二进制按原始字节）。两者可同时使用，且在断言失败时也会输出，便于串联请求和排查；响应可能含敏感数据，默认不打印，请勿把输出或保存文件提交到仓库。
+按 HTTP Method + 完整 Path 定位接口，结合目标版本和实际调用核实契约。不能直接复用样本中的环境 ID、凭据或业务数据。
 
-`run` 复用配置文件 `auth` 中与当前服务、用户和机构匹配的 token；距离到期不足一分钟、有效期不可解析或身份不匹配时重新登录并更新配置。只读用例遇到 HTTP 401 时，无论响应格式如何，最多重新登录并重试一次；写入用例不自动重试。`login` 强制重新登录并更新配置；`logout` 从配置中删除 `auth`，不使服务端 token 失效。配置文件包含 token，须保存在仓库外并限制访问。`hospitals` 会输出机构 ID 和名称；其他命令通常只输出检查结果及字段路径，除非显式使用上述响应输出参数。
+## 执行方法
 
-`run` 只执行指定用例，支持任意相对网关路径、GET/POST 等方法、query 和 JSON 请求体，以覆盖目录中包括嵌套和多操作文档的接口。对写入、删除、调试和调度，先核对并获得目标环境、机构及目标对象的明确授权，准备回读和清理方案；用例必须声明 `effect: "write"` 并传入 `--allow-write`，调用后按接口文档回读。对于副作用不确定的接口按 write 处理。`effect` 由用例作者声明，脚本无法判断实际副作用。读取请求体的资源引用、数据库或作业 ID 必须替换成现场值。
+1. 复制 assets/config.example.json 为仓库外的本地配置，填写目标服务 origin（baseUrl）、userId、字符串 orgId、passwordEnv（或 password）。使用 hospitals 查询机构时可暂不填 orgId。
+2. 根据 assets/request.example.json、assets/request.get.example.json 构造请求。普通调用不需要 expect；按需添加断言。
+3. 执行以下命令（仓库根目录）：
 
-用例结果为 PASS 表示本次请求满足列出的检查，并不证明接口所有参数或后续异步任务成功。结构样本来自单次快照时，动态字段和不同数据导致的差异需人工判断；未执行的用例不算通过。HTTP 或断言不符返回非零退出码。不要把敏感响应保存到仓库。
+~~~powershell
+node .agents/skills/df-api-service/scripts/df-api.mjs hospitals --config C:/temp/df.local.json
+node .agents/skills/df-api-service/scripts/df-api.mjs login --config C:/temp/df.local.json
+node .agents/skills/df-api-service/scripts/df-api.mjs request --config C:/temp/df.local.json --request request.json --output response.json
+node .agents/skills/df-api-service/scripts/df-api.mjs request --config C:/temp/df.local.json --request request.json --show-response --meta-out meta.json
+node .agents/skills/df-api-service/scripts/df-api.mjs logout --config C:/temp/df.local.json
+~~~
+
+## 请求与响应
+
+| 字段 | 含义 |
+|---|---|
+| method, path | GET、POST、PUT、PATCH、DELETE、HEAD、OPTIONS 等 fetch 支持的方法；同源相对网关路径 |
+| effect | read 或 write，按接口实际副作用声明 |
+| query, headers | Query 标量/数组；扩展请求头 |
+| body | 内联 JSON |
+| bodyFile | 原样发送的请求文件，默认 JSON；其他格式通过 headers 指定 Content-Type |
+| multipart | 表单字段，可用数组重复同名字段；文件对象如 {"file":"job.xlsx","contentType":"application/octet-stream"} |
+| auth | 默认 df；契约要求无需 DF 登录时使用 none |
+| timeoutMs | 请求超时，默认 30000 毫秒 |
+| responseType | auto（默认）、json、text 或 binary |
+| expect | 可选 status、success、fields（点分字段路径与类型） |
+| requestSample, responseSample | 可选 JSON 结构样本，只检查存在性及类型，不代表完整契约 |
+
+body、bodyFile、multipart 三选一；文件字段和样本路径相对于请求 JSON。内联配置中的 `${orgId}` 使用当前机构 ID。Multipart boundary 由客户端生成，上传字段和编码以实际契约为准。DF 默认认证自动设置 Authorization 和机构头；Token 复用保存在本地配置中，logout 仅删除本地缓存。只读 DF 请求遇 401 最多重新登录并重试一次；显式 expect.status=401 时不重试。
+
+--output 保存响应正文字节（HTTP 客户端解压后，不经过 JSON 重序列化；JSON、文本、Excel 等均可）；--show-response 将文本正文输出到 stdout，二进制请使用 --output；--meta-out 保存状态、响应头及字节数。状态与断言结果输出到 stderr。HTTP 错误及断言失败时仍交付已取得的响应。无状态断言时默认要求 HTTP 2xx；明确期望非 2xx 可用于负向测试。JSON 断言不会改写原始响应。
+
+## 边界
+
+- 在当前任务授权的环境、机构、对象及操作范围内执行。写入、删除、执行及副作用不明的请求声明 write 并传 --allow-write；不自动重试写入。HTTP 方法本身不能判断副作用。
+- 保留原生 DTO、字段和值。超出 JavaScript 安全整数范围的数值 JSON 用 bodyFile 原样发送；原生响应直接保存，后续修改使用无损处理，不擅自改变 ID 类型。
+- 区分 HTTP、API 业务结果与异步任务终态；回读、运行实例关联、业务判断和交付由调用方按场景负责。
+- 配置、Token、原始请求/响应和响应头可能含敏感信息，使用授权位置保存，不提交共享 Git。logout 不等同于服务端撤销会话。
