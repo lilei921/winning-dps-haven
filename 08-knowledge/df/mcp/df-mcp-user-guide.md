@@ -263,6 +263,7 @@
 |---|---|
 | 数据源和表结构 | `datasource_page` → `datasource_getDetail` → `meta_getSchemas` → `meta_getTables` → `meta_getColumns`；连接测试可使用 `datasource_testConnection`。 |
 | 查看集成作业 | `job_page` → `job_getDetail` → `task_getDetails` / `task_getTaskDetail`。 |
+| 轻量只读数据探查 | `task_stepTemplate` 获取标准 `SqlInput` 模板（尚未建任务时可借用同机构任一已有 DF 任务的 `jobId`/`taskId`，不修改原任务） → 填入目标 `datasourceId` 与轻量只读 `SELECT` → `task_previewSql`；无需单独配置数据库凭据即可查编码分布、行数采样与轻量聚合核对。 |
 | 修改 DF 任务 | `task_getTaskDetail` → 按需 `task_stepTemplate` → 修改完整任务对象 → `task_saveDf`；保留 `stepList`、`hopList` 和字段映射。 |
 | 查询调度 | `schedule_page` 或 `schedule_getTree` → `schedule_getJob` / `schedule_getChild`。 |
 | 调度上线 | 先 `schedule_checkOnline`，再通过 `set_job_online_settings` 获取完整配置，按需调整后调用 `online_schedule_job`；实时作业可能启动。 |
@@ -310,4 +311,17 @@
 - `inspection_save` 的启用状态或 CRON 变化会实际启停巡检调度。`schedule_taskGroupQueue` 是平台级队列视图，不按机构过滤。
 - `msgSource_save` 更新时应省略密码或提供真实密码，不能回传脱敏占位值；`datasource_save` 的密码保留规则不同，以各自工具说明为准。
 - `task_preview`、`task_previewExecute`、NLP 调试及其他未在描述中明确声明只读的工具，应先查看实时 schema 和服务行为，不推断无副作用。
+- 当前工具集缺少直接查询当前绑定机构身份（类似 `whoami`）的工具（`task_queryOrg` 查询的是业务医疗机构代码而非 DF 会话机构）；核实当前机构身份时可从 `datasource_page` 或 `job_page` 返回体中的 `orgId` / `orgName` 反推。
+- `job_getDetail` 返回的 `tasks[]` JSON 对象中可能存在重复键 `"type":"EnteringLake"` 与 `"type":"DF"`，自动化解析时应认准 `taskType` 字段。
+- 调用 `task_previewSql` 前建议先通过 `task_stepTemplate` 获取标准 `SqlInput` 节点模板，再填入目标 `datasourceId` 与只读 `SELECT` 语句，避免盲拼 `stepJson` DTO 字段报错。若当前尚无新建任务或仅做源表探查，可借用同机构任一已有 DF 任务的 `jobId`/`taskId` 调 `task_stepTemplate` 获取模板（仅在内存中构造 `stepJson` 供只读预览，不写入原任务）。若 SQL 存在语法或列名错误，MCP 反射层可能将底层数据库异常包装为 `java.lang.reflect.InvocationTargetException`，需结合 `meta_getColumns` 核对物理列名定位。
+- 使用 `job_save` 新建集成作业时，需携带 `productId`（如 `"2"`），否则可能触发后端 `product_id` 非空约束。更新已有作业内的子任务时，子任务 `operateType` 须按动作准确填写：新增填 `"ADD"`、修改填 `"EDIT"`（填 `"NONE"` 会被服务端静默忽略，填 `"MODIFY"` 不生效），未改动的兄弟任务原样保留。若 `job_save` 报无关表的 `Duplicate key CheckTableVo`（报错表不在本次目标表清单内），多为 DF 后端缓存脏状态，应立即停止盲目重试并联系管理员清缓存后再核对修复。
+- 使用 `task_saveDf` 新增节点（`stepList`）时，需先调用 `basic_genId` 生成节点 ID 再写入，否则服务端可能报 `InvocationTargetException`。注意节点级 `stepList[*].operateType` 不可填 `"ADD"`：实测 `SqlInput.operateType` 须为 `null`，`TableOutput.operateType` 须为 `"merge"`；目标输出表应复用任务原有 `tableId` 并保留原 `createTime`（为空会导致保存失败）。保存后回读 `task_getTaskDetail` 时，不要依赖 `stepList` 数组返回顺序，应按 `stepType` 与 `hop.fromStepId -> toStepId` 核对连线方向。
+- `ExecuteScript` 与 `SqlInput -> TableOutput` 节点适用边界不同：`ExecuteScript` 用于目标库内直接执行多段 SQL/DML/DDL 脚本（如专科质控标签前置加工），`SqlInput -> TableOutput` 用于跨数据源/库表通过 `SELECT` 抽取并按列映射写入目标表（如 HDW 集成）。配置 `SqlInput -> TableOutput` 时，脚本源表名与别名须保持 `sqlTable`；手工构造 `SqlInput` 输出列须补齐非空默认值（`autoIncrement1: 0`、`isPrimarykey: 0`、`notNull: 0`、`checked: 1`、`columnScale: 0`），遗漏 `autoIncrement1` 会触发数据库非空报错。
+- 调试普通 DF 集成任务时应调用 `task_testDf`，不要调用 `job_test`（`job_test` 仅支持湖仓作业）。
+- `task_testDf` 返回的 `data` 并非 `processInstanceId`，不可直接传给 `get_job_log_detail`；应调用 `task_debugLogs` 获取真实的 `processInstanceId` 与 `taskInstanceId` 后，再配合 `get_job_log_detail` / `read_job_log` 排查日志。
+- 停止 DF 任务调试实例时，若 `monitor_taskStop` 报错（如排队中实例），可改用 `task_stopDebug(confirmed=true)` 传入完整的 TaskInstance JSON 停止调试。
+- 配置非 SQL 型 `TableInput -> TableOutput` 任务时，`task_saveDf` 对 `TableOutput.mappings[]` 字段完整度有隐性要求（需含 `id`、`orgId`、`taskId`、`stepId`、`targetTableId`、`sourceStepId`、`sourceType`、`isCheck`、`isDel` 等），手拼模板遗漏字段会被服务端静默丢弃而不报错；建议优先克隆已有正常任务的 `stepList`/`mappings` 骨架再修改，克隆后须完整替换源表元信息并清理 `TableInput.whereString` 中残留的旧模板表名，并在保存后通过 `task_getTaskDetail` 或 `job_export` 回读核对映射条数。
+- `task_generateSql` 与 `task_generateMapping` 在多字段表场景下耗时较长（实测 25 列表单次可达 25~111 秒），调用时需预留足够超时时间。
+- 新增 DF 集成任务时，直接调 `task_saveDf(operateType="ADD")` 可能触发 `InvocationTargetException`；更稳妥的做法是先通过 `job_save` 传入完整任务壳（含 `tableName`/`schemaName`/`sourceDatasourceId`/`targetDatasourceId` 等）建出 `taskId`，再以 `task_saveDf(operateType="EDIT")` 写入 `stepList`/`hopList`。
+- `job_batchCreateSchedule` 生成调度后，调度中心侧（`schedule_page` / `schedule_getJob`）立即可查（默认调度 `topicId` 可能为 `"99"`），但集成侧 `job_getDetail` 可能仍回显 `scheduleState=0`；校验调度是否生成应以 `schedule_page` / `schedule_getJob` 为准。
 - 配置文件含明文认证信息，分享或提交前检查凭据及版本控制状态。
