@@ -17,7 +17,7 @@ description: 调用 DataFactory 原生 API，支持认证、HTTP 请求、原生
 ## 执行方法
 
 1. 配置统一维护在 `.agents/skills/df-api-service/assets/config.json`（已被 Git 忽略）。首次使用时复制同目录的 `config.example.json` 并填写目标服务 origin（baseUrl）、userId、字符串 orgId、passwordEnv（或 password）。使用 hospitals 查询机构时可暂不填 orgId。`.agents` 与 `.claude` 的 Skill 共用该配置，无需重复维护。
-2. 根据 assets/request.example.json、assets/request.get.example.json 构造请求。普通调用不需要 expect；按需添加断言。
+2. 根据 assets/request.post.example.json、assets/request.get.example.json 构造请求。普通调用不需要 expect；按需添加断言。
 3. 执行以下命令（仓库根目录）：
 
 ~~~powershell
