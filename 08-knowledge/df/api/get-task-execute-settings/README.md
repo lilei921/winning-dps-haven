@@ -53,7 +53,7 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/schedule/getTas
 | `data.scheduleTasks[].id`、`scheduleJobId`、`taskId` | string；调度任务 ID、调度作业 ID、集成任务 ID |
 | `data.scheduleTasks[].name`、`taskType`、`taskExecuteType`、`releaseState` | string；首条为 `surg_anes_exec_record`、`DF`、`BATCH`、`OFFLINE` |
 | `data.scheduleTasks[].checkOnline` | number；本次 9 条均为 `0`，不能据此推断该接口标记了目标任务 |
-| `data.scheduleTasks[].task` | object；关联集成任务。其详情可通过 [task/getTaskDetail](../get-schedule-task-detail/README.md) 查询 |
+| `data.scheduleTasks[].task` | object；关联集成任务。其详情可通过 [task/getTaskDetail](../get-task-detail/README.md) 查询 |
 | `data.scheduleTasks[].jobRun` | object；本次 9 条均有，首条含 `id`、`orgId`、`jobId`、`taskId`、`lowerBound`、`upperBound`、`startTs`、`endTs`、`mainColumn`、`mainColumnType` 等；业务取值含义未逐项验证 |
 | `data.scheduleTasks[].workerGroup`、`failRetryTimes`、`failRetryInterval` | string / number；首条为 `default`、`0`、`1`，其他字段见原始响应 |
 

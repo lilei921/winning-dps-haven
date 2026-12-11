@@ -48,6 +48,19 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/task/getTaskDet
 
 成功仅证明此完整对象可用；最小请求体、必填字段和缺失字段行为未测试。
 
+## 从调度任务查询（样本）
+
+同一接口也可用调度任务内嵌的任务对象作为请求体：先调用 [schedule/getScheduleJob](../get-schedule-job/README.md)，取其响应 `data.scheduleTasks[0].task` 对象，原样作为本接口请求体。2026-12-11 在组织 `490029692674048` 实测 HTTP 200、`success=true`，返回集成任务对象，含 2 条步骤。
+
+| 数据 | 本次值 |
+|---|---|
+| `scheduleTasks[0].id` | `542387323211776`，调度任务 ID |
+| `scheduleTasks[0].scheduleJobId` | `542387322699776`，调度作业 ID |
+| `scheduleTasks[0].taskId`、`task.id` | `542372910428160`，关联集成任务 ID，两者一致 |
+| 响应 `data.id` | `542372910428160`，说明返回的是集成任务详情，而非调度任务对象 |
+
+[本次请求](request-from-schedule-task.json) | [完整响应](response-from-schedule-task.json)，请求头与其他实测相同。本次仅以一个调度任务内嵌的完整 `task` 对象查询；未验证直接传调度任务对象、仅传 `taskId`、其他任务类型或失败场景。调度任务 `id` 与集成任务 `taskId` 不同。
+
 ## 响应结构
 
 ### 顶层和任务对象

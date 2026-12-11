@@ -54,7 +54,7 @@ saveJob：保存作业及任务
 
 查询调度作业时，可先调用 [schedule/pageEtlScheduleJob](page-schedule-job/README.md) 获取列表，再将单条记录的调度作业 `id` 和 `orgId` 传给 [schedule/getScheduleJob](get-schedule-job/README.md) 或 [schedule/getScheduleChild](get-schedule-child/README.md)。本次详情和子项均返回 9 条调度任务；列表中的空任务数组不能代表没有任务。
 
-需要查询调度任务关联的集成任务步骤时，可将 `getScheduleJob` 返回的单条 `scheduleTasks[].task` 对象传给 `task/getTaskDetail`；[本次样本](get-schedule-task-detail/README.md)成功返回 2 条步骤。调度任务 `id` 与集成任务 `taskId` 不同。
+需要查询调度任务关联的集成任务步骤时，可将 `getScheduleJob` 返回的单条 `scheduleTasks[].task` 对象传给 `task/getTaskDetail`；[本次样本](get-task-detail/README.md#从调度任务查询样本)成功返回 2 条步骤。调度任务 `id` 与集成任务 `taskId` 不同。
 
 查询调度任务的执行设置时，可将 `getScheduleJob` 响应中单条调度任务的 `id` 和 `orgId` 传给 [schedule/getTaskExecuteSettings](get-task-execute-settings/README.md)。本次返回父调度作业及其 9 条任务；该接口本地源码可能修复重复 JobRun，调用前应确认环境。
 
