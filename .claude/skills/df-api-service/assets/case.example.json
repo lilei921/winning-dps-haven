@@ -1,0 +1,8 @@
+{
+  "name": "查询组织",
+  "effect": "read",
+  "method": "POST",
+  "path": "/dataintegration/api/v1/task/queryOrg",
+  "query": { "orgId": "${orgId}" },
+  "expect": { "status": 200, "success": true, "fields": { "data": "array" } }
+}
