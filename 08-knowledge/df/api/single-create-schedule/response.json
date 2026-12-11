@@ -1,0 +1,1 @@
+{"success":false,"errorDetail":{"code":"未发现此作业对应的调度任务!","message":"未发现此作业对应的调度任务!","detailMsg":"$core{未发现此作业对应的调度任务!}core$","ipAddress":"172.17.1.96","port":"6810","original":null,"fixMsg":null},"data":null,"appid":"6810","traceid":null,"hostip":"172.17.1.96","hostport":"6810","warnCode":null,"warnMsg":null,"blockInWarn":false}

@@ -1,0 +1,28 @@
+{
+  "success": false,
+  "errorDetail": {
+    "code": "10001",
+    "message": "10001:Duplicate key EtlTaskTable(id=542372877373444, orgId=490029692674048, jobId=542372807651328, stepId=542372877373443, taskId=542372878225408, tableGroup=SOURCE, tableType=TABLE, tableName=TH_BASIC_IO_DEF, tableAlias=TH_BASIC_IO_DEF, schemaName=dbo, tableComment=null, loadFlag=1, datasourceId=309704052944293888, modelSno=null, extendParam=null, isDel=0, createTime=Fri Dec 11 14:00:53 CST 2026, updateTime=Fri Dec 11 14:00:59 CST 2026, remark=null, hasChild=1, whereString=null, columnMetaStatus=null, columnRefreshToken=null, columnRefreshLeaseUntil=null, columnRefreshError=null, columnRefreshErrorDetail=null, columnRefreshedAt=null, columnList=null, compareResult=null):内部错误",
+    "detailMsg": "$core{10001:Duplicate key EtlTaskTable(id=542372877373444, orgId=490029692674048, jobId=542372807651328, stepId=542372877373443, taskId=542372878225408, tableGroup=SOURCE, tableType=TABLE, tableName=TH_BASIC_IO_DEF, tableAlias=TH_BASIC_IO_DEF, schemaName=dbo, tableComment=null, loadFlag=1, datasourceId=309704052944293888, modelSno=null, extendParam=null, isDel=0, createTime=Fri Dec 11 14:00:53 CST 2026, updateTime=Fri Dec 11 14:00:59 CST 2026, remark=null, hasChild=1, whereString=null, columnMetaStatus=null, columnRefreshToken=null, columnRefreshLeaseUntil=null, columnRefreshError=null, columnRefreshErrorDetail=null, columnRefreshedAt=null, columnList=null, compareResult=null):内部错误}core$10001:Duplicate key EtlTaskTable(id=542372877373444, orgId=490029692674048, jobId=542372807651328, stepId=542372877373443, taskId=542372878225408, tableGroup=SOURCE, tableType=TABLE, tableName=TH_BASIC_IO_DEF, tableAlias=TH_BASIC_IO_DEF, schemaName=dbo, tableComment=null, loadFlag=1, datasourceId=309704052944293888, modelSno=null, extendParam=null, isDel=0, createTime=Fri Dec 11 14:00:53 CST 2026, updateTime=Fri Dec 11 14:00:59 CST 2026, remark=null, hasChild=1, whereString=null, columnMetaStatus=null, columnRefreshToken=null, columnRefreshLeaseUntil=null, columnRefreshError=null, columnRefreshErrorDetail=null, columnRefreshedAt=null, columnList=null, compareResult=null)",
+    "ipAddress": "172.17.1.96",
+    "port": "6810",
+    "original": {
+      "code": "10000",
+      "message": "后台异常",
+      "detailMsg": null,
+      "ipAddress": null,
+      "port": null,
+      "original": null,
+      "fixMsg": null
+    },
+    "fixMsg": null
+  },
+  "data": null,
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

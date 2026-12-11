@@ -1,0 +1,9 @@
+{
+  "second": "0",
+  "minute": "0",
+  "hour": "1",
+  "day": "*",
+  "month": "*",
+  "week": "?",
+  "year": "*"
+}

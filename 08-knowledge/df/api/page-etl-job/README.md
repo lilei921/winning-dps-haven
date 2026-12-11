@@ -103,3 +103,7 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/job/pageEtlJob'
 ## 样本边界
 
 这里只实测了一次带指定组织及完整作业名的成功请求。未测试空结果、错误认证、不同组织、分页边界、参数缺失及其他枚举；表中类型为本次 JSON 实际类型，并非完整接口契约。HTTP 200 仍需结合 `success` 判断业务结果。
+
+## 2026-12-11 补充查询
+
+按名称 `5X-手术麻醉执行记录_副本_202612111400`、组织 `490029692674048` 查询，HTTP 200、`success=true`、`count=1`。返回作业 ID `542372807651328`，状态 `OFFLINE`，包含一条离线 BATCH 调度；列表的空 `tasks` 不代表作业没有任务。[请求](request-20261211-current.json) | [响应](response-20261211-current.json)。

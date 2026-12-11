@@ -1,0 +1,20 @@
+{
+  "success": false,
+  "errorDetail": {
+    "code": "非隶属机构，无操作权限",
+    "message": "非隶属机构，无操作权限",
+    "detailMsg": "$core{非隶属机构，无操作权限}core$",
+    "ipAddress": "172.17.1.96",
+    "port": "6810",
+    "original": null,
+    "fixMsg": null
+  },
+  "data": null,
+  "appid": "6810",
+  "traceid": null,
+  "hostip": "172.17.1.96",
+  "hostport": "6810",
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

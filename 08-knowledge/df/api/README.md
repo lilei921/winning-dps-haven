@@ -14,6 +14,7 @@ saveJob：保存作业及任务
 
 1. 调用 [job/pageEtlJob](page-etl-job/README.md)，从响应的 `data` 数组中选择目标作业对象。`data` 是数组，传递给下一个接口的是其中的单条对象，例如 `data[0]`，而非整个数组或完整响应信封。
 2. 调用 [task/getTaskDetails](get-task-details/README.md)，请求体以这条作业对象的数据结构为基础。请求中的 `id` 是作业 ID，`orgId` 是作业所属组织 ID；响应的 `data` 是该作业下的任务数组。
+3. 调用 [job/saveJob](save-job/README.md) 时，将第 1 步的单条作业对象作为请求主体，并将第 2 步响应的 `data` 任务数组赋给 `tasks`。该接口实际写入，应先读取并确认当前数据；本次原值保存成功，保存后更新时间发生变化。
 
 本次样本中，作业 ID 为 `542323719725056`，组织 ID 为 `490029647110144`，任务查询成功返回 6 条记录。可对照 [作业列表响应](page-etl-job/response.json) 和 [任务列表实际请求](get-task-details/request.json)。
 
@@ -37,12 +38,70 @@ saveJob：保存作业及任务
 
 查询表字段时，可调用 [basic/getColumns](get-columns/README.md)，传入数据源 ID、Schema 和表名，返回字段元数据数组。
 
-3. 调用 [job/saveJob](save-job/README.md) 时，将 `pageEtlJob` 的单条作业对象作为请求主体，并将 `getTaskDetails` 响应的 `data` 任务数组赋给 `tasks`。该接口会实际写入；应先读取并确认当前数据。本次以当前值拼装的完整请求已实测成功，保存后更新时间发生变化。
+查询 Schema 下的表和视图时，可调用 [basic/getTables](get-tables/README.md)。本次环境中即使传入 `tableName` 也返回全部 11,443 项，不能依靠该参数筛选。
+
+刷新任务步骤时，可将 `getTaskDetail` 响应 `data.stepList` 中的目标步骤对象传给 [task/reloadTaskStep](reload-task-step/README.md)。本次测试输出步骤，返回刷新后的字段和映射；未将响应再保存。
+
+获取步骤模板时，可将 `getTaskDetails` 响应 `data` 数组中的单条任务对象传给 [task/createStepTemplate](create-step-template/README.md)；本次返回 15 个模板。
+
+查询任务可选工作组时，可调用 [env/getWorkerGroups](get-worker-groups/README.md)。本次无请求体和空对象均返回 5 条工作组；返回地址不单独证明节点可用。
+
+查询作业列表时，也可调用 [job/getJobDetails](get-job-details/README.md)。本次空对象返回 57 条，指定作业和组织 ID 返回 1 条；无请求体则业务失败。
+
+查询单个作业及任务时，可将 `pageEtlJob` 返回的单条完整作业对象传给 [job/getJobDetail](get-job-detail/README.md)。本次返回作业对象及 6 条任务，任务详情仍需通过 `task/getTaskDetail` 查询；仅传 ID 返回空对象，仅传 ID 和组织 ID 遇到重复键错误。接口名末尾的 `s` 决定是 `getJobDetails` 还是 `getJobDetail`，不能混用。
+
+加入调度时，页面批量入口 [job/batchCreateSchedule](batch-create-schedule/README.md) 接收执行模式、集群和作业对象数组；本次以 `BATCH` 模式成功创建调度，回查到 1 条离线调度作业。此前直接调用 [job/createSchedule](create-schedule/README.md) 返回重复键错误，原因尚未确认。
+
+查询调度作业时，可先调用 [schedule/pageEtlScheduleJob](page-schedule-job/README.md) 获取列表，再将单条记录的调度作业 `id` 和 `orgId` 传给 [schedule/getScheduleJob](get-schedule-job/README.md) 或 [schedule/getScheduleChild](get-schedule-child/README.md)。本次详情和子项均返回 9 条调度任务；列表中的空任务数组不能代表没有任务。
+
+需要查询调度任务关联的集成任务步骤时，可将 `getScheduleJob` 返回的单条 `scheduleTasks[].task` 对象传给 `task/getTaskDetail`；[本次样本](get-schedule-task-detail/README.md)成功返回 2 条步骤。调度任务 `id` 与集成任务 `taskId` 不同。
+
+查询调度任务的执行设置时，可将 `getScheduleJob` 响应中单条调度任务的 `id` 和 `orgId` 传给 [schedule/getTaskExecuteSettings](get-task-execute-settings/README.md)。本次返回父调度作业及其 9 条任务；该接口本地源码可能修复重复 JobRun，调用前应确认环境。
+
+保存调度作业时，本次将 `getScheduleJob` 返回的完整 `data` 对象提交给 [schedule/saveScheduleJob](save-schedule-job/README.md) 并成功回查。该接口实际写入，原值保存也改变了作业、任务及关系的时间字段。
+
+其他调度接口的逐项实测及报文见[调度接口补充实测](schedule-remaining/README.md)。用户停止实例后，测试调度已下线；现场 Cron 来源及各实例与请求的对应关系未确认。队列强制启动和优先级接口的实测请求均因权限提示失败。
 
 ## 接口资料
 
 | 接口 | 文档 | 用途 |
 |---|---|---|
+| `job/checkBigDataJob` | [校验大数据作业](check-big-data-job/README.md) | 校验作业，本次返回空列表 |
+| `job/getJobShares` | [查询作业共享](get-job-shares/README.md) | 查询指定作业共享记录 |
+| `task/queryOrg` | [查询组织](query-org/README.md) | 查询组织列表 |
+| `task/queryValueMappingMeta` | [查询值映射元数据](query-value-mapping-meta/README.md) | 查询值映射元数据 |
+| `task/queryPlat` | [查询平台系统](query-plat/README.md) | 查询平台系统列表 |
+| `task/queryPlatDomain` | [查询平台系统域](query-plat-domain/README.md) | 按平台系统查询域 |
+| `task/queryDomainList` | [查询值域映射结果](query-domain-list/README.md) | 按系统和编码体系查询映射 |
+| `task/queryBaseDataSystemNames` | [查询基础数据系统名称](query-base-data-system-names/README.md) | 本次业务失败，详见响应 |
+| `task/queryBaseDataFirmNames` | [查询基础数据厂商名称](query-base-data-firm-names/README.md) | 本次业务失败，详见响应 |
+| `task/generateMapping` | [生成字段映射](generate-mapping/README.md) | 基于任务详情生成映射 |
+| `task/reloadTaskTable` | [刷新任务表元数据](reload-task-table/README.md) | 按任务步骤刷新表及字段 |
+| `job/checkBatchAndStream` | [检查批流模式](create-schedule/README.md) | 已有不同作业请求的实测记录 |
+| `job/copyJob` | [复制作业](copy-job/README.md) | 复制并回查作业及任务 |
+| `job/deleteJob` | [删除作业](delete-job/README.md) | 删除本次测试副本并回查 |
+| `job/exportJobs` | [导出作业](export-jobs/README.md) | 导出作业 Excel |
+| `job/updateRemark` | [更新作业备注](update-remark/README.md) | 修改测试副本的备注 |
+| `job/updateJobs` | [批量更新作业](update-jobs/README.md) | 修改测试副本并回查 |
+| `job/singleCreateSchedule` | [单任务加入调度](single-create-schedule/README.md) | 未发现调度的失败样本 |
+| `job/testJob` | [调试作业](test-job/README.md) | 无任务的失败样本 |
+| `task/copyTask` | [复制任务](copy-task/README.md) | 复制测试副本任务 |
+| `task/deleteTask` | [删除任务](delete-task/README.md) | 删除新复制的任务 |
+| `task/previewTaskSql` | [预览任务 SQL](preview-task-sql/README.md) | 只读常量查询样本 |
+| `task/preview` | [读取预览结果](preview/README.md) | 无效缓存 key 的失败样本 |
+| `task/sqlInputConvert` | [SQL 输入转换](sql-input-convert/README.md) | 无 SQL 输入节点的失败样本 |
+| `task/saveTaskSql` | [保存 SQL 任务](save-task-sql/README.md) | 补全表名后创建成功；保留原失败样本 |
+| `task/saveTaskShell` | [保存 Shell 任务](save-task-shell/README.md) | 补全表名后创建成功；保留原失败样本 |
+| `task/saveTaskProcedure` | [保存 Procedure 任务](save-task-procedure/README.md) | 补全表名后创建成功；保留原失败样本 |
+| `task/saveTaskDatax` | [保存 DataX 任务](save-task-datax/README.md) | 补全表名后创建成功；保留原失败样本 |
+| `task/nlpRuleTest` | [NLP 正则规则测试](nlp-rule-test/README.md) | 正则样本成功 |
+| `task/nlpSqlDebug` | [NLP SQL 调试](nlp-sql-debug/README.md) | 表输入和常量 SQL 样本成功 |
+| `task/previewExecute` | [预览执行](preview-execute/README.md) | 无输出 DF 样本返回内部错误 |
+| `task/stopTask` | [停止任务](stop-task/README.md) | Shell 测试实例停止后为 KILL |
+| `task/testDataXTask` | [DataX 任务调试](test-datax-task/README.md) | 无业务库的测试配置返回内部错误 |
+| `task/testDfTask` | [DF 任务调试](test-df-task/README.md) | 无输出 DF 样本返回内部错误 |
+| `task/testShellTask` | [Shell 任务调试](test-shell-task/README.md) | 提交后用于停止测试 |
+| `task/testSqlTask` | [SQL 任务调试](test-sql-task/README.md) | 只读常量查询实例 SUCCESS |
 | `job/pageEtlJob` | [分页查询作业](page-etl-job/README.md) | 按条件查询作业列表 |
 | `task/getTaskDetails` | [查询作业下的任务](get-task-details/README.md) | 根据作业对象查询任务列表 |
 | `task/getTaskDetail` | [查询任务详情](get-task-detail/README.md) | 根据单条任务对象查询任务及步骤配置 |
@@ -53,5 +112,23 @@ saveJob：保存作业及任务
 | `basic/getEtlParameters` | [查询 ETL 参数](get-etl-parameters/README.md) | 按作用域和关联对象查询参数 |
 | `task/generateSql` | [生成任务 SQL](generate-sql/README.md) | 根据任务详情生成 SQL 文本 |
 | `basic/getColumns` | [查询表字段](get-columns/README.md) | 根据数据源、Schema 和表名查询字段元数据 |
+| `basic/getTables` | [查询数据表](get-tables/README.md) | 根据数据源和 Schema 查询表与视图 |
+| `task/reloadTaskStep` | [刷新任务步骤](reload-task-step/README.md) | 刷新步骤的表字段和相关映射 |
+| `task/createStepTemplate` | [生成步骤模板](create-step-template/README.md) | 根据任务对象获取步骤模板 |
+| `env/getWorkerGroups` | [查询工作组](get-worker-groups/README.md) | 查询 Worker Group 列表 |
+| `job/getJobDetails` | [查询作业列表详情](get-job-details/README.md) | 按作业对象条件查询作业列表 |
+| `job/getJobDetail` | [查询单个作业详情](get-job-detail/README.md) | 根据完整作业对象查询作业及任务，本次返回 6 条任务 |
 | `job/saveJob` | [保存作业](save-job/README.md) | 保存作业对象及其 `tasks` 任务数组 |
-| 页面调用采集 | [WiNEX 住院费用作业 API 调用记录](job-dev-1211/README.md) | 页面操作期间的原始调用与报文 |
+| `job/createSchedule` | [作业加入调度](create-schedule/README.md) | 直接调用本次失败；与批量入口区分 |
+| `job/batchCreateSchedule` | [批量加入调度](batch-create-schedule/README.md) | 按作业列表创建调度；本次单作业 BATCH 模式成功 |
+| `schedule/pageEtlScheduleJob` | [分页查询调度作业](page-schedule-job/README.md) | 查询调度作业列表 |
+| `schedule/getScheduleJob` | [查询调度作业详情](get-schedule-job/README.md) | 根据调度作业 ID 和组织 ID 查询作业及任务 |
+| `schedule/getScheduleChild` | [查询调度作业子项](get-schedule-child/README.md) | 查询调度作业任务、子项与关系 |
+| `schedule/getTaskExecuteSettings` | [查询调度任务执行设置](get-task-execute-settings/README.md) | 根据调度任务查询父作业执行设置；可能修复重复 JobRun |
+| `schedule/saveScheduleJob` | [保存调度作业](save-schedule-job/README.md) | 保存调度作业及任务、关系；本次原值保存成功 |
+
+## job 和 Task 覆盖情况
+
+按 [OpenAPI 接口索引](../integration-openapi/api-index.md) 的 `job` 15 项和 `Task` 34 项核对，现均有调用记录。部分接口仅有失败、前置条件不满足或受限输入的样本，不能视为功能成功。
+
+新建 SQL、Shell、Procedure、DataX 的原请求均缺少目标 `tableName`；在新建隔离作业中补上已有表名后四种类型均成功创建。随后在同一隔离作业中移除表名并变更任务名，四种类型均再次返回 `10001`；服务端堆栈不可见，原错误的具体抛出点尚不能确定。SQL 调试实例最终 `SUCCESS`；Shell 测试实例经停止后 `KILL`；DataX、无输出 DF 调试及无输出 DF 预览返回内部错误。

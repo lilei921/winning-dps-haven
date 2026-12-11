@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "id": 326857347153920,
+      "name": "lbs",
+      "addrList": "172.17.17.252:1234",
+      "createTime": "2025-04-11 14:25:57",
+      "updateTime": "2026-01-21 10:06:23",
+      "description": null,
+      "systemDefault": false,
+      "otherParamsJson": null
+    },
+    {
+      "id": 306690848993280,
+      "name": "lilei",
+      "addrList": "172.17.1.96:6812",
+      "createTime": "2025-02-13 14:48:13",
+      "updateTime": "2026-02-03 15:51:55",
+      "description": "",
+      "systemDefault": false,
+      "otherParamsJson": null
+    },
+    {
+      "id": 330677042356224,
+      "name": "HDW",
+      "addrList": "172.17.1.96:6813",
+      "createTime": "2025-04-22 09:28:19",
+      "updateTime": "2026-12-04 15:01:10",
+      "description": null,
+      "systemDefault": false,
+      "otherParamsJson": null
+    },
+    {
+      "id": 326858803720192,
+      "name": "tangtao",
+      "addrList": "172.17.1.96:6813",
+      "createTime": "2025-04-11 14:31:52",
+      "updateTime": "2026-12-07 14:54:36",
+      "description": "测试",
+      "systemDefault": false,
+      "otherParamsJson": null
+    },
+    {
+      "id": null,
+      "name": "default",
+      "addrList": "172.17.1.96:6813",
+      "createTime": "2026-12-11 14:37:19",
+      "updateTime": "2026-12-11 14:37:19",
+      "description": null,
+      "systemDefault": true,
+      "otherParamsJson": null
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

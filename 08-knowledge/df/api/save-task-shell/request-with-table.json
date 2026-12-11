@@ -1,0 +1,16 @@
+{
+  "taskShell": {
+    "shellScript": "echo API_TEST"
+  },
+  "taskName": "API测试_SHELL",
+  "targetDatasourceId": "331555549422239744",
+  "sourceDatasourceId": "309704052944293888",
+  "type": "SHELL",
+  "jobId": "542394297061376",
+  "schemaName": "public",
+  "operateType": "ADD",
+  "taskType": "SHELL",
+  "orgId": "490029692674048",
+  "sourceSchemaName": "dbo",
+  "tableName": "surg_exec_record"
+}

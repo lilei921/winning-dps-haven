@@ -1,0 +1,10 @@
+{
+  "text": "API-123",
+  "rule": {
+    "exclusions": [],
+    "matches": [
+      "([0-9]+)"
+    ]
+  },
+  "processType": "REGEX"
+}

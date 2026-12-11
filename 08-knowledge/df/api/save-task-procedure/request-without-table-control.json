@@ -1,0 +1,13 @@
+{
+  "taskName": "API测试_PROCEDURE_无表名对照",
+  "targetDatasourceId": "331555549422239744",
+  "sourceDatasourceId": "309704052944293888",
+  "type": "PROCEDURE",
+  "jobId": "542394297061376",
+  "schemaName": "public",
+  "operateType": "ADD",
+  "taskType": "PROCEDURE",
+  "orgId": "490029692674048",
+  "variables": [],
+  "sourceSchemaName": "dbo"
+}

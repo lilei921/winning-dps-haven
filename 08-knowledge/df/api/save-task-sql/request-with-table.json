@@ -1,0 +1,20 @@
+{
+  "taskSql": {
+    "datasourceId": "309704052944293888",
+    "sqlType": 0,
+    "sqlScript": "SELECT 1 AS api_test_value"
+  },
+  "preSql": [],
+  "jobId": "542394297061376",
+  "postSql": [],
+  "schemaName": "public",
+  "sourceDatasourceId": "309704052944293888",
+  "taskName": "API测试_SQL",
+  "targetDatasourceId": "331555549422239744",
+  "taskType": "SQL",
+  "operateType": "ADD",
+  "type": "SQL",
+  "orgId": "490029692674048",
+  "sourceSchemaName": "dbo",
+  "tableName": "surg_exec_record"
+}

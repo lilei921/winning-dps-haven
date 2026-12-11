@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/dataintegration/api/v1/schedule/modifyPriority",
+  "query": "id=542391863111680&priority=2&orgId=490029692674048",
+  "body": null
+}

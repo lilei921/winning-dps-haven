@@ -1,0 +1,19 @@
+{
+  "taskName": "API测试_DATAX",
+  "schemaName": "public",
+  "operateType": "ADD",
+  "taskDatax": {
+    "isCustomize": 1,
+    "customizeJson": "{}"
+  },
+  "jobId": "542394297061376",
+  "sourceSchemaName": "dbo",
+  "sourceDatasourceId": "309704052944293888",
+  "targetDatasourceId": "331555549422239744",
+  "orgId": "490029692674048",
+  "preSql": [],
+  "type": "DATAX",
+  "postSql": [],
+  "taskType": "DATAX",
+  "tableName": "surg_exec_record"
+}

@@ -1,0 +1,20 @@
+{
+  "success": false,
+  "errorDetail": {
+    "code": "WS0990003",
+    "message": "不能读取请求参数,请查看详细错误",
+    "detailMsg": "$core{不能读取请求参数,请查看详细错误}core$:Required request body is missing: public com.winning.base.akso.mvc.WinMvcResponse<com.winning.dps.df.dataintegration.model.JobDetail> com.winning.dps.df.dataintegration.controller.JobController.getJobDetail(com.winning.dps.df.dataintegration.model.JobDetail)",
+    "ipAddress": "172.17.1.96",
+    "port": "6810",
+    "original": null,
+    "fixMsg": null
+  },
+  "data": null,
+  "appid": "6810",
+  "traceid": "1e0a058d7be74e6ab732f8573cd05007",
+  "hostip": "172.17.1.96",
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

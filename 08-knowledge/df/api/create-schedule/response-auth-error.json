@@ -1,0 +1,20 @@
+{
+  "success": false,
+  "errorDetail": {
+    "code": "401",
+    "message": "401:认证失败（token过期或无效token）",
+    "detailMsg": "$core{401:认证失败（token过期或无效token）}core$",
+    "ipAddress": "172.17.1.96",
+    "port": "6810",
+    "original": null,
+    "fixMsg": null
+  },
+  "data": null,
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

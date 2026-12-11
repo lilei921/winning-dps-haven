@@ -1,0 +1,20 @@
+{
+  "success": false,
+  "errorDetail": {
+    "code": "【5X-手术麻醉执行记录_副本_202612111400】不存在有效集成任务，无法生成调度!",
+    "message": "【5X-手术麻醉执行记录_副本_202612111400】不存在有效集成任务，无法生成调度!",
+    "detailMsg": "$core{【5X-手术麻醉执行记录_副本_202612111400】不存在有效集成任务，无法生成调度!}core$",
+    "ipAddress": "172.17.1.96",
+    "port": "6810",
+    "original": null,
+    "fixMsg": null
+  },
+  "data": null,
+  "appid": "6810",
+  "traceid": null,
+  "hostip": "172.17.1.96",
+  "hostport": "6810",
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}
