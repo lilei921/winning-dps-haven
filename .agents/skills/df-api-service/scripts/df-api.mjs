@@ -152,7 +152,7 @@ async function getToken(config, configPath) {
 }
 async function main() {
   if (!['login', 'logout', 'hospitals', 'request'].includes(command)) throw Error('用法: df-api.mjs <login|logout|hospitals|request> [--config 文件] [--request 文件] [--allow-write] [--show-response] [--output 文件] [--meta-out 文件]');
-  const configPath = option('--config') ?? fileURLToPath(new URL('../../../../.agents/skills/df-api-service/assets/config.json', import.meta.url));
+  const configPath = option('--config') ?? fileURLToPath(new URL('../assets/config.json', import.meta.url));
   const config = await jsonFile(configPath).catch(error => {
     if (error.code === 'ENOENT') throw Error('配置文件不存在：' + configPath + '；请参考 assets/config.example.json 创建配置');
     throw error;

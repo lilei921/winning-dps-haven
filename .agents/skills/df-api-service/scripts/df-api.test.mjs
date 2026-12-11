@@ -298,30 +298,47 @@ test('通用 API：原始字节、可选断言、文件上传、非 JSON、空�
 });
 
 
-test('默认使用 .agents Skill 的配置，独立于当前工作目录', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'df-api-config-'));
+test('Skill 任意位置安装、配置独立且不依赖当前工作目录', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'df-api-portable-'));
   const source = fileURLToPath(new URL('./df-api.mjs', import.meta.url));
-  const root = path.join(dir, '.agents', 'skills', 'df-api-service');
-  const config = path.join(root, 'assets', 'config.json');
-  const run = script => new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [script, 'logout'], { cwd: tmpdir() });
+  const cwd = path.join(dir, 'workspace');
+  const run = (script, ...args) => new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [script, 'logout', ...args], { cwd });
     let output = '';
     child.stdout.on('data', s => output += s); child.stderr.on('data', s => output += s);
     child.on('error', reject); child.on('close', code => resolve({ code, output }));
   });
   try {
-    await mkdir(path.dirname(config), { recursive: true });
-    for (const prefix of ['.agents', '.claude']) {
-      const script = path.join(dir, prefix, 'skills', 'df-api-service', 'scripts', 'df-api.mjs');
+    await mkdir(cwd);
+    const configs = [];
+    const scripts = [];
+    for (const location of ['standalone', 'runtime/installed skills/df-api-service']) {
+      const root = path.join(dir, location);
+      const script = path.join(root, 'scripts', 'df-api.mjs');
+      const config = path.join(root, 'assets', 'config.json');
       await mkdir(path.dirname(script), { recursive: true });
+      await mkdir(path.dirname(config), { recursive: true });
       await copyFile(source, script);
       const missing = await run(script);
       assert.equal(missing.code, 1); assert.match(missing.output, /配置文件不存在/);
-      await writeFile(config, JSON.stringify({ baseUrl: 'http://localhost:8888', auth: { token: 'test' } }));
-      const result = await run(script);
-      assert.equal(result.code, 0, result.output);
-      assert.deepEqual(JSON.parse(await readFile(config, 'utf8')), { baseUrl: 'http://localhost:8888' });
-      await rm(config);
+      await writeFile(config, JSON.stringify({ baseUrl: 'http://localhost:8888', auth: { token: location } }));
+      scripts.push(script);
+      configs.push(config);
     }
+    const first = await run(scripts[0]);
+    assert.equal(first.code, 0, first.output);
+    assert.deepEqual(JSON.parse(await readFile(configs[0], 'utf8')), { baseUrl: 'http://localhost:8888' });
+    assert.equal(JSON.parse(await readFile(configs[1], 'utf8')).auth.token, 'runtime/installed skills/df-api-service');
+
+    const override = path.join(cwd, 'override.json');
+    await writeFile(override, JSON.stringify({ baseUrl: 'http://localhost:8888', auth: { token: 'override' } }));
+    const explicit = await run(scripts[1], '--config', 'override.json');
+    assert.equal(explicit.code, 0, explicit.output);
+    assert.deepEqual(JSON.parse(await readFile(override, 'utf8')), { baseUrl: 'http://localhost:8888' });
+    assert.equal(JSON.parse(await readFile(configs[1], 'utf8')).auth.token, 'runtime/installed skills/df-api-service');
+
+    const second = await run(scripts[1]);
+    assert.equal(second.code, 0, second.output);
+    assert.deepEqual(JSON.parse(await readFile(configs[1], 'utf8')), { baseUrl: 'http://localhost:8888' });
   } finally { await rm(dir, { recursive: true, force: true }); }
 });

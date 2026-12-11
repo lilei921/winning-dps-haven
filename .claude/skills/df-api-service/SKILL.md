@@ -5,30 +5,23 @@ description: 调用 DataFactory 原生 API，支持认证、HTTP 请求、原生
 
 # DF API Service
 
-使用 Node.js 18+ 和 scripts/df-api.mjs，无需额外依赖。
-
-## 接口知识
-
-- [OpenAPI 契约](../../../08-knowledge/df/integration-openapi/README.md)：接口索引、请求响应和模型。
-- [API 实测知识](../../../08-knowledge/df/api/README.md)：网关路径、认证、真实报文、调用顺序和副作用。
-
-按 HTTP Method + 完整 Path 定位接口，结合目标版本和实际调用核实契约。不能直接复用样本中的环境 ID、凭据或业务数据。
+使用 Node.js 18+，无需额外依赖。以下内部路径均相对于当前 SKILL.md 所在目录。
 
 ## 执行方法
 
-1. 配置统一维护在 `.agents/skills/df-api-service/assets/config.json`（已被 Git 忽略）。首次使用时复制同目录的 `config.example.json` 并填写目标服务 origin（baseUrl）、userId、字符串 orgId、passwordEnv（或 password）。使用 hospitals 查询机构时可暂不填 orgId。`.agents` 与 `.claude` 的 Skill 共用该配置，无需重复维护。
-2. 根据 assets/request.post.example.json、assets/request.get.example.json 构造请求。普通调用不需要 expect；按需添加断言。
-3. 执行以下命令（仓库根目录）：
+1. 使用 `assets/config.json` 配置 DF 服务地址（baseUrl）、用户（userId）、机构（orgId）及 passwordEnv（或 password）。首次使用参考 `assets/config.example.json`；查询机构时可暂不填 orgId。
+2. 根据调用方提供的 DF API 契约、实测报文或目标服务的 OpenAPI 确定 HTTP Method、完整 Path、参数、认证及副作用。缺少必要接口信息时先核实，不猜测。参考 `assets/request.get.example.json`、`assets/request.post.example.json` 构造请求；断言按需配置。
+3. 在任意工作目录调用脚本。将示例中的 `<skill-dir>` 替换为当前 Skill 的实际安装目录绝对路径。
 
-~~~powershell
-node .claude/skills/df-api-service/scripts/df-api.mjs hospitals
-node .claude/skills/df-api-service/scripts/df-api.mjs login
-node .claude/skills/df-api-service/scripts/df-api.mjs request --request request.json --output response.json
-node .claude/skills/df-api-service/scripts/df-api.mjs request --request request.json --show-response --meta-out meta.json
-node .claude/skills/df-api-service/scripts/df-api.mjs logout
+~~~shell
+node "<skill-dir>/scripts/df-api.mjs" hospitals
+node "<skill-dir>/scripts/df-api.mjs" login
+node "<skill-dir>/scripts/df-api.mjs" request --request request.json --output response.json
+node "<skill-dir>/scripts/df-api.mjs" request --request request.json --show-response --meta-out meta.json
+node "<skill-dir>/scripts/df-api.mjs" logout
 ~~~
 
-默认配置路径相对于脚本所在仓库定位，与当前工作目录无关。特殊环境或测试可通过 `--config` 显式指定其他本地配置。
+脚本默认读取自身同一 Skill 内的 `assets/config.json`，可用 `--config` 指定其他配置。命令行传入的相对文件路径以当前工作目录为准。
 
 ## 请求与响应
 
@@ -55,4 +48,4 @@ body、bodyFile、multipart 三选一；文件字段和样本路径相对于请�
 - 在当前任务授权的环境、机构、对象及操作范围内执行。写入、删除、执行及副作用不明的请求声明 write 并传 --allow-write；不自动重试写入。HTTP 方法本身不能判断副作用。
 - 保留原生 DTO、字段和值。超出 JavaScript 安全整数范围的数值 JSON 用 bodyFile 原样发送；原生响应直接保存，后续修改使用无损处理，不擅自改变 ID 类型。
 - 区分 HTTP、API 业务结果与异步任务终态；回读、运行实例关联、业务判断和交付由调用方按场景负责。
-- 配置、Token、原始请求/响应和响应头可能含敏感信息，使用授权位置保存，不提交共享 Git。logout 不等同于服务端撤销会话。
+- 实际配置、Token、原始请求/响应和响应头可能含敏感信息，按授权保存，不提交共享 Git 或打包分发。logout 不等同于服务端撤销会话。
