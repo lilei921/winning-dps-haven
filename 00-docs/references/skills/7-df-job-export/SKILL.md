@@ -11,6 +11,7 @@ description: Use when exporting DataFactory (DF) integration jobs via df-96 MCP,
 
 ## 关键事实
 
+- **前置必读平台手册**：DF MCP 工具边界、机构切换与导出注意事项见 [08-knowledge/df/mcp/df-mcp-user-guide.md](../../../08-knowledge/df/mcp/df-mcp-user-guide.md)；导出配置规范见 [08-knowledge/df/configuration-schema.md](../../../08-knowledge/df/configuration-schema.md)。
 - `mcp__df-96__job_export` 是官方导出工具：`jobIds` 必须是字符串数组，`orgId` 可选；返回 XLSX 文件名 + Base64 内容。
 - `mcp__df-96__job_page` 用 `searchKey` 按作业名查找，返回作业 ID 与 `orgId`。
 - 当前机构由 `.mcp.json` 中 df-96 的 `Accept-system-org` 请求头决定。`job_export.orgId` 仅在 `mcp-local` profile 可切换机构；HTTP profile 要切机构需改请求头，或用本技能脚本的 `--org` 做单次覆盖（不改共享配置）。
