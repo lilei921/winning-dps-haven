@@ -8,9 +8,9 @@
 
 ## 入参和调用关系
 
-通过 [pageTaskGroupQueue](../pageTaskGroupQueue/README.md) 按目标作业名称筛选，选取队列记录 ID `542391863111680`，关联任务 `surg_anes_exec_record`、流程实例 `542391854116864`。本次查询参数：`id=542391863111680`、`priority=2`、`orgId=490029692674048`；`priority=2` 为队列当前值。
+通过 [pageTaskGroupQueue](../page-task-group-queue/README.md) 按目标作业名称筛选，选取队列记录 ID `542391863111680`，关联任务 `surg_anes_exec_record`、流程实例 `542391854116864`。本次查询参数：`id=542391863111680`、`priority=2`、`orgId=490029692674048`；`priority=2` 为队列当前值。
 
-测试前队列状态 `RELEASE`、`inQueue=0`、优先级 `2`，关联流程 `STOP`；[队列前快照](../queue-before-response.json) | [流程前快照](../process-before-response.json)。测试后[队列](../queue-after-response.json)仍为相同状态、优先级与 `forceStart=0`，关联流程仍为 `STOP`；[调度作业](../job-after-response.json)仍为 `OFFLINE`。这些回查不能证明其他内部数据没有变化。
+测试前队列状态 `RELEASE`、`inQueue=0`、优先级 `2`，关联流程 `STOP`；[队列前快照](../schedule-session/queue-before-response.json) | [流程前快照](../schedule-session/process-before-response.json)。测试后[队列](../schedule-session/queue-after-response.json)仍为相同状态、优先级与 `forceStart=0`，关联流程仍为 `STOP`；[调度作业](../schedule-session/job-after-response.json)仍为 `OFFLINE`。这些回查不能证明其他内部数据没有变化。
 
 ## 样本边界
 

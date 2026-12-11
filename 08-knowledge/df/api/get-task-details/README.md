@@ -7,7 +7,7 @@
 - 地址：`http://172.17.1.96:8888/dataintegration/api/v1/task/getTaskDetails`
 - 请求类型：`application/json`
 - 实测时间：2026-12-11 13:23（UTC+8）。采集的完整请求返回 HTTP 200、`success=true`，`data` 包含 6 个任务。
-- 参考：[页面操作采集记录](../job-dev-1211/README.md)，记录 35、39；作业来自 [pageEtlJob](../page-etl-job/README.md)。
+- 参考：页面操作采集记录（记录 35、39，未随仓库保存）；作业来自 [pageEtlJob](../page-etl-job/README.md)。
 - 本次完整报文：[请求 JSON](request.json) | [响应 JSON](response.json)。请求沿用记录 35 的作业 DTO 和前端树节点字段。
 
 ## 请求头与调用

@@ -7,7 +7,7 @@
 - 地址：`http://172.17.1.96:8888/dataintegration/api/v1/basic/getEtlParameters`
 - 请求类型：`application/json`
 - 实测时间：2026-12-11 14:20:23（UTC+8）。HTTP 200，`success=true`，`data=[]`。
-- 参考：[页面调用采集记录](../job-dev-1211/README.md)，记录 84、87；两次采集使用相同参数，响应均为空数组。
+- 参考：页面调用采集记录（记录 84、87，未随仓库保存）；两次采集使用相同参数，响应均为空数组。
 - [完整请求](request.json) | [完整响应](response.json)。
 
 ## 请求头与调用

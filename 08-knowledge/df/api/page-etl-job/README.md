@@ -10,7 +10,7 @@
 - 地址：`http://172.17.1.96:8888/dataintegration/api/v1/job/pageEtlJob`
 - 请求类型：`application/json`
 - 实测时间：2026-12-11 13:21:42（UTC+8）。HTTP 200，`success=true`，`count=1`，`data` 返回一条作业。
-- 参考：[页面操作采集记录](../job-dev-1211/README.md)中的记录 34。
+- 参考：页面操作采集记录中的记录 34（未随仓库保存）。
 - 报文：[请求 JSON](request.json) | [本次完整响应 JSON](response.json)
 
 ## 请求头

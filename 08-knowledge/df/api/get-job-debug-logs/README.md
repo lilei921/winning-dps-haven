@@ -18,4 +18,4 @@
 
 执行和调试提交后再次查询见 [回查响应](after-execution-response.json)，返回 5 条：3 条 `STOP`，2 条 `RUNNING_EXECUTION`；其中 STOP 的历史显示串行丢弃策略。不能仅凭此确定每条实例与具体提交的对应关系。
 
-用户随后自行停止作业；[最新回查](../user-stopped-processes.json)显示 5 条实例均为 `STOP`。此前观察到的 `RUNNING_EXECUTION` 是历史快照。
+用户随后自行停止作业；[最新回查](../schedule-session/user-stopped-processes.json)显示 5 条实例均为 `STOP`。此前观察到的 `RUNNING_EXECUTION` 是历史快照。

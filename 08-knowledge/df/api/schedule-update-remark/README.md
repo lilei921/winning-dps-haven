@@ -10,6 +10,6 @@
 
 ## 返回与边界
 
-HTTP 200、`success=true`、`data="成功！"`；[回查](../after-writes.json)备注仍为 `null`。仅验证原值，未验证修改为非空字符串。
+HTTP 200、`success=true`、`data="成功！"`；[回查](../schedule-session/after-writes.json)备注仍为 `null`。仅验证原值，未验证修改为非空字符串。
 
 HTTP 200 不等于业务成功。仅验证本次一个组织、一个作业及请求体，其他入参、权限和场景未测试。执行接口可能运行真实任务；保存与更新接口实际写入。

@@ -6,7 +6,7 @@
 
 ## 入参和调用关系
 
-传入 [getScheduleJob](../../get-schedule-job/README.md) 返回的完整调度作业对象，`id` 为调度作业 ID。
+传入 [getScheduleJob](../get-schedule-job/README.md) 返回的完整调度作业对象，`id` 为调度作业 ID。
 
 [完整请求](request.json) | [响应报文](response.json)。
 

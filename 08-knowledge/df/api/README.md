@@ -60,7 +60,7 @@ saveJob：保存作业及任务
 
 保存调度作业时，本次将 `getScheduleJob` 返回的完整 `data` 对象提交给 [schedule/saveScheduleJob](save-schedule-job/README.md) 并成功回查。该接口实际写入，原值保存也改变了作业、任务及关系的时间字段。
 
-其他调度接口的逐项实测及报文见[调度接口补充实测](schedule-remaining/README.md)。用户停止实例后，测试调度已下线；现场 Cron 来源及各实例与请求的对应关系未确认。队列强制启动和优先级接口的实测请求均因权限提示失败。
+其他调度接口的逐项实测见下方[接口资料](#接口资料)；跨接口的状态快照与测试过程见[调度补测会话记录](schedule-session/README.md)。用户停止实例后，测试调度已下线；现场 Cron 来源及各实例与请求的对应关系未确认。队列强制启动和优先级接口的实测请求均因权限提示失败。
 
 ## 数据源维护
 
@@ -149,6 +149,31 @@ userLogin：使用前端加密后的密码登录
 | `schedule/getScheduleChild` | [查询调度作业子项](get-schedule-child/README.md) | 查询调度作业任务、子项与关系 |
 | `schedule/getTaskExecuteSettings` | [查询调度任务执行设置](get-task-execute-settings/README.md) | 根据调度任务查询父作业执行设置；可能修复重复 JobRun |
 | `schedule/saveScheduleJob` | [保存调度作业](save-schedule-job/README.md) | 保存调度作业及任务、关系；本次原值保存成功 |
+| `schedule/cronTranslate` | [Cron 表达式翻译](cron-translate/README.md) | 翻译表达式，未验证调度触发 |
+| `schedule/getEtlParameters` | [调度作业 ETL 参数查询](schedule-get-etl-parameters/README.md) | 本次返回空数组 |
+| `schedule/getExecuteParam` | [调度任务执行参数查询](get-execute-param/README.md) | 本次成功，响应中密码已脱敏 |
+| `schedule/getExecuteSettings` | [获取调度作业执行设置](get-execute-settings/README.md) | 获取执行设置样本 |
+| `schedule/getJobDebugLogs` | [查询调度作业调试记录](get-job-debug-logs/README.md) | 首次返回空，执行后回查到 5 条实例 |
+| `schedule/getScheduleTree` | [查询调度作业树](get-schedule-tree/README.md) | 查询调度作业树结构 |
+| `schedule/pageTaskGroupQueue` | [分页查询任务组队列](page-task-group-queue/README.md) | 查询队列记录，含跨时刻样本 |
+| `schedule/scheduleCheckOnline` | [检查调度上线条件](schedule-check-online/README.md) | 上线前条件检查 |
+| `schedule/scheduleJobOnlineSet` | [获取调度作业上线设置](schedule-job-online-set/README.md) | 取得上线设置对象 |
+| `schedule/scheduleTaskOnlineSet` | [获取调度任务上线设置](schedule-task-online-set/README.md) | 取得任务上线设置对象 |
+| `schedule/scheduleOnline` | [调度上线](schedule-online/README.md) | 未勾选任务失败；勾选任务成功上线 |
+| `schedule/executeOnce` | [立即执行一次](execute-once/README.md) | 提交成功，实例结果未全部确认 |
+| `schedule/testExecuteJob` | [调度测试执行](test-execute-job/README.md) | 提交成功，实例结果未全部确认 |
+| `schedule/jobDebug` | [调度作业调试](job-debug/README.md) | 提交成功，实例结果未全部确认 |
+| `schedule/transJobToScheduleJob` | [集成作业转换调度作业](trans-job-to-schedule-job/README.md) | 转换样本 |
+| `schedule/saveScheduleTask` | [保存调度任务](save-schedule-task/README.md) | 保存调度任务样本 |
+| `schedule/setScheduleTopics` | [设置调度主题](set-schedule-topics/README.md) | 实际写入，仅验证原值 |
+| `schedule/updateRemark` | [更新调度备注](schedule-update-remark/README.md) | 实际写入，仅验证原值 |
+| `schedule/tagOnline` | [设置备注上线标记](tag-online/README.md) | 更新备注的上线标记 |
+| `schedule/scheduleJobOffline` | [下线调度作业](schedule-job-offline/README.md) | 用户停止后下线并回查为 OFFLINE |
+| `schedule/scheduleTaskOffline` | [下线调度任务](schedule-task-offline/README.md) | 仅验证已离线任务的调用 |
+| `schedule/createToScheduleJob` | [集成作业生成调度](create-to-schedule-job/README.md) | 已有 BATCH 调度时再次提交成功 |
+| `schedule/saveScheduleHttpJob` | [保存 HTTP 调度作业](save-schedule-http-job/README.md) | 仅 OPTIONS 验证支持 POST，未执行 |
+| `schedule/modifyPriority` | [修改队列优先级](modify-priority/README.md) | 权限失败样本，非隶属机构 |
+| `schedule/forceStartTask` | [强制启动队列任务](force-start-task/README.md) | 权限失败样本，非隶属机构 |
 
 ## job 和 Task 覆盖情况
 
