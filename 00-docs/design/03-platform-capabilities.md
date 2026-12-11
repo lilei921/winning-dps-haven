@@ -72,7 +72,7 @@ flowchart TD
 
 | 能力 | 仓库事实及证据 | 仍需验证 |
 | --- | --- | --- |
-| DF MCP | [MCP 使用指南](../../08-knowledge/df/mcp/df-mcp-user-guide.md)：整理了工具功能、使用链路和参数示例；[DF ETL Development 设计](../../09-agent-assets/skills/df-etl-development/DESIGN.md) 待实现与验证 | 目标环境中实际工具 schema、创建/复用/修改/测试/日志/导出及原生导入往返、权限与配置一致性；不能以工具注册证明可用 |
+| DF 原生 API | [实测调用](../../08-knowledge/df/api/README.md)、[OpenAPI 契约](../../08-knowledge/df/integration-openapi/README.md)；已观察 Job/Task 查询、原值保存及回读、测试提交与失败日志；[研发 Skill](../../09-agent-assets/skills/df-etl-development/DESIGN.md) 的 API 迁移待验证 | 非交互认证、目标环境绑定、业务修改后的成功运行和验数、完整参数与调度采集、Native DTO 跨环境部署；接口声明不代表可用 |
 | WxP MCP | [WxP 查询知识与采集记录](../../08-knowledge/wxp-mcp/README.md) 涵盖 WiNEX HIS、病案、护理文书、EMR 模型发现 | 具体模型适用性、实际数据库字段与语义，模块枚举缺口 |
 | BI | [BI 产品知识](../../08-knowledge/bi/README.md) 及本设计的目标能力 | 实际配置修改、计算、明细、筛选与画布查询、导出能力及权限 |
 | 知识图谱 | [协同讨论](../discussions/transcripts/29-2026-12-03-reef-knowledge-graph-platform-integration.html) 中对功能资料的分析 | 可独立调用能力、真实 API/MCP、固定版本引用与受控入图 |
@@ -112,9 +112,9 @@ Agent 负责语义判断、证据核对及知识组织，工具执行元数据�
 
 ### ETL 开发与回流
 
-当前优先复用 DF GUI：选择 Haven 基线 → 在已确认的开发/测试环境复用或导入作业 → 修改配置 → 执行调试与核对数据 → 导出原始 Excel、按 [DF 作业配置规范](../../08-knowledge/df/configuration-schema.md) 转换 JSON（SQL 型任务按实际维护方式同步脚本）→ Git Diff / Human Review → Commit。JSON 不作为强制开发入口。
+DF 面向 Agent 优先采用 Native API First，使用获准 HTTP 客户端直接读写原生对象并落盘至 Workspace，按需读取、编辑及 Diff；不要求将完整 DTO、日志或批量资产传入 LLM Context，不以 MCP 注册为前置条件。接口契约与实测用法由 [DF 产品知识](../../08-knowledge/df/README.md) 维护。Human 仍可使用 GUI；其他平台按实际能力选择 API 或 MCP。
 
-后续 Agent 在已绑定且准备就绪的环境使用 DF 原生 API / MCP 查询 Job、Task、Node，按已确认的变更范围修改、执行、获取日志和结果，验证通过后按研发 Build 导出并同步配置。关键业务语义由 Human 确认，变更和发布遵守现有权限；不默认对生产作业直接写入。
+研发使用 JobDetail、各类型 Task DTO、必要 ScheduleJobDto 及独立 SQL；按授权调用原生查询、保存、调试、日志及数据验证，Build 回读并同步已测试配置，遵循 [04 工程资产契约](04-data-engineering.md#71-作业sql模型依赖及唯一维护入口)。部署使用已验证的原生导入机制，Package 与 Deploy 独立于日常研发，见 [06](06-implementation-delivery.md#3-标准版本发布)。不默认对生产作业直接写入。
 
 | 优先级 | 原生能力建设与验证 |
 | --- | --- |
@@ -122,7 +122,7 @@ Agent 负责语义判断、证据核对及知识组织，工具执行元数据�
 | P1 | Node 查询与修改、配置校验、Job 创建、Task 新增 |
 | P2 | 调度配置与发布 |
 
-以上是待核实的目标能力，优先复用已有 API，不要求逐项封装成独立 MCP Tool。先用实际作业验证导入、修改、执行、导出及配置一致性；DF 原生 JSON 往返支持未确认前，沿用已验证的原生交付格式，不新增 ETL 编辑器或自定义配置语言。
+优先验证已存在 DEV 作业的 API 研发闭环与原生配置采集，独立验证部署契约，不让后者阻塞前者。不为每个接口新建 MCP Tool、SDK、CLI 或 ETL DSL。只有真实重复工作证明需要时才提取最小确定性文件处理方法。
 
 ## BI
 
@@ -164,7 +164,7 @@ DF、BI 的 Edit / Validate / Test / Build 执行与验收统一见 [04](04-data
 3. DF、BI 优先开放阻塞交付的原生能力及 MCP，支持配置可版本化；按实际任务评估知识图谱独立知识服务、证据和受控同步能力，不以正式对接完成为研发前置条件。
 4. 沉淀成熟 Skill，逐步提高源系统复用、影响分析、测试和交付效率。
 
-本文件为目标能力规划，不代表已核实 DF、BI 当前 API 或导入导出能力。
+本文件区分目标能力与实测基础；DF 现有 API 实测范围见产品知识，尚未完成 API 研发闭环及 Native DTO 跨环境部署验收，BI 能力仍按真实任务核实。
 
 ## 待讨论：环境选择与连接能力
 

@@ -105,7 +105,7 @@ Source Discovery 与 Target Model 设计可按实际依赖并行，最终确认�
 | 8. 资产同步与 Review | 同步独立 SQL 与实际配置，导出并比较 | 脚本和配置一致，变更范围、限制可追溯 |
 | 9. 提交推送 | 按约定直接 Commit & Push，核实远程版本 | TFS 引用 Commit、路径、证据、适用范围和限制 |
 
-Human 优先利用 DF GUI，Agent 优先使用已核实的原生 API / MCP；SQL 与配置同步遵循[工程资产契约](#71-作业sql模型依赖及唯一维护入口)。运行结果未知先核实实际状态，再安全重试。缺少环境、权限、真实字段或必要证据时，按 [05 角色与协作](05-roles-and-collaboration.md) 记录 BLOCKED，不虚构结果。
+Human 可利用 DF GUI，Agent 优先使用已授权且已核实的 DF 原生 API；SQL 与配置同步遵循[工程资产契约](#71-作业sql模型依赖及唯一维护入口)。运行结果未知先核实实际状态，再安全重试。缺少环境、权限、真实字段或必要证据时，按 [05 角色与协作](05-roles-and-collaboration.md) 记录 BLOCKED，不虚构结果。
 
 ## 4. 研发工程反馈循环
 
@@ -124,7 +124,7 @@ flowchart TD
  D -->|获准技术修复| E
  D -->|语义、权限或必要证据缺失| H["反馈责任人 / 解除阻塞"]
  H -.补足输入.-> C
- G -->|PASS| K["Build · 原生导出 / 转换 / 同步已测试配置"]
+ G -->|PASS| K["Build · 回读 / 同步已测试配置"]
  K --> R{"Review · Diff / 配置一致性 / 测试证据"}
  R -->|失败或不一致| D
  R -->|通过| P["Commit & Push / TFS 交付引用"]
@@ -148,12 +148,12 @@ flowchart TD
 ```mermaid
 flowchart LR
  S["固定 SQL / Job 基线"] --> E["修改 SQL"]
- E --> A["DF MCP / API / GUI<br/>应用到实际 Task / Node"]
+ E --> A["DF Native API / GUI<br/>应用到实际 Task / Node"]
  A --> T["原生校验、测试<br/>状态 / 日志 / 结果"]
  T --> Q{"通过？"}
  Q -->|失败：诊断| E
  Q -->|通过| X["必要集成测试"]
- X --> B["Build · 导出完整实际 Job<br/>Excel / JSON / SQL 同步"]
+ X --> B["Build · 回读已测试实际配置<br/>Native DTO / SQL 同步"]
  B --> R["Review / Commit"]
 ```
 
@@ -190,7 +190,7 @@ flowchart LR
 | 研发对象 | 权威资产位置 | 研发与交付对象 |
 | --- | --- | --- |
 | Model | 04-models | ODS、HDW、ODR 模型契约，引用 [11 表级模型资产](11-source-system-knowledge.md#表级模型资产)；模型设计责任按 [05 角色与协作](05-roles-and-collaboration.md) |
-| SQL / ETL | 05-etl | 独立 SQL、DF Job / Task / Node、映射、原生配置快照、依赖及调度；Job 是原生配置和交付边界，Task 是差异研发及实现复用边界 |
+| SQL / ETL | 05-etl | 独立 SQL、DF Job / Task / Node、映射、原生配置快照、依赖及调度；Job 是作业组织边界，Task 是研发及实现复用边界，部署按固定版本聚合必要资产 |
 | BI | 06-bi | 已确认业务定义对应的技术口径、数据集、画布及必要配置；使用已验证的原生查询或导出能力 |
 
 资产组织遵循 Semantic Path、Business First、Context Locality、Compatibility First / Equal Implementation、Flat First。路径表达语义，但不证明全部适用条件；不同对象通过路径、固定版本及真实依赖连接。仅按实际需求增加并行实现，不增加 SQL 生成框架、继承引擎、Registry、额外 CLI 或强制元数据 Schema。
@@ -316,7 +316,7 @@ Winning 5X、60 在专科质控中是公司级系统组合基线，涵盖多个�
 
 简单专题仍可按单 Job 直接保存完整配置与 SQL；存在多个兼容实现且需要横向 Review 时，采用 **目标数据库内的业务专题 → Task / 目标加工逻辑 → 系统组合 SQL**，同时保留原生 Job 配置的归档边界。
 
-以仓库已有神经系统专业 5X、60 两份 Job、五个同名 SQL 为例，目标结构：
+以仓库已有神经系统专业 5X、60 两份 Job、五个同名 SQL 为例，现有资产组织如下；Native DTO 试点按第 7 节补充，不批量迁移历史配置：
 
 ```text
 05-etl/quality-indicators/gp/specialty-qc/
@@ -349,7 +349,7 @@ Winning 5X、60 在专科质控中是公司级系统组合基线，涵盖多个�
         └── winning-60.sql
 ```
 
-专题 README 是导航：引用政策、已审批指标与目标模型，说明真实 Job、Task、并行实现和必要限制。jobs/ 按实际配置归档，保留原始 Excel（含时间戳）、模型化 JSON、Job 级依赖与 Task/Node 对应关系；同一组合有多个实际 Job 时按真实 Job 名增加必要层级，不合并配置。Task 目录只维护实际完整 SQL 及需要的适用说明。目标表能唯一标识加工逻辑时用表名；同表多 Task 或一个 Task 多目标时按真实稳定 Task 标识，保留执行顺序和节点对应关系，不为了一个表拆开原生 Job。
+专题 README 是导航：引用政策、已审批指标与目标模型，说明真实 Job、Task、并行实现和必要限制。jobs/ 按实际配置归档，保留已有原始 Excel（含时间戳）、模型化 JSON、Job 级依赖与 Task/Node 对应关系；新研发配置优先按第 7 节 Native DTO 契约维护；同一组合有多个实际 Job 时按真实 Job 名增加必要层级，不合并配置。Task 目录只维护实际完整 SQL 及需要的适用说明。目标表能唯一标识加工逻辑时用表名；同表多 Task 或一个 Task 多目标时按真实稳定 Task 标识，保留执行顺序和节点对应关系，不为了一个表拆开原生 Job。
 
 已有专科质控专题采用统一 Task 优先组织，即使当前只有一套实现，也只建立真实 Job 和 Task 目录，不预建空版本。门诊管理专业_5X 与 门诊管理_60 经 SQL 专业标识及三个同名写入目标核对后归入门诊管理专业；门诊专项和住院专项保留各自专题，不凭同名目标表合并实现。语义及模型兼容性仍需验证。
 
@@ -385,19 +385,19 @@ neu_qctag_inp_ep_cse/
 
 | 资产 | 职责 |
 | --- | --- |
-| 原始 XLSX | DF 导出证据，保留原件、真实 Job/Task/Node 与配置 |
-| 模型化 JSON | 完整结构化配置快照，便于阅读与差异比较；不假定可直接导入 DF |
-| 独立 SQL | SQL 型 Task 日常研发和横向 Review 的唯一文本维护入口；保留完整脚本、变量和执行顺序 |
+| Native Job / Task DTO JSON | 工程配置源码。JobDetail 组织 Job 与 Task，具体类型 Task DTO 承载加工配置，按实际需求保存 ScheduleJobDto 及参数 |
+| 独立 SQL | SQL 型 Task 日常研发及横向 Review 的唯一文本维护入口；保留完整脚本、变量和执行顺序 |
+| 现有原始 XLSX / Model-oriented JSON | 保留历史发版、对照及追溯依据；Excel 仍是已知原生交付格式，不作为每次研发 Build 的必选产物 |
 | table-dependencies.md | 实际读写表、schema、对应 Task/Node、临时表排除、模型引用、待核实事项 |
 | README.md 或 SQL 文件头 | 实现适用条件、来源与验证依据；引用而非重复维护已有事实 |
 
-仅调整资产组织时，保持原始 SQL 字节、Excel/JSON 原件、Job/Task/Node ID、变量、依赖及执行顺序不变。迁移前后核对文件数、SHA、SQL 与 JSON 脚本内容、Task/Node 覆盖及引用；仅允许经明确规范并记录的格式差异（如换行），未知差异保留待核实，不为一致性修改业务逻辑。目录整理不代表实际部署或业务验证通过。按 Job、Task ID 和实际脚本 Node（如 ExecuteScript）映射独立 SQL；同一 Task 多 Node 时分别维护并保存顺序。已有依赖清单优先就近更新链接，不新增重复的 manifest、mapping.yaml 或 lineage Registry。SQL 依赖清单记载配置观察事实，不等同经数据库核实的模型。物理模型提取、未知字段与冲突处理统一按 [11](11-source-system-knowledge.md#表级模型资产)。
+研发按 Job / Task 粒度组织工程源码，Node 是精确编辑粒度，不另拆成独立配置文件。配置型 Task（Configuration First）以 Native DTO JSON 为维护入口；SQL 型 Task（SQL First）以独立 SQL 为逻辑维护入口，DTO 中对应脚本由实际应用及回读同步。Job 内必要 Task 摘要用于组织关系，完整 Task 逻辑只在对应 Task 文件维护。原生对象、落盘结构、字段保留及语义差异比较以 [DF 配置存储规范](../../08-knowledge/df/configuration-schema.md) 为准。
 
-原生 DF GUI/API/MCP 仍是运行和验证入口。SQL 与 JSON 中的脚本字段是不同用途的同一逻辑：独立 SQL 用于研发，Excel/JSON 记录实际导出时点；不得分别手改两个独立权威版本。离线修改 SQL 后，使用 DF 原生方式应用到对应节点并测试，重新导出完整配置，核对脚本一致及必要变量、节点、依赖、调度。DF 现场直接改动时先导出比较并 Review，合入独立 SQL 后同步对应快照。未同步或未验证时明确状态，不宣称已部署或发布；保留历史原始导出。DF 原生导入使用已验证的格式，不臆造 JSON 导入能力。
+仅调整资产组织时，保持原始 SQL 字节、Excel/JSON 原件、Job/Task/Node ID、变量、依赖及执行顺序不变。迁移前后核对覆盖、引用及实际配置语义；不因格式迁移改业务逻辑。按 Job、Task ID 和实际脚本 Node 映射独立 SQL；同一 Task 多 Node 时分别维护并保留顺序。已有依赖清单优先就近更新，不新增重复的 manifest、mapping.yaml 或 lineage Registry。物理模型提取、未知字段与冲突处理统一按 [11](11-source-system-knowledge.md#表级模型资产)。
 
-作业导出、模型化 JSON 格式、Excel 校验沿用 [DF 产品知识](../../08-knowledge/df/README.md)和实际 DF 能力；本方案不重新定义导出格式、强制配置编辑流程或重复技术规范。
+DF 原生 API 是 Agent 研发入口；更新已有对象先读取最新完整 DTO、核对固定 Git 基线与并发差异、仅应用本次变更，保存后回读核对。经过必要测试后 Build 回读实际 Job / 受影响 Task 及必要依赖，同步 Native DTO、独立 SQL 和受影响知识。配置与被测对象一致且测试证据适用才可 Review / Commit；允许明确验证的服务端生成字段差异，不将失败、未验证快照混入正式交付基线。现有作业可直接开展研发，不要求先完成跨环境恢复。
 
-独立 SQL、原生实际配置及导出快照的一致性是 Build 的必要契约。必要测试通过后导出同一已测试配置的完整原生 Job，保留原始 Excel，按已验证映射转换 JSON，同步受影响 SQL、模型引用、依赖、变量、映射、节点及调度；非 SQL Task 直接维护原生映射、节点及配置，不强制抽取 SQL。迭代期间不要求每次编辑都构建完整 JSON 或全量导入 Job。无法核实导出与被测配置一致时不宣称 Build 通过；真实原始导出可留存，但失败、未验证快照不得混入正式交付基线。BI 按已验证的实际原生导出或配置查询能力形成必要资产。工程反馈方法见第 4 节。
+Build 形成经过测试的工程源码版本；Package 基于固定 Git 版本按交付范围生成部署对象或原生 Excel，Deploy 负责目标环境适配与独立验证，见 [06](06-implementation-delivery.md#3-标准版本发布)。不将完整 UpgradeJobDto 作为日常维护源码，不强制每次 Build 导出 Excel 或生成部署包，不假定从源码直接生成 UpgradeJobDto 已经验证。BI 按已验证的原生导出或配置查询能力形成必要资产。
 
 ### 7.2 实现适用条件与知识复用
 
@@ -486,7 +486,7 @@ flowchart TD
 
 通过标准：能从 TFS 和固定 Git 版本恢复任务、复用已有资产、取得真实调试及必要测试结果、同步并提交实际变更，再由实施验证取得独立业务证据。研发效能按第 9 节观察。
 
-当前状态：流程设计基线；实际 Agent、Skill、工具权限、MCP 能力及真实数据验证尚需按案例核实。
+当前状态：Native API First + Native DTO First 为目标研发路线；原生 API 查询及原值保存已有实测，API 业务修改、运行验数、Build 和跨环境部署仍须按案例验证。
 
 讨论原文：[30 · 数据开发与实施验证核心流程](../discussions/transcripts/30-2026-12-03-data-development-and-implementation-validation.html)。
 
