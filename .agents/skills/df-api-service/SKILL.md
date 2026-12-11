@@ -10,7 +10,7 @@ description: 调用 DataFactory 原生 API，支持认证、HTTP 请求、原生
 ## 执行方法
 
 1. 使用 `assets/config.json` 配置 DF 服务地址（baseUrl）、用户（userId）、机构（orgId）及 passwordEnv（或 password）。首次使用参考 `assets/config.example.json`；查询机构时可暂不填 orgId。
-2. 根据调用方提供的 DF API 契约、实测报文或目标服务的 OpenAPI 确定 HTTP Method、完整 Path、参数、认证及副作用。缺少必要接口信息时先核实，不猜测。参考 `assets/request.get.example.json`、`assets/request.post.example.json` 构造请求；断言按需配置。
+2. 根据任务从 [references/README.md](references/README.md) 定位相关接口说明，按需读取内置 OpenAPI / Swagger 契约，并核实目标环境的网关路径、版本、参数、认证和副作用。参考 `assets/request.get.example.json`、`assets/request.post.example.json` 构造请求；断言按需配置。
 3. 在任意工作目录调用脚本。将示例中的 `<skill-dir>` 替换为当前 Skill 的实际安装目录绝对路径。
 
 ~~~shell
