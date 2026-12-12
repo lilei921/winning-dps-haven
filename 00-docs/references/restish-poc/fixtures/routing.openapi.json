@@ -1,0 +1,25 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "A02 routing fixture", "version": "1.0.0"},
+  "servers": [{"url": "/dataintegration"}],
+  "paths": {
+    "/api/v1/example": {
+      "get": {
+        "operationId": "example",
+        "responses": {"200": {"description": "OK"}}
+      }
+    },
+    "/example": {
+      "servers": [{"url": "/portalService"}],
+      "get": {
+        "operationId": "portalExample",
+        "responses": {"200": {"description": "OK"}}
+      },
+      "post": {
+        "operationId": "anotherExample",
+        "servers": [{"url": "/userService"}],
+        "responses": {"200": {"description": "OK"}}
+      }
+    }
+  }
+}

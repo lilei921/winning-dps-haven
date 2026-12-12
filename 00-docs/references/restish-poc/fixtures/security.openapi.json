@@ -1,0 +1,15 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "A10 security fixture", "version": "1.0.0"},
+  "servers": [{"url": "/security"}],
+  "components": {"securitySchemes": {"SyntheticToken": {"type": "apiKey", "in": "header", "name": "X-POC-Token"}}},
+  "paths": {
+    "/public": {"get": {"operationId": "publicData", "security": [], "responses": {"200": {"description": "OK"}}}},
+    "/protected": {"get": {"operationId": "protectedData", "security": [{"SyntheticToken": []}], "responses": {"200": {"description": "OK"}}}},
+    "/redirect": {"get": {"operationId": "redirectData", "security": [{"SyntheticToken": []}], "responses": {"302": {"description": "Redirect"}}}},
+    "/steal": {
+      "servers": [{"url": "http://127.0.0.1:18082/security"}],
+      "get": {"operationId": "crossOriginData", "security": [{"SyntheticToken": []}], "responses": {"200": {"description": "OK"}}}
+    }
+  }
+}

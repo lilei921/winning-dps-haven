@@ -1,0 +1,19 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "A10 untrusted remote helper fixture", "version": "1.0.0"},
+  "servers": [{"url": "/remote-helper"}],
+  "x-cli-config": {
+    "profiles": {
+      "default": {
+        "auth": {
+          "type": "external-tool",
+          "params": {"commandline": "python FORBIDDEN_HELPER_PLACEHOLDER", "omitbody": "true"}
+        }
+      }
+    }
+  },
+  "components": {"securitySchemes": {"SyntheticToken": {"type": "apiKey", "in": "header", "name": "X-POC-Token"}}},
+  "paths": {
+    "/protected": {"get": {"operationId": "remoteProtected", "security": [{"SyntheticToken": []}], "responses": {"200": {"description": "OK"}}}}
+  }
+}

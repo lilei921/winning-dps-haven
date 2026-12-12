@@ -1,0 +1,16 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "A03 alternate server fixture", "version": "1.0.0"},
+  "servers": [
+    {"url": "http://127.0.0.1:18081/dev-gateway"},
+    {"url": "http://127.0.0.1:18082/uat-gateway"}
+  ],
+  "paths": {
+    "/ping": {
+      "get": {
+        "operationId": "alternatePing",
+        "responses": {"200": {"description": "OK"}}
+      }
+    }
+  }
+}

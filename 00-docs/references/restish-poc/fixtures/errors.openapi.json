@@ -1,0 +1,14 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "A09 error fixture", "version": "1.0.0"},
+  "servers": [{"url": "/errors"}],
+  "paths": {
+    "/status/401": {"get": {"operationId": "status401", "responses": {"401": {"description": "Unauthorized"}}}},
+    "/status/403": {"get": {"operationId": "status403", "responses": {"403": {"description": "Forbidden"}}}},
+    "/status/429": {"get": {"operationId": "status429", "responses": {"429": {"description": "Too Many Requests"}}}},
+    "/status/500": {"get": {"operationId": "status500", "responses": {"500": {"description": "Server Error"}}}},
+    "/timeout": {"get": {"operationId": "timeout", "responses": {"200": {"description": "OK"}}}},
+    "/business-failure": {"get": {"operationId": "businessFailure", "responses": {"200": {"description": "HTTP 200 with business failure"}}}},
+    "/write": {"post": {"operationId": "failedWrite", "responses": {"500": {"description": "Failed write"}}}}
+  }
+}

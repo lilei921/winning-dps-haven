@@ -1,0 +1,51 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "A06-A08 data transfer fixture", "version": "1.0.0"},
+  "servers": [{"url": "/transfer"}],
+  "paths": {
+    "/dto": {
+      "post": {
+        "operationId": "submitDto",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"type": "object", "additionalProperties": true}}}
+        },
+        "responses": {"200": {"description": "OK"}}
+      }
+    },
+    "/response.json": {
+      "get": {
+        "operationId": "fixedJson",
+        "responses": {"200": {"description": "JSON", "content": {"application/json": {"schema": {"type": "object"}}}}}
+      }
+    },
+    "/response.xlsx": {
+      "get": {
+        "operationId": "fixedXlsx",
+        "responses": {"200": {"description": "XLSX", "content": {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {"schema": {"type": "string", "format": "binary"}}}}}
+      }
+    },
+    "/multipart": {
+      "post": {
+        "operationId": "uploadFiles",
+        "requestBody": {
+          "required": true,
+          "content": {"multipart/form-data": {
+            "schema": {
+              "type": "object",
+              "required": ["files", "orgId"],
+              "properties": {
+                "files": {"type": "array", "items": {"type": "string", "format": "binary"}},
+                "orgId": {"type": "string"}
+              }
+            },
+            "encoding": {
+              "files": {"contentType": "application/octet-stream"}
+            }
+          }}
+        },
+        "responses": {"200": {"description": "OK"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "A11 service A", "version": "1.0.0"},
+  "servers": [{"url": "/service-a"}],
+  "components": {"securitySchemes": {"AlphaToken": {"type": "apiKey", "in": "header", "name": "X-Alpha-Token"}}},
+  "paths": {
+    "/read": {"get": {"operationId": "alphaOperation", "security": [{"AlphaToken": []}], "responses": {"200": {"description": "OK"}}}},
+    "/internal-admin": {"post": {"operationId": "internalAdmin", "security": [{"AlphaToken": []}], "responses": {"200": {"description": "OK"}}}}
+  }
+}

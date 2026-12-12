@@ -1,0 +1,4 @@
+# Restish 根据本机绝对路径生成，不入库
+/generated/
+/evidence/
+/__pycache__/

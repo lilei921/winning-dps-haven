@@ -1,0 +1,18 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "A03 server variable fixture", "version": "1.0.0"},
+  "servers": [{
+    "url": "/gateway/{version}",
+    "variables": {
+      "version": {"default": "v1", "enum": ["v1", "v2"]}
+    }
+  }],
+  "paths": {
+    "/ping": {
+      "get": {
+        "operationId": "variablePing",
+        "responses": {"200": {"description": "OK"}}
+      }
+    }
+  }
+}

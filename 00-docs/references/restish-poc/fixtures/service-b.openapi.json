@@ -1,0 +1,9 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "A11 service B", "version": "1.0.0"},
+  "servers": [{"url": "/service-b"}],
+  "components": {"securitySchemes": {"BetaToken": {"type": "apiKey", "in": "header", "name": "X-Beta-Token"}}},
+  "paths": {
+    "/read": {"get": {"operationId": "betaOperation", "security": [{"BetaToken": []}], "responses": {"200": {"description": "OK"}, "403": {"description": "Forbidden"}}}}
+  }
+}
