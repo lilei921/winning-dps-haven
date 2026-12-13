@@ -1,7 +1,8 @@
 # OpenAPI 驱动的 Agent CLI 方案与验证计划
 
 - 日期：2026-12-12
-- 状态：技术方案，待 POC 验证
+- 更新：2026-12-13
+- 状态：已确定 DF 主方案，进入工程化实施；尚未达到全部生产及跨环境准入条件
 - 范围：DF Frame / Integration；验证通过后可复用于 BI 等具备 OpenAPI 的产品。
 - 原则：Native First、KISS、YAGNI、One Rule One Owner。产品侧允许补齐和改造 OpenAPI。
 
@@ -9,12 +10,13 @@
 
 让 Agent 通过机器可读的产品契约自主发现和调用产品能力，而不是为每个微服务重新开发 CLI 或逐个包装 MCP Tool。
 
-采用 **OpenAPI as Contract · CLI as Runtime · Skill as Method**。优先验证 Restish v2，mcp2cli 作为对照候选；未通过关键验收前不确定最终选型。不引入 SDK 代码生成、独立 Agent 网关、通用适配平台或额外服务注册中心。
+采用 **OpenAPI as Contract · CLI as Runtime · Skill as Method**。正式采用官方 Restish v2.3.0 作为 DF API CLI Runtime 主方案（已验证 DEV 场景）。不继续其他 CLI 框架选型；产品侧复用现有 Long → String 传输规范，Shorthand/Restish 精度修复与重新编译仅为必要时启用的备用方案。不引入 SDK 代码生成、独立 Agent 网关、通用适配平台或额外服务注册中心。
 
 | 层次 | 职责 |
 | --- | --- |
 | Agent | 专业职责、任务语义决策 |
-| Skill | 场景化方法、调用顺序、原生 DTO 使用、业务验证 |
+| df-api-service Skill | 通用 DF 调用方法、认证及机构上下文、原始请求与响应、错误识别和必要安全边界；HTTP 执行交给 Restish |
+| df-etl-development Skill | ETL 专业研发方法、Native DTO 使用、实例关联、测试与数据验收；按需使用 DF API 调用能力 |
 | Restish | 命令发现、参数、HTTP、文件传输、Profile、认证接入 |
 | 产品 OpenAPI | 对外 Method、Path、Server、参数、模型、认证、响应与必要语义 |
 | Nginx | 产品统一入口、反向代理、实际路径重写 |
@@ -53,7 +55,11 @@ Agent 和 Human 共用既有产品网关与业务权限，不直接依赖各微�
 
 来源：[Frame](../../08-knowledge/df/frame-openapi/README.md)、[Integration](../../08-knowledge/df/integration-openapi/README.md)、[现有 Skill](../../.agents/skills/df-api-service/SKILL.md) 及其 references。原始 JSON 快照分别位于对应 openapi 目录，不修改原始采集事实。
 
-现有 Skill 已实现 DF 登录（AES-256-CBC、Token）、机构 Header、原生请求/响应、文件传输和写操作保护，应作为 POC 对照基线。Integration 真实 Job / Task DTO 不另建 CLI 数据模型。
+现有 Skill 已实现 DF 登录（AES-256-CBC、Token）、机构 Header、原生请求/响应、文件传输和写操作保护，是迁移期间的对照基线。Integration 真实 Job / Task DTO 不另建 CLI 数据模型。
+
+2026-12-13 真实 POC 已验证 Frame 机构查询与登录、跨微服务 Token 复用、Integration 完整 Job/Task 查询、真实 Native DTO 文件传输及配置修改回读；DF 调试执行达到 SUCCESS，Cron 受控触发与下线亦有成功样本。证据：[A 组 Mock](../references/restish-poc/README.md)、[真实 POC 报告](../references/restish-poc-df/README.md)、[分阶段验收 Review](2026-12-13-restish-df-live-poc.md)。报告及脚本已入库，私有 HTTP/DB 原始证据未入库，不视为独立复跑。
+
+剩余边界：Linux/真实跨环境切换尚待验收；A06 合成裸 int64 失败保留，当前真实 Job/Task String ID 路径 B05 已通过；调度创建复用了已有对象，立即执行最终 KILL/STOP，调度备注未能恢复原 null；文件导入导出未在真实 Restish POC 中验证。不得据此宣称全部 481 操作、全部 DTO 或生产运行已通过。
 
 ## 3. 产品侧契约
 
@@ -110,9 +116,11 @@ Restish 文档说明支持各级 servers、相对地址、server variables、Pro
 | --- | --- |
 | P0 | Frame 升级 OpenAPI 3.x；对外 paths/servers 与 Nginx 实际路由一致；稳定且易读的 operationId；业务 API 范围明确，内部管理/监控接口不默认作为 Agent 可执行能力 |
 | P0 | 完整请求/响应 Schema；真实认证 securitySchemes 与 security 组合；公开登录操作与受保护操作区分；明确机构 Header 和 Query 来源 |
-| P0 | 保留原生 DTO、int64、嵌套结构、未知字段；正确描述上传下载媒体类型与业务响应 |
+| P0 | OpenAPI 描述真实 HTTP Wire Format：已确认按 String 序列化的 Java Long 字段声明为 string，保留实际 Number 语义；保持原生 DTO、嵌套结构、未知字段；正确描述上传下载媒体类型与业务响应 |
 | P1 | 补充可发现的 tag、description、必要 example；明确业务失败、异步提交与运行终态；提供非交互式认证 |
 | 按需 | 进一步标准化认证（如产品已有 OAuth/OIDC 机制），不为 POC 新建认证平台 |
+
+优先核查公共 Java/Jackson 序列化及 OpenAPI 生成机制，使契约自动反映实际类型；不按 Java 内部 Long 或字段名机械将全部 int64 改为 string，区分 Body、Query、Header、业务数值及动态查询结果。Frame 补齐 userLogin、修正 getHospitalInfo 的 operationId 和网关路径；Integration 核实 orgId Query 与机构 Header、pageEtlScheduleJob 实测 Body 与声明差异、运行状态和日志接口。
 
 preLoadExcels 的实际 multipart 字段、文件数组编码先核实，再修正 requestBody；exportJobs 依据实际响应声明二进制媒体类型。不得根据不完整 Schema 猜测行为。POC 期间可以对原始快照做临时确定性转换及少量已证实修正；产品修正后删除对应临时处理，不长期维护完整第二套契约。
 
@@ -158,22 +166,22 @@ Haven 任务通过现有 [10-config](../../10-config/README.md) 绑定机构与�
 
 ## 5. 认证与执行边界
 
-短期复用现有认证实现，验证 Restish external-tool 或更简单的预先登录 + 受控 Header 注入方案。验证实际 Authorization: datafactory@<token>、Accept-system-org、必要 Query 参数；Token 按环境、用户、机构隔离，过期后只读请求按既有约定安全重试，写入不自动重试。公开接口不得误发 Token。产品端继续承担实际认证授权，不把 CLI 保护当作服务端权限。
+采用真实 POC 已验证的预先登录 + 受控 Header 注入方案：Restish 执行 Frame getHospitalInfo/userLogin，最小本地 helper 仅处理原有 AES 密码加密和认证上下文准备。Authorization: datafactory@<token>、Accept-system-org 及必要 Query 保持一致；Token 按环境、用户、机构隔离，过期后重新认证，写入或执行结果未知时先回查，不自动重放。公开接口不得误发 Token。产品端继续承担实际认证授权，不把 CLI 保护当作服务端权限。
 
-external-tool 使用本地受信任配置；不接受远程 OpenAPI 指定本地可执行程序。优先不传请求体给认证 helper（omitbody，须按实测确认），避免破坏二进制和泄漏业务数据。现有脚本中的密码加密、Token 获取与缓存逻辑可复用，不重新实现全套 HTTP Client。
+当前不引入 external-tool 自动认证回调，避免 401 后重放写操作。现有密码加密逻辑可复用，不重新实现 HTTP Client。若将来确需 external-tool，须验证可信本地初始化、omitbody、权限及重放边界，不接受远程契约指定本地程序。
 
 Restish 不能自动从 HTTP Method 判断副作用，也不能从 HTTP 200 推导业务成功。保留已有 Skill 的环境和写入保护原则，确认运行、测试、删除及副作用不明的操作均在授权范围。若 Restish 不能原生满足关键保护，验证最薄的执行入口；不逐个包装 API，不将 --allow-write 当作 Restish 内置参数。
 
-## 6. POC 验证方案
+## 6. 验证基线及剩余准入
 
 ### 6.1 前置条件
 
-- 固定 Restish v2 具体版本及安装来源，记录 OS、Shell；mcp2cli 仅在关键能力失败或需要对照时进入同一验收矩阵。
+- 固定官方 Restish 2.3.0 及安装来源，记录 OS、Shell、SHA-256。通用数值缺陷有实际产品影响时先定位，再决定最小源码补丁及编译回归。
 - 使用两个本地 Mock HTTP 实例、合成 DTO（无患者及真实凭据）；DF 集成验证优先使用 winning-96/dev，winning-150/uat 仅做经授权的只读切换对照。
 - 产品负责人确认实际 Nginx location/rewrite、DF 版本、认证方式和 POC 测试对象；申请仅具备必要权限的测试账号。不得在现场生产环境进行写入、运行或删除测试。
 - 真实验证选取隔离的 Job/Task 或经授权的测试副本、独立测试目标表；记录初始状态，准备清理及恢复方式。
 
-### 6.2 A：本地契约与 Runtime 验证（阻断性）
+### 6.2 A：本地契约与 Runtime 验证（保留原始矩阵）
 
 先建立最小可回显 Method、URL、Query、Header、原始 Body 字节的本地 Mock 服务，另提供固定 JSON / XLSX 二进制响应及 HTTP 失败响应。不调用真实 DF，不发送真实凭据。可用现成轻量 HTTP mock 或标准库，无需引入持久基础设施。
 
@@ -193,38 +201,39 @@ Restish 不能自动从 HTTP Method 判断副作用，也不能从 HTTP 200 推�
 
 原生响应保存应使用无 filter、无显式 -o、无 collection 的 stdout 字节重定向方式；实际 Shell 若会转码则改用可靠字节捕获。请求和响应无损分别验证，不能从输出无损推导输入无损。对复杂 DTO 不用逐字段 CLI Flags。
 
-### 6.3 B：DF 真实接口验证（A 通过后）
+A 组结果以原始 [Mock POC 报告](../references/restish-poc/README.md) 为准，不改写 FAIL。A06 裸长整数缺陷不是已验证 DF String ID DTO 的阻断项；B05 真实 DTO 无损比较是当前场景的精度准入依据。Linux A05、真实认证异常及其他生产范围仍按实际使用环境补验，不以 Windows 或 Mock 结果替代。
 
-现有 df-api-service 的已实测调用及原始 DTO 是基线，比较 HTTP 请求、原生响应和实际业务行为，不要求时间戳等易变字段逐字节相同。所有真实测试均使用获准目标和数据。
+### 6.3 B/C：真实 DF 两阶段验收
 
-| ID | 场景 | API / 操作 | 通过标准 |
-| --- | --- | --- | --- |
-| B01 | 登录与机构 | getHospitalInfo、userLogin、后续受保护请求 | 非交互登录成功；环境/用户/机构绑定正确；Token、Header、过期行为符合契约 |
-| B02 | Frame | 数据源 list、get/{id} | 命中实际 portalService 等路由，与现有基线一致；不泄漏数据源密码 |
-| B03 | Integration 查询 | pageEtlJob、getJobDetail、getTaskDetails、getTaskDetail | 取回完整 Job/Task；不将 id-only 请求假定为有效；Native DTO 字段和值完整 |
-| B04 | 环境切换 | 同一兼容契约在 DEV/UAT 做相同只读命令 | 真实 host、机构和数据集匹配；不修改契约或注册命令；版本不兼容时显式选择契约 |
-| B05 | 文件下载 | exportJobs（JobDetail[]） | 实际 XLSX 可打开、内容完整；对动态生成文件验证结构与内容，不要求跨请求 hash 一致 |
-| B06 | 文件预加载 | preLoadExcels | 先确认实际文件传输及副作用，在授权后执行；正确获得完整 UpgradeJobDto，不推断导入已完成 |
-| B07 | 工程闭环 | 隔离作业 saveJob / saveTaskDf 或 saveTaskSql → generateSql（适用时）→ testDfTask/testSqlTask → 实例与日志回查 → 导出 | Native DTO 保存后回读正确，SQL 修改真实生效；关联本次运行实例，达到预期 SUCCESS 且输出符合测试断言；导出可复用；清理并核实恢复 |
-| B08 | 异常与安全 | 无效输入、失效 Token、权限不足、业务失败；写入保护和重试检查 | 区分 HTTP / API / 异步终态，失败不会误报成功；不产生未授权或重复写入 |
+唯一详细执行计划与验收矩阵见 [真实 DF POC](2026-12-13-restish-df-live-poc.md)，不在本文件重复维护测试 ID。第一阶段 B01–B08（认证、查询、DTO、保存和恢复）报告通过；第二阶段 C01–C08（SQL、调试、日志、调度）证明主要 Runtime 能力，原始业务验收中的创建、立即执行 SUCCESS、完整恢复仍有缺项。
 
-B06 的预加载不等于部署；如需验证 saveUpgradeJob，应另行明确隔离目标和恢复方案。本轮不要求覆盖全部 481 个操作，不对生产数据执行写入或调试。
+区分两层验收：Runtime Acceptance 判断 CLI 是否正确提交、传输、关联和查询原生结果；Business Execution Result 判断本次 ETL 是否达到 SUCCESS 并满足独立数据断言。授权停止可证明停止能力，不等于业务成功。对未测试的 API 或未取得证据的环节标记未验证/阻塞，不要求为选型重新执行整套 POC。
 
-### 6.4 C：选型决策
+### 6.4 选型决定及实施准入
 
-P0 门槛：A01–A11、B01–B08 均通过（不适用项需书面说明及证据），特别是精确路由、非交互认证、机器可移植性、DTO/文件无损、失败反馈、安全边界和最小 ETL 闭环。不以“命令能够生成”作为验收通过的依据。
-
-- Restish 原生能力满足：保留最少的认证/上下文适配，推进产品契约改造和 Skill 收敛。
-- Restish 存在关键缺陷：用相同 mock、样本与真实接口比较 mcp2cli，优先选择满足门槛且定制最少的方案；必要时保留现有 df-api.mjs 执行路径。
-- POC 期间不删除现有 Skill/脚本；通过后才确定替换范围，不同时长期维护两个 Runtime。
+已确定官方 Restish 为 DF 主 Runtime；不等待所有业务任务性能优化、全量 API 或 BI 验证才启动工程化。仅在实际产品契约出现 Restish 无法无损处理且无法以原生契约解决的关键问题时启用最小补丁或保留受影响场景的现有执行路径。正式切换须通过目标环境、安全、业务场景及文件能力的相应验收；现有 Skill 在新路径验证通过前保留，不长期维护两套 HTTP Runtime。
 
 ### 6.5 证据和交付
 
 每项记录测试 ID、版本、OS/Shell、契约 hash、目标环境/机构（脱敏）、实际命令（凭据脱敏）、预期与实际结果、退出码、请求次数、证据位置及 PASS/FAIL/BLOCKED。对文件及合成 DTO 记录 hash 或无损差异；真实任务记录 Job/Task/实例关联及清理结果。原始报文和日志在获准环境保存，Git 仅保留脱敏报告、合成样本及可复现的必要配置模板。
 
-本设计不执行任何真实 API、不部署工具、不修改现有 Skill 或产品代码。POC 验证结果应另行记录，不把本文当作已通过的证据。
+本次方案更新不执行真实 API、不修改现有 Skill 或产品代码。运行结果以实际 POC 证据为准。
 
-## 7. 参考资料
+## 7. 后续实施计划
+
+| 优先级 | 工作包 | 最小交付 / 验收 |
+| --- | --- | --- |
+| P0-1 | 产品 OpenAPI 标准化 | Frame 3.x、登录与机构查询、稳定 operationId、真实网关路由；Integration 真实 Body/Query/Header/响应与 Long → String 契约；用现有两阶段 POC 覆盖操作回归。先由产品研发确认并维护正式契约，不长期维护 POC 投影。 |
+| P0-2 | df-api-service Skill 设计与实现 | 使用固定官方 Restish、显式任务配置、原生契约和文件传输；最小认证 helper，保留环境与写入安全、业务错误判断；不复制 HTTP Runtime，不逐接口封装。真实 POC 回归通过后按实际覆盖范围收敛旧实现。 |
+| P0-3 | 运行环境与执行边界 | 使用 10-config 提前绑定机构与环境，Skill 独立可移植；在实际 Windows/Linux Agent 执行机补 A05、真实兼容 DEV/UAT 只读切换、认证失效及 401/超时不自动重放；不引入环境管理器。 |
+| P1-1 | df-etl-development Skill 与真实研发闭环 | 按现有设计实现 Inspect/Prepare/Edit/Validate/Test/Diagnose/Build；选择隔离任务做实际有意义 SQL/映射变更、保存、原生测试 SUCCESS、独立数据断言、回读被测 Native DTO 并同步 SQL。备注修改 POC 不替代真实业务研发验收。 |
+| P1-2 | 长任务等待与调度补验 | 复用 [长任务策略](2026-12-13-restish-long-running-task-strategy.md)；以参数化最薄方法实现一次提交、实例关联、限时查询、日志、终态，不迁移逐场景 POC 脚本。补 C04 创建、C06 立即执行 SUCCESS 及数据断言、C08 恢复及处置证据，核实下线时序。 |
+| P1-3 | 工程资产部署与回流 | 验证真实 preLoadExcels、UpgradeJobDto、saveUpgradeJob（经授权隔离目标）、exportJobs 二进制；建立 UAT 资产采集 → DEV 部署应用 → 研发验证最小闭环；不以每次研发强制生成 Excel 为目标。 |
+| P2 | BI 及其他产品 | DF 路线稳定后复用产品契约标准和执行方式；单独核查高精度业务数值、实际 BI 认证、查询和展示场景。 |
+
+P0-1 和 P0-2 可并行设计；正式接入优先使用产品发布契约。P0-3 是目标运行环境的切换验收，而不是重做选型。P1 按实际需求推进，文件/部署未验收时不阻断已具备对象的研发验证。各工作包的职责归对应产品/Skill，不增加统一 Gateway、SDK、通用 API 适配平台或新状态管理系统。
+
+## 8. 参考资料
 
 - [OpenAPI 3.0.3](https://spec.openapis.org/oas/v3.0.3)
 - [Restish v2 Config](https://rest.sh/docs/reference/config/)
