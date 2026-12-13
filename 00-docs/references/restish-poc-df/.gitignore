@@ -1,0 +1,3 @@
+# 真实配置、Token、原生报文及执行证据均不得入库
+private/
+__pycache__/
