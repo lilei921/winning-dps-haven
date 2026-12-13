@@ -1,55 +1,45 @@
 ---
 name: df-api-service
-description: 调用 DataFactory 原生 API，支持认证、HTTP 请求、原生响应、文件上传下载和可选断言；适用于 DF 研发、资产采集、部署、运行诊断和接口测试。
+description: 依据 DF 原生 API 契约完成认证、查询、修改、执行及结果获取，适用于 DF 研发、资产采集、部署应用、运行诊断和接口测试。
 ---
 
 # DF API Service
 
-使用 Node.js 18+，无需额外依赖。以下内部路径均相对于当前 SKILL.md 所在目录。
+## 职责
 
-## Restish 验证入口
+在当前任务授权范围内调用 DF 原生 API，取得可信的原生响应。业务语义、操作对象、调用顺序及专业验收由调用方决定。
 
-已获准的 Restish 阶段一验证任务按 [Restish 调用方法](references/restish.md) 执行。其他任务使用下文已具备的执行路径；未经目标环境回归不切换默认执行方法。
+## 运行准备
+
+使用 Node.js 18+。内部资源路径相对于当前 Skill 安装目录。
+
+使用任务提供的 DF 网关、用户、机构及凭据配置；默认读取 `assets/config.json`，模板见 [config.example.json](assets/config.example.json)，也可通过 `--config` 指定任务专用配置。并行任务使用独立配置；不自行选择或切换环境。
 
 ## 执行方法
 
-1. 使用 `assets/config.json` 配置 DF 服务地址（baseUrl）、用户（userId）、机构（orgId）及 passwordEnv（或 password）。首次使用参考 `assets/config.example.json`；查询机构时可暂不填 orgId。
-2. 根据任务从 [references/README.md](references/README.md) 定位相关接口说明，按需读取内置 OpenAPI / Swagger 契约，并核实目标环境的网关路径、版本、参数、认证和副作用。参考 `assets/request.get.example.json`、`assets/request.post.example.json` 构造请求；断言按需配置。
-3. 在任意工作目录调用脚本。将示例中的 `<skill-dir>` 替换为当前 Skill 的实际安装目录绝对路径。
+1. 按任务读取 [接口知识及契约](references/README.md)，核实目标版本、实际网关路径、参数、认证及接口副作用。
+2. 按需查询机构或登录；普通 DF 请求由执行脚本管理认证上下文。
+3. 按原生契约准备请求，参考 [GET 示例](assets/request.get.example.json)、[POST 示例](assets/request.post.example.json) 和 [请求与响应](references/request.md)。
+4. 执行请求，保存所需响应和错误信息；任务结束后清理本地认证缓存。
+
+将下列 `<skill-dir>` 替换为当前 Skill 安装目录的绝对路径。
 
 ~~~shell
 node "<skill-dir>/scripts/df-api.mjs" hospitals
 node "<skill-dir>/scripts/df-api.mjs" login
 node "<skill-dir>/scripts/df-api.mjs" request --request request.json --output response.json
-node "<skill-dir>/scripts/df-api.mjs" request --request request.json --show-response --meta-out meta.json
 node "<skill-dir>/scripts/df-api.mjs" logout
 ~~~
 
-脚本默认读取自身同一 Skill 内的 `assets/config.json`，可用 `--config` 指定其他配置。命令行传入的相对文件路径以当前工作目录为准。
+写入、删除、执行及副作用不明的请求声明 `effect: write` 并显式传入 `--allow-write`。操作授权不由该参数授予；HTTP Method 本身不能判断副作用。
 
-## 请求与响应
+## 结果
 
-| 字段 | 含义 |
-|---|---|
-| method, path | GET、POST、PUT、PATCH、DELETE、HEAD、OPTIONS 等 fetch 支持的方法；同源相对网关路径 |
-| effect | read 或 write，按接口实际副作用声明 |
-| query, headers | Query 标量/数组；扩展请求头 |
-| body | 内联 JSON |
-| bodyFile | 原样发送的请求文件，默认 JSON；其他格式通过 headers 指定 Content-Type |
-| multipart | 表单字段，可用数组重复同名字段；文件对象如 {"file":"job.xlsx","contentType":"application/octet-stream"} |
-| auth | 默认 df；契约要求无需 DF 登录时使用 none |
-| timeoutMs | 请求超时，默认 30000 毫秒 |
-| responseType | auto（默认）、json、text 或 binary |
-| expect | 可选 status、success、fields（点分字段路径与类型） |
-| requestSample, responseSample | 可选 JSON 结构样本，只检查存在性及类型，不代表完整契约 |
-
-body、bodyFile、multipart 三选一；文件字段和样本路径相对于请求 JSON。内联配置中的 `${orgId}` 使用当前机构 ID。Multipart boundary 由客户端生成，上传字段和编码以实际契约为准。DF 默认认证自动设置 Authorization 和机构头；Token 复用保存在本地配置中，logout 仅删除本地缓存。只读 DF 请求遇 401 最多重新登录并重试一次；显式 expect.status=401 时不重试。
-
---output 保存响应正文字节（HTTP 客户端解压后，不经过 JSON 重序列化；JSON、文本、Excel 等均可）；--show-response 将文本正文输出到 stdout，二进制请使用 --output；--meta-out 保存状态、响应头及字节数。状态与断言结果输出到 stderr。HTTP 错误及断言失败时仍交付已取得的响应。无状态断言时默认要求 HTTP 2xx；明确期望非 2xx 可用于负向测试。JSON 断言不会改写原始响应。
+区分 HTTP 结果、DF 业务结果与异步任务终态，按实际接口契约判断。保留原生响应、DTO 字段及类型；所需回读、运行实例关联、业务验证与交付由专业调用方负责。
 
 ## 边界
 
-- 在当前任务授权的环境、机构、对象及操作范围内执行。写入、删除、执行及副作用不明的请求声明 write 并传 --allow-write；不自动重试写入。HTTP 方法本身不能判断副作用。
-- 保留原生 DTO、字段和值。超出 JavaScript 安全整数范围的数值 JSON 用 bodyFile 原样发送；原生响应直接保存，后续修改使用无损处理，不擅自改变 ID 类型。
-- 区分 HTTP、API 业务结果与异步任务终态；回读、运行实例关联、业务判断和交付由调用方按场景负责。
-- 实际配置、Token、原始请求/响应和响应头可能含敏感信息，按授权保存，不提交共享 Git 或打包分发。logout 不等同于服务端撤销会话。
+- 仅在已授权的环境、机构、对象和操作范围内执行，不猜测接口路由或业务数据。
+- 不自动重试写入、删除、执行；结果未知时先核实实际状态。
+- 使用无损方式处理原生 DTO，不擅自改变 ID 类型。
+- 实际配置、Token 及请求响应可能含敏感信息，仅按授权保存，不提交共享 Git 或打包分发。
