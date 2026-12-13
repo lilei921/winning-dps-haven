@@ -20,48 +20,88 @@ export function encryptPassword(password) {
   return Buffer.concat([cipher.update(password, 'utf8'), cipher.final()]).toString('base64');
 }
 
-async function loadSpec(file, origin, name) {
-  let spec;
-  try { spec = await json(file); } catch { throw Error(name + ' 不是可读取的 JSON 契约'); }
-  if (!/^3\./.test(spec?.openapi ?? '') || !spec.paths || typeof spec.paths !== 'object')
-    throw Error(name + ' 必须是已准备的 OpenAPI 3.x JSON');
-  // 只接受预先审查的本地契约；不启用远程 CLI 配置或外部引用。
-  function inspect(value) {
+// 阶段一只使用已核实的网关路由和原始契约中的四个查询操作。
+export const READ_OPERATIONS = Object.freeze({
+  "page-etl-job": [
+    "/api/v1/job/pageEtlJob",
+    "pageEtlJob",
+    true
+  ],
+  "get-job-detail": [
+    "/api/v1/job/getJobDetail",
+    "getJobDetail",
+    false
+  ],
+  "get-task-details": [
+    "/api/v1/task/getTaskDetails",
+    "getTaskDetails",
+    false
+  ],
+  "get-task-detail": [
+    "/api/v1/task/getTaskDetail",
+    "getTaskDetail",
+    false
+  ]
+});
+function authContract() {
+  const paths = {};
+  for (const [route, operationId, fields] of [
+    ['/portal/login/getHospitalInfo', 'getHospitalInfo', ['userId']],
+    ['/portal/login/userLogin', 'userLogin', ['userId', 'orgId', 'password']],
+  ]) paths[route] = { post: { operationId, security: [], requestBody: { required: true,
+    content: { 'application/json': { schema: { type: 'object',
+      properties: Object.fromEntries(fields.map(field => [field, { type: 'string' }])) } } } },
+    responses: { 200: { description: 'DF business response', content: {
+      'application/json': { schema: { type: 'object' } } } } } } };
+  return { openapi: '3.0.3', info: { title: 'DF Frame authentication', version: '1.0' },
+    servers: [{ url: '/portalService' }], paths };
+}
+async function integrationContract(file, origin, bundled) {
+  let source;
+  try { source = await json(file); } catch { throw Error('Integration 契约无法读取'); }
+  if (!/^3\.0\./.test(source?.openapi ?? '') || !source.paths || !source.components?.schemas)
+    throw Error('Integration 需要 OpenAPI 3.0.x JSON 及 schemas');
+  const paths = {};
+  for (const [route, id] of Object.values(READ_OPERATIONS)) {
+    const item = source.paths[route];
+    const operation = item?.post;
+    if (operation?.operationId !== id) throw Error('Integration 缺少已验证操作: ' + id);
+    const servers = operation.servers ?? item.servers ?? source.servers;
+    // 仅内置的、已去除采集地址的原始快照可以补入已实测前缀。
+    if ((!servers && !bundled) || (servers && (!Array.isArray(servers) || !servers.length ||
+        servers.some(server => {
+          if (typeof server?.url !== 'string' || /[{}\\]/.test(server.url)) return true;
+          const url = new URL(server.url, origin);
+          return url.origin !== origin || url.pathname.replace(/\/$/, '') !== '/dataintegration' || url.search || url.hash;
+        })))) throw Error('Integration 网关路由未确认: ' + id);
+    const { parameters, requestBody, responses, tags, summary, description } = operation;
+    paths[route] = { post: { operationId: id, parameters, requestBody, responses, tags, summary, description } };
+    if (item.parameters) paths[route].parameters = item.parameters;
+  }
+  // 仅信任本地、预先审查的快照。不复制可执行 CLI 配置、远端引用或其他操作。
+  // 检查实际 $ref（包含 Schema 内的引用），不把普通属性名 servers 当成路由。
+  function checkRefs(value) {
     if (!value || typeof value !== 'object') return;
-    for (const [k, v] of Object.entries(value)) {
-      if (k === 'x-cli-config' || (k === '$ref' && (typeof v !== 'string' || !v.startsWith('#/'))))
-        throw Error(name + ' 含不支持的外部配置或引用');
-      if (k === 'servers' && Array.isArray(v)) {
-        for (const server of v) {
-          if (typeof server?.url !== 'string' || /[{}\\]/.test(server.url) ||
-              new URL(server.url, origin).origin !== origin)
-            throw Error(name + ' 含未确认的 server');
-        }
-      }
-      inspect(v);
+    for (const [key, val] of Object.entries(value)) {
+      if (key === '$ref' && (typeof val !== 'string' || !val.startsWith('#/')))
+        throw Error('Integration 契约包含外部引用');
+      checkRefs(val);
     }
   }
-  inspect(spec);
-  return spec;
+  const result = { openapi: source.openapi, info: source.info,
+    servers: [{ url: '/dataintegration' }], paths, components: source.components };
+  checkRefs(result);
+  return result;
 }
-function checkFrame(spec, origin) {
-  for (const [id, expected] of [
-    ['getHospitalInfo', '/portalService/portal/login/getHospitalInfo'],
-    ['userLogin', '/portalService/portal/login/userLogin'],
-  ]) {
-    const matches = Object.entries(spec.paths).filter(([, item]) => item?.post?.operationId === id);
-    if (matches.length !== 1) throw Error('Frame 缺少唯一认证操作: ' + id);
-    const [route, item] = matches[0];
-    const servers = item.post.servers ?? item.servers ?? spec.servers ?? [{ url: '/' }];
-    if (!route.startsWith('/') || !servers.length || servers.some(server => {
-      const url = new URL(server.url, origin);
-      return url.search || url.hash || url.pathname.replace(/\/$/, '') + route !== expected;
-    })) throw Error('Frame 认证网关路径未确认: ' + id);
-  }
+export function cleanEnv(env, passwordEnv) {
+  return Object.fromEntries(Object.entries(env).filter(([key]) =>
+    key.toUpperCase() !== passwordEnv?.toUpperCase() && !key.toUpperCase().startsWith('RSH_')));
 }
 function runRestish(args, options) {
   const result = spawnSync('restish', args, { ...options, shell: false,
     stdio: ['ignore', 'pipe', 'pipe'], timeout: 45000, maxBuffer: 16 * 1024 * 1024 });
+  if (result.error?.code === 'ENOENT') throw Error('Restish 未安装或不在 PATH');
+  if (result.error?.code === 'ETIMEDOUT') throw Error('Restish 调用超时；结果未知，不自动重试');
   if (result.error || result.status !== 0) throw Error('Restish 调用失败（退出码: ' + (result.status ?? '未取得') + '）');
   return result.stdout;
 }
@@ -86,14 +126,14 @@ export async function login(configFile = defaultConfig, { run = runRestish, env 
   const passwordEnv = required(config.passwordEnv, 'passwordEnv');
   const password = env[passwordEnv];
   if (typeof password !== 'string' || !password) throw Error('缺少密码环境变量');
-  const frameSpec = path.resolve(path.dirname(configPath), required(config.frameSpec, 'frameSpec'));
-  const integrationSpec = path.resolve(path.dirname(configPath), required(config.integrationSpec, 'integrationSpec'));
-  checkFrame(await loadSpec(frameSpec, origin.origin, 'Frame'), origin.origin);
-  await loadSpec(integrationSpec, origin.origin, 'Integration');
-  const childEnv = Object.fromEntries(Object.entries(env).filter(([key]) =>
-    key.toUpperCase() !== passwordEnv.toUpperCase() && !key.toUpperCase().startsWith('RSH_')));
+  const source = config.integrationSpec ? path.resolve(path.dirname(configPath), required(config.integrationSpec, 'integrationSpec')) :
+    path.resolve(here, '../references/openapi/openapi.json');
+  const contract = await integrationContract(source, origin.origin, !config.integrationSpec);
+  const childEnv = cleanEnv(env, passwordEnv);
   const session = await mkdtemp(path.join(tmpdir(), prefix));
   const restishConfig = path.join(session, 'restish.json');
+  const frameSpec = path.join(session, 'frame-auth.openapi.json');
+  const integrationSpec = path.join(session, 'integration-read.openapi.json');
   const registration = spec => ({ base_url: origin.origin, spec_files: [spec],
     profiles: { task: { base_url: origin.origin } } });
   const runtime = { apis: {
@@ -108,6 +148,8 @@ export async function login(configFile = defaultConfig, { run = runRestish, env 
   try {
     if (!/\bv?2\.3\.0\b/.test(run(['--version'], options).toString('utf8')))
       throw Error('需要官方 Restish v2.3.0');
+    await save(frameSpec, authContract());
+    await save(integrationSpec, contract);
     await save(restishConfig, runtime);
     await save(path.join(session, 'hospital.json'), { userId });
     const hospitals = parseResponse(call('get-hospital-info', 'hospital.json'), '机构查询');
@@ -122,6 +164,7 @@ export async function login(configFile = defaultConfig, { run = runRestish, env 
       'Authorization: datafactory@' + token, 'Accept-system-org: ' + orgId,
     ];
     await save(restishConfig, runtime);
+    await save(path.join(session, 'context.json'), { orgId, passwordEnv });
     return restishConfig;
   } catch (error) {
     await rm(session, { recursive: true, force: true });
@@ -138,6 +181,8 @@ export async function logout(configFile) {
       path.basename(file) !== 'restish.json' || !(await stat(file)).isFile())
     throw Error('不是有效的 DF 临时会话配置');
   await unlink(file);
+  for (const name of ['context.json', 'frame-auth.openapi.json', 'integration-read.openapi.json', 'hospital.json', 'login.json'])
+    await rm(path.join(dir, name), { force: true });
   await rmdir(dir).catch(error => { if (error.code !== 'ENOTEMPTY') throw error; });
 }
 
@@ -148,9 +193,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log(await login(args[1]));
     else if (command === 'logout' && args.length === 1) await logout(args[0]);
     else throw Error('用法: df-auth.mjs login [--config file] | logout <restish.json>');
-  } catch {
-    // 不将潜在含密码、Token 或原始响应的异常内容输出。
-    console.error('DF 认证操作失败；请检查配置、契约、Restish 版本、机构及认证状态。');
+  } catch (error) {
+    // 仅输出本 helper 自己定义的安全诊断；不输出底层异常或原始报文。
+    const message = error instanceof Error && /^(无效配置: |无法读取任务配置$|baseUrl 必须|缺少密码环境变量$|Integration |Restish |需要官方 Restish|机构查询 |当前机构未唯一匹配|登录 |不是有效的 DF 临时会话配置$|用法: )/.test(error.message) ? error.message : 'DF 认证操作失败；检查本机配置及文件权限。';
+    console.error(message);
     process.exitCode = 1;
   }
 }

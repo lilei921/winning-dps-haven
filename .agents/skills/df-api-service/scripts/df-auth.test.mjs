@@ -5,20 +5,19 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { createDecipheriv } from 'node:crypto';
-import { login, logout, encryptPassword } from './df-auth.mjs';
+import { login, logout, encryptPassword, READ_OPERATIONS } from './df-auth.mjs';
+import { readCommand, executeRead } from './df-read.mjs';
 
 async function fixture(t, options = {}) {
   const dir = await mkdtemp(path.join(tmpdir(), 'df-auth-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  const frame = { openapi: '3.0.3', servers: [{ url: options.server ?? '/portalService' }], paths: {
-    '/portal/login/getHospitalInfo': { post: { operationId: 'getHospitalInfo' } },
-    '/portal/login/userLogin': { post: { operationId: 'userLogin' } },
-  } };
   const config = { baseUrl: options.baseUrl ?? 'https://df.example.invalid', userId: 'synthetic',
     orgId: options.orgId ?? '9007199254740993', passwordEnv: 'DF_TEST_PASSWORD',
-    frameSpec: 'frame.json', integrationSpec: 'integration.json' };
-  for (const [file, value] of Object.entries({ 'frame.json': frame,
-    'integration.json': { openapi: '3.0.3', paths: {} }, 'config.json': config }))
+    integrationSpec: 'integration.json' };
+  const integration = { openapi: '3.0.3', info: { title: 'fixture', version: '1' },
+    servers: [{ url: options.server ?? '/dataintegration' }], components: { schemas: {} },
+    paths: Object.fromEntries(Object.values(READ_OPERATIONS).map(([route, operationId]) => [route, { post: { operationId, responses: { 200: { description: 'OK' } } } }])) };
+  for (const [file, value] of Object.entries({ 'integration.json': integration, 'config.json': config }))
     await writeFile(path.join(dir, file), JSON.stringify(value));
   const calls = [];
   let session;
@@ -34,7 +33,7 @@ async function fixture(t, options = {}) {
     assert.equal(runtime.apis['df-frame'].base_url, config.baseUrl);
     assert.equal(runtime.apis['df-frame'].profiles.task.headers, undefined);
     assert.equal(runtime.apis['df-integration'].profiles.task.headers, undefined);
-    assert.equal(runtime.apis['df-frame'].spec_files[0], path.join(dir, 'frame.json'));
+    assert.equal(runtime.apis['df-frame'].spec_files[0], path.join(session, 'frame-auth.openapi.json'));
     const operation = args[5];
     if (operation === 'get-hospital-info') {
       assert.deepEqual(JSON.parse(readFileSync(path.join(session, 'hospital.json'))), { userId: 'synthetic' });
@@ -105,4 +104,36 @@ test('错误 Restish 版本不发请求', async t => {
   await assert.rejects(login(f.file, f), /v2.3.0/);
   assert.equal(f.calls.length, 1);
   await assert.rejects(access(f.session()));
+});
+
+test('只读入口禁止写入和任意 flags；机构参数从会话取得', () => {
+  assert.throws(() => readCommand('cfg', 'save-job', 'org'));
+  assert.throws(() => readCommand('cfg', '--rsh-header', 'org'));
+  assert.deepEqual(readCommand('cfg', 'page-etl-job', 'org').slice(4, 8),
+    ['df-integration', 'page-etl-job', 'org', '--rsh-retry']);
+  assert.equal(readCommand('cfg', 'get-job-detail', 'org')[6], '--rsh-retry');
+});
+test('只读调用以文件描述符传递原始字节，保留失败响应', async t => {
+  const f = await fixture(t);
+  const cfg = await login(f.file, f);
+  t.after(() => rm(path.dirname(cfg), { recursive: true, force: true }));
+  const dir = path.dirname(f.file);
+  const body = path.join(dir, 'body.json');
+  const out = path.join(dir, 'response.json');
+  const raw = Buffer.from('{"id":9223372036854775807,"text":"中文"}');
+  await writeFile(body, raw);
+  const { writeSync } = await import('node:fs');
+  const spawn = (exe, args, options) => {
+    assert.equal(exe, 'restish');
+    assert.deepEqual(readFileSync(options.stdio[0]), raw);
+    assert.equal(options.env.DF_TEST_PASSWORD, undefined);
+    assert.equal(options.env.RSH_CONFIG, undefined);
+    writeSync(options.stdio[1], raw);
+    writeSync(options.stdio[2], 'synthetic error');
+    return { status: 1 };
+  };
+  assert.equal(executeRead(cfg, 'page-etl-job', body, out, { spawn, env: f.env }), 1);
+  assert.deepEqual(await readFile(out), raw);
+  assert.equal((await readFile(out + '.stderr', 'utf8')), 'synthetic error');
+  assert.throws(() => executeRead(cfg, 'save-job', body, out, { spawn }));
 });
