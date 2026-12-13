@@ -7,6 +7,10 @@ description: 调用 DataFactory 原生 API，支持认证、HTTP 请求、原生
 
 使用 Node.js 18+，无需额外依赖。以下内部路径均相对于当前 SKILL.md 所在目录。
 
+## Restish 验证入口
+
+已获准的 Restish 阶段一验证任务按 [Restish 调用方法](references/restish.md) 执行。其他任务使用下文已具备的执行路径；未经目标环境回归不切换默认执行方法。
+
 ## 执行方法
 
 1. 使用 `assets/config.json` 配置 DF 服务地址（baseUrl）、用户（userId）、机构（orgId）及 passwordEnv（或 password）。首次使用参考 `assets/config.example.json`；查询机构时可暂不填 orgId。

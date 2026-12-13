@@ -14,13 +14,17 @@
 | 运行实例、日志 | [log.md](log.md) |
 | Excel 导入与升级 | [upgrade.md](upgrade.md) |
 
+## Restish 验证入口
+
+[Restish 调用方法](restish.md)：当前阶段一验证的认证、显式任务配置及原生命令。
+
 ## 契约与检索
 
 - [集成 OpenAPI](openapi/openapi.json)：OpenAPI 3.0.1，文档版本 3.2.1。按 paths 中的 Method + Path 查找操作及 parameters、requestBody、responses，通过 $ref 递归查看 components.schemas。
 - [Frame Swagger](openapi/frame-swagger.json)：Swagger 2.0，文档版本 1.0。按 paths 检索 Method + Path，请求体见 parameters 中 in: body，模型在 definitions；覆盖数据源等框架接口。
 - 两份契约保留原有 paths、操作、模型、字段及类型，仅去除采集环境的服务地址（集成 servers、Frame host）。原始契约是服务端声明，不保证网关路径一致，也不保证全部接口已实测。已观察的网关路径以各功能域说明为准，其他接口按实际环境核实，不机械追加前缀。
 
-功能域表中的 effect 是执行脚本的防误操作声明；对运行、写入及未确认副作用的接口按 write 处理，不代表只读权限或服务端鉴权。普通 DF 接口样本多为 success/errorDetail/data 信封，但也有直接 DTO、其他信封和二进制文件。按对应契约、实际响应判断 HTTP 结果、业务结果与异步终态，不强制统一信封。保留原生 ID 类型与精度；长整型 JSON 用无损处理及 bodyFile，不将样本当作最小 DTO。
+功能域表中的 effect 是执行脚本的防误操作声明；对运行、写入及未确认副作用的接口按 write 处理，不代表只读权限或服务端鉴权。普通 DF 接口样本多为 success/errorDetail/data 信封，但也有直接 DTO、其他信封和二进制文件。按对应契约、实际响应判断 HTTP 结果、业务结果与异步终态，不强制统一信封。保留原生 ID 类型与精度；长整型 JSON 采用实际执行路径已验证的无损方式，不将样本当作最小 DTO。
 
 ## 来源和维护
 
