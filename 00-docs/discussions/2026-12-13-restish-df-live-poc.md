@@ -81,7 +81,7 @@ paths:
 
 ### 3.2 Integration
 
-从 [原始 OpenAPI 3.0.1](../../08-knowledge/df/integration-openapi/openapi/openapi.json) 生成本地 POC 投影：保留原 components、必要操作及引用，将全局 servers 设为 [{"url":"/dataintegration"}]；去除任何会将这七个操作导向其他 origin 的 server 覆盖，仅在确认真实网关路由后处理。保留原 operationId 和参数定义，限制暴露下表六个查询/保存接口，不修改原快照。
+从 [原始 OpenAPI 3.0.1](../../08-knowledge/df/integration-openapi/openapi/openapi.json) 生成本地 POC 投影：保留原 components、必要操作及引用，将全局 servers 设为 [{"url":"/dataintegration"}]；去除任何会将这六个操作导向其他 origin 的 server 覆盖，仅在确认真实网关路由后处理。保留原 operationId 和参数定义，限制暴露下表六个查询/保存接口，不修改原快照。
 
 | Method | 对外网关路径 | operationId | 原契约必填 Query |
 | --- | --- | --- | --- |
