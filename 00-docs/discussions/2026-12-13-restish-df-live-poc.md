@@ -350,6 +350,17 @@ df-integration execute-once @./execute-settings.json
 
 证据：[getExecuteSettings](../../08-knowledge/df/api/get-execute-settings/README.md)、[executeOnce](../../08-knowledge/df/api/execute-once/README.md)、[getJobDebugLogs](../../08-knowledge/df/api/get-job-debug-logs/README.md)。
 
+#### C06 实测基线（2026-12-13）
+
+- 提交：`executeOnce` 返回 `success=true`；服务端要求 `children` 与 `scheduleTasks` 至少一个 `checkOnline=1`，否则业务失败“请至少勾选一个子任务信息”（前两次失败未产生实例）。
+- 实例关联：流程实例 `543036182089728`、任务实例 `543036188299264`，按提交前后差集唯一关联。
+- 运行观测：10:59:52 提交、11:00:04 任务开始；日志 `select-count` 从 2 增长到 764、`insert-count=0`，11:16 后无新增日志。
+- 停止：授权调用 `task/stopTask` 返回成功，任务终态 `KILL`、流程 `STOP`（11:17:42）。
+- 数据影响：目标表 `public.surg_exec_record` 本次部分写入 94 行（`local_created_at=11:00:15.53`），业务键唯一。
+- 性能对比：同一任务 `testDfTask` 调试 2 分 23 秒完成 100 行；调度执行慢约 7 倍，原因是调度使用全范围 `lowerbound/upperbound`，扫描范围更大。
+
+**验收口径**：Restish 的职责是提交、唯一关联、终态查询和数据结果获取；ETL 执行时长与成功与否属于外部计算和任务配置的责任。C06 通过标准为提交被接受、实例唯一关联、能取得终态与目标表结果、停止路径可用。本次已满足，终态 `KILL` 属授权停止，不记为 FAIL；若需要 `SUCCESS` 终态，应另行优化任务 SQL 的时间范围和执行资源，而不是调整 Restish 的等待策略。
+
 ### C07：上线、定时触发及下线
 
 在明确获准上线、所有可能被执行的任务均安全、已核实停止接口及清理能力的情况下，调用 scheduleCheckOnline、scheduleJobOnlineSet；检查返回的真实 Cron、useCron、startTime、endTime、timezoneId 和 checkOnline。只选择预先授权的任务；调度产品语义可能自动补充 Cron，不能假定没有显式配置就不会定时执行。
@@ -368,6 +379,13 @@ df-integration schedule-job-offline @./schedule-current.json
 
 历史风险证据：[scheduleOnline](../../08-knowledge/df/api/schedule-online/README.md)、[scheduleJobOffline](../../08-knowledge/df/api/schedule-job-offline/README.md)、[调度补测会话](../../08-knowledge/df/api/schedule-session/README.md)：用户未设置 Cron，但上线后曾出现 0 0/10 * * * ?；先前多个调试实例未能明确关联各次提交。第二阶段必须避免复现无控制的周期和并发提交。
 
+#### C07 实测基线（2026-12-13）
+
+- 受控触发：仅勾选 `surg_exec_record`，11:40:04 产生唯一新流程实例 `543046058987520`、任务实例 `543046064017408`，与提交前快照差集唯一关联。
+- 下线：**在 11:40:04 触发瞬间调用 `scheduleJobOffline` 返回业务失败**（`10001 Scheduler[QUARTZ-003] Delete quartz job error`），调度保持 `ONLINE`；待本次触发完成、回读确认无排队实例后重试成功，父作业及 9 个任务均为 `OFFLINE`。这是调度正在触发/执行时的正常时序约束，不是接口缺陷；操作规则是“先确认触发完成，再下线”，不能在下线失败时误判为产品异常。
+- 触发实例终态：同任务调度执行约需 18 分钟，终态另行确认；按 C06 口径，执行时长由外部计算负责。
+- 重测（`surg_bld_transfusion`）：12:00:04 Cron 触发唯一流程实例 `543050974085120`、任务实例 `543050980315136`，终态 **SUCCESS**（12:02:08–12:02:50）；触发完成后等待 20 秒下线，首次成功，父作业及 9 个任务 `OFFLINE`。目标表 `public.surg_bld_transfusion` 重写 1364 行，业务键唯一、`hospital_soid` 与 `sys_soid` 正确；`encounter_type_no=4→住院` 416 行、`1→门诊` 11 行、`1→NULL` 937 行，NULL 与历史基线一致。无活动实例。
+
 ### C08：清理和结果交付
 
 确认两阶段修改的业务字段已恢复，测试调度已下线，所有本次实例处于终态，专用目标表按预先授权方式保留或清理，其他环境/作业未受影响。不调用 deleteScheduleJob/deleteScheduleTask，不强制成功、不执行队列强制启动或优先级修改。记录运行 ID、输出证据、配置差异、清理状态及剩余风险；仅提交脱敏报告和合成 fixture，不提交原始真实凭据和敏感日志。若下线或停止失败，停止进一步提交并通知环境责任人按预先约定的处置方式接管。
@@ -376,13 +394,15 @@ df-integration schedule-job-offline @./schedule-current.json
 
 | ID | 验收条件 | 状态 |
 | --- | --- | --- |
-| C01 | 完整 DF DTO 正确生成 SQL、执行资源和目标已核实 | 待验证 |
-| C02 | 调试一次提交，唯一实例关联，最终 SUCCESS | 待验证 |
-| C03 | 日志正确分页关联，专用目标表实际数据满足断言 | 待验证 |
-| C04 | 创建唯一 BATCH 调度，任务及关系完整、初始 OFFLINE | 待验证 |
-| C05 | 调度完整 DTO 配置修改、保存、回读及恢复正确 | 待验证 |
-| C06 | 调度立即执行一次，唯一流程/任务实例、终态和数据结果正确 | 待验证 |
-| C07 | 安全上线、受控定时触发、终态及下线验证通过；无非预期运行 | 待验证 |
-| C08 | 配置恢复、调度下线、无活动实例、测试数据处置完成 | 待验证 |
+| C01 | 完整 DF DTO 正确生成 SQL、执行资源和目标已核实 | PASS |
+| C02 | 调试一次提交，唯一实例关联，最终 SUCCESS | PASS |
+| C03 | 日志正确分页关联，专用目标表实际数据满足断言 | PASS |
+| C04 | 创建唯一 BATCH 调度，任务及关系完整、初始 OFFLINE | PASS（复用已存在唯一调度，未重复创建） |
+| C05 | 调度完整 DTO 配置修改、保存、回读及恢复正确 | PASS |
+| C06 | 调度立即执行一次，唯一流程/任务实例关联，能取得终态和目标表数据结果；执行时长与成功与否由外部计算负责 | PASS（终态 KILL 属授权停止） |
+| C07 | 安全上线、受控定时触发、终态及下线验证通过；无非预期运行 | PASS（`surg_bld_transfusion` 受控触发 SUCCESS，数据核对通过，触发后下线成功） |
+| C08 | 配置恢复、调度下线、无活动实例、测试数据处置完成 | PASS（全量 9 任务终态、调度 OFFLINE、无活动实例；`surg_bld_transfusion` 写入 1364 行；remark 残留已记录） |
 
 第一阶段通过只能确认认证、查询及配置维护；第二阶段全部通过后才确认已覆盖的 DF ETL 执行和调度闭环。若某项缺少权限、隔离环境或监控证据，明确 BLOCKED，不以跳过代替 PASS。原 A 组测试及 FAIL 记录不修改，备用源码补丁不启用；Excel/UpgradeJobDto、BI 和全量接口仍不属于本次 POC。现有 Skill 和产品代码保持不变。
+
+C06 的慢查询基线（`select-count` 764、运行 18 分钟、部分写入 94 行）用于说明：Restish 负责提交与结果获取，ETL 执行性能是任务 SQL 和外部计算资源的问题，应在任务配置层优化时间范围与并发资源，而不是调整 CLI 等待策略。

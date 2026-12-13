@@ -8,12 +8,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 PRIVATE = Path(__file__).resolve().parents[1] / "private"
 OPERATIONS = {
+    # 第一阶段：认证后的查询和配置维护。
     "/api/v1/job/pageEtlJob": "pageEtlJob",
     "/api/v1/job/getJobDetail": "getJobDetail",
     "/api/v1/task/getTaskDetails": "getTaskDetails",
     "/api/v1/task/getTaskDetail": "getTaskDetail",
     "/api/v1/job/saveJob": "saveJob",
     "/api/v1/task/saveTaskDf": "saveTaskDf",
+    # 第二阶段：ETL 调试、日志、调度与监控。
+    "/api/v1/env/getWorkerGroups": "getWorkerGroups",
+    "/api/v1/env/getDfClusterManagers": "getDfClusterManagers",
+    "/api/v1/task/generateSql": "generateSql",
+    "/api/v1/task/testDfTask": "testDfTask",
+    "/api/v1/task/testSqlTask": "testSqlTask",
+    "/api/v1/task/getTaskLogs": "getTaskLogs",
+    "/api/v1/log/readLog": "readLog",
+    # 方案 6.2 允许：getJobDebugLogs 不覆盖 executeOnce 实例时，经原始 OpenAPI 核实后纳入最小投影。
+    "/api/v1/log/getTaskInstances": "getTaskInstances",
+    "/api/v1/task/stopTask": "stopTask",
+    "/api/v1/job/batchCreateSchedule": "batchCreateSchedule",
+    "/api/v1/schedule/pageEtlScheduleJob": "pageEtlScheduleJob",
+    "/api/v1/schedule/getScheduleJob": "getScheduleJob",
+    "/api/v1/schedule/saveScheduleJob": "saveScheduleJob",
+    "/api/v1/schedule/getExecuteSettings": "getExecuteSettings",
+    "/api/v1/schedule/executeOnce": "executeOnce",
+    "/api/v1/schedule/getJobDebugLogs": "getJobDebugLogs",
+    "/api/v1/schedule/scheduleCheckOnline": "scheduleCheckOnline",
+    "/api/v1/schedule/scheduleJobOnlineSet": "scheduleJobOnlineSet",
+    "/api/v1/schedule/scheduleOnline": "scheduleOnline",
+    "/api/v1/schedule/scheduleJobOffline": "scheduleJobOffline",
 }
 
 
@@ -61,7 +84,7 @@ def frame_contract():
 
 
 def integration_contract():
-    """保留原 DTO 和参数，仅投影六个操作并修正本轮网关前缀。"""
+    """保留原 DTO 和参数，仅投影两阶段所需操作并修正网关前缀。"""
     source_path = ROOT / "08-knowledge/df/integration-openapi/openapi/openapi.json"
     source = json.loads(source_path.read_text(encoding="utf-8"))
     result = copy.deepcopy(source)

@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import sys
 
 
 PRIVATE = Path(__file__).resolve().parents[1] / "private"
@@ -10,8 +11,10 @@ EXPECTED_USER = "winningAdmin"
 
 
 def main():
+    name = sys.argv[1] if len(sys.argv) > 1 else "B02-login"
+    org_id = sys.argv[2] if len(sys.argv) > 2 else EXPECTED_ORG
     evidence = PRIVATE / "evidence"
-    response_path = evidence / "B02-login.stdout.bin"
+    response_path = evidence / f"{name}.stdout.bin"
     response = json.loads(response_path.read_bytes())
     data = response.get("data")
     token = data.get("portal_accessToken") if isinstance(data, dict) else None
@@ -23,7 +26,7 @@ def main():
     profile = config["apis"]["df-integration"]["profiles"]["dev"]
     profile["headers"] = [
         f"Authorization: datafactory@{token}",
-        f"Accept-system-org: {EXPECTED_ORG}",
+        f"Accept-system-org: {org_id}",
     ]
     config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -31,11 +34,11 @@ def main():
     sanitized = {
         "success": True,
         "userId": EXPECTED_USER,
-        "orgId": EXPECTED_ORG,
+        "orgId": org_id,
         "tokenPresent": True,
         "dataKeys": sorted(data.keys()),
     }
-    (evidence / "B02-login.sanitized.json").write_text(
+    (evidence / f"{name}.sanitized.json").write_text(
         json.dumps(sanitized, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     response_path.unlink()

@@ -21,7 +21,7 @@ const cipher = createCipheriv(
 const encrypted = Buffer.concat([cipher.update(password, 'utf8'), cipher.final()]).toString('base64');
 await writeFile(path.join(privateDir, 'login-request.json'), JSON.stringify({
   userId: source.userId,
-  orgId: String(source.orgId),
+  orgId: String(process.argv[2] || source.orgId),
   password: encrypted,
 }), { encoding: 'utf8', mode: 0o600 });
 console.log('已在本机私有目录生成加密登录请求；未发起 HTTP 请求。');
