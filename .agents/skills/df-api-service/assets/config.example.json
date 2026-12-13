@@ -8,5 +8,7 @@
     "baseUrl": "",
     "userId": "",
     "orgId": ""
-  }
+  },
+  "frameSpec": "",
+  "integrationSpec": ""
 }

@@ -14,6 +14,10 @@
 | 运行实例、日志 | [log.md](log.md) |
 | Excel 导入与升级 | [upgrade.md](upgrade.md) |
 
+## Restish 验证入口
+
+[Restish 调用方法](restish.md)：当前阶段一验证的认证、显式任务配置及原生命令。
+
 ## 契约与检索
 
 - [集成 OpenAPI](openapi/openapi.json)：OpenAPI 3.0.1，文档版本 3.2.1。按 paths 中的 Method + Path 查找操作及 parameters、requestBody、responses，通过 $ref 递归查看 components.schemas。
