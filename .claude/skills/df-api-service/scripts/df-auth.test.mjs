@@ -109,6 +109,7 @@ test('错误 Restish 版本不发请求', async t => {
 test('只读入口禁止写入和任意 flags；机构参数从会话取得', () => {
   assert.throws(() => readCommand('cfg', 'save-job', 'org'));
   assert.throws(() => readCommand('cfg', '--rsh-header', 'org'));
+  assert.throws(() => readCommand('cfg', 'page-etl-job', '--rsh-header'));
   assert.deepEqual(readCommand('cfg', 'page-etl-job', 'org').slice(4, 8),
     ['df-integration', 'page-etl-job', 'org', '--rsh-retry']);
   assert.equal(readCommand('cfg', 'get-job-detail', 'org')[6], '--rsh-retry');

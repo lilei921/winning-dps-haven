@@ -8,6 +8,8 @@ import { READ_OPERATIONS, cleanEnv } from './df-auth.mjs';
 
 export function readCommand(config, operation, orgId) {
   if (!Object.hasOwn(READ_OPERATIONS, operation)) throw Error('阶段一仅允许已验证的只读操作');
+  if (typeof orgId !== 'string' || !orgId || orgId.startsWith('-') || /[\r\n\0]/.test(orgId))
+    throw Error('会话缺少有效机构');
   return ['--rsh-config', config, '--rsh-profile', 'task', 'df-integration', operation,
     ...(READ_OPERATIONS[operation][2] ? [orgId] : []),
     '--rsh-retry', '0', '--rsh-no-cache', '--rsh-no-paginate', '--rsh-timeout', '30s'];

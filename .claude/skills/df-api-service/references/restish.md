@@ -36,6 +36,7 @@ node "<skill-dir>/scripts/df-auth.mjs" logout "$CFG"
 
 ~~~sh
 node --test "<skill-dir>/scripts/df-auth.test.mjs"
+node --test "<skill-dir>/scripts/df-restish.integration.test.mjs"
 ~~~
 
-函数级测试使用合成数据及替换的 Restish 子进程，不证明真实 Restish HTTP 行为。正式接入须使用官方版本完成本地 Mock（含 307/308、401、超时、两环境、原始字节及禁止写入），再使用获准 DEV 实际回归。产品正式契约、Frame 受保护 API、真实写入及文件导入导出另行按场景验收。
+函数级测试使用合成数据及替换的 Restish 子进程，不证明真实 Restish HTTP 行为。独立集成测试使用实际 Restish 和本地 Mock，检查原生路由、Header、只读限制和长整数/响应传输；未安装指定版本会明确 SKIP，不能视为通过。正式接入须使用官方版本完成本地 Mock（含 307/308、401、超时、两环境、原始字节及禁止写入），再使用获准 DEV 实际回归。产品正式契约、Frame 受保护 API、真实写入及文件导入导出另行按场景验收。

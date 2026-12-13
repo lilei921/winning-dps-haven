@@ -123,6 +123,7 @@ export async function login(configFile = defaultConfig, { run = runRestish, env 
       origin.pathname !== '/' || origin.search || origin.hash) throw Error('baseUrl 必须为已授权的 HTTP(S) 网关 origin');
   const userId = required(config.userId, 'userId');
   const orgId = required(config.orgId, 'orgId');
+  if (orgId.startsWith('-')) throw Error('无效配置: orgId');
   const passwordEnv = required(config.passwordEnv, 'passwordEnv');
   const password = env[passwordEnv];
   if (typeof password !== 'string' || !password) throw Error('缺少密码环境变量');
