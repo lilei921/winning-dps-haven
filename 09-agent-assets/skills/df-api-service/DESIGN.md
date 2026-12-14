@@ -68,7 +68,7 @@ df-api-service/
 
 使用 Restish 原生命令发现能力；业务执行通过薄字节传输入口保留原生命令、任务会话和文件描述符。不保留通用 request JSON 外层协议，也不为每个接口复制命令定义；不增加与 Restish 重复的请求解析、HTTP、重试或断言引擎。认证 helper 使用 Node.js 内置模块，无新增第三方依赖。功能域 references 按需读取，只维护 OpenAPI 难以表达的 DF 语义、真实路由差异、关键调用组合和证据边界，不逐接口重抄完整 Schema。
 
-Skill 内部路径相对于自身安装目录；运行时解析为绝对路径，业务文件路径由调用方明确。独立安装至 Multica 或其他 Agent 环境不依赖 Haven 仓库结构。仓库内 .agents 与 .claude 两份分发内容保持一致。
+Skill 内部路径相对于自身安装目录；运行时解析为绝对路径，业务过程文件路径由调用方在获准的私有目录内明确，不强制项目目录、层级或命名。独立安装至 Multica 或其他 Agent 环境不依赖 Haven 仓库结构。仓库内 .agents 与 .claude 两份分发内容保持一致。
 
 ## 4. 任务配置和契约
 
@@ -88,7 +88,7 @@ Skill 内部路径相对于自身安装目录；运行时解析为绝对路径�
 
 baseUrl 为已授权网关 origin；orgId 保留字符串。integrationSpec 可选，指定与当前部署兼容的可信 OpenAPI 3.0.x 文件；相对路径按配置文件位置解析，默认使用内置快照。密码优先通过获准环境变量注入；本机私有密码配置不得提交共享 Git。任务启动机制可从 Haven 10-config 准备这些输入，但本 Skill 不直接查找 Haven 根目录或重新选择环境。
 
-认证 helper 在当前任务私有目录生成显式 Restish 配置（df-frame / df-integration 各自注册、同一获准 origin、绝对 spec_files 路径），不依赖用户全局配置或手工 api connect。只使用当前任务环境；同兼容契约切换环境可复用契约文件，不必重新导入；切换身份、环境或机构必须重新建立认证上下文。并发任务各用独立配置和会话，不跨任务复用 Token。私有目录、配置及敏感输出在 Windows/Linux 按实际权限保护，任务结束移除 Token 与密文；不将本地 logout 误作服务端撤销。
+认证 helper 在当前任务私有目录生成显式 Restish 配置（df-frame / df-integration 各自注册、同一获准 origin、绝对 spec_files 路径），不依赖用户全局配置或手工 api connect。只使用当前任务环境；同兼容契约切换环境可复用契约文件，不必重新导入；切换身份、环境或机构必须重新建立认证上下文。并发任务各用独立配置和会话，不跨任务复用 Token。私有目录、配置及敏感输出在 Windows/Linux 按实际权限保护；会话复用与清理由 [Restish 会话生命周期](../../../.agents/skills/df-api-service/references/restish.md#会话生命周期) 统一定义。任务结束默认清理不再需要的认证材料，明确获准保留当前会话时仅在受保护私有位置保留；不将本地 logout 误作服务端撤销。
 
 ### 4.2 契约
 
