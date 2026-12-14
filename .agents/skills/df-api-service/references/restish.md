@@ -1,12 +1,18 @@
 # Restish 调用方法
 
-## 任务配置与认证
+## 任务准备
 
-需要官方 Restish 2.3.0、Node.js 18+、私有会话目录及已授权网关。Restish 会跟随重定向；在跨域转发验收完成前，真实执行环境必须只允许目标 origin，不能仅依赖客户端路径检查。
+官方 Restish 2.3.0、Node.js 18+，任务提供的 DF 网关、账号、机构、可信契约、授权范围及私有文件目录。真实调用的网络出站范围由任务启动机制或运行环境保证仅允许目标 origin（包括重定向的目的地）；Restish 会跟随重定向，路径校验不替代网络边界。运行条件未具备时，阻塞受影响的真实调用。
 
-`assets/config.json`：`baseUrl`（HTTP(S) origin）、`userId`、字符串 `orgId`、`passwordEnv`（优先；密码经环境变量注入）或仅保存在私有本机配置的 `password`。可用 `--config` 指定文件；只查询机构时不需要 orgId 或密码。可选 `integrationSpec` 指定与目标部署匹配的可信本地 OpenAPI 3.0.x JSON；相对路径以配置文件所在目录解析，须声明已确认 `/dataintegration` 同源网关。默认使用随 Skill 分发的去环境地址快照，并补入已确认的网关前缀。
+默认读取 Skill 自身 `assets/config.json`（[模板](../assets/config.example.json)）；可用 `--config` 指定任务专用文件。`baseUrl` 为 HTTP(S) 网关 origin，`userId`、字符串 `orgId`、`passwordEnv` 为任务账号信息；密码经环境变量注入，或使用仅保存在本机私有配置的 `password`。可选 `integrationSpec` 指定匹配目标部署的可信本地 OpenAPI 3.0.x JSON，路径相对于配置文件；产品契约须声明已确认同源 `/dataintegration` 网关。默认使用 Skill 内置快照。
 
-认证 helper 通过 Restish 调用公开机构查询和登录，检查机构唯一匹配，使用 DF 前端加密算法，生成独立临时会话。公开请求不携带 Token。登录输出 `restish.json` 路径，受保护请求使用 `task` Profile；`gateway.json` 用于 Restish 原生 HTTP 请求，单 API 注册避免同 origin 匹配歧义。禁止输出或手工复制 Token。
+## 认证与会话
+
+~~~shell
+node "<skill-dir>/scripts/df-auth.mjs" login
+~~~
+
+仅在尚未确定机构时，先运行 `node "<skill-dir>/scripts/df-auth.mjs" hospitals`（不需要 orgId 或密码）；登录已包含机构查询、匹配和 DF 前端密码加密，不需要重复查询。登录输出当前任务 `restish.json` 的绝对路径（下文 `<session>`）；helper 准备受保护的 Profile，公开认证调用不携带 Token。`<skill-dir>` 为当前实际安装目录。切换环境、机构或身份时重新登录。
 
 ## 发现操作
 
@@ -15,31 +21,29 @@ restish --rsh-config "<session>" --rsh-profile task df-integration --help
 restish --rsh-config "<session>" --rsh-profile task df-integration save-job --help
 ~~~
 
-Integration 直接从完整产品 `/api/v1/` 路径生成命令，不维护逐接口操作清单。框架管理、MCP 等内部接口不属于本 Skill。原生参数形态以实际 Help 和契约为准。Frame Swagger 2.0 尚未与对外路由对齐，已确认的 Frame 数据源路径使用 Restish 原生 HTTP 命令；不生成臆造的接口契约。
+Integration 采用 `/api/v1/` 产品契约生成命令。Frame 数据源使用 [已确认的对外路径](datasource.md) 与 Restish 原生 HTTP 命令。命令、业务参数及实际副作用以 Help、契约和对应功能域知识为准。
 
-## 执行与文件传输
+## 执行请求并保存原生结果
 
-`df-call.mjs <session> <read|write> <body-file|-> <response-file> -- <Restish 原生命令及参数>`。`-` 表示不从文件提供 stdin。输入/输出为原始文件描述符，兼容 Windows 和 Linux，避免 Shell 重编码。stdout 与 stderr 分别保存；输出文件须不存在。原生业务参数直接传给 Restish，禁用自动重试、缓存、分页；默认请求超时 30s，可用 `--rsh-timeout` 调整。
-
-示例（具体 Job/Task 请求 DTO 与必填位置参数按契约和 Help 确认）：
+`df-call.mjs <session> <body-file|-> <response-file> -- <Restish 原生命令及参数>`。`-` 表示不提供 stdin；输入和响应以文件描述符传输，stdout 与 stderr 分开保存，输出路径须不存在。
 
 ~~~shell
-node "<skill-dir>/scripts/df-call.mjs" "<session>" read page-request.json page-response.json -- df-integration page-etl-job <org-id>
-node "<skill-dir>/scripts/df-call.mjs" "<session>" read job-request.json job-response.json -- df-integration get-job-detail
-node "<skill-dir>/scripts/df-call.mjs" "<session>" write job-dto.json save-response.json -- df-integration save-job <org-id>
-node "<skill-dir>/scripts/df-call.mjs" "<session>" read - datasource-response.json -- get /portalService/dfDiDatasource/get/<id>
+node "<skill-dir>/scripts/df-call.mjs" "<session>" page-request.json page-response.json -- df-integration page-etl-job <org-id>
+node "<skill-dir>/scripts/df-call.mjs" "<session>" job-request.json job-response.json -- df-integration get-job-detail
+node "<skill-dir>/scripts/df-call.mjs" "<session>" job-dto.json save-response.json -- df-integration save-job <org-id>
+node "<skill-dir>/scripts/df-call.mjs" "<session>" - datasource-response.json -- get /portalService/dfDiDatasource/get/<id>
 ~~~
 
-前两类复杂 JSON 通过 stdin 文件传输，不用 `@file` 重建 JSON DTO。裸长整数与高精度小数仍须在实际输入路径验证；原始响应字节保存不等同于输入精度已验收。二进制下载保持原生输出；上传按真实 multipart 契约使用 Restish 原生 `--rsh-content-type multipart` 和字段/文件参数，先在目标环境核验字段及媒体类型。
+复杂 JSON 通过 stdin 文件传输；`@file` 对裸长整数存在精度风险。字符串 ID 保持字符串，涉及超安全整数或精确小数时依据实际传输证据，不擅自修改类型。下载保留原生字节；上传按实际 multipart 契约准备字段与文件参数，具体以目标接口验收为准。
 
-契约暂缺或声明与真实调用不符时，可以使用同一 Restish 的原生 `get/post/put/patch/delete/head/options` 与已证实的相对网关路径，仅限 `/dataintegration/api/v1/` 和 `/portalService/dfDiDatasource/`。如确需扩展产品路径，先确认真实路由及授权范围。`--rsh-query`、`--rsh-header`、`--rsh-content-type`、`--rsh-timeout`、`--rsh-max-body-size` 为可用原生长参数；不得覆盖 origin、会话、认证/机构 Header 或输出与重试设置。机构 Query 必须与本次会话一致，位置参数也由调用方核对。`read/write` 是副作用声明，不是服务端授权机制。
+契约与实际调用不符时，可使用 Restish 原生 HTTP Method 和已确认的相对路径（`/dataintegration/api/v1/`、`/portalService/dfDiDatasource/`）。调用入口仅保留当前任务会话、原生响应与单次请求的保护：禁止覆盖认证/机构 Header、目标 origin、Profile、输出格式或重试；禁用缓存、自动分页与重放，默认超时 30s。常用原生请求参数支持 `-H`/`--rsh-header`、`-q`/`--rsh-query`、`-c`/`--rsh-content-type`、`-t`/`--rsh-timeout`（独立值或等号），以及 `--rsh-validate`、`--rsh-ca-cert`、`--rsh-max-body-size`。业务长参数由 Restish 解析；生成命令的机构位置参数与 DTO 内机构由调用方根据会话核对，服务端授权为最终边界。
 
-CLI 退出码只代表 CLI/HTTP 结果；按真实响应判断业务成功，异步任务必须另查本次运行终态。失败时保留已取得的响应与 stderr，未知结果先回查，不自动重发。
+CLI 退出码与 DF 业务成功分别判断；HTTP 200 不代表业务成功。失败保留已取得的原始响应和 stderr；401、超时或结果未知时先核实状态，必要时重新认证，不自动重发。
 
-## 结束会话
+## 清理会话
 
 ~~~shell
 node "<skill-dir>/scripts/df-auth.mjs" logout "<session>"
 ~~~
 
-只清理本地临时认证材料，不撤销服务端 Token。异常中断后清理私有目录。真实目标环境的写入、调度、文件导入导出、跨平台及安全边界按场景验收，不以 Mock 或命令可发现代替业务成功。
+只清理本地临时认证材料，不撤销服务端 Token。异常中断后清理本任务私有会话目录。

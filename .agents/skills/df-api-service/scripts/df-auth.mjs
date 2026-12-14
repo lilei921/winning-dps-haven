@@ -37,8 +37,8 @@ function authContract() {
 export async function integrationContract(file, origin, bundled) {
   let source;
   try { source = await json(file); } catch { throw Error('Integration 契约无法读取'); }
-  if (!/^3\.0\./.test(source?.openapi ?? '') || !source.paths || !source.components?.schemas)
-    throw Error('Integration 需要 OpenAPI 3.0.x JSON 及 schemas');
+  if (!/^3\.0\./.test(source?.openapi ?? '') || !source.paths || typeof source.paths !== 'object')
+    throw Error('Integration 需要 OpenAPI 3.0.x JSON 及 paths');
   const methods = new Set(['get', 'put', 'post', 'delete', 'options', 'head', 'patch']);
   function validateServers(servers, route) {
     if ((!servers && !bundled) || (servers && (!Array.isArray(servers) || !servers.length ||
@@ -49,10 +49,13 @@ export async function integrationContract(file, origin, bundled) {
         })))) throw Error('Integration 网关路由未确认: ' + route);
   }
   const paths = {};
+  let needsProjection = bundled;
+  if (source.servers !== undefined) validateServers(source.servers, 'servers');
   for (const [route, item] of Object.entries(source.paths)) {
-    if (!route.startsWith('/api/v1/')) continue;
-    if (item.$ref || /[\\?#]/.test(route) || route.split('/').some(part => part === '..' || part === '.'))
+    if (!route.startsWith('/api/v1/')) { needsProjection = true; continue; }
+    if (item.$ref || /[\\?#]/.test(route) || /%2e|%2f|%5c|%25/i.test(route) || route.split('/').some(part => part === '..' || part === '.'))
       throw Error('Integration 路径未确认: ' + route);
+    if (item.servers !== undefined) validateServers(item.servers, route);
     const next = {};
     for (const [method, operation] of Object.entries(item)) {
       if (!methods.has(method)) continue;
@@ -60,14 +63,13 @@ export async function integrationContract(file, origin, bundled) {
       const { servers, ...definition } = operation;
       next[method] = definition;
     }
-    if (!Object.keys(next).length) continue;
+    if (!Object.keys(next).length) { needsProjection = true; continue; }
     if (item.parameters) next.parameters = item.parameters;
     paths[route] = next;
   }
   if (!Object.keys(paths).length) throw Error('Integration 缺少 DF 产品操作');
-  const result = { openapi: source.openapi, info: source.info,
-    servers: [{ url: '/dataintegration' }], paths, components: source.components };
-  for (const key of ['security', 'tags']) if (source[key] !== undefined) result[key] = source[key];
+  // A compatible, product-only contract is consumed as-is after the same trust checks.
+  const result = needsProjection ? { ...source, servers: [{ url: '/dataintegration' }], paths } : source;
   function checkRefs(value) {
     if (!value || typeof value !== 'object') return;
     for (const [key, val] of Object.entries(value)) {

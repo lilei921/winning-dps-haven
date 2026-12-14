@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { createDecipheriv } from 'node:crypto';
-import { login, logout, hospitals, encryptPassword } from './df-auth.mjs';
+import { login, logout, hospitals, encryptPassword, integrationContract } from './df-auth.mjs';
 import { nativeCommand, executeCall } from './df-call.mjs';
 const OPERATIONS = [['/api/v1/job/pageEtlJob','pageEtlJob'], ['/api/v1/job/getJobDetail','getJobDetail'], ['/api/v1/job/saveJob','saveJob'], ['/framework/service/server/set_available','registerServices']];
 
@@ -127,6 +127,10 @@ test('原生生成命令支持读写；禁止覆盖 Runtime 与跨域路径', ()
   const context = { origin: 'https://df.example.invalid', orgId: 'org' };
   const cfg = path.join(tmpdir(), 'restish.json');
   assert.deepEqual(nativeCommand(cfg, context, ['df-integration', 'save-job']).slice(4, 6), ['df-integration', 'save-job']);
+  const args = ['df-integration', 'save-job', 'org', '-H', 'Accept: application/json', '-q=orgId=org', '-c', 'json', '-t', '1m', '--rsh-validate'];
+  assert.deepEqual(nativeCommand(cfg, context, args).slice(4, 4 + args.length), args);
+  assert.equal(nativeCommand(cfg, context, args).includes('--rsh-timeout'), false);
+  assert.deepEqual(nativeCommand(cfg, context, ['df-integration', 'save-job', 'constructor']).slice(4, 7), ['df-integration','save-job','constructor']);
   const raw = nativeCommand(cfg, context, ['get', '/portalService/dfDiDatasource/get/123']);
   assert.equal(raw[1], path.join(tmpdir(), 'gateway.json'));
   assert.equal(raw[5], 'https://df.example.invalid/portalService/dfDiDatasource/get/123');
@@ -136,6 +140,19 @@ test('原生生成命令支持读写；禁止覆盖 Runtime 与跨域路径', ()
     ['df-integration', 'save-job', '-s', 'https://other.invalid'],
     ['df-integration', 'save-job', '--rsh-header', 'Authorization: other'],
     ['df-integration', 'save-job', '--rsh-query', 'orgId=other'],
+    ['df-integration', 'save-job', '-q', 'orgId=other'],
+    ['df-integration', 'save-job', '-H=Authorization: other'],
+    ['df-integration', 'save-job', '-HAuthorization: other'],
+    ['df-integration', 'save-job', '-H', 'missing-colon'],
+    ['df-integration', 'save-job', '--authorization=other'],
+    ['df-integration', 'save-job', '--org-id', 'other'],
+    ['df-integration', 'save-job', '-p', 'other'],
+    ['df-integration', 'save-job', '--rsh-retry-unsafe'],
+    ['df-integration', 'save-job', '--rsh-ignore-status-code'],
+    ['df-integration', 'save-job', '-o', 'json'],
+    ['df-integration', 'save-job', '--rsh-no-paginate=false'],
+    ['df-integration', 'save-job', '--rsh-insecure'],
+    ['get', '/dataintegration/api/v1/job/pageEtlJob?ORGID=other'],
     ['get', '//other.invalid/portalService/dfDiDatasource/list'],
     ['get', '/dataintegration/framework/service/server/queryAll'],
     ['get', '/dataintegration/api/v1/job/pageEtlJob?orgId=other'],
@@ -160,8 +177,24 @@ test('字节传输入口不解析 DTO，保留失败响应及原生退出码', a
     writeSync(options.stdio[2], 'synthetic error');
     return { status: 1 };
   };
-  assert.equal(executeCall(cfg, 'write', body, out, ['df-integration', 'save-job'], { spawn, env: f.env }), 1);
+  assert.equal(executeCall(cfg, body, out, ['df-integration', 'save-job'], { spawn, env: f.env }), 1);
   assert.deepEqual(await readFile(out), raw);
   assert.equal((await readFile(out + '.stderr', 'utf8')), 'synthetic error');
-  assert.throws(() => executeCall(cfg, 'unknown', body, out, ['df-integration', 'save-job'], { spawn }));
+  assert.throws(() => executeCall(cfg, body, out, ['df-integration', 'save-job'], { spawn }), /EEXIST/);
+});
+
+test('产品契约按原样使用，内置兼容投影不改变 DTO 定义', async t => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'df-contract-test-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'contract.json');
+  const spec = { openapi: '3.0.3', info: {title: 'product', version: '1'}, servers: [{url: '/dataintegration'}],
+    paths: {'/api/v1/job/saveJob': {post: {operationId:'saveJob', responses: {200: {description: 'OK'}}}}} };
+  await writeFile(file, JSON.stringify(spec));
+  assert.deepEqual(await integrationContract(file, 'https://df.example.invalid', false), spec);
+  const withInternal = {...spec, paths: {...spec.paths, '/framework/manage': {get: {operationId:'manage'}}}};
+  await writeFile(file, JSON.stringify(withInternal));
+  assert.deepEqual(await integrationContract(file, 'https://df.example.invalid', false), spec);
+  spec.paths['/api/v1/job/saveJob'].post.servers = [{url:'https://other.invalid/dataintegration'}];
+  await writeFile(file, JSON.stringify(spec));
+  await assert.rejects(integrationContract(file, 'https://df.example.invalid', false), /网关路由未确认/);
 });

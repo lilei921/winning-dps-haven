@@ -1,13 +1,11 @@
 ---
 name: df-etl-development
-description: 面向 Data Engineer Agent，通过 df-api-service（Restish）、WxP MCP、DB MCP 与 Git 版本控制，开展新版 DataFactory ETL 作业的查询、研发准备、复用/新建/修改、校验、调试、诊断、导出构建与资产同步。适用于 SQL 型（ExecuteScript / SqlInput）与非 SQL 型（TableInput -> TableOutput）作业的新增开发、需求变更、缺陷修复、零值诊断、性能优化、来源适配、模型变更和资产核对。不适用于旧版 /processdesign 作业，不承担政策/指标定义、BI 验证、生产发布或回流编排。
+description: 面向 Data Engineer Agent，通过 df-api-service（Restish）、WxP MCP、DB MCP 与 Git 版本控制，开展DataFactory ETL 作业的查询、研发准备、复用/新建/修改、校验、调试、诊断、导出构建与资产同步。适用于 SQL 型（ExecuteScript / SqlInput）与非 SQL 型（TableInput -> TableOutput）作业的新增开发、需求变更、缺陷修复、零值诊断、性能优化、来源适配、模型变更和资产核对。不承担政策/指标定义、BI 验证、生产发布或回流编排。
 ---
 
 # DF ETL 研发（df-etl-development）
 
-> **当前状态**：候选专业研发方法（基于 [DESIGN.md](DESIGN.md) 实现），已完成 96 测试环境 SQL 型（含 L2/L3 落表验数）、非 SQL 型（`TableInput -> TableOutput`）、负向排障与离线调度配置的最小案例实测验证；仓库内存在本文件不代表已安装、已发布或可绕过实际权限与业务审批。
-
-让 Agent 像软件工程师研发代码一样研发 ETL：以 **Haven / Git** 管理版本化基线与资产，通过 **df-api-service（Restish）** 完成作业配置、校验、调试、只读预览探查与导出，按需配合 **DB MCP** 补充深度数据核对，按需通过 **WxP MCP** 查证 WiNEX 源系统设计模型与术语。
+让 Agent 像软件工程师研发代码一样研发 ETL：以 **Haven / Git** 管理版本化基线与资产，通过 **df-api-service（Restish）** 完成作业配置、校验、调试、受控 SQL 预览与 Native DTO 回读，按需配合 **DB MCP** 补充深度数据核对，按需通过 **WxP MCP** 查证 WiNEX 源系统设计模型与术语。
 
 ---
 
@@ -19,14 +17,14 @@ description: 面向 Data Engineer Agent，通过 df-api-service（Restish）、W
 | --- | --- | --- |
 | 业务与工程规范 | [04 数据研发工程化](../../../00-docs/design/04-data-engineering.md)、[05 角色与协作](../../../00-docs/design/05-roles-and-collaboration.md) | 验收状态（PASS / FAIL / BLOCKED）、交付检查与专业边界 |
 | 业务与模型输入 | `02-indicators/`、`03-sources/`、`04-models/`、`05-etl/` | 指标与标签规则、源系统兼容族、目标模型契约、SQL 与 Job 基线 |
-| DF 产品与 API | [DF 产品知识](../../../08-knowledge/df/README.md)、df-api-service Skill、[导出配置规范](../../../08-knowledge/df/configuration-schema.md) | **必读**：按 df-api-service Skill 核对任务环境、机构、原生 API 契约、授权范围和实际能力，再通过 Restish 执行；缺少已验收能力则标 BLOCKED |
-| DB MCP | 当前仓库暂无单独指南，以运行时实时 Tool Schema 为准 | 可选；当数据核验超出 DF 原生 API 只读预览限制（如大结果核验、事务回滚/执行计划或未配置数据源）时补充 L3 验证 |
+| DF 产品与 API | [DF 产品知识](../../../08-knowledge/df/README.md)、df-api-service Skill、[配置存储规范](../../../08-knowledge/df/configuration-schema.md) | **必读**：按 df-api-service Skill 核对任务环境、机构、原生 API 契约、授权范围和实际能力，再通过 Restish 执行；缺少必要能力或实际证据时标记受影响范围 |
+| DB MCP | 运行时 Tool Schema | 可选；当数据核验超出 DF 原生 API 预览限制（如大结果核验、事务回滚/执行计划或未配置数据源）时补充 L3 验证 |
 | WiNEX 源模型 | [WxP MCP 使用指南](../../../08-knowledge/wxp-mcp/wxp-mcp-user-guide.md) | 可选，用于查 WiNEX **设计态**表结构、字段含义、术语值集与血缘 |
 | 源系统探索与技术方法 | [11 源系统知识](../../../00-docs/design/11-source-system-knowledge.md)、[ETL 场景研发知识](../../../08-knowledge/technical/etl/README.md) | 源模型缺失时按需探索；复用跨作业通用技术方法 |
 | 环境绑定约定 | [10-config](../../../10-config/README.md) | 区分执行环境与目标环境，环境绑定由任务与启动机制提前准备 |
 
 ### 开工先核对可用工具
-- 动手前确认 df-api-service Skill、Restish、目标环境和认证上下文已准备完成，并按能力核对已挂载的 DB / WxP MCP。DF 任务缺少可用 Restish 或目标契约不兼容时标 BLOCKED；轻量只读探查优先使用 DF 原生 SQL 预览能力，超出能力且无 DB MCP 时标 BLOCKED。
+- 使用任务已准备的环境，按 df-api-service Skill 建立 DF 会话；需要源模型或独立验数时核对可用 DB / WxP MCP。能力缺失仅阻塞受影响的操作。
 
 ### 按任务选择最小路径（七组能力是工具箱，不是强制串行流程）
 
@@ -59,8 +57,7 @@ description: 面向 Data Engineer Agent，通过 df-api-service（Restish）、W
 本 Skill 接收已明确触发的任务及预绑定的执行环境（见 [10-config](../../../10-config/README.md)），**不负责配置 Runtime、自动切换环境、现场资产检索编排、部署或回流触发**。若必要环境不可用、绑定有冲突、工具缺失或权限不足，必须在任何写入前反馈阻塞（仍可开展获准的只读分析）。
 
 1. **锁定 Git 基线与工作区**：
-   - 检查 `git status`、当前分支及本次依据的固定 Git Commit / Tag；确保工作区无无关脏改动；
-   - 医院现场专属适配等需隔离的场景，从选定基线切出独立分支（如 `implementation/*`），避免将现场私有改动混入通用公版。
+   - 使用任务绑定的 Workspace 和固定 Git 基线；区分公版与现场专属资产，工作区及版本交付按 [04 数据研发工程化](../../../00-docs/design/04-data-engineering.md) 执行。
 2. **核对 DF 实际对象与防并发覆盖**：
    - **环境已有对应 Job/Task 且与 Git 基线一致**：确认可安全修改后直接使用；
    - **环境配置与 Git 基线不一致**：先对比差异及来源，明确本次采用的权威基线，**严禁盲目覆盖他人未同步的线上变更**；
@@ -80,9 +77,9 @@ description: 面向 Data Engineer Agent，通过 df-api-service（Restish）、W
    - 涉及主从表关联与增量捕获时，明确业务粒度并保持主表主键，防止一对多关联造成重复计数或膨胀；
    - 字段映射按精确规则对齐，未匹配目标字段如实列出，严禁模糊乱连。
 3. **安全应用到 DF**：
-   - **写前留底**：修改既有线上对象前，先通过 DF 原生 API 导出或保存完整原始 JSON 快照留底；
+   - **写前留底**：修改既有线上对象前，先通过 DF 原生 API 保存完整原始 DTO 快照留底；
    - **完整回传保真**：DF 原生 API 更新采用整包 DTO 契约时，必须先读取最新完整对象，仅改动目标字段，原样保留其他节点、连线、映射与必填元数据；
-   - **变更范围确认**：向共享研发或受控环境写入前，先明确展示待修改对象与变更摘要/Diff；原生接口的确认参数不能替代实际任务授权。
+   - **变更范围确认**：依据任务授权明确待修改对象与变更范围；超出授权的变更先确认，不因已授权的日常研发额外设置人工审批。
 
 ---
 
@@ -92,7 +89,7 @@ description: 面向 Data Engineer Agent，通过 df-api-service（Restish）、W
    - 核对 SQL 语法、表名与 schema、字段存在性与类型、变量引用、节点类型、连线方向及字段映射完整性；
    - **UTF-8 与防乱码硬检**：检查本地 SQL 与待写入内容是否存在编码异常、替换字符（`U+FFFD`）、异常连续问号（`????`）或乱码片段；空脚本必须显式确认，未通过不得保存。
 2. **受控预览与事务试跑（按需）**：
-   - 可优先通过 DF 原生 API 的只读 SQL 预览能力免数据库密码执行轻量只读 `SELECT`（如编码分布、样本与聚合探查），或在已挂载 DB MCP 且获授权前提下执行只读/事务回滚检查；
+   - 确认 SQL 为只读查询、实际 DF 预览接口适用且获授权后，可执行轻量 `SELECT`（如编码分布、样本与聚合探查）；需要独立查询或事务检查时使用已授权 DB MCP。接口执行 SQL 不等同服务端只读保证；
    - 明确 `preview` 不等同通用多语句 SQL 校验；事务回滚不能保证撤销全部外部副作用，不设为所有任务的强制门禁。
 3. **保存后强制回读**：
    - 每次写入后检查完整响应体（注意 Restish/HTTP 未报错但返回体中可能携带 `success: false`）；
@@ -116,7 +113,7 @@ description: 面向 Data Engineer Agent，通过 df-api-service（Restish）、W
 ### 2. 四层验证边界（低层成功不能代替高层证据）
 - **L1 配置正确**：语法、字段、类型、映射、节点与回读一致；
 - **L2 运行正确**：通过 DF 原生 API 触发本次新的 Task / Job 调试，实例终态成功且日志无异常；
-- **L3 数据正确**：优先通过 DF 原生 API 只读 SQL 预览能力（用于轻量聚合、主键唯一性、分布与样本核对）免密码核实，或在超出预览限制时通过已挂载的 DB MCP 独立核实目标表刷新、主键唯一、粒度完整、分布及代表性样本符合 Expected；
+- **L3 数据正确**：按 Validate 的受控 SQL 预览方法或已授权 DB MCP 独立核实目标表刷新、主键唯一、粒度完整、分布及代表性样本符合 Expected；
 - **L4 业务产品正确**：BI 指标分子分母、筛选及页面展示正确（由指标/BI 研发与实施验证协作完成，不在本 Skill 内替代）。
 
 ### 3. 执行要点与判定
@@ -131,7 +128,7 @@ description: 面向 Data Engineer Agent，通过 df-api-service（Restish）、W
 ## 7. Diagnose（排障、零值漏斗与异常现场处理）
 
 1. **失败、超时或结果未知时：先核状态，禁盲重发**
-   - 发生保存超时、调试失败、运行中断或导出报错时，先通过 DF 原生 API（及按需 DB MCP）核实：配置是否已写入、执行实例真实终态、目标表是否已产生部分数据；在未查明状态前**严禁盲目重复保存或重跑**。
+   - 发生保存超时、调试失败、运行中断或回读报错时，先通过 DF 原生 API（及按需 DB MCP）核实：配置是否已写入、执行实例真实终态、目标表是否已产生部分数据；在未查明状态前**严禁盲目重复保存或重跑**。
 2. **结果异常 / 零值漏斗排查法**
    - 遇到结果全 0、全否、全空、命中骤降或与预期不符时，沿数据链路做逐层漏斗定位第一个归零/断裂边界：
      `目标表刷新时间 → 候选源表有效数据量 → 关联键与目标对象交集 → 编码/字典/过滤条件 → 时间窗口边界 → 最终命中与写入`
@@ -147,19 +144,12 @@ description: 面向 Data Engineer Agent，通过 df-api-service（Restish）、W
 
 ---
 
-## 8. Build（原生导出、同步与 Git 版本交付）
+## 8. Build（Native DTO 回读与资产同步）
 
-1. **准入条件**：仅从**已通过必要测试**的真实 DF 配置执行 Build；失败或未验证快照不得混入正式交付基线。
-2. **原生 API 导出与配置转换**：
-   - 通过 DF 原生 API 导出工具获取完整 Job 的原始 `.xlsx` 文件（通过 Restish 保存原生文件字节并校验文件可读性）；
-   - 按 [DF 配置存储规范](../../../08-knowledge/df/configuration-schema.md) 转换模型化 `.json`；若遇到未知字段映射，保留原始 `.xlsx` 并明确标为构建未完成，**禁止补造映射**。
-3. **三方一致性核对与同步**：
-   - 将资产同步至 `05-etl/` 对应目录，核对 Git 独立 `.sql`、DF 刚测过的实际配置、原生 `.xlsx` 与模型化 `.json` 完全一致，并更新受影响的依赖说明与适用条件；
-   - 若仅导出或转换失败且线上被测配置未变，只修复导出/转换问题，不强制重改 SQL 或重跑测试。
-4. **Git 审查、防泄密检查与提交**：
-   - 运行 `git status` 与 `git diff`，确认变更严格限定在本次任务范围内，供 Human Review；
-   - **提交前安全硬检**：严禁将 `.mcp.json`、Token、密码、数据库连接串、真实患者明细、检出表数据或未脱敏医院敏感信息加入暂存区或提交至 Git；
-   - **受控 Commit & Push**：未获任务明确自动提交授权时，默认展示 `git diff` 与测试证据，待人工确认后再执行 `git commit` 与 `git push`；推送后核实远程 **Commit SHA**，作为可追溯交付引用提供给 TFS。
+1. **准入条件**：仅从已通过必要测试的真实 DF 配置构建研发资产；失败或未验证快照不得混入正式交付基线。单独采集或导出按任务核实文件完整性，不宣称研发验收通过。
+2. **原生配置回读**：按 [DF 配置存储规范](../../../08-knowledge/df/configuration-schema.md) 保存本次被测 Job / 完整 Task Native DTO，按需补齐必要 Schedule、Parameter 和依赖；保存原生业务对象而非外层响应信封，不臆造缺失字段。
+3. **一致性核对与同步**：将受影响的 Native DTO、独立 SQL（适用时）与依赖说明同步至 `05-etl/`，核对被测配置、回读结果及源码的一致性。服务端维护字段或物理 ID 变化按已核实语义处理；仅回读或同步失败时修复该环节，不强制重新开发或测试。
+4. **交付**：按 [04 数据研发工程化](../../../00-docs/design/04-data-engineering.md) 和任务授权完成 Git 审查、版本交付及事实记录；优先复用既有确定性工程能力。研发 Build 不要求生成 Excel 或 Model-oriented JSON；部署/发版及明确的原生导出任务按实际交付要求处理。不得将凭据、患者明细及敏感连接配置写入共享 Git。
 
 ---
 
@@ -169,16 +159,16 @@ description: 面向 Data Engineer Agent，通过 df-api-service（Restish）、W
 
 1. **基线与变更可追溯**：说明目标环境、机构、Job/Task/Node 身份、基准与最新 Git 分支/Commit（或待确认 Diff）。
 2. **配置与回读一致**：L1 校验与写入后回读通过，无乱码、无节点或映射丢失。
-3. **验证证据充分**：明确列出 Expected vs Actual、本次通过 DF 原生 API 新触发的调试结果（L2，含新实例 ID 与读写行数）、数据核对结果（L3，优先通过 DF 原生 API 只读预览或按需通过 DB MCP 完成；若超出预览限制且未挂载 DB MCP 明确标 `BLOCKED`）及最终状态（`PASS` / `FAIL` / `BLOCKED`）。
-4. **资产构建完整**：已同步原生 `.xlsx`、模型化 `.json`（若适用）、独立 `.sql` 及受影响依赖说明，三方一致且无敏感信息混入 Git。
+3. **验证证据充分**：明确列出 Expected vs Actual、本次通过 DF 原生 API 新触发的调试结果（L2，含新实例 ID 与读写行数）、数据核对结果（L3，按受控 SQL 预览或独立 DB MCP 取得；缺少必要证据时标记受影响范围）及最终状态（`PASS` / `FAIL` / `BLOCKED`）。
+4. **资产构建完整**：已同步被测 Native DTO、独立 `.sql`（适用时）及受影响依赖，符合配置存储规范且无敏感信息混入 Git。
 5. **限制与缺口显式**：未覆盖范围、知识/数据缺口、残余风险及待业务/下游协同事项均明确列出。
 
 ---
 
 ## 10. Boundaries（严格边界）
 
-- **职责边界**：不承担政策解读、指标业务口径定义与审批、源系统知识库治理、BI 计算与页面验证、生产环境发布与上线、医院现场选型编排或知识回流编排；不处理旧版 `/webui-datafactory/processdesign` 作业。
-- **工具边界**：所有 DF 查询、修改、调试、日志与导出通过 df-api-service Skill 的 Restish 路径完成，不另建 HTTP Client。WxP 与独立数据库工具沿用已挂载的 MCP；不在 Haven 重建回滚引擎、测试管理平台或固定编排框架。工具或契约不具备所需能力时标 BLOCKED，不自动回退。
+- **职责边界**：不承担政策解读、指标业务口径定义与审批、源系统知识库治理、BI 计算与页面验证、生产环境发布与上线、医院现场选型编排或知识回流编排；适用于具备当前 Native DTO 契约的作业。
+- **工具边界**：所有 DF 查询、修改、调试、日志与导出通过 df-api-service Skill 的 Restish 路径完成。WxP 与独立数据库工具沿用已挂载的 MCP。
 - **安全与诚信红线**：
   - 未确认环境身份与授权，严禁写入 DF、触发写表调试、创建或上线调度（需要加调度时默认仅处理 `BATCH`，除非明确要求绝不自动加 `STREAM`）；
   - 不凭猜想补全缺失字段或放宽业务口径，不把缺失数据静默当作否值；

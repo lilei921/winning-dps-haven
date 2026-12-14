@@ -94,7 +94,7 @@ baseUrl 为已授权网关 origin；orgId 保留字符串。integrationSpec 可�
 
 正式路径优先消费 DF 产品发布的、与部署版本一致的 OpenAPI；各微服务独立契约。产品负责真实对外 paths / servers、operationId、认证头、机构参数、请求响应、文件媒体类型及 Wire Format。Skill 不持久维护第二套产品 API 定义。
 
-当前 Integration 从原始契约的完整 `/api/v1/` 产品范围自动生成命令，校验已确认的同源 `/dataintegration` 网关前缀；不注册框架管理及 MCP 等内部路径。Frame Swagger 2.0 与真实网关路径不完全一致；仅认证使用已实测的两操作最小契约，其他已确认 Frame 数据源路由使用 Restish 原生 HTTP 命令和独立的受保护 gateway.json Profile。未知路由不得猜测；产品正式 OpenAPI 就绪后直接消费，不长期维护人工接口投影。
+Integration 使用可信产品契约生成命令。与已确认同源网关匹配且只包含产品路径的外部契约直接使用；内置快照或含框架内部路径的契约只做必要的网关适配和产品范围投影。Frame Swagger 2.0 与真实网关路径不完全一致；仅认证使用已实测的两操作最小契约，其他已确认 Frame 数据源路由使用 Restish 原生 HTTP 命令和独立的受保护 gateway.json Profile。未知路由不得猜测；产品正式 OpenAPI 就绪后直接消费，不长期维护人工接口投影。
 
 ## 5. 调用方法
 
@@ -117,7 +117,7 @@ restish --rsh-config /absolute/path/restish.json df-integration --help
 restish --rsh-config /absolute/path/restish.json df-integration <operation> --help
 ```
 
-实际 API 调用通过 df-call.mjs 转交 Restish 原生命令，绑定显式会话、禁用重试与缓存（`--rsh-retry 0 --rsh-no-cache`），复杂 JSON DTO 优先采用已通过合成长整数验证的 stdin，按目标平台及实际 DTO 验收；@file 仅用于已确认无损的输入，具体参数以实际 Help 为准。保留必要 Header、Query、Body，不通过 CLI 逐字段重建完整 Job / Task。请求前确定实际副作用及对象授权，不凭 GET/POST 判断读写。写入、执行、删除及副作用不明的调用只有在明确授权后才能执行；服务端权限始终是最终边界。原生调用入口是否足以确定性防止超范围或误写须经验收，必要时加最薄的执行约束（不虚构 Restish 原生 --allow-write）。不得使用任意 URL、覆盖 origin 或跟随未经确认的跨域重定向传递凭据。
+`df-call.mjs` 绑定当前任务会话并传递原生命令与文件描述符；参数语义由 Restish 处理，不在 helper 中声明或维护业务读写分类。实际调用协议见 [Restish 调用方法](../../../.agents/skills/df-api-service/references/restish.md)。Agent 判断副作用及对象授权，服务端权限为最终边界；helper 不宣称校验所有机构位置参数和业务 DTO。任务启动机制负责实际网络出站及私有目录条件，避免凭据或正文经重定向传递给非目标 origin。
 
 ### 5.3 结果
 
@@ -135,7 +135,7 @@ Java Long 已按 String 传输的 ID 保持字符串，不按字段名机械转�
 
 ## 6. 实施及验收
 
-正式执行统一采用 Restish；不自动回退至其他 HTTP Runtime。当前实现移除重复的通用 HTTP Client 和四操作只读入口。`df-auth.mjs` 负责 DF 特有认证与本次任务会话；`df-call.mjs` 仅传递原生命令及文件描述符，具体调用方法以 [SKILL.md](../../../.agents/skills/df-api-service/SKILL.md) 与 [Restish 说明](../../../.agents/skills/df-api-service/references/restish.md) 为准。两个分发目录保持一致。
+正式执行统一采用 Restish；不自动回退至其他 HTTP Runtime。当前执行脚本仅维护认证、必要契约适配、会话及原生字节传输。`df-auth.mjs` 负责 DF 特有认证与本次任务会话；`df-call.mjs` 仅传递原生命令及文件描述符，具体调用方法以 [SKILL.md](../../../.agents/skills/df-api-service/SKILL.md) 与 [Restish 说明](../../../.agents/skills/df-api-service/references/restish.md) 为准。两个分发目录保持一致。
 
 验收不以切换代码或命令可发现代替真实业务成功。现有两阶段 POC 已报告 DEV 认证、真实 DTO 查询与保存回读、调试及部分调度场景；原始限制仍保留。新 Skill 的真实 Restish 集成、真实 DEV/UAT、Windows/Linux 以及安全验收尚待执行。
 
@@ -151,4 +151,4 @@ node --test "<skill-dir>/scripts/df-auth.test.mjs"
 node --test "<skill-dir>/scripts/df-restish.integration.test.mjs"
 ~~~
 
-真实 Restish Mock 测试须实际安装指定版本；SKIP 不是通过。真实调用在已授权且只允许目标 origin 的网络环境执行，未通过的场景标 BLOCKED，不启用其他 HTTP Runtime。详细证据矩阵见 [OpenAPI CLI 方案](../../../00-docs/discussions/2026-12-12-openapi-cli-runtime.md)。C06 的 KILL/STOP 和 C08 的残留 remark 不视为业务成功或完整恢复；长任务及业务数据验收归 df-etl-development。
+真实 Restish Mock 测试须实际安装指定版本；SKIP 不是通过。307/308 测试记录 Restish 实际转发行为，属于风险刻画，不代表出站安全准入。真实调用在已授权且只允许目标 origin 的网络环境执行，未通过的场景标 BLOCKED，不启用其他 HTTP Runtime。详细证据矩阵见 [OpenAPI CLI 方案](../../../00-docs/discussions/2026-12-12-openapi-cli-runtime.md)。C06 的 KILL/STOP 和 C08 的残留 remark 不视为业务成功或完整恢复；长任务及业务数据验收归 df-etl-development。
