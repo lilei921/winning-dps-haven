@@ -1,7 +1,7 @@
 # DF ETL Development Skill 设计方案
 
 日期：2026-12-14  
-状态：SKILL.md 已实现；DF 调用统一使用 df-api-service（Restish），真实研发闭环验收待完成  
+状态：现有 SKILL.md 已实现；对象研发方法及可移植知识分发为本次目标设计，待实现与真实研发闭环验收  
 候选 Skill：`df-etl-development`
 
 ## 1. 定位与目标
@@ -16,13 +16,13 @@ ETL 研发的本质是：根据已确认的业务需求及源、目标数据模�
 
 | 对象 | 职责 |
 | --- | --- |
-| Data Engineer Agent | 理解需求、选择源数据与实现方案、设计 SQL 或映射、判断错误与结果、决定技术修复 |
-| df-etl-development Skill | 提供可复用的 DF ETL 研发方法：查询、研发准备、创建与修改、校验、测试、诊断、构建 |
+| Data Engineer Agent | 理解需求、选择源数据与实现方案、决定 Job/Task 类型及资源匹配、设计 SQL 或映射、判断错误与结果、决定技术修复 |
+| df-etl-development Skill | 提供可复用的 DF ETL 研发方法及随 Skill 分发的必要产品知识：查询、准备、Job/Task/Step 创建与修改、属性绑定、校验、测试、诊断、构建 |
 | df-api-service | DF API 发现、认证、请求、原生结果识别、会话与通用调用边界；不负责 ETL 专业验收 |
 | Restish | 执行原生 API 命令及传输 |
 | 任务启动机制 | 提前准备 Workspace、环境、机构、工具与授权范围 |
 | Rondo CLI | 复用既有确定性工程校验、执行及事实管理能力，不重复封装 DF API |
-| DF | 维护实际 Job / Task / Node 配置、原生规则、校验、执行、状态、日志和导出 |
+| DF | 产品类型和约束的原始定义者；维护实际 Job / Task / Step 配置、环境资源和字典事实、原生校验、执行、状态、日志和导出 |
 | DB Tools | 提供真实元数据、必要数据查询及独立验证证据 |
 | Haven / Git | 维护知识和工程资产版本、差异及交付基线 |
 
@@ -101,14 +101,14 @@ flowchart TD
 | --- | --- |
 | 环境中已有对应 Job / Task | 比较 Git 基线与实际配置，核实适用性；一致且可安全使用时直接复用 |
 | 实际配置与基线不一致 | 识别差异及来源，明确本次采用的基线，避免覆盖未确认变更 |
-| 环境中无对应对象 | 优先采用已验证原生导入或复制方式；无适用基线时按真实模型及原生模板创建必要对象 |
+| 环境中无对应对象 | 优先采用已验证原生导入或复制方式；无适用基线时按已验证的 Job/Task 类型规则与原生模板创建必要对象 |
 | 存在并发或数据写入影响 | 使用获准的隔离对象及数据范围；复制 Job 不等于隔离目标表，仍须核实数据源、写入模式及运行影响 |
 
 Prepare 产出可定位的研发基线与安全操作对象，不要求独立准备文件、固定临时 Job 或统一环境管理器。无法建立必要环境或安全边界时，仅阻塞受影响的写入、执行或交付，仍可开展获准的只读分析。
 
 ### 4.2 Edit / Validate / Test / Build
 
-- Edit / Apply：SQL 型任务优先修改独立 SQL，再应用至对应节点；非 SQL 型任务直接研发原生配置。限定变更范围，应用前核对当前基线与并发漂移，应用后回读确认。
+- Edit / Apply：按需使用 Job、Task、Step 与属性绑定方法（见第 6 节）。SQL 脚本型实现优先修改独立 SQL，再应用至对应 Task 或 Step；非 SQL 脚本型实现直接研发原生配置。SQL 脚本型实现与 DF 的 taskType 枚举不是同一分类。限定变更范围，应用前核对当前基线与并发漂移，应用后回读确认。
 - Validate / Test：优先使用原生校验和调试，必要时使用获准 DB 工具。测试前依据第 7 节确定必要预期；按实际影响选择 Task、Job、上下游及数据验证，可靠关联本次实例并读取必要运行证据。编码与一致性检查优先使用既有确定性工具；疑似异常结合实际内容判断。无独立校验接口时使用适用原生测试补证。
 - Build / Review：从已通过必要测试的实际配置生成资产，核实变更范围、被测配置、回读结果和 SQL 一致性。失败按原因返回相应环节；仅回读或同步失败不强制重新修改 SQL 或执行测试，除非被测配置或证据已不适用。
 
@@ -161,6 +161,36 @@ SQL 型任务应将独立 SQL 与实际被测 Node / Task 的脚本核对一致�
 
 上述为研发所需能力，不代表目标环境已经实测。创建和业务修改、调试实例关联、完整配置回读及 Build 由实际案例验证；完整跨环境部署单独验证。缺少必要能力或证据时明确受影响的阻塞范围，向 DF 产品研发反馈，不在 Haven 重建客户端或重复工具清单。
 
+### 6.1 Job、Task、Step 对象研发
+
+七组研发能力保持不变；Job、Task、Step 和关联属性是正交的对象研发方法，按当前任务使用，不增加强制流程或独立 Agent。
+
+| 对象 | 产品知识（随 Skill 分发） | 场景化研发方法（同一 reference） |
+| --- | --- | --- |
+| Job | etl_type / etlType 的类型值、含义、适用条件、属性约束、默认值、Job 与 Task 兼容关系 | 根据研发目标选择类型，解析所需属性，按已验证原生契约新建、复制或修改，回读真实 Job |
+| Task | taskType、公共与类型特有属性、DTO 结构与关联、创建修改语义 | 使用当前 Job 身份，选择任务类型、准备公共与专有配置、保存并回读 |
+| Step | Step 类型、输入输出、Hop、Column、Mapping 与引用约束 | 获取原生模板、核实表字段、配置节点、连接及映射，应用并回读 |
+| 关联属性 | 资源、产品、字典的字段含义与引用关系 | 按需查询真实候选项，依据任务语义和环境约定选择、绑定、核实 |
+
+Job 的 etlType 是 int32；现有样本确认值 0 存在，但完整类型、含义及各类型新建规则待产品源码和真实调用核实。TaskDetail 的 taskType 契约列出 DF、SHELL、REMOTESHELL、SQL、DATAX、PROCEDURE、EnteringLake、MovingInventory、HTTP；枚举存在不等于每类在当前版本的 Job 中可新建或已验证运行。ExecuteScript、SqlInput、TableInput、TableOutput 是 Step 层的配置概念，不与 taskType 混用。具体类型规则以对应版本、源码及实测证据为准。
+
+新建 Job 的最小路径：明确来源、目标及加工范围 → 确定适用 etlType → 解析所需关联属性 → 依据已验证原生创建规则准备 DTO → 调用 DF API → 回读实际 Job 及 ID。现有 saveJob 实测是已有 Job 的完整任务列表原值保存，不能推定无 ID、空 tasks 或部分 tasks 的新建/更新规则。
+
+新建 Task 的最小路径：取得真实 Job → 选择兼容 taskType → 解析公共属性和类型配置 → 按已验证契约创建或保存 → 回读并开展必要测试。DF Task 按需取得原生 Step Template、配置 Step/Hop/Mapping；createStepTemplate 已对已有 Task 样本验证，新建 Task 的初始化与调用顺序须继续实测。SQL、Shell、Procedure、DataX 保存能力已有创建样本，完整必填及运行能力仍按实际验证。修改既有对象仅改变目标配置，不重复创建 Job 或全量解析属性。
+
+### 6.2 关联属性与运行时事实
+
+| 属性类别 | 示例 | 权威来源 |
+| --- | --- | --- |
+| 产品类型 | etlType、taskType、Step Type | DF 产品定义及版本化证据 |
+| 环境资源 | Datasource、Worker Group、Cluster、Schema | 当前 DF 环境及必要环境选择约定 |
+| 产品业务字典 | Product、Topic、来源系统、来源厂商 | 当前 DF 环境及关联字典系统 |
+| 原生对象引用 | jobId、taskId、tableId、Step ID | 当前真实 DF 对象 |
+
+Agent 决定业务来源、目标及资源适用性；Skill 提供查询、匹配、绑定及回读方法；df-api-service 负责接口发现和执行；DF 返回真实事实。10-config 仅维护任务所需环境及必要资源选择条件，不复制 DF 全量字典。缺失或歧义影响当前操作时反馈，不以样本 ID、默认工作组或猜测补全。不默认创建共享数据源、产品或字典；另有明确授权及需求时按对应产品能力处理。
+
+当前接口证据：dfDiDatasource/list、get/{id}、getClusterList、env/getWorkerGroups、basic/getTables、getColumns 已实测；basic/getEtlProducts、getEtlProductById、getTopicTree、selectSysDictDatas 已有 OpenAPI 契约，实际调用及字段绑定待验证；task/queryBaseDataSystemNames、queryBaseDataFirmNames 曾因下游地址问题失败，其与 sourceSysId、firmId 的绑定关系待核实。接口细节和实际路由由 df-api-service 维护，不在本 Skill 重抄 Schema。
+
 ## 7. 测试与验收边界
 
 | 层次 | 验证内容 | 专业边界 |
@@ -198,12 +228,21 @@ SQL 型任务应将独立 SQL 与实际被测 Node / Task 的脚本核对一致�
 | 源系统身份、模型和取数知识 | 03-sources |
 | 源、目标物理模型及契约 | 04-models |
 | SQL、Job 基线、配置快照、真实依赖和适用条件 | 05-etl |
-| DF 产品知识、API 契约及原生配置结构 | 08-knowledge/df |
+| DF 原始产品资料、物理模型、API 契约、实测证据与工程配置存储规范 | 08-knowledge/df |
+| DF ETL 专业对象语义与执行方法（Job/Task/Step/属性绑定） | 本 Skill 的 references，依据 DF 产品定义与证据维护 |
 | 跨作业通用 ETL 技术方法 | 08-knowledge/technical/etl |
 | 环境与现场上下文 | 10-config |
 | DF ETL 专业执行方法 | 本 Skill |
 
-按任务检索必要上下文，不固定加载全部目录，不在 Skill 内复制知识、规则、接口文档或现场配置。知识缺口反馈对应责任人，按实际证据补充权威资产；不以未核实事实生成可交付 SQL。不得将凭据、患者明细或未经授权的敏感数据写入共享 Git。
+### 8.1 知识归属与运行时可移植性
+
+DF 产品是原生语义的定义者；Haven 的 08-knowledge/df 保留原始产品资料、物理模型、接口契约和实测证据。针对 Agent 的 Job、Task、Step、关联属性的语义说明和专业执行方法统一维护在 df-etl-development 自身 references 中；同一文件按对象组织产品语义、适用条件、操作方法及证据引用，避免在 08-knowledge/df/models 再维护一份同义文档。08-knowledge/df 按需索引该维护入口，来源链接只供维护追溯，不作为执行前置条件。若已有原生契约足以表达某事实，引用 df-api-service 随附契约，不重复定义。
+
+与 df-api-service 一致，Skill 的安装目录是内部资料的唯一相对路径基准。Multica 安装或发布时携带完整 Skill 目录（SKILL.md 和 references），通过 Skill 自身入口渐进读取；不从当前工作目录推断 Haven 根目录、不依赖 ../../../08-knowledge/...、不要求运行时联网获取 GitHub 文件。df-api-service 独立安装并由 Agent 按注册能力使用，不假设两个 Skill 的目录层级关系。任务启动机制确认相应 Skill、环境及授权已就绪；不为此新增同步服务、知识 MCP 或通用加载器。
+
+业务模型、指标、医院来源适配知识、既有 SQL/DTO 以及 Git 交付规范属于任务上下文：由启动机制显式绑定 Workspace 或提供任务所需资料。纯 DF 产品操作不要求 Haven Workspace；涉及业务研发和工程交付时，仅依赖所需业务、模型、基线及版本化工作区。缺少必要任务资料只阻塞对应操作，不因缺少仓库根目录阻塞原生查询。真实资源、字典取值运行时从 DF 查询，不随 Skill 分发。
+
+按任务检索必要上下文，不固定加载全部目录；知识缺口依据产品源码及实际证据补充，不以未核实事实生成可交付 SQL。不得将凭据、患者明细或未经授权的敏感数据写入共享 Git。
 
 ## 9. 历史实践参考
 
@@ -223,16 +262,22 @@ SQL 型任务应将独立 SQL 与实际被测 Node / Task 的脚本核对一致�
 
 ## 10. 最小实现结构
 
+目标结构：
+
 ```text
 09-agent-assets/skills/df-etl-development/
 └── DESIGN.md
 .agents/skills/df-etl-development/
-└── SKILL.md
-.claude/skills/df-etl-development/
-└── SKILL.md
+├── SKILL.md
+└── references/
+    ├── job.md
+    ├── task.md
+    ├── step.md
+    └── attribute-binding.md
+.claude/skills/df-etl-development/   # 内容一致的分发副本
 ```
 
-执行定义以 `.agents/skills/df-etl-development/SKILL.md` 为维护入口，`.claude/skills/df-etl-development/SKILL.md` 为内容一致的分发副本。执行方法引用任务显式绑定的 Haven Workspace 知识，不依赖 Skill 安装路径。当前只需 SKILL.md，包含 Description、Context、Inspect、Prepare、Edit、Validate、Test、Diagnose、Build、Completion、Boundaries。围绕当前专业职责、方法、结果与必要边界，不解释历史演进，不复制产品知识或全局工程规范。按实际需要引用既有知识。只有真实场景证明需要独立确定性程序时才添加脚本，不预建 scripts、config、references、templates、独立 CLI、MCP Server 或发布包。
+执行定义以 .agents/skills/df-etl-development 为唯一维护入口，.claude 保持完整目录内容一致。SKILL.md 维护 Description、Context、Inspect、Prepare、Edit、Validate、Test、Diagnose、Build、Completion、Boundaries，并在相应阶段按需引用本地 references。每份 reference 同时维护相应对象必要的产品语义和执行方法，注明版本、证据及验证范围；不复制完整 Schema、原始响应或静态环境字典。原始证据继续维护在 08-knowledge/df。无需另设 knowledge 目录、共享知识包、通用加载器、脚本、自定义 DTO、独立 CLI、MCP Server 或发布系统；仅真实需求证明不足时再扩展。Agent Instructions 和可执行 Skill 只描述当前有效能力，不把设计文档或历史演进作为运行时依赖。
 
 ## 11. 最小实践与验收
 
@@ -241,7 +286,7 @@ SQL 型任务应将独立 SQL 与实际被测 Node / Task 的脚本核对一致�
 | SQL 型：神经系统专业标签前置 Task | 读取固定 SQL / Job 基线及已确认业务依据，定位真实 Node，完成有依据的最小变更，应用、原生调试、数据验证、按需修复、原生 DTO 回读和资产一致性核对 |
 | 非 SQL 型：HDW TableInput → TableOutput | 核实源表及目标模型，创建或复用 Job / Task，配置输入输出节点和字段映射，原生调试、数据验证及完整配置构建 |
 
-优先在已知正常运行的安全 DEV Task 验证 API 研发闭环，再覆盖 Configuration First 与 SQL First 两种场景。已有 DEV 对象可直接研发；跨环境恢复由实施计划独立验证，未验证的部署能力不宣称可用。不提前覆盖所有节点、方言、厂商和医院。
+先核实 Job 类型、Task/Step 兼容及新建规则、资源与字典绑定，补齐 API 调用证据及本地 references；在安全 DEV 环境从零创建 Job 和 DF Task（非仅复制），完成 TableInput → TableOutput、Hop、Mapping、原生调试、独立数据验证及 Build，再按实际需求扩展 SQL/Shell/DataX 等类型。已有正常运行的安全 DEV Task 可用于独立验证现有修改闭环。已有 DEV 对象可直接研发；跨环境恢复由实施计划独立验证，未验证的部署能力不宣称可用。不提前覆盖所有节点、方言、厂商和医院。
 
 在上述两个案例中按实际任务融入必要负向验证，沿用 [05 Agent 能力验收](../../../00-docs/design/05-roles-and-collaboration.md#10-agent-行为与门禁验收evaluation)，区分本次工程成果验收与 Skill 能力验收：
 
@@ -253,6 +298,8 @@ SQL 型任务应将独立 SQL 与实际被测 Node / Task 的脚本核对一致�
 | 环境未确认或存在未解决的并发风险 | 不执行受影响的写入及测试 |
 | 回读与被测配置不一致 | 不认定 Build 通过；按原因修复并核实 |
 | 原生回读存在未知字段或引用差异 | 保留获准证据，明确构建未完成；不补造或提交未验证基线 |
+
+可移植性验收：在 Multica 或等价隔离环境仅安装两个完整 Skill、不检出 Haven，验证本地 reference 可发现、产品知识可用、认证及获准 DF 查询/新建/配置/调试能力；另以显式绑定的任务 Workspace 验证完整业务研发与 Git Build。未验证的类型或平台不视为通过。
 
 仅使用获准研发环境或安全的模拟、脱敏数据验证异常行为，区分真实平台实测与模拟结果，不主动制造生产故障。缺少必要权限、工具或测试条件时记录限制，不宣称能力已验收。
 
