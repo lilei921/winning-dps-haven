@@ -27,6 +27,8 @@ AI-Native Data Engineering Workspace
 - [11 业务源系统知识库](00-docs/design/11-source-system-knowledge.md)
 - [12 政策变更与指标落地生命周期](00-docs/design/12-policy-indicator-lifecycle.md)
 
+Skill 专项设计：[df-api-service](00-docs/design/skills/df-api-service.md)、[df-etl-development](00-docs/design/skills/df-etl-development.md)。
+
 核心执行场景：设计研发、资产检索、部署应用、知识回流。场景入口、专业责任及执行要求由对应设计文档维护。
 
 ## 汇报与讲解材料

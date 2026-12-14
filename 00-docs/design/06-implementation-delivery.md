@@ -240,7 +240,7 @@ flowchart TD
 
 ### 5.3 现场适配与调试
 
-部署工作区（Deployment Workspace）隔离固定共享基线、必要参数绑定、差异适配及待部署资产。优先复用现有获准 Workspace、Git 基线及按需实施分支；无适配时直接引用固定版本，不复制整套资产。使用 DF、BI 等已验证原生能力导入、创建、配置、调试；ETL 研发缺口复用 [df-etl-development](../../09-agent-assets/skills/df-etl-development/DESIGN.md)，不重复研发方法。实际目标与执行环境按任务分别明确，授权发布后复验实际部署版本及结果。
+部署工作区（Deployment Workspace）隔离固定共享基线、必要参数绑定、差异适配及待部署资产。优先复用现有获准 Workspace、Git 基线及按需实施分支；无适配时直接引用固定版本，不复制整套资产。使用 DF、BI 等已验证原生能力导入、创建、配置、调试；ETL 研发缺口复用 [df-etl-development](skills/df-etl-development.md)，不重复研发方法。实际目标与执行环境按任务分别明确，授权发布后复验实际部署版本及结果。
 
 | 步骤 | 必要操作与证据 |
 | --- | --- |

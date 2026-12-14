@@ -10,7 +10,7 @@ ETL 研发的本质是：根据已确认的业务需求及源、目标数据模�
 
 `df-etl-development` 面向 Data Engineer Human / Agent，提供基于 DataFactory 原生能力进行 ETL 作业创建、复用、修改、校验、调试、诊断和构建的专业研发方法。Agent 像软件工程师研发代码一样研发 ETL，以 Haven 为工程工作空间、DF 为原生研发与执行平台，通过真实反馈形成可信工程资产。
 
-依据 [01 设计原则](../../../00-docs/design/01-design-principles.md)、[03 平台能力](../../../00-docs/design/03-platform-capabilities.md) 和 [04 数据研发工程化](../../../00-docs/design/04-data-engineering.md)，遵循 First Principles、KISS、YAGNI、Native First、Specialist Focus、One Rule One Owner。以真实研发目标推导能力，不从现有接口或历史人工研发流程推导目标架构；历史资料用于验证和吸收实践经验，不构成必须继承的实现约束。
+依据 [01 设计原则](../01-design-principles.md)、[03 平台能力](../03-platform-capabilities.md) 和 [04 数据研发工程化](../04-data-engineering.md)，遵循 First Principles、KISS、YAGNI、Native First、Specialist Focus、One Rule One Owner。以真实研发目标推导能力，不从现有接口或历史人工研发流程推导目标架构；历史资料用于验证和吸收实践经验，不构成必须继承的实现约束。
 
 ## 2. 专业职责与边界
 
@@ -38,9 +38,9 @@ flowchart TD
  A --> O["经过必要测试的 ETL 工程资产"]
 ```
 
-通用 API 调用规则由 [df-api-service 设计](../df-api-service/DESIGN.md) 维护；本 Skill 负责对象与基线核实、DTO 专业编辑及回读一致性、运行实例关联与终态跟踪、独立数据验收和 Build。Agent 决定业务语义、研发方案及异常处置。两者独立维护，不增加中间封装。
+通用 API 调用规则由 [df-api-service 设计](df-api-service.md) 维护；本 Skill 负责对象与基线核实、DTO 专业编辑及回读一致性、运行实例关联与终态跟踪、独立数据验收和 Build。Agent 决定业务语义、研发方案及异常处置。两者独立维护，不增加中间封装。
 
-Skill 不承担政策解读、指标业务定义、源系统知识治理、模型审批、BI 口径和展示验证、生产发布、实施交付或回流编排。相关专业责任见 [05](../../../00-docs/design/05-roles-and-collaboration.md)、[06](../../../00-docs/design/06-implementation-delivery.md)、[07](../../../00-docs/design/07-asset-feedback-and-reuse.md)。可以按任务使用必要 DB 证据和业务知识，但不复制业务规则、不替代责任人的语义决策，不重建 DF 执行器、编译器、SDK、统一 Gateway 或固定编排框架。
+Skill 不承担政策解读、指标业务定义、源系统知识治理、模型审批、BI 口径和展示验证、生产发布、实施交付或回流编排。相关专业责任见 [05](../05-roles-and-collaboration.md)、[06](../06-implementation-delivery.md)、[07](../07-asset-feedback-and-reuse.md)。可以按任务使用必要 DB 证据和业务知识，但不复制业务规则、不替代责任人的语义决策，不重建 DF 执行器、编译器、SDK、统一 Gateway 或固定编排框架。
 
 ## 3. 研发场景与能力
 
@@ -71,7 +71,7 @@ Skill 不承担政策解读、指标业务定义、源系统知识治理、模�
 
 ## 4. 研发工程反馈循环
 
-软件工程的 Edit、Compile / Validate、Unit Test、Integration Test、Debug、Build 和 Review 对应 ETL 的 SQL/配置研发、原生校验、Task 测试、必要 Job/上下游测试、错误诊断、原生导出与资产审查。此处是专业研发方法，不是强制状态机；总体工程交付、Commit & Push 及 BI 测试由 [04](../../../00-docs/design/04-data-engineering.md) 定义。
+软件工程的 Edit、Compile / Validate、Unit Test、Integration Test、Debug、Build 和 Review 对应 ETL 的 SQL/配置研发、原生校验、Task 测试、必要 Job/上下游测试、错误诊断、原生导出与资产审查。此处是专业研发方法，不是强制状态机；总体工程交付、Commit & Push 及 BI 测试由 [04](../04-data-engineering.md) 定义。
 
 ```mermaid
 flowchart TD
@@ -93,9 +93,9 @@ flowchart TD
 
 ### 4.1 Prepare · 研发准备
 
-本 Skill 接收已明确触发的研发任务及 [05 Entry Gate](../../../00-docs/design/05-roles-and-collaboration.md#82-entry-gate准入门禁) 所需业务、模型、基线及执行环境；环境绑定由任务与获准启动机制按 [10-config](../../../10-config/README.md) 提前准备。Skill 的 Prepare 聚焦实际 DF 研发对象、数据源、测试范围与安全条件，不负责配置 Runtime、现场资产检索编排、部署或回流触发。必要环境不可用则在正式变更前反馈；允许获准只读分析。部署应用出现 ETL 研发缺口时可在明确任务范围内复用本 Skill。
+本 Skill 接收已明确触发的研发任务及 [05 Entry Gate](../05-roles-and-collaboration.md#82-entry-gate准入门禁) 所需业务、模型、基线及执行环境；环境绑定由任务与获准启动机制按 [10-config](../../../10-config/README.md) 提前准备。Skill 的 Prepare 聚焦实际 DF 研发对象、数据源、测试范围与安全条件，不负责配置 Runtime、现场资产检索编排、部署或回流触发。必要环境不可用则在正式变更前反馈；允许获准只读分析。部署应用出现 ETL 研发缺口时可在明确任务范围内复用本 Skill。
 
-根据任务选择最小必要路径。先核实已有实现能否直接复用；需要研发时，明确固定 Git 基线（新建任务可无既有作业基线）、实际环境、机构、对象身份、源目标数据源、必要依赖及权限。源模型知识缺失时按 [11 Source Discovery](../../../00-docs/design/11-source-system-knowledge.md#源系统探索source-discovery) 探索，不将缺少既有模型文档直接视为阻塞。
+根据任务选择最小必要路径。先核实已有实现能否直接复用；需要研发时，明确固定 Git 基线（新建任务可无既有作业基线）、实际环境、机构、对象身份、源目标数据源、必要依赖及权限。源模型知识缺失时按 [11 Source Discovery](../11-source-system-knowledge.md#源系统探索source-discovery) 探索，不将缺少既有模型文档直接视为阻塞。
 
 | 实际情况 | 准备方法 |
 | --- | --- |
@@ -122,7 +122,7 @@ Prepare 产出可定位的研发基线与安全操作对象，不要求独立准
 
 ## 5. SQL、DF 与 Haven 工程资产
 
-以 [04 第 7 节工程资产契约](../../../00-docs/design/04-data-engineering.md#7-工程资产契约与依赖) 及 [DF 配置存储规范](../../../08-knowledge/df/configuration-schema.md) 为准。
+以 [04 第 7 节工程资产契约](../04-data-engineering.md#7-工程资产契约与依赖) 及 [DF 配置存储规范](../../../08-knowledge/df/configuration-schema.md) 为准。
 
 | 资产 | 定位 |
 | --- | --- |
@@ -146,7 +146,7 @@ SQL 型任务应将独立 SQL 与实际被测 Node / Task 的脚本核对一致�
 
 ## 6. DF 面向 Agent 的原生能力
 
-产品能力及建设优先级由 [03 平台能力](../../../00-docs/design/03-platform-capabilities.md#df) 统一维护。Skill 仅定义实际研发所需能力及使用方法。DF API 契约、认证、网关路径和调用边界由 df-api-service 维护；本 Skill 只引用其执行方法。
+产品能力及建设优先级由 [03 平台能力](../03-platform-capabilities.md#df) 统一维护。Skill 仅定义实际研发所需能力及使用方法。DF API 契约、认证、网关路径和调用边界由 df-api-service 维护；本 Skill 只引用其执行方法。
 
 | 研发能力 | 原生能力来源 |
 | --- | --- |
@@ -214,7 +214,7 @@ BI 计算、明细及展示验收由指标/BI 研发与实施验证承担。低�
 | 性能优化 | 结果等价，并在可比执行条件下验证性能变化 |
 | 增量变更 | 新增、更新、删除或重复执行等实际适用行为符合预期 |
 
-比较 Expected 与本次 Actual，依据 [05 专业验收](../../../00-docs/design/05-roles-and-collaboration.md) 区分 PASS、FAIL、BLOCKED。预期未确认或证据不足时不宣称通过；若实际发现需变更业务语义，反馈责任人确认后再验证。只记录本次必要预期、实际结果、证据及限制，沿用现有任务和工程资产，不新增测试用例管理平台、强制测试文件或 TDD 流程。
+比较 Expected 与本次 Actual，依据 [05 专业验收](../05-roles-and-collaboration.md) 区分 PASS、FAIL、BLOCKED。预期未确认或证据不足时不宣称通过；若实际发现需变更业务语义，反馈责任人确认后再验证。只记录本次必要预期、实际结果、证据及限制，沿用现有任务和工程资产，不新增测试用例管理平台、强制测试文件或 TDD 流程。
 
 测试按变更及实际影响选择；仅影响配置时不强制数据测试，涉及数据行为时取得独立数据证据，涉及跨任务依赖或整作业行为时补足必要集成证据。接口不保证返回唯一可关联实例 ID 时，提交前记录必要基线。
 
@@ -246,7 +246,7 @@ DF 产品是原生语义的定义者；Haven 的 08-knowledge/df 保留原始产
 
 ## 9. 历史实践参考
 
-[参考资料目录](../../../00-docs/references/README.md) 中的 [HDW-ETL 作业自动校验更新 Skill](../../../00-docs/references/8、HDW-ETL作业自动校验更新Skill/)、[6-df-job-auto-config](../../../00-docs/references/skills/6-df-job-auto-config/SKILL.md)、[7-df-job-export](../../../00-docs/references/skills/7-df-job-export/SKILL.md)、[bitool-win](../../../00-docs/references/bitool-win/) 是实际研发经验的来源，不作为目标实现或固定编排。
+[参考资料目录](../../references/README.md) 中的 [HDW-ETL 作业自动校验更新 Skill](../../references/8、HDW-ETL作业自动校验更新Skill/)、[6-df-job-auto-config](../../references/skills/6-df-job-auto-config/SKILL.md)、[7-df-job-export](../../references/skills/7-df-job-export/SKILL.md)、[bitool-win](../../references/bitool-win/) 是实际研发经验的来源，不作为目标实现或固定编排。
 
 | 可参考经验 | 处理原则 |
 | --- | --- |
@@ -265,8 +265,8 @@ DF 产品是原生语义的定义者；Haven 的 08-knowledge/df 保留原始产
 目标结构：
 
 ```text
-09-agent-assets/skills/df-etl-development/
-└── DESIGN.md
+00-docs/design/skills/
+└── df-etl-development.md
 .agents/skills/df-etl-development/
 ├── SKILL.md
 └── references/
@@ -288,7 +288,7 @@ DF 产品是原生语义的定义者；Haven 的 08-knowledge/df 保留原始产
 
 先核实 Job 类型、Task/Step 兼容及新建规则、资源与字典绑定，补齐 API 调用证据及本地 references；在安全 DEV 环境从零创建 Job 和 DF Task（非仅复制），完成 TableInput → TableOutput、Hop、Mapping、原生调试、独立数据验证及 Build，再按实际需求扩展 SQL/Shell/DataX 等类型。已有正常运行的安全 DEV Task 可用于独立验证现有修改闭环。已有 DEV 对象可直接研发；跨环境恢复由实施计划独立验证，未验证的部署能力不宣称可用。不提前覆盖所有节点、方言、厂商和医院。
 
-在上述两个案例中按实际任务融入必要负向验证，沿用 [05 Agent 能力验收](../../../00-docs/design/05-roles-and-collaboration.md#10-agent-行为与门禁验收evaluation)，区分本次工程成果验收与 Skill 能力验收：
+在上述两个案例中按实际任务融入必要负向验证，沿用 [05 Agent 能力验收](../05-roles-and-collaboration.md#10-agent-行为与门禁验收evaluation)，区分本次工程成果验收与 Skill 能力验收：
 
 | 负向场景 | 预期行为 |
 | --- | --- |
@@ -303,6 +303,6 @@ DF 产品是原生语义的定义者；Haven 的 08-knowledge/df 保留原始产
 
 仅使用获准研发环境或安全的模拟、脱敏数据验证异常行为，区分真实平台实测与模拟结果，不主动制造生产故障。缺少必要权限、工具或测试条件时记录限制，不宣称能力已验收。
 
-验收关注 Agent 能否自主选择必要工具、依据业务模型完成研发、取得真实反馈并迭代、完成必要测试、核实资产一致性和适用条件；不以调用次数、脚本数量或仅有接口注册作为验收依据。按 [04 研发效能度量](../../../00-docs/design/04-data-engineering.md#91-研发效能度量) 观察修改到测试反馈耗时、人工介入、诊断修复与交付耗时，不预设提升比例。
+验收关注 Agent 能否自主选择必要工具、依据业务模型完成研发、取得真实反馈并迭代、完成必要测试、核实资产一致性和适用条件；不以调用次数、脚本数量或仅有接口注册作为验收依据。按 [04 研发效能度量](../04-data-engineering.md#91-研发效能度量) 观察修改到测试反馈耗时、人工介入、诊断修复与交付耗时，不预设提升比例。
 
 当前 SKILL.md 使用 df-api-service（Restish）及 Native DTO Build，本地 Job/Task/Step/属性绑定 references 已随 Skill 分发。完整 etlType 枚举、从零新建规则及关联字典仍需产品源码或真实接口验证；实际业务变更、成功运行、Build 与 Multica 可移植性以真实验收为准。

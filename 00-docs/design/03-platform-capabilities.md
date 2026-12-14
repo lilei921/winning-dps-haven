@@ -72,7 +72,7 @@ flowchart TD
 
 | 能力 | 仓库事实及证据 | 仍需验证 |
 | --- | --- | --- |
-| DF 原生 API | [实测调用](../../08-knowledge/df/api/README.md)、[OpenAPI 契约](../../08-knowledge/df/integration-openapi/README.md)；已观察 Job/Task 查询、原值保存及回读、测试提交与失败日志；[研发 Skill](../../09-agent-assets/skills/df-etl-development/DESIGN.md) 的 API 迁移待验证 | 非交互认证、目标环境绑定、业务修改后的成功运行和验数、完整参数与调度采集、Native DTO 跨环境部署；接口声明不代表可用 |
+| DF 原生 API | [实测调用](../../08-knowledge/df/api/README.md)、[OpenAPI 契约](../../08-knowledge/df/integration-openapi/README.md)；已观察 Job/Task 查询、原值保存及回读、测试提交与失败日志；[研发 Skill](skills/df-etl-development.md) 的 API 迁移待验证 | 非交互认证、目标环境绑定、业务修改后的成功运行和验数、完整参数与调度采集、Native DTO 跨环境部署；接口声明不代表可用 |
 | WxP MCP | [WxP 查询知识与采集记录](../../08-knowledge/wxp-mcp/README.md) 涵盖 WiNEX HIS、病案、护理文书、EMR 模型发现 | 具体模型适用性、实际数据库字段与语义，模块枚举缺口 |
 | BI | [BI 产品知识](../../08-knowledge/bi/README.md) 及本设计的目标能力 | 实际配置修改、计算、明细、筛选与画布查询、导出能力及权限 |
 | 知识图谱 | [协同讨论](../discussions/transcripts/29-2026-12-03-reef-knowledge-graph-platform-integration.html) 中对功能资料的分析 | 可独立调用能力、真实 API/MCP、固定版本引用与受控入图 |
