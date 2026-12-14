@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | [policy-pdf-parser](policy-pdf-parser/SKILL.md) | 大型政策专题拆分、忠实转换、原文定位、7 列提取、指标级解读与差异 | 候选 Skill，已有 SKILL.md，待真实任务验证 |
 | [df-api-service](df-api-service/DESIGN.md) | 基于 OpenAPI 和 Restish 的 DF 通用 API 调用方法、认证、机构上下文和原生结果 | Restish 唯一 Runtime 已切换；真实环境验收待完成 |
-| [df-etl-development](df-etl-development/DESIGN.md)（[执行定义](../../.agents/skills/df-etl-development/SKILL.md)） | 基于 DF 原生能力的 ETL 创建、复用、修改、校验、调试、诊断及构建 | SKILL.md 已实现并分发，真实研发闭环验收待完成 |
+| [df-etl-development](df-etl-development/DESIGN.md)（[执行定义](../../.agents/skills/df-etl-development/SKILL.md)） | 基于 DF 原生能力的 ETL 创建、复用、修改、校验、调试、诊断及构建 | SKILL.md 与本地对象研发 references 已实现并分发，真实研发闭环及 Multica 验收待完成 |
 
 ## 历史参考
 

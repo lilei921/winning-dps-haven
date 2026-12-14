@@ -17,6 +17,19 @@ basic 与 task 是不同控制器；以下 Path 已包含控制器名称。查�
 | POST | task/queryBaseDataSystemNames | read | Query orgId，无 Body | 样本内部错误，下游地址缺 URL scheme，根因未确认 | query-base-data-system-names |
 | POST | task/queryBaseDataFirmNames | read | Query orgId，无 Body | 样本内部错误，下游地址缺 URL scheme，根因未确认 | query-base-data-firm-names |
 
+## 产品、主题及系统字典（仅契约）
+
+以下操作在内置集成 OpenAPI 3.2.1 的 /api/v1/basic 下声明；未逐项实测网关路径、请求最小字段及业务返回值。按实际环境确认，不直接将上述已实测前缀视为新操作已验证。
+
+| Method | Path（契约） | 请求模型 | 响应模型 |
+|---|---|---|---|
+| POST | /api/v1/basic/getEtlProducts | Body EtlProduct | WinMvcResponseListEtlProduct |
+| POST | /api/v1/basic/getEtlProductById | Query id（int64，必需） | WinMvcResponseEtlProduct |
+| POST | /api/v1/basic/getTopicTree | Body object（additionalProperties string，必需） | WinMvcResponseListEtlTopicTreeVo |
+| POST | /api/v1/basic/selectSysDictDatas | Body SysDictData（必需） | WinMvcResponseListSysDictData |
+
+这些是候选发现接口，不代表所有筛选条件、读取副作用或字典字段绑定已验证。来源系统、厂商两个 queryBaseData 接口的失败样本不能证明其与 Job.sourceSysId/firmId 的实际对应。按目标版本核实。
+
 值映射查询关联：queryPlat.data[].sysId → queryPlatDomain；queryPlatDomain.data[].codeSystemId 与平台系统 ID → queryDomainList 的 codeSystemId、thirdSysId。以真实业务配置核实组合，不将空数组解释为不存在映射。
 
 来源记录对应 [README](README.md) 中的实测证据目录；字段定义按目标版本核对内置契约。除明确说明外，不将样本视为最小必填集合或跨版本保证。

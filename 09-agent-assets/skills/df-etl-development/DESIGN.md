@@ -1,7 +1,7 @@
 # DF ETL Development Skill 设计方案
 
 日期：2026-12-14  
-状态：现有 SKILL.md 已实现；对象研发方法及可移植知识分发为本次目标设计，待实现与真实研发闭环验收  
+状态：SKILL.md、四个本地 references 及双目录分发已实现；产品类型与从零创建证据补齐、Multica 与真实研发闭环验收待完成  
 候选 Skill：`df-etl-development`
 
 ## 1. 定位与目标
@@ -305,4 +305,4 @@ DF 产品是原生语义的定义者；Haven 的 08-knowledge/df 保留原始产
 
 验收关注 Agent 能否自主选择必要工具、依据业务模型完成研发、取得真实反馈并迭代、完成必要测试、核实资产一致性和适用条件；不以调用次数、脚本数量或仅有接口注册作为验收依据。按 [04 研发效能度量](../../../00-docs/design/04-data-engineering.md#91-研发效能度量) 观察修改到测试反馈耗时、人工介入、诊断修复与交付耗时，不预设提升比例。
 
-当前 SKILL.md 使用 df-api-service（Restish）及 Native DTO Build；实际业务变更、成功运行和 Build 仍须以本次真实研发闭环证据验收。
+当前 SKILL.md 使用 df-api-service（Restish）及 Native DTO Build，本地 Job/Task/Step/属性绑定 references 已随 Skill 分发。完整 etlType 枚举、从零新建规则及关联字典仍需产品源码或真实接口验证；实际业务变更、成功运行、Build 与 Multica 可移植性以真实验收为准。

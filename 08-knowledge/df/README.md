@@ -4,6 +4,7 @@ DF 是 Haven 核心支撑平台。本目录维护产品专有知识，包括功�
 
 ## 资料归属
 
+- 面向 Agent 的 Job、Task、Step 与关联属性语义及研发方法，统一维护在 [df-etl-development references](../../.agents/skills/df-etl-development/references/)，随完整 Skill 分发；本目录保留原始证据，不重复维护同义文档。
 - [references/](references/)：获准保存的 DF 原始设计、数据库及 MCP 文档。
 - [models/](models/)：DF 产品内部表结构、对象关系、字段语义等元数据知识，不是 HDW/ODR 模型。
 - [api/](api/)：DF API 真实请求、响应、调用顺序及实测行为。
