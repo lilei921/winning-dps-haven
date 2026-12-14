@@ -2,13 +2,13 @@
 
 已实测网关路径前缀：`/dataintegration/api/v1/task/`。下表 Path 为此前缀下的相对路径，调用时拼成完整 Path。
 
-Job 来自 [job](job.md)。完整 Task 指 getTaskDetail.data，而非整个响应信封。任务步骤为 stepList[]，连接为 hopList[]；保留原生字段、类型、映射、关系及未知字段。测试执行可能读取或写入真实业务数据。
+Job 来自 [job](job.md)。完整 Task 指 getTaskDetail.data，而非整个响应信封。任务步骤为 stepList[]，连接为 hopList[]。测试执行可能读取或写入真实业务数据。
 
 | Method | Path | effect | 请求（已观察的组合） | 响应与已知边界 | 来源记录 |
 |---|---|---|---|---|---|
 | POST | getTaskDetails | read | Body 为 pageEtlJob.data[] 单条完整 Job | data 为任务数组；仅 id 或 id+orgId、单条任务对象曾失败，树节点字段不是已验证必需项 | get-task-details |
 | POST | getTaskDetail | read | Body 为 getTaskDetails.data[] 单条 Task，或 getScheduleJob.data.scheduleTasks[].task | data 完整集成任务（stepList、hopList）；不能误传调度任务 ID 或外层对象；仅 ID 未验证 | get-task-detail |
-| POST | saveTaskDf | write | Body 为完整 Task | data 保存后 Task；原值保存亦可改变时间和步骤字段 ID，重新查询确认 | save-task-df |
+| POST | saveTaskDf | write | Body 为完整 Task | data 保存后 Task；已有完整对象保存已验证，独立新建未验证；原值保存亦可改变时间和步骤字段 ID | save-task-df |
 | POST | saveTaskSql | write | Query orgId；Body 新建 Task，operateType=ADD，jobId、orgId、taskType、taskName、目标数据源、schemaName、tableName 及 taskSql | 补表名后创建成功；taskSql.sqlScript 是样本脚本字段，顶层 taskDetail 可能是提示文本 | save-task-sql |
 | POST | saveTaskShell | write | 同新建 Task 基础字段，类型特有 taskShell | 补表名后创建成功；传入 taskShell.shellScript 未体现为可执行脚本，调试显式使用 taskDetail | save-task-shell |
 | POST | saveTaskProcedure | write | 同新建 Task 基础字段及 Procedure 配置 | 补表名后创建成功，运行未验证 | save-task-procedure |
@@ -38,6 +38,6 @@ Job 来自 [job](job.md)。完整 Task 指 getTaskDetail.data，而非整个响�
 - Task 的 id、jobId、orgId、tableId、taskType、type、stepList、hopList 等取自真实对象；步骤中的 columns、joins、mappings、table 等按原生结构处理。lookup、locations 在样本中为字符串（后者可含 JSON 文本），不能擅自改成 boolean/object。
 - 四种新建非 DF 任务均在补充真实目标 tableName 后成功；同隔离作业去掉 tableName 并改名对照均失败 10001。提示表名是关键缺口，但服务端异常点未证实，不能视为完整最小字段定义。
 - previewExecute → preview：使用有效 key 轮询；已观察 jobSubmitState=SUBMITTED、doneState=true、doneWithNoSuccess=false、data.data 返回数据行。提交状态不是预览终态。预览数据按敏感业务数据处理。
-- 测试前后用 [log](log.md) 查询实例及日志；不把提交成功当作运行成功。
+- 实例与日志查询见 [log](log.md)；提交响应不代表运行终态。
 
 来源记录对应 [README](README.md) 中的实测证据目录；字段定义按目标版本核对内置契约。除明确说明外，不将样本视为最小必填集合或跨版本保证。

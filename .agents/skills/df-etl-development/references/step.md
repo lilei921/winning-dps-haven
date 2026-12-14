@@ -2,18 +2,16 @@
 
 ## 对象与类型
 
-DF Task 的完整配置以 stepList（步骤）与 hopList（连接）承载。Step 通过 id、orgId、jobId、taskId 标识归属；Hop 的 fromStepId、toStepId 引用步骤。columns、joins、mappings、table、attributes 及类型特有对象共同表达数据转换关系，不是仅凭节点名称或画布位置即可恢复。
+TaskDfDto 的 stepList 保存步骤，hopList 通过 fromStepId、toStepId 连接步骤。columns、joins、mappings、table、attributes 及实际类型属性共同表达转换关系。原生模板通过 createStepTemplate 获取；下表为已观察类型，不是完整兼容矩阵。
 
-2026-12-11 createStepTemplate 对已有 Task 返回 15 个模板，以下为样本中的原生 stepType 和页面名称，不是跨版本完整类型枚举或 Job 兼容矩阵。
-
-| stepType | 样本名称 |
+| stepType | 名称 |
 | --- | --- |
 | TableInput | 库表输入 |
 | TableOutput | 库表输出 |
 | TableJoin | 库表合并 |
 | Messages | 消息源 |
 | SqlInput | 脚本输入 |
-| KafaInputs | kafka输入 |
+| KafaInputs | Kafka输入 |
 | EsOutput | Es输出 |
 | ExecuteScript | 执行脚本 |
 | TableMigrate | 库表迁移 |
@@ -24,16 +22,24 @@ DF Task 的完整配置以 stepList（步骤）与 hopList（连接）承载。S
 | FlinkScript | Flink脚本 |
 | FlinkSql | FlinkSQL |
 
-保留实际拼写（如 KafaInputs），不自行修正原生类型值。Step 的 EnteringLake/MovingInventory 与 Task 的同名枚举不能混用。
+保留原生类型拼写；不混用 Task 同名枚举。
 
-## 配置方法
+## 通用节点方法
 
-1. 核实目标 Task 与加工需求，选择适用 Step；通过 df-api-service 获取原生模板，或复用适用且已验证的完整节点配置。模板样本 stepCode 为 null；不能据此推定持久化 ID、code 或默认值的初始化机制。新 Task 的模板调用时机须按 [Task](task.md) 确认。
-2. 按 [属性绑定](attribute-binding.md) 核实源/目标数据源、Schema、Table、Column。TableInput/SqlInput 关注实际输入表、SQL、过滤、增量及字段；TableOutput 关注实际目标、写入方式及字段映射；TableJoin 依据关联键、粒度与基数配置 joins；ExecuteScript 按实际脚本字段与执行上下文配置。不要套用不相关节点的属性。
-3. 按真实原生配置建立 Step 与 Hop 引用、字段和 Mapping；核实方向、输入输出、类型及业务含义。按需通过 reloadTaskTable、reloadTaskStep 或 generateMapping 取得原生结果，重新核实映射及影响；这些操作的持久化副作用以实际证据及 df-api-service 为准，不默认只读、不假定自动映射正确。
-4. 在修改既有 DF Task 时保留完整 stepList、hopList 和未变更配置；仅改受影响的节点、字段、连线。原生保存后回读，按节点身份及引用关系比较，不依赖列表顺序；列 ID 可能被服务端重建，结合所属节点、字段、引用及真实变化核实，不盲目忽略 ID。
-5. TableInput → TableOutput 的新建路径：确认 Job/Task 创建及模板初始化机制 → 解析源目标物理元数据 → 配置两个节点、Hop 与 Mapping → 原生保存及回读 → 按 SKILL.md 调试与数据验收。当前完整已有 DF Task 的保存及测试有证据，独立从零创建这条链路仍需验证。
+1. 获取当前完整 DF Task 和适用原生模板（createStepTemplate 已确认接受已有 Task 摘要）；新 Task 的初始化见 [Task](task.md)。模板不等于持久化节点，不从模板猜 ID 或 stepCode。
+2. 按 [属性绑定](attribute-binding.md) 确认资源及物理表字段。按需调用 reloadTaskTable（输入节点）、reloadTaskStep（目标步骤）或 generateMapping（完整 Task），使用实际返回对象；调用条件与副作用由 df-api-service 维护，每次配置操作使用 SKILL.md Validate。
+3. 按实际节点身份配置 hopList 的 fromStepId/toStepId；检查 Mapping 的 sourceStepId、sourceTableId、sourceColumnName、targetTableId、targetColumnName 等实际引用是否对应有效节点和字段；核实类型、转换及业务含义，不以自动映射代替专业判断。
+4. 在完整 DF Task 中使用 saveTaskDf；配置回读按节点身份及连线、映射关系比较。列 ID 可能被服务端重建，核实其引用语义，不按列表顺序或简单条数判定。
 
-## 依据与适用范围
+## 常用研发场景
 
-集成 OpenAPI 3.2.1；2026-12-11 实测 create-step-template/response.json、get-task-detail、save-task-df、reload-task-step、reload-task-table、generate-mapping、test-df-task（Haven 08-knowledge/df/api 同名证据目录，维护追溯）。原生模板发现、请求、响应及副作用由 df-api-service 维护。
+| 场景 | 具体方法与检查 |
+| --- | --- |
+| TableInput → TableOutput | 从模板或适用现有节点取得输入输出对象；绑定 datasourceId、schemaName、tableName 与实际表字段，按实际元数据更新 table/columns；根据原生身份配置 Hop，建立输出 mappings，核实目标写入方式、字段覆盖、主键、增量与空值处理。完整已有 Task 保存和调试有证据；两节点从零初始化尚需确认。 |
+| SqlInput → TableOutput | 确认实际 SqlInput 对象的脚本字段、执行数据源与参数（原生 Step 声明 sqlScript）；按需用 previewTaskSql 取得实际 SQL 输出元数据，注意 SQL 执行副作用。根据结果列设计输出映射和 Hop，核实别名、类型及过滤逻辑；独立新建及完整链路按目标版本验证。 |
+| ExecuteScript | 定位实际 ExecuteScript 节点，核实 sqlScript、执行数据源、Schema、参数及上下游顺序；保持现有连接，按 SQL 实际副作用选择测试与结果验证，不强制增加 TableOutput 或映射。新建节点初始化按目标版本确认。 |
+| TableJoin（按需） | 根据已确认的关联键、粒度、基数设计 joins，检查连接方向、重复与缺失记录风险。 |
+
+独立 SQL 资产维护、保存前后校验和测试依 SKILL.md；原生接口参数及响应不在此重复。
+
+依据：集成 OpenAPI 3.2.1、Haven 08-knowledge/df/api 的 create-step-template、get-task-detail、save-task-df、reload-task-step、reload-task-table、generate-mapping、preview-task-sql 等证据；仅用于维护追溯。
