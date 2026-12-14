@@ -20,7 +20,7 @@ function run(script, args, env) {
     child.on('close', code => resolve({ code, stdout: Buffer.concat(out), stderr: Buffer.concat(err) }));
   });
 }
-test('官方 Restish 2.3.0：认证、机构、只读请求与原始响应', { timeout: 120000,
+test('官方 Restish 2.3.0：认证、机构、生成的读写命令、Frame 原生 HTTP 与原始响应', { timeout: 120000,
   skip: version.status !== 0 || !/\bv?2\.3\.0\b/.test(version.stdout ?? '') ? '需要安装官方 Restish 2.3.0' : false }, async t => {
   const dir = await mkdtemp(path.join(tmpdir(), 'df-restish-integration-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
@@ -36,7 +36,7 @@ test('官方 Restish 2.3.0：认证、机构、只读请求与原始响应', { t
       res.end(JSON.stringify({ success: true, data: [{ dataId: orgId }] }));
     else if (req.url === '/portalService/portal/login/userLogin')
       res.end(JSON.stringify({ success: true, data: { portal_accessToken: 'synthetic-token' } }));
-    else if (req.url?.startsWith('/dataintegration/api/v1/job/pageEtlJob?')) res.end(response);
+    else if (req.url?.startsWith('/dataintegration/api/v1/job/pageEtlJob?') || req.url?.startsWith('/dataintegration/api/v1/job/saveJob') || req.url === '/portalService/dfDiDatasource/get/123') res.end(response);
     else { res.statusCode = 404; res.end('{}'); }
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -51,17 +51,29 @@ test('官方 Restish 2.3.0：认证、机构、只读请求与原始响应', { t
   t.after(() => run('df-auth.mjs', ['logout', cfg], env));
   const body = path.join(dir, 'body.json'), output = path.join(dir, 'response.json');
   await writeFile(body, '{"pageNum":1,"pageSize":10,"model":{"id":9223372036854775807}}');
-  const denied = await run('df-read.mjs', [cfg, 'save-job', body, output], env);
-  assert.notEqual(denied.code, 0);
-  const read = await run('df-read.mjs', [cfg, 'page-etl-job', body, output], env);
+  const read = await run('df-call.mjs', [cfg, 'read', body, output, '--', 'df-integration', 'page-etl-job', orgId], env);
   assert.equal(read.code, 0, read.stderr.toString());
   assert.deepEqual(await readFile(output), response);
-  assert.equal(requests.length, 3);
-  assert.ok(requests.every(req => req.method === 'POST'));
+  const writeOutput = path.join(dir, 'save.json');
+  // 当前完整契约的必填参数以原生 Help 为准；saveJob 需要 orgId Query。
+  const write = await run('df-call.mjs', [cfg, 'write', body, writeOutput, '--', 'df-integration', 'save-job', orgId], env);
+  assert.equal(write.code, 0, write.stderr.toString());
+  assert.deepEqual(await readFile(writeOutput), response);
+  const frameOutput = path.join(dir, 'frame.json');
+  const frame = await run('df-call.mjs', [cfg, 'read', '-', frameOutput, '--', 'get', '/portalService/dfDiDatasource/get/123'], env);
+  assert.equal(frame.code, 0, frame.stderr.toString());
+  assert.deepEqual(await readFile(frameOutput), response);
+  assert.equal(requests.length, 5);
+  assert.ok(requests.slice(0,4).every(req => req.method === 'POST'));
+  assert.equal(requests[4].method, 'GET');
   assert.equal(requests[0].headers.authorization, undefined);
   assert.equal(requests[1].headers.authorization, undefined);
   assert.equal(requests[2].headers.authorization, 'datafactory@synthetic-token');
   assert.equal(requests[2].headers['accept-system-org'], orgId);
+  for (const req of requests.slice(3)) {
+    assert.equal(req.headers.authorization, 'datafactory@synthetic-token');
+    assert.equal(req.headers['accept-system-org'], orgId);
+  }
   assert.equal(new URL(requests[2].url, 'http://localhost').searchParams.get('orgId'), orgId);
   assert.match(requests[2].body.toString(), /"id"\s*:\s*9223372036854775807(?:[,}\s])/);
 });

@@ -1,7 +1,7 @@
 # DF API Service Skill 设计方案
 
-日期：2026-12-13  
-状态：Restish 专项只读验证入口已实现；真实集成与目标环境验收待完成  
+日期：2026-12-14  
+状态：Restish 唯一 Runtime 切换实现；正式环境及完整场景验收待完成  
 Skill：`df-api-service`
 
 ## 1. 定位
@@ -37,7 +37,7 @@ flowchart LR
 
 ## 3. 最小文件结构
 
-正式接入后的目标分发结构（非当前实际文件清单）：
+当前分发结构：
 
 ```text
 df-api-service/
@@ -48,6 +48,7 @@ df-api-service/
     config.json                 # 本机实际配置，不入库
   references/
     README.md
+    restish.md
     authentication.md
     job.md
     task.md
@@ -61,9 +62,11 @@ df-api-service/
   scripts/
     df-auth.mjs                 # 最小认证辅助
     df-auth.test.mjs
+    df-call.mjs                 # 跨平台原生命令及字节传输
+    df-restish.integration.test.mjs
 ```
 
-优先直接执行 Restish 原生命令。不保留通用 request JSON 外层协议，也不为每个接口复制命令定义。必要的原始输出字节捕获、确定性调用保护如无法由实际 Shell / Restish 配置满足，才增加一个薄入口及相应测试；不增加与 Restish 重复的请求解析、HTTP、重试或断言引擎。认证 helper 使用 Node.js 内置模块，无新增第三方依赖。功能域 references 按需读取，只维护 OpenAPI 难以表达的 DF 语义、真实路由差异、关键调用组合和证据边界，不逐接口重抄完整 Schema。
+使用 Restish 原生命令发现能力；业务执行通过薄字节传输入口保留原生命令、任务会话和文件描述符。不保留通用 request JSON 外层协议，也不为每个接口复制命令定义；不增加与 Restish 重复的请求解析、HTTP、重试或断言引擎。认证 helper 使用 Node.js 内置模块，无新增第三方依赖。功能域 references 按需读取，只维护 OpenAPI 难以表达的 DF 语义、真实路由差异、关键调用组合和证据边界，不逐接口重抄完整 Schema。
 
 Skill 内部路径相对于自身安装目录；运行时解析为绝对路径，业务文件路径由调用方明确。独立安装至 Multica 或其他 Agent 环境不依赖 Haven 仓库结构。仓库内 .agents 与 .claude 两份分发内容保持一致。
 
@@ -71,7 +74,7 @@ Skill 内部路径相对于自身安装目录；运行时解析为绝对路径�
 
 ### 4.1 配置
 
-保留 Skill 自身 assets/config.json 作为独立运行入口，assets/config.example.json 仅为无密钥模板。任务启动前提供当前环境的一份配置，不在 Skill 长期维护全量医院或环境目录。可显式指定任务专用配置文件，以避免并发任务覆盖共享配置。正式契约就绪后的目标最小形态（不是当前验证入口的必填字段）：
+保留 Skill 自身 assets/config.json 作为独立运行入口，assets/config.example.json 仅为无密钥模板。任务启动前提供当前环境的一份配置，不在 Skill 长期维护全量医院或环境目录。可显式指定任务专用配置文件，以避免并发任务覆盖共享配置。当前任务最小配置：
 
 ```json
 {
@@ -79,12 +82,11 @@ Skill 内部路径相对于自身安装目录；运行时解析为绝对路径�
   "userId": "your-user",
   "orgId": "your-org-id",
   "passwordEnv": "DF_PASSWORD",
-  "frameSpec": "/absolute/path/frame.openapi.json",
   "integrationSpec": "/absolute/path/integration.openapi.json"
 }
 ```
 
-baseUrl 为已授权网关 origin；orgId 保留字符串。frameSpec / integrationSpec 为已经准备的、与当前部署兼容的 OpenAPI 3.x 文件；相对路径按配置文件位置解析。密码通过获准环境变量注入，不保存到共享配置。任务启动机制可从 Haven 10-config 准备这些输入，但本 Skill 不直接查找 Haven 根目录或重新选择环境。
+baseUrl 为已授权网关 origin；orgId 保留字符串。integrationSpec 可选，指定与当前部署兼容的可信 OpenAPI 3.0.x 文件；相对路径按配置文件位置解析，默认使用内置快照。密码优先通过获准环境变量注入；本机私有密码配置不得提交共享 Git。任务启动机制可从 Haven 10-config 准备这些输入，但本 Skill 不直接查找 Haven 根目录或重新选择环境。
 
 认证 helper 在当前任务私有目录生成显式 Restish 配置（df-frame / df-integration 各自注册、同一获准 origin、绝对 spec_files 路径），不依赖用户全局配置或手工 api connect。只使用当前任务环境；同兼容契约切换环境可复用契约文件，不必重新导入；切换身份、环境或机构必须重新建立认证上下文。并发任务各用独立配置和会话，不跨任务复用 Token。私有目录、配置及敏感输出在 Windows/Linux 按实际权限保护，任务结束移除 Token 与密文；不将本地 logout 误作服务端撤销。
 
@@ -92,7 +94,7 @@ baseUrl 为已授权网关 origin；orgId 保留字符串。frameSpec / integrat
 
 正式路径优先消费 DF 产品发布的、与部署版本一致的 OpenAPI；各微服务独立契约。产品负责真实对外 paths / servers、operationId、认证头、机构参数、请求响应、文件媒体类型及 Wire Format。Skill 不持久维护第二套产品 API 定义。
 
-当前 Frame Swagger 2.0 与真实网关路径不完全一致；DEV PoC 的两操作 Frame 与 26 操作 Integration 投影只能作为阶段性验证输入。产品正式契约未就绪时，只对已确认的路由和操作使用可追溯临时契约；记录源版本及差异，未知操作不得猜测路由。Frame 其他受保护操作需单独确认认证配置，不继承公开登录的无认证假设。生产切换不以 PoC 投影替代产品契约。
+当前 Integration 从原始契约的完整 `/api/v1/` 产品范围自动生成命令，校验已确认的同源 `/dataintegration` 网关前缀；不注册框架管理及 MCP 等内部路径。Frame Swagger 2.0 与真实网关路径不完全一致；仅认证使用已实测的两操作最小契约，其他已确认 Frame 数据源路由使用 Restish 原生 HTTP 命令和独立的受保护 gateway.json Profile。未知路由不得猜测；产品正式 OpenAPI 就绪后直接消费，不长期维护人工接口投影。
 
 ## 5. 调用方法
 
@@ -115,7 +117,7 @@ restish --rsh-config /absolute/path/restish.json df-integration --help
 restish --rsh-config /absolute/path/restish.json df-integration <operation> --help
 ```
 
-实际 API 调用使用显式配置、禁用重试与缓存（`--rsh-retry 0 --rsh-no-cache`），复杂 JSON DTO 优先采用已通过合成长整数验证的 stdin，按目标平台及实际 DTO 验收；@file 仅用于已确认无损的输入，具体参数以实际 Help 为准。保留必要 Header、Query、Body，不通过 CLI 逐字段重建完整 Job / Task。请求前确定实际副作用及对象授权，不凭 GET/POST 判断读写。写入、执行、删除及副作用不明的调用只有在明确授权后才能执行；服务端权限始终是最终边界。原生调用入口是否足以确定性防止超范围或误写须经验收，必要时加最薄的执行约束（不虚构 Restish 原生 --allow-write）。不得使用任意 URL、覆盖 origin 或跟随未经确认的跨域重定向传递凭据。
+实际 API 调用通过 df-call.mjs 转交 Restish 原生命令，绑定显式会话、禁用重试与缓存（`--rsh-retry 0 --rsh-no-cache`），复杂 JSON DTO 优先采用已通过合成长整数验证的 stdin，按目标平台及实际 DTO 验收；@file 仅用于已确认无损的输入，具体参数以实际 Help 为准。保留必要 Header、Query、Body，不通过 CLI 逐字段重建完整 Job / Task。请求前确定实际副作用及对象授权，不凭 GET/POST 判断读写。写入、执行、删除及副作用不明的调用只有在明确授权后才能执行；服务端权限始终是最终边界。原生调用入口是否足以确定性防止超范围或误写须经验收，必要时加最薄的执行约束（不虚构 Restish 原生 --allow-write）。不得使用任意 URL、覆盖 origin 或跟随未经确认的跨域重定向传递凭据。
 
 ### 5.3 结果
 
@@ -133,32 +135,20 @@ Java Long 已按 String 传输的 ID 保持字符串，不按字段名机械转�
 
 ## 6. 实施及验收
 
-按最小可用路径实现，不搬运逐场景 POC 脚本。普通业务任务使用 [当前 SKILL.md](../../../.agents/skills/df-api-service/SKILL.md) 定义的执行方法；Restish 专项研发验证使用 [独立验证说明](../../../.agents/skills/df-api-service/references/restish.md)，不作为普通任务的默认执行入口。
+正式执行统一采用 Restish；不自动回退至其他 HTTP Runtime。当前实现移除重复的通用 HTTP Client 和四操作只读入口。`df-auth.mjs` 负责 DF 特有认证与本次任务会话；`df-call.mjs` 仅传递原生命令及文件描述符，具体调用方法以 [SKILL.md](../../../.agents/skills/df-api-service/SKILL.md) 与 [Restish 说明](../../../.agents/skills/df-api-service/references/restish.md) 为准。两个分发目录保持一致。
 
-### 6.1 当前实现与验收状态
+验收不以切换代码或命令可发现代替真实业务成功。现有两阶段 POC 已报告 DEV 认证、真实 DTO 查询与保存回读、调试及部分调度场景；原始限制仍保留。新 Skill 的真实 Restish 集成、真实 DEV/UAT、Windows/Linux 以及安全验收尚待执行。
 
-PR #17 已合并（Commit `550bf22`）。当前实现包括 `df-auth.mjs`、`df-read.mjs`、单元测试及真实 Restish Mock 测试入口。认证 helper 根据内置快照或显式 integrationSpec 生成四个只读操作投影，并准备两项 Frame 认证契约。当前验证入口不需要 frameSpec；只允许已确认的 DEV 只读验证，实际网络执行须满足专项验证说明中的安全前提。
+| 范围 | 验收 |
+| --- | --- |
+| 本地 Runtime | Restish 2.3.0、完整产品契约发现、两环境隔离、认证失败与清理、生成读写命令、Frame 原生 HTTP、原始字节和禁止覆盖会话 |
+| DEV 研发 | 机构查询及登录、Job/Task 查询和保存修改、回读恢复、真实 DTO 与实际精度 |
+| 执行及调度 | 运行实例关联、终态、数据与日志；401、超时、重定向、无自动重放 |
+| 文件及其他能力 | 实际媒体类型、preLoadExcels、saveUpgradeJob、exportJobs，Windows/Linux 安全和字节回归 |
 
-PR #17 记录：9 项单元测试通过，真实 Restish Mock 测试因缺少指定版本而跳过。尚未完成真实 Restish 集成、Windows/Linux 安全回归及本 Skill 的真实 DEV 调用；不能将历史 PoC 或合并状态视为新入口验收通过。
-
-专项测试入口（`<skill-dir>` 为实际安装目录）：
-
-~~~sh
+~~~shell
 node --test "<skill-dir>/scripts/df-auth.test.mjs"
 node --test "<skill-dir>/scripts/df-restish.integration.test.mjs"
 ~~~
 
-单元测试使用合成数据及替换的子进程；真实集成测试使用 Restish 2.3.0 与本地 Mock，检查实际路由、Header、只读保护及字节传输。SKIP 不等于通过。继续补充 307/308、401、超时、两环境和实际 Windows ACL 等安全验收。
-
-### 6.2 正式接入与收敛
-
-| 顺序 | 交付 | 验收 |
-| --- | --- | --- |
-| 1 | 配置模板、认证 helper、Restish 最小执行方法 | 固定 v2.3.0；独立安装任意工作目录；Mock 双环境隔离、认证失败及敏感文件清理；无额外 HTTP 客户端 |
-| 2 | DEV 认证、查询与 Native DTO 文件保存 / 修改方法 | 复用 B01–B08 相关真实验证：机构匹配、Token 复用、Job/Task 无损、授权修改及回读恢复 |
-| 3 | 运行与安全边界 | 复用 C 组相关 API 调用证据；实际 Windows/Linux 运行机及兼容 DEV/UAT 只读切换；未授权、401、超时、跨域及无自动重放验收 |
-| 4 | 文件及其他 DF 能力 | 按需求验证 preLoadExcels、saveUpgradeJob、exportJobs 与其他接口的真实契约及原生文件；未通过的能力不宣称支持 |
-
-详细选型、测试矩阵和证据准入以 [OpenAPI CLI 方案](../../../00-docs/discussions/2026-12-12-openapi-cli-runtime.md) 为准。C06 的 KILL/STOP 和 C08 的残留 remark 不视为业务成功或完整恢复；长任务方法归 df-etl-development。通过实际覆盖范围回归后，统一分发内容，收敛重复 HTTP 实现。正式契约就绪后，认证 helper 只消费可信契约并准备认证会话，不维护兼容投影或操作清单；评估移除 df-read 或仅保留必要字节传输能力，不扩展为通用 CLI。同步调整 df-etl-development 中 DF 调用路径约束，保留其专业研发与验收职责及 DB/WxP 独立能力。未验收的功能不提前切换，不在正式版本长期并存两套 Runtime。
-
-正式接入以实际运行证据为准；产品契约标准化、真实调用及生产准入尚未完成。
+真实 Restish Mock 测试须实际安装指定版本；SKIP 不是通过。真实调用在已授权且只允许目标 origin 的网络环境执行，未通过的场景标 BLOCKED，不启用其他 HTTP Runtime。详细证据矩阵见 [OpenAPI CLI 方案](../../../00-docs/discussions/2026-12-12-openapi-cli-runtime.md)。C06 的 KILL/STOP 和 C08 的残留 remark 不视为业务成功或完整恢复；长任务及业务数据验收归 df-etl-development。

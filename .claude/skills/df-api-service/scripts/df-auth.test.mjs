@@ -5,8 +5,9 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { createDecipheriv } from 'node:crypto';
-import { login, logout, encryptPassword, READ_OPERATIONS } from './df-auth.mjs';
-import { readCommand, executeRead } from './df-read.mjs';
+import { login, logout, hospitals, encryptPassword } from './df-auth.mjs';
+import { nativeCommand, executeCall } from './df-call.mjs';
+const OPERATIONS = [['/api/v1/job/pageEtlJob','pageEtlJob'], ['/api/v1/job/getJobDetail','getJobDetail'], ['/api/v1/job/saveJob','saveJob'], ['/framework/service/server/set_available','registerServices']];
 
 async function fixture(t, options = {}) {
   const dir = await mkdtemp(path.join(tmpdir(), 'df-auth-test-'));
@@ -16,7 +17,7 @@ async function fixture(t, options = {}) {
     integrationSpec: 'integration.json' };
   const integration = { openapi: '3.0.3', info: { title: 'fixture', version: '1' },
     servers: [{ url: options.server ?? '/dataintegration' }], components: { schemas: {} },
-    paths: Object.fromEntries(Object.values(READ_OPERATIONS).map(([route, operationId]) => [route, { post: { operationId, responses: { 200: { description: 'OK' } } } }])) };
+    paths: Object.fromEntries(OPERATIONS.map(([route, operationId]) => [route, { post: { operationId, responses: { 200: { description: 'OK' } } } }])) };
   for (const [file, value] of Object.entries({ 'integration.json': integration, 'config.json': config }))
     await writeFile(path.join(dir, file), JSON.stringify(value));
   const calls = [];
@@ -32,7 +33,7 @@ async function fixture(t, options = {}) {
     const runtime = JSON.parse(readFileSync(args[1], 'utf8'));
     assert.equal(runtime.apis['df-frame'].base_url, config.baseUrl);
     assert.equal(runtime.apis['df-frame'].profiles.task.headers, undefined);
-    assert.equal(runtime.apis['df-integration'].profiles.task.headers, undefined);
+    assert.equal(runtime.apis['df-integration']?.profiles.task.headers, undefined);
     assert.equal(runtime.apis['df-frame'].spec_files[0], path.join(session, 'frame-auth.openapi.json'));
     const operation = args[5];
     if (operation === 'get-hospital-info') {
@@ -61,10 +62,16 @@ test('认证成功后只向 Integration 注入 Token；删除临时请求；logo
   assert.deepEqual(runtime.apis['df-integration'].profiles.task.headers,
     ['Authorization: datafactory@synthetic-token', 'Accept-system-org: 9007199254740993']);
   assert.equal(runtime.apis['df-frame'].profiles.task.headers, undefined);
+  const gateway = JSON.parse(await readFile(path.join(path.dirname(file), 'gateway.json')));
+  assert.deepEqual(gateway.apis['df-gateway'].profiles.task.headers, runtime.apis['df-integration'].profiles.task.headers);
+  const contract = JSON.parse(await readFile(path.join(path.dirname(file), 'integration.openapi.json')));
+  assert.equal(contract.paths['/api/v1/job/saveJob'].post.operationId, 'saveJob');
+  assert.equal(contract.paths['/framework/service/server/set_available'], undefined);
   for (const name of ['login.json', 'hospital.json']) await assert.rejects(access(path.join(path.dirname(file), name)));
   assert.equal(f.calls.length, 3);
   await logout(file);
   await assert.rejects(access(file));
+  await assert.rejects(access(path.join(path.dirname(file), 'gateway.json')));
 });
 test('机构不匹配时不登录，清理整个会话', async t => {
   const f = await fixture(t, { hospitals: [{ dataId: 'other' }] });
@@ -106,26 +113,46 @@ test('错误 Restish 版本不发请求', async t => {
   await assert.rejects(access(f.session()));
 });
 
-test('只读入口禁止写入和任意 flags；机构参数从会话取得', () => {
-  assert.throws(() => readCommand('cfg', 'save-job', 'org'));
-  assert.throws(() => readCommand('cfg', '--rsh-header', 'org'));
-  assert.throws(() => readCommand('cfg', 'page-etl-job', '--rsh-header'));
-  assert.deepEqual(readCommand('cfg', 'page-etl-job', 'org').slice(4, 8),
-    ['df-integration', 'page-etl-job', 'org', '--rsh-retry']);
-  assert.equal(readCommand('cfg', 'get-job-detail', 'org')[6], '--rsh-retry');
+test('机构查询不要求 orgId 或密码且不保留会话', async t => {
+  const f = await fixture(t);
+  const config = JSON.parse(await readFile(f.file));
+  delete config.orgId; delete config.passwordEnv;
+  await writeFile(f.file, JSON.stringify(config));
+  const response = await hospitals(f.file, { ...f, env: {} });
+  assert.equal(JSON.parse(response).success, true);
+  assert.equal(f.calls.length, 2);
+  await assert.rejects(access(f.session()));
 });
-test('只读调用以文件描述符传递原始字节，保留失败响应', async t => {
+test('原生生成命令支持读写；禁止覆盖 Runtime 与跨域路径', () => {
+  const context = { origin: 'https://df.example.invalid', orgId: 'org' };
+  const cfg = path.join(tmpdir(), 'restish.json');
+  assert.deepEqual(nativeCommand(cfg, context, ['df-integration', 'save-job']).slice(4, 6), ['df-integration', 'save-job']);
+  const raw = nativeCommand(cfg, context, ['get', '/portalService/dfDiDatasource/get/123']);
+  assert.equal(raw[1], path.join(tmpdir(), 'gateway.json'));
+  assert.equal(raw[5], 'https://df.example.invalid/portalService/dfDiDatasource/get/123');
+  for (const args of [
+    ['df-integration', 'save-job', '--rsh-retry', '3'],
+    ['df-integration', 'save-job', '--rsh-server=https://other.invalid'],
+    ['df-integration', 'save-job', '-s', 'https://other.invalid'],
+    ['df-integration', 'save-job', '--rsh-header', 'Authorization: other'],
+    ['df-integration', 'save-job', '--rsh-query', 'orgId=other'],
+    ['get', '//other.invalid/portalService/dfDiDatasource/list'],
+    ['get', '/dataintegration/framework/service/server/queryAll'],
+    ['get', '/dataintegration/api/v1/job/pageEtlJob?orgId=other'],
+  ]) assert.throws(() => nativeCommand(cfg, context, args));
+});
+test('字节传输入口不解析 DTO，保留失败响应及原生退出码', async t => {
   const f = await fixture(t);
   const cfg = await login(f.file, f);
   t.after(() => rm(path.dirname(cfg), { recursive: true, force: true }));
   const dir = path.dirname(f.file);
-  const body = path.join(dir, 'body.json');
-  const out = path.join(dir, 'response.json');
+  const body = path.join(dir, 'body.json'), out = path.join(dir, 'response.json');
   const raw = Buffer.from('{"id":9223372036854775807,"text":"中文"}');
   await writeFile(body, raw);
   const { writeSync } = await import('node:fs');
   const spawn = (exe, args, options) => {
     assert.equal(exe, 'restish');
+    assert.equal(args[5], 'save-job');
     assert.deepEqual(readFileSync(options.stdio[0]), raw);
     assert.equal(options.env.DF_TEST_PASSWORD, undefined);
     assert.equal(options.env.RSH_CONFIG, undefined);
@@ -133,8 +160,8 @@ test('只读调用以文件描述符传递原始字节，保留失败响应', as
     writeSync(options.stdio[2], 'synthetic error');
     return { status: 1 };
   };
-  assert.equal(executeRead(cfg, 'page-etl-job', body, out, { spawn, env: f.env }), 1);
+  assert.equal(executeCall(cfg, 'write', body, out, ['df-integration', 'save-job'], { spawn, env: f.env }), 1);
   assert.deepEqual(await readFile(out), raw);
   assert.equal((await readFile(out + '.stderr', 'utf8')), 'synthetic error');
-  assert.throws(() => executeRead(cfg, 'save-job', body, out, { spawn }));
+  assert.throws(() => executeCall(cfg, 'unknown', body, out, ['df-integration', 'save-job'], { spawn }));
 });

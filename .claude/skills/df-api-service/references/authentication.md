@@ -2,7 +2,7 @@
 
 下表列出完整网关路径。
 
-普通业务请求由脚本自动复用当前 DF Token。认证头为 Authorization: datafactory@<token>；机构头为 Accept-system-org: <orgId>。登录和登录前机构查询使用对应专用命令。
+普通业务请求由 Restish 的本次任务 Profile 复用当前 DF Token。认证头为 Authorization: datafactory@<token>；机构头为 Accept-system-org: <orgId>。登录和登录前机构查询使用对应专用命令。
 
 | Method | Path | effect | 请求（已观察的组合） | 响应与已知边界 | 来源记录 |
 |---|---|---|---|---|---|

@@ -1,34 +1,45 @@
-# Restish 专项只读验证方法
+# Restish 调用方法
 
-仅用于已授权 DEV 只读验证。需要 Node.js 18+、官方 Restish 2.3.0、可信 DF 网关和当前机构账号。执行前由任务启动方确认该账号的服务端只读权限、OS 私有目录权限及目标网关的直接访问路径。当前 Restish 会跟随重定向；未验证 307/308 正文及机构 Header 转发前，真实验证必须在仅允许目标 origin 的网络执行环境中进行，不具备条件则不调用真实 DF。不将本入口作为生产或写入授权。
+## 任务配置与认证
 
-## 认证
+需要官方 Restish 2.3.0、Node.js 18+、私有会话目录及已授权网关。Restish 会跟随重定向；在跨域转发验收完成前，真实执行环境必须只允许目标 origin，不能仅依赖客户端路径检查。
 
-配置 Skill 自身 assets/config.json：baseUrl、userId、字符串 orgId、passwordEnv。密码从指定环境变量读取。默认从随 Skill 分发的 Integration 2026-12-11 契约生成四个已验证只读操作的临时投影；仅适用于已核实兼容的 DEV。Frame 使用已实测的两项认证契约。可选 integrationSpec 指向预先审查的同版本 OpenAPI 3.0.x JSON（相对于配置文件或绝对路径），须明确实际 /dataintegration server 和对应 operationId；不猜测其他路由。临时投影不作为产品正式契约。
+`assets/config.json`：`baseUrl`（HTTP(S) origin）、`userId`、字符串 `orgId`、`passwordEnv`（优先；密码经环境变量注入）或仅保存在私有本机配置的 `password`。可用 `--config` 指定文件；只查询机构时不需要 orgId 或密码。可选 `integrationSpec` 指定与目标部署匹配的可信本地 OpenAPI 3.0.x JSON；相对路径以配置文件所在目录解析，须声明已确认 `/dataintegration` 同源网关。默认使用随 Skill 分发的去环境地址快照，并补入已确认的网关前缀。
 
-~~~sh
-node "<skill-dir>/scripts/df-auth.mjs" login
-node "<skill-dir>/scripts/df-auth.mjs" login --config /absolute/path/task-config.json
+认证 helper 通过 Restish 调用公开机构查询和登录，检查机构唯一匹配，使用 DF 前端加密算法，生成独立临时会话。公开请求不携带 Token。登录输出 `restish.json` 路径，受保护请求使用 `task` Profile；`gateway.json` 用于 Restish 原生 HTTP 请求，单 API 注册避免同 origin 匹配歧义。禁止输出或手工复制 Token。
+
+## 发现操作
+
+~~~shell
+restish --rsh-config "<session>" --rsh-profile task df-integration --help
+restish --rsh-config "<session>" --rsh-profile task df-integration save-job --help
 ~~~
 
-任选其一。成功时 stdout 仅返回本任务临时 Restish 配置绝对路径，记为 CFG。helper 经 Restish 查询机构并唯一匹配 orgId，完成登录，仅向 Integration 注入 Token 和机构 Header。失败不自动重试，输出不含凭据。Frame 其他受保护操作在本阶段不支持。
+Integration 直接从完整产品 `/api/v1/` 路径生成命令，不维护逐接口操作清单。框架管理、MCP 等内部接口不属于本 Skill。原生参数形态以实际 Help 和契约为准。Frame Swagger 2.0 尚未与对外路由对齐，已确认的 Frame 数据源路径使用 Restish 原生 HTTP 命令；不生成臆造的接口契约。
 
-## 发现、调用及结果
+## 执行与文件传输
 
-~~~sh
-restish --rsh-config "$CFG" --rsh-profile task df-integration --help
-node "<skill-dir>/scripts/df-read.mjs" "$CFG" page-etl-job page-request.json response.json
+`df-call.mjs <session> <read|write> <body-file|-> <response-file> -- <Restish 原生命令及参数>`。`-` 表示不从文件提供 stdin。输入/输出为原始文件描述符，兼容 Windows 和 Linux，避免 Shell 重编码。stdout 与 stderr 分别保存；输出文件须不存在。原生业务参数直接传给 Restish，禁用自动重试、缓存、分页；默认请求超时 30s，可用 `--rsh-timeout` 调整。
+
+示例（具体 Job/Task 请求 DTO 与必填位置参数按契约和 Help 确认）：
+
+~~~shell
+node "<skill-dir>/scripts/df-call.mjs" "<session>" read page-request.json page-response.json -- df-integration page-etl-job <org-id>
+node "<skill-dir>/scripts/df-call.mjs" "<session>" read job-request.json job-response.json -- df-integration get-job-detail
+node "<skill-dir>/scripts/df-call.mjs" "<session>" write job-dto.json save-response.json -- df-integration save-job <org-id>
+node "<skill-dir>/scripts/df-call.mjs" "<session>" read - datasource-response.json -- get /portalService/dfDiDatasource/get/<id>
 ~~~
 
-第二条为专项只读验证入口，仅允许 page-etl-job、get-job-detail、get-task-details、get-task-detail；page-etl-job 的 orgId Query 来自会话。其他操作不属于该入口的验证范围，不自动回退。入口不接受任意 Restish flags，服务端权限仍是最终边界；直接调用 Restish 不受该入口保护。
+前两类复杂 JSON 通过 stdin 文件传输，不用 `@file` 重建 JSON DTO。裸长整数与高精度小数仍须在实际输入路径验证；原始响应字节保存不等同于输入精度已验收。二进制下载保持原生输出；上传按真实 multipart 契约使用 Restish 原生 `--rsh-content-type multipart` 和字段/文件参数，先在目标环境核验字段及媒体类型。
 
-请求 JSON 经 stdin 文件描述符传入 Restish，输出及 stderr 保存原始字节（response.json、response.json.stderr），均须位于获准私有目录且不存在同名文件。调用时禁用重试、缓存和自动分页。使用文件描述符避免 Shell 文本转码；stdin 的合成长整数证据不代表全部高精度小数和真实 DTO 已通过回归。结果判断及通用操作边界遵循 [SKILL.md](../SKILL.md)。
+契约暂缺或声明与真实调用不符时，可以使用同一 Restish 的原生 `get/post/put/patch/delete/head/options` 与已证实的相对网关路径，仅限 `/dataintegration/api/v1/` 和 `/portalService/dfDiDatasource/`。如确需扩展产品路径，先确认真实路由及授权范围。`--rsh-query`、`--rsh-header`、`--rsh-content-type`、`--rsh-timeout`、`--rsh-max-body-size` 为可用原生长参数；不得覆盖 origin、会话、认证/机构 Header 或输出与重试设置。机构 Query 必须与本次会话一致，位置参数也由调用方核对。`read/write` 是副作用声明，不是服务端授权机制。
+
+CLI 退出码只代表 CLI/HTTP 结果；按真实响应判断业务成功，异步任务必须另查本次运行终态。失败时保留已取得的响应与 stderr，未知结果先回查，不自动重发。
 
 ## 结束会话
 
-~~~sh
-node "<skill-dir>/scripts/df-auth.mjs" logout "$CFG"
+~~~shell
+node "<skill-dir>/scripts/df-auth.mjs" logout "<session>"
 ~~~
 
-仅清理本地临时会话，不撤销服务端 Token。异常中断后清理私有临时目录；不提交 Token、密文及原始敏感响应。
-
+只清理本地临时认证材料，不撤销服务端 Token。异常中断后清理私有目录。真实目标环境的写入、调度、文件导入导出、跨平台及安全边界按场景验收，不以 Mock 或命令可发现代替业务成功。

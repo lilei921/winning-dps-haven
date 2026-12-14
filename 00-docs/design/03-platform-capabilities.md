@@ -112,7 +112,7 @@ Agent 负责语义判断、证据核对及知识组织，工具执行元数据�
 
 ### ETL 开发与回流
 
-DF 面向 Agent 优先采用 Native API First，使用获准 HTTP 客户端直接读写原生对象并落盘至 Workspace，按需读取、编辑及 Diff；不要求将完整 DTO、日志或批量资产传入 LLM Context，不以 MCP 注册为前置条件。接口契约与实测用法由 [DF 产品知识](../../08-knowledge/df/README.md) 维护。Human 仍可使用 GUI；其他平台按实际能力选择 API 或 MCP。
+DF 面向 Agent 优先采用 Native API First，通过 df-api-service Skill 使用 Restish 读写原生对象并落盘至 Workspace，按需读取、编辑及 Diff；不要求将完整 DTO、日志或批量资产传入 LLM Context，不以 MCP 注册为前置条件。接口契约与实测用法由 [DF 产品知识](../../08-knowledge/df/README.md) 维护。Human 仍可使用 GUI；其他平台按实际能力选择 API 或 MCP。
 
 研发使用 JobDetail、各类型 Task DTO、必要 ScheduleJobDto 及独立 SQL；按授权调用原生查询、保存、调试、日志及数据验证，Build 回读并同步已测试配置，遵循 [04 工程资产契约](04-data-engineering.md#71-作业sql模型依赖及唯一维护入口)。部署使用已验证的原生导入机制，Package 与 Deploy 独立于日常研发，见 [06](06-implementation-delivery.md#3-标准版本发布)。不默认对生产作业直接写入。
 

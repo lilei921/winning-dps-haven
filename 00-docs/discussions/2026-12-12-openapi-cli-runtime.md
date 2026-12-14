@@ -211,7 +211,7 @@ A 组结果以原始 [Mock POC 报告](../references/restish-poc/README.md) 为�
 
 ### 6.4 选型决定及实施准入
 
-已确定官方 Restish 为 DF 主 Runtime；不等待所有业务任务性能优化、全量 API 或 BI 验证才启动工程化。仅在实际产品契约出现 Restish 无法无损处理且无法以原生契约解决的关键问题时启用最小补丁或保留受影响场景的现有执行路径。正式切换须通过目标环境、安全、业务场景及文件能力的相应验收；现有 Skill 在新路径验证通过前保留，不长期维护两套 HTTP Runtime。
+已确定官方 Restish 为 DF 主 Runtime；不等待所有业务任务性能优化、全量 API 或 BI 验证才启动工程化。Skill 统一切换为 Restish，不保留重复 HTTP Runtime。实际产品契约出现无法无损处理的关键问题时先核实原生契约，再按需启用最小补丁；未经目标环境、安全、业务场景或文件能力验收的操作标 BLOCKED，不以代码切换代替生产准入。
 
 ### 6.5 证据和交付
 
@@ -224,7 +224,7 @@ A 组结果以原始 [Mock POC 报告](../references/restish-poc/README.md) 为�
 | 优先级 | 工作包 | 最小交付 / 验收 |
 | --- | --- | --- |
 | P0-1 | 产品 OpenAPI 标准化 | Frame 3.x、登录与机构查询、稳定 operationId、真实网关路由；Integration 真实 Body/Query/Header/响应与 Long → String 契约；用现有两阶段 POC 覆盖操作回归。先由产品研发确认并维护正式契约，不长期维护 POC 投影。 |
-| P0-2 | [df-api-service Skill 设计与实现](../../09-agent-assets/skills/df-api-service/DESIGN.md) | 使用固定官方 Restish、显式任务配置、原生契约和文件传输；最小认证 helper，保留环境与写入安全、业务错误判断；不复制 HTTP Runtime，不逐接口封装。真实 POC 回归通过后按实际覆盖范围收敛旧实现。 |
+| P0-2 | [df-api-service Skill 设计与实现](../../09-agent-assets/skills/df-api-service/DESIGN.md) | 使用固定官方 Restish、显式任务配置、原生契约和文件传输；最小认证 helper，保留环境与写入安全、业务错误判断；不复制 HTTP Runtime，不逐接口封装。统一使用 Restish，未验收场景按实际证据推进。 |
 | P0-3 | 运行环境与执行边界 | 使用 10-config 提前绑定机构与环境，Skill 独立可移植；在实际 Windows/Linux Agent 执行机补 A05、真实兼容 DEV/UAT 只读切换、认证失效及 401/超时不自动重放；不引入环境管理器。 |
 | P1-1 | df-etl-development Skill 与真实研发闭环 | 按现有设计实现 Inspect/Prepare/Edit/Validate/Test/Diagnose/Build；选择隔离任务做实际有意义 SQL/映射变更、保存、原生测试 SUCCESS、独立数据断言、回读被测 Native DTO 并同步 SQL。备注修改 POC 不替代真实业务研发验收。 |
 | P1-2 | 长任务等待与调度补验 | 复用 [长任务策略](2026-12-13-restish-long-running-task-strategy.md)；以参数化最薄方法实现一次提交、实例关联、限时查询、日志、终态，不迁移逐场景 POC 脚本。补 C04 创建、C06 立即执行 SUCCESS 及数据断言、C08 恢复及处置证据，核实下线时序。 |

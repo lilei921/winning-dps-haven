@@ -17,6 +17,6 @@ DF Frame Swagger 2.0 的 DfDiDatasource 与 PageParams 模型见 [frame Swagger]
 
 ## 密码与原生模型
 
-字段包括 datasourceId、orgId、type、ip、port、dbName、name、username、password、clusterId、dbClass、schemaJson、schemas。testConnection/save 已验证需前端 AES-256-CBC、PKCS7、Base64 格式。算法与 scripts/df-api.mjs 登录实现一致；执行脚本不会自动加密业务 Body 中任意 password 字段，调用方需在本地依契约准备，不写入共享文件。详情返回的 WNSM4 密文不能直接使用。confirmDuplicate=true 是测试条件，不是已证明的通用必填值。
+字段包括 datasourceId、orgId、type、ip、port、dbName、name、username、password、clusterId、dbClass、schemaJson、schemas。testConnection/save 已验证需前端 AES-256-CBC、PKCS7、Base64 格式。算法与 scripts/df-auth.mjs 登录实现一致；Restish 不会自动加密业务 Body 中任意 password 字段，调用方需在本地依契约准备，不写入共享文件。详情返回的 WNSM4 密文不能直接使用。confirmDuplicate=true 是测试条件，不是已证明的通用必填值。
 
 来源记录对应 [README](README.md) 中的实测证据目录；字段定义按目标版本核对内置契约。除明确说明外，不将样本视为最小必填集合或跨版本保证。
