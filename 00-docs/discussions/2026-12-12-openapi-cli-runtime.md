@@ -1,5 +1,7 @@
 # OpenAPI 驱动的 Agent CLI 方案与验证计划
 
+> 本文保留 2026-12-12 至 12-13 的技术选型、方案论证、验证矩阵及实施计划基线，不作为现行规则的独立维护入口。正式技术设计统一见 [03 平台能力 · OpenAPI 与 CLI Runtime](../design/03-platform-capabilities.md#openapi-与-cli-runtime)，DF 调用与 ETL 研发的专项设计分别见 [df-api-service](../design/skills/df-api-service.md)、[df-etl-development](../design/skills/df-etl-development.md)。后续正式设计变更在对应设计文档维护；实际验收以真实证据为准。
+
 - 日期：2026-12-12
 - 更新：2026-12-13
 - 状态：已确定 DF 主方案，进入工程化实施；尚未达到全部生产及跨环境准入条件
@@ -217,7 +219,7 @@ A 组结果以原始 [Mock POC 报告](../references/restish-poc/README.md) 为�
 
 每项记录测试 ID、版本、OS/Shell、契约 hash、目标环境/机构（脱敏）、实际命令（凭据脱敏）、预期与实际结果、退出码、请求次数、证据位置及 PASS/FAIL/BLOCKED。对文件及合成 DTO 记录 hash 或无损差异；真实任务记录 Job/Task/实例关联及清理结果。原始报文和日志在获准环境保存，Git 仅保留脱敏报告、合成样本及可复现的必要配置模板。
 
-本方案不执行真实 API、不修改现有 Skill 或产品代码；P0-2 的目标设计见对应 DESIGN.md。运行结果以实际 POC 证据为准。
+本方案不执行真实 API、不修改现有 Skill 或产品代码；P0-2 的目标设计见 [df-api-service 专项设计](../design/skills/df-api-service.md)。运行结果以实际 POC 证据为准。
 
 ## 7. 后续实施计划
 

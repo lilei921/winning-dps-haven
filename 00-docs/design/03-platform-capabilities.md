@@ -72,7 +72,7 @@ flowchart TD
 
 | 能力 | 仓库事实及证据 | 仍需验证 |
 | --- | --- | --- |
-| DF 原生 API | [实测调用](../../08-knowledge/df/api/README.md)、[OpenAPI 契约](../../08-knowledge/df/integration-openapi/README.md)；已观察 Job/Task 查询、原值保存及回读、测试提交与失败日志；[研发 Skill](skills/df-etl-development.md) 的 API 迁移待验证 | 非交互认证、目标环境绑定、业务修改后的成功运行和验数、完整参数与调度采集、Native DTO 跨环境部署；接口声明不代表可用 |
+| DF 原生 API | [实测调用](../../08-knowledge/df/api/README.md)、[OpenAPI 契约](../../08-knowledge/df/integration-openapi/README.md)；已观察 Job/Task 查询、保存及回读、运行与日志；[df-api-service](skills/df-api-service.md) 已统一采用 Restish，[真实 DF POC](../references/restish-poc-df/README.md) 覆盖机构查询、登录、原生 DTO 传输、配置修改回读及 DF 调试 SUCCESS；[df-etl-development](skills/df-etl-development.md) 执行定义已实现 | 目标运行机及跨环境验收、业务修改后的成功运行和独立验数、完整参数与调度采集、Native DTO 跨环境部署；POC 或实现完成不等于完整业务及生产验收 |
 | WxP MCP | [WxP 查询知识与采集记录](../../08-knowledge/wxp-mcp/README.md) 涵盖 WiNEX HIS、病案、护理文书、EMR 模型发现 | 具体模型适用性、实际数据库字段与语义，模块枚举缺口 |
 | BI | [BI 产品知识](../../08-knowledge/bi/README.md) 及本设计的目标能力 | 实际配置修改、计算、明细、筛选与画布查询、导出能力及权限 |
 | 知识图谱 | [协同讨论](../discussions/transcripts/29-2026-12-03-reef-knowledge-graph-platform-integration.html) 中对功能资料的分析 | 可独立调用能力、真实 API/MCP、固定版本引用与受控入图 |
@@ -110,9 +110,23 @@ Agent 负责语义判断、证据核对及知识组织，工具执行元数据�
 
 按 [07](07-asset-feedback-and-reuse.md) 真实需求复用文件解析、元数据查询、脱敏清洗、差异比对、确定性校验、受控写入及结果查询能力；专业语义、资产归属及审核由对应责任人判断。知识图谱写入、更新及索引须实际验证，不默认双写或引入独立回流服务。实施交付不依赖知识库写入完成。
 
+### OpenAPI 与 CLI Runtime
+
+采用 **OpenAPI as Contract · CLI as Runtime · Skill as Method**。DF 统一采用官方 Restish v2.3.0 作为 API CLI Runtime，Human 和 Agent 共用产品既有 Nginx 网关、原生业务逻辑与权限。Agent 负责专业决策，Skill 提供可复用调用及研发方法，Restish 执行确定性请求；不逐接口重建 CLI、MCP Tool、SDK 或独立 HTTP Runtime。BI 等其他产品按真实契约与实际场景验证后复用此方案，不预设已完成接入。
+
+| 设计维度 | 正式要求 |
+| --- | --- |
+| 产品契约 | 每个微服务负责发布与部署版本匹配的独立 OpenAPI，优先 3.0.x；Frame 推进 Swagger 2.0 向 OpenAPI 3.x 标准化，Integration 完善现有契约。不强制合并微服务契约。 |
+| 网关与发现 | 对外 paths、servers 与实际 Nginx 路由一致；优先相对 server，例外按 Path / Operation 声明，不暴露内部地址作为调用入口。operationId 稳定、易读；明确可调用业务范围。 |
+| 原生传输 | 准确描述 Method、参数、请求响应、认证、业务错误及异步状态、文件媒体类型；Schema 反映实际 HTTP Wire Format，已按 String 序列化的 Java Long 声明为 string，保留实际数值语义，不批量改写所有 int64。优先修正产品发布契约，不长期维护第二套完整契约。 |
+| 环境与版本 | 契约版本与环境、机构、身份分开管理；兼容环境可复用同版本契约，不兼容时按部署选择。任务启动前提供明确目标、可信契约、授权和必要配置；Skill 独立运行，不依赖全局注册、固定 Workspace 或逐机器手工导入。 |
+| 安全与结果 | 复用原生认证授权及机构隔离，限定目标 origin 与任务范围；配置写入、执行及未知副作用须具备授权。区分传输结果、业务结果和运行终态，写入或执行结果未知先核实，不自动重放。 |
+
+P0 优先补齐 Frame 契约标准化、Integration 真实路由/参数/模型及认证声明、非交互接入和目标运行环境验收；P1 按真实任务补充运行状态、日志、文件传输及业务闭环证据。产品发布契约由产品研发承担，具体调用及认证实现由 [df-api-service 专项设计](skills/df-api-service.md) 维护，接口契约快照与实测用法见 [DF 产品知识](../../08-knowledge/df/README.md)。选型与验证记录见 [OpenAPI CLI 讨论](../discussions/2026-12-12-openapi-cli-runtime.md)。未验证的目标环境、业务操作或部署能力不得据实现完成宣称验收通过。
+
 ### ETL 开发与回流
 
-DF 面向 Agent 优先采用 Native API First，通过 df-api-service Skill 使用 Restish 读写原生对象并落盘至 Workspace，按需读取、编辑及 Diff；不要求将完整 DTO、日志或批量资产传入 LLM Context，不以 MCP 注册为前置条件。接口契约与实测用法由 [DF 产品知识](../../08-knowledge/df/README.md) 维护。Human 仍可使用 GUI；其他平台按实际能力选择 API 或 MCP。
+DF 面向 Agent 优先采用 Native API First，通过 df-api-service 使用 Restish 读写原生对象，按任务需要落盘至获准目录或 Workspace、读取、编辑及 Diff；不要求将完整 DTO、日志或批量资产传入 LLM Context，不以 MCP 注册为前置条件。ETL 专业研发方法见 [df-etl-development 专项设计](skills/df-etl-development.md)。Human 仍可使用 GUI；其他平台按实际能力选择 API 或 MCP。
 
 研发使用 JobDetail、各类型 Task DTO、必要 ScheduleJobDto 及独立 SQL；按授权调用原生查询、保存、调试、日志及数据验证，Build 回读并同步已测试配置，遵循 [04 工程资产契约](04-data-engineering.md#71-作业sql模型依赖及唯一维护入口)。部署使用已验证的原生导入机制，Package 与 Deploy 独立于日常研发，见 [06](06-implementation-delivery.md#3-标准版本发布)。不默认对生产作业直接写入。
 

@@ -277,7 +277,7 @@ DF 产品是原生语义的定义者；Haven 的 08-knowledge/df 保留原始产
 .claude/skills/df-etl-development/   # 内容一致的分发副本
 ```
 
-执行定义以 .agents/skills/df-etl-development 为唯一维护入口，.claude 保持完整目录内容一致。SKILL.md 维护 Description、Context、Inspect、Prepare、Edit、Validate、Test、Diagnose、Build、Completion、Boundaries，并在相应阶段按需引用本地 references。SKILL.md 统一维护通用变更、保存前后校验、测试及交付要求；每份 reference 只维护相应对象必要的产品语义、操作链路和特有检查，注明版本及必要能力边界，精确引用 API 操作名而不重复请求契约；不复制完整 Schema、原始响应或静态环境字典。原始证据继续维护在 08-knowledge/df。无需另设 knowledge 目录、共享知识包、通用加载器、脚本、自定义 DTO、独立 CLI、MCP Server 或发布系统；仅真实需求证明不足时再扩展。Agent Instructions 和可执行 Skill 只描述当前有效能力，不把设计文档或历史演进作为运行时依赖。
+执行定义以 [.agents/skills/df-etl-development/SKILL.md](../../../.agents/skills/df-etl-development/SKILL.md) 为入口，完整 .agents/skills/df-etl-development 目录为唯一维护位置，.claude 保持完整目录内容一致。SKILL.md 维护 Description、Context、Inspect、Prepare、Edit、Validate、Test、Diagnose、Build、Completion、Boundaries，并在相应阶段按需引用本地 references。SKILL.md 统一维护通用变更、保存前后校验、测试及交付要求；每份 reference 只维护相应对象必要的产品语义、操作链路和特有检查，注明版本及必要能力边界，精确引用 API 操作名而不重复请求契约；不复制完整 Schema、原始响应或静态环境字典。原始证据继续维护在 08-knowledge/df。无需另设 knowledge 目录、共享知识包、通用加载器、脚本、自定义 DTO、独立 CLI、MCP Server 或发布系统；仅真实需求证明不足时再扩展。Agent Instructions 和可执行 Skill 只描述当前有效能力，不把设计文档或历史演进作为运行时依赖。
 
 ## 11. 最小实践与验收
 

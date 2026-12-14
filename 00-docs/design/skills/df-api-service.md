@@ -8,7 +8,7 @@ Skill：`df-api-service`
 
 让 Human / Agent 在已确定的环境、机构和授权范围内，依据 DF 原生 OpenAPI 自主发现、调用 API 并取得可信的原生结果。采用 **OpenAPI as Contract · CLI as Runtime · Skill as Method**，固定官方 Restish v2.3.0；不自行实现 HTTP Client、通用 API 网关、SDK 或逐接口 CLI 封装。
 
-依据 [OpenAPI CLI 方案](../../discussions/2026-12-12-openapi-cli-runtime.md) 和 [真实 DF POC](../../references/restish-poc-df/README.md)。本文件定义目标 Skill，不是可执行说明；实际安装使用随 Skill 分发的 SKILL.md。
+正式技术方案与产品契约要求见 [03 平台能力 · OpenAPI 与 CLI Runtime](../03-platform-capabilities.md#openapi-与-cli-runtime)；选型过程及验证依据见 [OpenAPI CLI 讨论](../../discussions/2026-12-12-openapi-cli-runtime.md) 和 [真实 DF POC](../../references/restish-poc-df/README.md)。本文件定义 DF API Skill 的实现与验收设计，实际执行使用随 Skill 分发的 [SKILL.md](../../../.agents/skills/df-api-service/SKILL.md)。
 
 ## 2. 职责
 
@@ -151,4 +151,4 @@ node --test "<skill-dir>/scripts/df-auth.test.mjs"
 node --test "<skill-dir>/scripts/df-restish.integration.test.mjs"
 ~~~
 
-真实 Restish Mock 测试须实际安装指定版本；SKIP 不是通过。307/308 测试记录 Restish 实际转发行为，属于风险刻画，不代表出站安全准入。真实调用在已授权且只允许目标 origin 的网络环境执行，未通过的场景标 BLOCKED，不启用其他 HTTP Runtime。详细证据矩阵见 [OpenAPI CLI 方案](../../discussions/2026-12-12-openapi-cli-runtime.md)。C06 的 KILL/STOP 和 C08 的残留 remark 不视为业务成功或完整恢复；长任务及业务数据验收归 df-etl-development。
+真实 Restish Mock 测试须实际安装指定版本；SKIP 不是通过。307/308 测试记录 Restish 实际转发行为，属于风险刻画，不代表出站安全准入。真实调用在已授权且只允许目标 origin 的网络环境执行，未通过的场景标 BLOCKED，不启用其他 HTTP Runtime。详细证据矩阵见 [OpenAPI CLI 选型与验证记录](../../discussions/2026-12-12-openapi-cli-runtime.md)。C06 的 KILL/STOP 和 C08 的残留 remark 不视为业务成功或完整恢复；长任务及业务数据验收归 df-etl-development。
