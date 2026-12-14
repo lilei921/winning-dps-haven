@@ -1,7 +1,7 @@
 # DF ETL Development Skill 设计方案
 
-日期：2026-12-11  
-状态：Native API First；DF 调用统一使用 df-api-service（Restish），真实研发闭环验收待完成  
+日期：2026-12-14  
+状态：SKILL.md 已实现；DF 调用统一使用 df-api-service（Restish），真实研发闭环验收待完成  
 候选 Skill：`df-etl-development`
 
 ## 1. 定位与目标
@@ -18,7 +18,10 @@ ETL 研发的本质是：根据已确认的业务需求及源、目标数据模�
 | --- | --- |
 | Data Engineer Agent | 理解需求、选择源数据与实现方案、设计 SQL 或映射、判断错误与结果、决定技术修复 |
 | df-etl-development Skill | 提供可复用的 DF ETL 研发方法：查询、研发准备、创建与修改、校验、测试、诊断、构建 |
-| DF 原生 API / Restish | 暴露结构化原生能力及操作反馈，沿用产品权限和确认契约 |
+| df-api-service | DF API 发现、认证、请求、原生结果识别、会话与通用调用边界；不负责 ETL 专业验收 |
+| Restish | 执行原生 API 命令及传输 |
+| 任务启动机制 | 提前准备 Workspace、环境、机构、工具与授权范围 |
+| Rondo CLI | 复用既有确定性工程校验、执行及事实管理能力，不重复封装 DF API |
 | DF | 维护实际 Job / Task / Node 配置、原生规则、校验、执行、状态、日志和导出 |
 | DB Tools | 提供真实元数据、必要数据查询及独立验证证据 |
 | Haven / Git | 维护知识和工程资产版本、差异及交付基线 |
@@ -27,11 +30,15 @@ ETL 研发的本质是：根据已确认的业务需求及源、目标数据模�
 flowchart TD
  C["业务需求 / 源与目标模型 / 工程基线 / 环境"] --> A["Data Engineer Agent<br/>理解、设计、研发决策"]
  S["df-etl-development Skill<br/>专业研发方法"] --> A
- A <--> D["DF Native API<br/>查询、保存、调试、回读"]
+ A <--> S2["df-api-service<br/>原生 API 调用方法"]
+ S2 <--> R["Restish"]
+ R <--> D["DF Native API<br/>查询、保存、调试、回读"]
  A <--> B["DB Tools<br/>元数据、数据及独立验证"]
  A <--> W["Haven Workspace / Git<br/>知识、SQL、工程资产"]
  A --> O["经过必要测试的 ETL 工程资产"]
 ```
+
+通用 API 调用规则由 [df-api-service 设计](../df-api-service/DESIGN.md) 维护；本 Skill 负责对象与基线核实、DTO 专业编辑及回读一致性、运行实例关联与终态跟踪、独立数据验收和 Build。Agent 决定业务语义、研发方案及异常处置。两者独立维护，不增加中间封装。
 
 Skill 不承担政策解读、指标业务定义、源系统知识治理、模型审批、BI 口径和展示验证、生产发布、实施交付或回流编排。相关专业责任见 [05](../../../00-docs/design/05-roles-and-collaboration.md)、[06](../../../00-docs/design/06-implementation-delivery.md)、[07](../../../00-docs/design/07-asset-feedback-and-reuse.md)。可以按任务使用必要 DB 证据和业务知识，但不复制业务规则、不替代责任人的语义决策，不重建 DF 执行器、编译器、SDK、统一 Gateway 或固定编排框架。
 
@@ -139,7 +146,7 @@ SQL 型任务应将独立 SQL 与实际被测 Node / Task 的脚本核对一致�
 
 ## 6. DF 面向 Agent 的原生能力
 
-产品能力及建设优先级由 [03 平台能力](../../../00-docs/design/03-platform-capabilities.md#df) 统一维护。Skill 仅定义实际研发所需能力及使用方法，以 [DF API 实测](../../../08-knowledge/df/api/README.md) 与 [OpenAPI 契约](../../../08-knowledge/df/integration-openapi/README.md) 为工具知识入口，调用前核对目标环境认证、机构、网关路径、实际契约及权限。
+产品能力及建设优先级由 [03 平台能力](../../../00-docs/design/03-platform-capabilities.md#df) 统一维护。Skill 仅定义实际研发所需能力及使用方法。DF API 契约、认证、网关路径和调用边界由 df-api-service 维护；本 Skill 只引用其执行方法。
 
 | 研发能力 | 原生能力来源 |
 | --- | --- |
@@ -218,11 +225,14 @@ SQL 型任务应将独立 SQL 与实际被测 Node / Task 的脚本核对一致�
 
 ```text
 09-agent-assets/skills/df-etl-development/
-├── DESIGN.md
-└── SKILL.md   # 待实现
+└── DESIGN.md
+.agents/skills/df-etl-development/
+└── SKILL.md
+.claude/skills/df-etl-development/
+└── SKILL.md
 ```
 
-第一版只实现 SKILL.md，建议包含 Description、Context、Inspect、Prepare、Edit、Validate、Test、Diagnose、Build、Completion、Boundaries。围绕当前专业职责、方法、结果与必要边界，不解释历史演进，不复制产品知识或全局工程规范。按实际需要引用既有知识。只有真实场景证明需要独立确定性程序时才添加脚本，不预建 scripts、config、references、templates、独立 CLI、MCP Server 或发布包。
+执行定义以 `.agents/skills/df-etl-development/SKILL.md` 为维护入口，`.claude/skills/df-etl-development/SKILL.md` 为内容一致的分发副本。执行方法引用任务显式绑定的 Haven Workspace 知识，不依赖 Skill 安装路径。当前只需 SKILL.md，包含 Description、Context、Inspect、Prepare、Edit、Validate、Test、Diagnose、Build、Completion、Boundaries。围绕当前专业职责、方法、结果与必要边界，不解释历史演进，不复制产品知识或全局工程规范。按实际需要引用既有知识。只有真实场景证明需要独立确定性程序时才添加脚本，不预建 scripts、config、references、templates、独立 CLI、MCP Server 或发布包。
 
 ## 11. 最小实践与验收
 

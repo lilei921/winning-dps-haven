@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | [policy-pdf-parser](policy-pdf-parser/SKILL.md) | 大型政策专题拆分、忠实转换、原文定位、7 列提取、指标级解读与差异 | 候选 Skill，已有 SKILL.md，待真实任务验证 |
 | [df-api-service](df-api-service/DESIGN.md) | 基于 OpenAPI 和 Restish 的 DF 通用 API 调用方法、认证、机构上下文和原生结果 | Restish 唯一 Runtime 已切换；真实环境验收待完成 |
-| [df-etl-development](df-etl-development/DESIGN.md) | 基于 DF 原生能力的 ETL 创建、复用、修改、校验、调试、诊断及构建 | 设计方案，尚未实现 SKILL.md，待真实环境验证 |
+| [df-etl-development](df-etl-development/DESIGN.md)（[执行定义](../../.agents/skills/df-etl-development/SKILL.md)） | 基于 DF 原生能力的 ETL 创建、复用、修改、校验、调试、诊断及构建 | SKILL.md 已实现并分发，真实研发闭环验收待完成 |
 
 ## 历史参考
 
@@ -17,6 +17,6 @@
 ## 使用与维护
 
 - 按专业职责创建 Skill，优先使用产品原生能力；按需引用相关知识、工程规范和环境配置。
-- 有实际执行方法时维护 `SKILL.md`；待实现的设计使用 `DESIGN.md`，不将设计文档视为可执行 Skill。
+- DF 两个 Skill 的设计保存在本目录；可执行定义以 `.agents/skills/` 为维护入口，`.claude/skills/` 保持同内容分发。详见各自的 DESIGN.md。其他候选 Skill 的执行定义可就近维护。待实现的设计不视为可执行 Skill。
 - 仓库内的 Skill 不等于已安装、已发布或已验证；按实际环境验证后再决定安装和发布。
 - 不提交真实凭据、患者明细或运行环境敏感配置。
