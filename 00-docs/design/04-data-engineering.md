@@ -171,6 +171,8 @@ flowchart LR
 
 ### 4.2 BI 原生研发反馈
 
+专业执行方法见 [bi-development](skills/bi-development.md)；BI API 调用由 bi-api-service 提供。生成目标数据表的 BI 加工配置与 DF 调度按加工目的归入 05-etl；应用技术口径、BI 数据模型配置、画布和页面归入 06-bi，同一原生对象保留唯一维护入口及必要引用。Native DTO / 原生导出包的工程格式按实际导入、回读与依赖完整性验证确定。
+
 ```mermaid
 flowchart LR
  D["已确认指标 / 模型 / ETL 结果"] --> E["修改 BI 数据集、技术口径或画布配置"]

@@ -153,6 +153,8 @@ DF 面向 Agent 优先采用 Native API First，通过 df-api-service 使用 Res
 
 ### BI 原生研发反馈能力
 
+BI 采用 [bi-api-service](skills/bi-api-service.md) 统一两份独立 Metric / Server 契约的 Restish 调用方法，通过 [bi-development](skills/bi-development.md) 开展技术口径、加工、指标、模型及展示研发。契约离线派生及执行定义已实现，真实 Restish、认证、网关与业务闭环待验证。
+
 BI 原生配置应用、实际指标计算、原生聚合及明细查询、筛选和画布/组件结果验证、配置导出，是闭合数据研发反馈的关键目标能力。按变更范围核对实际配置、统计期间、数据水位、筛选参数和展示结果；直接数据库查询可用于独立预期及诊断，但不能证明 BI 实际展示正确。缺少原生 API/MCP 时，可复用获准 GUI 的真实查询及证据；无可靠证据时明确 BLOCKED，不模拟成功。
 
 DF、BI 的 Edit / Validate / Test / Build 执行与验收统一见 [04](04-data-engineering.md#4-研发工程反馈循环)。DF 资产和配置一致性见 [04](04-data-engineering.md#71-作业sql模型依赖及唯一维护入口)。Compile 是 SQL/配置校验的工程抽象，Build 是从已测试的实际配置导出并形成可版本化产物，不引入独立编译器或构建平台。

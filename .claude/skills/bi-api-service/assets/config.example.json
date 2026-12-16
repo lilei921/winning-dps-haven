@@ -1,0 +1,26 @@
+{
+  "apis": {
+    "bi-metric": {
+      "base_url": "http://127.0.0.1:1",
+      "spec_files": [
+        "<absolute-skill-dir>/references/openapi/metric.openapi.json"
+      ],
+      "profiles": {
+        "task": {
+          "base_url": "http://127.0.0.1:1"
+        }
+      }
+    },
+    "bi-server": {
+      "base_url": "http://127.0.0.1:1",
+      "spec_files": [
+        "<absolute-skill-dir>/references/openapi/server.openapi.json"
+      ],
+      "profiles": {
+        "task": {
+          "base_url": "http://127.0.0.1:1"
+        }
+      }
+    }
+  }
+}
