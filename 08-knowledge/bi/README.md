@@ -30,4 +30,4 @@ python 08-knowledge/bi/generate-restish-contracts.py --source-dir 08-knowledge/b
 python 08-knowledge/bi/generate-restish-contracts.py --source-dir 08-knowledge/bi --converter 00-docs/references/restish-poc/convert_swagger2.py --output-dir .agents/skills/bi-api-service/references/openapi --check
 ~~~
 
-将生成的两份文件原样同步至 `.claude/skills/bi-api-service/references/openapi/`。保留原始契约；派生快照不直接用于真实环境调用。已检查 1207 + 602 个操作、Schema 数目、参数类型及引用，重复生成字节一致（不等同完整 OpenAPI 规范验证）；Restish 实际 Help 与登录、路由、传输仍需目标环境验证。
+将生成的两份文件原样同步至 `.claude/skills/bi-api-service/references/openapi/`。保留原始契约；派生快照不直接用于真实环境调用。生成器检查操作清单、Schema 数目、参数类型和引用，并逐操作报告 Path 占位符与 path 参数名称、必填声明的不一致。源契约缺陷保留且明确报告，不猜测修正；转换新增或改变路径参数诊断时失败。--check 的退出状态表示派生一致性（含字节比较），输出独立报告路径参数有效性；对应 FAIL 操作不得直接视为可执行接口。完整 OpenAPI 规范、Restish Help 和实际调用按目标场景另行验证。

@@ -15,21 +15,21 @@
 
 11 个 Method + Path 在两份契约中相同。契约及服务身份分别管理，不按 Path 唯一推断服务，不合并同名 Schema。原始 Swagger 是产品知识快照，分别维护在 [Metric](../../../08-knowledge/bi/metric-openapi/README.md) 与 [Server](../../../08-knowledge/bi/server-openapi/README.md)。
 
-原始契约记录内部服务地址和 `/api/v1/` 路径；[实际浏览器指标查询记录](../../../08-knowledge/bi/指标体系页面-查询接口梳理.md) 与 [质量指标查询记录](../../../08-knowledge/bi/质量指标详情API梳理.md) 显示当前已观察的外部路径使用 `/prod-api/`。不能据此批量推断所有路由或认证头。任务需提供匹配实际部署的可信对外契约或已核实的网关路径。未知路由仅阻塞该操作。
+原始契约记录内部服务地址和 `/api/v1/` 路径；[实际浏览器指标查询记录](../../../08-knowledge/bi/指标体系页面-查询接口梳理.md) 与 [质量指标查询记录](../../../08-knowledge/bi/质量指标详情API梳理.md#L66-L71) 显示已观察的外部路径使用 `/prod-api/`，且 screenFilter/listAllByScreen 的页面 GET 与 Swagger POST 不一致。不能批量替换前缀或推断 Method、请求形式、认证头。按任务使用可信对外契约生成命令，或直接用已核实的 Method + 网关路径执行 Restish 原生 HTTP 请求；未知路由仅阻塞该操作。
 
 ### 2.1 契约派生与分发
 
 复用 [现有 Swagger 转换器](../../references/restish-poc/convert_swagger2.py) 生成独立 OpenAPI 3.0.3 发现快照，修正 Springfox Schema 名称、引用、非 OAuth scope 及 multipart 文件类型。保持原始 Path、Method、operationId、业务字段及类型；不把 Java Long 改为字符串。源快照与分发制品不是两个权威源。派生文件使用不可用的本地占位地址，明确仅供发现；真实请求使用任务指定的已核实契约或原生 HTTP 路径。通配路径不是可直接调用的真实 URL。
 
-生成工具及使用方法见 [BI 产品知识](../../../08-knowledge/bi/README.md)，不要求已安装 Skill 依赖 Haven 根目录或在任务执行时重新转换。与 DF 一致，`.agents/skills/` 是维护入口，`.claude/skills/` 同内容分发。
+派生工具校验操作、Schema 数量、参数类型、引用与路径参数一致性，报告源契约的路径缺陷；派生过程不得引入新缺陷或猜测修复原始路由。完整源快照及发现快照保留，存在路径异常的操作需核实对外接口后才可实际调用。若其影响 Restish 整份契约加载，再以真实证据决定最小隔离方式。生成工具及使用方法见 [BI 产品知识](../../../08-knowledge/bi/README.md)，不要求已安装 Skill 依赖 Haven 根目录或在任务执行时重新转换。与 DF 一致，`.agents/skills/` 是维护入口，`.claude/skills/` 同内容分发。
 
 ## 3. 任务会话与原生调用
 
-- Restish 2.3.0 为候选统一 Runtime；使用独立任务 Profile，分别注册 `bi-metric` 和 `bi-server`。切换兼容环境不需要重新导入契约，实际路由、身份、机构和会话须重新核实。
+- 采用官方 Restish 2.3.0 作为 BI API CLI Runtime 路线；使用独立任务 Profile，按实际需要注册 `bi-metric`、`bi-server` 或已核实的原生 HTTP 网关。兼容环境可复用可信契约，实际路由、身份、机构或会话变化时重新核实对应上下文。
 - Server 契约包含 password-key、login、loginRsa、loginUnencrypted、getUserOrgList、switchOrg、getUserByToken、logout。现有页面采集使用已登录浏览器，未核实登录算法、Token 格式、认证头、机构切换顺序与跨服务复用。不直接复制 DF 认证，不以较弱认证入口替代实际机制。
-- 认证按实际前端、产品源码或已验证契约建立，核实用户、机构及操作权限；真实请求的认证材料仅在私有任务上下文维护。认证、确定性字节传输有明确重复需求且经过 POC 后再实现 helper；原生 Restish 能完成时不增加封装。
+- 认证按实际前端、产品源码或已验证契约建立或复用有效任务会话，核实用户、机构及本次任务所需服务的权限；跨服务任务才核实相应服务认证兼容性。离线发现及公开接口不要求业务会话。真实认证材料仅在私有任务上下文维护。原生 Restish 能完成时不增加封装，认证或字节传输确有稳定重复需求并经过 POC 后才实现 helper。
 - 按实际副作用授权，GET 也可能删除口径、确认导入、执行脚本、删除索引；POST 也可能只查询。写入及执行结果未知先回查，避免自动重试。CLI/HTTP、BI 业务状态与异步终态分别判断。
-- 原生 JSON/ZIP 文件传输、裸 int64 精度、响应媒体类型、上传下载等按目标场景验证；已观察字符串 ID 保留字符串，不因 Swagger 声明为 int64 而批量改写。未经验证的裸精确整数或小数传输不执行有风险的写入。
+- 原生 JSON/ZIP 文件传输、响应媒体类型及上传下载按目标场景验证。已有 [Restish 2.3.0 Mock 证据](../../references/restish-poc/2026-12-12-openapi-cli-a06-a11-results.md#L25-L55) 表明 Windows 的 @file 结构化输入存在裸长整数精度损失，stdin 保留所测字段、值及类型；JSON 文本会重新序列化。优先使用已验证的 stdin 方法，不批量改写 ID 类型，未覆盖的精确数字、平台及请求形态按风险补充验证。
 
 实际使用入口为 [bi-api-service](../../../.agents/skills/bi-api-service/SKILL.md)。不新增 SDK、逐 API 脚本、API Proxy 或统一状态机。
 
@@ -37,9 +37,9 @@
 
 | 阶段 | 最小场景 | 通过条件 | 当前状态 |
 | --- | --- | --- | --- |
-| P0a | Swagger 派生、静态检查 | 全部操作、Schema、参数和引用保持；文件类型适配、可重复生成 | PASS（静态检查） |
+| P0a | Swagger 派生、静态检查 | 操作、Schema 数量、参数类型、引用和生成字节一致；路径参数异常明确报告 | 派生一致性 PASS；源路径参数有效性 FAIL（Metric 1、Server 1） |
 | P0b | Restish Help | 两份契约独立命令发现，确认实际命令名和参数 | BLOCKED：当前执行机无 Restish |
-| P1 | 认证与路由 | 实际登录、机构核实、分别读取两服务的授权对象；会话隔离 | 待目标环境验收 |
+| P1 | 认证与路由 | 实际认证、机构与各服务授权读取、会话隔离；分服务独立验证 | 待目标环境验收 |
 | P2 | 查询指标及口径、模型 | 原生 DTO、身份及分页完整性 | 待验证 |
 | P3 | DEV 指标修改、回读 | 实际字段更新、未影响配置保留；按需恢复 | 待验证 |
 | P4 | BI 原生计算、独立验数 | 对照预期，真实终态与结果 | 待验证 |
@@ -47,4 +47,4 @@
 | P6 | 画布配置 | 原生保存、回读、展示/交互、导出 | 待验证 |
 | P7 | BI 加工 + DF 调度 | 同一加工链路执行、目标数据核对 | 待验证 |
 
-P0a 是静态结构、参数类型及引用一致性检查，不等同完整 OpenAPI 规范验证；重复生成字节一致。不代表 Restish 已可用，也不证明线上上传、计算、认证或网关路由。当前优先完成 P0b/P1，随后与 [BI Development](bi-development.md) 联合推进 UAT → DEV 指标小闭环，不要求全量 1809 个操作实测后才开展研发。
+P0a 已重新运行生成和 --check，原始 Swagger 与派生契约均未修改，发现制品 Git Blob 与既有制品一致。两处源路径参数缺陷见 [功能域与契约](../../../.agents/skills/bi-api-service/references/operations.md)，诊断状态与派生一致性分开；不等同完整 OpenAPI 规范验证。优先完成 P0b/P1 的必要服务和接口验收，随后推进 [BI Development](bi-development.md) 的 DEV 指标研发闭环，不要求全量 1809 个操作实测或先完成跨环境导入。

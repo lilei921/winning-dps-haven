@@ -13,7 +13,9 @@ BI 研发将已确认的业务定义、数据模型及技术口径转化为可�
 | Calculation | 试算、模型计算、分子分母明细 | Metric / Server |
 | Canvas / Component / Page | 画布、组件、过滤器、页面、联动 | Server |
 
-Agent 负责专业决策、业务规则应用、实现和验收；Skill 提供可复用方法，API Service 处理原生调用，CLI/DB/原生平台承担确定性执行与事实。产品归属不等于业务资产归属：BI 中用于生成 DWS/ADS/DIM 等目标表的加工配置归 `05-etl/`；DF RemoteShell 调度也归 `05-etl/`。应用技术口径、模型配置、指标呈现、画布与页面归 `06-bi/`，物理模型归 `04-models/`，产品知识归 `08-knowledge/bi/`，业务定义归 `02-indicators/`。同一实际对象同时承载加工与指标应用时按原生对象完整性选择唯一维护入口，另一领域引用，不拆碎或复制同一 DTO。
+Agent 负责专业决策、业务规则应用、实现和验收；Skill 提供可复用方法，API Service 提供原生调用方法，CLI/DB/原生平台承担确定性执行及事实获取。产品归属不等于业务资产归属；工程资产的实际归属与唯一维护入口统一依据 [04 数据研发工程化](../04-data-engineering.md#42-bi-原生研发反馈)，本 Skill 不另行定义目录规则。
+
+专业对象按实际对象身份及影响范围区分。画布组件实例与公共/个人组件定义不是同一保存对象；实际页面读取中的画布 config 包含组件配置，DvGraphsChart 则声明归属、版本等定义字段。相关原生保存行为须按契约及实测核实，专业方法见 [组件研发](../../../.agents/skills/bi-development/references/component.md)。
 
 ## 2. 研发反馈闭环
 
@@ -40,11 +42,11 @@ Agent 负责专业决策、业务规则应用、实现和验收；Skill 提供�
 | L3 数据 | 独立 SQL、可信基线或业务样本，对照 Expected vs Actual，必要时核对分子分母、粒度、维度、时间 |
 | L4 展示/交互 | 实际页面渲染，过滤联动、下钻、绑定、单位格式 |
 
-修改名称一般只需 L1；公式/口径、加工逻辑变更需 L1 + L2 + L3；布局需 L1 + L4；计算绑定及完整应用按影响覆盖四层。原生 API 返回配置或计算正确不能替代实际浏览器展示。试算提交仅表示接受，使用实际 runId 关联进度、批次终态、单指标结果；契约中 caliberCodes 为空代表全部指标，单指标试算必须明确范围。
+修改名称一般只需 L1；公式/口径、加工逻辑变更需 L1 + L2 + L3；布局需 L1 + L4；计算绑定及完整应用按影响覆盖四层。原生 API 返回配置或计算正确不能替代实际浏览器展示。试算按实际任务范围选择当前数据校验或重新抽取并校验，使用真实 runId 关联结果；具体目标、范围、执行模式及实例验证见 [指标研发](../../../.agents/skills/bi-development/references/metric.md)。
 
 ## 3. 原生工程资产
 
-优先评估产品原生 DTO 与原生导出包（JSON/SQL/资源）。Swagger 可见 IndicatorInfoNewReq、PublicCaliberReq、DvDataModel、DvScreenSaveDto、DvGraphsChart、DvPageConfigSaveReq 等；保存 DTO 不等于完整可迁移资产。
+优先评估产品原生 DTO 与原生导出包（JSON/SQL/资源）。Swagger 可见 IndicatorInfoNewReq、PublicCaliberReq、DvDataModel、DvScreenSaveDto、DvGraphsChart、DvPageConfigSaveReq 等；查询 DTO、保存 DTO 与原生导出包各自遵循实际产品契约；保存 DTO 不等于完整可迁移资产。已有指标详情采集包含 caliberDefineList[].caliberDetailList，而 IndicatorInfoNewReq 保存请求包含 detailList，需通过实际保存与回读验证其字段映射，不直接重放读取响应或擅自转换 JSON 字符串。
 
 - 先采集原生导出包及必要对象，核实依赖、资源、ID/环境绑定、真实导入及配置回读。
 - 若包内可读结构允许直接编辑及可逆打包，按其原生文件结构版本化；若原生 DTO 可作为完整保存、回读及恢复的实际输入，则维护 Native DTO。仅保留一个工程维护入口，未经验证不定型资产格式。
@@ -53,11 +55,11 @@ Agent 负责专业决策、业务规则应用、实现和验收；Skill 提供�
 
 ## 4. 最小研发验证计划
 
-依赖 [bi-api-service](bi-api-service.md) 的 P0b/P1 真实调用准备；优先选择 UAT 中一个稳定、依赖明确的指标：
+依赖 [bi-api-service](bi-api-service.md) 的本次目标服务和实际接口验证。研发闭环与跨环境复用闭环分别验收，互不构成不必要的前置门禁。
 
-1. 在 UAT 只读获取指标、口径、必要依赖和原生导出，保留完整原始证据。
-2. 依据实际原生导入能力，将候选资产部署到获准 DEV（不要写 UAT）；验证目标身份、引用、类型及配置回读。
-3. DEV 定向修改，保存、回读、原生计算并比对独立预期；必要时修复复验。若跨环境导入尚未可用，也可在 DEV 已有隔离对象先完成研发验证。
-4. 通过后 Build 并按任务提交 Git，核对已验收配置与产物一致。跨环境导入、画布、ODR BI 加工及 DF 调度分别按实际需要继续验证。
+1. DEV 研发：选择已存在、获准且影响范围明确的隔离指标；查询指标、口径、必要依赖，依据实际保存契约定向修改并回读。
+2. 执行必要计算并对照独立预期，按需修复复验；通过后 Build、Review / Commit，核对已验证的实际配置及工程产物。
+3. 跨环境复用：独立选择 UAT 稳定指标，只读采集原生包及必要依赖，部署到获准 DEV，验证实际身份、依赖、回读及计算结果。仅证明读取或导出成功不等于可部署。
+4. 画布、ODR BI 加工与 DF 调度按实际任务分别开展相应闭环，不提前建设统一转换或编排框架。
 
 当前已实现 [Skill 执行定义](../../../.agents/skills/bi-development/SKILL.md) 与对象研发指引；无真实 DEV/UAT 写入、计算或可移植导入证据，待开展上述验证。不扩展至政策审批、模型审批、生产发布、实施回流编排或通用研发框架。

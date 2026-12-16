@@ -72,6 +72,29 @@ def generate(source, converter):
     return result
 
 
+def path_parameter_issues(document):
+    """Report invalid path placeholders/parameters per operation."""
+    issues = []
+    for path, item in sorted(document["paths"].items()):
+        placeholders = set(re.findall(r"\{([^{}]+)\}", path))
+        for method in sorted(METHODS.intersection(item)):
+            operation = item[method]
+            # Operation-level parameters override path-level parameters.
+            params = {
+                param["name"]: param
+                for param in item.get("parameters", []) + operation.get("parameters", [])
+                if param.get("in") == "path"
+            }
+            for name in sorted(placeholders - params.keys()):
+                issues.append((method.upper(), path, f"missing path parameter: {name}"))
+            for name in sorted(params.keys() - placeholders):
+                issues.append((method.upper(), path, f"path parameter has no placeholder: {name}"))
+            for name, param in sorted(params.items()):
+                if param.get("required") is not True:
+                    issues.append((method.upper(), path, f"path parameter must be required: {name}"))
+    return issues
+
+
 def verify(source, result):
     """Check the operation inventory, parameter types and local schema references."""
     if set(source["paths"]) != set(result["paths"]):
@@ -120,7 +143,13 @@ def verify(source, result):
                         if key in param and target["schema"].get(key) != param[key]:
                             raise ValueError("Parameter field changed: " + path)
             count += 1
-    return count
+    # Preserve and report source defects; never invent a corrected route.
+    source_issues = path_parameter_issues(source)
+    derived_issues = path_parameter_issues(result)
+    if source_issues != derived_issues:
+        raise ValueError("Path parameter diagnostics changed during conversion: "
+                         + repr({"source": source_issues, "derived": derived_issues}))
+    return count, derived_issues
 
 
 def main():
@@ -138,14 +167,22 @@ def main():
         source = json.loads((args.source_dir / f"{service}-openapi/openapi/swagger.json").read_text(encoding="utf-8"))
         result = generate(source, converter)
         target = args.output_dir / f"{service}.openapi.json"
-        count = verify(source, result)
+        count, path_issues = verify(source, result)
         encoded = (json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
         if args.check:
             if target.read_bytes() != encoded:
                 raise ValueError("Generated contract differs: " + str(target))
         else:
             target.write_bytes(encoded)
-        print(f"{target}: {count} operations, {len(result['components']['schemas'])} schemas")
+        print(f"{target}: inventory/reference PASS; {count} operations, "
+              f"{len(result['components']['schemas'])} schemas")
+        if path_issues:
+            affected = len({(method, path) for method, path, _ in path_issues})
+            print(f"  Path parameter validity: FAIL ({affected} operations; inherited source issues)")
+            for method, path, issue in path_issues:
+                print(f"    {method} {path}: {issue}")
+        else:
+            print("  Path parameter validity: PASS")
 
 
 if __name__ == "__main__":
