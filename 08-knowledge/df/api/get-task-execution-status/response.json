@@ -1,0 +1,91 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "state": 100,
+      "name": "运行中",
+      "children": [
+        {
+          "state": 0,
+          "name": "提交成功",
+          "children": []
+        },
+        {
+          "state": 1,
+          "name": "正在执行",
+          "children": []
+        },
+        {
+          "state": 12,
+          "name": "延时执行",
+          "children": []
+        },
+        {
+          "state": 17,
+          "name": "派发",
+          "children": []
+        }
+      ]
+    },
+    {
+      "state": 200,
+      "name": "成功",
+      "children": [
+        {
+          "state": 7,
+          "name": "成功",
+          "children": []
+        },
+        {
+          "state": 13,
+          "name": "强制成功",
+          "children": []
+        }
+      ]
+    },
+    {
+      "state": 300,
+      "name": "失败",
+      "children": [
+        {
+          "state": 3,
+          "name": "暂停",
+          "children": []
+        },
+        {
+          "state": 5,
+          "name": "停止",
+          "children": []
+        },
+        {
+          "state": 6,
+          "name": "失败",
+          "children": []
+        },
+        {
+          "state": 8,
+          "name": "需要容错",
+          "children": []
+        },
+        {
+          "state": 9,
+          "name": "手动终止",
+          "children": []
+        },
+        {
+          "state": 16,
+          "name": "派发失败",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

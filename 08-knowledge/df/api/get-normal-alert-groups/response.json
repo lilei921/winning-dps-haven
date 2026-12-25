@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "id": "1",
+      "groupName": "default admin warning group",
+      "alertInstanceIds": "1,2,3",
+      "description": "default admin warning group",
+      "createTime": "2018-11-29 10:20:39",
+      "updateTime": "2024-10-10 10:36:37",
+      "createUserId": 1
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

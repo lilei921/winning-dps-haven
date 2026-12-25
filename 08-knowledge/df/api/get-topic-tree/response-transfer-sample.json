@@ -1,0 +1,136 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "id": "0",
+      "parentId": "-1",
+      "topicCode": "360权限库",
+      "topicName": "默认主题",
+      "topicType": "transfer",
+      "childes": [],
+      "remark": null,
+      "leaf": true
+    },
+    {
+      "id": "417498940322099200",
+      "parentId": "-1",
+      "topicCode": "A01-WIN60入湖",
+      "topicName": "A01-WIN60入湖",
+      "topicType": "transfer",
+      "childes": [],
+      "remark": "null",
+      "leaf": true
+    },
+    {
+      "id": "360686837360982016",
+      "parentId": "-1",
+      "topicCode": "三方中间库",
+      "topicName": "三方中间库",
+      "topicType": "transfer",
+      "childes": [
+        {
+          "id": "395233685979232256",
+          "parentId": "360686837360982016",
+          "topicCode": "病历信息",
+          "topicName": "病历信息",
+          "topicType": "transfer",
+          "childes": [],
+          "remark": "病历信息",
+          "leaf": true
+        },
+        {
+          "id": "388933372682926080",
+          "parentId": "360686837360982016",
+          "topicCode": "治疗信息",
+          "topicName": "治疗信息",
+          "topicType": "transfer",
+          "childes": [],
+          "remark": "治疗信息",
+          "leaf": true
+        },
+        {
+          "id": "383185355673663489",
+          "parentId": "360686837360982016",
+          "topicCode": "HIS",
+          "topicName": "HIS",
+          "topicType": "transfer",
+          "childes": [],
+          "remark": "HIS",
+          "leaf": true
+        }
+      ],
+      "remark": "null",
+      "leaf": false
+    },
+    {
+      "id": "357023910972463104",
+      "parentId": "-1",
+      "topicCode": "5xHIS+WiNEX",
+      "topicName": "5xHIS+WiNEX",
+      "topicType": "transfer",
+      "childes": [
+        {
+          "id": "382249965483685889",
+          "parentId": "357023910972463104",
+          "topicCode": "处方点评",
+          "topicName": "处方点评",
+          "topicType": "transfer",
+          "childes": [],
+          "remark": "处方点评",
+          "leaf": true
+        },
+        {
+          "id": "382249821602281472",
+          "parentId": "357023910972463104",
+          "topicCode": "VTE",
+          "topicName": "VTE",
+          "topicType": "transfer",
+          "childes": [],
+          "remark": "VTE",
+          "leaf": true
+        },
+        {
+          "id": "382060566015866881",
+          "parentId": "357023910972463104",
+          "topicCode": "临床路径",
+          "topicName": "临床路径",
+          "topicType": "transfer",
+          "childes": [],
+          "remark": "临床路径",
+          "leaf": true
+        }
+      ],
+      "remark": "null",
+      "leaf": false
+    },
+    {
+      "id": "348468660335851521",
+      "parentId": "-1",
+      "topicCode": "表膨胀消除",
+      "topicName": "表膨胀消除",
+      "topicType": "transfer",
+      "childes": [
+        {
+          "id": "348468950246144000",
+          "parentId": "348468660335851521",
+          "topicCode": "HDW表膨胀消除定时作业",
+          "topicName": "HDW表膨胀消除定时作业",
+          "topicType": "transfer",
+          "childes": [],
+          "remark": "HDW表膨胀消除定时作业",
+          "leaf": true
+        }
+      ],
+      "remark": "null",
+      "leaf": false
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

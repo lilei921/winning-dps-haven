@@ -172,11 +172,11 @@ SQL 型任务应将独立 SQL 与实际被测 Node / Task 的脚本核对一致�
 | Step | Step 类型、输入输出、Hop、Column、Mapping 与引用约束 | 获取原生模板、核实表字段、配置节点、连接及映射，应用并回读 |
 | 关联属性 | 资源、产品、字典的字段含义与引用关系 | 按需查询真实候选项，依据任务语义和环境约定选择、绑定、核实 |
 
-Job 的 etlType 是 int32；现有样本确认值 0 存在，但完整类型、含义及各类型新建规则待产品源码和真实调用核实。TaskDetail 的 taskType 契约列出 DF、SHELL、REMOTESHELL、SQL、DATAX、PROCEDURE、EnteringLake、MovingInventory、HTTP；枚举存在不等于每类在当前版本的 Job 中可新建或已验证运行。ExecuteScript、SqlInput、TableInput、TableOutput 是 Step 层的配置概念，不与 taskType 混用。具体类型规则以对应版本、源码及实测证据为准。
+Job 的 etlType 是 int32；结合集成前端源码与 DEV 实测，已确认 0=普通作业、1=一键入湖、2=整库同步、3=ODR（指标加工），四类均已实测从零新建与回读（其中 1/2 配套 `checkBigDataJob`，1 配套 `lakeMetadata/*`，实际入湖/整库写数运行仍待按目标环境验收）。TaskDetail 的 taskType 契约列出 DF、SHELL、REMOTESHELL、SQL、DATAX、PROCEDURE、EnteringLake、MovingInventory、HTTP；枚举存在不等于每类在当前版本的 Job 中已验证运行。ExecuteScript、SqlInput、TableInput、TableOutput 是 Step 层的配置概念，不与 taskType 混用。具体类型规则以对应版本、源码及实测证据为准。
 
-新建 Job 的最小路径：明确来源、目标及加工范围 → 确定适用 etlType → 解析所需关联属性 → 依据可信原生创建规则准备 DTO → 调用 DF API → 回读实际 Job 及 ID。现有 saveJob 实测是已有 Job 的完整任务列表原值保存，不能推定无 ID、空 tasks 或部分 tasks 的新建/更新规则。
+新建 Job 的最小路径：明确来源、目标及加工范围 → 确定适用 etlType → 解析所需关联属性 → 依据可信原生创建规则准备 DTO（`etlType=1/2` 先调 `checkBigDataJob`）→ 调用 DF API → 回读实际 Job 及 ID。`saveJob` 已实测已有 Job 完整任务原值保存与 `etlType=0/1/2/3` 从零新建；部分已有任务更新仍按目标版本核实。
 
-新建 Task 的最小路径：取得真实 Job → 选择兼容 taskType → 解析公共属性和类型配置 → 按可信契约创建或保存 → 回读并开展必要测试。DF Task 按需取得原生 Step Template、配置 Step/Hop/Mapping；createStepTemplate 已对已有 Task 样本验证，新建 Task 的初始化与调用顺序须继续实测。SQL、Shell、Procedure、DataX 保存能力已有创建样本，完整必填及运行能力仍按实际验证。修改既有对象仅改变目标配置，不重复创建 Job 或全量解析属性。
+新建 Task 的最小路径：取得真实 Job → 选择兼容 taskType → 解析公共属性和类型配置 → 按可信契约创建或保存 → 回读并开展必要测试。DF Task 已实测经 `saveJob(operateType="ADD", taskType="DF")` 初始化空图后调 `createStepTemplate`、`load-task-table`、`reload-task-step`、`generateMapping`、`saveTaskDf`、`generateSql` 完成从零拼装保存；SQL、Shell、Procedure、DataX 保存能力已有创建样本，`EnteringLake`/`MovingInventory` 已实测随对应作业新建，完整运行能力仍按实际验证。修改既有对象仅改变目标配置，不重复创建 Job 或全量解析属性。
 
 ### 6.2 关联属性与运行时事实
 
@@ -189,7 +189,7 @@ Job 的 etlType 是 int32；现有样本确认值 0 存在，但完整类型、�
 
 Agent 决定业务来源、目标及资源适用性；Skill 提供查询、匹配、绑定及回读方法；df-api-service 负责接口发现和执行；DF 返回真实事实。10-config 仅维护任务所需环境及必要资源选择条件，不复制 DF 全量字典。缺失或歧义影响当前操作时反馈，不以样本 ID、默认工作组或猜测补全。不默认创建共享数据源、产品或字典；另有明确授权及需求时按对应产品能力处理。
 
-当前接口证据：dfDiDatasource/list、get/{id}、getClusterList、env/getWorkerGroups、basic/getTables、getColumns 已实测；basic/getEtlProducts、getEtlProductById、getTopicTree、selectSysDictDatas 已有 OpenAPI 契约，实际调用及字段绑定待验证；task/queryBaseDataSystemNames、queryBaseDataFirmNames 曾因下游地址问题失败，其与 sourceSysId、firmId 的绑定关系待核实。接口细节和实际路由由 df-api-service 维护，不在本 Skill 重抄 Schema。
+当前接口证据：dfDiDatasource/list、get/{id}、getClusterList、env/getWorkerGroups、env/getDfClusterManagers、basic/getSchemas、getTables、getColumns、getTopicTree、getEtlProducts、getEtlProductById、getId、selectSysDictDatas、getSysOrgs、getParameterScope、knowledge/getFirmConfigs、knowledge/getSysConfigs 及 saveJob 从零新建普通作业与 DF Task 初始化均已实测；旧 task/queryBaseDataSystemNames、queryBaseDataFirmNames 报错 10001，新版表单实际使用 knowledge/getSysConfigs 与 knowledge/getFirmConfigs。接口细节和实际路由由 df-api-service 维护，不在本 Skill 重抄 Schema。
 
 ## 7. 测试与验收边界
 
@@ -305,4 +305,4 @@ DF 产品是原生语义的定义者；Haven 的 08-knowledge/df 保留原始产
 
 验收关注 Agent 能否自主选择必要工具、依据业务模型完成研发、取得真实反馈并迭代、完成必要测试、核实资产一致性和适用条件；不以调用次数、脚本数量或仅有接口注册作为验收依据。按 [04 研发效能度量](../04-data-engineering.md#91-研发效能度量) 观察修改到测试反馈耗时、人工介入、诊断修复与交付耗时，不预设提升比例。
 
-当前 SKILL.md 使用 df-api-service（Restish）及 Native DTO Build，本地 Job/Task/Step/属性绑定 references 已随 Skill 分发。完整 etlType 枚举、从零新建规则及关联字典仍需产品源码或真实接口验证；实际业务变更、成功运行、Build 与 Multica 可移植性以真实验收为准。
+当前 SKILL.md 使用 df-api-service（Restish）及 Native DTO Build，本地 Job/Task/Step/属性绑定 references 已随 Skill 分发。核心发现与字典接口（主题/产品/Schema 含 Paimon/字典/ID/厂商/系统/租户/偏移/告警组/任务组/消息与NLP源/映射函数/ETL参数5级作用域/状态枚举）、四类作业（`etlType=0/1/2/3`）从零新建与回读（含 `checkBigDataJob`/`lakeMetadata/*`/`tag-sql` 边界）、从零拼装 `TableInput → TableOutput` 保存回读、`generateSql`、`previewExecute/preview` 及零写入 `testDfTask` 跑通 Flink `SUCCESS` 终态与 `readLog`（含刷新/映射无持久化副作用与同表名冲突约束）、非 DF 任务表单枚举及常量 SQL 跑通 `SUCCESS`、调度枚举与删除及 `batchCreateSchedule` 避坑、跨机构共享（`saveJobShares`）及 Excel 导出→`preLoadExcels`→`saveUpgradeJob` 往返与 `adaptMetadataCase` 均已实测补齐；真实业务数据验收、一键入湖/整库同步实际写数运行、Build 与 Multica 可移植性仍以真实验收为准。

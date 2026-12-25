@@ -9,7 +9,27 @@ description: 面向 Data Engineer Agent，使用 df-api-service 开展 DF Job、
 
 ## 1. Context
 
-按任务使用以下本地对象知识和研发方法；链接相对于本 Skill 安装目录。
+按任务类型分两层按需加载本地参考（链接相对于本 Skill 安装目录）：
+
+- **ETL 研发全闭环多步操作（优先直接按 SOP 执行）**：覆盖研发边界内全部读、写、调、查、编排类多接口操作，直接打开对应流程文档按步骤、最小 JSON 骨架与内联检查点执行：
+
+| 阶段 | 操作场景 | 端到端 SOP |
+| --- | --- | --- |
+| **查看与探索** | 查看画布与下钻溯源（集成步骤画布 / 调度依赖画布 / `generate-sql`） | [查看画布](references/workflows/inspect-canvas.md) |
+| **查看与探索** | 物理库表列元数据、值域映射、ETL 参数与一键入湖状态核查 | [元数据与参数核查](references/workflows/inspect-metadata.md) |
+| **作业研发** | 新建集成 Job（普通 / 一键入湖 / 整库同步 / 标签作业 / ODR） | [新建 Job](references/workflows/create-job.md) |
+| **作业研发** | 修改已有 Job（改备注 / 标签作业 / 改属性与追加任务） | [修改 Job](references/workflows/update-job.md) |
+| **任务与步骤** | 新建与修改 DF Task（`TableInput → TableOutput` / `SqlInput` / `TableJoin` / `ExecuteScript` / `NlpInput`） | [DF Task 编排](references/workflows/df-task.md) |
+| **任务与步骤** | 新建与修改 SQL / Shell / RemoteShell / DataX / Procedure Task | [SQL 与脚本 Task](references/workflows/sql-and-script-task.md) |
+| **任务与步骤** | 标签作业 SQL 查看、分析、选目标、保存与版本回溯（契约核对，待真机实测） | [标签 SQL 编排](references/workflows/tag-sql.md) |
+| **调试与排查** | 单任务调试运行、DF 数据预览、基线关联实例、读日志与中止 | [调试与验收](references/workflows/debug-and-verify.md) |
+| **调试与排查** | 历史运行监控与报错日志排查（周期/实时流监控 → 流程/任务实例 → 日志） | 优先使用 [df-log-diagnosis](../df-log-diagnosis/SKILL.md)，接口细节见 [监控与日志排查](references/workflows/monitor-and-logs.md) |
+| **调度与运维** | 作业加入离线调度、配置/Cron 修改、上下线、单次触发与清理重复子任务 | [调度编排](references/workflows/schedule-job.md) |
+| **资产与资源** | 作业复制与跨机构共享 / 撤销 | [复制与共享](references/workflows/copy-and-share-job.md) |
+| **资产与资源** | 作业 XLSX 导出与导入升级往返 | [导出与导入升级](references/workflows/import-export-job.md) |
+| **资产与资源** | 新建数据源（密码加密、连通性测试、保存与差集回读） | [数据源新建](references/workflows/datasource.md) |
+
+- **对象参考、单步与边界外操作**：查询类型枚举、表单字段、属性发现规则，或执行单步删除以及分片补数/队列/HTTP 调度/平台资源 CRUD/实施初始化/口径血缘/巡检等边缘或研发外操作时，按对象查阅以下参考并结合 `df-api-service`（`references/`、`catalog.md`、`--help`）：
 
 | 对象 | 参考 |
 | --- | --- |

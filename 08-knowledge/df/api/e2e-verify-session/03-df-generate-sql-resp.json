@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": "\n    select\n        t_src.ae_nursing_ae_burn_id `ae_nursing_ae_burn_id`,\n        t_src.hospital_soid `hospital_soid`,\n        t_src.sys_soid `sys_soid`,\n        t_src.event_id `event_id`,\n        t_src.burn_site `burn_site`,\n        t_src.burn_site_comment `burn_site_comment`,\n        t_src.burn_degree `burn_degree`,\n        cast(t_src.is_del as SMALLINT) `is_del`,\n        t_src.created_at `created_at`,\n        t_src.modified_at `modified_at`,\n        t_src.hosp_scope_soid `hosp_scope_soid`,\n        t_src.sys_data_source `sys_data_source`,\n        t_src.is_sync `is_sync`,\n        t_src.local_created_at `local_created_at`,\n        t_src.local_modified_at `local_modified_at`,\n        t_src.source_table_created_at `source_table_created_at`,\n        t_src.local_table_created_at `local_table_created_at` \n    from\n        `ae_nursing_ae_burn` `t_src` \n    where\n        1 = 0\n",
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

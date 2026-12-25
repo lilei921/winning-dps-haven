@@ -1,0 +1,24 @@
+{
+  "jobName": "test_restish_d_20261217_odr",
+  "orgId": "490029647110144",
+  "topicId": "0",
+  "productId": "3",
+  "etlType": 3,
+  "sourceDatasourceId": "331555549422239744",
+  "sourceSchemaName": "public",
+  "targetDatasourceId": "331555549422239744",
+  "targetSchemaName": "public",
+  "remark": "probe etlType=3 ODR - delete after test",
+  "tasks": [
+    {
+      "id": null,
+      "taskName": "odr_probe_df_1",
+      "tableName": "value_mapping",
+      "schemaName": "public",
+      "sourceDatasourceId": "331555549422239744",
+      "targetDatasourceId": "331555549422239744",
+      "taskType": "DF",
+      "operateType": "ADD"
+    }
+  ]
+}

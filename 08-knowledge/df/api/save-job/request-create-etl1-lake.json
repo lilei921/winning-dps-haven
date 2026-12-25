@@ -1,0 +1,25 @@
+{
+  "jobName": "test_restish_d_20261217_lake",
+  "orgId": "490029647110144",
+  "topicId": "0",
+  "productId": "363663713615872",
+  "etlType": 1,
+  "sourceDatasourceId": "331555549422239744",
+  "sourceSchemaName": "public",
+  "targetDatasourceId": "523079731211452417",
+  "targetSchemaName": "ods_probe_test",
+  "remark": "probe etlType=1 EnteringLake - delete after test",
+  "tasks": [
+    {
+      "id": null,
+      "taskName": "value_mapping",
+      "tableName": "value_mapping",
+      "schemaName": "public",
+      "sourceDatasourceId": "331555549422239744",
+      "targetDatasourceId": "523079731211452417",
+      "taskType": "EnteringLake",
+      "whereString": "1 = 0",
+      "operateType": "ADD"
+    }
+  ]
+}

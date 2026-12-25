@@ -1,0 +1,25 @@
+{
+  "jobName": "test_restish_d_20261217_fullsync",
+  "orgId": "490029647110144",
+  "topicId": "0",
+  "productId": "2",
+  "etlType": 2,
+  "sourceDatasourceId": "331555549422239744",
+  "sourceSchemaName": "public",
+  "targetDatasourceId": "331555549422239744",
+  "targetSchemaName": "public",
+  "remark": "probe etlType=2 MovingInventory - delete after test",
+  "tasks": [
+    {
+      "id": null,
+      "taskName": "value_mapping",
+      "tableName": "value_mapping",
+      "schemaName": "public",
+      "sourceDatasourceId": "331555549422239744",
+      "targetDatasourceId": "331555549422239744",
+      "taskType": "MovingInventory",
+      "whereString": "1 = 0",
+      "operateType": "ADD"
+    }
+  ]
+}

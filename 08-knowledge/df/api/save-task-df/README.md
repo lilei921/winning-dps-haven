@@ -78,4 +78,4 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/task/saveTaskDf
 
 ## 样本边界
 
-仅测试一个已有 DF 任务的完整详情原值保存；未测试创建、业务配置修改、空或部分步骤、并发更新、错误认证及失败响应。HTTP 200 仍需结合 `success` 和回查判断。
+2026-12-11 测试了已有 DF 任务的原值保存。2026-12-17 在隔离测试作业（`test_restish_b2_e2_20261217`，测后已彻底删除）上补充实测从零拼装 `TableInput → TableOutput`（`whereString="1 = 0"`、`operateType="merge"`、12/12 映射）：调用 `df-integration save-task-df <org-id>` 保存成功，经 `getTaskDetail` 回读确认 2 个步骤、1 条连线、12 列与 12 映射及 `whereString="1 = 0"` 均完整持久化，且 `generateSql` 生成带 `where 1 = 0` 的有效 Flink SQL；提交 `testDfTask` 成功创建运行实例（因该时刻 `default` 工作组未消费保持 `SUBMITTED_SUCCESS`，经 `stopTask` 安全停止）。

@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "id": 800000000000014,
+      "name": "e2e_df_zero_write_DEBUG",
+      "taskType": "DF",
+      "state": "SUCCESS",
+      "submitTime": "2026-12-17 10:16:28",
+      "startTime": "2026-12-17 10:16:31",
+      "endTime": "2026-12-17 10:16:32",
+      "host": "192.0.2.96:6813",
+      "logPath": "/example/log/6810-6810/logs/20261217/800000000000005_800000000000003/1/800000000000013/800000000000014.log",
+      "workerGroup": "default",
+      "processInstanceId": 800000000000013,
+      "processInstanceName": "DEBUG_test_skill_e2e_20261217(demo-org)_e2e_df_zero_write-1-20261217101627722",
+      "taskCode": "800000000000005_800000000000003",
+      "retryTimes": 0,
+      "flag": "YES",
+      "dryRun": 0,
+      "taskParams": "<REDACTED: contains org/global parameters>"
+    },
+    {
+      "id": 800000000000012,
+      "name": "e2e_df_zero_write_DEBUG",
+      "taskType": "DF",
+      "state": "FAILURE",
+      "submitTime": "2026-12-17 10:07:54",
+      "startTime": "2026-12-17 10:08:01",
+      "endTime": "2026-12-17 10:08:21",
+      "host": "192.0.2.96:6813",
+      "logPath": "/example/log/6810-6810/logs/20261217/800000000000005_800000000000003/1/800000000000011/800000000000012.log",
+      "workerGroup": "default",
+      "processInstanceId": 800000000000011,
+      "processInstanceName": "DEBUG_test_skill_e2e_20261217(demo-org)_e2e_df_zero_write-1-20261217100753503",
+      "taskCode": "800000000000005_800000000000003",
+      "retryTimes": 0,
+      "flag": "YES",
+      "dryRun": 0,
+      "taskParams": "<REDACTED: contains org/global parameters>"
+    }
+  ],
+  "_redactionNote": "包含同表名冲突失败实例 800000000000012 (FAILURE) 与改为异名表后的成功实例 800000000000014 (SUCCESS)；已移除 taskParams"
+}

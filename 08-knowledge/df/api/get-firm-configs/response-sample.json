@@ -1,0 +1,86 @@
+{
+  "code": 0,
+  "msg": "success",
+  "data": [
+    {
+      "dkVersion": "V2612",
+      "id": "952437",
+      "code": "wnjk",
+      "name": "卫宁健康",
+      "shortName": "卫宁健康",
+      "groupName": null,
+      "isEnable": 1,
+      "isDel": 0,
+      "createTime": null,
+      "updateTime": null,
+      "remark": null
+    },
+    {
+      "dkVersion": "V2612",
+      "id": "399757131",
+      "code": "gkyl",
+      "name": "国控医疗",
+      "shortName": "国控医疗",
+      "groupName": null,
+      "isEnable": 1,
+      "isDel": 0,
+      "createTime": null,
+      "updateTime": null,
+      "remark": null
+    },
+    {
+      "dkVersion": "V2612",
+      "id": "399760670",
+      "code": "mlyl",
+      "name": "明理医疗",
+      "shortName": "明理医疗",
+      "groupName": null,
+      "isEnable": 1,
+      "isDel": 0,
+      "createTime": null,
+      "updateTime": null,
+      "remark": null
+    },
+    {
+      "dkVersion": "V2612",
+      "id": "399763065",
+      "code": "bjjhmk",
+      "name": "北京嘉和美康",
+      "shortName": "北京嘉和美康",
+      "groupName": null,
+      "isEnable": 1,
+      "isDel": 0,
+      "createTime": null,
+      "updateTime": null,
+      "remark": null
+    },
+    {
+      "dkVersion": "V2612",
+      "id": "399765383",
+      "code": "gtrh",
+      "name": "高通(锐和)",
+      "shortName": "高通(锐和)",
+      "groupName": null,
+      "isEnable": 1,
+      "isDel": 0,
+      "createTime": null,
+      "updateTime": null,
+      "remark": null
+    },
+    {
+      "dkVersion": "V2612",
+      "id": "399765490",
+      "code": "jxbs",
+      "name": "江西百神",
+      "shortName": "江西百神",
+      "groupName": null,
+      "isEnable": 1,
+      "isDel": 0,
+      "createTime": null,
+      "updateTime": null,
+      "remark": null
+    }
+  ],
+  "failed": false,
+  "success": true
+}

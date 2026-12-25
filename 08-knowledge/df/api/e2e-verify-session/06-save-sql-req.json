@@ -1,0 +1,20 @@
+{
+  "operateType": "ADD",
+  "jobId": "800000000000016",
+  "orgId": "800000000000003",
+  "taskType": "SQL",
+  "type": "SQL",
+  "taskName": "ai_demo_sql_task_1",
+  "sourceDatasourceId": "800000000000000002",
+  "targetDatasourceId": "800000000000000002",
+  "schemaName": "public",
+  "tableName": "ae_nursing_ae_conduit",
+  "remark": "AI Skill 演示新建 SQL 任务",
+  "taskSql": {
+    "datasourceId": "800000000000000002",
+    "sqlType": 0,
+    "displayRows": 10,
+    "sqlScript": "SELECT 1 AS demo_ok;",
+    "remark": "AI Skill 演示新建 SQL 任务"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "jobName": "test_restish_probe_20261215_no_topic",
+  "orgId": "490029647110144",
+  "productId": "2",
+  "etlType": 0,
+  "sourceDatasourceId": "331546995994869761",
+  "sourceSchemaName": "dbo",
+  "targetDatasourceId": "331555549422239744",
+  "targetSchemaName": "public",
+  "tasks": []
+}

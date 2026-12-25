@@ -78,4 +78,6 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/basic/getEtlPar
 
 ## 样本边界
 
-本次响应为空，**无法从样本确定 `data[]` 中参数对象的字段、类型或含义**；也不能据此断定其他作用域、其他任务或运行时没有参数。未测试非空结果、参数缺失、无效 ID、其他作用域及错误认证。HTTP 200 仍需结合 `success` 和 `errorDetail` 判断。
+2026-12-11 样本针对 `paramScope=TASK` 返回空数组。2026-12-17 在机构 `490029647110144` 补充实测了其余 4 级作用域（`SYSTEM` 0 条、`GLOBAL` 117 条、[样本](response-global-sample.json)；`ORG` 1 条、[响应](response-org.json)；`JOB` 3 条、[响应](response-job.json)，合计 121 条与 `basic/pageEtlParameter` 一致）。非空字段确认包含 `id`、`orgId`、`paramScope`、`jobId`、`taskId`、`paramKey`、`paramDirect`（`IN`/`OUT`）、`paramType`、`paramValue`、`isEnable`、`isDel`、`remark`。
+
+**Restish 命令名坑点**：OpenAPI 中 `/api/v1/schedule/getEtlParameters` 占用了 `getEtlParameters`，本接口的 `operationId` 为 `getEtlParameters_1`（Restish 应调用 `df-integration get-etl-parameters-1 <org-id>` 或原生相对路径 `post /dataintegration/api/v1/basic/getEtlParameters?orgId=<orgId>`）。

@@ -1,0 +1,93 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "id": "306374985785344",
+      "productCode": "add",
+      "productName": "新增产品",
+      "isPublished": 0,
+      "isEnable": 1,
+      "createTime": "2025-02-12 17:23:00",
+      "updateTime": "2025-07-21 15:27:06",
+      "remark": "新增"
+    },
+    {
+      "id": "363663713615872",
+      "productCode": "toLake",
+      "productName": "入湖",
+      "isPublished": 1,
+      "isEnable": 1,
+      "createTime": "2025-07-24 14:31:26",
+      "updateTime": "2025-07-24 14:31:26",
+      "remark": null
+    },
+    {
+      "id": "3",
+      "productCode": "ODR",
+      "productName": "ODR",
+      "isPublished": 1,
+      "isEnable": 1,
+      "createTime": "2023-12-15 16:50:34",
+      "updateTime": "2025-11-11 10:03:51",
+      "remark": "这是产品说明"
+    },
+    {
+      "id": "2",
+      "productCode": "HDW",
+      "productName": "HDW",
+      "isPublished": 1,
+      "isEnable": 1,
+      "createTime": "2023-12-15 16:50:34",
+      "updateTime": "2023-12-15 16:50:34",
+      "remark": null
+    },
+    {
+      "id": "540970408431616",
+      "productCode": "testProduct",
+      "productName": "测试产品",
+      "isPublished": 0,
+      "isEnable": 1,
+      "createTime": "2026-12-07 14:54:13",
+      "updateTime": "2026-12-07 14:54:20",
+      "remark": "123"
+    },
+    {
+      "id": "1",
+      "productCode": "360",
+      "productName": "患者360",
+      "isPublished": 1,
+      "isEnable": 1,
+      "createTime": "2023-12-15 16:50:34",
+      "updateTime": "2023-12-15 16:50:34",
+      "remark": null
+    },
+    {
+      "id": "363663823507456",
+      "productCode": "lakeToDW",
+      "productName": "湖到仓",
+      "isPublished": 1,
+      "isEnable": 1,
+      "createTime": "2025-07-24 14:31:53",
+      "updateTime": "2025-07-24 14:32:23",
+      "remark": null
+    },
+    {
+      "id": "452138054889472",
+      "productCode": "test",
+      "productName": "测试产品",
+      "isPublished": 1,
+      "isEnable": 1,
+      "createTime": "2026-03-31 14:34:27",
+      "updateTime": "2026-03-31 14:34:48",
+      "remark": null
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

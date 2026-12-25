@@ -1,0 +1,24 @@
+{
+  "orgId": "800000000000003",
+  "jobName": "test_skill_e2e_20261217",
+  "topicId": "0",
+  "productId": "2",
+  "etlType": 0,
+  "sourceDatasourceId": "800000000000000002",
+  "sourceSchemaName": "public",
+  "targetDatasourceId": "800000000000000002",
+  "targetSchemaName": "public",
+  "remark": "skill e2e verification - safe to delete",
+  "tasks": [
+    {
+      "id": null,
+      "operateType": "ADD",
+      "taskType": "DF",
+      "taskName": "e2e_df_zero_write",
+      "tableName": "ae_nursing_ae_burn",
+      "schemaName": "public",
+      "sourceDatasourceId": "800000000000000002",
+      "targetDatasourceId": "800000000000000002"
+    }
+  ]
+}

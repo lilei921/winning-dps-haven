@@ -1,0 +1,15 @@
+{
+  "operateType": "ADD",
+  "jobId": "800000000000016",
+  "orgId": "800000000000003",
+  "taskType": "PROCEDURE",
+  "type": "PROCEDURE",
+  "taskName": "ai_demo_procedure_task_1",
+  "sourceDatasourceId": "800000000000000002",
+  "targetDatasourceId": "800000000000000002",
+  "schemaName": "public",
+  "tableName": "ae_nursing_ae_pu_inevita",
+  "taskDetail": "CALL demo_proc();",
+  "remark": "AI Skill 演示新建 PROCEDURE 任务",
+  "variables": []
+}

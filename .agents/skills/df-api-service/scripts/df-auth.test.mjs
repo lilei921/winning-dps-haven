@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, readFile, rm, access } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, rm, access } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
@@ -69,9 +69,12 @@ test('认证成功后只向 Integration 注入 Token；删除临时请求；logo
   assert.equal(contract.paths['/framework/service/server/set_available'], undefined);
   for (const name of ['login.json', 'hospital.json']) await assert.rejects(access(path.join(path.dirname(file), name)));
   assert.equal(f.calls.length, 3);
+  await mkdir(path.join(path.dirname(file), 'cache/nested'), { recursive: true });
+  await writeFile(path.join(path.dirname(file), 'cache/nested/entry.bin'), 'restish-cache');
   await logout(file);
   await assert.rejects(access(file));
   await assert.rejects(access(path.join(path.dirname(file), 'gateway.json')));
+  await assert.rejects(access(path.dirname(file)));
 });
 test('机构不匹配时不登录，清理整个会话', async t => {
   const f = await fixture(t, { hospitals: [{ dataId: 'other' }] });

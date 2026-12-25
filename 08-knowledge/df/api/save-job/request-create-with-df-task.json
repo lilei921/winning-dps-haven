@@ -1,0 +1,27 @@
+{
+  "jobName": "test_restish_probe_20261215_with_df",
+  "orgId": "490029647110144",
+  "topicId": "0",
+  "productId": "2",
+  "etlType": 0,
+  "sourceDatasourceId": "331546995994869761",
+  "sourceSchemaName": "dbo",
+  "targetDatasourceId": "331555549422239744",
+  "targetSchemaName": "public",
+  "firmId": "952437",
+  "sourceSysId": "6200000000000000013",
+  "sourceSysVersion": "V1.0",
+  "remark": "probe with df task create",
+  "tasks": [
+    {
+      "id": null,
+      "taskName": "probe_df_task_1",
+      "tableName": "probe_dummy_tbl",
+      "schemaName": "public",
+      "targetDatasourceId": "331555549422239744",
+      "sourceDatasourceId": "331546995994869761",
+      "taskType": "DF",
+      "operateType": "ADD"
+    }
+  ]
+}

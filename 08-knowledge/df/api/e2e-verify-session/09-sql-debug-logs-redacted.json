@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "id": 800000000000010,
+      "name": "e2e_const_sql_DEBUG",
+      "taskType": "SQL",
+      "state": "SUCCESS",
+      "submitTime": "2026-12-17 10:06:55",
+      "startTime": "2026-12-17 10:06:59",
+      "endTime": "2026-12-17 10:07:00",
+      "host": "192.0.2.96:6813",
+      "logPath": "/example/log/6810-6810/logs/20261217/800000000000007_800000000000003/1/800000000000009/800000000000010.log",
+      "workerGroup": "default",
+      "processInstanceId": 800000000000009,
+      "processInstanceName": "DEBUG_test_skill_e2e_20261217(demo-org)_e2e_const_sql-1-20261217100654744",
+      "taskCode": "800000000000007_800000000000003",
+      "retryTimes": 0,
+      "flag": "YES",
+      "dryRun": 0,
+      "taskParams": "<REDACTED: contains org/global parameters>"
+    }
+  ],
+  "_redactionNote": "已移除 taskParams 中的全局/机构参数块，仅保留任务实例状态、时间与日志定位字段"
+}

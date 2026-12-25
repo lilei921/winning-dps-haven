@@ -36,3 +36,7 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/task/saveTaskSh
 在同一隔离作业中又用该成功请求做无表名对照：移除 `tableName`，并为避免重名给 `taskName` 加 `_无表名对照`，HTTP 200 但 `success=false`、错误码 `10001`。[对照请求](request-without-table-control.json) | [对照响应](response-without-table-control.json)。结合源码中对表元数据的读取，该结果进一步支持表名缺失与失败有关；因为任务名也不同且服务端堆栈不可见，尚不能断定原始异常的具体抛出点。
 
 无表名对照后[再次查询任务列表](../copy-job/task-test-tasklist-after-control.json)，仍为四条任务。
+
+## 2026-12-18 实测补充：首次新建重置 `taskDetail` 须二次保存
+
+2026-12-18 在机构 `800000000000003` 下两次新建 `ai_demo_shell_task_1`（首建 `800000000000023`、重建 `800000000000030`）均稳定复现：首次以 `operateType="ADD"` 提交 `saveTaskShell` 时，无论请求体传入 `taskDetail` 或 `taskShell.shellScript`，后端都会将顶层 `taskDetail` 重置为默认占位注释（`############ Please enter the shell script ############`）；必须先经 `getTaskDetail` 回读对象，再将目标脚本写入 `taskDetail` 并二次调用 `saveTaskShell` 才能持久化生效。脱敏样本见 [首建请求](../e2e-verify-session/07-save-shell-add-req.json) | [首建返回（被重置）](../e2e-verify-session/07-save-shell-add-resp.json) | [二次保存返回](../e2e-verify-session/07-save-shell-update-resp.json)。

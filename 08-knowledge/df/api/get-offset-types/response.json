@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": {
+    "1": "近一周",
+    "2": "近一个月",
+    "101": "近一天",
+    "3": "近三个月",
+    "102": "近两天",
+    "114": "近两周",
+    "103": "近三天",
+    "105": "近五天"
+  },
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

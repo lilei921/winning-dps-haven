@@ -1,0 +1,48 @@
+{
+  "executionModes": [
+    "BATCH"
+  ],
+  "workCluster": "1",
+  "jobList": [
+    {
+      "id": "800000000000004",
+      "orgId": "800000000000003",
+      "jobName": "test_skill_e2e_20261217",
+      "topicId": "0",
+      "productId": "2",
+      "targetDatasourceId": "800000000000000002",
+      "targetSchemaName": "public",
+      "sourceDatasourceId": "800000000000000002",
+      "sourceSchemaName": "public",
+      "sourceSysId": null,
+      "sourceSysVersion": null,
+      "firmId": null,
+      "releaseState": "OFFLINE",
+      "etlType": 0,
+      "isPublished": 0,
+      "isDel": 0,
+      "createTime": "2026-12-17 10:05:23",
+      "updateTime": "2026-12-17 10:05:23",
+      "remark": "skill e2e verification - safe to delete",
+      "tableNameLike": null,
+      "expectedConfigDigest": null,
+      "tasks": [],
+      "executionModes": [],
+      "scheduleJobs": [],
+      "workCluster": "1",
+      "isAll": null,
+      "refreshMeta": null,
+      "debugTaskIds": null,
+      "existFlag": false,
+      "upgradeOperate": null,
+      "isReplaceTgt": 0,
+      "isReplaceSrc": 0,
+      "shareOrgIds": [],
+      "orgName": "demo-org",
+      "shareOrgNames": [],
+      "shared": false,
+      "editable": true,
+      "scheduleState": 0
+    }
+  ]
+}

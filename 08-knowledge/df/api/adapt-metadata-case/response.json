@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": {
+    "requestedCount": 1,
+    "successCount": 0,
+    "unchangedCount": 0,
+    "failedCount": 1,
+    "warningCount": 0,
+    "results": [
+      {
+        "jobId": "544436026507264",
+        "status": "FAILED",
+        "schemaUpdated": 0,
+        "tableUpdated": 0,
+        "columnUpdated": 0,
+        "columnAliasUpdated": 0,
+        "columnTypeUpdated": 0,
+        "mappingUpdated": 0,
+        "stepAliasUpdated": 0,
+        "joinUpdated": 0,
+        "conditionScriptUpdated": 0,
+        "typeMismatchCount": 0,
+        "typeLockedDifferenceCount": 0,
+        "typeMetadataIncompleteCount": 0,
+        "warnings": [],
+        "errorCode": "UNSUPPORTED_JOB_TYPE",
+        "message": "UNSUPPORTED_JOB_TYPE"
+      }
+    ]
+  },
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

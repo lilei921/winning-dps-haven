@@ -29,4 +29,4 @@ Query 参数 `orgId` 为 `490029692674048`。请求体是 [任务详情](../gene
 
 ## 样本边界
 
-只测试一个任务的一条表输入步骤，未测试 SQL 输入、输出步骤、其他数据源或错误认证；未将响应提交保存，也未回查持久化状态，不能证明调用没有其他副作用。
+2026-12-11 测试了一个已有任务的表输入步骤。2026-12-17 在新建隔离空 DF 任务上补充实测：OpenAPI 中本接口 `operationId` 为 `loadTaskTable`（Restish 命令为 `df-integration load-task-table <org-id>`，非 `reload-task-table`）；传入新建 `TableInput` 模板（`HDW_greenplum.public.value_mapping`）返回 `data.{table, columns}`（12 列），调用后立即经 `getTaskDetail` 回读确认 `stepList` 仍为 `0` 项，**证实本接口不直接持久化步骤**。

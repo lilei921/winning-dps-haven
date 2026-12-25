@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": {
+    "total": 1,
+    "metadataReady": false,
+    "canPrepare": true,
+    "canExecute": false,
+    "dispatcherEnabled": true,
+    "WAITING": 1,
+    "PENDING": 0,
+    "RUNNING": 0,
+    "SUCCESS": 0,
+    "FAILED": 0,
+    "MISSING": 0,
+    "STALE": 0
+  },
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

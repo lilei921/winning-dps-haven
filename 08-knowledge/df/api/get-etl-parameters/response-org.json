@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "id": "449306305662976",
+      "orgId": "490029647110144",
+      "paramScope": "ORG",
+      "jobId": null,
+      "taskId": null,
+      "paramKey": "s_var",
+      "paramDirect": "IN",
+      "paramType": "VARCHAR",
+      "paramValue": "'5x-his'",
+      "isEnable": 1,
+      "isDel": 0,
+      "createTime": "2026-03-23 14:32:02",
+      "updateTime": "2026-06-16 15:30:09",
+      "paramCategory": "DEFAULT",
+      "remark": null
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

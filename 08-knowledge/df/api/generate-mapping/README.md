@@ -30,4 +30,4 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/task/generateMa
 
 ## 样本边界
 
-只测试一个已有 DF 任务、已有映射和一个组织；未测试无映射、字段不匹配、空步骤、其他任务类型、错误认证和跨组织。未将返回对象再次提交保存，也未回查持久化状态，不能据此证明服务没有其他副作用。
+2026-12-11 测试了已有映射的 DF 任务。2026-12-17 在新建隔离空 DF 任务上补充实测：对从零拼装的 `TableInput → TableOutput`（12 列同名表、未配源映射）调用 `df-integration generate-mapping`（无 `orgId` query）自动完成了 12/12 精确字段映射（`sourceType="field"`、填充 `sourceStepId`/`sourceColumnName`/`targetTableId`/`targetColumnName`），随后立即经 `getTaskDetail` 回读确认 `stepList` 仍为 `0` 项，**证实本接口无持久化副作用**。

@@ -13,6 +13,11 @@
 # Office 文档打开时生成的临时锁文件（Word/Excel/PowerPoint 的 ~$xxx.docx 等），忽略其提交
 ~$*
 
+# macOS 与 Python 运行时临时产物
+.DS_Store
+__pycache__/
+*.py[cod]
+
 # Multica 运行时本地数据：daemon 任务上下文与项目资源路径随机器变化，不入库
 .multica/
 

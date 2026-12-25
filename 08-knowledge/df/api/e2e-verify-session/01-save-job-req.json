@@ -1,0 +1,27 @@
+{
+  "jobName": "ai_demo_create_job_20261218",
+  "orgId": "800000000000003",
+  "topicId": "0",
+  "productId": "2",
+  "etlType": 0,
+  "sourceDatasourceId": "800000000000000002",
+  "sourceSchemaName": "public",
+  "targetDatasourceId": "800000000000000002",
+  "targetSchemaName": "public",
+  "firmId": "900001",
+  "sourceSysId": "8000000000000000035",
+  "sourceSysVersion": "V1.0",
+  "remark": "AI 基于 df-api-service + df-etl-development 实操新建作业演示（2026-12-18）",
+  "tasks": [
+    {
+      "id": null,
+      "taskName": "ai_demo_df_task_1",
+      "tableName": "ae_nursing_ae_burn",
+      "schemaName": "public",
+      "targetDatasourceId": "800000000000000002",
+      "sourceDatasourceId": "800000000000000002",
+      "taskType": "DF",
+      "operateType": "ADD"
+    }
+  ]
+}

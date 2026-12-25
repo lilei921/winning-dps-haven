@@ -89,4 +89,4 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/job/batchCreate
 
 ## 样本边界
 
-仅在一个组织、一个作业、`BATCH` 模式和指定集群下成功提交一次。未验证实时模式、多作业、参数缺失、重复创建、跨组织、错误认证及失败响应，也未上线或运行调度。此前对 [job/createSchedule](../create-schedule/README.md) 的直接调用返回重复键错误；这是另一条请求路径，不能据此推断本接口也失败，现场差异根因尚未确认。
+2026-12-11 在组织 `490029692674048` 传 `tasks: []` 成功创建离线调度。2026-12-17 在组织 `490029647110144` 隔离测试中证实关键坑点：**`jobList[]` 中的作业对象必须保持 `tasks: []`（来自 `pageEtlJob` 原样），切勿预先填入 `getTaskDetails.data`**；若传入非空 `tasks`，后端会重复创建出 2 条同 `taskId` 的 `scheduleTasks`，导致后续 `getScheduleJob` 与 `deleteScheduleJob` 均报 `10001: Duplicate key EtlTask`（仅能通过 `getScheduleChild` + `deleteScheduleTask` 删除重复子任务后才可删除调度作业）。

@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    "VARCHAR",
+    "INTEGER",
+    "LONG",
+    "FLOAT",
+    "DOUBLE",
+    "DATE",
+    "TIME",
+    "TIMESTAMP",
+    "BOOLEAN",
+    "LIST",
+    "FILE"
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

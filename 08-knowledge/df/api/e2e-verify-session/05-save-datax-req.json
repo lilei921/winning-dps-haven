@@ -1,0 +1,23 @@
+{
+  "operateType": "ADD",
+  "jobId": "800000000000016",
+  "orgId": "800000000000003",
+  "taskType": "DATAX",
+  "type": "DATAX",
+  "taskName": "ai_demo_datax_task_1",
+  "sourceDatasourceId": "800000000000000002",
+  "targetDatasourceId": "800000000000000002",
+  "schemaName": "public",
+  "tableName": "ae_nursing_ae_fall",
+  "remark": "AI Skill 演示新建 DATAX 任务",
+  "taskDatax": {
+    "isCustomize": 1,
+    "customizeJson": "{\n  \"job\": {\n    \"setting\": {\n      \"speed\": {\n        \"channel\": 1\n      }\n    },\n    \"content\": [\n      {\n        \"reader\": {\n          \"name\": \"streamreader\",\n          \"parameter\": {\n            \"column\": [\n              {\n                \"value\": \"demo\",\n                \"type\": \"string\"\n              }\n            ],\n            \"sliceRecordCount\": 1\n          }\n        },\n        \"writer\": {\n          \"name\": \"streamwriter\",\n          \"parameter\": {\n            \"print\": true\n          }\n        }\n      }\n    ]\n  }\n}",
+    "limitSpeedByte": 1048576,
+    "limitSpeedRecord": 1000,
+    "jvmXms": 1,
+    "jvmXmx": 1,
+    "sourceDsSchema": "public",
+    "remark": "AI Skill 演示新建 DATAX 任务"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "id": 200,
+      "tenantCode": "hdw",
+      "description": "hdw tenant",
+      "queueId": 1,
+      "queueName": null,
+      "queue": null,
+      "createTime": "2018-03-27 15:48:50",
+      "updateTime": "2024-09-29 17:09:53"
+    },
+    {
+      "id": 400,
+      "tenantCode": "root",
+      "description": "root tenant",
+      "queueId": 1,
+      "queueName": null,
+      "queue": null,
+      "createTime": "2018-03-27 15:48:50",
+      "updateTime": "2024-09-29 17:09:53"
+    },
+    {
+      "id": 300,
+      "tenantCode": "odr",
+      "description": "odr tenant",
+      "queueId": 2,
+      "queueName": null,
+      "queue": null,
+      "createTime": "2018-03-27 15:48:50",
+      "updateTime": "2024-09-29 17:09:53"
+    },
+    {
+      "id": -1,
+      "tenantCode": "default",
+      "description": "default tenant",
+      "queueId": 1,
+      "queueName": null,
+      "queue": null,
+      "createTime": "2018-03-27 15:48:50",
+      "updateTime": "2024-09-29 17:09:53"
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

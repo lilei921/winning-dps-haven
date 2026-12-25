@@ -1,0 +1,147 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "id": "99",
+      "parentId": "-1",
+      "topicCode": "调度任务",
+      "topicName": "默认主题",
+      "topicType": "schedule",
+      "childes": [],
+      "remark": null,
+      "leaf": true
+    },
+    {
+      "id": "332879406578882561",
+      "parentId": "-1",
+      "topicCode": "360权限库",
+      "topicName": "360权限库",
+      "topicType": "schedule",
+      "childes": [
+        {
+          "id": "343066182094678017",
+          "parentId": "332879406578882561",
+          "topicCode": "默认分类",
+          "topicName": "默认分类",
+          "topicType": "schedule",
+          "childes": [],
+          "remark": "schedule",
+          "leaf": true
+        }
+      ],
+      "remark": "schedule",
+      "leaf": false
+    },
+    {
+      "id": "332878947017381888",
+      "parentId": "-1",
+      "topicCode": "卫宁5X",
+      "topicName": "卫宁5X",
+      "topicType": "schedule",
+      "childes": [
+        {
+          "id": "343066158472357889",
+          "parentId": "332878947017381888",
+          "topicCode": "默认分类",
+          "topicName": "默认分类",
+          "topicType": "schedule",
+          "childes": [],
+          "remark": "schedule",
+          "leaf": true
+        },
+        {
+          "id": "437541482518370304",
+          "parentId": "332878947017381888",
+          "topicCode": "基础字典",
+          "topicName": "基础字典",
+          "topicType": "schedule",
+          "childes": [],
+          "remark": "schedule",
+          "leaf": true
+        }
+      ],
+      "remark": "schedule",
+      "leaf": false
+    },
+    {
+      "id": "332849371885324288",
+      "parentId": "-1",
+      "topicCode": "WINEX",
+      "topicName": "WINEX",
+      "topicType": "schedule",
+      "childes": [
+        {
+          "id": "343066201422030849",
+          "parentId": "332849371885324288",
+          "topicCode": "默认分类",
+          "topicName": "默认分类",
+          "topicType": "schedule",
+          "childes": [],
+          "remark": "schedule",
+          "leaf": true
+        },
+        {
+          "id": "426038555077394433",
+          "parentId": "332849371885324288",
+          "topicCode": "上线",
+          "topicName": "上线",
+          "topicType": "schedule",
+          "childes": [],
+          "remark": "schedule",
+          "leaf": true
+        }
+      ],
+      "remark": "schedule",
+      "leaf": false
+    },
+    {
+      "id": "357233118816878593",
+      "parentId": "-1",
+      "topicCode": "5xHIS+WiNEX",
+      "topicName": "5xHIS+WiNEX",
+      "topicType": "schedule",
+      "childes": [
+        {
+          "id": "357233224043577344",
+          "parentId": "357233118816878593",
+          "topicCode": "默认分类  ",
+          "topicName": "默认分类  ",
+          "topicType": "schedule",
+          "childes": [],
+          "remark": "schedule",
+          "leaf": true
+        },
+        {
+          "id": "475004266021601280",
+          "parentId": "357233118816878593",
+          "topicCode": "日常增量",
+          "topicName": "日常增量",
+          "topicType": "schedule",
+          "childes": [],
+          "remark": "schedule",
+          "leaf": true
+        },
+        {
+          "id": "418241366175004672",
+          "parentId": "357233118816878593",
+          "topicCode": "ODR",
+          "topicName": "ODR",
+          "topicType": "schedule",
+          "childes": [],
+          "remark": "schedule",
+          "leaf": true
+        }
+      ],
+      "remark": "schedule",
+      "leaf": false
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

@@ -76,4 +76,28 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/job/saveJob' `
 
 ## 样本边界
 
-本次仅验证指定组织、一个已有作业和完整 6 项任务的原值保存。未测试创建作业、修改业务字段、空数组、部分任务、并发修改、错误认证或失败响应。HTTP 200 仍需结合 `success`、`errorDetail` 和回查判断。
+2026-12-11 样本验证了指定组织、一个已有作业和完整 6 项任务的原值保存。2026-12-15 补充验证了从零新建普通作业（`etlType=0`）、初始化 DF 任务及缺失必填项边界；2026-12-17 补充验证了一键入湖（`etlType=1`）、整库同步（`etlType=2`）与 ODR（`etlType=3`）从零新建与回读（均见下文）。未测试部分已有任务更新、并发修改或错误认证场景。HTTP 200 仍需结合 `success`、`errorDetail` 和回查判断。
+
+## 2026-12-15 补充实测：从零新建普通作业与初始化 DF 任务
+
+使用官方 Restish v2.3.0（`df-api-service`）在 `172.17.1.96:8888` 机构 `490029647110144` 上，以隔离测试作业名（`test_restish_probe_20261215_*`，不执行 SQL、不建调度）完成 4 组实测，测试后均经 `deleteJob` 删除并经 `pageEtlJob` 回查确认剩余 `0` 条：
+
+| 场景 | 请求特征 | 实测结果 | 样本文件 |
+|---|---|---|---|
+| **A. 空任务从零新建** | 省略 `id`；填 `jobName`、`orgId`、`topicId="0"`、`productId="2"`、`etlType=0`、源/目标数据源及 Schema、`firmId`、`sourceSysId`、`sourceSysVersion`、`tasks: []` | `success=true`，服务端自动生成新作业 `id`（`"543824434847744"`），字段落库与回读一致 | [请求](request-create-empty-tasks.json) \| [响应](response-create-empty-tasks.json) |
+| **B. 一步新建作业 + DF 任务** | 同上，且 `tasks` 含 1 项 `{id: null, operateType: "ADD", taskType: "DF", taskName, tableName, schemaName, sourceDatasourceId, targetDatasourceId}` | `success=true`，一次性生成作业 `id`（`"543824439640064"`）和持久化 DF 任务 `id`（`"543824440623104"`，`taskType="DF"`、`type="DF"`）；随后对该任务调 `getTaskDetails` → `getTaskDetail` 返回空图（`stepList=[]`、`hopList=[]`），调 `createStepTemplate` 直接返回 15 种原生步骤模板 | [请求](request-create-with-df-task.json) \| [响应](response-create-with-df-task.json) |
+| **C. 空作业追加 DF 任务** | 读取场景 A 新建的空作业对象，在 `tasks` 填入 1 项 `operateType="ADD"` 的 `DF` 任务再调 `saveJob` | `success=true`，成功持久化追加 1 条 DF 任务 | — |
+| **D. 缺失必填字段对照** | 同场景 A 但省略 `topicId` | `success=false`，返回 `10001`，底层报 `ERROR: null value in column "topic_id" violates not-null constraint`，印证 `etl_job` 非空列为后端硬必填 | [请求](request-create-no-topic.json) \| [响应](response-create-no-topic.json) |
+
+注：前端集成页面表单（`etlType=0`）强校验至少选择 1 个任务，但后端 `saveJob` 接口允许 `tasks: []` 先建空作业壳。
+
+## 2026-12-17 补充实测：从零新建一键入湖（`etlType=1`）、整库同步（`etlType=2`）与 ODR（`etlType=3`）
+
+使用官方 Restish v2.3.0 在机构 `490029647110144` 上隔离实测（测后均已 `deleteJob` 删除且回查 0 残留）：
+
+| 类型 | 请求特征 | 实测结果 | 样本文件 |
+|---|---|---|---|
+| **一键入湖（`etlType=1`）** | 目标源为 `paimon`（`523079731211452417`），先调 `checkBigDataJob` 返回 `[]`，`tasks` 含 `taskType="EnteringLake"`、`whereString="1 = 0"`、`operateType="ADD"` | `success=true`，生成作业与 `EnteringLake` 任务，回读 `getTaskDetail` 初始 `stepList=[]`；配套 `lakeMetadata/summary`、`tables`、`refresh` 均实测通过 | [请求](request-create-etl1-lake.json) \| [响应](response-create-etl1-lake.json) |
+| **整库同步（`etlType=2`）** | 先调 `checkBigDataJob` 返回 `[]`，`tasks` 含 `taskType="MovingInventory"`、`whereString="1 = 0"`、`operateType="ADD"` | `success=true`，生成作业与 `MovingInventory` 任务，回读 `getTaskDetail` 初始 `stepList=[]` | [请求](request-create-etl2-fullsync.json) \| [响应](response-create-etl2-fullsync.json) |
+| **ODR（`etlType=3`）** | `productId="3"`（ODR），`tasks` 含 `taskType="DF"`、`operateType="ADD"` | `success=true`，生成作业与 `DF` 任务，回读 `getTaskDetail` 初始 `stepList=[]` | [请求](request-create-etl3-odr.json) \| [响应](response-create-etl3-odr.json) |
+

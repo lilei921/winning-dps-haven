@@ -1,0 +1,18 @@
+{
+  "operateType": "ADD",
+  "jobId": "800000000000016",
+  "orgId": "800000000000003",
+  "taskType": "SHELL",
+  "type": "SHELL",
+  "taskName": "ai_demo_shell_task_1",
+  "sourceDatasourceId": "800000000000000002",
+  "targetDatasourceId": "800000000000000002",
+  "schemaName": "public",
+  "tableName": "ae_nursing_ae_pu",
+  "taskDetail": "echo ai_demo_shell_ok",
+  "remark": "AI Skill 演示新建 SHELL 任务",
+  "taskShell": {
+    "shellScript": "echo ai_demo_shell_ok",
+    "remark": "AI Skill 演示新建 SHELL 任务"
+  }
+}

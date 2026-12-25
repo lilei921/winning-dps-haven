@@ -1,0 +1,19 @@
+{
+  "operateType": "ADD",
+  "jobId": "800000000000004",
+  "orgId": "800000000000003",
+  "taskType": "SQL",
+  "type": "SQL",
+  "taskName": "e2e_const_sql",
+  "sourceDatasourceId": "800000000000000002",
+  "targetDatasourceId": "800000000000000002",
+  "schemaName": "public",
+  "tableName": "ae_nursing_ae_burn",
+  "workerGroup": "default",
+  "taskSql": {
+    "datasourceId": "800000000000000002",
+    "sqlType": 0,
+    "displayRows": 10,
+    "sqlScript": "SELECT 1 AS e2e_ok"
+  }
+}

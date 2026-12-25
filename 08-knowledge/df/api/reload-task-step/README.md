@@ -81,4 +81,4 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/task/reloadTask
 
 ## 样本边界
 
-本次仅测试一个 `TableOutput` 步骤、一个目标表；未测试字段增删、其他步骤类型、无效数据源、缺失参数及错误认证。HTTP 200 仍需结合 `success` 和 `errorDetail` 判断。
+2026-12-11 测试了已有任务的 `TableOutput` 步骤。2026-12-17 在新建隔离空 DF 任务上补充实测：Restish 调用须带 `<org-id>`（`df-integration reload-task-step <org-id>`）；传入新建 `TableOutput` 模板返回完整步骤对象（含 `table`、12 列和 12 个目标映射槽位），调用后立即经 `getTaskDetail` 回读确认 `stepList` 仍为 `0` 项，**证实本接口不直接持久化步骤**。

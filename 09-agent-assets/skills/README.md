@@ -9,6 +9,7 @@
 | [policy-pdf-parser](policy-pdf-parser/SKILL.md) | 大型政策专题拆分、忠实转换、原文定位、7 列提取、指标级解读与差异 | 候选 Skill，已有 SKILL.md，待真实任务验证 |
 | [df-api-service](../../.agents/skills/df-api-service/SKILL.md) | 基于 OpenAPI 和 Restish 的 DF 通用 API 调用方法、认证、机构上下文和原生结果 | Restish 唯一 Runtime 已切换；真实环境验收待完成 |
 | [df-etl-development](../../.agents/skills/df-etl-development/SKILL.md) | 基于 DF 原生能力的 ETL 创建、复用、修改、校验、调试、诊断及构建 | SKILL.md 与本地对象研发 references 已实现并分发，真实研发闭环及 Multica 验收待完成 |
+| [df-log-diagnosis](../../.agents/skills/df-log-diagnosis/SKILL.md) | 基于 df-api-service 的 DF 调度中心与单作业只读报错日志巡检、强制机构确认、时间窗查询、实时流下钻、异常脱敏提取与配置快照联动分析 | SKILL.md、报错对照表与只读脚本已实现并分发至 `.agents/skills/` 与 `.claude/skills/`，已在卫宁集团 / 2604-winex 真机验证 |
 | [bi-api-service](../../.agents/skills/bi-api-service/SKILL.md) | BI Metric / Server 原生契约发现、认证及 Restish 调用方法 | 契约派生一致性通过，源路径参数异常已报告；真实 Restish、认证及路由待验收 |
 | [bi-development](../../.agents/skills/bi-development/SKILL.md) | BI 口径、加工、指标、模型、画布、组件及页面研发与验证 | SKILL.md 与对象研发 references 已实现；真实研发闭环待验证 |
 

@@ -36,3 +36,7 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/task/saveTaskPr
 在同一隔离作业中又用该成功请求做无表名对照：移除 `tableName`，并为避免重名给 `taskName` 加 `_无表名对照`，HTTP 200 但 `success=false`、错误码 `10001`。[对照请求](request-without-table-control.json) | [对照响应](response-without-table-control.json)。结合源码中对表元数据的读取，该结果进一步支持表名缺失与失败有关；因为任务名也不同且服务端堆栈不可见，尚不能断定原始异常的具体抛出点。
 
 无表名对照后[再次查询任务列表](../copy-job/task-test-tasklist-after-control.json)，仍为四条任务。
+
+## 2026-12-18 实测补充：顶层 `taskDetail` 脚本落库与页面回显
+
+2026-12-18 在机构 `800000000000003` 下两次新建 `ai_demo_procedure_task_1`（首建 `800000000000025`、重建 `800000000000032`，目标表 `public.ae_nursing_ae_pu_inevita`），将存储过程调用语句 `CALL demo_proc();` 写入顶层 `taskDetail` 后一次保存落库成功，`getTaskDetail` 回读一致，并在 DEV 前端「设置脚本」编辑框确认正常回显。脱敏样本见 [新建请求](../e2e-verify-session/08-save-procedure-req.json) | [回读详情](../e2e-verify-session/08-save-procedure-detail-resp.json)。

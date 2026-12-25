@@ -1,0 +1,149 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "sub": [
+        {
+          "sqlFunc": "value1 = value2",
+          "keyword": "=",
+          "group": "比较函数",
+          "desc": "如果 value1 等于 value2 返回 TRUE；如果 value1 或者 value2 为 NULL 返回 UNKNOWN 。"
+        },
+        {
+          "sqlFunc": "value1 <> value2",
+          "keyword": "<>",
+          "group": "比较函数",
+          "desc": "如果 value1 不等于 value2 返回 TRUE；如果 value1 或 value2 为 NULL 返回 UNKNOWN。"
+        }
+      ],
+      "name": "比较函数"
+    },
+    {
+      "sub": [
+        {
+          "sqlFunc": "boolean1 OR boolean2",
+          "keyword": "or",
+          "group": "逻辑函数",
+          "desc": "如果 boolean1 为 TRUE 或 boolean2 为 TRUE 返回 TRUE。支持三值逻辑。 例如 true || Null(BOOLEAN) 返回 TRUE。"
+        },
+        {
+          "sqlFunc": "boolean1 AND boolean2",
+          "keyword": "and",
+          "group": "逻辑函数",
+          "desc": "如果 boolean1 和 boolean2 都为 TRUE 返回 TRUE。支持三值逻辑。 例如 true && Null(BOOLEAN) 返回 UNKNOWN。"
+        }
+      ],
+      "name": "逻辑函数"
+    },
+    {
+      "sub": [
+        {
+          "sqlFunc": "string1 || string2",
+          "keyword": "||",
+          "group": "字符串函数",
+          "desc": "返回 STRING1 和 STRING2 的连接。"
+        },
+        {
+          "sqlFunc": "CHAR_LENGTH(string) CHARACTER_LENGTH(string)",
+          "keyword": "length",
+          "group": "字符串函数",
+          "desc": "返回字符串中的字符数。"
+        }
+      ],
+      "name": "字符串函数"
+    },
+    {
+      "sub": [
+        {
+          "sqlFunc": "DATE string",
+          "keyword": "date",
+          "group": "时间函数",
+          "desc": "以“yyyy-MM-dd”的形式返回从字符串解析的 SQL 日期。"
+        },
+        {
+          "sqlFunc": "TIME string",
+          "keyword": "time",
+          "group": "时间函数",
+          "desc": "以“HH:mm:ss”的形式返回从字符串解析的 SQL 时间。"
+        }
+      ],
+      "name": "时间函数"
+    },
+    {
+      "sub": [
+        {
+          "sqlFunc": "CASE value WHEN value1_1 [, value1_2]* THEN RESULT1 (WHEN value2_1 [, value2_2 ]* THEN result_2)* (ELSE result_z) END",
+          "keyword": "case",
+          "group": "条件函数",
+          "desc": "当第一个时间值包含在 (valueX_1, valueX_2, …) 中时，返回 resultX。当没有值匹配时，如果提供则返回 result_z， 否则返回 NULL。"
+        },
+        {
+          "sqlFunc": "CASE WHEN condition1 THEN result1 (WHEN condition2 THEN result2)* (ELSE result_z) END",
+          "keyword": "case",
+          "group": "条件函数",
+          "desc": "满足第一个条件 X 时返回 resultX。当不满足任何条件时，如果提供则返回 result_z，否则返回 NULL。"
+        }
+      ],
+      "name": "条件函数"
+    },
+    {
+      "sub": [
+        {
+          "sqlFunc": "CAST(value AS type)",
+          "keyword": "cast",
+          "group": "类型转换函数",
+          "desc": "返回被强制转换为类型 type 的新值。例如 CAST('42' AS INT) 返回 42； CAST(NULL AS VARCHAR) 返回 VARCHAR 类型的 NULL。"
+        },
+        {
+          "sqlFunc": "TYPEOF(input) | TYPEOF(input, force_serializable)",
+          "keyword": "typeOf",
+          "group": "类型转换函数",
+          "desc": "返回输入表达式的数据类型的字符串表示形式。默认情况下返回的字符串是一个摘要字符串，可能会为了可读性而省略某些细节。 如果 force_serializable 设置为 TRUE，则字符串表示可以保留在目录中的完整数据类型。请注意， 特别是匿名的内联数据类型没有可序列化的字符串表示。在这种情况下返回 NULL。"
+        }
+      ],
+      "name": "类型转化函数"
+    },
+    {
+      "sub": [
+        {
+          "sqlFunc": "COUNT([ ALL ] expression | DISTINCT expression1 [, expression2]*)",
+          "keyword": "count",
+          "group": "聚合函数",
+          "desc": "默认情况下或使用关键字 ALL，返回不为 NULL 的表达式的输入行数。使用 DISTINCT 则对所有值去重后计算。"
+        },
+        {
+          "sqlFunc": "COUNT(*) | COUNT(1)",
+          "keyword": "count",
+          "group": "聚合函数",
+          "desc": "返回输入行数。"
+        }
+      ],
+      "name": "聚合函数"
+    },
+    {
+      "sub": [
+        {
+          "sqlFunc": "COUNT([ ALL ] expression | DISTINCT expression1 [, expression2]*)",
+          "keyword": "count",
+          "group": "聚合函数",
+          "desc": "默认情况下或使用关键字 ALL，返回不为 NULL 的表达式的输入行数。使用 DISTINCT 则对所有值去重后计算。"
+        },
+        {
+          "sqlFunc": "COUNT(*) | COUNT(1)",
+          "keyword": "count",
+          "group": "聚合函数",
+          "desc": "返回输入行数。"
+        }
+      ],
+      "name": "字典函数"
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "id": 544436076658688,
+      "jobId": 544436026507264,
+      "orgId": 490029647110144,
+      "shareOrgId": 1,
+      "createTime": "2026-12-17 09:56:04",
+      "createBy": "no username"
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

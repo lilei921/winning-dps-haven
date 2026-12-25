@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": {
+    "accepted": 0,
+    "alreadyProcessing": 0,
+    "requiresSave": 0
+  },
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

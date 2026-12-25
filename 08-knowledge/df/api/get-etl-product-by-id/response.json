@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": {
+    "id": "2",
+    "productCode": "HDW",
+    "productName": "HDW",
+    "isPublished": 1,
+    "isEnable": 1,
+    "createTime": "2023-12-15 16:50:34",
+    "updateTime": "2023-12-15 16:50:34",
+    "remark": null
+  },
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

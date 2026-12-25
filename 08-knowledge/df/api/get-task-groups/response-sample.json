@@ -1,0 +1,73 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": [
+    {
+      "id": "512336684027904",
+      "name": "WiNEX周期入湖-490029647110144-taskgroup",
+      "projectCode": 1,
+      "description": "WiNEX周期入湖-490029647110144-taskgroup",
+      "groupSize": 6,
+      "useSize": 0,
+      "userId": 1,
+      "status": "YES",
+      "createTime": "2026-09-17 17:03:18",
+      "updateTime": "2026-09-17 17:03:18"
+    },
+    {
+      "id": "524005534097408",
+      "name": "5x就诊入湖-490030218186752-taskgroup",
+      "projectCode": 1,
+      "description": "5x就诊入湖-490030218186752-taskgroup",
+      "groupSize": 6,
+      "useSize": 0,
+      "userId": 1,
+      "status": "YES",
+      "createTime": "2026-10-20 16:23:58",
+      "updateTime": "2026-10-20 16:23:58"
+    },
+    {
+      "id": "412173762039808",
+      "name": "WiNEX-门诊就诊-入湖3-时间戳-1-taskgroup",
+      "projectCode": 1,
+      "description": "WiNEX-门诊就诊-入湖3-时间戳-1-taskgroup",
+      "groupSize": 6,
+      "useSize": 0,
+      "userId": 1,
+      "status": "YES",
+      "createTime": "2025-12-08 16:19:19",
+      "updateTime": "2025-12-08 16:19:19"
+    },
+    {
+      "id": "462110169997312",
+      "name": "[入湖]WiNEX60数据入湖_实时-1-taskgroup",
+      "projectCode": 1,
+      "description": "[入湖]WiNEX60数据入湖_实时-1-taskgroup",
+      "groupSize": 6,
+      "useSize": 0,
+      "userId": 1,
+      "status": "YES",
+      "createTime": null,
+      "updateTime": "2026-04-28 18:51:06"
+    },
+    {
+      "id": "418265050574848",
+      "name": "WiNEX入湖-TDSQL-1-taskgroup",
+      "projectCode": 1,
+      "description": "WiNEX入湖-TDSQL-1-taskgroup",
+      "groupSize": 6,
+      "useSize": 0,
+      "userId": 1,
+      "status": "YES",
+      "createTime": "2025-12-25 21:24:50",
+      "updateTime": "2025-12-25 21:24:50"
+    }
+  ],
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

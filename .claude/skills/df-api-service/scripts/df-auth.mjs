@@ -1,6 +1,6 @@
 import { createCipheriv } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { readFile, writeFile, mkdtemp, rm, rmdir, realpath, stat, unlink } from 'node:fs/promises';
+import { readFile, writeFile, mkdtemp, rm, rmdir, realpath, stat, lstat, unlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -189,6 +189,9 @@ export async function logout(configFile) {
   await unlink(file);
   for (const name of ['context.json', 'frame-auth.openapi.json', 'integration.openapi.json', 'gateway.json', 'hospital.json', 'login.json'])
     await rm(path.join(dir, name), { force: true });
+  const cacheDir = path.join(dir, 'cache');
+  const cacheInfo = await lstat(cacheDir).catch(() => null);
+  if (cacheInfo?.isDirectory()) await rm(cacheDir, { recursive: true, force: true });
   await rmdir(dir).catch(error => { if (error.code !== 'ENOTEMPTY') throw error; });
 }
 

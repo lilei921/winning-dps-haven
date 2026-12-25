@@ -87,3 +87,9 @@ curl.exe -X POST 'http://172.17.1.96:8888/dataintegration/api/v1/log/readLog?tas
 ## 样本边界
 
 本次只测试一个已失败的任务实例及四组分页参数；未测试运行中日志、无效实例、跨组织、异常参数或错误认证。历史采集曾观察到 `data=null`，因此调用方还应处理该情况。HTTP 200 需结合 `success` 和 `errorDetail` 判断。
+
+## 2026-12-17～2026-12-18 补充实测
+
+- **排队态 `data=null` 验证（12-18）**：对空画布 DF 调试实例 `800000000000034`（`ai_demo_df_task_1_DEBUG`）在 `state="SUBMITTED_SUCCESS"`（`startTime`/`logPath` 均为 `null`）阶段调用 `read-log 800000000000034 0 200`，确认返回 `success=true, data=null`。
+- **终态分页与根因定位（12-18）**：同一实例进入执行并转为 `FAILURE` 后，按 `skip=0→200→400→600→800→1000` 连续分页读完 875 行（各页 `lineNum` 依次为 `200, 200, 200, 200, 75, 0`），在第 664–665 行精准定位 `java.lang.IllegalArgumentException: connections cannot be empty`。
+- **SQL 成功实例读日志（12-17）**：对常量查询 `SQL` 成功实例 `800000000000010`（`state="SUCCESS"`）读回 80 行日志，脱敏摘录见 [e2e-verify-session/09-sql-debug-readlog-redacted.json](../e2e-verify-session/09-sql-debug-readlog-redacted.json)。

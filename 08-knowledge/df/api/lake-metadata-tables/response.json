@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "errorDetail": null,
+  "data": {
+    "rows": [
+      {
+        "taskId": "544435633549312",
+        "tableId": "544435634905088",
+        "tableName": "value_mapping",
+        "status": "WAITING",
+        "errorCode": null,
+        "errorMessage": null,
+        "errorDetail": null,
+        "refreshedAt": null,
+        "error": null
+      }
+    ],
+    "total": 1
+  },
+  "appid": null,
+  "traceid": null,
+  "hostip": null,
+  "hostport": null,
+  "warnCode": null,
+  "warnMsg": null,
+  "blockInWarn": false
+}

@@ -62,6 +62,8 @@ saveJob：保存作业及任务
 
 其他调度接口的逐项实测见下方[接口资料](#接口资料)；跨接口的状态快照与测试过程见[调度补测会话记录](schedule-session/README.md)。用户停止实例后，测试调度已下线；现场 Cron 来源及各实例与请求的对应关系未确认。队列强制启动和优先级接口的实测请求均因权限提示失败。
 
+2026-12-17～2026-12-18 基于 `df-api-service`（Restish + `df-call.mjs`）与 `df-etl-development` 的全链路端到端验收（新建作业、新建 `DF`/`DATAX`/`SQL`/`SHELL`/`PROCEDURE` 五类任务、从零拼 DF 画布与 `generateSql`、数据预览、`SQL`/`DF` 调试 `SUCCESS`、`getTaskLogs` + `readLog` 分页读日志、离线调度闭环及导出→删除→导入恢复往返）及脱敏样本见[端到端与多任务实测会话记录](e2e-verify-session/README.md)。
+
 ## 数据源维护
 
 [dfDiDatasource 数据源接口](df-di-datasource/README.md)已按 Frame OpenAPI 的 8 个操作逐项实测：列表、集群、三种详情、连通性测试、保存和删除的成功路径均已完成。本次以 `HDW_greenplum` 为参考创建临时 Greenplum 数据源，保存后回查取得新 ID，随后仅删除该测试记录并确认列表不再返回。
@@ -136,6 +138,41 @@ userLogin：使用前端加密后的密码登录
 | `task/generateSql` | [生成任务 SQL](generate-sql/README.md) | 根据任务详情生成 SQL 文本 |
 | `basic/getColumns` | [查询表字段](get-columns/README.md) | 根据数据源、Schema 和表名查询字段元数据 |
 | `basic/getTables` | [查询数据表](get-tables/README.md) | 根据数据源和 Schema 查询表与视图 |
+| `basic/getSchemas` | [查询 Schema 列表](get-schemas/README.md) | 根据数据源 ID 查询可用 Schema 字符串数组（GP、MSSQL 均已实测） |
+| `basic/getTopicTree` | [查询主题树](get-topic-tree/README.md) | 查询集成（`transfer`）或调度（`schedule`）主题分类树，子节点键为 `childes` |
+| `basic/getEtlProducts` | [查询产品列表](get-etl-products/README.md) | 查询可用产品分类列表（绑定 `productId`） |
+| `basic/getEtlProductById` | [按 ID 查询产品](get-etl-product-by-id/README.md) | 根据产品 ID 查询单条产品详情 |
+| `basic/getId` | [申请唯一 ID](get-id/README.md) | 向服务端申请字符串格式雪花 ID |
+| `basic/selectSysDictDatas` | [查询系统字典](select-sys-dict-datas/README.md) | 查询全量或按 `dictType` 过滤系统字典（不含 `Job.etlType`） |
+| `basic/getSysOrgs` | [查询系统机构列表](get-sys-orgs/README.md) | 查询平台全量系统机构字典（区别于登录鉴权机构查询） |
+| `basic/getParameterScope` | [查询参数类型枚举](get-parameter-scope/README.md) | 实测返回 11 种 ETL 参数数据类型枚举，非参数作用域 |
+| `env/getDfClusterManagers` | [查询集群管理器](get-df-cluster-managers/README.md) | 查询当前机构数据集成集群列表（须取字符串 `clusterId`，勿取裸整数 `id`） |
+| `knowledge/getFirmConfigs` | [查询来源厂商配置](get-firm-configs/README.md) | 查询可用来源厂商列表（绑定 `firmId`，新版表单实际接口） |
+| `knowledge/getSysConfigs` | [查询来源系统配置](get-sys-configs/README.md) | 查询可用来源业务系统列表（绑定 `sourceSysId`，新版表单实际接口） |
+| `basic/getTenantList` | [查询租户列表](get-tenant-list/README.md) | 查询可用执行租户（绑定调度 `tenantCode`） |
+| `basic/getOffsetTypes` | [查询时间偏移类型](get-offset-types/README.md) | 查询调度偏移时间键值字典（绑定 `offsetTime`） |
+| `env/getNormalAlertGroups` | [查询告警组列表](get-normal-alert-groups/README.md) | 查询调度可选通知告警组（绑定 `warningGroupId`） |
+| `env/getTaskGroups` | [查询任务组列表](get-task-groups/README.md) | 查询调度并发配额任务组（绑定 `taskGroupId`） |
+| `basic/pageMsgSource` | [分页查询消息源](page-msg-source/README.md) | 查询 Kafka/消息步骤可选消息源 |
+| `basic/pageMsgTemplate` | [分页查询消息模板](page-msg-template/README.md) | 查询 Kafka/消息步骤可选模板 |
+| `basic/pageNlpSource` | [分页查询 NLP 数据源](page-nlp-source/README.md) | 查询 `NlpInput` 可选 NLP 数据源 |
+| `basic/functionListGroup` | [查询映射函数分组](function-list-group/README.md) | 查询字段映射表达式内置函数分组（Restish 命令 `list-group`） |
+| `basic/pageEtlParameter` | [分页查询 ETL 参数](page-etl-parameter/README.md) | 分页查询全量可见 ETL 参数（本次 121 条） |
+| `common/getTaskExecutionStatus` | [查询任务状态枚举](get-task-execution-status/README.md) | 查询任务实例运行状态分组树 |
+| `common/getWorkflowExecutionStatus` | [查询流程状态枚举](get-workflow-execution-status/README.md) | 查询调度流程运行状态分组树 |
+| `log/batchJobPage` | [周期作业监控分页](batch-job-page/README.md) | 分页查询离线周期调度监控 |
+| `log/streamJobPage` | [实时作业监控分页](stream-job-page/README.md) | 分页查询实时流调度监控 |
+| `log/getJobLogs` | [调度作业流程实例](get-job-logs/README.md) | 按 `key.id`（调度作业 ID）分页查询流程实例（无 Query 参数） |
+| `schedule/deleteScheduleTask` | [删除调度任务](delete-schedule-task/README.md) | 删除调度作业下单条调度任务记录 |
+| `schedule/deleteScheduleJob` | [删除调度作业](delete-schedule-job/README.md) | 删除离线调度作业（若存在重复子任务需先清子任务） |
+| `job/lakeMetadata/summary` | [入湖元数据汇总](lake-metadata-summary/README.md) | 查询一键入湖作业元数据状态计数（7 种状态）与就绪标志 |
+| `job/lakeMetadata/tables` | [入湖元数据表状态](lake-metadata-tables/README.md) | 分页查询一键入湖作业下各表元数据状态 |
+| `job/lakeMetadata/refresh` | [入湖元数据刷新](lake-metadata-refresh/README.md) | 触发一键入湖作业元数据刷新 |
+| `tag-sql/jobs/...` | [标签 SQL 控制器](tag-sql/README.md) | 实测路由可达；专用于特定标签作业的 `ExecuteScript` 步骤，普通 `etlType=0/3` 作业返回不存在 |
+| `job/saveJobShares` | [保存作业跨机构共享](save-job-shares/README.md) | 实测接收平铺 `JobShareRequest`（区别于 OpenAPI 包装声明），支持共享与空数组撤销 |
+| `upgrade/preLoadExcels` | [预加载升级 Excel](pre-load-excels/README.md) | 实测经 Restish `-c multipart/form-data "files:@<xlsx>"` 上传解析返回 `UpgradeJobDto` |
+| `upgrade/saveUpgradeJob` | [保存导入升级作业](save-upgrade-job/README.md) | 实测用 `preLoadExcels` 产物导入落库并回查验证 |
+| `upgrade/adaptMetadataCase` | [适配元数据大小写](adapt-metadata-case/README.md) | 实测返回结构化适配结果（`CASE_ONLY`/`ACTUAL_METADATA`）与不支持作业类型错误码 |
 | `task/reloadTaskStep` | [刷新任务步骤](reload-task-step/README.md) | 刷新步骤的表字段和相关映射 |
 | `task/createStepTemplate` | [生成步骤模板](create-step-template/README.md) | 根据任务对象获取步骤模板 |
 | `env/getWorkerGroups` | [查询工作组](get-worker-groups/README.md) | 查询 Worker Group 列表 |
