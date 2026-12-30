@@ -182,7 +182,7 @@
 <a id="op-501302288b84"></a>
 ## POST /api/v1/mobileIndicatorPermission/delete/{ids}
 
-- operationId：`dv_31`
+- operationId：`dv_32`
 - 摘要：dv:删除
 - 描述：未声明
 - 标签：["移动端菜单指标权限"]
@@ -240,7 +240,7 @@
     "移动端菜单指标权限"
   ],
   "summary": "dv:删除",
-  "operationId": "dv_31",
+  "operationId": "dv_32",
   "consumes": [
     "application/json"
   ],
@@ -550,7 +550,7 @@
 <a id="op-815992440ef7"></a>
 ## GET /api/v1/mobileIndicatorPermission/get/{id}
 
-- operationId：`dv_32`
+- operationId：`dv_33`
 - 摘要：dv:获取单个信息
 - 描述：未声明
 - 标签：["移动端菜单指标权限"]
@@ -599,7 +599,7 @@
     "移动端菜单指标权限"
   ],
   "summary": "dv:获取单个信息",
-  "operationId": "dv_32",
+  "operationId": "dv_33",
   "produces": [
     "*/*"
   ],
@@ -1115,7 +1115,7 @@
 <a id="op-2f649dcb8ef1"></a>
 ## POST /api/v1/mobileIndicatorPermission/list
 
-- operationId：`dv_33`
+- operationId：`dv_34`
 - 摘要：dv:分页查询
 - 描述：未声明
 - 标签：["移动端菜单指标权限"]
@@ -1173,7 +1173,7 @@
     "移动端菜单指标权限"
   ],
   "summary": "dv:分页查询",
-  "operationId": "dv_33",
+  "operationId": "dv_34",
   "consumes": [
     "application/json"
   ],
@@ -1317,7 +1317,7 @@
 <a id="op-82a6abb51987"></a>
 ## POST /api/v1/mobileIndicatorPermission/save
 
-- operationId：`dv_34`
+- operationId：`dv_35`
 - 摘要：dv:保存
 - 描述：未声明
 - 标签：["移动端菜单指标权限"]
@@ -1375,7 +1375,7 @@
     "移动端菜单指标权限"
   ],
   "summary": "dv:保存",
-  "operationId": "dv_34",
+  "operationId": "dv_35",
   "consumes": [
     "application/json"
   ],

@@ -5,7 +5,7 @@
 <a id="op-3d7760335c83"></a>
 ## POST /api/v1/appIndicator/appSupplementDimValueLog/delete/{ids}
 
-- operationId：`deleteUsingPOST_9`
+- operationId：`deleteUsingPOST_10`
 - 摘要：删除
 - 描述：未声明
 - 标签：["维度补录日志"]
@@ -63,7 +63,7 @@
     "维度补录日志"
   ],
   "summary": "删除",
-  "operationId": "deleteUsingPOST_9",
+  "operationId": "deleteUsingPOST_10",
   "consumes": [
     "application/json"
   ],
@@ -195,7 +195,7 @@
 <a id="op-256be90d1837"></a>
 ## GET /api/v1/appIndicator/appSupplementDimValueLog/get/{id}
 
-- operationId：`getByIdUsingGET_7`
+- operationId：`getByIdUsingGET_8`
 - 摘要：获取单个信息
 - 描述：未声明
 - 标签：["维度补录日志"]
@@ -244,7 +244,7 @@
     "维度补录日志"
   ],
   "summary": "获取单个信息",
-  "operationId": "getByIdUsingGET_7",
+  "operationId": "getByIdUsingGET_8",
   "produces": [
     "*/*"
   ],
@@ -753,7 +753,7 @@
 <a id="op-b67f9918c6cc"></a>
 ## POST /api/v1/appIndicator/appSupplementDimValueLog/save
 
-- operationId：`saveUsingPOST_14`
+- operationId：`saveUsingPOST_15`
 - 摘要：保存
 - 描述：未声明
 - 标签：["维度补录日志"]
@@ -811,7 +811,7 @@
     "维度补录日志"
   ],
   "summary": "保存",
-  "operationId": "saveUsingPOST_14",
+  "operationId": "saveUsingPOST_15",
   "consumes": [
     "application/json"
   ],

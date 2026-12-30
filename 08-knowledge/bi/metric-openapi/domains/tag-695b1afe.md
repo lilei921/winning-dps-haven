@@ -5,7 +5,7 @@
 <a id="op-c3b656c7d637"></a>
 ## POST /api/v1/appIndicator/appSupplementDimIndicatorAttach/delete/{ids}
 
-- operationId：`deleteUsingPOST_8`
+- operationId：`deleteUsingPOST_9`
 - 摘要：删除
 - 描述：未声明
 - 标签：["维度补录附件"]
@@ -63,7 +63,7 @@
     "维度补录附件"
   ],
   "summary": "删除",
-  "operationId": "deleteUsingPOST_8",
+  "operationId": "deleteUsingPOST_9",
   "consumes": [
     "application/json"
   ],
@@ -557,7 +557,7 @@
 <a id="op-4656f0329ad5"></a>
 ## POST /api/v1/appIndicator/appSupplementDimIndicatorAttach/save
 
-- operationId：`saveUsingPOST_13`
+- operationId：`saveUsingPOST_14`
 - 摘要：保存指标附件信息
 - 描述：未声明
 - 标签：["维度补录附件"]
@@ -615,7 +615,7 @@
     "维度补录附件"
   ],
   "summary": "保存指标附件信息",
-  "operationId": "saveUsingPOST_13",
+  "operationId": "saveUsingPOST_14",
   "consumes": [
     "application/json"
   ],

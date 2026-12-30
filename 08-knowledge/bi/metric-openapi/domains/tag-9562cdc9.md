@@ -5,7 +5,7 @@
 <a id="op-df70b9859ed9"></a>
 ## POST /api/v1/appIndicator/appSupplementDimValueYAttach/delete/{ids}
 
-- operationId：`dv_435`
+- operationId：`dv_432`
 - 摘要：dv:删除
 - 描述：未声明
 - 标签：["维度补录年度附件上传"]
@@ -63,7 +63,7 @@
     "维度补录年度附件上传"
   ],
   "summary": "dv:删除",
-  "operationId": "dv_435",
+  "operationId": "dv_432",
   "consumes": [
     "application/json"
   ],
@@ -204,7 +204,7 @@
 <a id="op-89ca8aeb1a79"></a>
 ## GET /api/v1/appIndicator/appSupplementDimValueYAttach/get/{id}
 
-- operationId：`dv_436`
+- operationId：`dv_433`
 - 摘要：dv:获取单个信息
 - 描述：未声明
 - 标签：["维度补录年度附件上传"]
@@ -253,7 +253,7 @@
     "维度补录年度附件上传"
   ],
   "summary": "dv:获取单个信息",
-  "operationId": "dv_436",
+  "operationId": "dv_433",
   "produces": [
     "*/*"
   ],
@@ -383,7 +383,7 @@
 <a id="op-5edd0dd1e507"></a>
 ## POST /api/v1/appIndicator/appSupplementDimValueYAttach/list
 
-- operationId：`dv_437`
+- operationId：`dv_434`
 - 摘要：dv:分页查询
 - 描述：未声明
 - 标签：["维度补录年度附件上传"]
@@ -441,7 +441,7 @@
     "维度补录年度附件上传"
   ],
   "summary": "dv:分页查询",
-  "operationId": "dv_437",
+  "operationId": "dv_434",
   "consumes": [
     "application/json"
   ],
@@ -585,7 +585,7 @@
 <a id="op-a153e85fdec6"></a>
 ## POST /api/v1/appIndicator/appSupplementDimValueYAttach/save
 
-- operationId：`dv_438`
+- operationId：`dv_435`
 - 摘要：dv:保存
 - 描述：未声明
 - 标签：["维度补录年度附件上传"]
@@ -643,7 +643,7 @@
     "维度补录年度附件上传"
   ],
   "summary": "dv:保存",
-  "operationId": "dv_438",
+  "operationId": "dv_435",
   "consumes": [
     "application/json"
   ],

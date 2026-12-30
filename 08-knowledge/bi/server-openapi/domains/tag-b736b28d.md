@@ -5,7 +5,7 @@
 <a id="op-eb2bea3d809d"></a>
 ## POST /api/v1/deliver/appDeliverScreenIndicatorRelation/delete/{ids}
 
-- operationId：`dv_10`
+- operationId：`dv_11`
 - 摘要：dv:删除
 - 描述：未声明
 - 标签：["交付管理-画布指标关联关系"]
@@ -63,7 +63,7 @@
     "交付管理-画布指标关联关系"
   ],
   "summary": "dv:删除",
-  "operationId": "dv_10",
+  "operationId": "dv_11",
   "consumes": [
     "application/json"
   ],
@@ -204,7 +204,7 @@
 <a id="op-f90108827416"></a>
 ## GET /api/v1/deliver/appDeliverScreenIndicatorRelation/get/{id}
 
-- operationId：`dv_11`
+- operationId：`dv_12`
 - 摘要：dv:获取单个信息
 - 描述：未声明
 - 标签：["交付管理-画布指标关联关系"]
@@ -253,7 +253,7 @@
     "交付管理-画布指标关联关系"
   ],
   "summary": "dv:获取单个信息",
-  "operationId": "dv_11",
+  "operationId": "dv_12",
   "produces": [
     "*/*"
   ],
@@ -383,7 +383,7 @@
 <a id="op-2e098e87eaee"></a>
 ## POST /api/v1/deliver/appDeliverScreenIndicatorRelation/list
 
-- operationId：`dv_12`
+- operationId：`dv_13`
 - 摘要：dv:分页查询
 - 描述：未声明
 - 标签：["交付管理-画布指标关联关系"]
@@ -441,7 +441,7 @@
     "交付管理-画布指标关联关系"
   ],
   "summary": "dv:分页查询",
-  "operationId": "dv_12",
+  "operationId": "dv_13",
   "consumes": [
     "application/json"
   ],
@@ -585,7 +585,7 @@
 <a id="op-fd8a03728856"></a>
 ## POST /api/v1/deliver/appDeliverScreenIndicatorRelation/save
 
-- operationId：`dv_13`
+- operationId：`dv_14`
 - 摘要：dv:保存
 - 描述：未声明
 - 标签：["交付管理-画布指标关联关系"]
@@ -643,7 +643,7 @@
     "交付管理-画布指标关联关系"
   ],
   "summary": "dv:保存",
-  "operationId": "dv_13",
+  "operationId": "dv_14",
   "consumes": [
     "application/json"
   ],

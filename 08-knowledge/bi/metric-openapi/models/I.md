@@ -386,6 +386,41 @@
 }
 ```
 
+<a id="schema-d88ee0bed6d8"></a>
+## IndicatorDetailQueryReq
+
+说明：未声明
+
+| 字段 | 类型及约束 | 必填 | 说明 |
+|---|---|---|---|
+| `indicatorBusinessCodes` | `{"type":"array","description":"新指标体系编码列表,与indicatorIds至少传一个","items":{"type":"string"}}` | 未列为必填 | 新指标体系编码列表,与indicatorIds至少传一个 |
+| `indicatorIds` | `{"type":"array","description":"指标ID列表,与indicatorBusinessCodes至少传一个","items":{"type":"string"}}` | 未列为必填 | 指标ID列表,与indicatorBusinessCodes至少传一个 |
+
+完整 Schema：
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "indicatorBusinessCodes": {
+      "type": "array",
+      "description": "新指标体系编码列表,与indicatorIds至少传一个",
+      "items": {
+        "type": "string"
+      }
+    },
+    "indicatorIds": {
+      "type": "array",
+      "description": "指标ID列表,与indicatorBusinessCodes至少传一个",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "title": "IndicatorDetailQueryReq"
+}
+```
+
 <a id="schema-166868bc9eb6"></a>
 ## IndicatorDimDrillDownSeqDto
 
@@ -1207,6 +1242,47 @@
 }
 ```
 
+<a id="schema-9b3acd4793b7"></a>
+## IndicatorIncrementPageReq
+
+说明：未声明
+
+| 字段 | 类型及约束 | 必填 | 说明 |
+|---|---|---|---|
+| `pageNum` | `{"type":"integer","format":"int32","example":1,"description":"页码,从1开始"}` | 未列为必填 | 页码,从1开始 |
+| `pageSize` | `{"type":"integer","format":"int32","example":30,"description":"每页条数,默认30,最大200"}` | 未列为必填 | 每页条数,默认30,最大200 |
+| `updateTime` | `{"type":"string","description":"更新时间起点,格式 yyyy-MM-dd HH:mm:ss"}` | 是 | 更新时间起点,格式 yyyy-MM-dd HH:mm:ss |
+
+完整 Schema：
+
+```json
+{
+  "type": "object",
+  "required": [
+    "updateTime"
+  ],
+  "properties": {
+    "pageNum": {
+      "type": "integer",
+      "format": "int32",
+      "example": 1,
+      "description": "页码,从1开始"
+    },
+    "pageSize": {
+      "type": "integer",
+      "format": "int32",
+      "example": 30,
+      "description": "每页条数,默认30,最大200"
+    },
+    "updateTime": {
+      "type": "string",
+      "description": "更新时间起点,格式 yyyy-MM-dd HH:mm:ss"
+    }
+  },
+  "title": "IndicatorIncrementPageReq"
+}
+```
+
 <a id="schema-81533a6ed419"></a>
 ## IndicatorInfoDetailReq
 
@@ -1412,6 +1488,7 @@
 | `dataSourceTypeId` | `{"type":"string"}` | 未列为必填 | 未声明 |
 | `dataSourceTypeValue` | `{"type":"string"}` | 未列为必填 | 未声明 |
 | `decimalDigit` | `{"type":"integer","format":"int32"}` | 未列为必填 | 未声明 |
+| `deletedDetailIds` | `{"type":"array","items":{"type":"integer","format":"int64"}}` | 未列为必填 | 未声明 |
 | `deptDomainId` | `{"type":"string"}` | 未列为必填 | 未声明 |
 | `detailList` | `{"type":"array","items":{"originalRef":"IndicatorInfoDetailReq","$ref":"#/definitions/IndicatorInfoDetailReq"}}`<br>模型：[IndicatorInfoDetailReq](../models/I.md#schema-81533a6ed419) | 未列为必填 | 未声明 |
 | `director` | `{"type":"string"}` | 未列为必填 | 未声明 |
@@ -1498,6 +1575,13 @@
     "decimalDigit": {
       "type": "integer",
       "format": "int32"
+    },
+    "deletedDetailIds": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "format": "int64"
+      }
     },
     "deptDomainId": {
       "type": "string"
@@ -1867,8 +1951,10 @@
 
 | 字段 | 类型及约束 | 必填 | 说明 |
 |---|---|---|---|
+| `changeModule` | `{"type":"string"}` | 未列为必填 | 未声明 |
 | `endDate` | `{"type":"string"}` | 未列为必填 | 未声明 |
 | `operateName` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `operator` | `{"type":"string"}` | 未列为必填 | 未声明 |
 | `searchKeyWord` | `{"type":"string"}` | 未列为必填 | 未声明 |
 | `startDate` | `{"type":"string"}` | 未列为必填 | 未声明 |
 
@@ -1878,10 +1964,16 @@
 {
   "type": "object",
   "properties": {
+    "changeModule": {
+      "type": "string"
+    },
     "endDate": {
       "type": "string"
     },
     "operateName": {
+      "type": "string"
+    },
+    "operator": {
       "type": "string"
     },
     "searchKeyWord": {
@@ -2250,6 +2342,39 @@
     }
   },
   "title": "IndicatorRecommendReq"
+}
+```
+
+<a id="schema-e4209cf2bb39"></a>
+## IndicatorReconcileReq
+
+说明：未声明
+
+| 字段 | 类型及约束 | 必填 | 说明 |
+|---|---|---|---|
+| `endDate` | `{"type":"string","description":"结束日期,格式 yyyy-MM-dd,含当天全天"}` | 是 | 结束日期,格式 yyyy-MM-dd,含当天全天 |
+| `startDate` | `{"type":"string","description":"开始日期,格式 yyyy-MM-dd,含当天 00:00:00"}` | 是 | 开始日期,格式 yyyy-MM-dd,含当天 00:00:00 |
+
+完整 Schema：
+
+```json
+{
+  "type": "object",
+  "required": [
+    "endDate",
+    "startDate"
+  ],
+  "properties": {
+    "endDate": {
+      "type": "string",
+      "description": "结束日期,格式 yyyy-MM-dd,含当天全天"
+    },
+    "startDate": {
+      "type": "string",
+      "description": "开始日期,格式 yyyy-MM-dd,含当天 00:00:00"
+    }
+  },
+  "title": "IndicatorReconcileReq"
 }
 ```
 

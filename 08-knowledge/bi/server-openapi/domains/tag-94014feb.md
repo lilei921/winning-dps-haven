@@ -5,7 +5,7 @@
 <a id="op-1f0df44ba567"></a>
 ## POST /api/v1/sysBdReportConfig/delete/{ids}
 
-- operationId：`dv_41`
+- operationId：`dv_42`
 - 摘要：dv:删除
 - 描述：未声明
 - 标签：["北大报表口径配置"]
@@ -63,7 +63,7 @@
     "北大报表口径配置"
   ],
   "summary": "dv:删除",
-  "operationId": "dv_41",
+  "operationId": "dv_42",
   "consumes": [
     "application/json"
   ],
@@ -204,7 +204,7 @@
 <a id="op-30cb764f23e1"></a>
 ## GET /api/v1/sysBdReportConfig/get/{id}
 
-- operationId：`dv_42`
+- operationId：`dv_43`
 - 摘要：dv:获取单个信息
 - 描述：未声明
 - 标签：["北大报表口径配置"]
@@ -253,7 +253,7 @@
     "北大报表口径配置"
   ],
   "summary": "dv:获取单个信息",
-  "operationId": "dv_42",
+  "operationId": "dv_43",
   "produces": [
     "*/*"
   ],
@@ -382,7 +382,7 @@
 <a id="op-651c05837963"></a>
 ## GET /api/v1/sysBdReportConfig/queryMenuList
 
-- operationId：`dv_43`
+- operationId：`dv_44`
 - 摘要：dv:分页查询
 - 描述：未声明
 - 标签：["北大报表口径配置"]
@@ -430,7 +430,7 @@
     "北大报表口径配置"
   ],
   "summary": "dv:分页查询",
-  "operationId": "dv_43",
+  "operationId": "dv_44",
   "produces": [
     "*/*"
   ],
@@ -552,7 +552,7 @@
 <a id="op-aec4c070722a"></a>
 ## POST /api/v1/sysBdReportConfig/save
 
-- operationId：`dv_44`
+- operationId：`dv_45`
 - 摘要：dv:保存
 - 描述：未声明
 - 标签：["北大报表口径配置"]
@@ -610,7 +610,7 @@
     "北大报表口径配置"
   ],
   "summary": "dv:保存",
-  "operationId": "dv_44",
+  "operationId": "dv_45",
   "consumes": [
     "application/json"
   ],

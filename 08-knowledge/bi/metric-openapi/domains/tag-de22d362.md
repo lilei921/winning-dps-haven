@@ -5,7 +5,7 @@
 <a id="op-cb9ec0621f0c"></a>
 ## POST /api/v1/appIndicator/appSupplementDimIndicator/delete/{ids}
 
-- operationId：`dv_410`
+- operationId：`dv_407`
 - 摘要：dv:删除
 - 描述：未声明
 - 标签：["补录维度指标映射"]
@@ -63,7 +63,7 @@
     "补录维度指标映射"
   ],
   "summary": "dv:删除",
-  "operationId": "dv_410",
+  "operationId": "dv_407",
   "consumes": [
     "application/json"
   ],
@@ -204,7 +204,7 @@
 <a id="op-a798a5d67f98"></a>
 ## GET /api/v1/appIndicator/appSupplementDimIndicator/get/{id}
 
-- operationId：`dv_411`
+- operationId：`dv_408`
 - 摘要：dv:获取单个信息
 - 描述：未声明
 - 标签：["补录维度指标映射"]
@@ -253,7 +253,7 @@
     "补录维度指标映射"
   ],
   "summary": "dv:获取单个信息",
-  "operationId": "dv_411",
+  "operationId": "dv_408",
   "produces": [
     "*/*"
   ],
@@ -383,7 +383,7 @@
 <a id="op-5f490167a45f"></a>
 ## POST /api/v1/appIndicator/appSupplementDimIndicator/list
 
-- operationId：`dv_412`
+- operationId：`dv_409`
 - 摘要：dv:分页查询
 - 描述：未声明
 - 标签：["补录维度指标映射"]
@@ -441,7 +441,7 @@
     "补录维度指标映射"
   ],
   "summary": "dv:分页查询",
-  "operationId": "dv_412",
+  "operationId": "dv_409",
   "consumes": [
     "application/json"
   ],
@@ -585,7 +585,7 @@
 <a id="op-a04404b7ccfb"></a>
 ## POST /api/v1/appIndicator/appSupplementDimIndicator/save
 
-- operationId：`dv_413`
+- operationId：`dv_410`
 - 摘要：dv:保存
 - 描述：未声明
 - 标签：["补录维度指标映射"]
@@ -643,7 +643,7 @@
     "补录维度指标映射"
   ],
   "summary": "dv:保存",
-  "operationId": "dv_413",
+  "operationId": "dv_410",
   "consumes": [
     "application/json"
   ],

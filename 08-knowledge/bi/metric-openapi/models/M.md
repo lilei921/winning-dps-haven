@@ -19,6 +19,113 @@
 }
 ```
 
+<a id="schema-e9176d4130f4"></a>
+## MenuRefreshReq
+
+说明：菜单状态刷新请求
+
+| 字段 | 类型及约束 | 必填 | 说明 |
+|---|---|---|---|
+| `currentSysCode` | `{"type":"string","description":"当前产品（yyjc/zlzb/jxkh）：全局镜像刷新下用于前置校验，未配置或本次解析 0 条时中止"}` | 是 | 当前产品（yyjc/zlzb/jxkh）：全局镜像刷新下用于前置校验，未配置或本次解析 0 条时中止 |
+| `dryRun` | `{"type":"boolean","description":"true=只算差异返回预览（不写库）；false=真实执行；不传按 true（预览）处理"}` | 是 | true=只算差异返回预览（不写库）；false=真实执行；不传按 true（预览）处理 |
+| `menus` | `{"type":"array","description":"权限平台全量菜单快照（三产品全量，含 sysCode 归属；壳菜单 sysCode=null）","items":{"originalRef":"MenuSnapshot","$ref":"#/definitions/MenuSnapshot"}}`<br>模型：[MenuSnapshot](../models/M.md#schema-ef613d954496) | 是 | 权限平台全量菜单快照（三产品全量，含 sysCode 归属；壳菜单 sysCode=null） |
+
+完整 Schema：
+
+```json
+{
+  "type": "object",
+  "required": [
+    "currentSysCode",
+    "dryRun",
+    "menus"
+  ],
+  "properties": {
+    "currentSysCode": {
+      "type": "string",
+      "description": "当前产品（yyjc/zlzb/jxkh）：全局镜像刷新下用于前置校验，未配置或本次解析 0 条时中止"
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true=只算差异返回预览（不写库）；false=真实执行；不传按 true（预览）处理"
+    },
+    "menus": {
+      "type": "array",
+      "description": "权限平台全量菜单快照（三产品全量，含 sysCode 归属；壳菜单 sysCode=null）",
+      "items": {
+        "originalRef": "MenuSnapshot",
+        "$ref": "#/definitions/MenuSnapshot"
+      }
+    }
+  },
+  "title": "MenuRefreshReq",
+  "description": "菜单状态刷新请求"
+}
+```
+
+<a id="schema-ef613d954496"></a>
+## MenuSnapshot
+
+说明：权限平台菜单快照
+
+| 字段 | 类型及约束 | 必填 | 说明 |
+|---|---|---|---|
+| `isEnable` | `{"type":"integer","format":"int32","description":"0 启用 / 1 禁用（权限平台 SFKJ=1 可见 → 0 启用）"}` | 未列为必填 | 0 启用 / 1 禁用（权限平台 SFKJ=1 可见 → 0 启用） |
+| `menuName` | `{"type":"string","description":"菜单名称"}` | 未列为必填 | 菜单名称 |
+| `parentPlatMenuId` | `{"type":"string","description":"上级菜单编码（对应权限平台 SJCD），根节点为 null"}` | 未列为必填 | 上级菜单编码（对应权限平台 SJCD），根节点为 null |
+| `platMenuId` | `{"type":"string","description":"权限平台菜单编码（唯一，对应 plat_menu_id）"}` | 未列为必填 | 权限平台菜单编码（唯一，对应 plat_menu_id） |
+| `platMenuUrl` | `{"type":"string","description":"菜单 URL / path"}` | 未列为必填 | 菜单 URL / path |
+| `reportId` | `{"type":"integer","format":"int64","description":"关联报表 ID（从 URL 尾部解析；解析不出为 null）"}` | 未列为必填 | 关联报表 ID（从 URL 尾部解析；解析不出为 null） |
+| `seqNo` | `{"type":"integer","format":"int32","description":"排序号"}` | 未列为必填 | 排序号 |
+| `sysCode` | `{"type":"string","description":"所属系统代码（yyjc / zlzb / jxkh ...），由主服务按配置表子树打标"}` | 未列为必填 | 所属系统代码（yyjc / zlzb / jxkh ...），由主服务按配置表子树打标 |
+
+完整 Schema：
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "isEnable": {
+      "type": "integer",
+      "format": "int32",
+      "description": "0 启用 / 1 禁用（权限平台 SFKJ=1 可见 → 0 启用）"
+    },
+    "menuName": {
+      "type": "string",
+      "description": "菜单名称"
+    },
+    "parentPlatMenuId": {
+      "type": "string",
+      "description": "上级菜单编码（对应权限平台 SJCD），根节点为 null"
+    },
+    "platMenuId": {
+      "type": "string",
+      "description": "权限平台菜单编码（唯一，对应 plat_menu_id）"
+    },
+    "platMenuUrl": {
+      "type": "string",
+      "description": "菜单 URL / path"
+    },
+    "reportId": {
+      "type": "integer",
+      "format": "int64",
+      "description": "关联报表 ID（从 URL 尾部解析；解析不出为 null）"
+    },
+    "seqNo": {
+      "type": "integer",
+      "format": "int32",
+      "description": "排序号"
+    },
+    "sysCode": {
+      "type": "string",
+      "description": "所属系统代码（yyjc / zlzb / jxkh ...），由主服务按配置表子树打标"
+    }
+  },
+  "title": "MenuSnapshot",
+  "description": "权限平台菜单快照"
+}
+```
+
 <a id="schema-76858e0dad9a"></a>
 ## MergeIndicatorsDto
 

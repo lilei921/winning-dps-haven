@@ -53,6 +53,59 @@
 }
 ```
 
+<a id="schema-9b558be693ca"></a>
+## BiQaNoticeSummaryReq
+
+说明：未声明
+
+| 字段 | 类型及约束 | 必填 | 说明 |
+|---|---|---|---|
+| `deptKey` | `{"type":"array","description":"科室代理键列表，包含-1时不按科室过滤","items":{"type":"integer","format":"int64"}}` | 是 | 科室代理键列表，包含-1时不按科室过滤 |
+| `endDate` | `{"type":"string","description":"结束日期，支持yyyy-MM-dd、yyyy-MM-dd HH:mm:ss"}` | 是 | 结束日期，支持yyyy-MM-dd、yyyy-MM-dd HH:mm:ss |
+| `hospitalKey` | `{"type":"array","description":"院区代理键列表，包含-1时不按院区过滤","items":{"type":"integer","format":"int64"}}` | 是 | 院区代理键列表，包含-1时不按院区过滤 |
+| `startDate` | `{"type":"string","description":"起始日期，支持yyyy-MM-dd、yyyy-MM-dd HH:mm:ss"}` | 是 | 起始日期，支持yyyy-MM-dd、yyyy-MM-dd HH:mm:ss |
+
+完整 Schema：
+
+```json
+{
+  "type": "object",
+  "required": [
+    "deptKey",
+    "endDate",
+    "hospitalKey",
+    "startDate"
+  ],
+  "properties": {
+    "deptKey": {
+      "type": "array",
+      "description": "科室代理键列表，包含-1时不按科室过滤",
+      "items": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    "endDate": {
+      "type": "string",
+      "description": "结束日期，支持yyyy-MM-dd、yyyy-MM-dd HH:mm:ss"
+    },
+    "hospitalKey": {
+      "type": "array",
+      "description": "院区代理键列表，包含-1时不按院区过滤",
+      "items": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    "startDate": {
+      "type": "string",
+      "description": "起始日期，支持yyyy-MM-dd、yyyy-MM-dd HH:mm:ss"
+    }
+  },
+  "title": "BiQaNoticeSummaryReq"
+}
+```
+
 <a id="schema-1c0dc6ec864d"></a>
 ## BusinessReportDataReq
 

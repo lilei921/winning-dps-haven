@@ -198,7 +198,7 @@
 <a id="op-035f76875db8"></a>
 ## GET /api/v1/mobile/dingding_qv/getDdqvIdentifier
 
-- operationId：`dv_23`
+- operationId：`dv_24`
 - 摘要：dv:获取ddqv识别号
 - 描述：未声明
 - 标签：["移动客户端钉钉企微服务接口"]
@@ -246,7 +246,7 @@
     "移动客户端钉钉企微服务接口"
   ],
   "summary": "dv:获取ddqv识别号",
-  "operationId": "dv_23",
+  "operationId": "dv_24",
   "produces": [
     "*/*"
   ],
@@ -368,7 +368,7 @@
 <a id="op-47d26936200e"></a>
 ## GET /api/v1/mobile/dingding_qv/getUserIdByQv/{code}
 
-- operationId：`dv_22`
+- operationId：`dv_23`
 - 摘要：dv:获取企业微信端的userid
 - 描述：未声明
 - 标签：["移动客户端钉钉企微服务接口"]
@@ -417,7 +417,7 @@
     "移动客户端钉钉企微服务接口"
   ],
   "summary": "dv:获取企业微信端的userid",
-  "operationId": "dv_22",
+  "operationId": "dv_23",
   "produces": [
     "*/*"
   ],
@@ -546,7 +546,7 @@
 <a id="op-0692a84fb647"></a>
 ## GET /api/v1/mobile/dingding_qv/getUserIdbyDd/{code}
 
-- operationId：`dv_24`
+- operationId：`dv_25`
 - 摘要：dv:钉钉获取userId
 - 描述：未声明
 - 标签：["移动客户端钉钉企微服务接口"]
@@ -595,7 +595,7 @@
     "移动客户端钉钉企微服务接口"
   ],
   "summary": "dv:钉钉获取userId",
-  "operationId": "dv_24",
+  "operationId": "dv_25",
   "produces": [
     "*/*"
   ],
@@ -1110,7 +1110,7 @@
 <a id="op-78a08d01b257"></a>
 ## GET /api/v1/mobile_fuxin/dingding_qv/getDdqvIdentifier
 
-- operationId：`dv_26`
+- operationId：`dv_27`
 - 摘要：dv:获取ddqv识别号
 - 描述：未声明
 - 标签：["移动客户端钉钉企微服务接口"]
@@ -1158,7 +1158,7 @@
     "移动客户端钉钉企微服务接口"
   ],
   "summary": "dv:获取ddqv识别号",
-  "operationId": "dv_26",
+  "operationId": "dv_27",
   "produces": [
     "*/*"
   ],
@@ -1280,7 +1280,7 @@
 <a id="op-c544256a1393"></a>
 ## GET /api/v1/mobile_fuxin/dingding_qv/getUserIdByQv/{code}
 
-- operationId：`dv_25`
+- operationId：`dv_26`
 - 摘要：dv:获取企业微信端的userid
 - 描述：未声明
 - 标签：["移动客户端钉钉企微服务接口"]
@@ -1329,7 +1329,7 @@
     "移动客户端钉钉企微服务接口"
   ],
   "summary": "dv:获取企业微信端的userid",
-  "operationId": "dv_25",
+  "operationId": "dv_26",
   "produces": [
     "*/*"
   ],
@@ -1458,7 +1458,7 @@
 <a id="op-77686214aae7"></a>
 ## GET /api/v1/mobile_fuxin/dingding_qv/getUserIdbyDd/{code}
 
-- operationId：`dv_27`
+- operationId：`dv_28`
 - 摘要：dv:钉钉获取userId
 - 描述：未声明
 - 标签：["移动客户端钉钉企微服务接口"]
@@ -1507,7 +1507,7 @@
     "移动客户端钉钉企微服务接口"
   ],
   "summary": "dv:钉钉获取userId",
-  "operationId": "dv_27",
+  "operationId": "dv_28",
   "produces": [
     "*/*"
   ],

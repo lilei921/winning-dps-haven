@@ -360,7 +360,7 @@
 <a id="op-ecf35802c1c0"></a>
 ## GET /api/v1/thirdFreeAuth/list
 
-- operationId：`listUsingGET`
+- operationId：`listUsingGET_1`
 - 摘要：分页查询授权配置
 - 描述：未声明
 - 标签：["三方免密授权管理"]
@@ -410,7 +410,7 @@
     "三方免密授权管理"
   ],
   "summary": "分页查询授权配置",
-  "operationId": "listUsingGET",
+  "operationId": "listUsingGET_1",
   "produces": [
     "*/*"
   ],

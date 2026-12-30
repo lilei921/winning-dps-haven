@@ -62,4 +62,4 @@ Agent 负责专业决策、业务规则应用、实现和验收；Skill 提供�
 3. 跨环境复用：独立选择 UAT 稳定指标，只读采集原生包及必要依赖，部署到获准 DEV，验证实际身份、依赖、回读及计算结果。仅证明读取或导出成功不等于可部署。
 4. 画布、ODR BI 加工与 DF 调度按实际任务分别开展相应闭环，不提前建设统一转换或编排框架。
 
-当前已实现 [Skill 执行定义](../../../.agents/skills/bi-development/SKILL.md) 与对象研发指引；无真实 DEV/UAT 写入、计算或可移植导入证据，待开展上述验证。不扩展至政策审批、模型审批、生产发布、实施回流编排或通用研发框架。
+当前已实现完整两层结构的 [Skill 执行定义](../../../.agents/skills/bi-development/SKILL.md)、13 篇 `$WORK` 级端到端场景 SOP（`references/workflows/`）、[公共属性与字典绑定](../../../.agents/skills/bi-development/references/attribute-binding.md) 与 7 篇对象研发参考（并同步至 `.claude/skills/bi-development/`，全部接口路径与相对链接均已核验通过）；已完成 **P1/P2 全量只读溯源与属性绑定（含 8 项字典方向核实、公共口径 `getDetail`+`previewSql`、下钻/维度表、画布/组件/页面配置查询）、P3 原子/派生/复合三类临时草稿指标两段保存与既有口径明细修改/清理回读、P4 同步只读计算与 P5 指标/画布 ZIP 导出** 真机验收（`deliverGuide/trial-runs` 因 `16002` 目标库缺表报 `SQLGrammarException` 阻塞）。跨环境可移植导入（P5）、画布保存（P6）与加工/DF 调度闭环（P7）待按实际任务授权验证。不扩展至政策审批、模型审批、生产发布、实施回流编排或通用研发框架。

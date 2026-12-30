@@ -1,59 +1,51 @@
 # Restish 调用方法
 
-## 离线发现
+## 前置约束（已真机核实）
 
-使用官方 Restish 2.3.0；具体命令、参数以该版本原生 Help 为准。将 [配置模板](../assets/config.example.json) 复制至任务私有位置或 Skill 私有 `assets/config.json`，将契约路径替换为实际 Skill 安装目录下的绝对路径。该模板仅用于离线发现，保留非真实目标占位地址，不填真实凭据。
+- 必须使用官方 **Restish 2.3.0**。
+- **配置文件权限强制 `0600`**：Restish 2.3.0 在 Unix/macOS 上会检查 `--rsh-config` 权限，若对 group/world 可读会直接报错退出（`credentials in config should be kept private (chmod 600)`）。通过 `bi-auth.mjs` / `bi-catalog.mjs` 生成的临时配置均自动设置 `0600`。
 
-~~~shell
-restish --rsh-config "<discovery-config>" --rsh-profile task bi-metric --help
-restish --rsh-config "<discovery-config>" --rsh-profile task bi-server --help
-restish --rsh-config "<discovery-config>" --rsh-profile task bi-metric <operation> --help
-~~~
+## 离线发现与参数查询
 
-按需发现目标服务和操作，不将 operationId 直接当作命令名。内置发现契约不作为真实网关契约。
+1. 优先用 `bi-catalog.mjs` 按路径或关键字检索精确路由（避免在 Restish `--help` 中面对数百个 `dv-1..dv-392` 重名后缀命令）：
+   ```shell
+   node "<skill-dir>/scripts/bi-catalog.mjs" lookup queryIndicatorList
+   node "<skill-dir>/scripts/bi-catalog.mjs" --check
+   ```
+2. 需要查看某个具体非重名操作的请求体与 Schema 示例时，可创建 `chmod 600` 的临时离线配置（`base_url: "http://127.0.0.1:1"` + 绝对 `spec_files` 路径）执行：
+   ```shell
+   restish --rsh-config "<discovery-config>" --rsh-profile task bi-metric query-indicator-list-using-post --help
+   restish --rsh-config "<discovery-config>" --rsh-profile task bi-server login-rsa-using-post --help
+   ```
+   注意：Restish 顶层与单命令 `--help` 均不打印原始 HTTP Path，禁止凭猜测调用带数字后缀的命令。
 
-## 真实请求
+## 任务配置与统一调用壳（`bi-auth.mjs` + `bi-call.mjs`）
 
-依据任务已授权的 origin、路径、身份、机构及 [认证上下文](authentication.md)，选择：
+将 [config.example.json](../assets/config.example.json) 复制至任务私有路径（如 `assets/config.json`，已加入 `.gitignore`），填写目标环境的 `baseUrl`、`gatewayPrefix`（默认 `/prod-api`）、`username`、`orgId` 及环境变量名，**不要在文件中明文写入真实 Token 或密码**。
 
-- 匹配实际部署的可信对外 OpenAPI：注册相应服务，使用 Restish 生成命令。
-- 已核实的 Method + 网关路径：使用 Restish 原生 HTTP 命令，不要求完整对外 OpenAPI。
+```shell
+# 1. 建立隔离临时会话（示例为令牌注入模式；免验证码环境可用 login）
+export BI_ACCESS_TOKEN="<private-token>"
+export BI_SESSION="$(node "<skill-dir>/scripts/bi-auth.mjs" session --config "<task-config.json>")"
 
-使用独立任务配置与 Profile，避免用户全局配置或 RSH 环境变量覆盖任务上下文。网络出站由任务运行环境限制在已授权 origin（包括重定向目标）。不得依据内置契约批量替换路径前缀、猜测 Method 或执行未核实的路由；按 [功能域与契约](operations.md) 定位实际接口证据。
+# 2. 经 bi-call.mjs 执行原生网关 HTTP 调用（无请求体传 -；输出文件必须尚不存在）
+node "<skill-dir>/scripts/bi-call.mjs" "$BI_SESSION" - user.json -- get /prod-api/auth/getUserByToken
+node "<skill-dir>/scripts/bi-call.mjs" "$BI_SESSION" req.json ind.json -- post /prod-api/appIndicator/v2/queryIndicatorList -c application/json
 
-实际任务配置结构示例（原生 HTTP）：
+# 3. 清理本地临时会话（需同步注销远端会话时追加 --remote）
+node "<skill-dir>/scripts/bi-auth.mjs" logout "$BI_SESSION"
+```
 
-~~~json
-{
-  "apis": {
-    "bi-gateway": {
-      "base_url": "<verified-origin>",
-      "profiles": {
-        "task": {
-          "base_url": "<verified-origin>",
-          "headers": ["<verified-header-name>: <private-value>"]
-        }
-      }
-    }
-  }
-}
-~~~
+### 直连服务端点（可选）
 
-示例为配置结构，不是实际 BI 认证头。按会话证据填写，公开请求不配置认证头。原生 HTTP 单独使用网关配置；使用可信对外契约生成命令时，按目标服务名称注册并提供绝对 `spec_files` 路径。同一 origin 的不同服务仍须对应实际服务及认证上下文。
+仅当任务明确授权直连独立后端端口（或具备匹配目标部署的可信对外 OpenAPI）时，才在任务配置中显式提供 `metricBaseUrl` / `serverBaseUrl`（及可选外部 `metricSpec` / `serverSpec`），此时 `bi-auth.mjs` 会注册对应 `bi-metric` / `bi-server` 服务，允许通过 `bi-call.mjs` 调用 `bi-metric <cmd>` / `bi-server <cmd>`；默认只开放受 `gatewayPrefix` 约束的网关原生 HTTP 调用。
 
-以下为原生命令形态，按实际 Help、授权路径及请求结构填入参数。Bash 使用文件重定向；Windows 可使用 cmd.exe 的字节重定向，不通过可能重编码正文的文本管道。
+> **真机实测坑点**：原 BI Swagger 声明了 7 个 `securitySchemes`（含 `W-FLOW`、`X-DEBUG` 等非鉴权头），Restish 2.3.0 对声明了 `security` 的生成命令会校验 credential bindings 并报错退出。`bi-auth.mjs` 在生成临时运行时契约时会自动剥离这些冗余 `security` 声明，统一由 `profiles.task.headers` 注入真实会话头（已在 `16002` Metric 与 `15004` Server 直连实测通过）。
 
-~~~shell
-restish --rsh-config "<task-config>" --rsh-profile task bi-metric <verified-operation> --rsh-retry 0 --rsh-no-cache --rsh-no-paginate < request.json > response.json 2> response.stderr
-restish --rsh-config "<gateway-config>" --rsh-profile task get "<verified-origin-and-path>" --rsh-retry 0 --rsh-no-cache --rsh-no-paginate > response.json 2> response.stderr
-restish --rsh-config "<gateway-config>" --rsh-profile task post "<verified-origin-and-path>" --rsh-content-type application/json --rsh-retry 0 --rsh-no-cache --rsh-no-paginate < request.json > response.json 2> response.stderr
-~~~
+## 安全壳约束与原生字节保真
 
-只在实际接口需要请求体时传入 stdin；分页按本次任务范围及实际返回处理。输出使用不存在的私有文件，按需设置超时。
-
-## 原生传输与结果
-
-- JSON 请求优先使用 stdin 文件输入。Restish 2.3.0 的已验证 Windows Mock 中，`@file` 结构化输入发生裸长整数精度损失，stdin 保留了所测字段、值及类型（JSON 文本会重新序列化，不承诺请求字节完全一致）。不使用 `@file` 传输需要保真且含裸精确大整数的 DTO；尚未覆盖的精确数字、平台及请求形态按实际风险补充验证。
-- 保留原生 ID、字段值及类型；不擅自把数字转为字符串或反向转换。上传按真实 multipart 契约及 Help；下载按实际媒体类型保留原始字节。必要时先验证未覆盖的文件传输路径。
-- 区分 CLI/HTTP 状态、业务响应及异步标识或状态。Method 不代表读写性质；写入、删除、计算执行等操作按实际副作用和任务授权执行。结果未知时先回查实际状态，不自动认证重放或重发副作用请求。
-- 必要响应及错误分别保存在获准私有位置，不提交敏感响应、实际连接参数或凭据。只使用可信契约，不运行契约指定的外部认证 helper。
+- **会话与环境变量隔离**：`bi-call.mjs` 仅接受 `bi-auth.mjs` 生成的 OS 临时会话（`bi-restish-*`），自动清除 `RSH_*` 与配置的密码/令牌环境变量，拦截对 `Authorization`、`plat-token`、`Cookie`、`Host`、`Proxy-Authorization` 等受保护 Header 的覆盖。
+- **固定安全旗标**：自动附加 `--rsh-retry 0 --rsh-no-cache --rsh-no-paginate`（默认 `--rsh-timeout 30s`），禁止开启不安全重试或覆盖 Runtime 参数；stdout 与 `.stderr` 以 `wx` 模式分别落盘至不存在的私有文件。
+- **大整数保真**：请求体通过 `<body-file>` 以文件描述符直传 `stdin`，**不使用 `@file`、不传 `-o json`**，避免 64 位长整数（如雪花 ID `detailId` / `screenId` / `reportId`）发生浮点精度损失。
+- **三层结果判定与防重发**：BI 业务失败和 401 常返回 HTTP 200（CLI 退出码 0），必须校验响应 JSON 的 `success === true`；异步试算/加工提交成功不代表执行终态。写入、删除、执行结果未知时先回查状态，**绝不自动重发**。
+- **敏感材料保护**：严禁把 Token、密码、真实配置文件或含数据库明文凭据的响应输出到对话或提交至共享 Git。

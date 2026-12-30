@@ -388,7 +388,7 @@
 <a id="op-9aa52afb2bda"></a>
 ## GET /api/v1/sysMenu/detail/{menuId}/{applicationId}/{orgId}
 
-- operationId：`detailUsingGET_2`
+- operationId：`detailUsingGET_3`
 - 摘要：单个菜单查询
 - 描述：未声明
 - 标签：["菜单管理"]
@@ -439,7 +439,7 @@
     "菜单管理"
   ],
   "summary": "单个菜单查询",
-  "operationId": "detailUsingGET_2",
+  "operationId": "detailUsingGET_3",
   "produces": [
     "*/*"
   ],

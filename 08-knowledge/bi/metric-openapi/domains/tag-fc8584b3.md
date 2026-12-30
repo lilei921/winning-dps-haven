@@ -1891,7 +1891,7 @@
 <a id="op-63968c04fd39"></a>
 ## GET /api/v1/appIndicator/appCaliber/common/getDimTableData
 
-- operationId：`dv_441`
+- operationId：`dv_438`
 - 摘要：dv:根据维度表获取维度数据
 - 描述：未声明
 - 标签：["口径管理公共接口"]
@@ -1940,7 +1940,7 @@
     "口径管理公共接口"
   ],
   "summary": "dv:根据维度表获取维度数据",
-  "operationId": "dv_441",
+  "operationId": "dv_438",
   "produces": [
     "*/*"
   ],

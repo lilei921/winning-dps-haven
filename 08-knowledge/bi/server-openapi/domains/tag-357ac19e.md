@@ -935,7 +935,7 @@
 <a id="op-5f192e9063ff"></a>
 ## GET /api/v1/overviewArchive/{id}
 
-- operationId：`detailUsingGET_1`
+- operationId：`detailUsingGET_2`
 - 摘要：归档详情
 - 描述：未声明
 - 标签：["指标总览归档"]
@@ -984,7 +984,7 @@
     "指标总览归档"
   ],
   "summary": "归档详情",
-  "operationId": "detailUsingGET_1",
+  "operationId": "detailUsingGET_2",
   "produces": [
     "*/*"
   ],

@@ -5,7 +5,7 @@
 <a id="op-dac9c4ca0595"></a>
 ## POST /api/v1/appIndicator/delete/{ids}
 
-- operationId：`dv_18`
+- operationId：`dv_19`
 - 摘要：dv:删除
 - 描述：未声明
 - 标签：["X"]
@@ -63,7 +63,7 @@
     "X"
   ],
   "summary": "dv:删除",
-  "operationId": "dv_18",
+  "operationId": "dv_19",
   "consumes": [
     "application/json"
   ],
@@ -204,7 +204,7 @@
 <a id="op-191279051bbc"></a>
 ## GET /api/v1/appIndicator/get/{id}
 
-- operationId：`dv_19`
+- operationId：`dv_20`
 - 摘要：dv:获取单个信息
 - 描述：未声明
 - 标签：["X"]
@@ -253,7 +253,7 @@
     "X"
   ],
   "summary": "dv:获取单个信息",
-  "operationId": "dv_19",
+  "operationId": "dv_20",
   "produces": [
     "*/*"
   ],
@@ -382,7 +382,7 @@
 <a id="op-a10eda202964"></a>
 ## POST /api/v1/appIndicator/list
 
-- operationId：`dv_20`
+- operationId：`dv_21`
 - 摘要：dv:分页查询
 - 描述：未声明
 - 标签：["X"]
@@ -440,7 +440,7 @@
     "X"
   ],
   "summary": "dv:分页查询",
-  "operationId": "dv_20",
+  "operationId": "dv_21",
   "consumes": [
     "application/json"
   ],
@@ -584,7 +584,7 @@
 <a id="op-4643a9bf3a2a"></a>
 ## POST /api/v1/appIndicator/save
 
-- operationId：`dv_21`
+- operationId：`dv_22`
 - 摘要：dv:保存
 - 描述：未声明
 - 标签：["X"]
@@ -642,7 +642,7 @@
     "X"
   ],
   "summary": "dv:保存",
-  "operationId": "dv_21",
+  "operationId": "dv_22",
   "consumes": [
     "application/json"
   ],

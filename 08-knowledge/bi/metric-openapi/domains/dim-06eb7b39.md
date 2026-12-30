@@ -5,7 +5,7 @@
 <a id="op-2e8aa04c101e"></a>
 ## GET /api/v1/appIndicator/dimHandler/delete/{id}
 
-- operationId：`getByIdUsingGET_9`
+- operationId：`getByIdUsingGET_10`
 - 摘要：删除DWD表子节点
 - 描述：未声明
 - 标签：["dim层处理接口"]
@@ -54,7 +54,7 @@
     "dim层处理接口"
   ],
   "summary": "删除DWD表子节点",
-  "operationId": "getByIdUsingGET_9",
+  "operationId": "getByIdUsingGET_10",
   "produces": [
     "*/*"
   ],

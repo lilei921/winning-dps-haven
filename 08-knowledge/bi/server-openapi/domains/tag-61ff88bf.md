@@ -5,7 +5,7 @@
 <a id="op-efff26fddd0a"></a>
 ## POST /api/v1/deliver/appDeliverSysOverviewConfig/delete/{ids}
 
-- operationId：`dv_14`
+- operationId：`dv_15`
 - 摘要：dv:删除
 - 描述：未声明
 - 标签：["交付管理-系统总览配置"]
@@ -63,7 +63,7 @@
     "交付管理-系统总览配置"
   ],
   "summary": "dv:删除",
-  "operationId": "dv_14",
+  "operationId": "dv_15",
   "consumes": [
     "application/json"
   ],
@@ -204,7 +204,7 @@
 <a id="op-6ebebaa48822"></a>
 ## GET /api/v1/deliver/appDeliverSysOverviewConfig/get/{id}
 
-- operationId：`dv_15`
+- operationId：`dv_16`
 - 摘要：dv:获取单个信息
 - 描述：未声明
 - 标签：["交付管理-系统总览配置"]
@@ -253,7 +253,7 @@
     "交付管理-系统总览配置"
   ],
   "summary": "dv:获取单个信息",
-  "operationId": "dv_15",
+  "operationId": "dv_16",
   "produces": [
     "*/*"
   ],
@@ -383,7 +383,7 @@
 <a id="op-47a96f31df8e"></a>
 ## POST /api/v1/deliver/appDeliverSysOverviewConfig/list
 
-- operationId：`dv_16`
+- operationId：`dv_17`
 - 摘要：dv:分页查询
 - 描述：未声明
 - 标签：["交付管理-系统总览配置"]
@@ -441,7 +441,7 @@
     "交付管理-系统总览配置"
   ],
   "summary": "dv:分页查询",
-  "operationId": "dv_16",
+  "operationId": "dv_17",
   "consumes": [
     "application/json"
   ],
@@ -585,7 +585,7 @@
 <a id="op-e283475959df"></a>
 ## POST /api/v1/deliver/appDeliverSysOverviewConfig/save
 
-- operationId：`dv_17`
+- operationId：`dv_18`
 - 摘要：dv:保存
 - 描述：未声明
 - 标签：["交付管理-系统总览配置"]
@@ -643,7 +643,7 @@
     "交付管理-系统总览配置"
   ],
   "summary": "dv:保存",
-  "operationId": "dv_17",
+  "operationId": "dv_18",
   "consumes": [
     "application/json"
   ],

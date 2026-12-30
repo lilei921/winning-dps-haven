@@ -1,6 +1,6 @@
 # 接口索引
 
-共 602 个 HTTP 操作、599 个路径；按 Swagger 标签列出。
+共 607 个 HTTP 操作、604 个路径；按 Swagger 标签列出。
 
 以 `HTTP 方法 + 路径` 定位接口；operationId 用于检索。
 
@@ -50,10 +50,10 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/delete/{ids}`](domains/x-c032adc1.md#op-dac9c4ca0595) | dv_18 | dv:删除 |
-| GET | [`/api/v1/appIndicator/get/{id}`](domains/x-c032adc1.md#op-191279051bbc) | dv_19 | dv:获取单个信息 |
-| POST | [`/api/v1/appIndicator/list`](domains/x-c032adc1.md#op-a10eda202964) | dv_20 | dv:分页查询 |
-| POST | [`/api/v1/appIndicator/save`](domains/x-c032adc1.md#op-4643a9bf3a2a) | dv_21 | dv:保存 |
+| POST | [`/api/v1/appIndicator/delete/{ids}`](domains/x-c032adc1.md#op-dac9c4ca0595) | dv_19 | dv:删除 |
+| GET | [`/api/v1/appIndicator/get/{id}`](domains/x-c032adc1.md#op-191279051bbc) | dv_20 | dv:获取单个信息 |
+| POST | [`/api/v1/appIndicator/list`](domains/x-c032adc1.md#op-a10eda202964) | dv_21 | dv:分页查询 |
+| POST | [`/api/v1/appIndicator/save`](domains/x-c032adc1.md#op-4643a9bf3a2a) | dv_22 | dv:保存 |
 
 ## auth工具（2）
 
@@ -88,7 +88,7 @@
 |---|---|---|---|
 | POST | [`/api/v1/thirdFreeAuth/add`](domains/tag-17a59ca4.md#op-a4525c8a11ce) | addUsingPOST_4 | 新增授权配置 |
 | GET | [`/api/v1/thirdFreeAuth/delete/{id}`](domains/tag-17a59ca4.md#op-62a15fd365ba) | deleteUsingGET | 删除授权配置 |
-| GET | [`/api/v1/thirdFreeAuth/list`](domains/tag-17a59ca4.md#op-ecf35802c1c0) | listUsingGET | 分页查询授权配置 |
+| GET | [`/api/v1/thirdFreeAuth/list`](domains/tag-17a59ca4.md#op-ecf35802c1c0) | listUsingGET_1 | 分页查询授权配置 |
 | GET | [`/api/v1/thirdFreeAuth/toggleStatus/{id}`](domains/tag-17a59ca4.md#op-310dbd916922) | toggleStatusUsingGET | 启用/禁用切换 |
 | POST | [`/api/v1/thirdFreeAuth/update`](domains/tag-17a59ca4.md#op-faeb50322b7d) | updateUsingPOST_2 | 编辑授权配置 |
 | GET | [`/api/v1/thirdFreeAuth/{id}`](domains/tag-17a59ca4.md#op-6cf447008e1f) | getByIdUsingGET_25 | 查询单条配置 |
@@ -126,7 +126,7 @@
 | POST | [`/api/v1/deliver/indicator/listAll`](domains/tag-cf774870.md#op-92e5685b1b74) | dv_3 | dv:获取交付工具指标调研列表 |
 | GET | [`/api/v1/deliver/menu/listAll`](domains/tag-cf774870.md#op-0c6f1effbfee) | dv_4 | dv:获取搜索菜单 |
 
-## 交付管理-权限菜单解析（12）
+## 交付管理-权限菜单解析（13）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
@@ -138,8 +138,9 @@
 | GET | [`/api/v1/deliver/appDeliverPlatMenu/parseScreenIndicator`](domains/tag-24e644a9.md#op-71ba44f0fae5) | parseScreenIndicatorUsingGET | 解析画布指标 |
 | GET | [`/api/v1/deliver/appDeliverPlatMenu/pushDataToOdr`](domains/tag-24e644a9.md#op-4ad0e0a88917) | pushDataToOdrUsingGET | 推送数据到ODR |
 | GET | [`/api/v1/deliver/appDeliverPlatMenu/queryDeliverMenuTree`](domains/tag-24e644a9.md#op-d0a397713c32) | dv_8 | dv:根据系统查询交付菜单树 |
+| POST | [`/api/v1/deliver/appDeliverPlatMenu/refreshMenuState`](domains/tag-24e644a9.md#op-f6c4f3c315aa) | dv_9 | dv:菜单状态刷新（dryRun 默认 true 只预览；false 执行） |
 | GET | [`/api/v1/deliver/appDeliverPlatMenu/runChainConfirmFlow`](domains/tag-24e644a9.md#op-158d8a00952b) | runChainConfirmFlowUsingGET | 链路确认-链路更新 |
-| POST | [`/api/v1/deliver/appDeliverPlatMenu/save`](domains/tag-24e644a9.md#op-93dff7e0c0df) | dv_9 | dv:保存 |
+| POST | [`/api/v1/deliver/appDeliverPlatMenu/save`](domains/tag-24e644a9.md#op-93dff7e0c0df) | dv_10 | dv:保存 |
 | GET | [`/api/v1/deliver/appDeliverPlatMenu/singleReportFlowControl`](domains/tag-24e644a9.md#op-0aebbf9bb1a6) | singleReportFlowControlUsingGET | 解析单个报表画布指标 |
 | GET | [`/api/v1/deliver/appDeliverPlatMenu/singleReportRunData`](domains/tag-24e644a9.md#op-3eac1d15b164) | singleReportRunDataUsingGET | 单个报表数据重跑 |
 
@@ -147,19 +148,19 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/deliver/appDeliverScreenIndicatorRelation/delete/{ids}`](domains/tag-b736b28d.md#op-eb2bea3d809d) | dv_10 | dv:删除 |
-| GET | [`/api/v1/deliver/appDeliverScreenIndicatorRelation/get/{id}`](domains/tag-b736b28d.md#op-f90108827416) | dv_11 | dv:获取单个信息 |
-| POST | [`/api/v1/deliver/appDeliverScreenIndicatorRelation/list`](domains/tag-b736b28d.md#op-2e098e87eaee) | dv_12 | dv:分页查询 |
-| POST | [`/api/v1/deliver/appDeliverScreenIndicatorRelation/save`](domains/tag-b736b28d.md#op-fd8a03728856) | dv_13 | dv:保存 |
+| POST | [`/api/v1/deliver/appDeliverScreenIndicatorRelation/delete/{ids}`](domains/tag-b736b28d.md#op-eb2bea3d809d) | dv_11 | dv:删除 |
+| GET | [`/api/v1/deliver/appDeliverScreenIndicatorRelation/get/{id}`](domains/tag-b736b28d.md#op-f90108827416) | dv_12 | dv:获取单个信息 |
+| POST | [`/api/v1/deliver/appDeliverScreenIndicatorRelation/list`](domains/tag-b736b28d.md#op-2e098e87eaee) | dv_13 | dv:分页查询 |
+| POST | [`/api/v1/deliver/appDeliverScreenIndicatorRelation/save`](domains/tag-b736b28d.md#op-fd8a03728856) | dv_14 | dv:保存 |
 
 ## 交付管理-系统总览配置（4）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/deliver/appDeliverSysOverviewConfig/delete/{ids}`](domains/tag-61ff88bf.md#op-efff26fddd0a) | dv_14 | dv:删除 |
-| GET | [`/api/v1/deliver/appDeliverSysOverviewConfig/get/{id}`](domains/tag-61ff88bf.md#op-6ebebaa48822) | dv_15 | dv:获取单个信息 |
-| POST | [`/api/v1/deliver/appDeliverSysOverviewConfig/list`](domains/tag-61ff88bf.md#op-47a96f31df8e) | dv_16 | dv:分页查询 |
-| POST | [`/api/v1/deliver/appDeliverSysOverviewConfig/save`](domains/tag-61ff88bf.md#op-e283475959df) | dv_17 | dv:保存 |
+| POST | [`/api/v1/deliver/appDeliverSysOverviewConfig/delete/{ids}`](domains/tag-61ff88bf.md#op-efff26fddd0a) | dv_15 | dv:删除 |
+| GET | [`/api/v1/deliver/appDeliverSysOverviewConfig/get/{id}`](domains/tag-61ff88bf.md#op-6ebebaa48822) | dv_16 | dv:获取单个信息 |
+| POST | [`/api/v1/deliver/appDeliverSysOverviewConfig/list`](domains/tag-61ff88bf.md#op-47a96f31df8e) | dv_17 | dv:分页查询 |
+| POST | [`/api/v1/deliver/appDeliverSysOverviewConfig/save`](domains/tag-61ff88bf.md#op-e283475959df) | dv_18 | dv:保存 |
 
 ## 任务（6）
 
@@ -186,19 +187,19 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/sysBdReportLog/delete/{ids}`](domains/tag-32825620.md#op-99089c12c0ec) | dv_45 | dv:删除 |
-| GET | [`/api/v1/sysBdReportLog/get/{id}`](domains/tag-32825620.md#op-849a1883c9ba) | dv_46 | dv:获取单个信息 |
-| POST | [`/api/v1/sysBdReportLog/list`](domains/tag-32825620.md#op-4813514a823f) | dv_47 | dv:分页查询 |
-| POST | [`/api/v1/sysBdReportLog/save`](domains/tag-32825620.md#op-ccd04aa6591d) | dv_48 | dv:保存 |
+| POST | [`/api/v1/sysBdReportLog/delete/{ids}`](domains/tag-32825620.md#op-99089c12c0ec) | dv_46 | dv:删除 |
+| GET | [`/api/v1/sysBdReportLog/get/{id}`](domains/tag-32825620.md#op-849a1883c9ba) | dv_47 | dv:获取单个信息 |
+| POST | [`/api/v1/sysBdReportLog/list`](domains/tag-32825620.md#op-4813514a823f) | dv_48 | dv:分页查询 |
+| POST | [`/api/v1/sysBdReportLog/save`](domains/tag-32825620.md#op-ccd04aa6591d) | dv_49 | dv:保存 |
 
 ## 北大报表口径配置（4）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/sysBdReportConfig/delete/{ids}`](domains/tag-94014feb.md#op-1f0df44ba567) | dv_41 | dv:删除 |
-| GET | [`/api/v1/sysBdReportConfig/get/{id}`](domains/tag-94014feb.md#op-30cb764f23e1) | dv_42 | dv:获取单个信息 |
-| GET | [`/api/v1/sysBdReportConfig/queryMenuList`](domains/tag-94014feb.md#op-651c05837963) | dv_43 | dv:分页查询 |
-| POST | [`/api/v1/sysBdReportConfig/save`](domains/tag-94014feb.md#op-aec4c070722a) | dv_44 | dv:保存 |
+| POST | [`/api/v1/sysBdReportConfig/delete/{ids}`](domains/tag-94014feb.md#op-1f0df44ba567) | dv_42 | dv:删除 |
+| GET | [`/api/v1/sysBdReportConfig/get/{id}`](domains/tag-94014feb.md#op-30cb764f23e1) | dv_43 | dv:获取单个信息 |
+| GET | [`/api/v1/sysBdReportConfig/queryMenuList`](domains/tag-94014feb.md#op-651c05837963) | dv_44 | dv:分页查询 |
+| POST | [`/api/v1/sysBdReportConfig/save`](domains/tag-94014feb.md#op-aec4c070722a) | dv_45 | dv:保存 |
 
 ## 即时分析-sql模型（3）
 
@@ -230,11 +231,11 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/sysMultilingualDict/batchSave`](domains/tag-888a5e21.md#op-f9d29bf520e6) | dv_49 | dv:批量保存 |
-| POST | [`/api/v1/sysMultilingualDict/deleteByCode`](domains/tag-888a5e21.md#op-a9c9667d66c3) | dv_50 | dv:根据code删除 |
-| GET | [`/api/v1/sysMultilingualDict/get/{id}`](domains/tag-888a5e21.md#op-a4f83f0196bd) | dv_51 | dv:获取单个信息 |
-| POST | [`/api/v1/sysMultilingualDict/list`](domains/tag-888a5e21.md#op-818b509458ff) | dv_52 | dv:分页查询 |
-| POST | [`/api/v1/sysMultilingualDict/save`](domains/tag-888a5e21.md#op-5e5b4af9a34e) | dv_53 | dv:保存 |
+| POST | [`/api/v1/sysMultilingualDict/batchSave`](domains/tag-888a5e21.md#op-f9d29bf520e6) | dv_50 | dv:批量保存 |
+| POST | [`/api/v1/sysMultilingualDict/deleteByCode`](domains/tag-888a5e21.md#op-a9c9667d66c3) | dv_51 | dv:根据code删除 |
+| GET | [`/api/v1/sysMultilingualDict/get/{id}`](domains/tag-888a5e21.md#op-a4f83f0196bd) | dv_52 | dv:获取单个信息 |
+| POST | [`/api/v1/sysMultilingualDict/list`](domains/tag-888a5e21.md#op-818b509458ff) | dv_53 | dv:分页查询 |
+| POST | [`/api/v1/sysMultilingualDict/save`](domains/tag-888a5e21.md#op-5e5b4af9a34e) | dv_54 | dv:保存 |
 
 ## 字典数据信息（10）
 
@@ -389,7 +390,7 @@
 | POST | [`/api/v1/overview/getIndicatorOverviewReportDataByParentCode`](domains/tag-3841187c.md#op-1d046cd8bfef) | getIndicatorOverviewReportDataByParentCodeUsingPOST | 获取指标总览节点指标上报数据 |
 | GET | [`/api/v1/overview/getMenuIndicatorConfig/{menuCode}/{themeType}`](domains/tag-3841187c.md#op-cfde833e8dbe) | getMenuIndicatorConfigUsingGET | 获取菜单下指标信息 |
 | GET | [`/api/v1/overview/getOverViewConfigTree/{themeType}`](domains/tag-3841187c.md#op-ac54c13e7e5a) | getOverViewConfigTreeUsingGET | 获取指标总览配置信息 |
-| POST | [`/api/v1/overview/getOverviewExportLog`](domains/tag-3841187c.md#op-a8745eb54fa2) | dv_40 | dv:获取导出记录 |
+| POST | [`/api/v1/overview/getOverviewExportLog`](domains/tag-3841187c.md#op-a8745eb54fa2) | dv_41 | dv:获取导出记录 |
 | GET | [`/api/v1/overview/getPlatMenuConfigTree/{menuCode}/{themeType}/{isSaveCurrentNode}`](domains/tag-3841187c.md#op-941a04860f43) | getPlatMenuConfigTreeUsingGET | 获取权限平台菜单信息 |
 
 ## 指标总览-工具（2）
@@ -408,7 +409,7 @@
 | GET | [`/api/v1/overviewArchive/export/{id}`](domains/tag-357ac19e.md#op-3a07ef249aa8) | exportDetailUsingGET | 导出归档详情 |
 | POST | [`/api/v1/overviewArchive/getNodesByParentCode`](domains/tag-357ac19e.md#op-6cc6187fcb54) | getNodesByParentCodeUsingPOST | 获取归档节点 |
 | POST | [`/api/v1/overviewArchive/list`](domains/tag-357ac19e.md#op-5c7f1e09dcaa) | listUsingPOST_4 | 归档列表 |
-| GET | [`/api/v1/overviewArchive/{id}`](domains/tag-357ac19e.md#op-5f192e9063ff) | detailUsingGET_1 | 归档详情 |
+| GET | [`/api/v1/overviewArchive/{id}`](domains/tag-357ac19e.md#op-5f192e9063ff) | detailUsingGET_2 | 归档详情 |
 | POST | [`/api/v1/overviewArchive/{id}`](domains/tag-357ac19e.md#op-4fe56cd7312a) | updateUsingPOST_1 | 更新归档 |
 
 ## 指标服务层转发接口（4）
@@ -691,7 +692,7 @@
 | POST | [`/api/v1/screenHistory/detail`](domains/tag-5c994321.md#op-55ce6f861bec) | getHistoryDetailUsingPOST | 查询历史版本详情 |
 | POST | [`/api/v1/screenHistory/list`](domains/tag-5c994321.md#op-ce295222fd25) | getHistoryListUsingPOST | 查询历史版本列表 |
 
-## 登录授权（20）
+## 登录授权（21）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
@@ -708,6 +709,7 @@
 | POST | [`/api/v1/auth/loginUnencrypted`](domains/tag-a392d784.md#op-154db77d29b4) | loginUnencryptedUsingPOST | loginUnencrypted |
 | POST | [`/api/v1/auth/logout`](domains/tag-a392d784.md#op-a8fb4487d01a) | logoutUsingPOST | logout |
 | GET | [`/api/v1/auth/password-key`](domains/tag-a392d784.md#op-f7bbf7e9dbca) | getLoginPasswordKeyUsingGET | getLoginPasswordKey |
+| GET | [`/api/v1/auth/session`](domains/tag-a392d784.md#op-f818de8dc2b6) | sessionUsingGET | session |
 | POST | [`/api/v1/auth/switchOrg`](domains/tag-a392d784.md#op-31b1670dc0a8) | switchOrgUsingPOST | switchOrg |
 | GET | [`/api/v1/auth/toDo60SecLogin`](domains/tag-a392d784.md#op-0ea782a972b7) | toDo5xSecLoginUsingGET | toDo5xSecLogin |
 | GET | [`/api/v1/auth/toDoSsoLogin`](domains/tag-a392d784.md#op-3f2c7d5cf3b9) | toDoSsoLoginUsingGET | toDoSsoLogin |
@@ -731,7 +733,7 @@
 | GET | [`/api/v1/msgTemplate/get/{id}`](domains/tag-70aa4b5b.md#op-5b28706061e8) | getByIdUsingGET_21 | 获取单个信息 |
 | GET | [`/api/v1/msgTemplate/getTemplateUsers`](domains/tag-70aa4b5b.md#op-50ebb6233b9b) | getTemplateUsersUsingGET | 模板的用户 |
 | POST | [`/api/v1/msgTemplate/list`](domains/tag-70aa4b5b.md#op-880923059eed) | pageListUsingPOST_30 | 分页查询 |
-| POST | [`/api/v1/msgTemplate/logList`](domains/tag-70aa4b5b.md#op-b07ba275dcc6) | dv_39 | dv:历史记录分页查询 |
+| POST | [`/api/v1/msgTemplate/logList`](domains/tag-70aa4b5b.md#op-b07ba275dcc6) | dv_40 | dv:历史记录分页查询 |
 | GET | [`/api/v1/msgTemplate/refreshUser`](domains/tag-70aa4b5b.md#op-7fcd040bfe35) | refreshUserUsingGET | 抽取用户信息 |
 | GET | [`/api/v1/msgTemplate/resend/{id}/{userId}`](domains/tag-70aa4b5b.md#op-d72d8be7a132) | resendUsingGET | 短信日志查看-重发 |
 | POST | [`/api/v1/msgTemplate/save`](domains/tag-70aa4b5b.md#op-beb9aa396b7b) | saveUsingPOST_29 | 保存 |
@@ -757,14 +759,14 @@
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
 | POST | [`/api/v1/mobile/dingding_qv/freeLogin`](domains/tag-44cc20a3.md#op-4ff2e03be34d) | freeLoginUsingPOST | 钉钉or企业微信免密登录 |
-| GET | [`/api/v1/mobile/dingding_qv/getDdqvIdentifier`](domains/tag-44cc20a3.md#op-035f76875db8) | dv_23 | dv:获取ddqv识别号 |
-| GET | [`/api/v1/mobile/dingding_qv/getUserIdByQv/{code}`](domains/tag-44cc20a3.md#op-47d26936200e) | dv_22 | dv:获取企业微信端的userid |
-| GET | [`/api/v1/mobile/dingding_qv/getUserIdbyDd/{code}`](domains/tag-44cc20a3.md#op-0692a84fb647) | dv_24 | dv:钉钉获取userId |
+| GET | [`/api/v1/mobile/dingding_qv/getDdqvIdentifier`](domains/tag-44cc20a3.md#op-035f76875db8) | dv_24 | dv:获取ddqv识别号 |
+| GET | [`/api/v1/mobile/dingding_qv/getUserIdByQv/{code}`](domains/tag-44cc20a3.md#op-47d26936200e) | dv_23 | dv:获取企业微信端的userid |
+| GET | [`/api/v1/mobile/dingding_qv/getUserIdbyDd/{code}`](domains/tag-44cc20a3.md#op-0692a84fb647) | dv_25 | dv:钉钉获取userId |
 | POST | [`/api/v1/mobile/dingding_qv/handleUnbind`](domains/tag-44cc20a3.md#op-bce6eb58af5f) | handleUnbindUsingPOST | 钉钉or企业微信解除注册 |
 | POST | [`/api/v1/mobile_fuxin/dingding_qv/freeLogin`](domains/tag-44cc20a3.md#op-9daa9a0e366a) | freeLoginUsingPOST_1 | 钉钉or企业微信免密登录 |
-| GET | [`/api/v1/mobile_fuxin/dingding_qv/getDdqvIdentifier`](domains/tag-44cc20a3.md#op-78a08d01b257) | dv_26 | dv:获取ddqv识别号 |
-| GET | [`/api/v1/mobile_fuxin/dingding_qv/getUserIdByQv/{code}`](domains/tag-44cc20a3.md#op-c544256a1393) | dv_25 | dv:获取企业微信端的userid |
-| GET | [`/api/v1/mobile_fuxin/dingding_qv/getUserIdbyDd/{code}`](domains/tag-44cc20a3.md#op-77686214aae7) | dv_27 | dv:钉钉获取userId |
+| GET | [`/api/v1/mobile_fuxin/dingding_qv/getDdqvIdentifier`](domains/tag-44cc20a3.md#op-78a08d01b257) | dv_27 | dv:获取ddqv识别号 |
+| GET | [`/api/v1/mobile_fuxin/dingding_qv/getUserIdByQv/{code}`](domains/tag-44cc20a3.md#op-c544256a1393) | dv_26 | dv:获取企业微信端的userid |
+| GET | [`/api/v1/mobile_fuxin/dingding_qv/getUserIdbyDd/{code}`](domains/tag-44cc20a3.md#op-77686214aae7) | dv_28 | dv:钉钉获取userId |
 
 ## 移动端-主版本管理（4）
 
@@ -840,10 +842,10 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/mobile_fuxin/mobileJobMessage/delete/{ids}`](domains/tag-1b2bf2d4.md#op-cae727c69a55) | dv_35 | dv:删除 |
-| GET | [`/api/v1/mobile_fuxin/mobileJobMessage/get/{id}`](domains/tag-1b2bf2d4.md#op-024bfe8aaa6c) | dv_36 | dv:获取单个信息 |
-| POST | [`/api/v1/mobile_fuxin/mobileJobMessage/list`](domains/tag-1b2bf2d4.md#op-afd708a8d069) | dv_37 | dv:分页查询 |
-| POST | [`/api/v1/mobile_fuxin/mobileJobMessage/save`](domains/tag-1b2bf2d4.md#op-1db60c9e2d52) | dv_38 | dv:保存 |
+| POST | [`/api/v1/mobile_fuxin/mobileJobMessage/delete/{ids}`](domains/tag-1b2bf2d4.md#op-cae727c69a55) | dv_36 | dv:删除 |
+| GET | [`/api/v1/mobile_fuxin/mobileJobMessage/get/{id}`](domains/tag-1b2bf2d4.md#op-024bfe8aaa6c) | dv_37 | dv:获取单个信息 |
+| POST | [`/api/v1/mobile_fuxin/mobileJobMessage/list`](domains/tag-1b2bf2d4.md#op-afd708a8d069) | dv_38 | dv:分页查询 |
+| POST | [`/api/v1/mobile_fuxin/mobileJobMessage/save`](domains/tag-1b2bf2d4.md#op-1db60c9e2d52) | dv_39 | dv:保存 |
 | GET | [`/api/v1/mobile_fuxin/mobileJobMessage/updateUserMessageStatus`](domains/tag-1b2bf2d4.md#op-8ba1d4bde484) | updateUserMessageStatusUsingGET | 设置用户消息为已读 |
 
 ## 移动端版本（1）
@@ -876,17 +878,17 @@
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
 | GET | [`/api/v1/mobileIndicatorPermission/batchSetIndicatorListByRoleId/{fromRoleId}/{targetRoleId}`](domains/tag-29ae283c.md#op-e5e23be4f611) | batchSetIndicatorListByRoleIdUsingGET | 根据目标角色批量同步角色菜单上的指标配置 |
-| POST | [`/api/v1/mobileIndicatorPermission/delete/{ids}`](domains/tag-29ae283c.md#op-501302288b84) | dv_31 | dv:删除 |
+| POST | [`/api/v1/mobileIndicatorPermission/delete/{ids}`](domains/tag-29ae283c.md#op-501302288b84) | dv_32 | dv:删除 |
 | GET | [`/api/v1/mobileIndicatorPermission/existsByRoleId/{roleId}`](domains/tag-29ae283c.md#op-f9121bb5ba03) | existsByRoleIdUsingGET | 根据角色Id判断是否已配置指标 |
-| GET | [`/api/v1/mobileIndicatorPermission/get/{id}`](domains/tag-29ae283c.md#op-815992440ef7) | dv_32 | dv:获取单个信息 |
+| GET | [`/api/v1/mobileIndicatorPermission/get/{id}`](domains/tag-29ae283c.md#op-815992440ef7) | dv_33 | dv:获取单个信息 |
 | POST | [`/api/v1/mobileIndicatorPermission/getIndicatorListByPermisstion`](domains/tag-29ae283c.md#op-1714b2d4cf85) | getIndicatorListByPermisstionUsingPOST | 根据菜单权限查询指标 |
 | POST | [`/api/v1/mobileIndicatorPermission/getSelectIndicatorListByPermisstion`](domains/tag-29ae283c.md#op-c2ee7838e229) | getSelectIndicatorListByPermisstionUsingPOST | 根据角色菜单获取选中的指标 |
-| POST | [`/api/v1/mobileIndicatorPermission/list`](domains/tag-29ae283c.md#op-2f649dcb8ef1) | dv_33 | dv:分页查询 |
-| POST | [`/api/v1/mobileIndicatorPermission/save`](domains/tag-29ae283c.md#op-82a6abb51987) | dv_34 | dv:保存 |
+| POST | [`/api/v1/mobileIndicatorPermission/list`](domains/tag-29ae283c.md#op-2f649dcb8ef1) | dv_34 | dv:分页查询 |
+| POST | [`/api/v1/mobileIndicatorPermission/save`](domains/tag-29ae283c.md#op-82a6abb51987) | dv_35 | dv:保存 |
 | POST | [`/api/v1/mobileIndicatorPermission/saveIndicatorListByPermisstion`](domains/tag-29ae283c.md#op-fff3e4cf2668) | saveIndicatorListByPermisstionUsingPOST | 根据菜单权限保存选中的指标 |
 | POST | [`/api/v1/mobileIndicatorPermission/savePermIndicatorSeqNo`](domains/tag-29ae283c.md#op-67b83aa52852) | savePermIndicatorSeqNoUsingPOST | 保存权限指标顺序 |
 
-## 移动端运营简报（4）
+## 移动端运营简报（7）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
@@ -894,6 +896,9 @@
 | POST | [`/api/v1/mobile_fuxin/dvPageSchedule/brief/read`](domains/tag-0a545404.md#op-12b4c7f92b92) | readUsingPOST | 标记简报已读 |
 | POST | [`/api/v1/mobile_fuxin/dvPageSchedule/brief/readAll`](domains/tag-0a545404.md#op-c088e2c9054d) | readAllUsingPOST | 当前筛选范围全部已读 |
 | GET | [`/api/v1/mobile_fuxin/dvPageSchedule/brief/unreadCount`](domains/tag-0a545404.md#op-29434959db0f) | unreadCountUsingGET | 当前院区未读数 |
+| GET | [`/api/v1/mobile_fuxin/report/brief/list`](domains/tag-0a545404.md#op-eb35fb3a813b) | listUsingGET | 查询简报成功调度记录 |
+| GET | [`/api/v1/mobile_fuxin/report/brief/summary`](domains/tag-0a545404.md#op-d4b66cf84f64) | summaryUsingGET | 查询简报最近成功的调度周期 |
+| GET | [`/api/v1/mobile_fuxin/report/brief/{taskId}`](domains/tag-0a545404.md#op-5cb509190934) | detailUsingGET_1 | 查询简报调度结果 |
 
 ## 移动端页面展示配置（4）
 
@@ -1033,7 +1038,7 @@
 |---|---|---|---|
 | POST | [`/api/v1/sysMenu/add`](domains/tag-d0e839aa.md#op-6f795cf8d289) | addUsingPOST_2 | 添加 |
 | POST | [`/api/v1/sysMenu/delete/{ids}`](domains/tag-d0e839aa.md#op-5a4fc1925d15) | deleteUsingPOST_31 | 物理删除 |
-| GET | [`/api/v1/sysMenu/detail/{menuId}/{applicationId}/{orgId}`](domains/tag-d0e839aa.md#op-9aa52afb2bda) | detailUsingGET_2 | 单个菜单查询 |
+| GET | [`/api/v1/sysMenu/detail/{menuId}/{applicationId}/{orgId}`](domains/tag-d0e839aa.md#op-9aa52afb2bda) | detailUsingGET_3 | 单个菜单查询 |
 | POST | [`/api/v1/sysMenu/getPermissionUrl`](domains/tag-d0e839aa.md#op-91a312ed0579) | getPlatFormUrlUsingPOST | 获取权限平台授权地址 |
 | POST | [`/api/v1/sysMenu/list`](domains/tag-d0e839aa.md#op-70f759b7baf1) | listUsingPOST_5 | 列表查询 |
 | POST | [`/api/v1/sysMenu/menuTypes`](domains/tag-d0e839aa.md#op-842c10d43639) | getMenuTypesUsingPOST | 菜单类型 |
@@ -1093,9 +1098,9 @@
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
 | POST | [`/api/v1/mobile_fuxin/ddqv/freeLogin`](domains/tag-2df96696.md#op-51e84453fb69) | freeLoginUsingPOST_2 | 钉钉or企业录微信免密登 |
-| GET | [`/api/v1/mobile_fuxin/ddqv/getDdqvIdentifier`](domains/tag-2df96696.md#op-9ab008af87df) | dv_29 | dv:获取ddqv识别号 |
-| GET | [`/api/v1/mobile_fuxin/ddqv/getUserIdByQv/{code}`](domains/tag-2df96696.md#op-4fdaa3798f76) | dv_28 | dv:获取企业微信端的userid |
-| GET | [`/api/v1/mobile_fuxin/ddqv/getUserIdbyDd/{code}`](domains/tag-2df96696.md#op-7ab95dd72ca1) | dv_30 | dv:钉钉获取userId |
+| GET | [`/api/v1/mobile_fuxin/ddqv/getDdqvIdentifier`](domains/tag-2df96696.md#op-9ab008af87df) | dv_30 | dv:获取ddqv识别号 |
+| GET | [`/api/v1/mobile_fuxin/ddqv/getUserIdByQv/{code}`](domains/tag-2df96696.md#op-4fdaa3798f76) | dv_29 | dv:获取企业微信端的userid |
+| GET | [`/api/v1/mobile_fuxin/ddqv/getUserIdbyDd/{code}`](domains/tag-2df96696.md#op-7ab95dd72ca1) | dv_31 | dv:钉钉获取userId |
 | POST | [`/api/v1/mobile_fuxin/ddqv/ssoLoginFanweiMobileOA`](domains/tag-2df96696.md#op-5a472f6d605b) | ssoLoginFanweiMobileOAUsingPOST | 泛微OA 移动端免密登录 |
 | POST | [`/api/v1/mobile_fuxin/ddqv/winexMYfreeLogin`](domains/tag-2df96696.md#op-eff9a720b51e) | winexMYfreeLoginUsingPOST | winexMY免密登录 |
 | POST | [`/api/v1/mobile_fuxin/ddqv/winexMYfreeLoginsso`](domains/tag-2df96696.md#op-a9dc3c66565d) | winexMYfreeLoginssoUsingPOST | winexMYsso免密登录 |

@@ -4556,6 +4556,7 @@
 | `measureWayCode` | `{"type":"string","description":"度量方式编码"}` | 未列为必填 | 度量方式编码 |
 | `parentBusinessCode` | `{"type":"string","description":"父级指标代码"}` | 未列为必填 | 父级指标代码 |
 | `parentId` | `{"type":"integer","format":"int64","description":"父指标编码"}` | 未列为必填 | 父指标编码 |
+| `parentIndicatorCode` | `{"type":"string","description":"父级指标代码(内码)"}` | 未列为必填 | 父级指标代码(内码) |
 | `percentType` | `{"type":"integer","format":"int32","description":"比率类型"}` | 未列为必填 | 比率类型 |
 | `remark` | `{"type":"string","description":"备注"}` | 未列为必填 | 备注 |
 | `searchKeyWord` | `{"type":"string"}` | 未列为必填 | 未声明 |
@@ -4782,6 +4783,10 @@
       "type": "integer",
       "format": "int64",
       "description": "父指标编码"
+    },
+    "parentIndicatorCode": {
+      "type": "string",
+      "description": "父级指标代码(内码)"
     },
     "percentType": {
       "type": "integer",

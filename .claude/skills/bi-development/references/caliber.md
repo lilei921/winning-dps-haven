@@ -1,6 +1,22 @@
-# 口径研发
+# 口径研发（Metric 服务）
 
-- 区分公共口径、指标引用及口径明细，按编码查询现有定义、依赖与引用关系；预先确认业务对象、统计单位、分子分母、纳入排除及时间范围。
-- 按实际 PublicCaliberReq、指标口径保存契约或已有配置修改，仅更新目标逻辑；保留口径编码、ID、关联、维度与未变字段。
-- 通过已获准的原生 SQL 预览或实际计算验证；预览可能执行 SQL，先核实副作用。依据独立样本或 SQL 核对统计粒度、分子分母、边界与空值。
-- 回读真实口径及受影响的指标引用；共享口径变更核实实际影响范围，不仅验证一个引用指标。
+端到端步骤见 [公共口径研发 SOP](workflows/public-caliber.md) 与 [修改已有指标与口径 SOP](workflows/update-indicator.md)；只读展开见 [只读溯源 SOP](workflows/inspect-and-trace.md)。
+
+## 核心契约与接口（网关 `/prod-api/` 前缀）
+
+| 场景 | Method & Path | 契约模型 / 说明 | 状态 |
+| --- | --- | --- | --- |
+| 查指标引用口径详情 | `GET /prod-api/appIndicator/getCaliberDefineDetail?caliberCode=` | 返回 `caliberCode`、`indicatorId`、`factMeasure`、`dimension`、`caliberDefineDesc` | 已实测 PASS |
+| 查依赖口径列表 | `GET /prod-api/appIndicator/getDependCaliberDefineList` | 依赖口径查询 | 契约已核对 |
+| 保存指标口径明细 | `POST /prod-api/appIndicator/v2/saveCaliberDetail` | `IndicatorInfoNewReq`（顶层 `detailList: IndicatorInfoDetailReq[]`） | 契约已核对，待 P3 实测 |
+| 查公共口径详情 | `GET /prod-api/appIndicator/appCaliberPublic/getDetail/{id}` | 单条公共口径定义 | 契约已核对 |
+| 反查公共口径引用方 | `GET /prod-api/appIndicator/appCaliberPublic/getPublicRef/{id}` | 修改公共口径前**必查**影响范围 | 契约已核对 |
+| 公共口径 SQL 预览 | `POST /prod-api/appIndicator/appCaliberPublic/previewSql` | `PublicCaliberReq`（19 字段） | 契约已核对 |
+| 保存公共口径 | `POST /prod-api/appIndicator/appCaliberPublic/save` | `PublicCaliberReq`（含 `conditionList`、`extendList`） | 契约已核对，待 P3 实测 |
+
+## 研发要点与避坑
+
+- **区分三层概念**：公共口径（可被多指标/加工复用的 `PublicCaliberReq`）、指标口径定义（`caliberCode`，如 `HSI03032475_1`）与口径明细（`detailId`，`IndicatorInfoDetailReq`）。
+- **共享变更先查引用**：修改公共口径前先调 `getPublicRef/{id}` 核清全部引用指标，验证时覆盖代表性引用方，不能只验一个指标。
+- **高危 GET 警告**：`GET /prod-api/appIndicator/appCaliberPublic/delete/{id}`、`GET /prod-api/appIndicator/appCaliberPublic/generateViewSql`、`GET /prod-api/appIndicator/appCaliberTableScript/execScript` 均声明有副作用，严禁误调。
+- **验证要求**：SQL 预览可能实际执行查询，先确认副作用；口径变更须完成 L1 回读 + L2 计算 + L3 独立 SQL 核对（分子分母、粒度、空值与时间边界）。

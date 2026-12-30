@@ -824,6 +824,7 @@
 
 | 字段 | 类型及约束 | 必填 | 说明 |
 |---|---|---|---|
+| `columnKeys` | `{"type":"array","items":{"type":"string"}}` | 未列为必填 | 未声明 |
 | `dateType` | `{"type":"string"}` | 未列为必填 | 未声明 |
 | `endDate` | `{"type":"string"}` | 未列为必填 | 未声明 |
 | `hospitalKeys` | `{"type":"array","items":{"type":"string"}}` | 未列为必填 | 未声明 |
@@ -841,6 +842,12 @@
 {
   "type": "object",
   "properties": {
+    "columnKeys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "dateType": {
       "type": "string"
     },
@@ -890,7 +897,9 @@
 
 | 字段 | 类型及约束 | 必填 | 说明 |
 |---|---|---|---|
+| `additionalComment` | `{"type":"string","description":"补充说明"}` | 未列为必填 | 补充说明 |
 | `caliberCode` | `{"type":"string","description":"口径编码"}` | 未列为必填 | 口径编码 |
+| `caliberDescription` | `{"type":"string","description":"口径说明"}` | 未列为必填 | 口径说明 |
 | `condition` | `{"type":"string","description":"条件/表达式"}` | 未列为必填 | 条件/表达式 |
 | `configCode` | `{"type":"string","description":"配置编码"}` | 是 | 配置编码 |
 | `configName` | `{"type":"string","description":"配置名称"}` | 是 | 配置名称 |
@@ -898,10 +907,13 @@
 | `empty` | `{"type":"boolean","description":"是否为空结果"}` | 未列为必填 | 是否为空结果 |
 | `evaluationValue` | `{"type":"string","description":"评价标准值"}` | 未列为必填 | 评价标准值 |
 | `groupCode` | `{"type":"string","description":"分组编码"}` | 未列为必填 | 分组编码 |
+| `indicatorDefinition` | `{"type":"string","description":"指标定义"}` | 未列为必填 | 指标定义 |
 | `indicatorId` | `{"type":"string","description":"指标Id"}` | 未列为必填 | 指标Id |
 | `indicatorMark` | `{"type":"string","description":"指标标识名称"}` | 未列为必填 | 指标标识名称 |
 | `isDirectory` | `{"type":"string","description":"是否目录节点 1-节点 0-叶子"}` | 未列为必填 | 是否目录节点 1-节点 0-叶子 |
+| `responsibleDepartments` | `{"type":"string","description":"责任部门"}` | 未列为必填 | 责任部门 |
 | `seqNo` | `{"type":"integer","format":"int32","description":"排序号"}` | 未列为必填 | 排序号 |
+| `standardStatus` | `{"type":"integer","format":"int32","description":"是否达标：1-达标，0-未达标，空-无法判断"}` | 未列为必填 | 是否达标：1-达标，0-未达标，空-无法判断 |
 | `type` | `{"type":"string","description":"类型：report-上报，indicator-指标，sql-SQL 模型"}` | 未列为必填 | 类型：report-上报，indicator-指标，sql-SQL 模型 |
 | `unit` | `{"type":"string","description":"单位"}` | 未列为必填 | 单位 |
 
@@ -915,9 +927,17 @@
     "configName"
   ],
   "properties": {
+    "additionalComment": {
+      "type": "string",
+      "description": "补充说明"
+    },
     "caliberCode": {
       "type": "string",
       "description": "口径编码"
+    },
+    "caliberDescription": {
+      "type": "string",
+      "description": "口径说明"
     },
     "condition": {
       "type": "string",
@@ -951,6 +971,10 @@
       "type": "string",
       "description": "分组编码"
     },
+    "indicatorDefinition": {
+      "type": "string",
+      "description": "指标定义"
+    },
     "indicatorId": {
       "type": "string",
       "description": "指标Id"
@@ -963,10 +987,19 @@
       "type": "string",
       "description": "是否目录节点 1-节点 0-叶子"
     },
+    "responsibleDepartments": {
+      "type": "string",
+      "description": "责任部门"
+    },
     "seqNo": {
       "type": "integer",
       "format": "int32",
       "description": "排序号"
+    },
+    "standardStatus": {
+      "type": "integer",
+      "format": "int32",
+      "description": "是否达标：1-达标，0-未达标，空-无法判断"
     },
     "type": {
       "type": "string",

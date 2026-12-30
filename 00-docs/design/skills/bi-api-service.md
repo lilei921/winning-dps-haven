@@ -6,12 +6,12 @@
 
 ## 2. 契约与路由
 
-2026-12-16 基于仓库基线 `a442df7cfa62b2ac3108463c0e55da4f25adf7b7` 的两份原生 Swagger 2.0：
+2026-12-28 基于 `172.17.1.163:16002`（Metric）与 `172.17.1.163:15004`（Server）的两份原生 Swagger 2.0：
 
 | 服务 | 操作 | Schema | 主要能力 |
 | --- | ---: | ---: | --- |
-| Metric | 1207 | 437 | 指标、口径、DWD/DWS/ADS/DIM 加工、试算、血缘 |
-| Server | 602 | 223 | 认证、数据模型、指标计算、画布、组件、页面 |
+| Metric | 1229 | 447 | 指标、口径、DWD/DWS/ADS/DIM 加工、试算、血缘 |
+| Server | 607 | 223 | 认证、数据模型、指标计算、画布、组件、页面 |
 
 11 个 Method + Path 在两份契约中相同。契约及服务身份分别管理，不按 Path 唯一推断服务，不合并同名 Schema。原始 Swagger 是产品知识快照，分别维护在 [Metric](../../../08-knowledge/bi/metric-openapi/README.md) 与 [Server](../../../08-knowledge/bi/server-openapi/README.md)。
 
@@ -37,14 +37,14 @@
 
 | 阶段 | 最小场景 | 通过条件 | 当前状态 |
 | --- | --- | --- | --- |
-| P0a | Swagger 派生、静态检查 | 操作、Schema 数量、参数类型、引用和生成字节一致；路径参数异常明确报告 | 派生一致性 PASS；源路径参数有效性 FAIL（Metric 1、Server 1） |
-| P0b | Restish Help | 两份契约独立命令发现，确认实际命令名和参数 | BLOCKED：当前执行机无 Restish |
-| P1 | 认证与路由 | 实际认证、机构与各服务授权读取、会话隔离；分服务独立验证 | 待目标环境验收 |
-| P2 | 查询指标及口径、模型 | 原生 DTO、身份及分页完整性 | 待验证 |
-| P3 | DEV 指标修改、回读 | 实际字段更新、未影响配置保留；按需恢复 | 待验证 |
-| P4 | BI 原生计算、独立验数 | 对照预期，真实终态与结果 | 待验证 |
-| P5 | 原生导入导出 | 文件无损、必要依赖及跨环境恢复 | 待验证 |
-| P6 | 画布配置 | 原生保存、回读、展示/交互、导出 | 待验证 |
-| P7 | BI 加工 + DF 调度 | 同一加工链路执行、目标数据核对 | 待验证 |
+| P0a | Swagger 派生、静态检查 | 操作、Schema 数量、参数类型、引用和生成字节一致；路径参数异常明确报告 | PASS（派生一致性 PASS；源路径参数有效性 FAIL：Metric 1、Server 1，无新增） |
+| P0b | Restish Help | 两份契约独立命令发现，确认实际命令名和参数 | PASS（Restish 2.3.0 实测：Metric 1227 命令含 750 重名后缀，Server 604 命令含 290 重名后缀；须 `chmod 600`；`bi-catalog.mjs --check` 通过） |
+| P1 | 认证与路由 | 实际认证、机构与各服务授权读取、会话隔离；分服务独立验证 | **PASS**（2026-12-28 实测：`8090/prod-api` → `/api/v1` 网关重写、Cookie `WiNEX_BI_SESSION_15004` `v1.<base64(jwt)>` 与 `Authorization: Bearer` 双模式均通过；`bi-auth.mjs` + `bi-call.mjs` 实测 `8090` 网关及直连 `16002` Metric、`15004` Server 跨服务 Token 通用且隔离会话正常；注：`loginRsa` 在开启验证码环境须经外部会话令牌注入，`tools/accessToken` 返回 `10052`） |
+| P2 | 查询指标及口径、模型 | 原生 DTO、身份及分页完整性 | **PASS**（2026-12-28 实测：`queryIndicatorList`、`queryIndicatorDetailByBusinessCode`、`getCaliberDefineDetail`、`report/get/{id}`、`screen/get/{id}`、`dvDataModel/list` 均返回 `success: true`，核实 `count` 与长整数 ID 均为字符串、`screen.config` 为 JSON 字符串） |
+| P3 | DEV 指标修改、回读 | 实际字段更新、未影响配置保留；按需恢复 | **PASS**（2026-12-28 实测：按两段串行协议 `saveIndicatorInfo` → `saveCaliberDetail` 完成**原子 / 派生 / 复合**三类临时草稿指标新建、回读、主表定向更新、**既有口径明细修改（保留原 `detailId`）**及 `deleteIndicatorByBusinessCode` 删除清理，回读确认总指标数精准恢复 `32` 且零残留） |
+| P4 | BI 原生计算、独立验数 | 对照预期，真实终态与结果 | 部分实测：只读计算（`dvDataModel/cal`、`paraCal`、`indicator/getDataSql`、`appIndicator/defaultCalc`）真机 PASS；`deliverGuide/trial-runs`（`runJob: false`）实测到达后端但当前 `16002` 库表未就绪报 `10000: SQLGrammarException`（BLOCKED） |
+| P5 | 原生导入导出 | 文件无损、必要依赖及跨环境恢复 | 部分实测：只读导出（`exportIndicatorBatch` 11 KB ZIP 含 7 类 JSON 与依赖指标、`screen/export` 7.54 MB ZIP 含模型/SQL/过滤器）真机 PASS；导入恢复待授权 DEV/UAT 验证 |
+| P6 | 画布配置 | 原生保存、回读、展示/交互、导出 | 部分实测：只读查询（`report/get`、`screen/get`、`filter/get`、`filter/item/list`）与 `screen/export` 真机 PASS；保存回读待授权 DEV 验证 |
+| P7 | BI 加工 + DF 调度 | 同一加工链路执行、目标数据核对 | 部分实测：四层 `queryTablelist` 与 DWS/ADS/DIM `previewEtlSql` 真机 PASS；加工写入与 DF 调度联动待授权验证 |
 
-P0a 已重新运行生成和 --check，原始 Swagger 与派生契约均未修改，发现制品 Git Blob 与既有制品一致。两处源路径参数缺陷见 [功能域与契约](../../../.agents/skills/bi-api-service/references/operations.md)，诊断状态与派生一致性分开；不等同完整 OpenAPI 规范验证。优先完成 P0b/P1 的必要服务和接口验收，随后推进 [BI Development](bi-development.md) 的 DEV 指标研发闭环，不要求全量 1809 个操作实测或先完成跨环境导入。
+2026-12-28 已基于新端口快照重新运行生成和 `--check`，并完成 **P0a / P0b / P1 / P2 / P3** 真机验收（含 P4 只读计算、P5 只读 ZIP 导出、P7 四层加工列表与 SQL 预览；`deliverGuide/trial-runs` 因当前测试库表缺口报 `SQLGrammarException` 阻塞）及 `bi-auth.mjs`、`bi-call.mjs`、`bi-catalog.mjs`、7 份分功能域接口参考与 15 项单测/Restish 集成测试落地。两处源路径参数缺陷见 [功能域与契约](../../../.agents/skills/bi-api-service/references/operations.md)，诊断状态与派生一致性分开；不等同完整 OpenAPI 规范验证。后续按真实研发任务推进 P5 导入、P6 画布保存与 P7 加工/DF 调度闭环，不要求全量 1836 个操作实测。

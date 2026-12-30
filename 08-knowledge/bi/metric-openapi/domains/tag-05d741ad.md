@@ -8986,6 +8986,199 @@
 }
 ```
 
+<a id="op-0fdd3360ce29"></a>
+## POST /api/v1/appIndicator/v2/queryIncrementIndicatorList
+
+- operationId：`queryIncrementIndicatorListUsingPOST`
+- 摘要：新指标体系-按更新时间增量查询管理指标
+- 描述：未声明
+- 标签：["指标管理"]
+- 弃用：False
+- consumes：["application/json"]
+- produces：["*/*"]
+- 安全声明：[{"Authorization":["global"]},{"X-DEBUG":["global"]},{"W-FLOW":["global"]},{"W-SEQ":["global"]},{"X-LOCALE":["global"]},{"X-LOGGER":["global"]},{"X-LOGGER-EVENT":["global"]}]
+
+### 参数
+
+| 名称 | 位置 | 必填 | 说明 | 完整定义 |
+|---|---|---|---|---|
+| req | body | False | 增量查询参数 | `{"in":"body","name":"req","description":"增量查询参数","required":false,"schema":{"originalRef":"IndicatorIncrementPageReq","$ref":"#/definitions/IndicatorIncrementPageReq"}}` |
+| W-FLOW | header | False | W-FLOW | `{"name":"W-FLOW","in":"header","description":"W-FLOW","required":false,"type":"string","enum":["default","canary"]}` |
+| W-SEQ | header | False | W-SEQ | `{"name":"W-SEQ","in":"header","description":"W-SEQ","required":false,"type":"string"}` |
+| X-DEBUG | header | False | X-DEBUG | `{"name":"X-DEBUG","in":"header","description":"X-DEBUG","required":false,"type":"string","enum":["hybrid","false"]}` |
+| X-LOCALE | header | False | X-LOCALE | `{"name":"X-LOCALE","in":"header","description":"X-LOCALE","required":false,"type":"string"}` |
+| X-LOGGER | header | False | X-LOGGER | `{"name":"X-LOGGER","in":"header","description":"X-LOGGER","required":false,"type":"string","enum":["off","trace"]}` |
+| X-LOGGER-EVENT | header | False | X-LOGGER-EVENT | `{"name":"X-LOGGER-EVENT","in":"header","description":"X-LOGGER-EVENT","required":false,"type":"string"}` |
+
+### 参数引用模型
+
+引用模型：[IndicatorIncrementPageReq](../models/I.md#schema-9b3acd4793b7)
+
+### 响应
+
+引用模型：[WinMvcResponse](../models/W.md#schema-a5720a5fff15)
+
+```json
+{
+  "200": {
+    "description": "OK",
+    "schema": {
+      "originalRef": "WinMvcResponse",
+      "$ref": "#/definitions/WinMvcResponse"
+    }
+  },
+  "401": {
+    "description": "认证失败"
+  },
+  "403": {
+    "description": "权限不足"
+  },
+  "429": {
+    "description": "请求过多"
+  }
+}
+```
+
+### 完整操作定义
+
+```json
+{
+  "tags": [
+    "指标管理"
+  ],
+  "summary": "新指标体系-按更新时间增量查询管理指标",
+  "operationId": "queryIncrementIndicatorListUsingPOST",
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "*/*"
+  ],
+  "parameters": [
+    {
+      "in": "body",
+      "name": "req",
+      "description": "增量查询参数",
+      "required": false,
+      "schema": {
+        "originalRef": "IndicatorIncrementPageReq",
+        "$ref": "#/definitions/IndicatorIncrementPageReq"
+      }
+    },
+    {
+      "name": "W-FLOW",
+      "in": "header",
+      "description": "W-FLOW",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "default",
+        "canary"
+      ]
+    },
+    {
+      "name": "W-SEQ",
+      "in": "header",
+      "description": "W-SEQ",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "X-DEBUG",
+      "in": "header",
+      "description": "X-DEBUG",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "hybrid",
+        "false"
+      ]
+    },
+    {
+      "name": "X-LOCALE",
+      "in": "header",
+      "description": "X-LOCALE",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "X-LOGGER",
+      "in": "header",
+      "description": "X-LOGGER",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "off",
+        "trace"
+      ]
+    },
+    {
+      "name": "X-LOGGER-EVENT",
+      "in": "header",
+      "description": "X-LOGGER-EVENT",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "OK",
+      "schema": {
+        "originalRef": "WinMvcResponse",
+        "$ref": "#/definitions/WinMvcResponse"
+      }
+    },
+    "401": {
+      "description": "认证失败"
+    },
+    "403": {
+      "description": "权限不足"
+    },
+    "429": {
+      "description": "请求过多"
+    }
+  },
+  "security": [
+    {
+      "Authorization": [
+        "global"
+      ]
+    },
+    {
+      "X-DEBUG": [
+        "global"
+      ]
+    },
+    {
+      "W-FLOW": [
+        "global"
+      ]
+    },
+    {
+      "W-SEQ": [
+        "global"
+      ]
+    },
+    {
+      "X-LOCALE": [
+        "global"
+      ]
+    },
+    {
+      "X-LOGGER": [
+        "global"
+      ]
+    },
+    {
+      "X-LOGGER-EVENT": [
+        "global"
+      ]
+    }
+  ],
+  "deprecated": false
+}
+```
+
 <a id="op-54aa550e93c8"></a>
 ## GET /api/v1/appIndicator/v2/queryIndicatorDetailByBusinessCode
 
@@ -9113,6 +9306,199 @@
         "originalRef": "WinMvcResponse",
         "$ref": "#/definitions/WinMvcResponse"
       }
+    }
+  },
+  "security": [
+    {
+      "Authorization": [
+        "global"
+      ]
+    },
+    {
+      "X-DEBUG": [
+        "global"
+      ]
+    },
+    {
+      "W-FLOW": [
+        "global"
+      ]
+    },
+    {
+      "W-SEQ": [
+        "global"
+      ]
+    },
+    {
+      "X-LOCALE": [
+        "global"
+      ]
+    },
+    {
+      "X-LOGGER": [
+        "global"
+      ]
+    },
+    {
+      "X-LOGGER-EVENT": [
+        "global"
+      ]
+    }
+  ],
+  "deprecated": false
+}
+```
+
+<a id="op-d91dcb321d70"></a>
+## POST /api/v1/appIndicator/v2/queryIndicatorDetailList
+
+- operationId：`queryIndicatorDetailListUsingPOST`
+- 摘要：新指标体系-按指标外码或指标ID查询指标详情
+- 描述：未声明
+- 标签：["指标管理"]
+- 弃用：False
+- consumes：["application/json"]
+- produces：["*/*"]
+- 安全声明：[{"Authorization":["global"]},{"X-DEBUG":["global"]},{"W-FLOW":["global"]},{"W-SEQ":["global"]},{"X-LOCALE":["global"]},{"X-LOGGER":["global"]},{"X-LOGGER-EVENT":["global"]}]
+
+### 参数
+
+| 名称 | 位置 | 必填 | 说明 | 完整定义 |
+|---|---|---|---|---|
+| req | body | False | 指标详情查询参数 | `{"in":"body","name":"req","description":"指标详情查询参数","required":false,"schema":{"originalRef":"IndicatorDetailQueryReq","$ref":"#/definitions/IndicatorDetailQueryReq"}}` |
+| W-FLOW | header | False | W-FLOW | `{"name":"W-FLOW","in":"header","description":"W-FLOW","required":false,"type":"string","enum":["default","canary"]}` |
+| W-SEQ | header | False | W-SEQ | `{"name":"W-SEQ","in":"header","description":"W-SEQ","required":false,"type":"string"}` |
+| X-DEBUG | header | False | X-DEBUG | `{"name":"X-DEBUG","in":"header","description":"X-DEBUG","required":false,"type":"string","enum":["hybrid","false"]}` |
+| X-LOCALE | header | False | X-LOCALE | `{"name":"X-LOCALE","in":"header","description":"X-LOCALE","required":false,"type":"string"}` |
+| X-LOGGER | header | False | X-LOGGER | `{"name":"X-LOGGER","in":"header","description":"X-LOGGER","required":false,"type":"string","enum":["off","trace"]}` |
+| X-LOGGER-EVENT | header | False | X-LOGGER-EVENT | `{"name":"X-LOGGER-EVENT","in":"header","description":"X-LOGGER-EVENT","required":false,"type":"string"}` |
+
+### 参数引用模型
+
+引用模型：[IndicatorDetailQueryReq](../models/I.md#schema-d88ee0bed6d8)
+
+### 响应
+
+引用模型：[WinMvcResponse](../models/W.md#schema-a5720a5fff15)
+
+```json
+{
+  "200": {
+    "description": "OK",
+    "schema": {
+      "originalRef": "WinMvcResponse",
+      "$ref": "#/definitions/WinMvcResponse"
+    }
+  },
+  "401": {
+    "description": "认证失败"
+  },
+  "403": {
+    "description": "权限不足"
+  },
+  "429": {
+    "description": "请求过多"
+  }
+}
+```
+
+### 完整操作定义
+
+```json
+{
+  "tags": [
+    "指标管理"
+  ],
+  "summary": "新指标体系-按指标外码或指标ID查询指标详情",
+  "operationId": "queryIndicatorDetailListUsingPOST",
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "*/*"
+  ],
+  "parameters": [
+    {
+      "in": "body",
+      "name": "req",
+      "description": "指标详情查询参数",
+      "required": false,
+      "schema": {
+        "originalRef": "IndicatorDetailQueryReq",
+        "$ref": "#/definitions/IndicatorDetailQueryReq"
+      }
+    },
+    {
+      "name": "W-FLOW",
+      "in": "header",
+      "description": "W-FLOW",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "default",
+        "canary"
+      ]
+    },
+    {
+      "name": "W-SEQ",
+      "in": "header",
+      "description": "W-SEQ",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "X-DEBUG",
+      "in": "header",
+      "description": "X-DEBUG",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "hybrid",
+        "false"
+      ]
+    },
+    {
+      "name": "X-LOCALE",
+      "in": "header",
+      "description": "X-LOCALE",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "X-LOGGER",
+      "in": "header",
+      "description": "X-LOGGER",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "off",
+        "trace"
+      ]
+    },
+    {
+      "name": "X-LOGGER-EVENT",
+      "in": "header",
+      "description": "X-LOGGER-EVENT",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "OK",
+      "schema": {
+        "originalRef": "WinMvcResponse",
+        "$ref": "#/definitions/WinMvcResponse"
+      }
+    },
+    "401": {
+      "description": "认证失败"
+    },
+    "403": {
+      "description": "权限不足"
+    },
+    "429": {
+      "description": "请求过多"
     }
   },
   "security": [
@@ -9542,6 +9928,199 @@
 }
 ```
 
+<a id="op-e06fcd2b333d"></a>
+## POST /api/v1/appIndicator/v2/queryReconcileIndicatorList
+
+- operationId：`queryReconcileIndicatorListUsingPOST`
+- 摘要：新指标体系-按开始/结束日期增量对账查询指标清单
+- 描述：未声明
+- 标签：["指标管理"]
+- 弃用：False
+- consumes：["application/json"]
+- produces：["*/*"]
+- 安全声明：[{"Authorization":["global"]},{"X-DEBUG":["global"]},{"W-FLOW":["global"]},{"W-SEQ":["global"]},{"X-LOCALE":["global"]},{"X-LOGGER":["global"]},{"X-LOGGER-EVENT":["global"]}]
+
+### 参数
+
+| 名称 | 位置 | 必填 | 说明 | 完整定义 |
+|---|---|---|---|---|
+| req | body | False | 对账查询参数 | `{"in":"body","name":"req","description":"对账查询参数","required":false,"schema":{"originalRef":"IndicatorReconcileReq","$ref":"#/definitions/IndicatorReconcileReq"}}` |
+| W-FLOW | header | False | W-FLOW | `{"name":"W-FLOW","in":"header","description":"W-FLOW","required":false,"type":"string","enum":["default","canary"]}` |
+| W-SEQ | header | False | W-SEQ | `{"name":"W-SEQ","in":"header","description":"W-SEQ","required":false,"type":"string"}` |
+| X-DEBUG | header | False | X-DEBUG | `{"name":"X-DEBUG","in":"header","description":"X-DEBUG","required":false,"type":"string","enum":["hybrid","false"]}` |
+| X-LOCALE | header | False | X-LOCALE | `{"name":"X-LOCALE","in":"header","description":"X-LOCALE","required":false,"type":"string"}` |
+| X-LOGGER | header | False | X-LOGGER | `{"name":"X-LOGGER","in":"header","description":"X-LOGGER","required":false,"type":"string","enum":["off","trace"]}` |
+| X-LOGGER-EVENT | header | False | X-LOGGER-EVENT | `{"name":"X-LOGGER-EVENT","in":"header","description":"X-LOGGER-EVENT","required":false,"type":"string"}` |
+
+### 参数引用模型
+
+引用模型：[IndicatorReconcileReq](../models/I.md#schema-e4209cf2bb39)
+
+### 响应
+
+引用模型：[WinMvcResponse](../models/W.md#schema-a5720a5fff15)
+
+```json
+{
+  "200": {
+    "description": "OK",
+    "schema": {
+      "originalRef": "WinMvcResponse",
+      "$ref": "#/definitions/WinMvcResponse"
+    }
+  },
+  "401": {
+    "description": "认证失败"
+  },
+  "403": {
+    "description": "权限不足"
+  },
+  "429": {
+    "description": "请求过多"
+  }
+}
+```
+
+### 完整操作定义
+
+```json
+{
+  "tags": [
+    "指标管理"
+  ],
+  "summary": "新指标体系-按开始/结束日期增量对账查询指标清单",
+  "operationId": "queryReconcileIndicatorListUsingPOST",
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "*/*"
+  ],
+  "parameters": [
+    {
+      "in": "body",
+      "name": "req",
+      "description": "对账查询参数",
+      "required": false,
+      "schema": {
+        "originalRef": "IndicatorReconcileReq",
+        "$ref": "#/definitions/IndicatorReconcileReq"
+      }
+    },
+    {
+      "name": "W-FLOW",
+      "in": "header",
+      "description": "W-FLOW",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "default",
+        "canary"
+      ]
+    },
+    {
+      "name": "W-SEQ",
+      "in": "header",
+      "description": "W-SEQ",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "X-DEBUG",
+      "in": "header",
+      "description": "X-DEBUG",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "hybrid",
+        "false"
+      ]
+    },
+    {
+      "name": "X-LOCALE",
+      "in": "header",
+      "description": "X-LOCALE",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "X-LOGGER",
+      "in": "header",
+      "description": "X-LOGGER",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "off",
+        "trace"
+      ]
+    },
+    {
+      "name": "X-LOGGER-EVENT",
+      "in": "header",
+      "description": "X-LOGGER-EVENT",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "OK",
+      "schema": {
+        "originalRef": "WinMvcResponse",
+        "$ref": "#/definitions/WinMvcResponse"
+      }
+    },
+    "401": {
+      "description": "认证失败"
+    },
+    "403": {
+      "description": "权限不足"
+    },
+    "429": {
+      "description": "请求过多"
+    }
+  },
+  "security": [
+    {
+      "Authorization": [
+        "global"
+      ]
+    },
+    {
+      "X-DEBUG": [
+        "global"
+      ]
+    },
+    {
+      "W-FLOW": [
+        "global"
+      ]
+    },
+    {
+      "W-SEQ": [
+        "global"
+      ]
+    },
+    {
+      "X-LOCALE": [
+        "global"
+      ]
+    },
+    {
+      "X-LOGGER": [
+        "global"
+      ]
+    },
+    {
+      "X-LOGGER-EVENT": [
+        "global"
+      ]
+    }
+  ],
+  "deprecated": false
+}
+```
+
 <a id="op-8f804225d276"></a>
 ## POST /api/v1/appIndicator/v2/saveCaliberDetail
 
@@ -9673,6 +10252,199 @@
       "schema": {
         "originalRef": "IndicatorInfoNewReq",
         "$ref": "#/definitions/IndicatorInfoNewReq"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "OK",
+      "schema": {
+        "originalRef": "WinMvcResponse",
+        "$ref": "#/definitions/WinMvcResponse"
+      }
+    },
+    "401": {
+      "description": "认证失败"
+    },
+    "403": {
+      "description": "权限不足"
+    },
+    "429": {
+      "description": "请求过多"
+    }
+  },
+  "security": [
+    {
+      "Authorization": [
+        "global"
+      ]
+    },
+    {
+      "X-DEBUG": [
+        "global"
+      ]
+    },
+    {
+      "W-FLOW": [
+        "global"
+      ]
+    },
+    {
+      "W-SEQ": [
+        "global"
+      ]
+    },
+    {
+      "X-LOCALE": [
+        "global"
+      ]
+    },
+    {
+      "X-LOGGER": [
+        "global"
+      ]
+    },
+    {
+      "X-LOGGER-EVENT": [
+        "global"
+      ]
+    }
+  ],
+  "deprecated": false
+}
+```
+
+<a id="op-ad384c54be96"></a>
+## POST /api/v1/appIndicator/v2/saveIndicatorConfig
+
+- operationId：`saveIndicatorConfigUsingPOST`
+- 摘要：saveIndicatorConfig
+- 描述：未声明
+- 标签：["指标管理"]
+- 弃用：False
+- consumes：["application/json"]
+- produces：["*/*"]
+- 安全声明：[{"Authorization":["global"]},{"X-DEBUG":["global"]},{"W-FLOW":["global"]},{"W-SEQ":["global"]},{"X-LOCALE":["global"]},{"X-LOGGER":["global"]},{"X-LOGGER-EVENT":["global"]}]
+
+### 参数
+
+| 名称 | 位置 | 必填 | 说明 | 完整定义 |
+|---|---|---|---|---|
+| W-FLOW | header | False | W-FLOW | `{"name":"W-FLOW","in":"header","description":"W-FLOW","required":false,"type":"string","enum":["default","canary"]}` |
+| W-SEQ | header | False | W-SEQ | `{"name":"W-SEQ","in":"header","description":"W-SEQ","required":false,"type":"string"}` |
+| X-DEBUG | header | False | X-DEBUG | `{"name":"X-DEBUG","in":"header","description":"X-DEBUG","required":false,"type":"string","enum":["hybrid","false"]}` |
+| X-LOCALE | header | False | X-LOCALE | `{"name":"X-LOCALE","in":"header","description":"X-LOCALE","required":false,"type":"string"}` |
+| X-LOGGER | header | False | X-LOGGER | `{"name":"X-LOGGER","in":"header","description":"X-LOGGER","required":false,"type":"string","enum":["off","trace"]}` |
+| X-LOGGER-EVENT | header | False | X-LOGGER-EVENT | `{"name":"X-LOGGER-EVENT","in":"header","description":"X-LOGGER-EVENT","required":false,"type":"string"}` |
+| req | body | True | req | `{"in":"body","name":"req","description":"req","required":true,"schema":{"originalRef":"SaveReq","$ref":"#/definitions/SaveReq"}}` |
+
+### 参数引用模型
+
+引用模型：[SaveReq](../models/S.md#schema-1132d7dc4987)
+
+### 响应
+
+引用模型：[WinMvcResponse](../models/W.md#schema-a5720a5fff15)
+
+```json
+{
+  "200": {
+    "description": "OK",
+    "schema": {
+      "originalRef": "WinMvcResponse",
+      "$ref": "#/definitions/WinMvcResponse"
+    }
+  },
+  "401": {
+    "description": "认证失败"
+  },
+  "403": {
+    "description": "权限不足"
+  },
+  "429": {
+    "description": "请求过多"
+  }
+}
+```
+
+### 完整操作定义
+
+```json
+{
+  "tags": [
+    "指标管理"
+  ],
+  "summary": "saveIndicatorConfig",
+  "operationId": "saveIndicatorConfigUsingPOST",
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "*/*"
+  ],
+  "parameters": [
+    {
+      "name": "W-FLOW",
+      "in": "header",
+      "description": "W-FLOW",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "default",
+        "canary"
+      ]
+    },
+    {
+      "name": "W-SEQ",
+      "in": "header",
+      "description": "W-SEQ",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "X-DEBUG",
+      "in": "header",
+      "description": "X-DEBUG",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "hybrid",
+        "false"
+      ]
+    },
+    {
+      "name": "X-LOCALE",
+      "in": "header",
+      "description": "X-LOCALE",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "X-LOGGER",
+      "in": "header",
+      "description": "X-LOGGER",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "off",
+        "trace"
+      ]
+    },
+    {
+      "name": "X-LOGGER-EVENT",
+      "in": "header",
+      "description": "X-LOGGER-EVENT",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "in": "body",
+      "name": "req",
+      "description": "req",
+      "required": true,
+      "schema": {
+        "originalRef": "SaveReq",
+        "$ref": "#/definitions/SaveReq"
       }
     }
   ],

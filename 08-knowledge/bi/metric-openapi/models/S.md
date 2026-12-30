@@ -188,6 +188,56 @@
 }
 ```
 
+<a id="schema-1132d7dc4987"></a>
+## SaveReq
+
+说明：未声明
+
+| 字段 | 类型及约束 | 必填 | 说明 |
+|---|---|---|---|
+| `deletedDetailIds` | `{"type":"array","items":{"type":"integer","format":"int64"}}` | 未列为必填 | 未声明 |
+| `detailList` | `{"type":"array","items":{"originalRef":"IndicatorInfoDetailReq","$ref":"#/definitions/IndicatorInfoDetailReq"}}`<br>模型：[IndicatorInfoDetailReq](../models/I.md#schema-81533a6ed419) | 未列为必填 | 未声明 |
+| `indicator` | `{"originalRef":"IndicatorInfoNewReq","$ref":"#/definitions/IndicatorInfoNewReq"}`<br>模型：[IndicatorInfoNewReq](../models/I.md#schema-3111463e2393) | 未列为必填 | 未声明 |
+| `normal` | `{"originalRef":"IndicatorDrillDownReq","$ref":"#/definitions/IndicatorDrillDownReq"}`<br>模型：[IndicatorDrillDownReq](../models/I.md#schema-993d8967e5ac) | 未列为必填 | 未声明 |
+| `realtime` | `{"originalRef":"AppIndicatorDrillDownConfig","$ref":"#/definitions/AppIndicatorDrillDownConfig"}`<br>模型：[AppIndicatorDrillDownConfig](../models/A.md#schema-9912e2c3158b) | 未列为必填 | 未声明 |
+
+完整 Schema：
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "deletedDetailIds": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    "detailList": {
+      "type": "array",
+      "items": {
+        "originalRef": "IndicatorInfoDetailReq",
+        "$ref": "#/definitions/IndicatorInfoDetailReq"
+      }
+    },
+    "indicator": {
+      "originalRef": "IndicatorInfoNewReq",
+      "$ref": "#/definitions/IndicatorInfoNewReq"
+    },
+    "normal": {
+      "originalRef": "IndicatorDrillDownReq",
+      "$ref": "#/definitions/IndicatorDrillDownReq"
+    },
+    "realtime": {
+      "originalRef": "AppIndicatorDrillDownConfig",
+      "$ref": "#/definitions/AppIndicatorDrillDownConfig"
+    }
+  },
+  "title": "SaveReq"
+}
+```
+
 <a id="schema-facb787e525d"></a>
 ## SaveTargetIndicatorsReq
 

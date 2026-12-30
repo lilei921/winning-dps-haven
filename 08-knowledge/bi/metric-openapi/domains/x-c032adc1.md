@@ -8607,7 +8607,7 @@
 <a id="op-d245eff8c82d"></a>
 ## POST /api/v1/appQiDeptValueM/delete/{ids}
 
-- operationId：`dv_395`
+- operationId：`dv_392`
 - 摘要：dv:删除
 - 描述：未声明
 - 标签：["X"]
@@ -8665,7 +8665,7 @@
     "X"
   ],
   "summary": "dv:删除",
-  "operationId": "dv_395",
+  "operationId": "dv_392",
   "consumes": [
     "application/json"
   ],
@@ -8806,7 +8806,7 @@
 <a id="op-82b961e434f5"></a>
 ## GET /api/v1/appQiDeptValueM/get/{id}
 
-- operationId：`dv_396`
+- operationId：`dv_393`
 - 摘要：dv:获取单个信息
 - 描述：未声明
 - 标签：["X"]
@@ -8855,7 +8855,7 @@
     "X"
   ],
   "summary": "dv:获取单个信息",
-  "operationId": "dv_396",
+  "operationId": "dv_393",
   "produces": [
     "*/*"
   ],
@@ -8985,7 +8985,7 @@
 <a id="op-179b54021d14"></a>
 ## POST /api/v1/appQiDeptValueM/list
 
-- operationId：`dv_397`
+- operationId：`dv_394`
 - 摘要：dv:分页查询
 - 描述：未声明
 - 标签：["X"]
@@ -9043,7 +9043,7 @@
     "X"
   ],
   "summary": "dv:分页查询",
-  "operationId": "dv_397",
+  "operationId": "dv_394",
   "consumes": [
     "application/json"
   ],
@@ -9187,7 +9187,7 @@
 <a id="op-51f50675f8d7"></a>
 ## POST /api/v1/appQiDeptValueM/save
 
-- operationId：`dv_398`
+- operationId：`dv_395`
 - 摘要：dv:保存
 - 描述：未声明
 - 标签：["X"]
@@ -9245,7 +9245,7 @@
     "X"
   ],
   "summary": "dv:保存",
-  "operationId": "dv_398",
+  "operationId": "dv_395",
   "consumes": [
     "application/json"
   ],
@@ -9389,7 +9389,7 @@
 <a id="op-1cf3b2de30ac"></a>
 ## POST /api/v1/appQiHospitalValueM/delete/{ids}
 
-- operationId：`dv_400`
+- operationId：`dv_397`
 - 摘要：dv:删除
 - 描述：未声明
 - 标签：["X"]
@@ -9447,7 +9447,7 @@
     "X"
   ],
   "summary": "dv:删除",
-  "operationId": "dv_400",
+  "operationId": "dv_397",
   "consumes": [
     "application/json"
   ],
@@ -9588,7 +9588,7 @@
 <a id="op-f175e015a63b"></a>
 ## GET /api/v1/appQiHospitalValueM/get/{id}
 
-- operationId：`dv_401`
+- operationId：`dv_398`
 - 摘要：dv:获取单个信息
 - 描述：未声明
 - 标签：["X"]
@@ -9637,7 +9637,7 @@
     "X"
   ],
   "summary": "dv:获取单个信息",
-  "operationId": "dv_401",
+  "operationId": "dv_398",
   "produces": [
     "*/*"
   ],
@@ -9767,7 +9767,7 @@
 <a id="op-ffa24035d62c"></a>
 ## POST /api/v1/appQiHospitalValueM/list
 
-- operationId：`dv_402`
+- operationId：`dv_399`
 - 摘要：dv:分页查询
 - 描述：未声明
 - 标签：["X"]
@@ -9825,7 +9825,7 @@
     "X"
   ],
   "summary": "dv:分页查询",
-  "operationId": "dv_402",
+  "operationId": "dv_399",
   "consumes": [
     "application/json"
   ],
@@ -9969,7 +9969,7 @@
 <a id="op-f44b5c212faf"></a>
 ## POST /api/v1/appQiHospitalValueM/save
 
-- operationId：`dv_403`
+- operationId：`dv_400`
 - 摘要：dv:保存
 - 描述：未声明
 - 标签：["X"]
@@ -10027,7 +10027,7 @@
     "X"
   ],
   "summary": "dv:保存",
-  "operationId": "dv_403",
+  "operationId": "dv_400",
   "consumes": [
     "application/json"
   ],

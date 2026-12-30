@@ -1,8 +1,14 @@
 # 接口索引
 
-共 1207 个 HTTP 操作、1201 个路径；按 Swagger 标签列出。
+共 1229 个 HTTP 操作、1223 个路径；按 Swagger 标签列出。
 
 以 `HTTP 方法 + 路径` 定位接口；operationId 用于检索。
+
+## BI-QA通知（1）
+
+| 方法 | 路径 | operationId | 摘要 |
+|---|---|---|---|
+| POST | [`/api/v1/appIndicator/qaNotice/summary`](domains/bi-qa-5ab5aab3.md#op-061a458b46f5) | summaryUsingPOST | 按时间、院区、科室查询并智能汇总QA通知（同科室同类问题至少2条） |
 
 ## DVE回调接口（1）
 
@@ -55,7 +61,7 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/executesql`](domains/sql-ce395637.md#op-a99c30089c5a) | executeUsingPOST | :SQL执行 |
+| POST | [`/api/v1/executesql`](domains/sql-ce395637.md#op-a99c30089c5a) | executeUsingPOST_1 | :SQL执行 |
 | GET | [`/api/v1/getDevelopFlag`](domains/sql-ce395637.md#op-5f02fdc2e674) | getDevelopFlagUsingGET | 获取develop标志 |
 | POST | [`/api/v1/getIndicatorById/{id}`](domains/sql-ce395637.md#op-17836e8756cd) | getIndicatorByIdUsingPOST | :查询指标明细 |
 
@@ -63,7 +69,7 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v2/executesql`](domains/sql-sql-396789e8.md#op-416805332c3d) | executeUsingPOST_1 | :SQL执行 |
+| POST | [`/api/v2/executesql`](domains/sql-sql-396789e8.md#op-416805332c3d) | executeUsingPOST_2 | :SQL执行 |
 
 ## X（52）
 
@@ -113,14 +119,14 @@
 | GET | [`/api/v1/appIndicator/appDeliverMenuProgress/get/{id}`](domains/x-c032adc1.md#op-9c84c0217f26) | dv_244 | dv:获取单个信息 |
 | POST | [`/api/v1/appIndicator/appDeliverMenuProgress/list`](domains/x-c032adc1.md#op-7f11fa5c5cc1) | dv_245 | dv:分页查询 |
 | POST | [`/api/v1/appIndicator/appDeliverMenuProgress/save`](domains/x-c032adc1.md#op-2c9500e37654) | dv_246 | dv:保存 |
-| POST | [`/api/v1/appQiDeptValueM/delete/{ids}`](domains/x-c032adc1.md#op-d245eff8c82d) | dv_395 | dv:删除 |
-| GET | [`/api/v1/appQiDeptValueM/get/{id}`](domains/x-c032adc1.md#op-82b961e434f5) | dv_396 | dv:获取单个信息 |
-| POST | [`/api/v1/appQiDeptValueM/list`](domains/x-c032adc1.md#op-179b54021d14) | dv_397 | dv:分页查询 |
-| POST | [`/api/v1/appQiDeptValueM/save`](domains/x-c032adc1.md#op-51f50675f8d7) | dv_398 | dv:保存 |
-| POST | [`/api/v1/appQiHospitalValueM/delete/{ids}`](domains/x-c032adc1.md#op-1cf3b2de30ac) | dv_400 | dv:删除 |
-| GET | [`/api/v1/appQiHospitalValueM/get/{id}`](domains/x-c032adc1.md#op-f175e015a63b) | dv_401 | dv:获取单个信息 |
-| POST | [`/api/v1/appQiHospitalValueM/list`](domains/x-c032adc1.md#op-ffa24035d62c) | dv_402 | dv:分页查询 |
-| POST | [`/api/v1/appQiHospitalValueM/save`](domains/x-c032adc1.md#op-f44b5c212faf) | dv_403 | dv:保存 |
+| POST | [`/api/v1/appQiDeptValueM/delete/{ids}`](domains/x-c032adc1.md#op-d245eff8c82d) | dv_392 | dv:删除 |
+| GET | [`/api/v1/appQiDeptValueM/get/{id}`](domains/x-c032adc1.md#op-82b961e434f5) | dv_393 | dv:获取单个信息 |
+| POST | [`/api/v1/appQiDeptValueM/list`](domains/x-c032adc1.md#op-179b54021d14) | dv_394 | dv:分页查询 |
+| POST | [`/api/v1/appQiDeptValueM/save`](domains/x-c032adc1.md#op-51f50675f8d7) | dv_395 | dv:保存 |
+| POST | [`/api/v1/appQiHospitalValueM/delete/{ids}`](domains/x-c032adc1.md#op-1cf3b2de30ac) | dv_397 | dv:删除 |
+| GET | [`/api/v1/appQiHospitalValueM/get/{id}`](domains/x-c032adc1.md#op-f175e015a63b) | dv_398 | dv:获取单个信息 |
+| POST | [`/api/v1/appQiHospitalValueM/list`](domains/x-c032adc1.md#op-ffa24035d62c) | dv_399 | dv:分页查询 |
+| POST | [`/api/v1/appQiHospitalValueM/save`](domains/x-c032adc1.md#op-f44b5c212faf) | dv_400 | dv:保存 |
 
 ## ads层处理接口（34）
 
@@ -165,7 +171,7 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| GET | [`/api/v1/appIndicator/dimHandler/delete/{id}`](domains/dim-06eb7b39.md#op-2e8aa04c101e) | getByIdUsingGET_9 | 删除DWD表子节点 |
+| GET | [`/api/v1/appIndicator/dimHandler/delete/{id}`](domains/dim-06eb7b39.md#op-2e8aa04c101e) | getByIdUsingGET_10 | 删除DWD表子节点 |
 | GET | [`/api/v1/appIndicator/dimHandler/deleteColumn`](domains/dim-06eb7b39.md#op-b3e466b7ead5) | deleteColumnUsingGET_1 | 删除列 |
 | GET | [`/api/v1/appIndicator/dimHandler/deleteTable`](domains/dim-06eb7b39.md#op-132c20969170) | deleteTableUsingGET_1 | 删除表 |
 | GET | [`/api/v1/appIndicator/dimHandler/getHdwFromTable`](domains/dim-06eb7b39.md#op-115537423d78) | getTableAndCaliberPublicUsingGET_2 | 查询表，1hdw、2temp&dim&caliberPublic |
@@ -320,7 +326,7 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| GET | [`/api/v1/appIndicator/deliver/healthcheck`](domains/tag-cf774870.md#op-deab776f9daf) | dv_442 | dv:应用检测URL |
+| GET | [`/api/v1/appIndicator/deliver/healthcheck`](domains/tag-cf774870.md#op-deab776f9daf) | dv_439 | dv:应用检测URL |
 | POST | [`/api/v1/appIndicator/deliver/indicator/addIndicator`](domains/tag-cf774870.md#op-2f314c3f446d) | dv_220 | dv:指标调研增加指标 |
 | POST | [`/api/v1/appIndicator/deliver/indicator/debug/listAll`](domains/tag-cf774870.md#op-35d68c1d4183) | dv_221 | dv:获取指标调试列表 |
 | GET | [`/api/v1/appIndicator/deliver/indicator/export`](domains/tag-cf774870.md#op-fa55d0a7ea58) | dv_226 | dv:指标调研列表导出 |
@@ -334,7 +340,7 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/ping`](domains/v3-b5d00120.md#op-fa9e19563eb6) | dv_443 | dv:探针-通道连通性检查 |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/ping`](domains/v3-b5d00120.md#op-fa9e19563eb6) | dv_440 | dv:探针-通道连通性检查 |
 
 ## 交付引导V4-Dashboard（6）
 
@@ -347,21 +353,25 @@
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/dashboard/stage-grid`](domains/v4-dashboard-05e4e078.md#op-6c4e252fc77a) | dvGrid | dvGrid:交付阶段网格计数（chips 单专业口径） |
 | POST | [`/api/v1/appIndicator/v3/deliverGuide/dashboard/stage-grid-batch`](domains/v4-dashboard-05e4e078.md#op-838fa5dd420f) | dvGrid_1 | dvGrid:交付阶段网格计数·按专业集合（左树一/二级菜单） |
 
-## 交付引导V4-一键试算（11）
+## 交付引导V4-一键试算（15）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/survey/skip-public`](domains/v4-15d56920.md#op-ad433dd8a23a) | dvTrial_5 | dvTrial:跳过调研·按公版补齐（reportIds 范围，空数组拒绝） |
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-fix/to-adjust`](domains/v4-15d56920.md#op-8206f2959372) | dvTrial_9 | dvTrial:转调整（来源④：试算质控） |
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs`](domains/v4-15d56920.md#op-63aab6810a47) | dvTrial_7 | dvTrial:触发一键试算（⭐ 立即返 runId；caliberCodes 空=全部，单元素=单指标） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/survey/skip-public`](domains/v4-15d56920.md#op-ad433dd8a23a) | dvTrial_5 | dvTrial:跳过调研·按公版补齐（sysCode + reportIds 范围，空数组拒绝） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/survey/skip-public/preview`](domains/v4-15d56920.md#op-6f61cba850b9) | dvTrial_6 | dvTrial:跳过调研·预览范围统计（只读，不写库） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-fix/to-adjust`](domains/v4-15d56920.md#op-8206f2959372) | dvTrial_12 | dvTrial:转调整（来源④：试算质控） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs`](domains/v4-15d56920.md#op-63aab6810a47) | dvTrial_8 | dvTrial:触发一键试算（⭐ 立即返 runId；caliberCodes 空=全部，单元素=单指标） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs-active`](domains/v4-15d56920.md#op-9e3e95f144a9) | dvTrial_1 | dvTrial:查询进行中的批量试算批次（批量互斥限流） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/df-callback`](domains/v4-15d56920.md#op-2e189e71b20c) | dvTrial_2 | dvTrial:DF 试算完成回调·旧 GET 形态（过渡期保留；只带 runId，回拉后收口 done） |
 | POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/df-callback`](domains/v4-15d56920.md#op-5e8e52286133) | dvTrial_3 | dvTrial:DF 试算完成回调（POST 全量结果；解析落库 B 段，编排线程收口 done） |
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/qc/fix`](domains/v4-15d56920.md#op-0a4a88ccae8b) | dvTrial_8 | dvTrial:一键处置（仅一次机会；本期 Mock 适配器，回参 fixAdapter） |
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/queue`](domains/v4-15d56920.md#op-381b787a1c30) | dvTrial_6 | dvTrial:触发产品级试算队列（⭐ 立即返 queueId；产品下可交付专业逐个串行试算） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/qc/dispose`](domains/v4-15d56920.md#op-de7a84f07cce) | dvTrial_14 | dvTrial:一键处置（V2 别名 POST /trial-runs/qc/dispose） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/qc/fix`](domains/v4-15d56920.md#op-0a4a88ccae8b) | dvTrial_9 | dvTrial:一键处置（仅一次机会；本期 Mock 适配器，回参 fixAdapter） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/qc/fix-detail`](domains/v4-15d56920.md#op-e88dc555fe91) | dvTrial_10 | dvTrial:处置明细（POST，body {indIds}） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/qc/fix-progress`](domains/v4-15d56920.md#op-dfa05385f5dd) | dvTrial_11 | dvTrial:处置进度轮询（POST，唯一落库入口） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/queue`](domains/v4-15d56920.md#op-381b787a1c30) | dvTrial_7 | dvTrial:触发产品级试算队列（⭐ 立即返 queueId；产品下可交付专业逐个串行试算） |
 | POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/{id}/abort`](domains/v4-15d56920.md#op-291976cc702b) | dvTrial | dvTrial:暂停本专业试算（批次置 aborted=试算未完成（人工停止）） |
 | POST | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/{id}/df-refresh`](domains/v4-15d56920.md#op-e511f7692b5e) | dvTrial_4 | dvTrial:只重拉 DF（已下线，恒返回 NOT_IMPLEMENTED） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/{id}/progress`](domains/v4-15d56920.md#op-0e1b254cc4bf) | dvTrial_10 | dvTrial:试算执行进度轮询（DF 调度步骤/进度/状态；只读探针零写入） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/{id}/progress`](domains/v4-15d56920.md#op-0e1b254cc4bf) | dvTrial_13 | dvTrial:试算执行进度轮询（DF 调度步骤/进度/状态；只读探针零写入） |
 
 ## 交付引导V4-写接口（20）
 
@@ -380,7 +390,7 @@
 | POST | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/reconfirm`](domains/v4-770115ef.md#op-5a147f6fde78) | dvWrite_10 | dvWrite:回退后口径重新确认 → 清 hosp_reject → 回核对 |
 | POST | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/registrations`](domains/v4-770115ef.md#op-609d25638c08) | dvWrite_12 | dvWrite:登记动作（R-8 互斥状态机；冲突返回 CONFLICT。type=fill 可带 frequency/note 落补录详情，fill_config 登记后单独修改） |
 | POST | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/sys-compare/refresh`](domains/v4-770115ef.md#op-487b12e78b28) | dvWrite_11 | dvWrite:刷新指标级系统接入快照（调 DF；Tab 切换触发） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/sys-compare/snapshot`](domains/v4-770115ef.md#op-183da432fdcc) | dvRead_38 | dvRead:读取指标级系统快照（不调 DF，首屏渲染用） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/sys-compare/snapshot`](domains/v4-770115ef.md#op-183da432fdcc) | dvRead_42 | dvRead:读取指标级系统快照（不调 DF，首屏渲染用） |
 | POST | [`/api/v1/appIndicator/v3/deliverGuide/materials`](domains/v4-770115ef.md#op-c1f36a74020e) | dvWrite_1 | dvWrite:材料上传登记 |
 | DELETE | [`/api/v1/appIndicator/v3/deliverGuide/materials/{id}`](domains/v4-770115ef.md#op-d63697d9f778) | dvWrite_14 | dvWrite:材料删除 |
 | POST | [`/api/v1/appIndicator/v3/deliverGuide/owner/batch`](domains/v4-770115ef.md#op-11138905388c) | dvWrite_8 | dvWrite:批量分配责任人（⭐ 不勾选=不修改） |
@@ -388,48 +398,58 @@
 | POST | [`/api/v1/appIndicator/v3/deliverGuide/reconcile/{id}/hospital-confirm`](domains/v4-770115ef.md#op-2a3f974e8a5a) | dvWrite_3 | dvWrite:医院确认（认可收口 / 不认可差异登记→回退） |
 | PUT | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}/owner`](domains/v4-770115ef.md#op-0132ecd302fa) | dvWrite_16 | dvWrite:专业级责任人默认值（depts/hosps/impls） |
 
-## 交付引导V4-读接口（38）
+## 交付引导V4-菜单状态刷新（1）
+
+| 方法 | 路径 | operationId | 摘要 |
+|---|---|---|---|
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/menu/refresh-state`](domains/v4-bd0c596a.md#op-cd343fe555ea) | dvMenuRefresh | dvMenuRefresh:菜单状态刷新（dryRun=true 预览 / false 执行）。执行时先软删消失与禁用专业的指标（已上线跳过），再全量覆盖菜单表 |
+
+## 交付引导V4-读接口（42）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/biz-systems`](domains/v4-ecdc8965.md#op-b3f9db1b0aba) | dvRead_10 | dvRead:系统接入台账只读列表（物化快照 + synced_at） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/caliber-trace/export`](domains/v4-ecdc8965.md#op-42982d02f3fe) | dvRead_35 | dvRead:口径追溯导出（.xlsx；一指标一行；标签前置 + 四端SQL） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/dicts`](domains/v4-ecdc8965.md#op-433675ff1108) | dvRead_1 | dvRead:字典下发（反馈两态/差异三档/处置路径/口径类型三态等） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators`](domains/v4-ecdc8965.md#op-7001aaddaf7a) | dvRead_5 | dvRead:指标清单（⭐ 取口径三条件：report_id+sys_code+is_del=0；reportId 仅在带 gridKey 的总览下钻场景可空） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/export`](domains/v4-ecdc8965.md#op-d0841ef116f9) | dvRead_33 | dvRead:调研清单导出（.xlsx；reportId 空=全部专业全部指标；gridKey=七格状态） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/export`](domains/v4-ecdc8965.md#op-d0841ef116f9) | dvRead_36 | dvRead:调研清单导出（.xlsx；reportIds=左树范围；reportId 空=全部专业全部指标；gridKey=七格状态） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/live`](domains/v4-ecdc8965.md#op-faa7eefcfc98) | dvRead_11 | dvRead:未物化口径只读详情（现网投影：六键/成员/公式；零写入） |
 | POST | [`/api/v1/appIndicator/v3/deliverGuide/indicators/page`](domains/v4-ecdc8965.md#op-f9cf041bbd59) | dvRead_6 | dvRead:指标清单·按专业集合分页（左树一/二级菜单；返回 {rows,total,page,pageSize}） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}`](domains/v4-ecdc8965.md#op-d409ea773b34) | dvRead_2 | dvRead:指标详情聚合（成员/确认单元树/派生值） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/change-log`](domains/v4-ecdc8965.md#op-96d8276a93e5) | dvRead | dvRead:口径变更记录 |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/link-probe`](domains/v4-ecdc8965.md#op-905cd4f10361) | dvRead_9 | dvRead:页面排查表（三层+成员聚合+问题段；四端列纯文本） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/policy`](domains/v4-ecdc8965.md#op-f50c50f5143d) | dvRead_3 | dvRead:指标发文/标签元数据（读库缓存 + 后台补拉） |
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/policy/refresh`](domains/v4-ecdc8965.md#op-4e3a34a364da) | dvRead_18 | dvRead:刷新指标发文/标签元数据（同步重拉 DF 并回写库） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/sys-compare`](domains/v4-ecdc8965.md#op-9867fbdbc9bc) | dvRead_26 | dvRead:指标级系统接入对比（DF 回写快照，问记处只读） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/policy/refresh`](domains/v4-ecdc8965.md#op-4e3a34a364da) | dvRead_19 | dvRead:刷新指标发文/标签元数据（同步重拉 DF 并回写库） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/sys-compare`](domains/v4-ecdc8965.md#op-9867fbdbc9bc) | dvRead_28 | dvRead:指标级系统接入对比（DF 回写快照，问记处只读） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/trial`](domains/v4-ecdc8965.md#op-e21ed3bccb2a) | dvRead_4 | dvRead:指标级试算结果（值/分子分母/归因） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/indicators/{id}/trial-latest`](domains/v4-ecdc8965.md#op-62fae74de3b8) | dvRead_7 | dvRead:指标最近一次试算详情（不依赖 runId，与清单 _trialStatus 同源） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/labor/export`](domains/v4-ecdc8965.md#op-0a39fbd5a88d) | dvRead_34 | dvRead:落地分工导出（.xlsx；scope=all 全部 / hosp 仅医院侧②） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/labor/export`](domains/v4-ecdc8965.md#op-0a39fbd5a88d) | dvRead_37 | dvRead:落地分工导出（.xlsx；scope=all 全部 / hosp 仅医院侧②） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/materials`](domains/v4-ecdc8965.md#op-3a0b8874b5a8) | dvRead_12 | dvRead:指标材料列表（T-10：医院确认弹层读回不认可证据等） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/reconcile`](domains/v4-ecdc8965.md#op-d1134ef9ff0c) | dvRead_13 | dvRead:核对清单（两态+指标结果异常计数） |
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/reconcile/by-reports`](domains/v4-ecdc8965.md#op-8d7a837c7a5a) | dvRead_14 | dvRead:核对清单·按专业集合（左树一/二级菜单） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/reconcile/export`](domains/v4-ecdc8965.md#op-bdeeefbb8877) | dvRead_35 | dvRead:核对清单导出 · 医院确认清单（.xlsx；reportIds 空=全部专业；filter=pending/confirmed/abnormal） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/reconcile/values`](domains/v4-ecdc8965.md#op-48f28e730489) | dvRead_16 | dvRead:核对实时指标值（日期/院区/科室实时取数；行集与 /reconcile 同源；只读不落库） |
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/reconcile/values-by-reports`](domains/v4-ecdc8965.md#op-b4b0baf3b555) | dvRead_17 | dvRead:核对实时指标值·按专业集合（左树一/二级菜单） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/reconcile/{id}/detail`](domains/v4-ecdc8965.md#op-6d4438aa9b52) | dvRead_15 | dvRead:核对明细下钻（⭐ A6：对接现网下钻配置 + 复合指标分子切换；周期=页面入参） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/script-queue`](domains/v4-ecdc8965.md#op-63807d0b391b) | dvRead_19 | dvRead:待调整脚本队列（⭐ 与 /dashboard 同源，供独立弹层） |
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/script-queue/by-reports`](domains/v4-ecdc8965.md#op-e4fdf0caf73b) | dvRead_20 | dvRead:待调整脚本队列·按专业集合（左树一/二级菜单） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/script-queue/export`](domains/v4-ecdc8965.md#op-aa03bb9e051a) | dvRead_36 | dvRead:待调整脚本清单导出（.xlsx；reportIds 空=全局口径，landing=差异定位筛选） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/skeleton`](domains/v4-ecdc8965.md#op-6a46cfbd752c) | dvRead_21 | dvRead:骨架状态 |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/specialties`](domains/v4-ecdc8965.md#op-a2a045e62eee) | dvRead_22 | dvRead:专业列表（左树+范围确认） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}`](domains/v4-ecdc8965.md#op-86ff475a6d54) | dvRead_23 | dvRead:范围确认详情（双段键 sysCode+reportId） |
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}`](domains/v4-ecdc8965.md#op-5f8e32e2eca0) | dvRead_32 | dvRead:范围确认更新（含 bulk_fill 门禁） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}/owner`](domains/v4-ecdc8965.md#op-f46a452d76cc) | dvRead_24 | dvRead:专业级责任人默认回显（责任人分配弹窗） |
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}/sync`](domains/v4-ecdc8965.md#op-34f3643bb4ef) | dvRead_25 | dvRead:增量同步物化（异步受理：插入+软删+跳过，逐条提交） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/metadata-sync/batches`](domains/v4-ecdc8965.md#op-5d75f61040c1) | dvRead_26 | dvRead:元数据同步批量受理（逐专业初始化+发文标签全量同步） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/metadata-sync/batches/progress`](domains/v4-ecdc8965.md#op-04f88186718d) | dvRead_13 | dvRead:元数据同步批次进度 |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/reconcile`](domains/v4-ecdc8965.md#op-d1134ef9ff0c) | dvRead_14 | dvRead:核对清单（两态+指标结果异常计数） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/reconcile/by-reports`](domains/v4-ecdc8965.md#op-8d7a837c7a5a) | dvRead_15 | dvRead:核对清单·按专业集合（左树一/二级菜单） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/reconcile/export`](domains/v4-ecdc8965.md#op-bdeeefbb8877) | dvRead_38 | dvRead:核对清单导出 · 医院确认清单（.xlsx；reportIds 空=全部专业；filter=pending/confirmed/abnormal） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/reconcile/values`](domains/v4-ecdc8965.md#op-48f28e730489) | dvRead_17 | dvRead:核对实时指标值（日期/院区/科室实时取数；行集与 /reconcile 同源；只读不落库） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/reconcile/values-by-reports`](domains/v4-ecdc8965.md#op-b4b0baf3b555) | dvRead_18 | dvRead:核对实时指标值·按专业集合（左树一/二级菜单） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/reconcile/{id}/detail`](domains/v4-ecdc8965.md#op-6d4438aa9b52) | dvRead_16 | dvRead:核对明细口径目录（⭐ 2026-12-22 方案 A：只回口径可达性，不执行下钻 SQL；明细行由前端画布接口 /dvDataModel/cal 直取） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/script-queue`](domains/v4-ecdc8965.md#op-63807d0b391b) | dvRead_20 | dvRead:待调整脚本队列（⭐ 与 /dashboard 同源，供独立弹层） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/script-queue/by-reports`](domains/v4-ecdc8965.md#op-e4fdf0caf73b) | dvRead_21 | dvRead:待调整脚本队列·按专业集合（左树一/二级菜单） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/script-queue/export`](domains/v4-ecdc8965.md#op-aa03bb9e051a) | dvRead_39 | dvRead:待调整脚本清单导出（.xlsx；reportIds 空=全局口径，landing=差异定位筛选） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/skeleton`](domains/v4-ecdc8965.md#op-6a46cfbd752c) | dvRead_22 | dvRead:骨架状态 |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/specialties`](domains/v4-ecdc8965.md#op-a2a045e62eee) | dvRead_23 | dvRead:专业列表（左树+范围确认） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}`](domains/v4-ecdc8965.md#op-86ff475a6d54) | dvRead_24 | dvRead:范围确认详情（双段键 sysCode+reportId） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}`](domains/v4-ecdc8965.md#op-5f8e32e2eca0) | dvRead_34 | dvRead:范围确认更新（含 bulk_fill 门禁） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}/owner`](domains/v4-ecdc8965.md#op-f46a452d76cc) | dvRead_25 | dvRead:专业级责任人默认回显（责任人分配弹窗） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}/sync`](domains/v4-ecdc8965.md#op-34f3643bb4ef) | dvRead_27 | dvRead:增量同步物化（异步受理：插入+软删+跳过，逐条提交） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}/trial-latest`](domains/v4-ecdc8965.md#op-9fc83adbc891) | dvRead_8 | dvRead:专业最近一次试算批次（不依赖 sessionStorage；无批次返回 data=null） |
-| POST | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}/undeliver`](domains/v4-ecdc8965.md#op-f55124146d7a) | dvRead_30 | dvRead:未开展/不交付：级联软删已物化指标并置 skip（已上线跳过） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-results/export`](domains/v4-ecdc8965.md#op-ace005172174) | dvRead_37 | dvRead:试算清单导出（.xlsx；一指标一行，列对齐产品「试算结果记录表」；可按试算状态筛） |
+| POST | [`/api/v1/appIndicator/v3/deliverGuide/specialties/{sysCode}/{reportId}/undeliver`](domains/v4-ecdc8965.md#op-f55124146d7a) | dvRead_32 | dvRead:未开展/不交付：级联软删已物化指标并置 skip（已上线跳过） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/task-check/export`](domains/v4-ecdc8965.md#op-b18e1fdf3cdb) | dvRead_40 | dvRead:任务清单导出（.xlsx；一指标一行；问题归因 + 四端SQL） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-results/export`](domains/v4-ecdc8965.md#op-ace005172174) | dvRead_41 | dvRead:试算清单导出（.xlsx；一指标一行，列对齐产品「试算结果记录表」；可按试算状态筛） |
 | GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs`](domains/v4-ecdc8965.md#op-03625ab3c8ea) | trialRunHistoryUsingGET | 试算历史列表（⭐ 产品定案不提供，返回说明） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/{id}`](domains/v4-ecdc8965.md#op-46bc9fbe78c4) | dvRead_29 | dvRead:试算批次状态（轮询；⭐ 无历史批次列表端点） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/{id}/indicators`](domains/v4-ecdc8965.md#op-f4f059b83bd5) | dvRead_28 | dvRead:批次内指标结果分页（供 TabTrial 列表；status=ok&#124;fail&#124;problem） |
-| GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/{id}/indicators/{indId}`](domains/v4-ecdc8965.md#op-8ac9e7d23750) | dvRead_27 | dvRead:单指标试算详情（值/分子分母/三层排查/四端明细/链路问题） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/{id}`](domains/v4-ecdc8965.md#op-46bc9fbe78c4) | dvRead_31 | dvRead:试算批次状态（轮询；⭐ 无历史批次列表端点） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/{id}/indicators`](domains/v4-ecdc8965.md#op-f4f059b83bd5) | dvRead_30 | dvRead:批次内指标结果分页（供 TabTrial 列表；status=ok&#124;fail&#124;problem） |
+| GET | [`/api/v1/appIndicator/v3/deliverGuide/trial-runs/{id}/indicators/{indId}`](domains/v4-ecdc8965.md#op-8ac9e7d23750) | dvRead_29 | dvRead:单指标试算详情（值/分子分母/三层排查/四端明细/链路问题） |
 
 ## 交付管理-下钻维度确认（4）
 
@@ -669,15 +689,16 @@
 | POST | [`/api/v1/appIndicator/appDeliverChainConfirmLog/list`](domains/tag-7d832df9.md#op-742dea50b0ba) | dv_176 | dv:分页查询 |
 | POST | [`/api/v1/appIndicator/appDeliverChainConfirmLog/save`](domains/tag-7d832df9.md#op-bde017c16abe) | dv_177 | dv:保存 |
 
-## 全院年度目标值（21）
+## 全院年度目标值（22）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
 | POST | [`/api/v1/appIndicator/appTargetValueY/batchSaveTargetIndicators`](domains/tag-b3752516.md#op-83a5d702c9b1) | batchSaveDomainIndicatorsUsingPOST | 批量新增指标 |
-| POST | [`/api/v1/appIndicator/appTargetValueY/delete/{ids}`](domains/tag-b3752516.md#op-b695d9b393f4) | deleteUsingPOST_10 | 删除 |
+| POST | [`/api/v1/appIndicator/appTargetValueY/delete/{ids}`](domains/tag-b3752516.md#op-b695d9b393f4) | deleteUsingPOST_11 | 删除 |
 | POST | [`/api/v1/appIndicator/appTargetValueY/deleteTargetValue`](domains/tag-b3752516.md#op-c8940fef80af) | deleteTargetValueUsingPOST | 删除指标目标值 |
 | POST | [`/api/v1/appIndicator/appTargetValueY/downLoad/data`](domains/tag-b3752516.md#op-43124f23c833) | downloadUsingPOST | 导出 |
-| GET | [`/api/v1/appIndicator/appTargetValueY/get/{id}`](domains/tag-b3752516.md#op-beebbb227b99) | getByIdUsingGET_8 | 获取单个信息 |
+| GET | [`/api/v1/appIndicator/appTargetValueY/get/{id}`](domains/tag-b3752516.md#op-beebbb227b99) | getByIdUsingGET_9 | 获取单个信息 |
+| POST | [`/api/v1/appIndicator/appTargetValueY/getAllIndicators`](domains/tag-b3752516.md#op-a5afdd6867c4) | getAllIndicatorsUsingPOST | 查询全部可选目标指标，标识已选指标 |
 | GET | [`/api/v1/appIndicator/appTargetValueY/getDimMapping/{type}`](domains/tag-b3752516.md#op-5723941a67e5) | getIndicatorListNewUsingGET | 获取目标值设置维度 |
 | POST | [`/api/v1/appIndicator/appTargetValueY/getIndicatorList`](domains/tag-b3752516.md#op-dfda31414a84) | getIndicatorListUsingPOST_1 | 查询指标列表 |
 | POST | [`/api/v1/appIndicator/appTargetValueY/getIndicatorListByBusiDomain`](domains/tag-b3752516.md#op-b390dcc074b7) | getIndicatorListByBusiDomainUsingPOST_2 | 根据业务域查询指标列表，标识已选指标 |
@@ -688,7 +709,7 @@
 | POST | [`/api/v1/appIndicator/appTargetValueY/getIndicatorTargetListReport`](domains/tag-b3752516.md#op-09e9d33d1261) | getIndicatorTargetListReportUsingPOST_1 | 查询指标目标值年报 |
 | POST | [`/api/v1/appIndicator/appTargetValueY/getIndicatorTargetListReportNew`](domains/tag-b3752516.md#op-40a185f2a3f1) | getIndicatorTargetListReportNewUsingPOST | 目标总览new |
 | POST | [`/api/v1/appIndicator/appTargetValueY/list`](domains/tag-b3752516.md#op-aeb61e041d26) | pageListUsingPOST_12 | 分页查询 |
-| POST | [`/api/v1/appIndicator/appTargetValueY/save`](domains/tag-b3752516.md#op-6857346a488c) | saveUsingPOST_16 | 保存 |
+| POST | [`/api/v1/appIndicator/appTargetValueY/save`](domains/tag-b3752516.md#op-6857346a488c) | saveUsingPOST_17 | 保存 |
 | POST | [`/api/v1/appIndicator/appTargetValueY/saveTargetIndicators`](domains/tag-b3752516.md#op-36de37b1f5a6) | saveTargetIndicatorsUsingPOST | 新增指标 |
 | POST | [`/api/v1/appIndicator/appTargetValueY/saveTargetValue`](domains/tag-b3752516.md#op-b529fd01f47f) | saveTargetValueUsingPOST_2 | 保存指标目标值 |
 | POST | [`/api/v1/appIndicator/appTargetValueY/saveTargetValues`](domains/tag-b3752516.md#op-1d36cda43ff6) | saveTargetValuesUsingPOST | 批量导入目标值 |
@@ -834,16 +855,16 @@
 | GET | [`/api/v1/appIndicator/dimHospital/findDoctorInfoByDoctorNo`](domains/tag-59e17571.md#op-56b548e069c2) | findDoctorInfoByDoctorNoUsingGET | 根据医生工号获取医生信息 |
 | POST | [`/api/v1/appIndicator/dimHospital/findMobileDetailDept`](domains/tag-59e17571.md#op-e55b2765fb14) | findMobileDetailDeptUsingPOST | 查询移动端明细科室 |
 | POST | [`/api/v1/appIndicator/dimHospital/findMobileDetailDeptByLeveDeptKey`](domains/tag-59e17571.md#op-5fdc21ef17d3) | findMobileDetailDeptByLeveDeptKeyUsingPOST |  查询移动端明细科室基于各层级科室key |
-| GET | [`/api/v1/appIndicator/dimHospital/list`](domains/tag-59e17571.md#op-a0da1ada4df8) | dv_444 | dv:查询所有医院 |
+| GET | [`/api/v1/appIndicator/dimHospital/list`](domains/tag-59e17571.md#op-a0da1ada4df8) | dv_441 | dv:查询所有医院 |
 | GET | [`/api/v1/appIndicator/dimHospital/queryAllDeptlist`](domains/tag-59e17571.md#op-9fe04940a700) | queryAllDeptlistUsingGET | 查询所有科室 |
 | GET | [`/api/v1/appIndicator/dimHospital/queryBdBoardDeptByUser`](domains/tag-59e17571.md#op-41515694507c) | queryBdBoardDeptByUserUsingGET | 北大看板定制用户科室查询 |
 | POST | [`/api/v1/appIndicator/dimHospital/queryDeptByDeptNos`](domains/tag-59e17571.md#op-f0edc087d4a0) | queryDeptByDeptNosUsingPOST | 跟据deptNo查询查科室key |
-| GET | [`/api/v1/appIndicator/dimHospital/queryDeptByUser`](domains/tag-59e17571.md#op-d8019497af23) | dv_445 | dv:查询用户科室信息 |
+| GET | [`/api/v1/appIndicator/dimHospital/queryDeptByUser`](domains/tag-59e17571.md#op-d8019497af23) | dv_442 | dv:查询用户科室信息 |
 | GET | [`/api/v1/appIndicator/dimHospital/queryDeptListByHospitalAndScope`](domains/tag-59e17571.md#op-a55760153ac2) | queryDeptListByHospitalAndScopeUsingGET | 查询用户所有科室 |
-| GET | [`/api/v1/appIndicator/dimHospital/queryDeptlist`](domains/tag-59e17571.md#op-d6378ed048c4) | dv_446 | dv:查询用户所有科室 |
+| GET | [`/api/v1/appIndicator/dimHospital/queryDeptlist`](domains/tag-59e17571.md#op-d6378ed048c4) | dv_443 | dv:查询用户所有科室 |
 | POST | [`/api/v1/appIndicator/dimHospital/queryHospitalByNo`](domains/tag-59e17571.md#op-7e927438f574) | queryHospitalByNoUsingPOST | 根据院区代码查询院区信息 |
 | POST | [`/api/v1/appIndicator/dimHospital/queryHospitalByOrgNos`](domains/tag-59e17571.md#op-ab5a15eb6d2b) | queryHospitalByOrgNosUsingPOST | 根据机构代码查询院区信息 |
-| GET | [`/api/v1/appIndicator/dimHospital/queryHospitalByUser`](domains/tag-59e17571.md#op-17b8ac668697) | dv_447 | dv:查询用户院区信息 |
+| GET | [`/api/v1/appIndicator/dimHospital/queryHospitalByUser`](domains/tag-59e17571.md#op-17b8ac668697) | dv_444 | dv:查询用户院区信息 |
 | GET | [`/api/v1/appIndicator/dimHospital/queryHospitalList`](domains/tag-59e17571.md#op-09c9df02f996) | queryHospitalListUsingGET | 查询院区信息 |
 | GET | [`/api/v1/appIndicator/dimHospital/queryHospitalListByScopeKey`](domains/tag-59e17571.md#op-d540903f93cf) | queryHospitalListByScopeKeyUsingGET | 查询院区信息 |
 | GET | [`/api/v1/appIndicator/dimHospital/queryHospitalScopeList`](domains/tag-59e17571.md#op-780f0a9f2562) | queryHospitalScopeListUsingGET | 查询机构信息 |
@@ -856,7 +877,7 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appQiDeptValueY/list`](domains/tag-4410315d.md#op-82c96b1d4c54) | dv_399 | dv:分页查询 |
+| POST | [`/api/v1/appIndicator/appQiDeptValueY/list`](domains/tag-4410315d.md#op-82c96b1d4c54) | dv_396 | dv:分页查询 |
 | GET | [`/api/v1/appIndicator/appQiDeptValueY/queryUserRoleIndicator`](domains/tag-4410315d.md#op-ed382ef11bf0) | queryUserRoleIndicatorUsingGET | 查询用户角色下的指标 |
 
 ## 即时分析-工具（4）
@@ -916,7 +937,7 @@
 | GET | [`/api/v1/appIndicator/appCaliber/common/generateMultiIndicatorDescByIndicatorId`](domains/tag-fc8584b3.md#op-5ab9b2a51cdd) | generateMultiIndicatorDescByIndicatorIdUsingGET | generateMultiIndicatorDescByIndicatorId |
 | GET | [`/api/v1/appIndicator/appCaliber/common/getColumns`](domains/tag-fc8584b3.md#op-e4aef3d3bcea) | getColumnsUsingGET | 查询表字段信息 |
 | GET | [`/api/v1/appIndicator/appCaliber/common/getDimDataByDimKey`](domains/tag-fc8584b3.md#op-af834489077f) | getDimDataByDimKeyUsingGET | 根据维度字典获取维度数据,tableType 0:维度表  1:其他表 |
-| GET | [`/api/v1/appIndicator/appCaliber/common/getDimTableData`](domains/tag-fc8584b3.md#op-63968c04fd39) | dv_441 | dv:根据维度表获取维度数据 |
+| GET | [`/api/v1/appIndicator/appCaliber/common/getDimTableData`](domains/tag-fc8584b3.md#op-63968c04fd39) | dv_438 | dv:根据维度表获取维度数据 |
 | GET | [`/api/v1/appIndicator/appCaliber/common/getMaxValue`](domains/tag-fc8584b3.md#op-cb62f167ed9c) | getMaxValueUsingGET | 查询表中指定字段的最大值 |
 | GET | [`/api/v1/appIndicator/appCaliber/common/getOrganizationList`](domains/tag-fc8584b3.md#op-026b40651991) | listUsingGET | 查询所有医院 |
 | GET | [`/api/v1/appIndicator/appCaliber/common/getRecentlyTable`](domains/tag-fc8584b3.md#op-6b026976d01f) | getRecentlyTableUsingGET | 查询最近使用的表 |
@@ -1053,13 +1074,13 @@
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
 | GET | [`/api/v1/appIndicator/appIndicatorTheme/add/indicatorThemeRelation`](domains/tag-222e43ed.md#op-fb6a21576e91) | addIndicatorThemeRelationUsingGET | 批量初始化指标口径和应用域关系 |
-| POST | [`/api/v1/appIndicator/appIndicatorTheme/delete/{ids}`](domains/tag-222e43ed.md#op-bc97688a3b2f) | dv_394 | dv:删除 |
-| GET | [`/api/v1/appIndicator/appIndicatorTheme/get/{id}`](domains/tag-222e43ed.md#op-0162afd86ab1) | getByIdUsingGET_6 | 获取单个信息 |
+| POST | [`/api/v1/appIndicator/appIndicatorTheme/delete/{ids}`](domains/tag-222e43ed.md#op-bc97688a3b2f) | dv_391 | dv:删除 |
+| GET | [`/api/v1/appIndicator/appIndicatorTheme/get/{id}`](domains/tag-222e43ed.md#op-0162afd86ab1) | getByIdUsingGET_7 | 获取单个信息 |
 | POST | [`/api/v1/appIndicator/appIndicatorTheme/getDimSupplementIndicatorListByTheme`](domains/tag-222e43ed.md#op-42e4c607543a) | getDimSupplementIndicatorListByThemeUsingPOST | 根据主题查询补录指标 |
 | POST | [`/api/v1/appIndicator/appIndicatorTheme/getIndicatorListByTheme`](domains/tag-222e43ed.md#op-34b09ec0e85c) | getIndicatorListByThemeUsingPOST | 根据主题查询指标列表 |
 | POST | [`/api/v1/appIndicator/appIndicatorTheme/getIndicatorListByTheme/export`](domains/tag-222e43ed.md#op-e273ba0db7ff) | getIndicatorListByThemeAndExportUsingPOST | 根据主题查询指标列表,然后默认导出选择的指标 |
 | POST | [`/api/v1/appIndicator/appIndicatorTheme/list`](domains/tag-222e43ed.md#op-180e77f0744e) | pageListUsingPOST_8 | 分页查询 |
-| POST | [`/api/v1/appIndicator/appIndicatorTheme/save`](domains/tag-222e43ed.md#op-f8fc1ce27ebf) | saveUsingPOST_11 | 保存 |
+| POST | [`/api/v1/appIndicator/appIndicatorTheme/save`](domains/tag-222e43ed.md#op-f8fc1ce27ebf) | saveUsingPOST_12 | 保存 |
 | POST | [`/api/v1/appIndicator/appIndicatorTheme/saveIndicatorSeqNo`](domains/tag-222e43ed.md#op-084d9583cfae) | saveIndicatorSeqNoUsingPOST | 保存应用指标顺序 |
 | POST | [`/api/v1/appIndicator/appIndicatorTheme/saveThemeIndicator`](domains/tag-222e43ed.md#op-f95e6ac90df1) | saveThemeIndicatorUsingPOST | 保存主题查询指标 |
 
@@ -1207,11 +1228,11 @@
 |---|---|---|---|
 | POST | [`/api/v1/appIndicator/overview/cancelGroup`](domains/tag-3841187c.md#op-0ff48c77a805) | cancelGroupUsingPOST | 取消分组 |
 | POST | [`/api/v1/appIndicator/overview/config/import`](domains/tag-3841187c.md#op-084cf0675e0f) | importConfigUsingPOST | 导入Excel配置 |
-| POST | [`/api/v1/appIndicator/overview/delete`](domains/tag-3841187c.md#op-b367e85e7caf) | deleteUsingPOST_7 | 删除 |
+| POST | [`/api/v1/appIndicator/overview/delete`](domains/tag-3841187c.md#op-b367e85e7caf) | deleteUsingPOST_8 | 删除 |
 | POST | [`/api/v1/appIndicator/overview/getIndicatorInfo`](domains/tag-3841187c.md#op-7366762386e9) | getIndicatorInfoUsingPOST | 获取指标信息 |
 | GET | [`/api/v1/appIndicator/overview/getOverviewIndicatorAndDirConfig/{menuCode}/{themeType}`](domains/tag-3841187c.md#op-622a9b187162) | getOverviewIndicatorAndDirConfigUsingGET | 根据菜单id获取菜单下指标和目录信息 |
 | GET | [`/api/v1/appIndicator/overview/getOverviewIndicatorConfig/{menuCode}/{themeType}`](domains/tag-3841187c.md#op-362f8a0f937e) | getOverviewIndicatorConfigUsingGET | 根据菜单id获取菜单下指标信息 |
-| POST | [`/api/v1/appIndicator/overview/save`](domains/tag-3841187c.md#op-4d22a7a2667b) | saveUsingPOST_10 | 更新 |
+| POST | [`/api/v1/appIndicator/overview/save`](domains/tag-3841187c.md#op-4d22a7a2667b) | saveUsingPOST_11 | 更新 |
 | POST | [`/api/v1/appIndicator/overview/saveGroup`](domains/tag-3841187c.md#op-21ce569319bb) | saveGroupUsingPOST | 保存指标分组 |
 | POST | [`/api/v1/appIndicator/overview/savePlatMenuIndicatorConfig`](domains/tag-3841187c.md#op-81ab381fd844) | savePlatMenuIndicatorConfigUsingPOST | 保存权限平台菜单 |
 | GET | [`/api/v1/appIndicator/overview/systemTheme`](domains/tag-3841187c.md#op-9e3e8c987894) | systemThemeUsingGET | systemTheme |
@@ -1243,15 +1264,19 @@
 | POST | [`/api/v1/appIndicator/frozen/versionCompare/versionValue`](domains/tag-8693ae0e.md#op-52b4461002ee) | dv_345 | dv:查询单个版本值 |
 | GET | [`/api/v1/appIndicator/frozen/versionCompare/versions`](domains/tag-8693ae0e.md#op-70131d5882b4) | dv_346 | dv:查询最近3条备份记录版本元数据 |
 
-## 指标日志查询（5）
+## 指标日志查询（9）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appIndicatorLog/delete/{ids}`](domains/tag-86ae0a25.md#op-8ca8c984dfe7) | dv_382 | dv:删除 |
-| GET | [`/api/v1/appIndicator/appIndicatorLog/get/{id}`](domains/tag-86ae0a25.md#op-e27f4dc28709) | dv_383 | dv:获取单个信息 |
-| POST | [`/api/v1/appIndicator/appIndicatorLog/list`](domains/tag-86ae0a25.md#op-05cb53999fb2) | dv_384 | dv:分页查询 |
+| POST | [`/api/v1/appIndicator/appIndicatorLog/compare`](domains/tag-86ae0a25.md#op-b873af5bf10e) | compareUsingPOST | compare |
+| POST | [`/api/v1/appIndicator/appIndicatorLog/delete/{ids}`](domains/tag-86ae0a25.md#op-8ca8c984dfe7) | deleteUsingPOST_7 | delete |
+| GET | [`/api/v1/appIndicator/appIndicatorLog/get/{id}`](domains/tag-86ae0a25.md#op-e27f4dc28709) | getByIdUsingGET_6 | getById |
+| POST | [`/api/v1/appIndicator/appIndicatorLog/list`](domains/tag-86ae0a25.md#op-05cb53999fb2) | dv_382 | dv:分页查询 |
 | GET | [`/api/v1/appIndicator/appIndicatorLog/queryIndicatorHistoryLog`](domains/tag-86ae0a25.md#op-a3ace3986383) | queryIndicatorHistoryLogUsingGET | 查询指标状态历史 |
-| POST | [`/api/v1/appIndicator/appIndicatorLog/save`](domains/tag-86ae0a25.md#op-88f1cd691c16) | dv_385 | dv:保存 |
+| POST | [`/api/v1/appIndicator/appIndicatorLog/restore/execute`](domains/tag-86ae0a25.md#op-40081a24ddf5) | executeUsingPOST | execute |
+| POST | [`/api/v1/appIndicator/appIndicatorLog/restore/preview`](domains/tag-86ae0a25.md#op-69303396ea7d) | previewUsingPOST | preview |
+| POST | [`/api/v1/appIndicator/appIndicatorLog/save`](domains/tag-86ae0a25.md#op-88f1cd691c16) | saveUsingPOST_10 | save |
+| POST | [`/api/v1/appIndicator/appIndicatorLog/versions`](domains/tag-86ae0a25.md#op-fd17ca314f3b) | versionsUsingPOST | versions |
 
 ## 指标明细下钻（21）
 
@@ -1283,11 +1308,11 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appIndicatorSumWayMapping/delete/{ids}`](domains/tag-982f8f02.md#op-cbe5eb4b896b) | dv_389 | dv:删除 |
-| GET | [`/api/v1/appIndicator/appIndicatorSumWayMapping/get/{id}`](domains/tag-982f8f02.md#op-eda4e34b5fdd) | dv_391 | dv:获取单个信息 |
-| GET | [`/api/v1/appIndicator/appIndicatorSumWayMapping/getAllMappingList`](domains/tag-982f8f02.md#op-706e7928c12d) | dv_390 | dv:查询全部有效映射 |
-| POST | [`/api/v1/appIndicator/appIndicatorSumWayMapping/list`](domains/tag-982f8f02.md#op-d89748eb33b5) | dv_392 | dv:分页查询 |
-| POST | [`/api/v1/appIndicator/appIndicatorSumWayMapping/save`](domains/tag-982f8f02.md#op-5cef73794384) | dv_393 | dv:保存 |
+| POST | [`/api/v1/appIndicator/appIndicatorSumWayMapping/delete/{ids}`](domains/tag-982f8f02.md#op-cbe5eb4b896b) | dv_386 | dv:删除 |
+| GET | [`/api/v1/appIndicator/appIndicatorSumWayMapping/get/{id}`](domains/tag-982f8f02.md#op-eda4e34b5fdd) | dv_388 | dv:获取单个信息 |
+| GET | [`/api/v1/appIndicator/appIndicatorSumWayMapping/getAllMappingList`](domains/tag-982f8f02.md#op-706e7928c12d) | dv_387 | dv:查询全部有效映射 |
+| POST | [`/api/v1/appIndicator/appIndicatorSumWayMapping/list`](domains/tag-982f8f02.md#op-d89748eb33b5) | dv_389 | dv:分页查询 |
+| POST | [`/api/v1/appIndicator/appIndicatorSumWayMapping/save`](domains/tag-982f8f02.md#op-5cef73794384) | dv_390 | dv:保存 |
 
 ## 指标流程管理（14）
 
@@ -1314,7 +1339,7 @@
 |---|---|---|---|
 | POST | [`/api/v1/appIndicator/appIndicatorApplyLog/save`](domains/tag-0ec7cd98.md#op-48e4cbc37601) | dv_358 | dv:保存 |
 
-## 指标管理（55）
+## 指标管理（59）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
@@ -1368,10 +1393,14 @@
 | POST | [`/api/v1/appIndicator/v2/previewSql`](domains/tag-05d741ad.md#op-6d51a3b74ff3) | previewSqlV2UsingPOST | sql预览 |
 | GET | [`/api/v1/appIndicator/v2/queryAtomIndicatorByBusinessCode`](domains/tag-05d741ad.md#op-811d220819ad) | queryAtomIndicatorByBusinessCodeUsingGET | 新指标体系-按指标外码查询指标完整信息(指标+口径定义+口径明细) |
 | GET | [`/api/v1/appIndicator/v2/queryAtomIndicatorList`](domains/tag-05d741ad.md#op-954505405bf3) | queryAtomIndicatorListV2UsingGET | 新指标体系-查询所有原子指标 |
+| POST | [`/api/v1/appIndicator/v2/queryIncrementIndicatorList`](domains/tag-05d741ad.md#op-0fdd3360ce29) | queryIncrementIndicatorListUsingPOST | 新指标体系-按更新时间增量查询管理指标 |
 | GET | [`/api/v1/appIndicator/v2/queryIndicatorDetailByBusinessCode`](domains/tag-05d741ad.md#op-54aa550e93c8) | queryIndicatorDetailByBusinessCodeUsingGET | 新指标体系-按指标外码查询指标详情(基础信息+业务路径+口径定义+口径明细) |
+| POST | [`/api/v1/appIndicator/v2/queryIndicatorDetailList`](domains/tag-05d741ad.md#op-d91dcb321d70) | queryIndicatorDetailListUsingPOST | 新指标体系-按指标外码或指标ID查询指标详情 |
 | POST | [`/api/v1/appIndicator/v2/queryIndicatorList`](domains/tag-05d741ad.md#op-2473220a0a45) | queryIndicatorListV2UsingPOST | 新指标体系-指标列表分页查询 |
 | POST | [`/api/v1/appIndicator/v2/queryIndicatorSimplePageList`](domains/tag-05d741ad.md#op-758d5804e09f) | queryIndicatorSimplePageListV2UsingPOST | 新指标体系-指标精简列表分页查询 |
+| POST | [`/api/v1/appIndicator/v2/queryReconcileIndicatorList`](domains/tag-05d741ad.md#op-e06fcd2b333d) | queryReconcileIndicatorListUsingPOST | 新指标体系-按开始/结束日期增量对账查询指标清单 |
 | POST | [`/api/v1/appIndicator/v2/saveCaliberDetail`](domains/tag-05d741ad.md#op-8f804225d276) | saveCaliberDetailV2UsingPOST | 保存口径明细 |
+| POST | [`/api/v1/appIndicator/v2/saveIndicatorConfig`](domains/tag-05d741ad.md#op-ad384c54be96) | saveIndicatorConfigUsingPOST | saveIndicatorConfig |
 | POST | [`/api/v1/appIndicator/v2/saveIndicatorInfo`](domains/tag-05d741ad.md#op-36f1636927ef) | saveIndicatorInfoV2UsingPOST | 新指标体系-保存指标 |
 
 ## 指标血缘分析（6）
@@ -1582,13 +1611,15 @@
 | POST | [`/api/v1/indicator/sysConfig/update`](domains/tag-9cdf7726.md#op-c3d785d27b83) | updateUsingPOST | 修改参数配置 |
 | GET | [`/api/v1/sys/config/version`](domains/tag-9cdf7726.md#op-ecd2a41ff1e0) | getVersionUsingGET | 版本号 |
 
-## 维度信息管理（16）
+## 维度信息管理（19）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
+| POST | [`/api/v1/appIndicator/appDimMapping/applyImportConfig`](domains/tag-f25293b9.md#op-7c53a6572867) | applyImportConfigUsingPOST | 确认导入维度配置 |
 | POST | [`/api/v1/appIndicator/appDimMapping/delete/{ids}`](domains/tag-f25293b9.md#op-68e06da4680a) | dv_309 | dv:删除 |
 | POST | [`/api/v1/appIndicator/appDimMapping/deleteIndicatorDimLevel`](domains/tag-f25293b9.md#op-91a0e27b643c) | deleteIndicatorDimLevelUsingPOST | 删除下钻维度 |
 | GET | [`/api/v1/appIndicator/appDimMapping/dims`](domains/tag-f25293b9.md#op-1b50a3d6ea18) | getIndicatorDrillDimUsingGET | 获取指标分析维度 |
+| POST | [`/api/v1/appIndicator/appDimMapping/exportConfig`](domains/tag-f25293b9.md#op-b65c352307e7) | exportSelectedConfigUsingPOST | 导出选中的维度配置 |
 | GET | [`/api/v1/appIndicator/appDimMapping/get/{id}`](domains/tag-f25293b9.md#op-6482d7c07644) | dv_311 | dv:获取单个信息 |
 | GET | [`/api/v1/appIndicator/appDimMapping/getByDimTable`](domains/tag-f25293b9.md#op-0bf854300b75) | dv_310 | dv:根据维度表获取维度口径 |
 | POST | [`/api/v1/appIndicator/appDimMapping/getDimExtendColumn`](domains/tag-f25293b9.md#op-2889fdde59e9) | dv_312 | dv:获取维度扩展字段信息 |
@@ -1596,6 +1627,7 @@
 | GET | [`/api/v1/appIndicator/appDimMapping/getDimTableColumnsAndDesc/{tableName}`](domains/tag-f25293b9.md#op-b5d54bf77234) | dv_314 | dv:获取维度表字段及表注释 |
 | GET | [`/api/v1/appIndicator/appDimMapping/getDimTableList`](domains/tag-f25293b9.md#op-988c62e22e94) | dv_315 | dv:获取维度表 |
 | GET | [`/api/v1/appIndicator/appDimMapping/getIndicatorDims`](domains/tag-f25293b9.md#op-0b3cde275c88) | dim | dim:查询指标维度 |
+| POST | [`/api/v1/appIndicator/appDimMapping/importConfig`](domains/tag-f25293b9.md#op-6b552fa4e1f6) | previewImportConfigUsingPOST | 校验维度配置 |
 | POST | [`/api/v1/appIndicator/appDimMapping/list`](domains/tag-f25293b9.md#op-016ef4f3734d) | dv_316 | dv:分页查询 |
 | POST | [`/api/v1/appIndicator/appDimMapping/pageList`](domains/tag-f25293b9.md#op-90b395f803a5) | dv_317 | dv:分页查询2 |
 | POST | [`/api/v1/appIndicator/appDimMapping/save`](domains/tag-f25293b9.md#op-514abcf90a8f) | dv_318 | dv:保存 |
@@ -1607,27 +1639,27 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appSupplementDimValueQ/delete/{ids}`](domains/tag-fe7dcc62.md#op-eb4568041fa0) | dv_431 | dv:删除 |
-| GET | [`/api/v1/appIndicator/appSupplementDimValueQ/get/{id}`](domains/tag-fe7dcc62.md#op-8f74093487ca) | dv_432 | dv:获取单个信息 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueQ/list`](domains/tag-fe7dcc62.md#op-2d1c7055c05a) | dv_433 | dv:分页查询 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueQ/save`](domains/tag-fe7dcc62.md#op-d26b15d3c3b6) | dv_434 | dv:保存 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueQ/delete/{ids}`](domains/tag-fe7dcc62.md#op-eb4568041fa0) | dv_428 | dv:删除 |
+| GET | [`/api/v1/appIndicator/appSupplementDimValueQ/get/{id}`](domains/tag-fe7dcc62.md#op-8f74093487ca) | dv_429 | dv:获取单个信息 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueQ/list`](domains/tag-fe7dcc62.md#op-2d1c7055c05a) | dv_430 | dv:分页查询 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueQ/save`](domains/tag-fe7dcc62.md#op-d26b15d3c3b6) | dv_431 | dv:保存 |
 
 ## 维度年度补录（14）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
 | POST | [`/api/v1/appIndicator/appSupplementDimValueY/cancelAudit`](domains/tag-7de17582.md#op-7e256aa3f79c) | cancelAuditUsingPOST | 撤销审核 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueY/delete/{ids}`](domains/tag-7de17582.md#op-2f9f66ff21da) | dv_439 | dv:删除 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueY/delete/{ids}`](domains/tag-7de17582.md#op-2f9f66ff21da) | dv_436 | dv:删除 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueY/downLoad/exportSupplementCompletionData`](domains/tag-7de17582.md#op-d38672aabdad) | exportSupplementCompletionDataUsingPOST | 导出Excel补录完成情况数据 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueY/downLoad/exportSupplementData`](domains/tag-7de17582.md#op-b274d6b250ab) | exportSupplementDataUsingPOST | 导出Excel补录数据 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueY/getDataAttach`](domains/tag-7de17582.md#op-7d279059f326) | getDataAttachUsingPOST | 查询补录数据的附件 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueY/getDataAttach2`](domains/tag-7de17582.md#op-755f08a2a042) | getDataAttach2UsingPOST | 查询补录数据的附件2-查询时间范围内 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueY/getDetailById`](domains/tag-7de17582.md#op-9bd1527ae6fc) | dv_440 | dv:获取单个信息 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueY/getDetailById`](domains/tag-7de17582.md#op-9bd1527ae6fc) | dv_437 | dv:获取单个信息 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueY/list`](domains/tag-7de17582.md#op-631258150f81) | pageListUsingPOST_11 | 分页查询 |
 | GET | [`/api/v1/appIndicator/appSupplementDimValueY/queryRoleSupplementIndicator`](domains/tag-7de17582.md#op-936fbfebfd74) | queryRoleSupplementIndicatorUsingGET | 查询用户拥有补录角色的指标数据 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueY/querySupplementCompletionDataPageList`](domains/tag-7de17582.md#op-35a1d388bed9) | querySupplementCompletionDataPageListUsingPOST | 查询角色补录完成情况分页 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueY/querySupplementCompletionRateList`](domains/tag-7de17582.md#op-2accc27719c0) | querySupplementCompletionRateListUsingPOST | 查询角色补录完成率 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueY/save`](domains/tag-7de17582.md#op-507229700e60) | saveUsingPOST_15 | 保存 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueY/save`](domains/tag-7de17582.md#op-507229700e60) | saveUsingPOST_16 | 保存 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueY/submitAllAudit`](domains/tag-7de17582.md#op-19f1abb98736) | submitAllAuditUsingPOST | 提交全部有权限的数据 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueY/submitAudit`](domains/tag-7de17582.md#op-db1ecd4fb429) | submitAuditUsingPOST | 提交审核 |
 
@@ -1635,38 +1667,38 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appSupplementDimValueM/delete/{ids}`](domains/tag-4e078cd1.md#op-0d02ce1db8ea) | dv_423 | dv:删除 |
-| GET | [`/api/v1/appIndicator/appSupplementDimValueM/get/{id}`](domains/tag-4e078cd1.md#op-b2e2b8d73b82) | dv_424 | dv:获取单个信息 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueM/list`](domains/tag-4e078cd1.md#op-1bf15017612c) | dv_425 | dv:分页查询 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueM/save`](domains/tag-4e078cd1.md#op-183bea0aca2a) | dv_426 | dv:保存 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueM/delete/{ids}`](domains/tag-4e078cd1.md#op-0d02ce1db8ea) | dv_420 | dv:删除 |
+| GET | [`/api/v1/appIndicator/appSupplementDimValueM/get/{id}`](domains/tag-4e078cd1.md#op-b2e2b8d73b82) | dv_421 | dv:获取单个信息 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueM/list`](domains/tag-4e078cd1.md#op-1bf15017612c) | dv_422 | dv:分页查询 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueM/save`](domains/tag-4e078cd1.md#op-183bea0aca2a) | dv_423 | dv:保存 |
 
 ## 维度补录季度附件上传（4）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appSupplementDimValueQAttach/delete/{ids}`](domains/tag-5d9aac58.md#op-757ca951cb4c) | dv_427 | dv:删除 |
-| GET | [`/api/v1/appIndicator/appSupplementDimValueQAttach/get/{id}`](domains/tag-5d9aac58.md#op-dea14314cd7d) | dv_428 | dv:获取单个信息 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueQAttach/list`](domains/tag-5d9aac58.md#op-5f24bc61a281) | dv_429 | dv:分页查询 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueQAttach/save`](domains/tag-5d9aac58.md#op-e02642dac67d) | dv_430 | dv:保存 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueQAttach/delete/{ids}`](domains/tag-5d9aac58.md#op-757ca951cb4c) | dv_424 | dv:删除 |
+| GET | [`/api/v1/appIndicator/appSupplementDimValueQAttach/get/{id}`](domains/tag-5d9aac58.md#op-dea14314cd7d) | dv_425 | dv:获取单个信息 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueQAttach/list`](domains/tag-5d9aac58.md#op-5f24bc61a281) | dv_426 | dv:分页查询 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueQAttach/save`](domains/tag-5d9aac58.md#op-e02642dac67d) | dv_427 | dv:保存 |
 
 ## 维度补录年度附件上传（4）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appSupplementDimValueYAttach/delete/{ids}`](domains/tag-9562cdc9.md#op-df70b9859ed9) | dv_435 | dv:删除 |
-| GET | [`/api/v1/appIndicator/appSupplementDimValueYAttach/get/{id}`](domains/tag-9562cdc9.md#op-89ca8aeb1a79) | dv_436 | dv:获取单个信息 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueYAttach/list`](domains/tag-9562cdc9.md#op-5edd0dd1e507) | dv_437 | dv:分页查询 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueYAttach/save`](domains/tag-9562cdc9.md#op-a153e85fdec6) | dv_438 | dv:保存 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueYAttach/delete/{ids}`](domains/tag-9562cdc9.md#op-df70b9859ed9) | dv_432 | dv:删除 |
+| GET | [`/api/v1/appIndicator/appSupplementDimValueYAttach/get/{id}`](domains/tag-9562cdc9.md#op-89ca8aeb1a79) | dv_433 | dv:获取单个信息 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueYAttach/list`](domains/tag-9562cdc9.md#op-5edd0dd1e507) | dv_434 | dv:分页查询 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueYAttach/save`](domains/tag-9562cdc9.md#op-a153e85fdec6) | dv_435 | dv:保存 |
 
 ## 维度补录日志（8）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appSupplementDimValueLog/delete/{ids}`](domains/tag-39c611de.md#op-3d7760335c83) | deleteUsingPOST_9 | 删除 |
-| GET | [`/api/v1/appIndicator/appSupplementDimValueLog/get/{id}`](domains/tag-39c611de.md#op-256be90d1837) | getByIdUsingGET_7 | 获取单个信息 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueLog/delete/{ids}`](domains/tag-39c611de.md#op-3d7760335c83) | deleteUsingPOST_10 | 删除 |
+| GET | [`/api/v1/appIndicator/appSupplementDimValueLog/get/{id}`](domains/tag-39c611de.md#op-256be90d1837) | getByIdUsingGET_8 | 获取单个信息 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueLog/list`](domains/tag-39c611de.md#op-5dc68684fb5e) | pageListUsingPOST_10 | 分页查询 |
 | GET | [`/api/v1/appIndicator/appSupplementDimValueLog/report`](domains/tag-39c611de.md#op-d751d876f6d2) | reportUsingGET | 绩效表单 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueLog/save`](domains/tag-39c611de.md#op-b67f9918c6cc) | saveUsingPOST_14 | 保存 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueLog/save`](domains/tag-39c611de.md#op-b67f9918c6cc) | saveUsingPOST_15 | 保存 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueLog/verify`](domains/tag-39c611de.md#op-f8cfc6d32304) | verifyUsingPOST | 审核 |
 | POST | [`/api/v1/appIndicator/appSupplementDimValueLog/verifyList`](domains/tag-39c611de.md#op-1af9b8b62538) | verifyListUsingPOST | 分页查询审核列表 |
 | GET | [`/api/v1/appIndicator/appSupplementDimValueLog/verifyLog`](domains/tag-39c611de.md#op-a4e1f9998f83) | verifyLogUsingGET | 审核历史 |
@@ -1675,19 +1707,19 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appSupplementDimValueMAttach/delete/{ids}`](domains/tag-65b3828c.md#op-a498426e5895) | dv_419 | dv:删除 |
-| GET | [`/api/v1/appIndicator/appSupplementDimValueMAttach/get/{id}`](domains/tag-65b3828c.md#op-bb8056c25234) | dv_420 | dv:获取单个信息 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueMAttach/queryByIndicatorIdMAttach`](domains/tag-65b3828c.md#op-9a4cccefbc59) | dv_421 | dv:附件信息查询 |
-| POST | [`/api/v1/appIndicator/appSupplementDimValueMAttach/save`](domains/tag-65b3828c.md#op-6b840bd1b590) | dv_422 | dv:保存 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueMAttach/delete/{ids}`](domains/tag-65b3828c.md#op-a498426e5895) | dv_416 | dv:删除 |
+| GET | [`/api/v1/appIndicator/appSupplementDimValueMAttach/get/{id}`](domains/tag-65b3828c.md#op-bb8056c25234) | dv_417 | dv:获取单个信息 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueMAttach/queryByIndicatorIdMAttach`](domains/tag-65b3828c.md#op-9a4cccefbc59) | dv_418 | dv:附件信息查询 |
+| POST | [`/api/v1/appIndicator/appSupplementDimValueMAttach/save`](domains/tag-65b3828c.md#op-6b840bd1b590) | dv_419 | dv:保存 |
 
 ## 维度补录附件（4）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appSupplementDimIndicatorAttach/delete/{ids}`](domains/tag-695b1afe.md#op-c3b656c7d637) | deleteUsingPOST_8 | 删除 |
+| POST | [`/api/v1/appIndicator/appSupplementDimIndicatorAttach/delete/{ids}`](domains/tag-695b1afe.md#op-c3b656c7d637) | deleteUsingPOST_9 | 删除 |
 | GET | [`/api/v1/appIndicator/appSupplementDimIndicatorAttach/getAttach/{ids}`](domains/tag-695b1afe.md#op-ea60078a154c) | pageListUsingGET | 根据口径ID查询所有附件信息 |
 | POST | [`/api/v1/appIndicator/appSupplementDimIndicatorAttach/getIndicatorAttach`](domains/tag-695b1afe.md#op-efaed44c739b) | getIndicatorAttachUsingPOST | 根据补录维度和指标获取附件详情 |
-| POST | [`/api/v1/appIndicator/appSupplementDimIndicatorAttach/save`](domains/tag-695b1afe.md#op-4656f0329ad5) | saveUsingPOST_13 | 保存指标附件信息 |
+| POST | [`/api/v1/appIndicator/appSupplementDimIndicatorAttach/save`](domains/tag-695b1afe.md#op-4656f0329ad5) | saveUsingPOST_14 | 保存指标附件信息 |
 
 ## 缓存（1）
 
@@ -1779,11 +1811,11 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appQiHospitalValueY/delete/{ids}`](domains/tag-17b06060.md#op-23d9948c10ba) | dv_404 | dv:删除 |
-| POST | [`/api/v1/appIndicator/appQiHospitalValueY/getDetail`](domains/tag-17b06060.md#op-c736a12eadf0) | dv_405 | dv:获取补录详情 |
-| POST | [`/api/v1/appIndicator/appQiHospitalValueY/list`](domains/tag-17b06060.md#op-16aa9753b996) | dv_406 | dv:分页查询 |
-| GET | [`/api/v1/appIndicator/appQiHospitalValueY/queryDepend/{indicator}`](domains/tag-17b06060.md#op-6a195dda55e8) | dv_407 | dv:查询依赖的指标 |
-| POST | [`/api/v1/appIndicator/appQiHospitalValueY/save`](domains/tag-17b06060.md#op-c5dc4cf4342d) | dv_408 | dv:保存 |
+| POST | [`/api/v1/appIndicator/appQiHospitalValueY/delete/{ids}`](domains/tag-17b06060.md#op-23d9948c10ba) | dv_401 | dv:删除 |
+| POST | [`/api/v1/appIndicator/appQiHospitalValueY/getDetail`](domains/tag-17b06060.md#op-c736a12eadf0) | dv_402 | dv:获取补录详情 |
+| POST | [`/api/v1/appIndicator/appQiHospitalValueY/list`](domains/tag-17b06060.md#op-16aa9753b996) | dv_403 | dv:分页查询 |
+| GET | [`/api/v1/appIndicator/appQiHospitalValueY/queryDepend/{indicator}`](domains/tag-17b06060.md#op-6a195dda55e8) | dv_404 | dv:查询依赖的指标 |
+| POST | [`/api/v1/appIndicator/appQiHospitalValueY/save`](domains/tag-17b06060.md#op-c5dc4cf4342d) | dv_405 | dv:保存 |
 
 ## 补录明细数据导入审核（6）
 
@@ -1811,20 +1843,20 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appSupplementDimRelation/delete/{ids}`](domains/tag-491f5189.md#op-f2310fcb8dc7) | dv_414 | dv:删除 |
-| GET | [`/api/v1/appIndicator/appSupplementDimRelation/get/{id}`](domains/tag-491f5189.md#op-f0e213502071) | dv_416 | dv:获取单个信息 |
-| GET | [`/api/v1/appIndicator/appSupplementDimRelation/getAttach/{id}`](domains/tag-491f5189.md#op-3e7bc426c115) | dv_415 | dv:获取指标维度附件 |
-| POST | [`/api/v1/appIndicator/appSupplementDimRelation/list`](domains/tag-491f5189.md#op-a55de0a8ff89) | dv_417 | dv:分页查询 |
-| POST | [`/api/v1/appIndicator/appSupplementDimRelation/save`](domains/tag-491f5189.md#op-1e63dcac435d) | dv_418 | dv:保存 |
+| POST | [`/api/v1/appIndicator/appSupplementDimRelation/delete/{ids}`](domains/tag-491f5189.md#op-f2310fcb8dc7) | dv_411 | dv:删除 |
+| GET | [`/api/v1/appIndicator/appSupplementDimRelation/get/{id}`](domains/tag-491f5189.md#op-f0e213502071) | dv_413 | dv:获取单个信息 |
+| GET | [`/api/v1/appIndicator/appSupplementDimRelation/getAttach/{id}`](domains/tag-491f5189.md#op-3e7bc426c115) | dv_412 | dv:获取指标维度附件 |
+| POST | [`/api/v1/appIndicator/appSupplementDimRelation/list`](domains/tag-491f5189.md#op-a55de0a8ff89) | dv_414 | dv:分页查询 |
+| POST | [`/api/v1/appIndicator/appSupplementDimRelation/save`](domains/tag-491f5189.md#op-1e63dcac435d) | dv_415 | dv:保存 |
 
 ## 补录维度指标映射（4）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appSupplementDimIndicator/delete/{ids}`](domains/tag-de22d362.md#op-cb9ec0621f0c) | dv_410 | dv:删除 |
-| GET | [`/api/v1/appIndicator/appSupplementDimIndicator/get/{id}`](domains/tag-de22d362.md#op-a798a5d67f98) | dv_411 | dv:获取单个信息 |
-| POST | [`/api/v1/appIndicator/appSupplementDimIndicator/list`](domains/tag-de22d362.md#op-5f490167a45f) | dv_412 | dv:分页查询 |
-| POST | [`/api/v1/appIndicator/appSupplementDimIndicator/save`](domains/tag-de22d362.md#op-a04404b7ccfb) | dv_413 | dv:保存 |
+| POST | [`/api/v1/appIndicator/appSupplementDimIndicator/delete/{ids}`](domains/tag-de22d362.md#op-cb9ec0621f0c) | dv_407 | dv:删除 |
+| GET | [`/api/v1/appIndicator/appSupplementDimIndicator/get/{id}`](domains/tag-de22d362.md#op-a798a5d67f98) | dv_408 | dv:获取单个信息 |
+| POST | [`/api/v1/appIndicator/appSupplementDimIndicator/list`](domains/tag-de22d362.md#op-5f490167a45f) | dv_409 | dv:分页查询 |
+| POST | [`/api/v1/appIndicator/appSupplementDimIndicator/save`](domains/tag-de22d362.md#op-a04404b7ccfb) | dv_410 | dv:保存 |
 
 ## 补录维度配置（7）
 
@@ -1833,17 +1865,17 @@
 | GET | [`/api/v1/appIndicator/appSupplementDimConfig/delete/{id}`](domains/tag-5aa846ca.md#op-44aad26090d9) | deleteUsingGET_4 | 删除 |
 | GET | [`/api/v1/appIndicator/appSupplementDimConfig/downLoad/excelTemplate/{id}/{supplementFrequency}`](domains/tag-5aa846ca.md#op-cf337e764dc3) | exportIndicatorDataUsingGET_1 | 导出Excel指标数据 |
 | POST | [`/api/v1/appIndicator/appSupplementDimConfig/import`](domains/tag-5aa846ca.md#op-50fe0b04dd53) | importDimSupplementDataUsingPOST | 导入Excel补录数据 |
-| POST | [`/api/v1/appIndicator/appSupplementDimConfig/list`](domains/tag-5aa846ca.md#op-425aa809bbc0) | dv_409 | dv:分页查询 |
+| POST | [`/api/v1/appIndicator/appSupplementDimConfig/list`](domains/tag-5aa846ca.md#op-425aa809bbc0) | dv_406 | dv:分页查询 |
 | GET | [`/api/v1/appIndicator/appSupplementDimConfig/queryDimRelation/{dimConfigId}`](domains/tag-5aa846ca.md#op-8acfc05135a2) | queryDimRelationUsingGET | 查询维度关系 |
 | GET | [`/api/v1/appIndicator/appSupplementDimConfig/querySupplementConfigById/{id}`](domains/tag-5aa846ca.md#op-677a35f8e828) | querySupplementConfigByIdUsingGET | 获取单个信息 |
-| POST | [`/api/v1/appIndicator/appSupplementDimConfig/save`](domains/tag-5aa846ca.md#op-a49ab7937067) | saveUsingPOST_12 | 保存 |
+| POST | [`/api/v1/appIndicator/appSupplementDimConfig/save`](domains/tag-5aa846ca.md#op-a49ab7937067) | saveUsingPOST_13 | 保存 |
 
 ## 补录角色指标管理（14）
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/appIndicator/appIndicatorRole/batchSaveRoleIndicatorByCaliberCode`](domains/tag-8b190f06.md#op-88c145130f04) | dv_386 | dv:按口径代码批量保存角色和指标关系 |
-| POST | [`/api/v1/appIndicator/appIndicatorRole/deleteRoleIndicator`](domains/tag-8b190f06.md#op-35d96087cb4e) | dv_387 | dv:删除角色和指标关系 |
+| POST | [`/api/v1/appIndicator/appIndicatorRole/batchSaveRoleIndicatorByCaliberCode`](domains/tag-8b190f06.md#op-88c145130f04) | dv_383 | dv:按口径代码批量保存角色和指标关系 |
+| POST | [`/api/v1/appIndicator/appIndicatorRole/deleteRoleIndicator`](domains/tag-8b190f06.md#op-35d96087cb4e) | dv_384 | dv:删除角色和指标关系 |
 | POST | [`/api/v1/appIndicator/appIndicatorRole/downLoad/indicatorData`](domains/tag-8b190f06.md#op-b70bfdd84108) | exportIndicatorDataUsingPOST_1 | 导出Excel指标数据 |
 | POST | [`/api/v1/appIndicator/appIndicatorRole/getIndicatorListByApplicationTheme`](domains/tag-8b190f06.md#op-1f7b9db848ff) | queryApplicationThemeIndicatorBySupplementRoleUsingPOST | 根据应用主题查询指标列表，标识已选指标 |
 | POST | [`/api/v1/appIndicator/appIndicatorRole/getIndicatorListByBusiDomain`](domains/tag-8b190f06.md#op-3bccb70111dc) | getIndicatorListByBusiDomainUsingPOST_1 | 根据业务域查询指标列表，标识已选指标 |
@@ -1853,7 +1885,7 @@
 | POST | [`/api/v1/appIndicator/appIndicatorRole/queryIndicatorConfirmList`](domains/tag-8b190f06.md#op-7c7d5f88dfa0) | queryIndicatorConfirmListUsingPOST | 指标结果确认列表 |
 | POST | [`/api/v1/appIndicator/appIndicatorRole/queryIndicatorList`](domains/tag-8b190f06.md#op-1d172bf8f846) | queryIndicatorListUsingPOST_1 | 指标查询列表 |
 | POST | [`/api/v1/appIndicator/appIndicatorRole/queryRolesIndicatorList`](domains/tag-8b190f06.md#op-554d3e4c9517) | querySupplementRolesIndicatorListUsingPOST | 分页查询补录角色指标列表 |
-| POST | [`/api/v1/appIndicator/appIndicatorRole/saveRoleIndicator`](domains/tag-8b190f06.md#op-07b4ff4b52b2) | dv_388 | dv:保存角色和指标关系 |
+| POST | [`/api/v1/appIndicator/appIndicatorRole/saveRoleIndicator`](domains/tag-8b190f06.md#op-07b4ff4b52b2) | dv_385 | dv:保存角色和指标关系 |
 | POST | [`/api/v1/appIndicator/appIndicatorRole/switchSeqNo`](domains/tag-8b190f06.md#op-b9f69bf14868) | switchSeqNoUsingPOST | 通过切换序号改变排序 |
 | POST | [`/api/v1/appIndicator/appIndicatorRole/updateIndicatorDeptFilterFlag`](domains/tag-8b190f06.md#op-816e852ec155) | updateIndicatorRoleFilterDeptFlagUsingPOST | 更新指标科室过滤标识 |
 
@@ -1952,8 +1984,8 @@
 
 | 方法 | 路径 | operationId | 摘要 |
 |---|---|---|---|
-| POST | [`/api/v1/dimKsxx/fy/list`](domains/tag-46910557.md#op-f24274f06443) | dv_449 | dv:分院 |
-| POST | [`/api/v1/dimKsxx/ks/list`](domains/tag-46910557.md#op-64ea1ee575f9) | dv_448 | dv:分页查询 |
+| POST | [`/api/v1/dimKsxx/fy/list`](domains/tag-46910557.md#op-f24274f06443) | dv_446 | dv:分院 |
+| POST | [`/api/v1/dimKsxx/ks/list`](domains/tag-46910557.md#op-64ea1ee575f9) | dv_445 | dv:分页查询 |
 
 ## 集团信息（1）
 

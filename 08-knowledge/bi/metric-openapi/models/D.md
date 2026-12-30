@@ -1255,6 +1255,108 @@
 }
 ```
 
+<a id="schema-c594bb7870a8"></a>
+## DimensionConfig
+
+说明：未声明
+
+| 字段 | 类型及约束 | 必填 | 说明 |
+|---|---|---|---|
+| `chartType` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `children` | `{"type":"array","items":{"originalRef":"DimensionConfig","$ref":"#/definitions/DimensionConfig"}}`<br>模型：[DimensionConfig](../models/D.md#schema-c594bb7870a8) | 未列为必填 | 未声明 |
+| `dimCode` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `dimKey` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `dimMemo` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `dimName` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `dimTable` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `extendColumns` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `isEnable` | `{"type":"integer","format":"int32"}` | 未列为必填 | 未声明 |
+| `nextDimKey` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `nextKzKey` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `nextKzValue` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `remark` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `restrictFlag` | `{"type":"integer","format":"int32"}` | 未列为必填 | 未声明 |
+| `seqNo` | `{"type":"integer","format":"int32"}` | 未列为必填 | 未声明 |
+| `wdkzKey` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `wdkzLb` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `wdkzName` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `wdkzTable` | `{"type":"string"}` | 未列为必填 | 未声明 |
+
+完整 Schema：
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "chartType": {
+      "type": "string"
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "originalRef": "DimensionConfig",
+        "$ref": "#/definitions/DimensionConfig"
+      }
+    },
+    "dimCode": {
+      "type": "string"
+    },
+    "dimKey": {
+      "type": "string"
+    },
+    "dimMemo": {
+      "type": "string"
+    },
+    "dimName": {
+      "type": "string"
+    },
+    "dimTable": {
+      "type": "string"
+    },
+    "extendColumns": {
+      "type": "string"
+    },
+    "isEnable": {
+      "type": "integer",
+      "format": "int32"
+    },
+    "nextDimKey": {
+      "type": "string"
+    },
+    "nextKzKey": {
+      "type": "string"
+    },
+    "nextKzValue": {
+      "type": "string"
+    },
+    "remark": {
+      "type": "string"
+    },
+    "restrictFlag": {
+      "type": "integer",
+      "format": "int32"
+    },
+    "seqNo": {
+      "type": "integer",
+      "format": "int32"
+    },
+    "wdkzKey": {
+      "type": "string"
+    },
+    "wdkzLb": {
+      "type": "string"
+    },
+    "wdkzName": {
+      "type": "string"
+    },
+    "wdkzTable": {
+      "type": "string"
+    }
+  },
+  "title": "DimensionConfig"
+}
+```
+
 <a id="schema-2eb4cf6eabb2"></a>
 ## DimensionReq
 
@@ -1404,6 +1506,7 @@
 | `domainType` | `{"type":"integer","format":"int32","description":"0业务域 1规范域 2管理域"}` | 未列为必填 | 0业务域 1规范域 2管理域 |
 | `isSupplementFlag` | `{"type":"integer","format":"int32"}` | 未列为必填 | 未声明 |
 | `roleId` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `searchBusinessCode` | `{"type":"boolean"}` | 未列为必填 | 未声明 |
 | `searchKeyWord` | `{"type":"string","description":" 指标代码/名称"}` | 未列为必填 |  指标代码/名称 |
 | `themCode` | `{"type":"string"}` | 未列为必填 | 未声明 |
 | `type` | `{"type":"integer","format":"int32"}` | 未列为必填 | 未声明 |
@@ -1437,6 +1540,9 @@
     },
     "roleId": {
       "type": "string"
+    },
+    "searchBusinessCode": {
+      "type": "boolean"
     },
     "searchKeyWord": {
       "type": "string",

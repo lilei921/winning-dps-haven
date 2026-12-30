@@ -1,26 +1,12 @@
 {
-  "apis": {
-    "bi-metric": {
-      "base_url": "http://127.0.0.1:1",
-      "spec_files": [
-        "<absolute-skill-dir>/references/openapi/metric.openapi.json"
-      ],
-      "profiles": {
-        "task": {
-          "base_url": "http://127.0.0.1:1"
-        }
-      }
-    },
-    "bi-server": {
-      "base_url": "http://127.0.0.1:1",
-      "spec_files": [
-        "<absolute-skill-dir>/references/openapi/server.openapi.json"
-      ],
-      "profiles": {
-        "task": {
-          "base_url": "http://127.0.0.1:1"
-        }
-      }
-    }
-  }
+  "baseUrl": "http://172.17.1.163:8090",
+  "gatewayPrefix": "/prod-api",
+  "metricBaseUrl": "http://172.17.1.163:16002",
+  "serverBaseUrl": "http://172.17.1.163:15004",
+  "username": "your-user",
+  "orgId": "0000001",
+  "tokenEnv": "BI_ACCESS_TOKEN",
+  "platTokenEnv": "BI_PLAT_TOKEN",
+  "passwordEnv": "BI_PASSWORD",
+  "locale": "zh_CN"
 }

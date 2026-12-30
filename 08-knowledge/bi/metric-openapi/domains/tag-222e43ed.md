@@ -166,7 +166,7 @@
 <a id="op-bc97688a3b2f"></a>
 ## POST /api/v1/appIndicator/appIndicatorTheme/delete/{ids}
 
-- operationId：`dv_394`
+- operationId：`dv_391`
 - 摘要：dv:删除
 - 描述：未声明
 - 标签：["应用主题指标管理"]
@@ -224,7 +224,7 @@
     "应用主题指标管理"
   ],
   "summary": "dv:删除",
-  "operationId": "dv_394",
+  "operationId": "dv_391",
   "consumes": [
     "application/json"
   ],
@@ -365,7 +365,7 @@
 <a id="op-0162afd86ab1"></a>
 ## GET /api/v1/appIndicator/appIndicatorTheme/get/{id}
 
-- operationId：`getByIdUsingGET_6`
+- operationId：`getByIdUsingGET_7`
 - 摘要：获取单个信息
 - 描述：未声明
 - 标签：["应用主题指标管理"]
@@ -414,7 +414,7 @@
     "应用主题指标管理"
   ],
   "summary": "获取单个信息",
-  "operationId": "getByIdUsingGET_6",
+  "operationId": "getByIdUsingGET_7",
   "produces": [
     "*/*"
   ],
@@ -1297,7 +1297,7 @@
 <a id="op-f8fc1ce27ebf"></a>
 ## POST /api/v1/appIndicator/appIndicatorTheme/save
 
-- operationId：`saveUsingPOST_11`
+- operationId：`saveUsingPOST_12`
 - 摘要：保存
 - 描述：未声明
 - 标签：["应用主题指标管理"]
@@ -1355,7 +1355,7 @@
     "应用主题指标管理"
   ],
   "summary": "保存",
-  "operationId": "saveUsingPOST_11",
+  "operationId": "saveUsingPOST_12",
   "consumes": [
     "application/json"
   ],

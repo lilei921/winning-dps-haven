@@ -1216,6 +1216,55 @@
 }
 ```
 
+<a id="schema-61aa6c11ca76"></a>
+## TransferFile
+
+说明：未声明
+
+| 字段 | 类型及约束 | 必填 | 说明 |
+|---|---|---|---|
+| `dimensions` | `{"type":"array","items":{"originalRef":"DimensionConfig","$ref":"#/definitions/DimensionConfig"}}`<br>模型：[DimensionConfig](../models/D.md#schema-c594bb7870a8) | 未列为必填 | 未声明 |
+| `extensionGroups` | `{"type":"array","items":{"originalRef":"DimensionConfig","$ref":"#/definitions/DimensionConfig"}}`<br>模型：[DimensionConfig](../models/D.md#schema-c594bb7870a8) | 未列为必填 | 未声明 |
+| `parent` | `{"originalRef":"DimensionConfig","$ref":"#/definitions/DimensionConfig"}`<br>模型：[DimensionConfig](../models/D.md#schema-c594bb7870a8) | 未列为必填 | 未声明 |
+| `type` | `{"type":"string"}` | 未列为必填 | 未声明 |
+| `version` | `{"type":"integer","format":"int32"}` | 未列为必填 | 未声明 |
+
+完整 Schema：
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "originalRef": "DimensionConfig",
+        "$ref": "#/definitions/DimensionConfig"
+      }
+    },
+    "extensionGroups": {
+      "type": "array",
+      "items": {
+        "originalRef": "DimensionConfig",
+        "$ref": "#/definitions/DimensionConfig"
+      }
+    },
+    "parent": {
+      "originalRef": "DimensionConfig",
+      "$ref": "#/definitions/DimensionConfig"
+    },
+    "type": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "format": "int32"
+    }
+  },
+  "title": "TransferFile"
+}
+```
+
 <a id="schema-4337e2951462"></a>
 ## TrialRunReq
 

@@ -5,7 +5,7 @@
 <a id="op-cae727c69a55"></a>
 ## POST /api/v1/mobile_fuxin/mobileJobMessage/delete/{ids}
 
-- operationId：`dv_35`
+- operationId：`dv_36`
 - 摘要：dv:删除
 - 描述：未声明
 - 标签：["移动端消息"]
@@ -63,7 +63,7 @@
     "移动端消息"
   ],
   "summary": "dv:删除",
-  "operationId": "dv_35",
+  "operationId": "dv_36",
   "consumes": [
     "application/json"
   ],
@@ -204,7 +204,7 @@
 <a id="op-024bfe8aaa6c"></a>
 ## GET /api/v1/mobile_fuxin/mobileJobMessage/get/{id}
 
-- operationId：`dv_36`
+- operationId：`dv_37`
 - 摘要：dv:获取单个信息
 - 描述：未声明
 - 标签：["移动端消息"]
@@ -253,7 +253,7 @@
     "移动端消息"
   ],
   "summary": "dv:获取单个信息",
-  "operationId": "dv_36",
+  "operationId": "dv_37",
   "produces": [
     "*/*"
   ],
@@ -383,7 +383,7 @@
 <a id="op-afd708a8d069"></a>
 ## POST /api/v1/mobile_fuxin/mobileJobMessage/list
 
-- operationId：`dv_37`
+- operationId：`dv_38`
 - 摘要：dv:分页查询
 - 描述：未声明
 - 标签：["移动端消息"]
@@ -441,7 +441,7 @@
     "移动端消息"
   ],
   "summary": "dv:分页查询",
-  "operationId": "dv_37",
+  "operationId": "dv_38",
   "consumes": [
     "application/json"
   ],
@@ -585,7 +585,7 @@
 <a id="op-1db60c9e2d52"></a>
 ## POST /api/v1/mobile_fuxin/mobileJobMessage/save
 
-- operationId：`dv_38`
+- operationId：`dv_39`
 - 摘要：dv:保存
 - 描述：未声明
 - 标签：["移动端消息"]
@@ -643,7 +643,7 @@
     "移动端消息"
   ],
   "summary": "dv:保存",
-  "operationId": "dv_38",
+  "operationId": "dv_39",
   "consumes": [
     "application/json"
   ],

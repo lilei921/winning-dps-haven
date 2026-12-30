@@ -575,7 +575,7 @@
 <a id="op-425aa809bbc0"></a>
 ## POST /api/v1/appIndicator/appSupplementDimConfig/list
 
-- operationId：`dv_409`
+- operationId：`dv_406`
 - 摘要：dv:分页查询
 - 描述：未声明
 - 标签：["补录维度配置"]
@@ -633,7 +633,7 @@
     "补录维度配置"
   ],
   "summary": "dv:分页查询",
-  "operationId": "dv_409",
+  "operationId": "dv_406",
   "consumes": [
     "application/json"
   ],
@@ -1117,7 +1117,7 @@
 <a id="op-a49ab7937067"></a>
 ## POST /api/v1/appIndicator/appSupplementDimConfig/save
 
-- operationId：`saveUsingPOST_12`
+- operationId：`saveUsingPOST_13`
 - 摘要：保存
 - 描述：未声明
 - 标签：["补录维度配置"]
@@ -1175,7 +1175,7 @@
     "补录维度配置"
   ],
   "summary": "保存",
-  "operationId": "saveUsingPOST_12",
+  "operationId": "saveUsingPOST_13",
   "consumes": [
     "application/json"
   ],

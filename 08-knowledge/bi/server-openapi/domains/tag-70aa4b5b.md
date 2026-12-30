@@ -921,7 +921,7 @@
 <a id="op-b07ba275dcc6"></a>
 ## POST /api/v1/msgTemplate/logList
 
-- operationId：`dv_39`
+- operationId：`dv_40`
 - 摘要：dv:历史记录分页查询
 - 描述：未声明
 - 标签：["短信模板"]
@@ -979,7 +979,7 @@
     "短信模板"
   ],
   "summary": "dv:历史记录分页查询",
-  "operationId": "dv_39",
+  "operationId": "dv_40",
   "consumes": [
     "application/json"
   ],
